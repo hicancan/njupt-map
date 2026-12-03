@@ -1,0 +1,6 @@
+[bindings.kotlin]
+package_name = "twinview"
+cdylib_name = "twinview_native"
+android = true
+android_cleaner = false
+disable_java_cleaner = true
