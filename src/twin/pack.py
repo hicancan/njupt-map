@@ -1,9 +1,10 @@
-"""Write the twin pack: a manifest and one file of sections, read with single-range requests."""
+"""Write and read a twin pack of independently compressed single ranges."""
 from __future__ import annotations
 from dataclasses import dataclass, field
 import json
 import math
 import struct
+import zlib
 
 import numpy as np
 
@@ -12,7 +13,11 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .mesh import Part
 
+FORMAT = 'njupt-twin/2'
+PACK_NAME = 'twin.pack'
 MAGIC = b'NJTS'
+HEADER_SIZE = 32
+MAX_SECTION_SIZE = 32 * 1024 * 1024
 UV_UNIT = 64          # pattern coordinates are stored in 1/64 metre
 NONE = 0xFFFF
 COARSE = 1
@@ -102,21 +107,99 @@ def write(out_dir, manifest: dict, palette: Section, eager: Section, chunks: lis
     """The file is eager, then palette, then chunks. chunks: [(id, bounds, building indices, Section)]."""
     out_dir.mkdir(parents=True, exist_ok=True)
     blob = bytearray()
-    head = encode(eager)
-    blob += head
-    manifest['eager'] = {'offset': 0, 'length': len(head)}
-    shared = encode(palette)
-    manifest['palette'] = {'offset': len(blob), 'length': len(shared), 'count': len(palette.meshes)}
-    blob += shared
-    manifest['chunks'] = []
-    for cid, bounds, buildings, section in chunks:
-        body = encode(section)
-        manifest['chunks'].append({'id': cid, 'bounds': [round(b, 2) for b in bounds], 'offset': len(blob),
-                                   'length': len(body), 'buildings': buildings})
-        blob += body
-    (out_dir / 'twin.pack').write_bytes(bytes(blob))
-    (out_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')
+
+    def append(section):
+        raw = encode(section)
+        if len(raw) > MAX_SECTION_SIZE:
+            raise ValueError('NJTS section exceeds decoded size limit')
+        wire = zlib.compress(raw, level=9, wbits=-zlib.MAX_WBITS)
+        if len(wire) > MAX_SECTION_SIZE:
+            raise ValueError('DEFLATE section exceeds compressed size limit')
+        result = {'offset': len(blob), 'length': len(wire), 'raw_length': len(raw)}
+        blob.extend(wire)
+        return result
+
+    manifest['format'], manifest['pack'] = FORMAT, PACK_NAME
+    manifest['eager'] = append(eager)
+    manifest['palette'] = {**append(palette), 'count': len(palette.meshes)}
+    manifest['chunks'] = [
+        {'id': cid, 'bounds': [round(b, 2) for b in bounds], **append(section), 'buildings': buildings}
+        for cid, bounds, buildings, section in chunks
+    ]
+    (out_dir / PACK_NAME).write_bytes(blob)
+    (out_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
+                                           encoding='utf-8', newline='\n')
     return len(blob)
+
+
+def _wire_range(descriptor):
+    try:
+        offset, length, raw_length = (descriptor[k] for k in ('offset', 'length', 'raw_length'))
+    except (KeyError, TypeError) as exc:
+        raise ValueError('section requires offset, length and raw_length') from exc
+    if (any(type(v) is not int for v in (offset, length, raw_length))
+            or offset < 0 or not 2 <= length <= MAX_SECTION_SIZE
+            or not HEADER_SIZE <= raw_length <= MAX_SECTION_SIZE):
+        raise ValueError('invalid section offset, length or raw_length')
+    return offset, length, raw_length
+
+
+def validate_pack(manifest, size):
+    """Check the wire layout without inflating any sections."""
+    if not isinstance(manifest, dict) or manifest.get('format') != FORMAT:
+        raise ValueError(f'expected twin pack format {FORMAT}')
+    if manifest.get('pack') != PACK_NAME:
+        raise ValueError(f'expected pack file {PACK_NAME}')
+    if not isinstance(manifest.get('chunks'), list):
+        raise ValueError('pack chunks must be a list')
+    try:
+        sections = (manifest['eager'], manifest['palette'], *manifest['chunks'])
+    except KeyError as exc:
+        raise ValueError('pack requires eager and palette') from exc
+    end = 0
+    for descriptor in sections:
+        offset, length, _ = _wire_range(descriptor)
+        if offset != end:
+            raise ValueError('pack section ranges must be contiguous and in order')
+        end += length
+    if end != size:
+        raise ValueError('pack size does not match section ranges')
+
+
+def load_pack(directory):
+    manifest = json.loads((directory / 'manifest.json').read_bytes())
+    blob = (directory / PACK_NAME).read_bytes()
+    validate_pack(manifest, len(blob))
+    return manifest, blob
+
+
+def decode_section(wire, raw_length):
+    """Inflate exactly one complete raw DEFLATE stream without parsing its NJTS result."""
+    if not 2 <= len(wire) <= MAX_SECTION_SIZE:
+        raise ValueError('invalid compressed section length')
+    if type(raw_length) is not int or not HEADER_SIZE <= raw_length <= MAX_SECTION_SIZE:
+        raise ValueError('invalid section raw_length')
+    decoder = zlib.decompressobj(wbits=-zlib.MAX_WBITS)
+    try:
+        raw = decoder.decompress(wire, raw_length + 1)
+    except zlib.error as exc:
+        raise ValueError('invalid raw DEFLATE section') from exc
+    if len(raw) > raw_length or decoder.unconsumed_tail:
+        raise ValueError('DEFLATE section exceeds raw_length')
+    if not decoder.eof:
+        raise ValueError('truncated DEFLATE section')
+    if decoder.unused_data:
+        raise ValueError('trailing bytes after DEFLATE section')
+    if len(raw) != raw_length:
+        raise ValueError('DEFLATE section does not match raw_length')
+    return raw
+
+
+def read_packed_section(blob, descriptor):
+    offset, length, raw_length = _wire_range(descriptor)
+    if offset + length > len(blob):
+        raise ValueError('section range extends beyond the pack')
+    return read_section(decode_section(memoryview(blob)[offset:offset + length], raw_length))
 
 
 def resolve(palette, count: int, section, ref: int):
@@ -126,15 +209,17 @@ def resolve(palette, count: int, section, ref: int):
 
 def read_section(data: bytes):
     """The inverse of encode, for checks and previews."""
-    assert data[:4] == MAGIC, 'not a twin section'
+    if len(data) < HEADER_SIZE or data[:4] != MAGIC:
+        raise ValueError('not an NJTS section')
     meshes_n, inst_n, vert_n, idx_n = struct.unpack_from('<IIII', data, 4)
-    off = 32
+    size = HEADER_SIZE + 24 * meshes_n + 16 * vert_n + 4 * idx_n + 32 * inst_n
+    if size != len(data):
+        raise ValueError(f'NJTS tables require {size} bytes, got {len(data)}')
+    off = HEADER_SIZE
     meshes = [struct.unpack_from('<IIIIfHH', data, off + 24 * k) for k in range(meshes_n)]
     off += 24 * meshes_n
     dt = np.dtype([('p', '<i2', 3), ('n', 'i1', 3), ('ao', 'u1'), ('uv', '<i2', 2), ('r', '<u2')])
     verts = np.frombuffer(data, dtype=dt, count=vert_n, offset=off); off += 16 * vert_n
     idx = np.frombuffer(data, dtype='<u4', count=idx_n, offset=off); off += 4 * idx_n
     inst = [struct.unpack_from('<fff4hHHHHI', data, off + 32 * k) for k in range(inst_n)]
-    off += 32 * inst_n
-    assert off == len(data), f'section has {len(data) - off} stray bytes'
     return meshes, verts, idx, inst

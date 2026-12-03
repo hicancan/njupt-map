@@ -274,9 +274,8 @@ def main():
             ch['section'].instances.append(Instance(mesh, pl.x, pl.y, pl.z, pl.yaw, tag, room))
 
     manifest = {
-        'format': 'njupt-twin/1', 'crs': 'EPSG:32650',
+        'crs': 'EPSG:32650',
         'origin_easting_northing': origin, 'origin_lonlat': [round(v, 7) for v in M_TO_WGS(*origin)],
-        'pack': 'twin.pack', 'eager': {}, 'palette': {}, 'chunks': [],
         'buildings': building_ids, 'rooms': room_ids,
         'place_anchors': located_places(layers, records, masses, grammars, local),
         'materials': [{'id': name, **vocabulary['materials'][name]} for name in sorted(vocabulary['materials'])],
@@ -285,8 +284,10 @@ def main():
                for (i, j), c in sorted(chunks.items())]
     size = write(args.out, manifest, palette, eager, ordered)
     instances = sum(len(c[3].instances) for c in ordered)
+    uncompressed = sum(r['raw_length'] for r in [manifest['eager'], manifest['palette'], *manifest['chunks']])
     print(f"twin: {len(built)} detailed buildings, {palette_count} palette meshes, {len(ordered)} chunks, "
-          f"{instances} chunk instances, eager {manifest['eager']['length'] / 1e6:.2f} MB, palette {manifest['palette']['length'] / 1e6:.2f} MB, pack {size / 1e6:.2f} MB")
+          f"{instances} chunk instances; compressed eager {manifest['eager']['length']:,} B, "
+          f"palette {manifest['palette']['length']:,} B, pack {size:,} B ({uncompressed:,} B decoded)")
 
 
 if __name__ == '__main__':

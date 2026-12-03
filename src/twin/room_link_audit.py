@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 
 from ..map.authored import ROOT
-from .pack import NONE, read_section
+from .pack import NONE, load_pack, read_packed_section, validate_pack
 
 
 def coverage(manifest, blob, parents, *, lit_ids=None):
     """Check both shared palette and section-local geometry; never infer an interior from a light."""
+    validate_pack(manifest, len(blob))
     rooms, buildings, materials = (manifest[k] for k in ('rooms', 'buildings', 'materials'))
     if len(rooms) != len(set(rooms)) or set(rooms) != parents.keys():
         raise ValueError('pack room table does not equal the authored unique room set')
@@ -19,7 +20,7 @@ def coverage(manifest, blob, parents, *, lit_ids=None):
     by_building = Counter(room_building.values())
     linked = defaultdict(set)
     lit_count = 0
-    read = lambda d: read_section(blob[d['offset']:d['offset'] + d['length']])
+    read = lambda descriptor: read_packed_section(blob, descriptor)
     palette = read(manifest['palette'])[0]
     for descriptor in [manifest['eager'], *manifest['chunks']]:
         meshes, _, _, instances = read(descriptor)
@@ -59,9 +60,9 @@ def main():
     parents = {f['properties']['id']: f['properties']['parent'] for f in features}
     if len(parents) != len(features):
         raise ValueError('duplicate authored room ID')
-    manifest = json.loads((a.pack_dir / 'manifest.json').read_bytes())
+    manifest, blob = load_pack(a.pack_dir)
     lit = set()
-    result = coverage(manifest, (a.pack_dir / 'twin.pack').read_bytes(), parents, lit_ids=lit)
+    result = coverage(manifest, blob, parents, lit_ids=lit)
     if a.lit_rooms:
         a.lit_rooms.write_text(json.dumps(sorted(lit), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result, ensure_ascii=False, indent=2))

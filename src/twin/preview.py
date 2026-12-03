@@ -4,13 +4,12 @@
 """
 from __future__ import annotations
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
 
 from ..map.authored import ROOT
-from .pack import COARSE, read_section, resolve
+from .pack import COARSE, load_pack, read_packed_section, resolve
 
 
 def rotate(points, q):
@@ -28,9 +27,8 @@ def main():
     parser.add_argument('--radius', type=float, default=220)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    manifest = json.loads((args.dir / 'manifest.json').read_text(encoding='utf-8'))
-    blob = (args.dir / 'twin.pack').read_bytes()
-    read = lambda d: read_section(blob[d['offset']:d['offset'] + d['length']])
+    manifest, blob = load_pack(args.dir)
+    read = lambda descriptor: read_packed_section(blob, descriptor)
     palette, count = read(manifest['palette']), manifest['palette']['count']
     sections = [read(manifest['eager'])] + [read(c) for c in manifest['chunks']]
     detailed = {b for c in manifest['chunks'] for b in c['buildings']}

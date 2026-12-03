@@ -71,13 +71,10 @@ def _project(camera, xyz):
 
 def packed_silhouette(camera, directory):
     """Equivalent to preview mesh placement, isolated on black for an ID pass."""
-    from .pack import COARSE, read_section, resolve
-    directory = Path(directory)
-    manifest = json.loads((directory/'manifest.json').read_bytes())
-    blob = (directory/manifest['pack']).read_bytes()
-    def section(r):
-        i = r['offset']
-        return read_section(blob[i:i+r['length']])
+    from .pack import COARSE, load_pack, read_packed_section, resolve
+    manifest, blob = load_pack(Path(directory))
+    def section(descriptor):
+        return read_packed_section(blob, descriptor)
     eager, palette = section(manifest['eager']), section(manifest['palette'])
     count = manifest['palette']['count']
     ids = {manifest['buildings'].index(b) for b in target(camera)['buildings']}
