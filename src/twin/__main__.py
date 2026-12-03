@@ -7,6 +7,7 @@ detailed geometry in the 128 m chunk their centre falls in.
 """
 from __future__ import annotations
 import argparse
+from collections import defaultdict
 import json
 import math
 from pathlib import Path
@@ -24,6 +25,7 @@ from .gateways import layout as gateway_layout
 from .ground import lake_relief, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
+from .room_windows import WindowRooms
 from .place_anchors import located_places
 from .site_furniture import layout as furniture_layout
 from .sports import layout as sport_layout, tiled_faces
@@ -85,6 +87,11 @@ def main():
     records = {f['properties']['id']: f for f in layers['buildings']}
     entrances = {f['properties']['id']: local(shape(f['geometry'])) for f in layers['entrances']}
     rooms = [(f['properties']['id'], f['properties']['parent'], local(shape(f['geometry']))) for f in layers['rooms']]
+    plates = {f['properties']['parent']: local(shape(f['geometry'])) for f in layers['floor_plates']}
+    cores = defaultdict(list)
+    for f in layers['cores']:
+        cores[f['properties']['parent']].append(local(shape(f['geometry'])))
+    window_rooms = WindowRooms(rooms, plates, cores)
     centres = {bid: local(shape(f['geometry'])).centroid.coords[0] for bid, f in records.items()}
     building_ids = sorted(records)
     building_index = {b: i for i, b in enumerate(building_ids)}
@@ -108,7 +115,8 @@ def main():
             footprint = local(shape(records[bid]['geometry']))
             shells = mapped_shells(bid, footprint, shells, g.get('courtyard_override'))
         built[bid] = grammar_mod.build(g, records[bid]['properties'], shells, entrances, rooms, vocabulary,
-                                       form_ids[bid], mass_labels.get(bid, {}) if args.label_parts else None)
+                                       form_ids[bid], mass_labels.get(bid, {}) if args.label_parts else None,
+                                       window_rooms=window_rooms)
 
     # 2. authored exceptions reserve their placements before inferred planting
     landscape = TWIN / 'landscape'
