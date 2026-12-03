@@ -85,6 +85,9 @@ def main():
     for bid, g in grammars.items():
         if bid not in masses:
             raise SystemExit(f'{bid} has no building_forms masses')
+        if g.get('map_clearance'):
+            from .public_halls import sheltered_masses
+            masses[bid] = sheltered_masses(masses[bid], float(records[bid]['properties']['min_height_m']))
         built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary,
                                        form_ids[bid])
 
@@ -161,7 +164,8 @@ def main():
         if bid not in masses:
             continue
         g = grammars.get(bid, {})
-        coarse = coarse_parts(masses[bid], g.get('wall', 'tile-white'), g.get('roof', {}).get('material', 'roof-membrane'))
+        coarse = coarse_parts(masses[bid], g.get('wall', 'tile-white'), g.get('roof', {}).get('material', 'roof-membrane'),
+                              clearance_soffit=g.get('map_clearance', False))
         cx, cy = centres[bid]
         for material, part in sorted(coarse.items()):
             eager.instances.append(Instance(len(eager.meshes), cx, cy, 0., building=building_index[bid], flags=COARSE))

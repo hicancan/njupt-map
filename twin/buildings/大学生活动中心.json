@@ -1,0 +1,65 @@
+{
+  "id": "仙林/大学生活动中心",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    }
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 7
+      },
+      "bay_m": 4.7,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-ribbon",
+              "w_m": 3.15,
+              "h_m": 2.0,
+              "sill_m": 0.78
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "basis": {
+    "observations": [
+      "bilibili-BV1934y1g7zT@05:10",
+      "bilibili-BV1PqDQB2Epk@01:59"
+    ],
+    "note": "沿用地图分段、外轮廓和层数。与青春剧场同框，可辨浅色低层围合、翼楼及屋面带；未观测面用同族开间，不推定店铺及房间位置。"
+  },
+  "facade_chord_m": 10.0,
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "h_m": 0.22,
+      "depth_m": 0.4,
+      "material": "concrete-light"
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.36,
+      "depth_m": 0.52,
+      "material": "paint-grey"
+    }
+  ]
+}

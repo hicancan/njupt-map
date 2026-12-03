@@ -84,6 +84,9 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     out = Built(grammar['id'])
     wall = grammar.get('wall', 'tile-white')
     solids = [(g, b, t) for g, b, t in masses if t - b >= CAP_M]
+    if step := grammar.get('stepped_hall'):
+        from .public_halls import stepped_hall
+        solids = stepped_hall(solids, step)
     if front := grammar.get('terraced_atrium'):
         from .atrium import mapped_shells, assemble
         solids = mapped_shells(front, form_ids or {})
@@ -101,6 +104,8 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         walls(out.part(wall), polygon, base, height + parapet)
         roof_part = out.part(roof.get('material', 'roof-membrane'))
         flat(roof_part, polygon, height)
+        if base > .01 and grammar.get('map_clearance'):
+            flat(out.part(wall), polygon, base, up=False)
         if parapet and 'parapet_cap' in roof:
             fit_parapet_cap(out, polygon, height, parapet, wall, roof['parapet_cap'])
         elif parapet:
@@ -122,6 +127,10 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         facades(out, grammar, polygon, base, height, floors, levels, wall, rooms)
         if height >= top - .01:
             roof_equipment(out, grammar, polygon, height)
+
+    if grammar.get('public_hall_details'):
+        from .public_halls import features
+        features(out, grammar, form_ids or {})
 
     anchored_roof_equipment(out, grammar, solids, vocabulary)
 

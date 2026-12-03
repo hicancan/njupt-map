@@ -1,0 +1,23 @@
+{
+  "id": "仙林/收发室",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    }
+  },
+  "facades": [],
+  "basis": {
+    "observations": [],
+    "note": "沿用地图分段、外轮廓和层数。未取得能识别此栋的外立面实拍。灰色勒脚、平顶压边为通用推定；不标注实际门窗、设备或经营用途。"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "仙林/青春剧场",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    }
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 7
+      },
+      "bay_m": 4.2,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.8,
+              "h_m": 2.0,
+              "sill_m": 0.95
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "basis": {
+    "observations": [
+      "bilibili-BV1934y1g7zT@05:10",
+      "bilibili-BV1PqDQB2Epk@01:59"
+    ],
+    "note": "沿用地图分段、外轮廓和层数。2023 年航拍与大活同框，表明浅色围合组团、高窗和突出的弧形屋面饰带；只借相邻地块的相对位置区分两栋，不把整组归作一栋。 2026 年有字幕远景确认两处所属组团，细部仍取 2023 年航拍。"
+  },
+  "facade_chord_m": 10.0,
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "h_m": 0.22,
+      "depth_m": 0.35,
+      "material": "concrete-light"
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.36,
+      "depth_m": 0.47,
+      "material": "paint-grey"
+    }
+  ],
+  "public_hall_details": [
+    {
+      "kind": "roof-arc",
+      "source_form": "form/仙林/青春剧场/464",
+      "offset_m": [
+        -11,
+        4
+      ],
+      "radii_m": [
+        14,
+        10
+      ],
+      "axis_from_east_deg": 31,
+      "rise_m": 1.05,
+      "material": "roof-terracotta"
+    }
+  ]
+}

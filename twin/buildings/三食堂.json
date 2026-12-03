@@ -1,0 +1,90 @@
+{
+  "id": "仙林/三食堂",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    },
+    "equipment": [
+      {
+        "c": "roof-headhouse",
+        "count": 2,
+        "w_m": 5.5,
+        "d_m": 4.0,
+        "h_m": 2.4
+      },
+      {
+        "c": "roof-unit-row",
+        "count": 1,
+        "w_m": 6.0,
+        "d_m": 1.8,
+        "h_m": 1.2
+      }
+    ]
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 7
+      },
+      "bay_m": 5.4,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-ribbon",
+              "w_m": 3.75,
+              "h_m": 2.05,
+              "sill_m": 0.82
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "basis": {
+    "observations": [
+      "bilibili-BV1jD4y1z7Zu@30:20",
+      "bilibili-BV1PqDQB2Epk@02:06",
+      "bilibili-BV1614y1d7S9@01:22"
+    ],
+    "note": "以 2026 年 126 秒航拍的中央高厅、两端退低附翼和屋顶机房为准。2022 年 1820 秒近景的绿遮阳与外扶梯只作历史观察，未从新帧证实，不复建为当前外观。具体边界、开间与设备数为近似。 2023 年近景再次证实当年的外扶梯与二层连廊；未据旧装修推断今天的经营入口。"
+  },
+  "facade_chord_m": 10.0,
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "h_m": 0.22,
+      "depth_m": 0.53,
+      "material": "concrete-light"
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.36,
+      "depth_m": 0.65,
+      "material": "paint-grey"
+    }
+  ],
+  "stepped_hall": {
+    "axis_from_east_deg": 121,
+    "middle_fraction": [
+      0.23,
+      0.78
+    ],
+    "wing_height_fraction": 0.6666666666666666
+  }
+}

@@ -7,7 +7,7 @@ from .mesh import Part, flat, walls
 OUTLINE_TOLERANCE_M = .65
 
 
-def coarse_parts(masses, wall, roof):
+def coarse_parts(masses, wall, roof, *, clearance_soffit=False):
     # A cap and the supporting prism commonly share their entire outline. Extruding them
     # separately stores a hidden roof and a second set of walls for the final 30–40 cm.
     columns = {}
@@ -33,4 +33,6 @@ def coarse_parts(masses, wall, roof):
             if poly.geom_type == 'Polygon' and poly.area > 0:
                 walls(parts.setdefault(wall, Part(wall)), poly, base, top)
                 flat(parts.setdefault(roof, Part(roof)), poly, top)
+                if clearance_soffit and base > .01:
+                    flat(parts[wall], poly, base, up=False)
     return parts
