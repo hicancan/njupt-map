@@ -3,6 +3,7 @@ from math import cos, sin, radians
 from shapely import union_all
 from shapely.geometry import Polygon, box as rect, shape
 from shapely.affinity import rotate, translate
+from . import lettering
 from .mesh import cylinder, flat, walls
 
 
@@ -12,7 +13,7 @@ def slab(part, poly, low, high):
     flat(part,poly,high)
 
 
-def colonnade(out, feature, solids):
+def colonnade(out, feature, solids, signs=None):
     # Work in horizontal metres relative to the west midpoint of this building's
     # solids. No second location for either the building or the gate is stored.
     anchor_top = feature.get('anchor_mass_top_m')
@@ -46,6 +47,17 @@ def colonnade(out, feature, solids):
         slab(out.part(material),plan(x0,-d,x1,d),z,z+th)
     if 'square_post_m' in feature:
         colonnade_roof(out, feature, x0, x1, d, plan, z, th)
+        if spec := feature.get('roof_sign'):
+            name = lettering.get(signs or {}, spec['sign'])
+            u = x0 + (x1-x0)*spec['along']
+            inset = spec['inset_m']
+            if not x0+name.width_m/2 < u < x1-name.width_m/2 or not 0 < inset < 2*d:
+                raise ValueError(f'{out.id}: roof sign is outside the existing canopy')
+            label = out.observation_part
+            if label:
+                out.observation_part = f'{label}-lettering'
+            lettering.write(out.part(name.material), name, world(u,-d+inset), (ca,sa), z+th+spec['rise_m'])
+            out.observation_part = label
         return
     post=out.part('alu-grey')
     rows = feature.get('support_cross_stations_m', (-d+.48, d-.48))

@@ -95,7 +95,8 @@
       ],
       "mullion_pitch_m": 2.4,
       "centre_pier": true,
-      "beam_m": 0.92
+      "beam_m": 0.92,
+      "entrance_sign": {"sign": "dining-two-entry", "rise_m": 0.07}
     }
   ]
 }

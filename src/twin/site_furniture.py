@@ -4,30 +4,14 @@ from __future__ import annotations
 import math
 import random
 
-from shapely import constrained_delaunay_triangles, union_all
+from shapely import union_all
 from shapely.affinity import rotate, scale, translate
 from shapely.geometry import LineString, Point, Polygon, box as rect, shape
-from shapely.geometry.polygon import orient
 from shapely.ops import substring
 
 from .forecourt import rail, selected
 from .ground import STEP_M
-from .mesh import Part, box, rings
-
-
-def extrude(part, profile, half_depth):
-    """Extrude a local X/Z outline about Y=0; holes stay open."""
-    for poly in getattr(profile, 'geoms', (profile,)):
-        if poly.geom_type != 'Polygon' or poly.is_empty:
-            continue
-        for tri in constrained_delaunay_triangles(poly).geoms:
-            a, b, c = list(orient(tri).exterior.coords)[:3]
-            for u, v, w, y in ((a, b, c, -half_depth), (a, c, b, half_depth)):
-                part.tri((u[0], y, u[1]), (v[0], y, v[1]), (w[0], y, w[1]), u, v, w)
-        for _, loop in rings(poly):
-            for a, b in zip(loop, loop[1:]):
-                part.quad((a[0], -half_depth, a[1]), (a[0], half_depth, a[1]),
-                          (b[0], half_depth, b[1]), (b[0], -half_depth, b[1]), a, a, b, b)
+from .mesh import Part, box, extrude
 
 
 def outline(points, holes=()):

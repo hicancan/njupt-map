@@ -74,6 +74,9 @@
     }
   ],
   "academic_detail": {
+    "titles": [
+      {"sign": "computing-north", "near_m": [-5.0, 67.1], "along": 0.41, "top_m": 18.35, "outset_m": 0.26}
+    ],
     "panels": [
       {
         "near_m": [

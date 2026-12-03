@@ -76,6 +76,21 @@ def rings(polygon: Polygon):
         yield 'inner', list(hole.coords)
 
 
+def extrude(part, profile, half_depth):
+    """Extrude a local X/Z outline about Y=0; holes stay open."""
+    for poly in getattr(profile, 'geoms', (profile,)):
+        if poly.geom_type != 'Polygon' or poly.is_empty:
+            continue
+        for tri in constrained_delaunay_triangles(poly).geoms:
+            a, b, c = list(orient(tri).exterior.coords)[:3]
+            for u, v, w, y in ((a, b, c, -half_depth), (a, c, b, half_depth)):
+                part.tri((u[0], y, u[1]), (v[0], y, v[1]), (w[0], y, w[1]), u, v, w)
+        for _, loop in rings(poly):
+            for a, b in zip(loop, loop[1:]):
+                part.quad((a[0], -half_depth, a[1]), (a[0], half_depth, a[1]),
+                          (b[0], half_depth, b[1]), (b[0], -half_depth, b[1]), a, a, b, b)
+
+
 def walls(part: Part, polygon: Polygon, z0, z1, occlude_foot=True, inward=False):
     """Vertical faces around every ring, facing out of the solid (or into it); the foot darkened at the ground."""
     for kind, ring in rings(polygon):

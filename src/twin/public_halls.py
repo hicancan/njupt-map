@@ -4,6 +4,7 @@ import math
 from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box as rectangle
 
+from . import lettering
 from .mesh import Part, box, flat, walls
 
 
@@ -65,7 +66,7 @@ def frontage_position(poly, bearing, slide_m):
     return max(coords, key=lambda p: p[0]*nx+p[1]*ny)
 
 
-def portal(out, spec, form):
+def portal(out, spec, form, signs=None):
     polygon, base, top = max(form, key=lambda row: row[0].area)
     f = Elevation(frontage_position(polygon, spec['bearing'], spec.get('slide_m', 0)), spec['bearing'])
     w, h = spec['width_m'], min(top-base, spec['height_m'])
@@ -106,6 +107,15 @@ def portal(out, spec, form):
                 f.add(out, 'alu-grey', x-.06, depth+.06, z, x+.06, depth+.2, z+2.6)
             f.add(out, 'alu-grey', centre-2.05, depth+.06, z+2.53,
                   centre+2.05, depth+.2, z+2.62)
+    if label := spec.get('entrance_sign'):
+        name = lettering.get(signs or {}, label['sign'])
+        bottom = z+ph+label['rise_m']
+        if name.width_m > pw or bottom+name.height_m > z+h:
+            raise ValueError(f'{out.id}: entrance sign is outside the glazed portal')
+        # Mount on the curtain wall above the central beam, not on the projecting lintel face.
+        face = depth + .13 + name.depth_m/2
+        lettering.write(out.part(name.material), name, (f.x+f.nx*face, f.y+f.ny*face),
+                        (-f.tx,-f.ty), bottom)
     canopy = spec.get('canopy_depth_m', 0)
     if canopy:
         f.add(out, frame, -pw/2+jamb, depth+.10, z+ph*.58,
@@ -341,12 +351,12 @@ def theatre_roof(out, spec, safe, x, y, top):
                 member(u-.11,v,u+.11,v+.25,top,beam_top-beam_depth)
 
 
-def features(out, grammar, forms):
+def features(out, grammar, forms, signs=None):
     for spec in grammar.get('public_hall_details', []):
         if spec['source_form'] not in forms:
             raise ValueError(f'{out.id}: unknown mapped hall form {spec["source_form"]}')
         form = forms[spec['source_form']]
-        if spec['kind'] == 'portal': portal(out, spec, form)
+        if spec['kind'] == 'portal': portal(out, spec, form, signs)
         elif spec['kind'] == 'podium-cladding': podium_cladding(out, spec, form)
         elif spec['kind'] == 'stone-screen': stone_screen(out, spec, form)
         elif spec['kind'] == 'glazed-hood': glazed_hood(out, spec, form)

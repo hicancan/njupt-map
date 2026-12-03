@@ -77,6 +77,8 @@ def main():
         grade_ties(terrain, water_surfaces, layers, local, load_json(grade_path) if grade_path.is_file() else {})
     vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
+    from .lettering import load as load_signs
+    vocabulary['glyphs'] = load_signs(TWIN / 'vocabulary' / 'glyphs', vocabulary['materials'])
     world_templates = {**GENERATORS, **ground_life.GENERATORS, 'context-pane': world_context.pane}
     vocabulary['components'].update({**world_context.PREFABS, **ground_life.PREFABS})
     grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}

@@ -7,6 +7,7 @@ from itertools import pairwise
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon
 
+from . import lettering
 from .mesh import Part, box, rings
 
 
@@ -230,7 +231,7 @@ def glass_hood(out, polygon, spec):
         _tube(out.part('alu-grey'), point(.05, z+d*.34), point(d*.84, z+.1), .035, 6)
 
 
-def detail(out, polygon, elevation, config):
+def detail(out, polygon, elevation, config, signs):
     for spec in config.get('panels',[]):
         facade_panel(out,polygon,spec)
     for spec in config.get('wall_reliefs', []):
@@ -238,40 +239,17 @@ def detail(out, polygon, elevation, config):
     for spec in config.get('entry_hoods', []):
         glass_hood(out, polygon, spec)
     for spec in config.get('titles',[]):
-        facade_title(out,polygon,spec)
+        facade_title(out,polygon,spec,signs)
     for spec in config.get('service_banks',[]):
         duct_bank(out,polygon,elevation,spec)
 
 
-# Original single-line study of the two clearly legible characters. No traced
-# photograph, font asset, sign texture or unconfirmed continuation is included.
-_STROKES = {
-    '文': [[(.46,.90),(.52,.77)],[(.09,.71),(.90,.71)],
-          [(.70,.69),(.62,.51),(.46,.30),(.18,.12)],
-          [(.30,.65),(.42,.45),(.62,.27),(.87,.12)]],
-    '科': [[(.50,.86),(.33,.80),(.11,.76)],[(.09,.61),(.48,.61)],
-          [(.33,.80),(.33,.12)],[(.31,.58),(.20,.43),(.09,.31)],
-          [(.34,.53),(.48,.38)],[(.55,.80),(.68,.68)],[(.53,.59),(.66,.49)],
-          [(.48,.33),(.91,.42)],[(.78,.89),(.78,.10)]],
-}
-
-
-def facade_title(out, polygon, spec):
-    from shapely import affinity,union_all
-    from .site_furniture import extrude
-    a,tangent,length=_edge(polygon,spec['near_m'],'outer')
-    h,gap=spec['cap_height_m'],spec.get('leading_m',.18)
-    if h<=0 or gap<0 or not 0<spec['along']<1:
-        raise ValueError('invalid building name placement')
-    d=.35; a=(a[0]+tangent[1]*d,a[1]-tangent[0]*d)
-    target=out.part(spec['material'])
-    for i,glyph in enumerate(spec['confirmed_chars']):
-        if glyph not in _STROKES: raise ValueError(f'unsupported facade glyph {glyph}')
-        strokes=union_all([LineString(line).buffer(.049,cap_style=2,join_style=2) for line in _STROKES[glyph]])
-        x=length*spec['along']-.5*h
-        z=spec['top_m']-h-i*(h+gap)
-        profile=affinity.translate(affinity.scale(strokes,h,h,origin=(0,0)),x,z)
-        part=Part(target.material); extrude(part,profile,.045)
-        dx,dy=tangent
-        target.positions.extend((a[0]+dx*u-dy*v,a[1]+dy*u+dx*v,w) for u,v,w in part.positions)
-        target.uvs.extend(part.uvs);target.ao.extend(part.ao)
+def facade_title(out, polygon, spec, signs):
+    sign = lettering.get(signs, spec['sign'])
+    (x,y), (dx,dy), length = _edge(polygon,spec['near_m'],'outer')
+    along = spec['along']*length
+    d = spec['outset_m']
+    if not sign.width_m/2 < along < length-sign.width_m/2 or d < 0:
+        raise ValueError(f'{out.id}: sign does not fit the observed wall')
+    lettering.write(out.part(sign.material), sign, (x+dx*along+dy*d,y+dy*along-dx*d),
+                    (dx,dy), spec['top_m']-sign.height_m)
