@@ -6,8 +6,8 @@ from shapely.geometry import Point, shape
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.building import Built
-from src.twin.landmarks import colonnade
+from twinview_compile.building import Built
+from twinview_compile.landmarks import colonnade
 
 
 ROOT = Path(__file__).resolve().parents[1]

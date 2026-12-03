@@ -10,10 +10,10 @@ from shapely.geometry import Point, Polygon, box, shape
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.academic import duct_bank, facade_panel, glass_hood, mapped_shells, wall_relief
-from src.twin.building import Built
-from src.twin.compare import _project, reference_masks
-from src.twin.gateways import layout, pavilion
+from twinview_compile.academic import duct_bank, facade_panel, glass_hood, mapped_shells, wall_relief
+from twinview_compile.building import Built
+from twinview_compile.compare import _project, reference_masks
+from twinview_compile.gateways import layout, pavilion
 
 ROOT = Path(__file__).resolve().parents[1]
 def read(path): return json.loads((ROOT / path).read_bytes())

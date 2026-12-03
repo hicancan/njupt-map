@@ -11,10 +11,10 @@ import zlib
 import numpy as np
 from shapely.geometry import Polygon
 
-from src.twin.coarse import coarse_parts
-from src.twin.components import window
-from src.twin.mesh import Part, flat, walls
-from src.twin.pack import (COARSE, MAX_SECTION_SIZE, NONE, PALETTE, Instance, Section, decode_section,
+from twinview_compile.coarse import coarse_parts
+from twinview_compile.components import window
+from twinview_compile.mesh import Part, flat, walls
+from twinview_compile.pack import (COARSE, MAX_SECTION_SIZE, NONE, PALETTE, Instance, Section, decode_section,
                            encode, load_pack, mesh_from, read_packed_section, read_section, validate_pack, write)
 
 ROOT = Path(__file__).resolve().parents[1]

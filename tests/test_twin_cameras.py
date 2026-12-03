@@ -11,8 +11,8 @@ from shapely.geometry import shape
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.camera_profile import excluded_material_ids, load as load_camera
-from src.twin.compare import _project, measure, read_mask, reference_masks
+from twinview_compile.camera_profile import excluded_material_ids, load as load_camera
+from twinview_compile.compare import _project, measure, read_mask, reference_masks
 
 ROOT = Path(__file__).resolve().parents[1]
 

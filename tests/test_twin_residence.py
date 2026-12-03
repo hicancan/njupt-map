@@ -8,7 +8,7 @@ import unittest
 
 from shapely import union_all
 from shapely.geometry import box, mapping, Point, Polygon, shape
-from src.twin.residence import build, resolve, balcony, shells, yards
+from twinview_compile.residence import build, resolve, balcony, shells, yards
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path): return json.loads(path.read_text())
@@ -56,8 +56,8 @@ class ResidenceTests(unittest.TestCase):
         self.assertEqual(len(parts),3)
 
     def test_lan_yuan_recess_is_a_geometric_opening(self):
-        from src.twin.residence import recessed_wall
-        from src.twin.mesh import Part
+        from twinview_compile.residence import recessed_wall
+        from twinview_compile.mesh import Part
         from shapely.geometry import Point as Probe, Polygon as Triangle
         plan=box(0,0,40,14)
         p=Part('wall');profile=self.profiles['recess']
@@ -83,7 +83,7 @@ class ResidenceTests(unittest.TestCase):
         self.assertFalse(patch.covers(Point(8,7)));self.assertFalse(patch.covers(Point(80,85)))
 
     def test_collectors_have_a_single_upward_slope_and_no_room_emission(self):
-        from src.twin.components import GENERATORS
+        from twinview_compile.components import GENERATORS
         spec=read(ROOT/'twin/vocabulary/components.json')['roof-solar-bank']
         mats=read(ROOT/'twin/vocabulary/materials.json')
         self.assertTrue(all(not mats[k]['emission'] for k in spec['materials'].values()))
@@ -96,8 +96,8 @@ class ResidenceTests(unittest.TestCase):
         self.assertAlmostEqual(min(v[2] for v in parts['metal'].positions),0.)
 
     def test_ying_finish_is_on_exposed_mapped_surfaces(self):
-        from src.twin.residence_detail import solar_rows
-        from src.twin.building import Built
+        from twinview_compile.residence_detail import solar_rows
+        from twinview_compile.building import Built
         base,cap=box(0,0,48,16),box(2,0,8,4)
         g=resolve({'r':{'id':'r','residence_profile':'court'}},self.profiles)['r']
         out=build(g,{'levels':6,'group':'樱苑'},[(base,0,18),(cap,0,21)])
@@ -125,8 +125,8 @@ class ResidenceTests(unittest.TestCase):
             self.assertTrue(roof.buffer(-spec['clearance_m']).covers(box(p.x-w,p.y-d,p.x+w,p.y+d)))
 
     def test_only_one_courtyard_frame_and_its_six_openings_are_open(self):
-        from src.twin.residence_detail import courtyard_frame
-        from src.twin.building import Built
+        from twinview_compile.residence_detail import courtyard_frame
+        from twinview_compile.building import Built
         examples=[g for g in self.data if 'courtyard_frame' in g.get('exterior_detail',{})]
         self.assertEqual([g['id'] for g in examples],['仙林/建筑/202'])
         spec=examples[0]['exterior_detail']['courtyard_frame']
@@ -156,7 +156,7 @@ class ResidenceTests(unittest.TestCase):
         self.assertNotIn('concrete-light',other.unique)
         self.assertGreater(min(z for _,_,z in north.unique['concrete-light'].positions),18.)
         lan=build(gram['l'],{'group':'兰苑','levels':6},[(shell,0,19.2)])
-        from src.twin.teaching_components import vent_grid
+        from twinview_compile.teaching_components import vent_grid
         # For each front vent, test the entire slat width against that storey's apertures.
         for v in (p for p in lan.placements if p.component=='vent-grid'):
             self.assertLess(v.y,0.)

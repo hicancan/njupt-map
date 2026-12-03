@@ -6,10 +6,10 @@ from shapely import union_all
 from shapely.geometry import box
 
 from src.map.authored import load_layers
-from src.twin.building import Built, build
-from src.twin.coarse import coarse_parts
+from twinview_compile.building import Built, build
+from twinview_compile.coarse import coarse_parts
 from src.twin.__main__ import load_json
-from src.twin.public_halls import frontage_position, roof_arc, sheltered_masses, stepped_hall
+from twinview_compile.public_halls import frontage_position, roof_arc, sheltered_masses, stepped_hall
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -1,8 +1,8 @@
 """3-D label anchors for authored, floor-located points. A floor locator is not a shop threshold."""
 from shapely.geometry import shape
 from ..map.place_levels import resolved_place_parents
-from ..map.storey_levels import floor_index
-from .building import CAP_M, storeys
+from ..map.storey_levels import floor_index, storey_layout
+from twinview_compile.building import CAP_M
 
 
 def located_places(layers, records, masses, grammars, local, base_z=None):
@@ -22,7 +22,8 @@ def located_places(layers, records, masses, grammars, local, base_z=None):
             continue
         solid_tops = [t for _, base, t in masses.get(bid, []) if t-base >= CAP_M]
         top = max(solid_tops, default=float(b['height_m']))
-        z = storeys(grammars.get(bid, {}), int(b['levels']), top, authored=b.get('storey_heights_m'))[n - 1][0]
+        z = storey_layout(int(b['levels']), top, authored=b.get('storey_heights_m'),
+                          profile=grammars.get(bid, {}).get('storeys'))[n - 1][0]
         if base_z is not None:
             z += base_z[bid]
         x, y = local(shape(f['geometry'])).coords[0]

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from ..map.authored import ROOT
-from .pack import NONE, load_pack, read_packed_section, validate_pack
+from twinview_compile.pack import NONE, load_pack, read_packed_section, validate_pack
 
 
 def coverage(manifest, blob, parents, *, lit_ids=None):

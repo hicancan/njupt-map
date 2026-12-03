@@ -41,7 +41,7 @@ twin/
     ├── site-furniture.json 字标、非机动车停车带、机动车车位线
     ├── woodlands.json      锚定地图绿地的局部混交林
     └── trees.geojson        固定树木例外：Point，属性 species、height_m、crown_m
-src/twin/                    编译器（Python 3.12，uv）：uv run python -m src.twin；预览 uv run python -m src.twin.preview
+src/twin/                    校园作者数据适配层（Python 3.12，uv）：uv run python -m src.twin；预览 uv run python -m src.twin.preview
 ```
 
 **并行规则：** 楼与楼互不依赖，各自一份文件，可以同时改；词汇表是共享的，只有维护者改，需要新构件或新材质时先提需求，不要自己往词汇表里加。
@@ -155,7 +155,7 @@ src/twin/                    编译器（Python 3.12，uv）：uv run python -m 
                        "defaults": { "w_m": 1.8, "h_m": 1.5, "frame_m": 0.06, "mullions": [2, 1], "reveal_m": 0.12 } } }
 ```
 
-生成器是 `src/twin/components.py` 里的函数，签名为 `build(params) -> list[Part]`，每个 Part 是一种材质的一块网格（局部坐标、米制，原点在构件底边中点，+Y 指向墙外）。
+生成器由 `twinview-compile` 的构件注册表提供，签名为 `build(params) -> list[Part]`，每个 Part 是一种材质的一块网格（局部坐标、米制，原点在构件底边中点，+Y 指向墙外）。
 
 ## 六、编译产物
 
@@ -165,23 +165,24 @@ build/twin/
 └── twin.pack
 ```
 
-### manifest.json
+`src/twin` 读南邮作者图层、场景语法、词汇和地形参数，通过 uv 锁定的
+`twinview-compile` 编译。二进制小端布局、逐段 raw DEFLATE、Range
+边界、清单字段和渲染器输入以
+[twinview 包格式](https://github.com/hicancan/twinview/blob/main/format/README.md)
+为准。迁移不改变包头、材质编号、128 米分块、几何或压缩字节。
 
-```json
-{
-  "format": "njupt-twin/2",
-  "crs": "EPSG:32650",
-  "origin_easting_northing": [0, 0],
-  "origin_lonlat": [118.93, 32.11],
-  "pack": "twin.pack",
-  "eager": { "offset": 0, "length": 100, "raw_length": 320 },
-  "palette": { "offset": 100, "length": 50, "raw_length": 152, "count": 1 },
-  "chunks": [ { "id": "0_0", "bounds": [0, 0, 128, 128], "offset": 150, "length": 235, "raw_length": 788, "buildings": [0] } ],
-  "buildings": ["仙林/教1"],
-  "rooms": ["仙林/教3-601"],
-  "materials": [ { "id": "tile-white", "base_color": "#E8E6E1", "roughness": 0.55, "metallic": 0, "pattern": {}, "emission": null } ]
-}
-```
+`labels` 是作者层派生的清单字段，单项为
+`{text, kind, at:[经度, 纬度, 局部高度米], tier, bearing?}`。道路同名相接段先合并，
+成链不足 60 米不标，沿真实走向约 180 米一处。相邻的不同同名链只在 60 米内
+去重；同一链以沿线距离为准，弯道上连续的标注不互相消掉。`bearing` 为从真北
+顺时针的局部切线角，面标签无此字段。水面用该水位，其他锚点用同一编译地面，
+不引入点位或标高猜测。
+
+面标签落在有名字的水、绿地、体育场、地表面和校外建筑内部。鼎山来自绿地，
+校外院校来自带名字的面；不重复校园楼栋和校内 POI。`tier` 从 1 到 3：
+主干道路和不少于 10,000 平方米的水面为 1；普通道路、2,500 平方米以上的其他
+水面、10,000 平方米以上绿地及 5,000 平方米以上场地、地表面和校外建筑为 2；
+其余符合条件的地方道路和小面为 3。字号、显隐和碰撞策略不写入作者层。
 
 `place_anchors` 仅列已具备楼内平面位置的楼层地点：`id` 为地点 ID，`floor` 为地图楼层 ID，`position_m` 为同一校园米制坐标系下的 POI 平面位置和模型层底标高。可选 `floor_sector` 表示楼层内的方位。它们适合作楼层定位、店名标记，不是商铺门槛、门脸朝向或客流入口；缺少店面观测时不生成实体门脸。 校门、站点、停车场及有明确场地关系的地标挂到校区或已有具名室外面，地点坐标和原路网接入保持独立；这些室外父级不生成楼层锚点。若明确的地址有楼有层、旧地点坐标却落在楼外，`position_scope: "address"` 只挂楼层，不移动坐标、不生成三维锚点。只核实到苑区的室内商户可挂具名苑区标记（`position_scope: "precinct"`）；它不是单栋宿舍、分区边界或室内入口。
 
@@ -190,69 +191,26 @@ build/twin/
 
 对普通立面的房间夜窗，从玻璃向内作中心和两侧三条短射线；先确定首个连续楼板，再在边缘配准容差内查同层房间。中心至少与一侧一致，遇到楼板断缝、竖向核心或跨房窗则留空。外观开间容许近似，按房间发光是模型关联，不是窗位实测。整窗不能唯一归属时，仅沿已有竖梃和教室门的两片独立玻璃分别核验；每片中心及两侧三条射线须一致，否则该片不亮。只改变块内玻璃的房间标记和分片，不新增洞口或改变着色器、首屏、调色板。
 
-每个段描述符的 `offset` 是在 `twin.pack` 中从零起算的压缩字节偏移，`length` 是压缩字节数，`raw_length` 是解压后完整 NJTS 节的精确字节数。每段的压缩长度为 2 字节至 32 MiB，解压长度为 32 字节至 32 MiB。段按 eager、palette、块的顺序连续存放，覆盖整包而无间隙。
-
-先取 `manifest.json`，再按 `Range: bytes=<offset>-<offset+length-1>` 从 `twin.pack` 取**单段**压缩数据：先取 `eager` 画第一帧，然后取 `palette` 和进入视野的块。Range 服务返回 `206 Partial Content` 和匹配的 `Content-Range`；`twin.pack` 禁止加 HTTP `Content-Encoding`，确保线上偏移与包一致。不可把多个区间拼成多段 Range；清单自身可独立使用 HTTP 压缩。
-
-### twin.pack
-
-`eager`、`palette` 和每个块各自是一个完整的 raw DEFLATE 流（32 KiB 窗口，无共享字典、无 zlib/gzip 封装）；编译器用固定的 zlib 级别 9 和默认策略。只生成这一种格式，不提供单独首屏文件或未压缩包。解码器必须读到流结尾，不得接受未读尾字节、拼接流或与 `raw_length` 不符的结果。解压后，各段采用相同的 NJTS 二进制布局，网格索引及调色板编号不变；所有字段为小端序：
-
-```
-SectionHeader（32 字节）
-  char[4] magic = "NJTS"
-  u32 mesh_count, instance_count, vertex_count, index_count
-  u32 reserved[3]
-Mesh[mesh_count]（24 字节）
-  u32 first_vertex, vertex_count, first_index, index_count
-  f32 scale               顶点量化步长（米）
-  u16 material            materials 下标
-  u16 flags               bit0 = 调色板网格
-Vertex[vertex_count]（16 字节）
-  i16 x, y, z             乘 scale 得网格局部米制坐标
-  i8  nx, ny, nz          法线
-  u8  ao                  烘焙环境光遮蔽，255 = 无遮蔽
-  i16 u, v                物体空间花纹坐标，单位 1/64 米
-  u16 reserved
-u32 Index[index_count]    相对本网格 first_vertex
-Instance[instance_count]（32 字节）
-  f32 x, y, z             校园坐标
-  i16 qx, qy, qz, qw      四元数，snorm16
-  u16 mesh                全局网格号：0..P-1 在 palette 段（P = palette.count），P 以上为本节自己的网格（P + 本节下标）；eager 和块同一规则
-  u16 building            buildings 下标，0xFFFF = 无
-  u16 room                rooms 下标，0xFFFF = 无
-  u16 flags               bit0 = 粗模
-  u32 reserved
-```
-
-- **eager 段：** 第一帧画的全部东西，且只有这些：全校地面、全部楼的粗模体量（实例 `flags` bit0）。
-- **palette 段：** 全部调色板网格（网格 `flags` bit0），没有实例；只有画精细块时才需要，所以不进第一帧。
-- **块：** 128 米网格；一个块装着中心落在其中的楼的精细几何（墙体是本节网格，窗等构件是调色板实例）和树、字标、自行车等就地实例。
-- **替换规则：** 一栋楼所在的块加载完，渲染器隐藏这栋楼的粗模实例。
-- **周边建筑：** 实例标记 bit1 区分校外楼体与窗，二者均无校园楼栋／房间下标。实例 Z 为该楼的地面基准；窗台高度在网格局部 Z。路、桥、植被和场景点缀不设此位；同版本的普通渲染可忽略此位。
-- **一个构件多种材质时**，拆成同一变换的几个实例，每个实例引用一块单材质网格。
-
 ### 编译与预览
 
-在仓库根目录执行：
+在 njupt-map 根目录：
 
 ```sh
+uv sync --locked
 uv run python -m src.twin --out build/twin
 uv run python -m unittest discover -s tests -p test_twin.py -v
 blender -b -t 4 --python-exit-code 1 -P src/twin/blender_preview.py -- \
   --dir build/twin --building 仙林/教3 --out build/twin/jiao3.png
 ```
 
-Blender 直接读取编译包；加 `--eager-only` 可检查首屏粗模。
+预览仅解码编译包，不读取作者层；用 `--eager-only` 检查首屏。
 
-## 七、渲染器契约
+## 七、渲染器
 
-渲染器只读 `build/twin/`，输入是相机、时刻 t 和房间亮灯表（`rooms` 下标的集合），输出画面。对照实验期间每个渲染器原型都必须提供：
-
-- **效果：** 物理真实着色加上第五节的程序化花纹；按 t 计算太阳方位（北纬 32.11°，东经 118.93°，北京时间）；级联阴影；顶点环境光遮蔽加屏幕空间环境光遮蔽；天空；水面动画；色调映射；夜间窗户发光加泛光；抗锯齿。
-- **交互：** 地图式相机（平移、旋转、俯仰、缩放），点选返回 `buildings` 里的 id。
-- **无头出图：** `render --camera <相机文件> --time <ISO 时刻> --out <png>`。相机文件格式见 `bindings/cameras/`：`position`（校园坐标）、`quaternion`、`fov_v_deg`、`width`、`height`。
-- **测量：** 固定相机路径跑 30 秒，输出 JSON：首帧耗时、下载字节、平均帧时间、P95 帧时间、绘制调用数。
+渲染器在 [twinview](https://github.com/hicancan/twinview)，只消费编译后的
+产物和运行时相机、太阳时间、房间状态。原生和网页不读取南邮仓库内的参考图像。
+无头渲染和基准输出以 [包格式](https://github.com/hicancan/twinview/blob/main/format/README.md#renderer-boundary)
+及渲染器自己的文档为准。
 
 ## 八、对照实验（英雄片区）
 
