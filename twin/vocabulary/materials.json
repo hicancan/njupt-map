@@ -6,6 +6,7 @@
   "glass-blue":     { "base_color": "#3F5E78", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
   "granite-grey":   { "base_color": "#8A8986", "roughness": 0.6,  "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.12 }, "emission": null },
   "grass":          { "base_color": "#5E7F3E", "roughness": 0.95, "metallic": 0,   "pattern": { "kind": "grass", "variation": 0.15 }, "emission": null },
+  "paint-navy":     { "base_color": "#34404B", "roughness": 0.72, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
   "paint-grey":     { "base_color": "#A9ABAD", "roughness": 0.7,  "metallic": 0,   "pattern": { "kind": "plain" }, "emission": null },
   "paving-grey":    { "base_color": "#B8B3AA", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "paving", "size_m": [0.6, 0.6], "joint_m": 0.008, "joint_color": "#8F8A82", "variation": 0.06 }, "emission": null },
   "roof-terracotta": { "base_color": "#AD6450", "roughness": 0.78, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
