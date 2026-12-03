@@ -1,0 +1,39 @@
+{
+  "unit": "physical lines, comments and blanks included",
+  "runtime": {
+    "android/src/edu/njupt/twin/filament/CampusScene.java": 165,
+    "android/src/edu/njupt/twin/filament/CampusViewer.java": 55,
+    "android/src/edu/njupt/twin/filament/Daylight.java": 52,
+    "android/src/edu/njupt/twin/filament/Orbit.java": 49,
+    "android/src/edu/njupt/twin/filament/Packed.java": 119,
+    "materials/surface.mat": 84,
+    "native/lighting.hpp": 37,
+    "native/pack.hpp": 94,
+    "native/render.cpp": 224,
+    "web/index.html": 3,
+    "web/lighting.mjs": 30,
+    "web/pack.mjs": 89,
+    "web/viewer.mjs": 131
+  },
+  "runtime_total": 1132,
+  "harness_tests_tools": {
+    "CMakeLists.txt": 24,
+    "android/smoke.ps1": 66,
+    "android/test-pack.ps1": 10,
+    "android/tests/PackedCheck.java": 31,
+    "benchmarks/round2/capture.py": 22,
+    "benchmarks/round2/verify.py": 36,
+    "native/counter.cpp": 60,
+    "tests/browser-round2.py": 35,
+    "tests/browser.py": 17,
+    "tests/pack.test.mjs": 42,
+    "tools/android.ps1": 68,
+    "tools/lines.py": 12,
+    "tools/probe.mjs": 14,
+    "tools/serve.py": 31,
+    "tools/size.py": 7,
+    "tools/stage.py": 36,
+    "tools/win-bench.ps1": 24
+  },
+  "support_total": 535
+}

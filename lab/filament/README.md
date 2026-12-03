@@ -72,7 +72,7 @@ The camera matrices, model hash, selected window IDs, dimensions and clocks are 
 
 This is an unpaced native offscreen render on the real Windows GPU, not a display refresh rate or an Android score. The orbit starts at (−40, −705, 113), looks at (−40, −545, 8), radius 160 m, vertical field of view 50°, June 21 at 10:00 Beijing. Draws are intercepted with the private Vulkan layer, not estimated from scene object counts. Manifest bytes (24,518) are separate from pack bytes.
 
-The production web files, including the official engine and the web shader, total **4,897,060 bytes raw / 1,950,516 bytes gzip**, excluding campus data. Each resource is compressed separately, at level 9. `python tools/size.py` recomputes the distribution payload; `python tools/lines.py` counts physical first-party renderer lines (including comments/blank lines), with the test/build tools separate. Source files, metrics and exclusions are enumerated under `benchmarks/round2/`.
+The production web files, including the official engine and the web shader, total **4,897,060 bytes raw / 1,950,516 bytes gzip**, excluding campus data. Each resource is compressed separately, at level 9. `python tools/size.py` recomputes the distribution payload; `python tools/lines.py` counts physical first-party renderer lines (including comments/blank lines), with the test/build tools separate. This revision contains **1,132 hand-written renderer lines** (including 440 Android runtime lines) and **535 separate tooling/test lines**. Source files, metrics and exclusions are enumerated under `benchmarks/round2/`.
 
 ### Browser checks
 
@@ -86,3 +86,5 @@ python tests/browser-round2.py --chrome PATH/TO/chromium --url http://127.0.0.1:
 ### Android native
 
 The round-two Android client uses the official Filament Android JNI runtime on a native Surface rather than embedding a browser. Android-specific installation/build details and the separate on-device or emulator evidence live in `android/`. The historical first-round WebView package is not evidence for the native route.
+
+The signed APK is 9,474,929 bytes (SHA-256 `11c6212f3cd87e1b2ebb2e8bb14839c09c36582e59a8c30d67b9b0665bc51577`). On the API-36 x86_64 emulator, native Vulkan/SwiftShader rendered the teaching courtyards, roof equipment and trees. The rendered-area check returned 2,432/2,432 non-black samples across 44 colour levels. The real ARM64 handset was not used; the ARM64 native library and APK signature were verified. An initial emulator GLES run showed a black surface and is not counted as a successful rendering backend.
