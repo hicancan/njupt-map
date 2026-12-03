@@ -12794,6 +12794,636 @@
         "status": "public",
         "reason": "Provided by the club lead (repository owner)"
       }
+    },
+    "bilibili-BV13eh86nENv": {
+      "id": "bilibili-BV13eh86nENv",
+      "local_path": "observations/videos/bilibili/twin/BV13eh86nENv.mp4",
+      "kind": "videos",
+      "bytes": 30868389,
+      "sha256": "3a780907d7acb09694c73fa2f8e70672bfadec63ecc4f950a018a09182a84a18",
+      "photo_taken_at": null,
+      "published_at": "2026-09-23T21:03:07+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.635930+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学老西门“心门口”，有人还记得这里吗？",
+      "url": "https://www.bilibili.com/video/BV13eh86nENv",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV13eh86nENv"
+      },
+      "creator": {
+        "name": "西岸的拍摄日记"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 50.233313,
+        "width": 1080,
+        "height": 1920,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1Nq3p6qEu3": {
+      "id": "bilibili-BV1Nq3p6qEu3",
+      "local_path": "observations/videos/bilibili/twin/BV1Nq3p6qEu3.mp4",
+      "kind": "videos",
+      "bytes": 1404246,
+      "sha256": "b927b4c77dd81eae8555def25b1ba9a36e1a3cc74860bec98fe60ec4c1746003",
+      "photo_taken_at": null,
+      "published_at": "2026-07-31T09:00:00+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.637600+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "从夯到拉锐评南邮仙林校区宿舍，你住哪一档？",
+      "url": "https://www.bilibili.com/video/BV1Nq3p6qEu3",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1Nq3p6qEu3"
+      },
+      "creator": {
+        "name": "南邮乔巴学长"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 53.2,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1pmbV6SEM4": {
+      "id": "bilibili-BV1pmbV6SEM4",
+      "local_path": "observations/videos/bilibili/twin/BV1pmbV6SEM4.mp4",
+      "kind": "videos",
+      "bytes": 24350200,
+      "sha256": "3098f619e28411fa5e064bb198945ddacf4c65f83211f364d32e054bc54c4e91",
+      "photo_taken_at": null,
+      "published_at": "2026-09-09T09:00:00+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.639307+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南邮仙林校区研一新生开开心心去学校报到，结果一进宿舍天塌了",
+      "url": "https://www.bilibili.com/video/BV1pmbV6SEM4",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1pmbV6SEM4"
+      },
+      "creator": {
+        "name": "南邮乔巴学长"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 99.3,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1BirrYREvF": {
+      "id": "bilibili-BV1BirrYREvF",
+      "local_path": "observations/videos/bilibili/twin/BV1BirrYREvF.mp4",
+      "kind": "videos",
+      "bytes": 27475293,
+      "sha256": "0b8619a66fc5d2721b70af3f752d00cbdf7d4ccaa919afb6577843ec2883a096",
+      "photo_taken_at": null,
+      "published_at": "2025-01-09T18:20:00+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.640928+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学最壕宿舍，独卫+双人间这个配置你心动吗？",
+      "url": "https://www.bilibili.com/video/BV1BirrYREvF",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1BirrYREvF"
+      },
+      "creator": {
+        "name": "南邮乔巴学长"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 94.056,
+        "width": 1080,
+        "height": 1920,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV15L411G7Gv": {
+      "id": "bilibili-BV15L411G7Gv",
+      "local_path": "observations/videos/bilibili/twin/BV15L411G7Gv.mp4",
+      "kind": "videos",
+      "bytes": 21238633,
+      "sha256": "278cee71194d59a0a34316fe4400c01ebda56f2c2070d44ecda7764a9d03af76",
+      "photo_taken_at": null,
+      "published_at": "2021-10-16T16:41:50+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.642493+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南邮宿舍盲盒之桃苑",
+      "url": "https://www.bilibili.com/video/BV15L411G7Gv",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV15L411G7Gv"
+      },
+      "creator": {
+        "name": "宫古芳香烃1266"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 97.03,
+        "width": 720,
+        "height": 1280,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1AbeueyE2d": {
+      "id": "bilibili-BV1AbeueyE2d",
+      "local_path": "observations/videos/bilibili/twin/BV1AbeueyE2d.mp4",
+      "kind": "videos",
+      "bytes": 12979311,
+      "sha256": "85d3f069c3d5f89bbaaf5540e2e1f33822b954de5d18e410b26b251f4bdcb0e8",
+      "photo_taken_at": null,
+      "published_at": "2024-08-16T11:52:29+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.644198+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学樱苑宿舍",
+      "url": "https://www.bilibili.com/video/BV1AbeueyE2d",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1AbeueyE2d"
+      },
+      "creator": {
+        "name": "睡不醒爱做梦"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 43.566,
+        "width": 1080,
+        "height": 1920,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1CrK26pETW": {
+      "id": "bilibili-BV1CrK26pETW",
+      "local_path": "observations/videos/bilibili/twin/BV1CrK26pETW.mp4",
+      "kind": "videos",
+      "bytes": 7900595,
+      "sha256": "d85ef959fd34082a3c0f6b40a8cebb3a66e961465c33ad14d6d305c07ffcefba",
+      "photo_taken_at": null,
+      "published_at": "2026-07-20T09:57:28+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.645825+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "舌尖上的南邮：一场“从夯到拉”的寻味之旅",
+      "url": "https://www.bilibili.com/video/BV1CrK26pETW",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1CrK26pETW"
+      },
+      "creator": {
+        "name": "南邮乔巴学长"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 175.466625,
+        "width": 1080,
+        "height": 1920,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1NX4y1i7Xt": {
+      "id": "bilibili-BV1NX4y1i7Xt",
+      "local_path": "observations/videos/bilibili/twin/BV1NX4y1i7Xt.mp4",
+      "kind": "videos",
+      "bytes": 48714754,
+      "sha256": "c16606f020848b59a6f0683898d548fd948d1a712d46c5893ec9e8c18b8a765f",
+      "photo_taken_at": null,
+      "published_at": "2023-07-01T13:13:52+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.647648+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学仙林校区食堂究竟怎么样？快来一起看看吧！",
+      "url": "https://www.bilibili.com/video/BV1NX4y1i7Xt",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1NX4y1i7Xt"
+      },
+      "creator": {
+        "name": "转转转昂"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 222.289,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1MpNBzSERZ": {
+      "id": "bilibili-BV1MpNBzSERZ",
+      "local_path": "observations/videos/bilibili/twin/BV1MpNBzSERZ.mp4",
+      "kind": "videos",
+      "bytes": 68162523,
+      "sha256": "cfd3d169792194abde8b2211bb4cb5e8f9f4acb9595bc0d0e872e78b873e1e5a",
+      "photo_taken_at": null,
+      "published_at": "2025-06-17T18:51:03+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.649408+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南邮2025年招生微电影《定义未来》正式发布！在南邮，将个人理想汇入国家战略洪流，定义未来更定义时代！",
+      "url": "https://www.bilibili.com/video/BV1MpNBzSERZ",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1MpNBzSERZ"
+      },
+      "creator": {
+        "name": "南京邮电大学"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 368.76,
+        "width": 1920,
+        "height": 1080,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1whiuBDE8C": {
+      "id": "bilibili-BV1whiuBDE8C",
+      "local_path": "observations/videos/bilibili/twin/BV1whiuBDE8C.mp4",
+      "kind": "videos",
+      "bytes": 25997833,
+      "sha256": "189ee57dfed7a75d551f91cc1295340972ececa4a8ceb2d23db56003d8a68a00",
+      "photo_taken_at": null,
+      "published_at": "2025-12-31T22:55:33+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.651368+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "【晚安南邮】2025最后的夜晚 | 心怀希望，走向明天",
+      "url": "https://www.bilibili.com/video/BV1whiuBDE8C",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1whiuBDE8C"
+      },
+      "creator": {
+        "name": "南京邮电大学"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 181.714,
+        "width": 1920,
+        "height": 1080,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV15M411d7go": {
+      "id": "bilibili-BV15M411d7go",
+      "local_path": "observations/videos/bilibili/twin/BV15M411d7go.mp4",
+      "kind": "videos",
+      "bytes": 247578703,
+      "sha256": "e92c115a89fcdfe98c137f2a2698078429bf9323ca14ed1fe9b1eb885df01e1c",
+      "photo_taken_at": null,
+      "published_at": "2023-12-08T19:10:00+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.652723+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "详拍大学校园·第124集：南京邮电大学",
+      "url": "https://www.bilibili.com/video/BV15M411d7go",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV15M411d7go"
+      },
+      "creator": {
+        "name": "杨荣清202312"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 827.612,
+        "width": 1920,
+        "height": 1080,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1E24y1j7b7": {
+      "id": "bilibili-BV1E24y1j7b7",
+      "local_path": "observations/videos/bilibili/twin/BV1E24y1j7b7.mp4",
+      "kind": "videos",
+      "bytes": 114620058,
+      "sha256": "f60f01f8e4c9db8b45780188b74855f457bd0966831311f2e1e6bb6ad3a32f38",
+      "photo_taken_at": null,
+      "published_at": "2023-04-02T16:54:07+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.654241+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学考研-学长带你逛校园之仙林校区（二）",
+      "url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1E24y1j7b7"
+      },
+      "creator": {
+        "name": "南邮布丁学姐"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 349.412,
+        "width": 1920,
+        "height": 1080,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1614y1d7S9": {
+      "id": "bilibili-BV1614y1d7S9",
+      "local_path": "observations/videos/bilibili/twin/BV1614y1d7S9.mp4",
+      "kind": "videos",
+      "bytes": 56337428,
+      "sha256": "be60de3b3bc242aca487b382bea034bd4952206360092eb33d89eb0a15600e2e",
+      "photo_taken_at": null,
+      "published_at": "2023-07-02T12:27:37+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.655691+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学仙林校区第三食堂究竟咋样？快来一起看看吧！",
+      "url": "https://www.bilibili.com/video/BV1614y1d7S9",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1614y1d7S9"
+      },
+      "creator": {
+        "name": "转转转昂"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 171.512,
+        "width": 1920,
+        "height": 1080,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
+    },
+    "bilibili-BV1y94y1S7EK": {
+      "id": "bilibili-BV1y94y1S7EK",
+      "local_path": "observations/videos/bilibili/twin/BV1y94y1S7EK.mp4",
+      "kind": "videos",
+      "bytes": 17704433,
+      "sha256": "ed3383b541dd68fbb98cbe06454dc823edc28506fa2663496672e410808b2dff",
+      "photo_taken_at": null,
+      "published_at": "2022-07-23T22:21:39+08:00",
+      "retrieved_at": "2026-12-03T13:24:29.657241+00:00",
+      "status": "available",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Owner-supplied observation file; redistribution permission was not established. Derived frames remain local."
+      },
+      "source_name": "南京邮电大学仙林校区豪华宿舍",
+      "url": "https://www.bilibili.com/video/BV1y94y1S7EK",
+      "platform": "bilibili",
+      "platform_identifiers": {
+        "bvid": "BV1y94y1S7EK"
+      },
+      "creator": {
+        "name": "那树PIKACHU"
+      },
+      "metadata_verification": {
+        "status": "local_inventory_verified",
+        "method": "Matched supplied sources.json BVID to local filename and verified file dimensions, duration and SHA-256; no remote media or filming-date inference."
+      },
+      "capture_time": {
+        "status": "unknown",
+        "value": null,
+        "reason": "The provided publication date does not establish capture time."
+      },
+      "campus_scope": [
+        "xianlin"
+      ],
+      "technical": {
+        "duration_seconds": 53.109,
+        "width": 1920,
+        "height": 1080,
+        "codec": "h264"
+      },
+      "selection_status": "pending_timeline_review",
+      "current_input_status": "candidate_requires_component_verification"
     }
   }
 }
