@@ -1,0 +1,163 @@
+{
+  "corridors": {
+    "derivation": "楼板扣除已作者化的房间及核心筒；几何三角剖分的内侧中轴近似，不从房间地址或绘制颜色推造走廊。",
+    "runtime_scope": "未接入校道路网的组件只留在编译审计，不进入运行时坐标吸附。"
+  },
+  "coverage_limits": {
+    "Z7": "楼层、门牌或楼栋投影不等于实地走廊。缺作者化实体楼板、房间和连通核心筒，未发布室内图。",
+    "仙林/图书馆": {
+      "floors_modeled": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "overlapping_room_geometry": [
+        "仙林/图书馆-303",
+        "仙林/图书馆-304"
+      ],
+      "reason": "首层无作者化楼板和走廊；现有入口至二层的模型高差 3.58–3.77 m。没有证据支持直接接入二层，保留室外入口；二至五层只做内部几何审计。",
+      "rooms_modeled": 83,
+      "rooms_routable": 0
+    },
+    "教2未发布室内目标": {
+      "仙林/教2-100": "未找到可接入中轴的共享房间边；保留室外入口。",
+      "仙林/教2-210": "位置轮廓与二层电梯核心筒重合；保留室外入口。",
+      "仙林/教2-310": "位置轮廓与三层电梯核心筒重合；保留室外入口。",
+      "仙林/教2-411": "位置轮廓几乎全部与四层电梯核心筒重合；保留室外入口。"
+    }
+  },
+  "door_evidence": {
+    "applies_to": "network.json 中的全部 room_targets，除本记录明确列出的已审核门点。",
+    "author_layer": "map/layers/room_doors.geojson",
+    "basis": "现有审核线稿含房间标签和示意轮廓，没有独立配准、可落实到作者坐标的门槛点。对当前每个可达房间仅保留一个共享墙走廊候选，不把每段墙计作门；有经审核门点时优先并允许多门。",
+    "default_confidence": "inferred",
+    "provided_points": []
+  },
+  "floors": {
+    "仙林/图书馆": {
+      "geometry_provenance": "四张官方楼层示意图；配准为近似。",
+      "rooms_routable": 0,
+      "sources": [
+        "library-official-floor-02",
+        "library-official-floor-03",
+        "library-official-floor-04",
+        "library-official-floor-05"
+      ]
+    },
+    "仙林/教1": {
+      "geometry_provenance": "projects/blender/design/interiors.json",
+      "rooms_routable": 64,
+      "sources": [
+        "plan-xianlin-jiao-1-floor-01-evacuation-plan",
+        "plan-xianlin-jiao-1-floor-02-evacuation-plan",
+        "plan-xianlin-jiao-1-floor-03-evacuation-plan",
+        "plan-xianlin-jiao-1-floor-04-evacuation-plan",
+        "plan-xianlin-jiao-1-floor-05-evacuation-plan"
+      ]
+    },
+    "仙林/教2": {
+      "geometry_provenance": "projects/blender/design/interiors.json",
+      "rooms_routable": 166,
+      "sources": [
+        "plan-xianlin-jiao-2-floor-01-evacuation-plan",
+        "plan-xianlin-jiao-2-floor-02-evacuation-plan",
+        "plan-xianlin-jiao-2-floor-03-evacuation-plan",
+        "plan-xianlin-jiao-2-floor-04-evacuation-plan",
+        "plan-xianlin-jiao-2-floor-05-evacuation-plan",
+        "plan-xianlin-jiao-2-floor-06-evacuation-plan"
+      ]
+    },
+    "仙林/教3": {
+      "geometry_provenance": "projects/blender/design/interiors.json",
+      "rooms_routable": 167,
+      "sources": [
+        "plan-xianlin-jiao-3-floor-01-evacuation-plan",
+        "plan-xianlin-jiao-3-floor-02-evacuation-plan",
+        "plan-xianlin-jiao-3-floor-03-evacuation-plan",
+        "plan-xianlin-jiao-3-floor-04-evacuation-plan",
+        "plan-xianlin-jiao-3-floor-05-evacuation-plan",
+        "plan-xianlin-jiao-3-floor-06-evacuation-plan"
+      ]
+    },
+    "仙林/教4": {
+      "geometry_provenance": "projects/blender/design/interiors.json",
+      "rooms_routable": 145,
+      "sources": [
+        "plan-xianlin-jiao-4-floor-01-evacuation-plan",
+        "plan-xianlin-jiao-4-floor-02-evacuation-plan",
+        "plan-xianlin-jiao-4-floor-03-evacuation-plan",
+        "plan-xianlin-jiao-4-floor-04-evacuation-plan",
+        "plan-xianlin-jiao-4-floor-05-evacuation-plan",
+        "plan-xianlin-jiao-4-floor-06-evacuation-plan"
+      ]
+    }
+  },
+  "limit": "楼层示意图配准及地形模型支持一般室内路线推定，不是实测门槛、无障碍认定或消防疏散指引。",
+  "schema": "indoor-routing-review/1",
+  "status": "schematic",
+  "thresholds": {
+    "evaluation": "现有入口与室外作者路点必须贴近首层楼板边，采用同一地形相对高差；模型判断不保证实地可使用，不为其余入口补画台阶或坡道。",
+    "max_grade_gap_m": 0.3,
+    "modeled_joins": [
+      {
+        "grade_gap_m": 0.289513,
+        "id": "仙林/教1/entrance/03",
+        "road_grade_gap_m": 0.289513
+      },
+      {
+        "grade_gap_m": 0.144404,
+        "id": "仙林/教2/entrance/04",
+        "road_grade_gap_m": 0.144404
+      },
+      {
+        "grade_gap_m": 0.00843,
+        "id": "仙林/教3/entrance/01",
+        "road_grade_gap_m": 0.00843
+      },
+      {
+        "grade_gap_m": 0.164443,
+        "id": "仙林/教3/entrance/02",
+        "road_grade_gap_m": 0.164443
+      },
+      {
+        "grade_gap_m": 0.207957,
+        "id": "仙林/教3/entrance/06",
+        "road_grade_gap_m": 0.207957
+      },
+      {
+        "grade_gap_m": 0.243159,
+        "id": "仙林/教4/entrance/02",
+        "road_grade_gap_m": 0.243159
+      }
+    ]
+  },
+  "validation_snapshot": {
+    "edges": 23734,
+    "format": "wayfind-graph/2",
+    "grade_report_sha256": "c7b10c17ae566ac09e7eaf7d3e862ec8ddf8316c6db95bfd0ee4f3491b6d053f",
+    "grade_snapshot": "2,530 条高德样本报告逐字节未变；原有 31 个步行和 6 个骑行样本超过 1.3，未新增长或修复这些偏差。",
+    "nodes": 21818,
+    "outdoor_baseline_commit": "1c1d30d2c9c3c7b183792539946fa48e4c815866",
+    "outdoor_counts": {
+      "edges": 5556,
+      "nodes": 4426
+    },
+    "outdoor_sha256": "fd82bad073f9357ecb3f80f34096d38ff8bdc4b6c5be625c23113f216917e3bd",
+    "room_scope": "所有发布房间的候选门点均在同一个可达步行分量，跨层只能走楼梯或电梯；电梯直接连接同一已匹配核心的可用层站。",
+    "room_targets": 542,
+    "vertical_edges": {
+      "lift": 55,
+      "stairs": 142
+    }
+  },
+  "vertical_datum": {
+    "grade": "map/layers/terrain.geojson + map/terrain-grade.json",
+    "horizontal": "EPSG:32650",
+    "method": "与孪生共用最低地面座高和既有逐层高度；未重新测距，亦未改动地基或水面。",
+    "reference": "campus-centroid-ground",
+    "storeys": "map/layers/buildings.geojson storey_heights_m",
+    "subtract_m": 33.5,
+    "vertical": "EPSG:3855"
+  }
+}

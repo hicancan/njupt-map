@@ -166,6 +166,7 @@ class CampusTests(unittest.TestCase):
         clean = self.root / 'clean'
         for path in ('src', 'map/layers', 'twin/vocabulary', 'twin/buildings', 'twin/landscape'):
             shutil.copytree(ROOT / path, clean / path, ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copy2(ROOT / 'map/terrain-grade.json', clean / 'map/terrain-grade.json')
         self.assertFalse((clean / 'observations').exists())
         self.assertFalse((clean / 'bindings').exists())
         dest = clean / 'out'
