@@ -53,6 +53,8 @@ def derive_floors(buildings):
         bid = p['id']
         above, below = _count(p['levels'], minimum=1), _count(p.get('basement_levels', 0))
         if 'storey_heights_m' in p:
+            if p['storey_heights_m'] is None:
+                raise ValueError('storey_heights_m cannot be null')
             storey_layout(above, p['height_m'], authored=p['storey_heights_m'])
         outline = p.get('storey_outline')
         if outline not in (None, 'footprint'):

@@ -8,9 +8,10 @@ are WGS84, rounded to seven decimals; features and object keys are sorted by
 ```text
 map/
 ├─ campus.qgs
+├─ terrain-grade.json
 └─ layers/
    ├─ campuses.geojson buildings.geojson rooms.geojson
-   ├─ floor_plates.geojson cores.geojson
+   ├─ floor_plates.geojson cores.geojson room_doors.geojson terrain.geojson
    ├─ places.geojson entrances.geojson ways.geojson
    └─ greens.geojson waters.geojson sports.geojson surfaces.geojson
       context_buildings.geojson landscape_exclusions.geojson
@@ -55,7 +56,7 @@ uv run python src/map/format_geojson.py --check
 uv run python src/map/build_authored.py
 ```
 
-The build reads only `map/layers/` and emits `build/space/仙林/entities.json`,
+The build reads authored layers and grade settings under `map/` and emits `build/space/仙林/entities.json`,
 `network.json`, `indoor.json`, `basemap.pmtiles`,
 `basemap-preview.png`, `basemap.geojson` and `checks.json`. The PMTiles archive
 is a deterministic vector-tile rendering of authored campus/context geometry;
@@ -67,17 +68,35 @@ attributes of the authored layers. The high德 route gate is optional evidence:
 when `observations/providers/amap/仙林/routes.jsonl` exists its report is written
 to `bindings/route-gates.json`; it never changes the map.
 
-Rooms, floor plates and cores (stairs, lifts, toilets) are authored from the 23
-teaching-building evacuation plans and the four official library plans. A floor
-plate's `parent` is its derived floor. Unlisted rooms are not invented here; downstream campus facts releases may add null-geometry room
-nodes when a real teaching source lists them.
+Rooms, floor plates and cores (stairs, lifts, toilets) were authored from 23
+teaching-building plans and four official library floor diagrams. A plate's
+`parent` is its derived floor. An optional surveyed or reviewed room-door point
+uses its room as `parent` and an ID of the form `<room>/door/01`. Multiple
+documented thresholds are allowed. Where none is authored, Wayfind may infer
+a threshold along a room's shared edge with walkable space. Unlisted rooms and
+room locations are not invented from a room number or floor address.
 
-An entity's `id` identifies the requested place; its `routing.id` identifies
-the road-network target. Rooms, floors and places inside a building keep their
-own geometry and parent chain, but route to that building's entrances. They do
-not have duplicate entries in `network.targets`: the current road network does
-not claim to measure travel between indoor rooms. Clients retain the requested
-room and floor for indoor positioning and distinguish them from road arrival.
+`network.json` uses `wayfind-graph/2`: exterior level 0, actual modeled
+storeys above or below ground, and elevations in the twin's local vertical
+datum. Room and core footprints are subtracted from an existing plate before
+the shared Wayfind builder derives an interior path. The outdoor graph is
+retained byte-for-byte in its original representation before v2 adds elevation
+and edge kind. The provider route gate still checks only this outdoor view.
+Indoor checks verify containment, continuity to the campus graph, and that
+floor transitions use stairs or lifts, except an at-grade building threshold
+between outdoors and indoors. An entrance defaults to the first storey; an
+explicit authored `level` can identify a different at-grade storey. Buildings
+with no verified plate or no modeled
+connection remain routable only to their outdoor access points.
+
+An entity's `id` is the requested place; `routing.id` is its usable network
+target. Rooms with a connected threshold target their own room. Other rooms,
+floors and places inside a building keep their identity but route only to the
+building's outdoor entrance. The diagram-derived walkable network is schematic,
+not surveyed wayfinding, accessibility certification, or evacuation guidance.
+See [the indoor evidence and exclusions](../bindings/indoor-routing.json).
+For authoring QA, `uv run python -m src.map.build_authored --indoor-audit build/indoor-audit.json`
+writes an optional detailed receipt outside the published space package.
 
 Provider names, branch qualifiers and ids never enter an authored id or name.
 Ways with `kind: crossing` remain in

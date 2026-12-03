@@ -11,6 +11,7 @@ dependencies = [
     "psutil>=7.2.2",
     "mapbox-vector-tile>=2.2.0",
     "pmtiles>=3.8.1",
+    "wayfind-graph-builder==1.0.0",
 ]
 
 [project.optional-dependencies]
@@ -21,3 +22,6 @@ Repository = "https://github.com/hicancan/njupt-map"
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+wayfind-graph-builder = { git = "https://github.com/hicancan/wayfind.git", rev = "b1e7ab9e0dd78470a8c943ef890e8cdac2f2613d", subdirectory = "python" }
