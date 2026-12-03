@@ -9,6 +9,54 @@
       "not_observed": "shop threshold or orientation"
     },
     {
+      "place": "仙林/三食堂库迪咖啡",
+      "claim": "address only",
+      "parent": "仙林/三食堂/2",
+      "check": "The retained address names the third canteen and F2. The point is 2.6 m outside the shell: membership only, no 3-D position.",
+      "poi": "B0K2P5DMAA",
+      "not_observed": "frontage, indoor coordinates or door"
+    },
+    {
+      "place": "仙林/中兴报告厅",
+      "claim": "floor",
+      "parent": "仙林/计算机学院、软件学院、网络空间安全学院/1",
+      "check": "The university event notice explicitly identifies the hall on the ground floor of the computing building; point in footprint.",
+      "poi": "B0I0FAJTDV",
+      "references": [
+        "https://www.njupt.edu.cn/2026/0527/c72a302753/page.htm"
+      ],
+      "not_observed": "frontage, indoor coordinates or door"
+    },
+    {
+      "place": "仙林/中天科技报告厅",
+      "poi": "B0LA1RAG8H",
+      "claim": "floor",
+      "check": "official NJUPT venue page states the floor; author point lies in the same building",
+      "official_url": "https://scie.njupt.edu.cn/2025/1024/c2889a290562/page.htm",
+      "not_observed": "indoor door or exact frontage"
+    },
+    {
+      "place": "仙林/仙林湾餐厅",
+      "claim": "floor",
+      "parent": "仙林/一食堂/3",
+      "check": "University catering notice identifies the restaurant on F3 in the first canteen; point in footprint.",
+      "references": [
+        "https://hqc.njupt.edu.cn/_t311/2023/0914/c4999a246542/page.htm"
+      ],
+      "not_observed": "frontage, indoor coordinates or door"
+    },
+    {
+      "place": "仙林/信息化建设与管理办公室",
+      "claim": "floor",
+      "parent": "仙林/图书馆/1",
+      "check": "Published service address on library F1. The marker identifies the service floor, not the suite or every office.",
+      "poi": "B0FFG0S26X",
+      "references": [
+        "https://xxb.njupt.edu.cn/5249/list.htm"
+      ],
+      "not_observed": "frontage, indoor coordinates or door"
+    },
+    {
       "place": "仙林/匠心卤",
       "poi": "B0MALS5YSB",
       "claim": "floor",
@@ -23,19 +71,17 @@
       "not_observed": "shop threshold or orientation"
     },
     {
-      "place": "仙林/罗森便利店",
-      "poi": "B0KA67BXU4",
-      "claim": "floor and north floor sector",
-      "check": "address explicitly names building and floor; authored point within that building",
-      "not_observed": "shop threshold or orientation"
-    },
-    {
-      "place": "仙林/中天科技报告厅",
-      "poi": "B0LA1RAG8H",
-      "claim": "floor",
-      "check": "official NJUPT venue page states the floor; author point lies in the same building",
-      "official_url": "https://scie.njupt.edu.cn/2025/1024/c2889a290562/page.htm",
-      "not_observed": "indoor door or exact frontage"
+      "place": "仙林/数字媒体与设计艺术学院",
+      "claim": "address only",
+      "parent": "仙林/文科楼/1",
+      "check": "The college notice explicitly gives its public address as F1 in 文科楼; the directory independently names office 101. The point lies 7.3 m outside, so this is a contact address only, not the location of all college space.",
+      "poi": "B0MDGXTEF4",
+      "references": [
+        "https://cm.njupt.edu.cn/2026/0709/c2417a306347/page.htm",
+        "https://cm.njupt.edu.cn/_upload/article/files/7c/ee/6c74f46744f196b9445d5ea99636/adf55e56-c150-443a-abb1-3169eff47496.pdf",
+        "https://yzb.njupt.edu.cn/7816/list.htm"
+      ],
+      "not_observed": "frontage, indoor coordinates or door"
     },
     {
       "place": "仙林/校史馆",
@@ -46,29 +92,38 @@
       "not_observed": "indoor door or exact frontage"
     },
     {
+      "place": "仙林/罗森便利店",
+      "poi": "B0KA67BXU4",
+      "claim": "floor and north floor sector",
+      "check": "address explicitly names building and floor; authored point within that building",
+      "not_observed": "shop threshold or orientation"
+    },
+    {
       "place": "仙林/通信展览馆",
       "poi": "B0FFI6UPTL",
       "claim": "floor",
       "check": "official NJUPT venue page states the floor; author point lies in the same building",
       "official_url": "https://dag.njupt.edu.cn/1358/list.htm",
       "not_observed": "indoor door or exact frontage"
+    },
+    {
+      "place": "仙林/麦当劳",
+      "claim": "address only",
+      "parent": "仙林/三食堂/2",
+      "check": "University property and tenancy lists both identify the north side of F2. The unshifted point is 4.2 m outside: no 3-D position.",
+      "poi": "B0JBCAL5RM",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm",
+        "https://zcgs.njupt.edu.cn/2026/0703/c16864a305917/page.htm"
+      ],
+      "not_observed": "frontage, indoor coordinates or door"
     }
   ],
   "held": [
     {
-      "place": "仙林/三食堂库迪咖啡",
-      "poi": "B0K2P5DMAA",
-      "reason": "address says third canteen F2; authored point is outside the footprint, so floor binding withheld"
-    },
-    {
       "place": "仙林/未来信息学科交叉中心",
       "poi": "B0FFGO1LT0",
       "reason": "literal provider floor address points to an optoelectronics building while the authored point is in a different named building; floor withheld"
-    },
-    {
-      "place": "仙林/星巴克",
-      "poi": "B0MGTZ6TSR",
-      "reason": "address only names 梅苑 and a unit on floor 1; current point is outside individual building footprints"
     },
     {
       "place": "仙林/会动篮球训练营",
@@ -93,14 +148,38 @@
       "check": "author point within campus on outdoor 校门 location; building not implied"
     },
     {
+      "place": "仙林/兰苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
       "place": "仙林/北区西侧停车场",
       "parent": "仙林",
       "check": "author point within campus on outdoor 停车场 location; building not implied"
     },
     {
+      "place": "仙林/北区运动场",
+      "parent": "仙林",
+      "check": "Sports precinct, not a building. An individual pitch cannot be the parent of the larger field complex.",
+      "references": [
+        "https://ciot.njupt.edu.cn/2023/1031/c10655a248783/page.htm"
+      ]
+    },
+    {
       "place": "仙林/北门",
       "parent": "仙林",
       "check": "author point within campus on outdoor 校门 location; building not implied"
+    },
+    {
+      "place": "仙林/南区运动场",
+      "parent": "仙林",
+      "check": "Sports precinct, not a building. An individual pitch cannot be the parent of the larger field complex.",
+      "references": [
+        "https://www.njupt.edu.cn/2022/1120/c17117a230650/page.htm"
+      ]
     },
     {
       "place": "仙林/南门",
@@ -158,6 +237,20 @@
       "check": "author point within campus on outdoor 公交站 location; building not implied"
     },
     {
+      "place": "仙林/应急避难场所·学海路",
+      "parent": "仙林",
+      "check": "Mapped outdoor site outside building shells. This only places a historical marker in the campus, not operational status, capacity or an evacuation route."
+    },
+    {
+      "place": "仙林/战邮广场",
+      "parent": "仙林/greens/018",
+      "check": "University describes the plaza at the foot of 鼎山; mapped point is within that named landscape, not a building.",
+      "references": [
+        "https://www.sina.cn/news/detail/4924891289616963.html",
+        "https://www.njupt.edu.cn/2024/0229/c17229a255909/page.htm"
+      ]
+    },
+    {
       "place": "仙林/教1西侧停车场",
       "parent": "仙林",
       "check": "author point within campus on outdoor 停车场 location; building not implied"
@@ -208,9 +301,49 @@
       "check": "same named public garden; authored point within its mapped polygon"
     },
     {
+      "place": "仙林/李苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/柳苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/桂苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/桃苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
       "place": "仙林/桃苑22栋停车场",
       "parent": "仙林",
       "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/梅苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
     },
     {
       "place": "仙林/梅苑1栋公交站",
@@ -228,9 +361,70 @@
       "check": "author point within campus on outdoor 公交站 location; building not implied"
     },
     {
+      "place": "仙林/梅苑校内外卖柜",
+      "parent": "仙林/梅苑",
+      "check": "Point for a parcel cabinet outside building shells; campus reports outdoor cabinet sites. Exact cabinet, current operator and opening times are not confirmed. The provider names its precinct; no measured precinct boundary or indoor floor.",
+      "references": [
+        "https://bwc.njupt.edu.cn/_t23/2026/0520/c510a302323/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/梧桐苑",
+      "parent": "仙林",
+      "check": "Named residential precinct; its operator describes multiple residences. Only campus membership is asserted.",
+      "references": [
+        "https://szdwwy.com/news_show.php?id=6597"
+      ]
+    },
+    {
+      "place": "仙林/樱苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/竹苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/美团外卖柜",
+      "parent": "仙林",
+      "check": "Point for a parcel cabinet outside building shells; campus reports outdoor cabinet sites. Exact cabinet, current operator and opening times are not confirmed.",
+      "references": [
+        "https://bwc.njupt.edu.cn/_t23/2026/0520/c510a302323/page.htm"
+      ]
+    },
+    {
+      "place": "仙林/腾飞石",
+      "parent": "仙林",
+      "check": "Outdoor stone marker in campus green space; no named containing subarea asserted."
+    },
+    {
+      "place": "仙林/荷苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
+    },
+    {
       "place": "仙林/荷苑49栋停车场",
       "parent": "仙林",
       "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/菊苑",
+      "parent": "仙林",
+      "check": "Named residence precinct marker, not a room. Matching named member buildings are authored; no surveyed precinct boundary or single block is implied.",
+      "references": [
+        "https://xsc.njupt.edu.cn/2025/0310/c17670a279282/page.htm"
+      ]
     },
     {
       "place": "仙林/行政楼东北停车场",
@@ -248,9 +442,22 @@
       "check": "author point within campus on outdoor 停车场 location; building not implied"
     },
     {
+      "place": "仙林/西围外卖柜",
+      "parent": "仙林/樱苑",
+      "check": "Point for a parcel cabinet outside building shells; campus reports outdoor cabinet sites. Exact cabinet, current operator and opening times are not confirmed. The provider names its precinct; no measured precinct boundary or indoor floor.",
+      "references": [
+        "https://bwc.njupt.edu.cn/_t23/2026/0520/c510a302323/page.htm"
+      ]
+    },
+    {
       "place": "仙林/西门",
       "parent": "仙林",
       "check": "author point within campus on outdoor 校门 location; building not implied"
+    },
+    {
+      "place": "仙林/蹊园",
+      "parent": "仙林/greens/025",
+      "check": "Garden marker within the named garden by teaching block 1; this relation does not establish a separate garden boundary."
     },
     {
       "place": "仙林/通信展览馆停车场",
@@ -258,9 +465,27 @@
       "check": "author point within campus on outdoor 停车场 location; building not implied"
     },
     {
+      "place": "仙林/青年教师公寓",
+      "parent": "仙林",
+      "check": "University property procurement describes a multi-building housing site. Do not use the nearest single block.",
+      "references": [
+        "https://zbb.njupt.edu.cn/zbggfwl/7996.chtml"
+      ]
+    },
+    {
       "place": "仙林/青教公寓公交站",
       "parent": "仙林",
       "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/青教公寓应急避难场所",
+      "parent": "仙林",
+      "check": "Mapped outdoor site outside building shells. This only places a historical marker in the campus, not operational status, capacity or an evacuation route."
+    },
+    {
+      "place": "仙林/青春剧场北侧应急避难场所",
+      "parent": "仙林",
+      "check": "Mapped outdoor site outside building shells. This only places a historical marker in the campus, not operational status, capacity or an evacuation route."
     }
   ],
   "outdoor_service_reference": "https://hqjt.njupt.edu.cn/bcskb/list.htm"

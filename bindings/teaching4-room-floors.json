@@ -1,0 +1,38 @@
+{
+  "schema": "reviewed-room-floor/1",
+  "scope": "The spatial parent is the floor carrying the door on a source-registered evacuation plan. No timetable, external venue number, occupant or source database update.",
+  "reviewed_linework": "projects/blender/design/interiors.json",
+  "plans": [
+    {
+      "floor": 4,
+      "source_id": "plan-xianlin-jiao-4-floor-04-evacuation-plan",
+      "sha256": "26383b9ad0df0c8076d65b56371e78425e9a4c3b70a1eadcaf94dd3e6b0a52be"
+    },
+    {
+      "floor": 5,
+      "source_id": "plan-xianlin-jiao-4-floor-05-evacuation-plan",
+      "sha256": "abae50b75afcd6f4937e7068f3afd22f8700318d502801f653992a3f5b877b02"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "仙林/教4-518",
+      "floor": "仙林/教4/5",
+      "label": "4-518",
+      "reviewed_region": "xianlin-jiao-4-floor-05-label-0543"
+    },
+    {
+      "id": "仙林/教4-519",
+      "floor": "仙林/教4/5",
+      "label": "4-519",
+      "reviewed_region": "xianlin-jiao-4-floor-05-label-0544"
+    },
+    {
+      "id": "仙林/教4-520",
+      "floor": "仙林/教4/5",
+      "label": "4-520",
+      "reviewed_region": "xianlin-jiao-4-floor-05-label-0545"
+    }
+  ],
+  "check": "All three full labels are present in the fifth-floor reviewed OCR linework, not on the fourth-floor sheet. The original two files were hash-verified locally."
+}

@@ -15,7 +15,10 @@
       "Use the first same-floor continuous plate segment",
       "Require a unique central room and agreement from at least one lateral sample",
       "Never skip an intersecting stair, lift, toilet or another room to find a target",
-      "Leave unsupported or straddling panes unlabeled; no synthetic window"
+      "Leave unsupported or straddling panes unlabeled; no synthetic window",
+      "Include the existing vision panel and clerestory in classroom doors, not the surrounding opaque assembly",
+      "If a whole aperture is ambiguous, test only its actual mullion columns or disconnected door panes; left, centre and right must all identify the same first room for each pane",
+      "Split only an existing glass surface; preserve its union, outward winding and shading. Section-local window pieces do not change the eager or palette sections."
     ]
   }
 }

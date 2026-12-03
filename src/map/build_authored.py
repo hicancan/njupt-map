@@ -417,7 +417,8 @@ def main():
         p=f['properties']; category=p.get('category')
         item={'id':feature_id(f),'kind':kind,'name':p.get('name'),'parent':parents.get(feature_id(f),p.get('parent')),
                                   'level':p.get('level'),'title':p.get('title'),'floor_sector':p.get('floor_sector'),
-                                  'outline_hint':p.get('outline_hint'),'category':category,
+                                  'outline_hint':p.get('outline_hint'),'position_scope':p.get('position_scope'),'site_scope':p.get('site_scope'),
+                                  'category':category,
                                   'group':group(category) if category else None,'tier':tier(category) if category else None,'aliases':p.get('aliases'),
                                   'geometry':None if kind=='floor' else f.get('geometry')}
         item['routing']={'type':'target','id':routing_target_id(feature_id(f),routing_entities)}
