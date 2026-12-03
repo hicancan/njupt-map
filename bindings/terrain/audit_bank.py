@@ -11,9 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.ground import level_waters
+from src.twin.ground import mapped_terrain
 from src.twin.pack import COARSE, load_pack, read_packed_section
-from src.twin.terrain import Terrain
 
 
 def audit(pack):
@@ -24,9 +23,9 @@ def audit(pack):
     local = lambda g:_local(g,local_origin)
     layers = load_layers(ROOT)
     area = local(shape(layers['campuses'][0]['geometry'])).buffer(250.)
-    terrain = Terrain.load(ROOT/'map/layers/terrain.geojson',local)
     rules = json.loads((ROOT/'twin/landscape/ground.json').read_bytes())
-    shore,spec = next((w,s) for w,s in level_waters(layers,local,rules,terrain,area) if s)
+    _, waters = mapped_terrain(ROOT/'map',layers,local,area,water_styles=rules['lake_relief'])
+    shore,spec = next((w,s) for w,s in waters if s)
     eps = .02  # More than a 256 m tile's combined integer XY and Z quantization.
     solid = shore.polygon.buffer(-eps)
     rings = shore.polygon.boundary.buffer(eps)

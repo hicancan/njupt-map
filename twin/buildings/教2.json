@@ -1,6 +1,5 @@
 {
   "id": "仙林/教2",
-  "storeys": {"levels_m": [3.8, 3.6, 3.6, 3.6, 3.6, 3.7]},
   "plinth": {"height_m": 0.8, "material": "stone-dark-grey"},
   "wall": "tile-warm-grey",
   "facades": [

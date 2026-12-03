@@ -11,5 +11,11 @@
       "verge_width_m": 2.0,
       "blend_m": 24.0
     }
-  ]
+  ],
+  "lake_relief": {
+    "仙林/waters/001": {
+      "blend_m": 38,
+      "crest_apron_m": 2
+    }
+  }
 }

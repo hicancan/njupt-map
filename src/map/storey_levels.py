@@ -1,5 +1,6 @@
 """Stable floor identity. Below-ground floors need independent evidence and need not have geometry."""
 from copy import deepcopy
+import math
 
 
 def _count(value, *, minimum=0):
@@ -24,12 +25,35 @@ def floor_index(suffix, record):
     return (-n if basement else n) if 1 <= n <= maximum else None
 
 
+def storey_layout(levels, top, *, authored=None, profile=None):
+    """Walking-surface offsets and storey spans in metres above the building seat."""
+    if authored is not None:
+        if (not isinstance(authored, list) or len(authored) != levels or
+                any(type(h) not in (int, float) or not math.isfinite(h) or h <= 0 for h in authored)):
+            raise ValueError('storey_heights_m must contain one positive finite span per storey')
+        heights = authored
+    else:
+        profile = profile or {}
+        if 'levels_m' in profile:
+            heights = profile['levels_m']
+        else:
+            ground = profile.get('ground_m', top / levels)
+            heights = [ground] + [(top - ground) / max(1, levels - 1)] * (levels - 1)
+    result, z = [], 0.
+    for span in heights:
+        result.append((z, span))
+        z += span
+    return result
+
+
 def derive_floors(buildings):
     floors = []
     for f in buildings:
         p = f['properties']
         bid = p['id']
         above, below = _count(p['levels'], minimum=1), _count(p.get('basement_levels', 0))
+        if 'storey_heights_m' in p:
+            storey_layout(above, p['height_m'], authored=p['storey_heights_m'])
         outline = p.get('storey_outline')
         if outline not in (None, 'footprint'):
             raise ValueError(f'{bid}: unknown storey outline {outline!r}')

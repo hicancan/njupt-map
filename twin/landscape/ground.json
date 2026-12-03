@@ -24,7 +24,7 @@
     "access_connector": null
   },
   "lake_relief": {
-    "仙林/waters/001": {"blend_m": 38, "crest_apron_m": 2, "water_material": "water", "wall_material": "shore-masonry"}
+    "仙林/waters/001": {"water_material": "water", "wall_material": "shore-masonry"}
   },
   "landmark_detail": {
     "plaza_anchor": "仙林/南门", "plaza_axis_deg": -1.8,

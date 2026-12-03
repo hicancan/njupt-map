@@ -8,6 +8,7 @@ from shapely import affinity
 from shapely.geometry import Point, Polygon, box as footprint_box
 from shapely.ops import unary_union
 
+from ..map.storey_levels import storey_layout
 from .facade_runs import paths
 from .landmarks import colonnade
 from .mesh import Part, box, flat, rings, walls
@@ -68,18 +69,9 @@ def facing(nx, ny):
     return min(FACINGS, key=lambda f: min(abs(bearing - f[1]), 360 - abs(bearing - f[1])))[0]
 
 
-def storeys(grammar, levels, top):
-    """Floor base heights, from the ground up; the floors share what the ground floor leaves."""
-    if 'levels_m' in grammar.get('storeys', {}):
-        heights = grammar['storeys']['levels_m']
-    else:
-        ground = grammar.get('storeys', {}).get('ground_m', top / levels)
-        rest = (top - ground) / max(1, levels - 1)
-        heights = [ground] + [rest] * (levels - 1)
-    bases, z = [], 0.
-    for h in heights:
-        bases.append((z, h)); z += h
-    return bases
+def storeys(grammar, levels, top, *, authored=None):
+    """Detailed profiles yield to a shared map walking-surface profile when present."""
+    return storey_layout(levels, top, authored=authored, profile=grammar.get('storeys'))
 
 
 def seeded(text: str) -> float:
@@ -118,7 +110,7 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         assemble(out, front, form_ids or {}, rooms, wall, signs)
     top = max(t for _, _, t in solids)
     levels = int(record.get('levels', 1))
-    floors = storeys(grammar, levels, top)
+    floors = storeys(grammar, levels, top, authored=record.get('storey_heights_m'))
     plinth = grammar.get('plinth')
     roof = grammar.get('roof', {})
     parapet = roof.get('parapet_m', 0.)

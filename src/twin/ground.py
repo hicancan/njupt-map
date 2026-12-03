@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import json
 from shapely import STRtree, union_all
 from shapely.geometry import LineString, Point, Polygon, box as rect, shape
 from shapely.geometry.polygon import orient
@@ -9,7 +10,7 @@ from shapely.ops import substring
 
 from .landmarks import surface_details
 from .mesh import Part, flat
-from .terrain import DrapedPart, GradeTie, Water
+from .terrain import DrapedPart, GradeTie, Terrain, Water
 
 TILE_M = 256.
 STEP_M = .02          # each later layer lies this much higher, so nothing fights for the same depth
@@ -120,6 +121,23 @@ def grade_ties(terrain, waters, layers, local, settings):
         z,_ = terrain.grade_range(shapes[s['building']])
         terrain.constrain(GradeTie(core,z,s['blend_m']),kept)
         kept = core if kept is None else kept.union(core)
+
+
+def mapped_terrain(map_dir, layers, local, area, *, water_styles=None):
+    """Load the same authored physical surface for scene and walking routes."""
+    terrain = Terrain.load(map_dir / 'layers' / 'terrain.geojson', local)
+    if not terrain.active:
+        return terrain, []
+    settings = json.loads((map_dir / 'terrain-grade.json').read_bytes())
+    styles = water_styles or {}
+    lake_grade = {
+        key: {**{k: v for k, v in styles.get(key, {}).items() if k in ('water_material', 'wall_material')}, **value}
+        for key, value in settings['lake_relief'].items()
+    }
+    entries = level_waters(layers, local, {'lake_relief': lake_grade}, terrain, area)
+    terrain.set_water([water for water, _ in entries])
+    grade_ties(terrain, entries, layers, local, settings)
+    return terrain, entries
 
 
 def _shore_mesh(part, lake, cell, bottom, top):

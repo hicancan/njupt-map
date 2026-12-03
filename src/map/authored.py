@@ -23,6 +23,11 @@ def load_layers(root=ROOT):
         out[name]=sorted(d['features'],key=lambda f:f['properties']['id'])
     return out
 def _local(geom,origin): return transform(lambda x,y,z=None:(WGS_TO_M(x,y)[0]-origin[0],WGS_TO_M(x,y)[1]-origin[1]),geom)
+def origin_of(layers):
+    c = _local(shape(layers['campuses'][0]['geometry']), [0, 0]).centroid.coords[0]
+    return [round(c[0], 3), round(c[1], 3)]
+
+
 def _poly_record(feature,origin):
     g=_local(shape(feature['geometry']),origin); p=feature['properties']
     if g.geom_type == 'MultiPolygon': g=max(g.geoms,key=lambda part: part.area)
@@ -35,7 +40,7 @@ def spatial_signature(building):
 def load_authored(root=ROOT):
     root=Path(root)
     if root.name == 'layers': root=root.parent.parent
-    layers=load_layers(root); campus=shape(layers['campuses'][0]['geometry']); c=_local(campus,[0,0]).centroid.coords[0]; origin=[round(c[0],3),round(c[1],3)]
+    layers=load_layers(root); origin=origin_of(layers)
     data={'metadata':{'crs':'EPSG:32650','origin_easting_northing':origin,'origin_lonlat':list(M_TO_WGS(*origin)),'ground_elevation':0,'evidence_note':'Authored GeoJSON layers','source_geometry_snapshot':'map/layers','dataset_sha256':''}}
     data['boundary']=_poly_record(layers['campuses'][0],origin); data['buildings']=[]
     for f in layers['buildings']:
