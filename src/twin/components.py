@@ -25,8 +25,8 @@ def window(p):
     for j in range(1, rows):
         z = h * j / rows
         box(frame, -w / 2, 0, z - f / 3, w / 2, reveal * .6, z + f / 3)
-    glass.quad((-w / 2, .01, f), (w / 2, .01, f), (w / 2, .01, h - f), (-w / 2, .01, h - f),
-               (-w / 2, f), (w / 2, f), (w / 2, h - f), (-w / 2, h - f), (.7, .7, .9, .9))
+    glass.quad((w / 2, .01, f), (-w / 2, .01, f), (-w / 2, .01, h - f), (w / 2, .01, h - f),
+               (w / 2, f), (-w / 2, f), (-w / 2, h - f), (w / 2, h - f), (.7, .7, .9, .9))
     return {'frame': frame, 'glass': glass}
 
 
@@ -34,7 +34,7 @@ def curtain_wall(p):
     w, h, f = p['w_m'], p['h_m'], p['frame_m']
     gx, gz = p['grid_m']
     frame, glass = Part('frame'), Part('glass')
-    glass.quad((-w / 2, .02, 0), (w / 2, .02, 0), (w / 2, .02, h), (-w / 2, .02, h), (-w / 2, 0), (w / 2, 0), (w / 2, h), (-w / 2, h))
+    glass.quad((w / 2, .02, 0), (-w / 2, .02, 0), (-w / 2, .02, h), (w / 2, .02, h), (w / 2, 0), (-w / 2, 0), (-w / 2, h), (w / 2, h))
     for i in range(int(round(w / gx)) + 1):
         x = -w / 2 + min(w, i * gx)
         box(frame, x - f / 2, 0, 0, x + f / 2, .12, h)
