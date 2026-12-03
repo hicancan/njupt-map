@@ -62,8 +62,9 @@ def mesh_from(part: Part, material: int, origin=(0., 0., 0.), palette=False, rec
     return Mesh(material, p - np.asarray(origin), n, uv, ao, palette)
 
 
-def encode(section: Section, palette_count: int, local_base: int) -> bytes:
-    """local_base: the global id of this section's first mesh (palette_count for chunks, 0 for the eager section)."""
+def encode(section: Section) -> bytes:
+    """One section. Mesh ids in instances are global: the palette section holds 0..P-1, every other section its own
+    meshes from P on."""
     tables, vertices, indices = [], [], []
     first_vertex = first_index = 0
     for mesh in section.meshes:
@@ -97,22 +98,30 @@ def encode(section: Section, palette_count: int, local_base: int) -> bytes:
     return header + b''.join(tables) + b''.join(vertices) + b''.join(indices) + b''.join(inst)
 
 
-def write(out_dir, manifest: dict, eager: Section, chunks: list, palette_count: int):
-    """chunks: [(id, bounds, building indices, Section)]."""
+def write(out_dir, manifest: dict, palette: Section, eager: Section, chunks: list):
+    """The file is eager, then palette, then chunks. chunks: [(id, bounds, building indices, Section)]."""
     out_dir.mkdir(parents=True, exist_ok=True)
     blob = bytearray()
-    head = encode(eager, palette_count, 0)
+    head = encode(eager)
     blob += head
     manifest['eager'] = {'offset': 0, 'length': len(head)}
+    shared = encode(palette)
+    manifest['palette'] = {'offset': len(blob), 'length': len(shared), 'count': len(palette.meshes)}
+    blob += shared
     manifest['chunks'] = []
     for cid, bounds, buildings, section in chunks:
-        body = encode(section, palette_count, palette_count)
+        body = encode(section)
         manifest['chunks'].append({'id': cid, 'bounds': [round(b, 2) for b in bounds], 'offset': len(blob),
                                    'length': len(body), 'buildings': buildings})
         blob += body
     (out_dir / 'twin.pack').write_bytes(bytes(blob))
     (out_dir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')
     return len(blob)
+
+
+def resolve(palette, count: int, section, ref: int):
+    """Where a global mesh id used in `section` lives: (that section's data, its local index)."""
+    return (palette, ref) if ref < count else (section, ref - count)
 
 
 def read_section(data: bytes):

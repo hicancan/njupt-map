@@ -19,7 +19,7 @@ from mathutils import Vector
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.twin.pack import COARSE, PALETTE, read_section
+from src.twin.pack import COARSE, read_section
 from src.twin.camera_profile import excluded_material_ids, load as load_camera, target
 
 
@@ -76,7 +76,7 @@ def render(args):
     blob = (args.dir / manifest['pack']).read_bytes()
     section = lambda r: read_section(blob[r['offset']:r['offset']+r['length']])
     eager = section(manifest['eager'])
-    p_count = sum(bool(r[6] & PALETTE) for r in eager[0])
+    p_count = manifest['palette']['count']
     targets = ({manifest['buildings'].index(name) for name in target(observation)['buildings']}
                if args.silhouette else None)
     excluded = excluded_material_ids(observation, manifest) if targets else set()
@@ -85,7 +85,7 @@ def render(args):
     origin = np.array(here[:2])
     chunks = [] if args.eager_only else manifest['chunks']
     detailed = {i for c in chunks for i in c['buildings']}
-    sections = [eager] + [section(c) for c in chunks]
+    sections = [section(manifest['palette']), eager] + [section(c) for c in chunks]
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -99,13 +99,15 @@ def render(args):
         return v['p'].astype(np.float32) * scale, v['ao'], ibuf[fi:fi+ni].reshape(-1, 3), mat
 
     for si, data in enumerate(sections):
+        if si == 0:
+            continue
         for row in data[3]:
             x, y, z, qx, qy, qz, qw, ref, building, _, flags, _ = row
             if targets is not None and building not in targets:
                 continue
-            if si == 0 and flags & COARSE and building in detailed:
+            if si == 1 and flags & COARSE and building in detailed:
                 continue
-            key = (si, ref - p_count) if si and ref >= p_count else (0, ref)
+            key = (si, ref - p_count) if ref >= p_count else (0, ref)
             if sections[key[0]][0][key[1]][5] in excluded:
                 continue
             if key not in bounds:

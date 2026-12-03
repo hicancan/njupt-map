@@ -2,7 +2,8 @@
 
     uv run python -m src.twin [--out build/twin]
 
-Every building gets a coarse mass in the eager section; buildings with a grammar in twin/buildings/ also get their
+Every building gets a coarse mass in the eager section (all the first frame draws); shared component meshes go in the
+palette section, fetched with the first chunks; buildings with a grammar in twin/buildings/ also get their
 detailed geometry in the 128 m chunk their centre falls in.
 """
 from __future__ import annotations
@@ -192,14 +193,14 @@ def main():
             generated[k[0]] = [(slots[slot], part) for slot, part in GENERATORS[spec['generator']](params).items() if len(part)]
         return generated[k[0]]
 
-    eager = Section()
+    palette, eager = Section(), Section()
     palette_ids = {}                             # (key, slot index) -> global mesh id
     for k_text in sorted(t for t, n in uses.items() if n >= 2 and keys[t][1].get('delivery') != 'local'):
         k = keys[k_text]
         for s, (material, part) in enumerate(parts_of(k)):
-            palette_ids[(k_text, s)] = len(eager.meshes)
-            eager.meshes.append(mesh_from(part, material_ids[material], palette=True))
-    palette_count = len(eager.meshes)
+            palette_ids[(k_text, s)] = len(palette.meshes)
+            palette.meshes.append(mesh_from(part, material_ids[material], palette=True))
+    palette_count = len(palette.meshes)
 
     # 4. eager: ground tiles and every building's coarse mass
     area = campus.buffer(250)
@@ -209,7 +210,7 @@ def main():
                                             linework=linework).items()):
         corner = (i * 256., j * 256., 0.)
         for material, part in sorted(by_material.items()):
-            eager.instances.append(Instance(len(eager.meshes), *corner))
+            eager.instances.append(Instance(palette_count + len(eager.meshes), *corner))
             eager.meshes.append(mesh_from(part, material_ids[material], corner))
     for bid in building_ids:
         if bid not in masses:
@@ -219,7 +220,7 @@ def main():
                               clearance_soffit=g.get('map_clearance', False))
         cx, cy = centres[bid]
         for material, part in sorted(coarse.items()):
-            eager.instances.append(Instance(len(eager.meshes), cx, cy, 0., building=building_index[bid], flags=COARSE))
+            eager.instances.append(Instance(palette_count + len(eager.meshes), cx, cy, 0., building=building_index[bid], flags=COARSE))
             eager.meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.), receiver='building'))
 
     # 5. chunks: detailed buildings and trees by where their centre falls
@@ -262,17 +263,17 @@ def main():
     manifest = {
         'format': 'njupt-twin/1', 'crs': 'EPSG:32650',
         'origin_easting_northing': origin, 'origin_lonlat': [round(v, 7) for v in M_TO_WGS(*origin)],
-        'pack': 'twin.pack', 'eager': {}, 'chunks': [],
+        'pack': 'twin.pack', 'eager': {}, 'palette': {}, 'chunks': [],
         'buildings': building_ids, 'rooms': room_ids,
         'place_anchors': located_places(layers, records, masses, grammars, local),
         'materials': [{'id': name, **vocabulary['materials'][name]} for name in sorted(vocabulary['materials'])],
     }
     ordered = [(f'{i}_{j}', (i * CHUNK_M, j * CHUNK_M, (i + 1) * CHUNK_M, (j + 1) * CHUNK_M), sorted(c['buildings']), c['section'])
                for (i, j), c in sorted(chunks.items())]
-    size = write(args.out, manifest, eager, ordered, palette_count)
+    size = write(args.out, manifest, palette, eager, ordered)
     instances = sum(len(c[3].instances) for c in ordered)
     print(f"twin: {len(built)} detailed buildings, {palette_count} palette meshes, {len(ordered)} chunks, "
-          f"{instances} chunk instances, eager {manifest['eager']['length'] / 1e6:.2f} MB, pack {size / 1e6:.2f} MB")
+          f"{instances} chunk instances, eager {manifest['eager']['length'] / 1e6:.2f} MB, palette {manifest['palette']['length'] / 1e6:.2f} MB, pack {size / 1e6:.2f} MB")
 
 
 if __name__ == '__main__':

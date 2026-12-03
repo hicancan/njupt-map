@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from ..map.authored import ROOT
-from .pack import NONE, PALETTE, read_section
+from .pack import NONE, read_section
 
 
 def coverage(manifest, blob, parents):
@@ -19,13 +19,11 @@ def coverage(manifest, blob, parents):
     by_building = Counter(room_building.values())
     linked = defaultdict(set)
     lit_count = 0
-    palette = []
-    for n, descriptor in enumerate([manifest['eager'], *manifest['chunks']]):
-        start, size = descriptor['offset'], descriptor['length']
-        meshes, _, _, instances = read_section(blob[start:start+size])
-        if n == 0:
-            palette = [m for m in meshes if m[6] & PALETTE]
-        visible_meshes = palette + meshes if n else meshes
+    read = lambda d: read_section(blob[d['offset']:d['offset'] + d['length']])
+    palette = read(manifest['palette'])[0]
+    for descriptor in [manifest['eager'], *manifest['chunks']]:
+        meshes, _, _, instances = read(descriptor)
+        visible_meshes = palette + meshes
         for row in instances:
             mesh, building, room = row[7:10]
             if room == NONE:
