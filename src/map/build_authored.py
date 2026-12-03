@@ -9,9 +9,11 @@ from shapely.validation import explain_validity
 from shapely.ops import unary_union, transform
 from shapely.strtree import STRtree
 try:
+    from .place_levels import contained, resolved_place_parents
     from .tiles import write_pmtiles, render_preview, WGS_TO_M
     from .vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 except ImportError:
+    from place_levels import contained, resolved_place_parents
     from tiles import write_pmtiles, render_preview, WGS_TO_M
     from vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 
@@ -29,18 +31,6 @@ LAYER_KINDS={'campuses':'campus','buildings':'building','floors':'floor','rooms'
              'entrances':'entrance','greens':'greens','waters':'waters','sports':'sports',
              'surfaces':'surfaces','context_buildings':'context_buildings',
              'landscape_exclusions':'landscape_exclusions'}
-
-def contained(layers):
-    """Where each place stands, read from the geometry rather than authored: the building its point lies in, or none.
-    A place inside the campus has an id under the campus (仙林/…); one outside it, under 周边/."""
-    buildings=[(feature_id(f),shape(f['geometry'])) for f in layers['buildings']]
-    tree=STRtree([g for _,g in buildings])
-    parents={}
-    for f in layers['places']:
-        point=shape(f['geometry'])
-        inside=[buildings[int(i)][0] for i in tree.query(point,predicate='covered_by')]
-        if inside: parents[feature_id(f)]=sorted(inside)[0]
-    return parents
 
 def campus_of(layers):
     campus=layers['campuses'][0]
@@ -354,9 +344,10 @@ def authored_errors(layers):
         category=f['properties'].get('category')
         if category is not None and category not in CATEGORIES: errors.append({'id':feature_id(f),'reason':f'category outside vocabulary: {category}'})
     campus_id,campus=campus_of(layers); parents=contained(layers)
+    try: resolved_place_parents(layers)
+    except ValueError as e: errors.append({'id': 'place parent', 'reason':str(e)})
     for f in layers['places']:
         p=f['properties']; category=p.get('category'); point=shape(f['geometry'])
-        if 'parent' in p: errors.append({'id':feature_id(f),'reason':'parent is derived from geometry, not authored'})
         if point.geom_type!='Point': errors.append({'id':feature_id(f),'reason':'a place is a point'})
         if category not in CATEGORIES: errors.append({'id':feature_id(f),'reason':f'category outside vocabulary: {category}'})
         within=f'{campus_id}/' if campus.covers(point) else '周边/'
@@ -388,7 +379,7 @@ def main():
         if p and p not in byid: parent_errors.append({'id':feature_id(f),'parent':p})
     geom_errors=[e for fs in layers.values() for e in check_geometry(fs)]
     authored_name_errors=authored_errors(layers)
-    entity_features=[]; place_parents=contained(layers)
+    entity_features=[]; place_parents=resolved_place_parents(layers)
     for layer in ('campuses','buildings','floors','rooms','places','entrances'):
         for feature in layers[layer]:
             routed=copy.deepcopy(feature)
@@ -421,13 +412,13 @@ def main():
     if OBS.exists():
         dump(ROOT/'bindings'/'route-gates.json',gate)
     # Derived places/entities: map only.
-    places=[]; parents=contained(layers)
+    places=[]; parents=place_parents
     entity_layers=(('campuses','campus'),('buildings','building'),('floors','floor'),('rooms','room'),('places','place'))
     for layer,kind in entity_layers:
       for f in layers[layer]:
         p=f['properties']; category=p.get('category')
         item={'id':feature_id(f),'kind':kind,'name':p.get('name'),'parent':parents.get(feature_id(f),p.get('parent')),
-                                  'level':p.get('level'),'title':p.get('title'),'category':category,
+                                  'level':p.get('level'),'title':p.get('title'),'floor_sector':p.get('floor_sector'),'category':category,
                                   'group':group(category) if category else None,'tier':tier(category) if category else None,'aliases':p.get('aliases'),
                                   'geometry':None if kind=='floor' else f.get('geometry')}
         item['routing']={'type':'target','id':routing_target_id(feature_id(f),routing_entities)}
