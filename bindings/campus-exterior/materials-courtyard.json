@@ -1,0 +1,95 @@
+{
+  "image_id": "materials_completion_2023_image_02",
+  "source_size_px": [
+    795,
+    600
+  ],
+  "height_assumption_m": 22.3,
+  "source_exterior_px": [
+    [
+      46,
+      476
+    ],
+    [
+      176,
+      476
+    ],
+    [
+      176,
+      572
+    ],
+    [
+      578,
+      571
+    ],
+    [
+      627,
+      473
+    ],
+    [
+      630,
+      43
+    ],
+    [
+      472,
+      43
+    ],
+    [
+      472,
+      11
+    ],
+    [
+      66,
+      13
+    ]
+  ],
+  "footprint_exterior_indices": [
+    5,
+    6,
+    7,
+    8,
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_atrium_px": [
+    [
+      196,
+      130
+    ],
+    [
+      466,
+      124
+    ],
+    [
+      467,
+      400
+    ],
+    [
+      189,
+      400
+    ]
+  ],
+  "method": "Fit a roof-plane homography on nine independent outer corners in the university overhead photograph. Retain the separately registered oblique pose, mask and original manually marked pixels. Only an opt-in detailed rendering ring changes; the canonical map footprint, source building_forms and original camera registration are retained. Millimetre heights are not available; the ground opening is assumed to follow the visible roof perimeter.",
+  "external_control_rms_m": 0.94,
+  "oblique_camera": "campus/BV1934y1g7zT-144",
+  "frozen_oblique_eight_outer_controls_rms_px": 10.758,
+  "original_all_six_holdouts_rms_px": 42.079,
+  "original_four_court_errors_px": [
+    17.411,
+    54.363,
+    77.926,
+    13.368
+  ],
+  "mapped_four_court_errors_px": [
+    6.013,
+    11.628,
+    6.154,
+    13.738
+  ],
+  "original_four_court_rms_px": 48.759,
+  "mapped_four_court_rms_px": 9.974,
+  "mapped_all_six_rms_px": 15.875
+}

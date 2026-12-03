@@ -1,0 +1,101 @@
+{
+  "id": "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+  "shell_profile": "mapped-footprint",
+  "storeys": {
+    "ground_m": 4
+  },
+  "wall": "tile-warm-grey",
+  "basis": {
+    "observations": [
+      "bilibili-BV15M411d7go@232.4",
+      "bilibili-BV15M411d7go@236",
+      "bilibili-BV1jD4y1z7Zu@2358"
+    ],
+    "scope": "partial",
+    "observed": "导览称电光学科楼；此视向可辨暖浅墙、重复深窗及突出的红褐框。",
+    "inferred": "镜头在一组相邻楼间扫过，采用面向草坪的近似方位；不从该视角推断背立面分格或分别测定A、B楼。"
+  },
+  "plinth": {
+    "material": "stone-dark-grey",
+    "height_m": 0.78
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 5
+      },
+      "bay_m": 3.65,
+      "margin_m": 0.75,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.8,
+              "h_m": 2.0,
+              "sill_m": 0.72
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.3,
+    "material": "roof-membrane"
+  },
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "material": "granite-grey",
+      "h_m": 0.2,
+      "depth_m": 0.1
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.25,
+      "depth_m": 0.15,
+      "material": "paint-grey"
+    }
+  ],
+  "wall_tone": 1,
+  "academic_detail": {
+    "panels": [
+      {
+        "near_m": [
+          15.5,
+          13.2
+        ],
+        "span": [
+          0.66,
+          0.755
+        ],
+        "z_m": [
+          5.0,
+          18.3
+        ],
+        "grid": [
+          1,
+          1
+        ],
+        "ribs_m": [
+          0.9,
+          0.85
+        ],
+        "frame": "roof-terracotta",
+        "back": "glass-dark",
+        "subframe": {
+          "material": "alu-grey",
+          "mullion_m": 0.12,
+          "sill_frac": 0.48,
+          "columns": 3
+        }
+      }
+    ]
+  }
+}

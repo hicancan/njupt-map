@@ -1,0 +1,98 @@
+{
+  "id": "仙林/文科楼",
+  "shell_profile": "mapped-footprint",
+  "storeys": {
+    "ground_m": 4
+  },
+  "wall": "tile-warm-grey",
+  "basis": {
+    "observations": [
+      "bilibili-BV1jD4y1z7Zu@2478",
+      "bilibili-BV1S3411H7VX@128"
+    ],
+    "scope": "partial",
+    "observed": "BV1jD4y1z7Zu 2478秒近景可辨竖排“文科”字和两条横向深线脚、浅砖墙与窄窗；128秒远处浅色楼可以辨字，近处红墙和平台的归属未确认。",
+    "inferred": "不把128秒前景廊架归给本楼；端墙铭牌面方位与分格仅作局部近似。"
+  },
+  "plinth": {
+    "material": "stone-dark-grey",
+    "height_m": 0.78
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 5
+      },
+      "bay_m": 3.65,
+      "margin_m": 0.75,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.8,
+              "h_m": 2.0,
+              "sill_m": 0.72
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.3,
+    "material": "roof-membrane"
+  },
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "material": "stone-dark-grey",
+      "h_m": 0.25,
+      "depth_m": 0.08
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "material": "stone-dark-grey",
+      "h_m": 0.38,
+      "depth_m": 0.17
+    }
+  ],
+  "wall_tone": -1,
+  "academic_detail": {
+    "titles": [
+      {
+        "near_m": [
+          32.4,
+          37
+        ],
+        "along": 0.232,
+        "cap_height_m": 1.76,
+        "leading_m": 0.27,
+        "top_m": 17.3,
+        "confirmed_chars": "文科",
+        "material": "paint-navy"
+      }
+    ],
+    "blank_bays": [
+      {
+        "near_m": [
+          32.4,
+          37
+        ],
+        "span": [
+          0.04,
+          0.4
+        ],
+        "z_m": [
+          3.8,
+          19.5
+        ]
+      }
+    ]
+  }
+}

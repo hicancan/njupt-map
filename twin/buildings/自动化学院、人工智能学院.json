@@ -1,0 +1,64 @@
+{
+  "id": "仙林/自动化学院、人工智能学院",
+  "shell_profile": "mapped-footprint",
+  "storeys": {
+    "ground_m": 4
+  },
+  "wall": "tile-warm-grey",
+  "basis": {
+    "observations": [
+      "bilibili-BV1jD4y1z7Zu@2358"
+    ],
+    "scope": "group-inferred",
+    "observed": "轮廓、转角与层数来自地图；航拍仅定位学院组团，不支持逐楼确认开窗、门牌或表面颜色。",
+    "inferred": "未取得完整竣工图；窗带、檐口及室外构件按组团尺度估算，不代表逐开间测量。"
+  },
+  "plinth": {
+    "material": "stone-dark-grey",
+    "height_m": 0.78
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 5
+      },
+      "bay_m": 3.65,
+      "margin_m": 0.75,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.8,
+              "h_m": 2.0,
+              "sill_m": 0.72
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.3,
+    "material": "roof-membrane"
+  },
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "material": "granite-grey",
+      "h_m": 0.2,
+      "depth_m": 0.1
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.25,
+      "depth_m": 0.15,
+      "material": "paint-grey"
+    }
+  ]
+}

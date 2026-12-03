@@ -1,0 +1,125 @@
+{
+  "id": "仙林/地理与生物信息学院",
+  "shell_profile": "mapped-footprint",
+  "storeys": {
+    "ground_m": 4
+  },
+  "wall": "tile-warm-grey",
+  "basis": {
+    "observations": [
+      "bilibili-BV15M411d7go@244",
+      "bilibili-BV15M411d7go@246"
+    ],
+    "scope": "partial",
+    "observed": "244 秒标注“地理与生物信息学院”，246 秒字幕称第4幢地生学科楼。端部暖浅色外墙上留有窄窗带，下部为大面积灰色基座。",
+    "inferred": "暖黄上墙与两条窄带只还原外观关系；采用地图端部近似方位。照片中的其他楼与共享院落不移植为本栋构件。"
+  },
+  "plinth": {
+    "material": "stone-dark-grey",
+    "height_m": 4.0
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 5
+      },
+      "bay_m": 3.65,
+      "margin_m": 0.75,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.8,
+              "h_m": 2.0,
+              "sill_m": 0.72
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.3,
+    "material": "roof-membrane"
+  },
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "material": "granite-grey",
+      "h_m": 0.2,
+      "depth_m": 0.1
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.25,
+      "depth_m": 0.15,
+      "material": "paint-grey"
+    }
+  ],
+  "academic_detail": {
+    "panels": [
+      {
+        "near_m": [
+          18,
+          10
+        ],
+        "span": [
+          0.34,
+          0.41
+        ],
+        "z_m": [
+          4.15,
+          18.2
+        ],
+        "grid": [
+          4,
+          1
+        ],
+        "ribs_m": [
+          0.11,
+          0.3
+        ],
+        "frame": "paint-grey",
+        "projection_m": 0.3,
+        "back": "glass-dark"
+      }
+    ],
+    "blank_bays": [
+      {
+        "near_m": [
+          18,
+          10
+        ],
+        "span": [
+          0.05,
+          0.337
+        ],
+        "z_m": [
+          4.0,
+          19.8
+        ]
+      },
+      {
+        "near_m": [
+          18,
+          10
+        ],
+        "span": [
+          0.413,
+          0.92
+        ],
+        "z_m": [
+          4.0,
+          19.8
+        ]
+      }
+    ]
+  },
+  "wall_tone": 1
+}

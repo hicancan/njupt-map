@@ -1,0 +1,102 @@
+{
+  "id": "仙林/计算机学院、软件学院、网络空间安全学院",
+  "shell_profile": "mapped-footprint",
+  "storeys": {
+    "ground_m": 4
+  },
+  "wall": "tile-warm-grey",
+  "basis": {
+    "observations": [
+      "bilibili-BV1jD4y1z7Zu@2400",
+      "bilibili-BV15M411d7go@249",
+      "bilibili-BV15M411d7go@257"
+    ],
+    "scope": "partial",
+    "observed": "2023 导览字幕明确标为第6幢计算机学科楼；2022、2023 两处近景共同显示明色面砖、深灰基座及红褐色外框与内凹深色玻璃。",
+    "inferred": "2023 视频可见有顶廊道，但无法确认两栋间的通廊归属；本模型只表现可辨立面，细分格与方向属近似。"
+  },
+  "plinth": {
+    "height_m": 6.4,
+    "material": "stone-dark-grey"
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 5
+      },
+      "bay_m": 3.65,
+      "margin_m": 0.75,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.8,
+              "h_m": 2.0,
+              "sill_m": 0.72
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.3,
+    "material": "roof-membrane"
+  },
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "material": "granite-grey",
+      "h_m": 0.2,
+      "depth_m": 0.1
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.25,
+      "depth_m": 0.15,
+      "material": "paint-grey"
+    }
+  ],
+  "academic_detail": {
+    "panels": [
+      {
+        "near_m": [
+          18,
+          49
+        ],
+        "span": [
+          0.753,
+          0.877
+        ],
+        "z_m": [
+          7.05,
+          17.75
+        ],
+        "grid": [
+          1,
+          1
+        ],
+        "ribs_m": [
+          0.91,
+          0.94
+        ],
+        "frame": "roof-terracotta",
+        "back": "glass-dark",
+        "projection_m": 0.4,
+        "subframe": {
+          "material": "alu-grey",
+          "mullion_m": 0.13,
+          "sill_frac": 0.42,
+          "columns": 5,
+          "rows": 6
+        }
+      }
+    ]
+  }
+}
