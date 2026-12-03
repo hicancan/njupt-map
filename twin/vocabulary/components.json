@@ -60,5 +60,7 @@
   "court-fence": {"delivery":"local", "generator": "court_fence", "materials": {"post": "sport-fence", "wire": "sport-fence"}, "defaults": {"w_m": 4, "h_m": 3}},
   "court-light": {"generator": "court_light", "materials": {"pole": "alu-grey", "lamp": "concrete-light"}, "defaults": {}},
   "bleacher-bay": {"delivery":"local", "generator": "bleacher", "materials": {"body": "concrete-light", "seat": "paint-navy", "stripe": "sport-track"}, "defaults": {"w_m": 8, "rows": 17, "tread_m": 0.75, "rise_m": 0.4}},
-  "stand-canopy": {"delivery":"local", "generator": "stand_canopy", "materials": {"skin": "sport-roof-alloy", "steel": "alu-grey"}, "defaults": {"w_m": 8, "d_m": 13, "rim0_m": 12, "rim1_m": 12}}
+  "stand-canopy": {"delivery":"local", "generator": "stand_canopy", "materials": {"skin": "sport-roof-alloy", "steel": "alu-grey"}, "defaults": {"w_m": 8, "d_m": 13, "rim0_m": 12, "rim1_m": 12}},
+  "roof-solar-bank": {"generator": "solar_bank", "materials": {"metal": "alu-grey", "cells": "paint-navy"},
+                      "defaults": {"w_m": 5.2, "d_m": 1.6, "rise_m": 0.65, "foot_m": 0.35, "modules": 4}}
 }
