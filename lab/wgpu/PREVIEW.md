@@ -10,51 +10,42 @@ import {attach, type RoomState} from './twinview.js';
 const renderer = await attach(canvas, {
   manifestUrl: './data/manifest.json',
   packUrl: './data/twin.pack',
+  camera: {center: [118.93, 32.11], zoom: 16.05, bearing: -24, pitch: 52},
+  cameraLimits: {minZoom: 13.5, maxZoom: 21, maxPitch: 72},
 });
-const sync = () => {
-  const {lng, lat} = map.getCenter();
-  renderer.setCamera({
-    center: [lng, lat], zoom: map.getZoom(),
-    bearing: map.getBearing(), pitch: map.getPitch(),
-  });
-};
-map.on('move', sync);
-sync();
 
 renderer.setTime(new Date());
 renderer.setRoomStates(new Map<string, RoomState>([['仙林/教3-601', 'free']]));
 renderer.setHighlight('仙林/教3-601');
 
-const p = renderer.project([118.93, 32.11, 15]);
+const p = renderer.project([118.93, 32.11]);
 if (p) drawLabel(p.x, p.y); // CSS pixels local to the canvas
-canvas.addEventListener('click', e => {
-  const rect = canvas.getBoundingClientRect();
-  const {building, room} = renderer.pick(e.clientX - rect.left, e.clientY - rect.top);
+const stopClick = renderer.on('click', ({point}) => {
+  const {building, room} = renderer.pick(point.x, point.y);
   showSelection(room ?? building);
 });
 const unsubscribe = renderer.onFrame(({fps, p95FrameMs, backend, chunksLoaded}) => {
   showPerformance(fps, p95FrameMs, backend, chunksLoaded);
 });
 
-// On unmount: map.off('move', sync); unsubscribe(); renderer.dispose();
+// On unmount: stopClick(); unsubscribe(); renderer.dispose();
 ```
 
-- **Camera.** The API follows [MapLibre camera options](https://maplibre.org/maplibre-gl-js/docs/API/type-aliases/CameraOptions/):
-  WGS84 `[longitude, latitude]`, continuous Mercator zoom (512 CSS pixels at
-  zoom 0), clockwise bearing (90° puts east up), pitch 0° looking straight down
-  (accepted through 85°). `setCamera` replaces all controls immediately; it does
-  not animate, reset the viewer, or enqueue asynchronous camera work. A single
-  render loop uses the latest camera, with at most one section in flight.
-  Projection comparison assumes the same CSS viewport, default vertical field
-  of view, zero padding/roll, Mercator with no terrain, and a view near the scene origin.
-  Geometry is UTM; local scale and grid convergence are matched at the camera
-  center, not globally reprojected. Expect small residual offsets, not an exact
-  overlay. This is a separate opaque renderer, not a shared-context custom layer.
-- **Coordinates.** `project([lng, lat, heightM])` uses metres above the local
-  scene ground. Its results and the `pick(x, y)` inputs are CSS pixels in the
-  canvas, not drawing-buffer pixels or page coordinates. Projected offscreen
-  points may be outside the canvas; points behind it return null. Pick queries
-  the most recently drawn view and can return null for either identity.
+- **Camera.** The SDK installs campus gestures by default. Set
+  `interactive:false` if the host supplies its own poses.
+  `setCamera` updates the current pose without scheduling an animation or fetch.
+  The renderer also supports partial camera jumps, ease, flight, terrain-aware
+  bounds, and native-compatible projection. See the [camera contract](CAMERA.md)
+  for limits, padding, events, and projection units. An external camera using the
+  same viewport/FOV and local elevation plane may be used for numerical
+  comparison, not as a runtime dependency; UTM is not a pixel-exact global overlay.
+- **Coordinates.** `project([lng, lat, heightM])` uses metres relative to the
+  packed campus datum, not metres above the nearest ground. Two coordinates
+  sample local terrain/water. Its results and the `pick(x, y)` inputs are
+  CSS pixels in the canvas, not drawing-buffer or page pixels. Offscreen
+  points may project outside the canvas; points behind it return null.
+  Pick queries the most recently drawn view and can return null for either
+  identity; `unproject` returns an actual terrain/water surface point.
 - **Rooms.** Canonical IDs are exposed in the typed `scene` identity list.
   Room picking/highlights only apply to geometry carrying an authored room
   index. A search result may still mark its authored plan location in the demo,
