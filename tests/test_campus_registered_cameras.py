@@ -32,3 +32,22 @@ class CampusCamera(unittest.TestCase):
             measured = np.linalg.norm(uv - [p['pixel_xy'] for p in points], axis=1)
             np.testing.assert_allclose(measured, [p['error_px'] for p in points], atol=.002)
             self.assertAlmostEqual(np.sqrt(np.mean(measured**2)), camera[key], delta=.002)
+
+    def test_library_cross_building_fit_preserves_disagreeing_holdouts(self):
+        c = json.loads((ROOT/'bindings/cameras/campus/BV1934y1g7zT-52.json').read_bytes())
+        fg = {f['properties']['id']:f for f in json.loads((ROOT/'map/layers/building_forms.geojson').read_bytes())['features']}
+        orig = origin_of(load_layers(ROOT))
+        self.assertEqual(len(c['controls']), 9)
+        self.assertEqual(len(c['holdouts']), 12)
+        self.assertFalse(any('/图书馆/' in p['form'] and p['height']=='top' for p in c['controls']))
+        for key, name in [('controls','residual_px'),('holdouts','holdout_rms_px')]:
+            pts=c[key]
+            for point in pts:
+                feature=fg[point['form']]
+                xy=_local(shape(feature['geometry']),orig).exterior.coords[point['vertex_index']]
+                np.testing.assert_allclose(point['world_m'],[*xy,0 if point['height']=='ground' else feature['properties']['top']],rtol=0,atol=1.e-5)
+            uv,z=_project(c,[p['world_m'] for p in pts])
+            self.assertTrue((z>0).all())
+            e=np.linalg.norm(uv-[p['pixel_xy'] for p in pts],axis=1)
+            np.testing.assert_allclose(e,[p['error_px'] for p in pts],atol=.003)
+            self.assertAlmostEqual(float(np.sqrt((e**2).mean())),c[name],delta=.003)
