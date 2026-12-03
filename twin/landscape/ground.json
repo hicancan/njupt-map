@@ -1,0 +1,27 @@
+{
+  "layers": {
+    "campuses": "concrete-light",
+    "greens": "grass",
+    "surfaces": "paving-grey",
+    "sports": "concrete-light",
+    "waters": "water"
+  },
+  "ways": {
+    "secondary":       { "material": "asphalt",     "width_m": 14 },
+    "tertiary":        { "material": "asphalt",     "width_m": 10 },
+    "residential":     { "material": "asphalt",     "width_m": 7 },
+    "unclassified":    { "material": "asphalt",     "width_m": 6 },
+    "service":         { "material": "asphalt",     "width_m": 5 },
+    "living_street":   { "material": "asphalt",     "width_m": 6 },
+    "pedestrian":      { "material": "paving-grey", "width_m": 8 },
+    "footway":         { "material": "paving-grey", "width_m": 2.5 },
+    "path":            { "material": "paving-grey", "width_m": 2 },
+    "curated_path":    { "material": "paving-grey", "width_m": 2 },
+    "track":           { "material": "concrete-light", "width_m": 3 },
+    "steps":           { "material": "granite-grey", "width_m": 4 },
+    "crossing":        null,
+    "entrance":        null,
+    "access_connector": null
+  },
+  "order": ["campuses", "greens", "surfaces", "sports", "ways", "waters"]
+}
