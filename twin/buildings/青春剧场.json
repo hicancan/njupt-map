@@ -43,7 +43,8 @@
       "bilibili-BV1934y1g7zT@05:10",
       "bilibili-BV1PqDQB2Epk@01:59"
     ],
-    "note": "沿用地图分段、外轮廓和层数。2023 年航拍与大活同框，表明浅色围合组团、高窗和突出的弧形屋面饰带；只借相邻地块的相对位置区分两栋，不把整组归作一栋。 2026 年有字幕远景确认两处所属组团，细部仍取 2023 年航拍。 310 秒近景可分出红色弧形竖向栏板、灰色半椭圆屋顶与相接的直线格构带；尺寸按比例推定。"
+    "observed": "BV1934y1g7zT 310 秒斜俯视：剧场和相邻大学生活动中心为两栋。可见鲜红竖向弧墙、弧内浅色竖向分隔，灰色半椭圆屋面低于弧墙上缘，直边朝向直线开敞格架。2026 年两处同框远景只核对归属。",
+    "inferred": "弧墙圆弧分段、厚度、内侧衬面、肋距、屋面及格架各标高由画面比例估计；没有独立同机位掩码，不报立面误差。保留剧场地图内院，不将相邻活动中心屋面或外墙计入本栋。"
   },
   "facade_chord_m": 10.0,
   "bands": [
@@ -75,13 +76,18 @@
         12.5
       ],
       "axis_from_east_deg": 31,
-      "rise_m": 2.3,
-      "material": "roof-terracotta",
+      "rise_m": 2.85,
+      "material": "lacquer-vermilion",
       "joined_spine": {
         "length_m": 38.0,
         "depth_m": 3.1,
         "pitch_m": 3.15
-      }
+      },
+      "deck_rise_m": 0.72,
+      "rim_m": 0.34,
+      "deck_material": "paint-grey",
+      "lining": "concrete-light",
+      "rib_pitch_m": 2.0
     }
   ]
 }

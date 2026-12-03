@@ -1,6 +1,6 @@
 {
   "id": "仙林/南四食堂",
-  "wall": "tile-white",
+  "wall": "concrete-light",
   "plinth": {
     "height_m": 0.35,
     "material": "granite-grey"
@@ -43,7 +43,8 @@
       "k_complete_20260901_image_00",
       "bilibili-BV118QgBPEMk@00:12"
     ],
-    "note": "校方 K 组团竣工图集：低翼的连续橙色墙体围住浅灰门套，其上是退入的暗带和出挑的白色面层；高翼有密排竖窗。另张现场施工图只辅助识别体量，不混用邻栋宿舍样式。未调查的侧面色带延续、精确高度和门洞数均为近似。"
+    "observed": "2026 年 9 月学校竣工图集首幅与同页院内视角：高翼三排窄深窗之间有浅色竖梃，窗上宽檐可辨大块板缝；低翼为橙色墙体，浅石色门套有厚侧壁、顶檐，后面是深色玻璃及横档。",
+    "inferred": "按地图高翼与橙色低翼定位。主立面板缝、窗格数量、进深和门套收分按照片比例估计，后立面未复核。玻璃基面贴附低翼前方既有分段，不据此指定商铺、门扇数或通行路线。施工期画面只作组团位置对照。"
   },
   "facade_chord_m": 10.0,
   "public_hall_details": [
@@ -57,7 +58,9 @@
             0.56
           ],
           "projection_m": 0.48,
-          "material": "facade-oxide-orange"
+          "material": "facade-oxide-orange",
+          "course_m": 0.9,
+          "joint_material": "roof-terracotta"
         },
         {
           "height_fraction": [
@@ -73,27 +76,48 @@
             1.0
           ],
           "projection_m": 0.87,
-          "material": "tile-white"
+          "material": "concrete-light"
         }
-      ]
+      ],
+      "facing_tolerance_m": 1.0
     },
     {
-      "kind": "portal",
-      "source_form": "form/仙林/南四食堂/34",
-      "bearing": 74,
-      "width_m": 19.6,
-      "height_m": 6.25,
-      "surround": "concrete-light",
-      "portal_width_m": 18.9,
-      "portal_height_m": 6.15,
-      "jamb_m": 1.15,
-      "canopy_depth_m": 2.15,
-      "glazing": "glass-dark",
-      "structural_grid": [
-        0,
-        1
+      "kind": "stone-screen",
+      "source_form": "form/仙林/南四食堂/35",
+      "bearing": 75,
+      "slide_m": 22.0,
+      "width_m": 43.0,
+      "sill_m": 5.2,
+      "head_setback_m": 0.05,
+      "grid": [
+        15,
+        3
       ],
-      "front_depth_m": 0.92
+      "jamb_m": 1.35,
+      "fin_m": 0.6,
+      "spandrel_m": 0.76,
+      "crown_m": 1.6,
+      "panel_m": 1.65,
+      "joint_m": 0.045,
+      "projection_m": 0.75,
+      "material": "concrete-light"
+    },
+    {
+      "kind": "glazed-hood",
+      "source_form": "form/仙林/南四食堂/33",
+      "bearing": 75,
+      "slide_m": -1.15,
+      "width_m": 13.6,
+      "height_m": 6.15,
+      "jamb_m": 1.0,
+      "splay_m": 0.44,
+      "beam_m": 1.0,
+      "hood_m": 1.55,
+      "glazing": "glass-dark",
+      "surround": "concrete-light",
+      "lights": 7,
+      "transom_m": 3.05,
+      "panel_m": 1.7
     }
   ]
 }

@@ -116,11 +116,17 @@ def podium_cladding(out, spec, form):
     """Separate low-wing facing, recessed window band and overhanging upper fascia on its mapped form."""
     footprint, base, top = max(form, key=lambda row: row[0].area)
     h = top-base
+    shell = footprint.simplify(.25, preserve_topology=True)
+    if 'facing_tolerance_m' in spec:
+        # Only regularise the low wing's shallow raster steps. Never span a court or genuine recess.
+        shell = footprint.convex_hull
+        if footprint.interiors or shell.hausdorff_distance(footprint) > spec['facing_tolerance_m']:
+            raise ValueError('podium facing departs too far from its mapped form')
     for layer in spec['layers']:
         lower, upper = layer['height_fraction']
         if not 0 <= lower < upper <= 1: raise ValueError('podium cladding height outside mapped wing')
         parts = out.part(layer['material'])
-        skin = footprint.simplify(.25, preserve_topology=True).buffer(layer['projection_m'], join_style=2)
+        skin = shell.buffer(layer['projection_m'], join_style=2)
         for f in polygons(skin):
             walls(parts, f, base+h*lower, base+h*upper, occlude_foot=False)
             # Show soffits where the fascia returns; do not fill across adjacent higher roofs.
@@ -128,7 +134,129 @@ def podium_cladding(out, spec, form):
             for edge in polygons(lip):
                 flat(parts,edge,base+h*lower,up=False)
                 flat(parts,edge,base+h*upper)
+            if 'course_m' in layer:
+                n = max(1,round(h*(upper-lower)/layer['course_m']))
+                seam = f.buffer(.018,join_style=2)
+                for j in range(1,n):
+                    z = base+h*(lower+(upper-lower)*j/n)
+                    walls(out.part(layer['joint_material']),seam,z-.018,z+.018,occlude_foot=False)
 
+
+
+def front_plane(footprint, spec):
+    """A flat facing must clear every survey vertex across its width, not just the midpoint."""
+    bearing, width = spec['bearing'], spec['width_m']
+    f = Elevation(frontage_position(footprint, bearing, spec.get('slide_m', 0)), bearing)
+    local = affinity.affine_transform(footprint, (f.tx, f.ty, f.nx, f.ny,
+                                      -f.x*f.tx-f.y*f.ty, -f.x*f.nx-f.y*f.ny))
+    half = width/2
+    strip = local.intersection(rectangle(-half, local.bounds[1]-1, half, local.bounds[3]+1))
+    if strip.is_empty or strip.bounds[0] > -half+.02 or strip.bounds[2] < half-.02:
+        raise ValueError('front facing is wider than its supporting wing')
+    front = strip.bounds[3]
+    f.x += front*f.nx
+    f.y += front*f.ny
+    return f
+
+
+def jointed_course(f, out, mat, x0, x1, low, high, face, pitch, seam):
+    """Thin stone faces on continuous recessed backing; grooves do not enter the window bays."""
+    n = max(1, round((x1-x0)/pitch))
+    step = (x1-x0)/n
+    f.add(out, 'granite-grey', x0, .05, low, x1, face-.05, high)
+    for i in range(n):
+        left, right = x0+i*step+seam/2, x0+(i+1)*step-seam/2
+        f.add(out, mat, left, face-.06, low+seam/2, right, face, high-seam/2)
+
+
+def stone_screen(out, spec, form):
+    """Three reading distances: pale perimeter, proud vertical fins, separate cladding courses."""
+    p, base, top = max(form, key=lambda row: row[0].area)
+    f = front_plane(p, spec)
+    w = spec['width_m']; low = base + spec['sill_m']
+    head = top - spec['head_setback_m']
+    jamb, fin, spandrel, crown = (spec[k] for k in ('jamb_m', 'fin_m', 'spandrel_m', 'crown_m'))
+    cols, rows = spec['grid']
+    pitch, seam = spec['panel_m'], spec['joint_m']
+    if not (isinstance(cols, int) and cols > 1 and isinstance(rows, int) and rows >= 1
+            and 0 < seam < min(fin, spandrel, pitch)/3 and low < head <= top):
+        raise ValueError('invalid stone screen grid')
+    left, right = -w/2, w/2
+    cell = (w-2*jamb)/cols
+    pitch_z = (head-low-crown)/rows
+    if cell <= fin or pitch_z <= spandrel or jamb <= seam or crown <= seam:
+        raise ValueError('stone screen proportions close its windows')
+    face, mat = spec['projection_m'], spec['material']
+    # A single wall of deeply recessed dark glass remains visible only in the window apertures.
+    # The existing rear-wall bays do not generate hidden duplicates behind the replacement.
+    out.placements[:] = [item for item in out.placements if not (
+        item.component == 'window-casement' and low <= item.z+item.params['h_m'] and item.z < head
+        and abs((item.x-f.x)*f.tx+(item.y-f.y)*f.ty) < w/2
+        and -1.6 <= (item.x-f.x)*f.nx+(item.y-f.y)*f.ny <= .35
+        and -math.sin(item.yaw)*f.nx+math.cos(item.yaw)*f.ny > .9)]
+    f.add(out, 'glass-dark', left+.08, .075, low, right-.08, .12, head)
+    for row in range(rows):
+        z0 = low+row*pitch_z
+        jointed_course(f,out,mat,left,right,z0,z0+spandrel,face,pitch,seam)
+        z0 += spandrel; z1 = low+(row+1)*pitch_z
+        for a,b in ((left,left+jamb),(right-jamb,right)):
+            jointed_course(f,out,mat,a,b,z0,z1,face,pitch,seam)
+        for j in range(1,cols):
+            u = left+jamb+j*cell
+            f.add(out, mat, u-fin/2, .09, z0, u+fin/2, face, z1)
+    # Broad head is in two courses rather than a row of domestic white-finish tiles.
+    for j in range(2):
+        a = head-crown+j*crown/2
+        jointed_course(f,out,mat,left,right,a,a+crown/2,face,pitch,seam)
+
+
+def glazed_hood(out, spec, form):
+    """Portal in the orange podium: deep opening, dark glazing, a single stone head at the top."""
+    p, base, top = max(form, key=lambda row: row[0].area)
+    f = front_plane(p, spec)
+    half = spec['width_m']/2
+    low, h = base+.10, spec['height_m']
+    beam, jamb, splay, hood = (spec[k] for k in ('beam_m','jamb_m','splay_m','hood_m'))
+    head = low+h-beam
+    if not (0 < spec['transom_m'] < head-low < h and low+h <= top
+            and 0 < jamb < jamb+splay < half and hood > .35 and spec['lights'] > 1):
+        raise ValueError('invalid glazed hood')
+    mat = spec['surround']
+    f.add(out, spec['glazing'], -half+jamb-.06,.10,low,half-jamb+.06,.17,head+.04)
+    # The dark frame and low transom are separate from the pale overhang; no canopy bisects the glass.
+    transom = low+spec['transom_m']
+    inner = half-jamb
+    for i in range(spec['lights']+1):
+        x = -inner+2*inner*i/spec['lights']
+        f.add(out,'stone-dark-grey',x-.055,.17,low,x+.055,.29,head)
+    f.add(out,'stone-dark-grey',-inner,.17,transom-.055,inner,.29,transom+.055)
+    def point(x,y,z):
+        return (f.x+f.tx*x+f.nx*y, f.y+f.ty*x+f.ny*y, z)
+    face = out.part(mat)
+    def panel_quad(points, uv):
+        face.quad(*points,*uv)
+    for sign in (-1,1):
+        # Tapered side return: the inside edge leans towards the head, as in the front photograph.
+        outer = sign*half
+        def jamb_x(z):
+            return sign*(inner-splay*(z-low)/(head-low))
+        # Split the facing and the deep inside return at the same two joints.
+        for j in range(3):
+            a = low+j*(head-low)/3; b = low+(j+1)*(head-low)/3
+            if j: a += .02
+            if j < 2: b -= .02
+            lo, hi = sorted((outer,jamb_x(a))); l1,r1 = sorted((outer,jamb_x(b)))
+            edges = [(lo,a),(hi,a),(r1,b),(l1,b)]
+            # CCW in (x,z) faces -y, so reverse the front winding.
+            panel_quad([point(x,hood,z) for x,z in edges[::-1]], edges[::-1])
+            panel_quad([point(x,.12,z) for x,z in edges],edges)
+            for (u,z),(v,t) in zip(edges,edges[1:]+edges[:1]):
+                panel_quad([point(u,hood,z),point(v,hood,t),point(v,.12,t),point(u,.12,z)],
+                           [(0,0),(math.hypot(v-u,t-z),0),(math.hypot(v-u,t-z),hood),(0,hood)])
+        # Dark joint backing stays behind the cut face, never across the glass.
+        f.add(out,'granite-grey',min(outer,sign*(half-jamb+.08)),.13,low,
+              max(outer,sign*(half-jamb+.08)),hood-.045,head)
+    jointed_course(f,out,mat,-half,half,head,low+h,hood,spec['panel_m'],.045)
 
 def roof_arc(out, spec, form):
     """A clipped raised crescent, not a circular auditorium invented outside the surveyed roof."""
@@ -141,36 +269,76 @@ def roof_arc(out, spec, form):
         return affinity.translate(affinity.rotate(ring, angle, origin=(0,0)), x, y)
     safe = p.buffer(-.6)
     if 'joined_spine' in spec:
-        # The aerial view shows a red vertical parapet around a grey half-roof meeting a straight
-        # service gallery. Preserve the visible deck and a thin rim, not a thick painted C on the roof.
-        def orient(g):
-            return affinity.translate(affinity.rotate(g,angle,origin=(0,0)), x, y)
-        half = orient(rectangle(-rx*1.2,-ry*1.2,rx*1.2,.25))
-        deck = ellipse(rx,ry).intersection(half).intersection(safe)
-        rise = spec['rise_m']
-        for geom in polygons(deck):
-            # The flat back of the D disappears into the adjoining slatted service gallery.
-            rim = geom.difference(geom.buffer(-.35))
-            for q in polygons(rim):
-                red = out.part(spec['material']);walls(red,q,top,top+rise,occlude_foot=False)
-                flat(out.part('alu-grey'),q,top+rise)
-            flat(out.part('alu-grey'),geom,top+rise-.36)
-        spine = spec['joined_spine']; lw, ld = spine['length_m']/2, spine['depth_m']
-        strips = [rectangle(-lw,0,lw,.28), rectangle(-lw,ld-.28,lw,ld)]
-        n = round(2*lw/spine['pitch_m'])
-        for i in range(n+1):
-            at = min(2*lw-.20,i*2*lw/n)
-            strips.append(rectangle(-lw+at,.28,-lw+at+.20,ld-.28))
-        for strip in strips:
-            for q in polygons(orient(strip).intersection(safe)):
-                material = out.part('paint-grey')
-                walls(material,q,top+.10,top+rise+.4,occlude_foot=False)
-                flat(material,q,top+rise+.4)
+        theatre_roof(out, spec, safe, x, y, top)
         return
     plan = ellipse(rx, ry).difference(ellipse(rx*.88, ry*.94, ry*.27)).intersection(safe)
     for q in polygons(plan):
         part = out.part(spec['material']); walls(part, q, top, top+spec['rise_m'], occlude_foot=False)
         flat(part, q, top+spec['rise_m'])
+
+
+def theatre_roof(out, spec, safe, x, y, top):
+    """An open-ended curved wall and lower, D-shaped roof; no red wall on the diameter."""
+    rx, ry = spec['radii_m']
+    skin, rise, deck_h = spec['rim_m'], spec['rise_m'], spec['deck_rise_m']
+    if not 0 < skin < min(rx,ry) or not 0 < deck_h < rise:
+        raise ValueError('invalid theatre rim or deck')
+    angle = math.radians(spec['axis_from_east_deg'])
+    cs, sn = math.cos(angle), math.sin(angle)
+    def xy(u,v):
+        return (x+cs*u-sn*v, y+sn*u+cs*v)
+    def arc(t, inset):
+        return xy((rx-inset)*math.cos(t), (ry-inset)*math.sin(t))
+    # Outer and inner arcs share stations. Only the tips have a red end face: the gallery occupies
+    # the flat side. Resist silently slicing an entire new wall across the roof if the fit is wrong.
+    n = 48
+    ts = [math.pi+i*math.pi/n for i in range(n+1)]
+    outer, inner = [arc(t,0) for t in ts], [arc(t,skin) for t in ts]
+    footprint = Polygon(outer)
+    if not safe.covers(footprint):
+        raise ValueError('theatre roof exceeds its mapped support')
+    deck = out.part(spec['deck_material'])
+    flat(deck, Polygon(inner), top+deck_h)
+    red = out.part(spec['material']); inside = out.part(spec['lining'])
+    def side(part,a,b,z0,z1):
+        w = math.dist(a,b)
+        part.quad((*a,z0),(*b,z0),(*b,z1),(*a,z1),(0,z0),(w,z0),(w,z1),(0,z1))
+    for a,b,c,d in zip(outer,outer[1:],inner[1:],inner):
+        side(red,a,b,top,top+rise)
+        side(inside,c,d,top+deck_h,top+rise)
+        red.quad((*a,top+rise),(*b,top+rise),(*c,top+rise),(*d,top+rise),a,b,c,d)
+    side(red,inner[0],outer[0],top,top+rise)
+    side(red,outer[-1],inner[-1],top,top+rise)
+    # Expose the thickness of the roof at its straight edge, not a red return across the opening.
+    side(deck,inner[-1],inner[0],top,top+deck_h)
+    curved_line = LineString(inner)
+    ribs = max(2,round(curved_line.length/spec['rib_pitch_m']))
+    for i in range(1,ribs):
+        at = i*curved_line.length/ribs
+        p,q = (curved_line.interpolate(at+s).coords[0] for s in (-.08,.08))
+        ux,uy = q[0]-p[0], q[1]-p[1]; span = math.hypot(ux,uy)
+        nx,ny = -uy/span*.13,ux/span*.13   # into the court, away from the red outer skin
+        rib = Polygon([p,q,(q[0]+nx,q[1]+ny),(p[0]+nx,p[1]+ny)])
+        walls(out.part('alu-grey'),rib,top+deck_h,top+rise-.06,occlude_foot=False)
+        flat(out.part('alu-grey'),rib,top+rise-.06)
+    spine = spec['joined_spine']; half, depth = spine['length_m']/2, spine['depth_m']
+    def member(x0,y0,x1,y1,z0,z1):
+        poly = Polygon([xy(x0,y0),xy(x1,y0),xy(x1,y1),xy(x0,y1)])
+        if not safe.covers(poly):
+            raise ValueError('theatre gallery exceeds its mapped roof')
+        grey = out.part('paint-grey')
+        walls(grey,poly,z0,z1,occlude_foot=False); flat(grey,poly,z1)
+        if z0 > top: flat(grey,poly,z0,up=False)
+    beam_top, beam_depth = top+rise+.22,.30
+    for v in (0,depth-.25):
+        member(-half,v,half,v+.25,beam_top-beam_depth,beam_top)
+    count = max(2,round(2*half/spine['pitch_m']))
+    for i in range(count+1):
+        u = -half+.11+(2*half-.22)*i/count
+        member(u-.11,.25,u+.11,depth-.25,beam_top-beam_depth,beam_top)
+        if i%2 == 0 or i == count:
+            for v in (0,depth-.25):
+                member(u-.11,v,u+.11,v+.25,top,beam_top-beam_depth)
 
 
 def features(out, grammar, forms):
@@ -180,5 +348,7 @@ def features(out, grammar, forms):
         form = forms[spec['source_form']]
         if spec['kind'] == 'portal': portal(out, spec, form)
         elif spec['kind'] == 'podium-cladding': podium_cladding(out, spec, form)
+        elif spec['kind'] == 'stone-screen': stone_screen(out, spec, form)
+        elif spec['kind'] == 'glazed-hood': glazed_hood(out, spec, form)
         elif spec['kind'] == 'roof-arc': roof_arc(out, spec, form)
         else: raise ValueError(f'{out.id}: unsupported hall detail {spec["kind"]}')
