@@ -6,6 +6,8 @@ import math
 
 from shapely.geometry import Point, Polygon
 
+from .facade_runs import paths
+from .landmarks import colonnade
 from .mesh import Part, box, flat, rings, walls
 
 FACINGS = (('N', 0.), ('E', 90.), ('S', 180.), ('W', 270.))
@@ -113,6 +115,14 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
             roof_equipment(out, grammar, polygon, height)
 
     for feature in grammar.get('features', []):
+        if feature.get('kind') == 'roof-screen':
+            for g, _, t in solids:
+                if abs(t-top) < .02:
+                    band_around(out, g, t-feature['h_m'], t+parapet, .10, feature['material'])
+            continue
+        if feature.get('kind') == 'colonnade':
+            colonnade(out, feature, solids)
+            continue
         at = entrances.get(feature.get('entrance'))
         if at is None:
             continue
@@ -139,12 +149,11 @@ def band_around(out: Built, polygon: Polygon, z0, z1, depth, material):
 def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, rooms):
     rules = grammar.get('facades', [])
     for ring_kind, ring in rings(polygon):
-        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
-            length = math.hypot(x1 - x0, y1 - y0)
+        for run in paths(ring, grammar.get('facade_chord_m', 0.)):
+            length = run.length
             if length < 1:
                 continue
-            dx, dy = (x1 - x0) / length, (y1 - y0) / length
-            nx, ny = dy, -dx
+            _, _, nx, ny, _ = run.face(length/2, min(1., length))
             side = facing(nx, ny)
             rule = next((r for r in rules if matches(r['where'], ring_kind, side, length)), None)
             if rule is None:
@@ -157,7 +166,7 @@ def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, ro
             rhythm = rule.get('rhythm', 'A')
             for i in range(n):
                 t = rule.get('margin_m', 0.) + (i + .5) * bay
-                cx, cy = x0 + dx * t, y0 + dy * t
+                cx, cy, nx, ny, yaw = run.face(t, bay * .96)
                 letter = rhythm[i % len(rhythm)]
                 for level, (z, h) in enumerate(floors, 1):
                     if z < base - .01 or z + h > height + .01:
@@ -172,11 +181,12 @@ def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, ro
                         break
             if 'piers' in rule:
                 spec = rule['piers']
-                for i in range(n + 1):
+                for i in range(n if run.closed else n + 1):
                     t = rule.get('margin_m', 0.) + i * bay
                     params = {k: v for k, v in spec.items() if k != 'c'}
                     params['h_m'] = round(height - base, 2)
-                    out.placements.append(Placement(spec['c'], params, x0 + dx * t, y0 + dy * t, base, yaw))
+                    px, py, _, _, pyaw = run.face(t, min(bay, .8))
+                    out.placements.append(Placement(spec['c'], params, px, py, base, pyaw))
 
 
 def matches(where, ring_kind, side, length):

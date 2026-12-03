@@ -8,6 +8,7 @@
   "grass":          { "base_color": "#5E7F3E", "roughness": 0.95, "metallic": 0,   "pattern": { "kind": "grass", "variation": 0.15 }, "emission": null },
   "paint-grey":     { "base_color": "#A9ABAD", "roughness": 0.7,  "metallic": 0,   "pattern": { "kind": "plain" }, "emission": null },
   "paving-grey":    { "base_color": "#B8B3AA", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "paving", "size_m": [0.6, 0.6], "joint_m": 0.008, "joint_color": "#8F8A82", "variation": 0.06 }, "emission": null },
+  "roof-terracotta": { "base_color": "#AD6450", "roughness": 0.78, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
   "roof-membrane":  { "base_color": "#BDB9B1", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.06 }, "emission": null },
   "tile-white":     { "base_color": "#E3E1DC", "roughness": 0.55, "metallic": 0,   "pattern": { "kind": "tile", "size_m": [0.24, 0.06], "joint_m": 0.006, "joint_color": "#BDB8AE", "variation": 0.04 }, "emission": null },
   "tile-warm-grey": { "base_color": "#CFCAC1", "roughness": 0.55, "metallic": 0,   "pattern": { "kind": "tile", "size_m": [0.24, 0.06], "joint_m": 0.006, "joint_color": "#A8A296", "variation": 0.05 }, "emission": null },

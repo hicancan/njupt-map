@@ -6,6 +6,7 @@ from shapely import STRtree, union_all
 from shapely.geometry import LineString, Polygon, box as rect, shape
 from shapely.ops import transform
 
+from .landmarks import surface_details
 from .mesh import Part, flat
 
 TILE_M = 256.
@@ -35,6 +36,7 @@ def surfaces(layers: dict, local, rules: dict, area: Polygon):
             g = local(shape(f['geometry']))
             if g.intersects(area):
                 out += [(material, piece, z) for piece in polygons(g.intersection(area))]
+    out.extend(surface_details(layers, local, rules.get('landmark_detail'), area))
     return out
 
 
