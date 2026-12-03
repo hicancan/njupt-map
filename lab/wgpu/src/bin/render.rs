@@ -5,12 +5,12 @@ mod native {
     use campus_render::{
         gpu::Renderer,
         orbit,
-        scene::{sun, Camera, Manifest, Scene, Span},
+        scene::{sun, Camera, Manifest, Scene},
     };
     use glam::Vec3;
     use std::{
         fs::{self, File},
-        io::{BufWriter, Read, Seek, SeekFrom},
+        io::BufWriter,
         path::Path,
         sync::Arc,
         time::Instant,
@@ -27,12 +27,6 @@ mod native {
             .find(|a| a[0] == k)
             .map(|a| a[1].clone())
     }
-    fn span(f: &mut File, s: &Span) -> Result<Vec<u8>> {
-        f.seek(SeekFrom::Start(s.offset))?;
-        let mut b = vec![0; s.length.try_into()?];
-        f.read_exact(&mut b)?;
-        Ok(b)
-    }
     fn visible(
         s: &mut Scene,
         cam: &Camera,
@@ -43,13 +37,13 @@ mod native {
         let ids = s.visible(cam);
         let changed = !ids.is_empty();
         if changed && !s.has_palette() {
-            let p = span(file, &s.manifest.palette.span)?;
+            let p = s.manifest.palette.span.read(file)?;
             s.set_palette(&p)?;
-            *bytes += p.len() as u64;
+            *bytes += s.manifest.palette.span.length;
         }
         for id in ids.into_iter().take(limit) {
-            let b = span(file, &s.manifest.chunks[id].span)?;
-            *bytes += b.len() as u64;
+            let b = s.manifest.chunks[id].span.read(file)?;
+            *bytes += s.manifest.chunks[id].span.length;
             s.add(id, &b)?;
         }
         Ok(changed)
@@ -115,14 +109,15 @@ mod native {
         let dir = Path::new(&dir);
         let json = fs::read_to_string(dir.join("manifest.json"))?;
         let m: Manifest = serde_json::from_str(&json)?;
-        ensure!(
-            Path::new(&m.pack).components().count() == 1,
-            "invalid pack basename"
-        );
+        let pack_size = m.pack_size()?;
         let mut file = File::open(dir.join(&m.pack))?;
-        let eager = span(&mut file, &m.eager)?;
-        let mut bytes = json.len() as u64 + eager.len() as u64;
-        let mut scene = Scene::new(&json, &eager)?;
+        ensure!(
+            file.metadata()?.len() == pack_size,
+            "pack size disagrees with manifest"
+        );
+        let eager = m.eager.read(&mut file)?;
+        let mut bytes = json.len() as u64 + m.eager.length;
+        let mut scene = Scene::from_manifest(m, &eager)?;
         if let Some(l) = value("--lights") {
             scene.set_lights(&serde_json::from_str::<Vec<usize>>(&l)?)?;
         }
@@ -206,7 +201,10 @@ mod native {
                 "geometry_budget": r.geometry_budget(),
                 "renderer": "wgpu", "backend": r.adapter_name, "time": time,
                 "width": cam.width, "height": cam.height, "duration_ms": duration_ms,
-                "frame_count": n, "first_frame_ms": first, "first_frame_data_bytes": m.eager.length,
+                "frame_count": n, "first_frame_ms": first,
+                "first_frame_data_bytes": scene.manifest.eager.length,
+                "first_frame_eager_wire_bytes": scene.manifest.eager.length,
+                "first_frame_decoded_eager_bytes": scene.manifest.eager.raw_length,
                 "total_pack_bytes": bytes - json.len() as u64, "manifest_bytes": json.len(),
                 "mean_frame_ms": duration_ms / n as f64, "p95_frame_ms": frames[(n * 95).div_ceil(100) - 1],
                 "mean_draw_calls": draws as f64 / n as f64, "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
@@ -234,6 +232,9 @@ mod native {
                 serde_json::json!({
                     "adapter":r.adapter_name,"out":path,"scene_bytes":bytes,"triangles":r.triangles(),
                     "first_eager_ms":first,"draw_calls":draws,"geometry_budget":r.geometry_budget(),
+                    "first_frame_scene_bytes":firstbytes,
+                    "first_frame_eager_wire_bytes":scene.manifest.eager.length,
+                    "first_frame_decoded_eager_bytes":scene.manifest.eager.raw_length,
                     "lake_plane_m":r.lake_plane().map(|p| p.level),
                     "planar_pass":r.mirror_buffer(&cam).is_some(),
                 })

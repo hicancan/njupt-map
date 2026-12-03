@@ -1,6 +1,14 @@
-use campus_render::scene::{sun, Camera, Scene};
+use campus_render::scene::{sun, Camera, Manifest, Scene, Span};
+use flate2::{write::DeflateEncoder, Compression};
 use glam::Vec3;
 use serde_json::json;
+use std::io::{Cursor, Write};
+
+fn compress(raw: &[u8]) -> Vec<u8> {
+    let mut writer = DeflateEncoder::new(Vec::new(), Compression::best());
+    writer.write_all(raw).unwrap();
+    writer.finish().unwrap()
+}
 // Two triangles with distinct materials / IDs permit testing which instance survived streaming.
 fn section(meshes: &[(bool, i16)], instances: &[(u16, u16, u16, u16, f32)]) -> Vec<u8> {
     let mut v = Vec::from(*b"NJTS");
@@ -55,9 +63,10 @@ fn fixture() -> (serde_json::Value, Vec<u8>, Vec<u8>, Vec<u8>) {
     let e = section(&[(false, 0)], &[(1, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
     let p = section(&[(true, 2)], &[]);
     let c = section(&[(false, 1)], &[(1, 0, 65535, 0, 0.), (0, 0, 0, 0, 0.)]);
-    let m = json!({"format":"njupt-twin/1","pack":"twin.pack","eager":{"offset":0,"length":e.len()},
-        "palette":{"offset":e.len(),"length":p.len(),"count":1},
-        "chunks":[{"id":"0_0","bounds":[-3,-3,3,3],"offset":e.len()+p.len(),"length":c.len(),"buildings":[0]}],
+    let [we, wp, wc] = [&e, &p, &c].map(|raw| compress(raw).len());
+    let m = json!({"format":"njupt-twin/2","pack":"twin.pack","eager":{"offset":0,"length":we,"raw_length":e.len()},
+        "palette":{"offset":we,"length":wp,"raw_length":p.len(),"count":1},
+        "chunks":[{"id":"0_0","bounds":[-3,-3,3,3],"offset":we+wp,"length":wc,"raw_length":c.len(),"buildings":[0]}],
         "buildings":["A","B"],"rooms":["A-101"],
         "materials":[{"base_color":"#eeeeee","roughness":0.3,"metallic":0,"pattern":{"kind":"plain"},"emission":"room"}]});
     (m, e, p, c)
@@ -100,7 +109,7 @@ fn eager_has_no_palette_and_detail_is_atomic() {
 }
 #[test]
 fn ranks_all_chunks_by_default_eye_with_stable_ties() {
-    let (mut m, e, _, c) = fixture();
+    let (mut m, e, _, _) = fixture();
     let src = m["chunks"][0].clone();
     m["chunks"] = json!([]);
     for (j, bounds) in [
@@ -115,7 +124,8 @@ fn ranks_all_chunks_by_default_eye_with_stable_ties() {
         let mut v = src.clone();
         v["id"] = json!(j.to_string());
         v["bounds"] = json!(bounds);
-        v["offset"] = json!(src["offset"].as_u64().unwrap() + j as u64 * c.len() as u64);
+        v["offset"] =
+            json!(src["offset"].as_u64().unwrap() + j as u64 * src["length"].as_u64().unwrap());
         m["chunks"].as_array_mut().unwrap().push(v);
     }
     let s = Scene::new(&m.to_string(), &e).unwrap();
@@ -246,4 +256,82 @@ fn room_pick_uses_nearest_linked_surface_not_room_name_or_footprint() {
     let reverse = Camera::looking(Vec3::new(0., -0.15, -10.), Vec3::ZERO, 512, 512);
     let hit = s.bake().hit_entity(&reverse, 0.5, 0.5).unwrap();
     assert_eq!((hit.building, hit.room), (0, None));
+}
+
+#[test]
+fn reads_exactly_one_raw_deflate_stream_per_span() {
+    let (m, e, p, c) = fixture();
+    let model: Manifest = serde_json::from_value(m.clone()).unwrap();
+    let wire: Vec<_> = [&e, &p, &c].iter().flat_map(|b| compress(b)).collect();
+    assert_eq!(model.pack_size().unwrap(), wire.len() as u64);
+    assert_ne!(model.eager.length, model.eager.raw_length);
+    assert_eq!(model.eager.read(&mut Cursor::new(&wire)).unwrap(), e);
+    assert_eq!(model.palette.span.read(&mut Cursor::new(&wire)).unwrap(), p);
+    assert_eq!(
+        model.chunks[0].span.read(&mut Cursor::new(&wire)).unwrap(),
+        c
+    );
+    assert!(model.eager.read(&mut Cursor::new(&e[..12])).is_err());
+    assert!(Scene::new(&m.to_string(), &wire[..model.eager.length as usize]).is_err());
+    let mut old = m.clone();
+    old["format"] = json!("njupt-twin/1");
+    assert!(Scene::new(&old.to_string(), &e).is_err());
+    let mut gap = m.clone();
+    gap["palette"]["offset"] = json!(model.eager.length + 1);
+    assert!(Scene::new(&gap.to_string(), &e).is_err());
+    let mut missing = m.clone();
+    missing["palette"]
+        .as_object_mut()
+        .unwrap()
+        .remove("raw_length");
+    assert!(Scene::new(&missing.to_string(), &e).is_err());
+
+    let assert_bad = |data: &[u8], size: usize| {
+        let span = Span {
+            offset: 0,
+            length: data.len() as u64,
+            raw_length: size as u64,
+        };
+        assert!(span.read(&mut Cursor::new(data)).is_err());
+    };
+    let mut one = compress(&e);
+    assert_bad(&one, e.len() - 1);
+    assert_bad(&one, e.len() + 1);
+    assert_bad(&one, 32 * 1024 * 1024 + 1);
+    assert_bad(&one[..one.len() - 1], e.len());
+    let valid = one.clone();
+    one.extend_from_slice(&valid);
+    assert_bad(&one, e.len());
+    one[0] = 0xff; // invalid last-block type
+    assert_bad(&one, e.len());
+    let mut zlib = flate2::write::ZlibEncoder::new(Vec::new(), Compression::best());
+    zlib.write_all(&e).unwrap();
+    assert_bad(&zlib.finish().unwrap(), e.len());
+}
+
+#[test]
+#[ignore = "set TWIN_PACK_DIR to a compiled v2 campus"]
+fn cross_check_compiler_pack() {
+    let dir = std::path::PathBuf::from(std::env::var_os("TWIN_PACK_DIR").unwrap());
+    let manifest: Manifest =
+        serde_json::from_reader(std::fs::File::open(dir.join("manifest.json")).unwrap()).unwrap();
+    let total = manifest.pack_size().unwrap();
+    let mut pack = std::fs::File::open(dir.join("twin.pack")).unwrap();
+    assert_eq!(pack.metadata().unwrap().len(), total);
+    let eager = manifest.eager.read(&mut pack).unwrap();
+    let mut s = Scene::from_manifest(manifest, &eager).unwrap();
+    assert!(!s.bake_section(None).i.is_empty());
+    s.set_palette(&s.manifest.palette.span.read(&mut pack).unwrap())
+        .unwrap();
+    for id in 0..s.manifest.chunks.len() {
+        let bytes = s.manifest.chunks[id].span.read(&mut pack).unwrap();
+        s.add(id, &bytes).unwrap();
+    }
+    assert_eq!(s.loaded().count(), s.manifest.chunks.len());
+    println!(
+        "{} sections, {} wire bytes, {} decoded eager bytes",
+        s.loaded().count() + 2,
+        total,
+        eager.len()
+    );
 }

@@ -63,7 +63,7 @@ for (const mode of run) {
       headers['Content-Range'] = `bytes ${a}-${b}/${file.raw.length}`;
       body = file.raw.subarray(a,b+1);
       code = 206;
-    } else if (/gzip/.test(req.headers['accept-encoding'] || '')) {
+    } else if (!name.endsWith('.pack') && /gzip/.test(req.headers['accept-encoding'] || '')) {
       body = file.gzip; headers['Content-Encoding'] = 'gzip';
     } else body = file.raw;
     request.push({name,code,range:req.headers.range || null,acceptEncoding:req.headers['accept-encoding'] || null,
@@ -258,11 +258,12 @@ async function probe(mode,url,requests) {
     const packs=requests.filter(r=>r.name.endsWith('.pack'));
     const manifest=JSON.parse(asset.get('data/manifest.json').raw);
     assert.equal(packs[0].range,`bytes=0-${manifest.eager.length-1}`);
+    assert.equal(manifest.format,'njupt-twin/2');
+    assert.equal(packs[0].encoding,'identity');
     if (mobile) {
       assert.equal(packs.length,1);
       assert.equal(packs[0].code,200);
-      const transfer = /gzip/.test(packs[0].acceptEncoding || '') ? 'gzip' : 'identity';
-      assert.equal(packs[0].encoding,transfer);
+      assert.equal(packs[0].body,asset.get('data/twin.pack').raw.length);
       assert.equal(first.stats.sceneBytes,asset.get('data/twin.pack').raw.length+asset.get('data/manifest.json').raw.length);
     } else {
       assert.ok(packs.length>=3 && packs.every(r=>r.code===206 && !r.range.includes(',')));

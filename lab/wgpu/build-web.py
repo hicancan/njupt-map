@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 
+from pack_contract import SECTION_LIMIT
 from preview_data import bundle
 
 root = Path(__file__).resolve().parent
@@ -109,12 +110,17 @@ report = {"mode":args.variant, "variants":built, "files":files,
           "first_route":total(front(variants[:1])), "entire_site":total(files),
           "renderer_revision":args.renderer_revision,"library_only":args.library_only,
           "gzip_method":"individual files, level 9, no headers or cache"}
+if not args.library_only:
+    bench_common = ["index.html", "campus.css", "boot.mjs", "benchmark.mjs", "loader.mjs", "pack.mjs", "pkg/mode.js"]
+    bench_primary = [f for f in files if f.startswith(f"pkg/{variants[0]}/")]
+    report["benchmark_first_route"] = total([*bench_common,*bench_primary])
 if args.scene_root:
     m, input_summary = bundle(args.scene_root.resolve(),args.scene_data.resolve(),dst/"data")
     manifest = summary(dst/"data"/"manifest.json")
-    payload = (dst/"data"/"twin.pack").read_bytes()
-    eager = sized(payload[m["eager"]["offset"]:m["eager"]["offset"]+m["eager"]["length"]])
-    full = sized(payload)
+    def segment(span):
+        return {"wire_bytes":span["length"],"raw_bytes":span["raw_length"]}
+    eager = segment(m["eager"])
+    full = input_summary["pack_section_bytes"]
     groups = {"webgpu":variants[:1]}
     if "dual" in variants:
         groups["webgl2"] = ["dual"]
@@ -129,18 +135,18 @@ if args.scene_root:
             "variants":v,"shell":total(common),"renderer":total(f for f in front(v) if f not in common),
             "wasm":{k:files[f"pkg/{k}/campus_render_bg.wasm"] for k in v},
             "manifest":manifest,"eager":eager,"full_pack":full,
-            "first_screen_gzip_independent":comp + eager["gzip"],
-            "first_screen_gzip_with_identity_range":comp + eager["bytes"],
-            "first_screen_identity_range":raw + eager["bytes"],
-            "first_screen_gzip_full_pack":comp + full["gzip"],
-            "first_screen_gzip_shell_identity_full_pack":comp + full["bytes"],
-            "first_screen_identity_full_pack":raw + full["bytes"],
+            "first_screen_gzip_shell_identity_range":comp + eager["wire_bytes"],
+            "first_screen_identity_range":raw + eager["wire_bytes"],
+            "first_screen_gzip_shell_identity_full_pack":comp + full["wire_bytes"],
+            "first_screen_identity_full_pack":raw + full["wire_bytes"],
         }
     report["preview"] = {
         "scene_revision":args.scene_revision,"source":input_summary,"routes":by_route,
         "after_first_screen": {"labels_json":summary(dst/"data"/"labels.json"),"interface":total([] if args.library_only else later)},
-        "chunks":len(m["chunks"]),"palette_bytes":m["palette"]["length"],
-        "full_file_fallback_cap_bytes":32*1024*1024,
+        "sections":{"eager":eager,"palette":segment(m["palette"]),
+                    "chunks":[{"id":c["id"],**segment(c)} for c in m["chunks"]]},
+        "full_response_limit_bytes":SECTION_LIMIT,
+        "byte_estimates":"pack sizes are exact; first-screen totals exclude headers and caching",
     }
 s=json.dumps(report,indent=2)+"\n"
 if args.report:

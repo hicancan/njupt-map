@@ -5,9 +5,13 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pack_contract import sections
 
 
 def read(path):
@@ -28,7 +32,8 @@ def main():
     d = args.browser
     mfile = args.data / "manifest.json"
     m = read(mfile)
-    pack = args.data / m["pack"]
+    pack = args.data / "twin.pack"
+    sections(m, pack.stat().st_size)
     site = read(args.distribution)
     bench, proof, missing, refused = (read(d / f"{name}.json") for name in ("bench", "proof", "missing", "refused"))
     native = read(args.native)
@@ -46,8 +51,16 @@ def main():
         raise ValueError("visual probe and timed runs did not display the same first chunk")
     if (bench["first_frame_scene_bytes"] != mfile.stat().st_size + m["eager"]["length"] or
         native["first_frame_scene_bytes"] != bench["first_frame_scene_bytes"] or
-        bench["first_frame_resource_body_bytes"] != bench["first_frame_scene_bytes"] + site["first_route"]["bytes"]):
+        bench["first_frame_resource_body_bytes"] != bench["first_frame_scene_bytes"] + site["benchmark_first_route"]["bytes"]):
         raise ValueError("first-screen bodies do not reconcile with the served files")
+    for report in (bench, proof, missing, refused, native):
+        if (report["first_frame_eager_wire_bytes"] != m["eager"]["length"] or
+                report["first_frame_decoded_eager_bytes"] != m["eager"]["raw_length"]):
+            raise ValueError("eager wire and decoded byte counts disagree with manifest")
+    eager_wire = next(r for r in bench["network"] if r["path"].endswith(".pack"))
+    if (eager_wire["status"] != 206 or eager_wire["encoding"] != "identity" or
+            eager_wire["length"] != m["eager"]["length"]):
+        raise ValueError("first pack response did not transfer the eager wire range")
     filenames = [d / "proof-eager.png", d / "proof-detail.png"]
     with Image.open(filenames[0]) as a, Image.open(filenames[1]) as b:
         first, second = (np.asarray(im.convert("RGB"), dtype=np.int16) for im in (a, b))
@@ -74,10 +87,16 @@ def main():
         "renderer_revision": args.renderer_revision,
         "input": {"manifest_bytes": mfile.stat().st_size, "pack_bytes": pack.stat().st_size,
                   "manifest_sha256": digest(mfile), "pack_sha256": digest(pack),
-                  "eager": m["eager"], "palette": m["palette"], "chunks": len(m["chunks"])},
+                  "eager": m["eager"], "palette": m["palette"], "chunks": len(m["chunks"]),
+                  "section_bytes": {
+                      "eager": {k:m["eager"][k] for k in ("length","raw_length")},
+                      "palette": {k:m["palette"][k] for k in ("length","raw_length")},
+                      "chunks": [{k:c[k] for k in ("id","length","raw_length")} for c in m["chunks"]],
+                  }},
         "web": {k: bench[k] for k in ("browser", "width", "height", "backend", "variant", "requested_variants",
             "presentation_clock", "first_frame_ms", "first_frame_from_js_ms", "first_frame_scene_bytes",
             "first_frame_resource_body_bytes", "first_frame_transfer_bytes", "first_frame_resources",
+            "first_frame_eager_wire_bytes", "first_frame_decoded_eager_bytes",
             "first_frame_range_count", "first_detail_visible_ms", "first_detail_after_eager_ms",
             "first_detail_chunk", "first_detail_scene_bytes", "duration_s", "frames", "average_frame_ms",
             "p95_frame_ms", "draw_calls_per_frame", "chunks_at_end", "scene_bytes_at_end", "loaded_chunks",
@@ -86,7 +105,7 @@ def main():
         "distribution": site,
         "ordering": {"reference_eye_m": [-40, -705, 113], "method": "planar center distance, manifest index breaks ties; view filtered", "ranked": rows},
         "method": [
-            "Desktop Windows; fresh isolated headless Chrome profile per route. Loopback HTTP, uncompressed bodies, HTTP cache disabled; OS and driver caches not flushed.",
+            "Fresh isolated headless Chrome profile per route. Loopback HTTP identity responses; pack ranges were already compressed by the compiler. HTTP cache disabled; OS and driver caches not flushed.",
             "Web times from navigation; the two initial milestones include GPU completion when supported and two animation frames. No physical panel latency measurement.",
             "First-screen encoded body bytes include the document, scripts, WASM, manifest and eager; transfer bytes are the browser Resource Timing estimate including headers, not packet capture.",
             "Browser orbit samples animation-frame intervals during streaming; native offscreen samples synchronous GPU completion and preloads the rest of the initial frustum before its 30 s orbit.",

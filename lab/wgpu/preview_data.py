@@ -4,6 +4,8 @@ import json
 import shutil
 from pathlib import Path
 
+from pack_contract import validate_pack
+
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -132,15 +134,7 @@ def index(scene_root, manifest):
 
 def bundle(scene_root, source, dest):
     manifest = load(source / "manifest.json")
-    if manifest["format"] != "njupt-twin/1" or manifest["pack"] != "twin.pack":
-        raise ValueError("unexpected scene contract")
-    end = 0
-    for s in [manifest["eager"],manifest["palette"],*manifest["chunks"]]:
-        if s["offset"] != end or s["length"] < 32:
-            raise ValueError("the pack table is not contiguous")
-        end += s["length"]
-    if (source / "twin.pack").stat().st_size != end:
-        raise ValueError("pack length disagrees with manifest")
+    section_bytes = validate_pack(manifest, source / "twin.pack")
     labels = index(scene_root,manifest)
     dest.mkdir(parents=True,exist_ok=True)
     for name in ("manifest.json","twin.pack"):
@@ -154,4 +148,5 @@ def bundle(scene_root, source, dest):
         "spatial_place_labels":sum("anchor" in p for p in labels["places"]),
         "manifest_sha256":hashlib.sha256((dest / "manifest.json").read_bytes()).hexdigest(),
         "pack_sha256":hashlib.sha256((dest / "twin.pack").read_bytes()).hexdigest(),
+        "pack_section_bytes":section_bytes,
     }

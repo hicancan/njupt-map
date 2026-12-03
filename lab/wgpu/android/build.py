@@ -7,11 +7,14 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+from pack_contract import validate_pack
 ABIS = {"arm64-v8a": "aarch64-linux-android", "x86_64": "x86_64-linux-android"}
 MIN_API = 26
 WIN = os.name == "nt"
@@ -93,7 +96,7 @@ def main():
         for f in ("manifest.json", "twin.pack"):
             shutil.copyfile(v.data / f, payload / f)
         manifest = json.loads((payload / "manifest.json").read_text(encoding="utf-8"))
-        require(manifest["format"] == "njupt-twin/1" and manifest["pack"] == "twin.pack", "unexpected pack contract")
+        section_bytes = validate_pack(manifest, payload / "twin.pack")
         rooms = manifest["rooms"]
         ids = sorted(range(len(rooms)), key=lambda i: (hashlib.sha256(rooms[i].encode()).digest(), rooms[i]))
         (payload / "night.json").write_text(json.dumps(sorted(ids[:len(ids)//2])), encoding="utf-8")
@@ -127,6 +130,7 @@ def main():
             "rust_profile": v.profile, "signing_identity": "ephemeral local test key",
             "abis": {abi: {"library_bytes": so.stat().st_size, "sha256": hashlib.sha256(so.read_bytes()).hexdigest()}
                      for abi, so in libs.items()},
+            "pack_section_bytes": section_bytes,
             "pack_sha256": hashlib.sha256((v.data / "twin.pack").read_bytes()).hexdigest(),
             "elf_and_zip_alignment_bytes": 16384, "required_api": MIN_API, "has_code_dex": False, "internet_permission": False,
         }

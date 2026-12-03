@@ -177,6 +177,7 @@ dependencies = [
  "bytemuck",
  "chrono",
  "console_error_panic_hook",
+ "flate2",
  "glam",
  "js-sys",
  "png",

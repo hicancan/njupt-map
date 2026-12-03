@@ -70,11 +70,17 @@ const unsubscribe = renderer.onFrame(({fps, p95FrameMs, backend, chunksLoaded}) 
   only when needed. Caller canvases must not already have a conflicting context.
   A disposed canvas retains its browser context type; use a fresh canvas to
   change backend on a later attach. Stream errors appear in frame stats.
-- **Transport.** Serve over HTTPS, or use localhost. Valid 206 responses stay
-  on the range path. If the host ignores Range, one exact complete 200 body is
-  accepted, capped at 32 MiB decoded and cached in memory. Malformed ranges and
-  truncated bodies are rejected. Cross-origin hosts must allow CORS and expose
-  Content-Range. No service worker or persistent cache is installed.
+- **Transport.** Serve over HTTPS, or use localhost, with matching
+  `njupt-twin/2` data. Eager, palette, and each chunk are independent raw deflate
+  streams in the same pack. Each exact 206 addresses the compressed `offset` and
+  `length`; the browser checks `raw_length` after its built-in
+  `DecompressionStream("deflate-raw")`. A browser missing this decoder must be
+  updated. There is no other format or decoder. Do not apply HTTP content
+  encoding to the pack. If a static host ignores Range, the API can use a single
+  exact complete 200 response of this same pack, capped at 32 MiB of wire bytes
+  and cached only in memory. Invalid ranges, streams, and decoded lengths are
+  rejected. Cross-origin hosts must allow CORS and expose Content-Range. No
+  service worker or persistent cache is installed.
 
 ## Build the library and run the example
 
@@ -102,17 +108,19 @@ Open `http://127.0.0.1:8319/`. Imports and demo URLs are relative. The example
 uses the public API for labels, time, external search flight, picking, touch and
 timing. On-screen room states are demo values, not live information.
 
-The report distinguishes exact file sizes and individual gzip sizes (level 9).
-The independent gzip scenario also compresses the eager slice for comparison;
-most servers send 206 slices uncompressed. Chrome can request identity encoding
-for a Range even when a host ignores the header; both full-file scenarios are listed.
-Palette, detailed chunks and label JSON are excluded from the eager path.
+The report gives the wire and decoded bytes of every pack section. First-screen
+totals combine an identity eager range with either original page files or
+gzip estimates for page files and manifest only. No HTTP compression or second
+copy of the model is needed. Palette, detailed chunks and label JSON are excluded
+from the eager path. The browser smoke test records real 206 body sizes separately
+from Resource Timing transfer sizes (which include headers).
 Frame timing is browser animation cadence, including streaming, not GPU time.
 
 From `lab/wgpu`, run:
 
 ```sh
 cargo test --locked --test contract
+node tests/http-pack.mjs /path/to/scene
 node --test tests/loader.mjs tests/preview.mjs tests/runtime.mjs
 tsc --strict --module nodenext --moduleResolution nodenext --lib ES2022,DOM --noEmit tests/campus-consumer.mts
 node tests/preview-browser.mjs /path/to/chrome /path/to/example /path/to/review

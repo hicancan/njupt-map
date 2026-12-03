@@ -14,6 +14,8 @@ const cases=requested.length?requested:['bench','proof','missing','refused'];
 for(const c of cases) assert.ok(['bench','proof','missing','refused'].includes(c),'invalid case');
 await mkdir(out,{recursive:true});
 const manifest=JSON.parse(await readFile(path.join(data,'manifest.json'),'utf8'));
+assert.equal(manifest.format,'njupt-twin/2');
+const manifestBytes=(await readFile(path.join(data,'manifest.json'))).length;
 const start=Date.now(),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,limit=15000,interval=100){
   const end=Date.now()+limit;let last;
@@ -42,7 +44,10 @@ async function probe(c,url){
       const r=JSON.parse(event.data);
       if(r.id){const [ok,no]=jobs.get(r.id)||[];jobs.delete(r.id);if(r.error)no?.(Error(r.error.message));else ok?.(r.result);}
       if(r.method==='Network.responseReceived' && r.params.response.url.startsWith(url)){
-        const {response:q}=r.params; network.push({path:new URL(q.url).pathname,status:q.status,range:q.headers['content-range']||q.headers['Content-Range']||null});
+        const {response:q}=r.params;
+        const headers=Object.fromEntries(Object.entries(q.headers).map(([key,value])=>[key.toLowerCase(),value]));
+        network.push({path:new URL(q.url).pathname,status:q.status,range:headers['content-range']||null,
+          length:Number(headers['content-length'])||null,encoding:headers['content-encoding']||'identity'});
       }
       if(r.method==='Runtime.exceptionThrown')problems.push(r.params.exceptionDetails.exception?.description||r.params.exceptionDetails.text);
     };
@@ -57,8 +62,8 @@ async function probe(c,url){
     const phase=c==='bench'?'bench':c==='proof'?'proof':'smoke';
     await command('Page.navigate',{url:url+'?'+phase+'=1'});
     if(c==='proof'){
-      await until(()=>evaluate("window.campusMetrics?.proof_phase==='eager'||window.campusMetrics?.fatal"));
-      await capture('proof-eager');await evaluate('window.campusAdvance()');
+      const status=await until(()=>evaluate("window.campusMetrics?.fatal ? 'fatal' : window.campusMetrics?.proof_phase"));
+      if(status==='eager'){await capture('proof-eager');await evaluate('window.campusAdvance()');}
     }
     const result=await until(async()=>{
       const s=await evaluate('window.campusMetrics?.done||window.campusMetrics?.fatal ? window.campusMetrics:null');
@@ -83,6 +88,12 @@ async function probe(c,url){
     const packs=network.filter(r=>r.path.endsWith('.pack'));
     assert.ok(packs.every(r=>r.status===206));assert.equal(packs.length,ranges.length);
     assert.deepEqual(packs.map(p=>p.range.split('/')[0]),ranges.map(r=>'bytes '+r.join('-')));
+    assert.deepEqual(packs.map(p=>p.length),ranges.map(([a,b])=>b-a+1));
+    assert.ok(packs.every(p=>p.encoding==='identity'));
+    assert.equal(result.first_frame_scene_bytes, manifestBytes+packs[0].length);
+    assert.equal(result.first_frame_eager_wire_bytes, manifest.eager.length);
+    assert.equal(result.first_frame_decoded_eager_bytes, manifest.eager.raw_length);
+    assert.deepEqual(result.first_frame_resources.filter(r=>r.url.endsWith('.pack')).map(r=>r.body),[packs[0].length]);
     const variants=c==='missing'?['dual']:c==='refused'?['webgpu-only','dual']:['webgpu-only'];
     assert.deepEqual(result.requested_variants,variants);assert.deepEqual(network.filter(r=>r.path.endsWith('.wasm')).map(r=>r.path.split('/')[2]),variants);
     assert.equal(variant,variants.at(-1));

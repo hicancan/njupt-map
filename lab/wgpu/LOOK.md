@@ -10,7 +10,7 @@ The renderer does not change the scene input. Vegetation positions and seasons, 
 
 ## Compare
 
-Build a `njupt-twin/1` pack from the data branch and use a registered camera from the same branch's `bindings/cameras/`. Use the exact same inputs, room list and Beijing clock for both binaries (1920×1080 for the supplied observation poses).
+Build a `njupt-twin/2` pack from the data branch and use a registered camera from the same branch's `bindings/cameras/`. Use the exact same inputs, room list and Beijing clock for both binaries (1920×1080 for the supplied observation poses).
 
 ```sh
 cargo test --locked

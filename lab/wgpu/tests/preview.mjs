@@ -1,59 +1,100 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {deflateRawSync, deflateSync, gzipSync} from 'node:zlib';
 import {FULL_PACK_LIMIT, packReader, packSpans} from '../web/pack.mjs';
 import {START_VIEW, flight, gesture} from '../web/controls.mjs';
 import {intervals, makeSearch, placeLabels, projection} from '../web/map.mjs';
 import {beijing, isoInBeijing, simulatedLights, timeOnDate} from '../web/time.mjs';
 
-const m = {format:'njupt-twin/1', eager:{offset:0,length:40}, palette:{offset:40,length:42},
-  chunks:[{id:'campus',offset:82,length:48}]};
-const pack = Uint8Array.from({length:130},(_,i) => i);
-test('one exact Range per segment; count actual bytes', async () => {
+function section(instances) {
+  const bytes = Buffer.alloc(32 + 32*instances);
+  bytes.write('NJTS'); bytes.writeUInt32LE(instances,8);
+  return bytes;
+}
+function fixture(wires, raw) {
+  let offset=0;
+  const spans=wires.map((bytes,i)=>{
+    const s={offset,length:bytes.length,raw_length:raw[i]};
+    offset+=s.length;return s;
+  });
+  return {format:'njupt-twin/2',pack:'twin.pack',eager:spans[0],palette:spans[1],chunks:spans.slice(2)};
+}
+const raw = [section(2),section(0),section(1)];
+const parts = raw.map(bytes=>deflateRawSync(bytes));
+const pack = Buffer.concat(parts), m = fixture(parts,raw.map(bytes=>bytes.length));
+const spans = [m.eager,m.palette,...m.chunks];
+const bounds = ({offset,length})=>[offset,offset+length-1];
+const range = (start,end,size=pack.length)=>({status:206,headers:{'Content-Range':`bytes ${start}-${end}/${size}`}});
+
+test('one exact Range per segment; report wire bytes rather than NJTS sizes', async () => {
   const bodies=[], calls=[];
-  const loader=packReader('map.pack',m,{onBody: x => bodies.push(x), fetcher:async (_,o)=>{
-    const [a,b]=/bytes=(\d+)-(\d+)/.exec(o.headers.Range).slice(1).map(Number);
+  const loader=packReader('twin.pack',m,{onBody: x => bodies.push(x), fetcher:async (_,o)=>{
+    const [a,b]=/^bytes=(\d+)-(\d+)$/.exec(o.headers.Range).slice(1).map(Number);
     calls.push([a,b]);
-    return new Response(pack.slice(a,b+1),{status:206,headers:{'Content-Range':`bytes ${a}-${b}/130`}});
+    return new Response(pack.subarray(a,b+1),range(a,b));
   }});
-  assert.deepEqual(await loader.read(m.eager),pack.slice(0,40));
-  assert.deepEqual(await loader.read(m.palette),pack.slice(40,82));
-  assert.deepEqual(calls,[[0,39],[40,81]]);
-  assert.deepEqual(bodies.map(b=>[b.mode,b.bytes]),[['range',40],['range',42]]);
+  assert.deepEqual(await Promise.all(spans.map(s=>loader.read(s))),raw.map(r=>new Uint8Array(r)));
+  assert.deepEqual(calls,spans.map(bounds));
+  assert.deepEqual(bodies.map(b=>[b.mode,b.bytes]),parts.map(p=>['range',p.length]));
+  assert.ok(m.eager.length<32 && m.palette.length<32);
 });
-test('200 means a single full-file request, shared even by concurrent later reads', async () => {
+test('one bounded 200 still decodes exactly the same v2 ranges', async () => {
   let calls=0, bodies=[];
-  const loader=packReader('map.pack',m,{onBody: r=>bodies.push(r), fetcher:async ()=> {
+  const loader=packReader('twin.pack',m,{onBody: r=>bodies.push(r), fetcher:async ()=> {
     calls++;return new Response(pack);
   }});
-  assert.deepEqual(await Promise.all([loader.read(m.eager),loader.read(m.palette),loader.read(m.chunks[0])]),
-    [pack.slice(0,40),pack.slice(40,82),pack.slice(82,130)]);
+  assert.deepEqual(await Promise.all(spans.map(s=>loader.read(s))),raw.map(r=>new Uint8Array(r)));
   assert.equal(calls,1);
-  assert.deepEqual(bodies,[{mode:'full',bytes:130,requested:[0,39]}]);
+  assert.deepEqual(bodies,[{mode:'full',bytes:pack.length,requested:bounds(m.eager)}]);
+  const strict=packReader('twin.pack',m,{requireRange:true,fetcher:async ()=>new Response(pack)});
+  await assert.rejects(strict.read(m.eager),/HTTP 200/);
 });
-test('do not accept partial 200, mismatched total, arbitrary Range, or oversized body', async () => {
-  const response = (body,opts) => packReader('map.pack',m,{fetcher:async ()=>new Response(body,opts)}).read(m.eager);
-  await assert.rejects(response(pack.subarray(0,40)),/不完整/);
-  await assert.rejects(response(pack.subarray(0,40),{status:206,headers:{'Content-Range':'bytes 0-39/131'}}),/无效/);
-  await assert.rejects(response(new Uint8Array(132)),/超过/);
-  await assert.rejects(response(pack,{status:200,headers:{'Content-Length':'129'}}),/长度/);
-  const loader=packReader('map.pack',m,{fetcher:async ()=>assert.fail('must not fetch')});
-  await assert.rejects(loader.read({offset:2,length:42}),/未知/);
-  assert.throws(() => packSpans({...m,palette:{offset:41,length:42}}),/分段/);
+test('reject partial 200, wrong total, arbitrary span and recoded body', async () => {
+  const response = (body,opts) => packReader('twin.pack',m,{fetcher:async ()=>new Response(body,opts)}).read(m.eager);
+  await assert.rejects(response(parts[0]),/不完整/);
+  await assert.rejects(response(parts[0],range(...bounds(m.eager),pack.length+1)),/无效/);
+  await assert.rejects(response(Buffer.concat([pack,Buffer.alloc(1)])),/超过/);
+  await assert.rejects(response(pack,{headers:{'Content-Length':String(pack.length-1)}}),/长度/);
+  await assert.rejects(response(pack,{headers:{'Content-Encoding':'gzip'}}),/再压缩/);
+  const loader=packReader('twin.pack',m,{fetcher:async ()=>assert.fail('must not fetch')});
+  await assert.rejects(loader.read({...m.eager,raw_length:m.eager.raw_length+1}),/未知/);
+  await assert.rejects(loader.read({...m.eager,offset:2}),/未知/);
+  assert.throws(() => packSpans({...m,format:'njupt-twin/1'}),/格式/);
+  assert.throws(() => packSpans({...m,palette:{...m.palette,offset:m.palette.offset+1}}),/分段/);
+  assert.throws(() => packSpans({...m,palette:{...m.palette,raw_length:undefined}}),/分段/);
+  assert.throws(() => packSpans({...m,palette:{...m.palette,raw_length:FULL_PACK_LIMIT+1}}),/分段/);
 });
-test('reject and cancel fallback when a non-range host serves beyond the bounded size', async () => {
+test('reject and cancel a non-range host before taking an oversized body', async () => {
   let cancelled=false;
-  const big = {...m,chunks:[...m.chunks,{offset:130,length:FULL_PACK_LIMIT}]};
-  const reader=packReader('map.pack',big,{fetcher:async ()=>new Response(new ReadableStream({
+  const big = {...m,chunks:[...m.chunks,{offset:pack.length,length:FULL_PACK_LIMIT,raw_length:48}]};
+  const reader=packReader('twin.pack',big,{fetcher:async ()=>new Response(new ReadableStream({
     cancel() {cancelled=true;},
   }))});
   await assert.rejects(reader.read(m.eager),/32 MiB/);
   assert.equal(cancelled,true);
 });
-test('a statically gzipped full response is validated after decoding', async () => {
-  const loader=packReader('map.pack',m,{fetcher:async ()=>new Response(pack,{headers:{
-    'Content-Length':'12','Content-Encoding':'gzip'},
-  })}); // Browser fetch already yields decoded bytes.
-  assert.deepEqual(await loader.read(m.eager),pack.slice(0,40));
+test('refuse corrupted, truncated, concatenated and wrapped streams or incorrect decoded size', async () => {
+  const invalid=[
+    [Buffer.from([255,255]),raw[0].length],
+    [parts[0].subarray(0,-1),raw[0].length],
+    [Buffer.concat([parts[0],parts[1]]),raw[0].length],
+    [deflateSync(raw[0]),raw[0].length],
+    [gzipSync(raw[0]),raw[0].length],
+    [parts[0],raw[0].length-1],
+    [parts[0],raw[0].length+1],
+    [deflateRawSync(Buffer.alloc(raw[0].length)),raw[0].length],
+  ];
+  for (const [bytes,length] of invalid) {
+    const candidate=fixture([bytes,...parts.slice(1)],[length,...raw.slice(1).map(x=>x.length)]);
+    const result=packReader('twin.pack',candidate,{fetcher:async ()=>new Response(bytes,
+      range(0,bytes.length-1,bytes.length+parts[1].length+parts[2].length))}).read(candidate.eager);
+    await assert.rejects(result,/解压失败/);
+  }
+});
+test('unsupported raw deflate reports a clear error before a pack request', async t => {
+  t.mock.method(globalThis,'DecompressionStream',()=> { throw Error('unsupported'); });
+  const reader=packReader('twin.pack',m,{fetcher:async ()=>assert.fail('must not fetch')});
+  await assert.rejects(reader.read(m.eager),/不支持 deflate-raw/);
 });
 test('quaternion projection agrees with camera right/up and hides what is behind', () => {
   const camera = {position:[0,0,0],quaternion:[0,0,0,1],fov_v_deg:90};

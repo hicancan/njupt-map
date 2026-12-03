@@ -1,19 +1,12 @@
 // A 206 with the exact Content-Range is required. A 200 is never consumed.
 import mode from './pkg/mode.js';
 import {openRenderer} from './loader.mjs';
+import {packReader} from './pack.mjs';
 const query=new URLSearchParams(location.search), status=document.querySelector('#status'), stats=document.querySelector('#stats');
 const state={scene_bytes:0,ranges:[],errors:[],fallback_reasons:[],requested_variants:[],loaded_chunks:[]};window.campusMetrics=state;
 const fail=e=>{state.fatal=true;state.errors.push(String(e));status.textContent=String(e);stats.textContent=JSON.stringify(state,null,2);};
 let canvas=document.querySelector('canvas');
 const data=new URL(query.get('data')||'../data/',location.href),url=new URL('manifest.json',data);
-async function segment(url,{offset,length}){
-  if(!Number.isSafeInteger(offset)||!Number.isSafeInteger(length)||offset<0||length<32||!Number.isSafeInteger(offset+length))throw Error('Invalid pack range');
-  const end=offset+length-1, r=await fetch(url,{headers:{Range:'bytes='+offset+'-'+end}});
-  const cr=r.headers.get('Content-Range'), match=cr?.match(/^bytes (\d+)-(\d+)\/(\d+)$/);
-  if(r.status!==206||!match||Number(match[1])!==offset||Number(match[2])!==end||Number(match[3])<=end){await r.body?.cancel();throw Error('Server did not honor single byte range '+offset+'–'+end);}
-  const bytes=new Uint8Array(await r.arrayBuffer());if(bytes.length!==length)throw Error('Incomplete pack segment');
-  state.scene_bytes+=bytes.length;state.ranges.push([offset,end]);return bytes;
-}
 const raf=()=>new Promise(r=>requestAnimationFrame(r));
 async function main(){
   const entry=performance.now(), bench=query.has('bench'), proof=query.has('proof');
@@ -21,8 +14,10 @@ async function main(){
     const r=await fetch(url);if(!r.ok)throw Error('Manifest '+r.status);
     const raw=await r.text(),m=JSON.parse(raw);
     state.manifest_bytes=new TextEncoder().encode(raw).length; state.scene_bytes=state.manifest_bytes;
-    const pack=new URL(m.pack,url),eager=await segment(pack,m.eager);
-    return {raw,m,pack,eager};
+    const reader=packReader(new URL(m.pack,url),m,{requireRange:true,onBody:({bytes,requested})=>{
+      state.scene_bytes+=bytes; state.ranges.push(requested);
+    }});
+    return {raw,m,reader,eager:await reader.read(m.eager)};
   })();
   // Handle an early scene rejection even while the runtime is compiling.
   scene.catch(()=>{});
@@ -33,7 +28,7 @@ async function main(){
     scene,canvas,replace:old=>{canvas=old.cloneNode(false);old.replaceWith(canvas);fit();return canvas;},
     note:message=>state.fallback_reasons.push(message),
   });
-  const {m,pack}=await scene;state.variant=variant;
+  const {m,reader}=await scene;state.variant=variant;
   state.backend=v.adapter();state.width=canvas.width;state.height=canvas.height;
   const target=[-40,-545,8],fixedRad=Math.hypot(160,105),fixedEl=Math.atan2(105,160);let elev=fixedEl,az=0,radius=fixedRad;
   const time=query.get('time')||'2026-06-21T10:00:00+08:00';if(query.has('lights'))v.lights(Uint32Array.from(JSON.parse(query.get('lights'))));
@@ -51,6 +46,8 @@ async function main(){
   draw(0);await paint();
   state.first_frame_ms=performance.now();state.first_frame_from_js_ms=state.first_frame_ms-entry;
   state.first_frame_scene_bytes=state.scene_bytes;state.first_frame_range_count=state.ranges.length;
+  state.first_frame_eager_wire_bytes=m.eager.length;
+  state.first_frame_decoded_eager_bytes=m.eager.raw_length;
   const firstResources=[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')];
   state.first_frame_resources=firstResources.map(r=>({url:new URL(r.name).pathname,body:r.encodedBodySize,transfer:r.transferSize}));
   state.first_frame_resource_body_bytes=firstResources.reduce((n,r)=>n+r.encodedBodySize,0);
@@ -67,8 +64,8 @@ async function main(){
     if(id===undefined)return;
     const chunk=m.chunks[id];
     try {
-      if(!palette) { v.set_palette(await segment(pack,m.palette));palette=true; }
-      const bytes=await segment(pack,chunk);v.add(id,bytes);state.loaded_chunks.push(chunk.id);
+      if(!palette) { v.set_palette(await reader.read(m.palette));palette=true; }
+      const bytes=await reader.read(chunk);v.add(id,bytes);state.loaded_chunks.push(chunk.id);
       if(!started && v.detail_in_view(id,camera)) {
         started=true; draw(0);await paint();
         state.first_detail_visible_ms=performance.now();

@@ -6,10 +6,58 @@ use glam::{Mat4, Quat, Vec3, Vec4};
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashSet};
 
+const SECTION_LIMIT: u64 = 32 * 1024 * 1024;
+
 #[derive(Clone, Deserialize)]
 pub struct Span {
     pub offset: u64,
     pub length: u64,
+    pub raw_length: u64,
+}
+impl Span {
+    fn end(&self) -> Result<u64> {
+        ensure!(
+            (2..=SECTION_LIMIT).contains(&self.length)
+                && (32..=SECTION_LIMIT).contains(&self.raw_length),
+            "invalid section lengths at {}",
+            self.offset
+        );
+        self.offset
+            .checked_add(self.length)
+            .context("pack span overflow")
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn read(
+        &self,
+        source: &mut (impl std::io::Read + std::io::Seek + ?Sized),
+    ) -> Result<Vec<u8>> {
+        use flate2::{Decompress, FlushDecompress, Status};
+        use std::io::SeekFrom;
+
+        self.end()?;
+        source.seek(SeekFrom::Start(self.offset))?;
+        let mut wire = vec![0; self.length as usize];
+        source
+            .read_exact(&mut wire)
+            .context("short compressed pack segment")?;
+        // One extra byte distinguishes output overflow from an end marker after
+        // exactly raw_length bytes. Require StreamEnd even at the exact size.
+        let mut raw = vec![0; self.raw_length as usize + 1];
+        let mut decoder = Decompress::new(false);
+        let status = decoder
+            .decompress(&wire, &mut raw, FlushDecompress::Finish)
+            .with_context(|| format!("invalid raw deflate segment at {}", self.offset))?;
+        ensure!(
+            status == Status::StreamEnd
+                && decoder.total_in() == self.length
+                && decoder.total_out() == self.raw_length,
+            "raw deflate input or decoded size mismatch at {}",
+            self.offset
+        );
+        raw.truncate(self.raw_length as usize);
+        Ok(raw)
+    }
 }
 #[derive(Clone, Deserialize)]
 pub struct Palette {
@@ -35,6 +83,34 @@ pub struct Manifest {
     pub buildings: Vec<String>,
     pub rooms: Vec<String>,
     pub materials: Vec<Material>,
+}
+impl Manifest {
+    pub fn pack_size(&self) -> Result<u64> {
+        ensure!(
+            self.format == "njupt-twin/2" && self.pack == "twin.pack" && self.materials.len() <= 64,
+            "unsupported scene manifest, expected njupt-twin/2"
+        );
+        ensure!(self.eager.offset == 0, "invalid eager descriptor");
+        ensure!(
+            self.palette.span.offset == self.eager.end()? && self.palette.count <= 65_536,
+            "invalid palette descriptor"
+        );
+        let mut end = self.palette.span.end()?;
+        for c in &self.chunks {
+            ensure!(
+                c.span.offset == end
+                    && c.buildings
+                        .iter()
+                        .all(|&b| (b as usize) < self.buildings.len())
+                    && c.bounds.iter().all(|v| v.is_finite())
+                    && c.bounds[0] <= c.bounds[2]
+                    && c.bounds[1] <= c.bounds[3],
+                "invalid chunk descriptor"
+            );
+            end = c.span.end()?;
+        }
+        Ok(end)
+    }
 }
 #[derive(Deserialize)]
 pub struct Material {
@@ -311,43 +387,15 @@ pub struct Geometry {
 }
 impl Scene {
     pub fn new(json: &str, b: &[u8]) -> Result<Self> {
-        let manifest: Manifest = serde_json::from_str(json)?;
+        Self::from_manifest(serde_json::from_str(json)?, b)
+    }
+    pub fn from_manifest(manifest: Manifest, b: &[u8]) -> Result<Self> {
+        manifest.pack_size()?;
         ensure!(
-            manifest.format == "njupt-twin/1"
-                && manifest.materials.len() <= 64
-                && manifest.eager.length == b.len() as u64,
-            "unsupported manifest or eager size"
+            manifest.eager.raw_length == b.len() as u64,
+            "decoded eager size mismatch"
         );
         let eager = Section::parse(b, &manifest.materials)?;
-        ensure!(
-            manifest.eager.offset == 0
-                && manifest.palette.span.offset == manifest.eager.length
-                && manifest.palette.count <= 65_536
-                && manifest.palette.span.length >= 32,
-            "invalid palette descriptor"
-        );
-        let mut end = manifest
-            .palette
-            .span
-            .offset
-            .checked_add(manifest.palette.span.length)
-            .context("palette span overflow")?;
-        for c in &manifest.chunks {
-            ensure!(
-                c.span.offset == end
-                    && c.span.length >= 32
-                    && c.buildings
-                        .iter()
-                        .all(|&b| (b as usize) < manifest.buildings.len())
-                    && c.bounds.iter().all(|v| v.is_finite())
-                    && c.bounds[0] <= c.bounds[2]
-                    && c.bounds[1] <= c.bounds[3],
-                "invalid chunk descriptor"
-            );
-            end = end
-                .checked_add(c.span.length)
-                .context("chunk span overflow")?;
-        }
         // Rank every manifest chunk once. Camera motion only changes eligibility.
         let [x, y, _] = crate::orbit(0., 960, 540).position;
         let mut priority: Vec<_> = (0..manifest.chunks.len()).collect();
@@ -396,8 +444,8 @@ impl Scene {
     pub fn set_palette(&mut self, bytes: &[u8]) -> Result<()> {
         ensure!(!self.has_palette(), "palette already loaded");
         ensure!(
-            bytes.len() as u64 == self.manifest.palette.span.length,
-            "palette size mismatch"
+            bytes.len() as u64 == self.manifest.palette.span.raw_length,
+            "decoded palette size mismatch"
         );
         let sec = Section::parse(bytes, &self.manifest.materials)?;
         ensure!(
@@ -415,7 +463,10 @@ impl Scene {
             return Ok(());
         }
         let c = self.manifest.chunks.get(id).context("unknown chunk")?;
-        ensure!(b.len() as u64 == c.span.length, "chunk byte count mismatch");
+        ensure!(
+            b.len() as u64 == c.span.raw_length,
+            "decoded chunk size mismatch"
+        );
         let sec = Section::parse(b, &self.manifest.materials)?;
         self.validate(&sec, false)?;
         self.hidden.extend(c.buildings.iter().copied());

@@ -1,7 +1,7 @@
 //! NativeActivity host. The renderer and NJTS decoder are shared with desktop.
 use crate::{
     gpu::Renderer,
-    scene::{sun, Camera, Manifest, Scene, Span},
+    scene::{sun, Camera, Manifest, Scene},
 };
 use anyhow::{ensure, Context, Result};
 use glam::{Quat, Vec2, Vec3};
@@ -39,13 +39,6 @@ fn log(priority: i32, message: impl AsRef<str>) {
 
 trait ReadSeek: Read + Seek {}
 impl<T: Read + Seek> ReadSeek for T {}
-fn span(reader: &mut dyn ReadSeek, range: &Span) -> Result<Vec<u8>> {
-    let mut bytes = vec![0; range.length.try_into()?];
-    reader.seek(SeekFrom::Start(range.offset))?;
-    reader.read_exact(&mut bytes)?;
-    Ok(bytes)
-}
-
 struct Offline {
     file: Box<dyn ReadSeek>,
     scene: Scene,
@@ -61,17 +54,22 @@ impl Offline {
             .context("APK lacks manifest")?
             .read_to_string(&mut manifest)?;
         let model: Manifest = serde_json::from_str(&manifest)?;
-        ensure!(model.pack == "twin.pack", "unexpected APK pack name");
+        let pack_size = model.pack_size()?;
         let mut file = assets
             .open(c"data/twin.pack")
             .context("APK lacks scene pack")?;
+        ensure!(
+            file.seek(SeekFrom::End(0))? == pack_size,
+            "APK pack size disagrees with manifest"
+        );
+        let eager = model.eager.read(&mut file)?;
         let mut rooms = String::new();
         assets
             .open(c"data/night.json")
             .context("APK lacks room control")?
             .read_to_string(&mut rooms)?;
         Ok(Self {
-            scene: Scene::new(&manifest, &span(&mut file, &model.eager)?)?,
+            scene: Scene::from_manifest(model, &eager)?,
             file: Box::new(file),
             rooms: serde_json::from_str(&rooms)?,
             ranges: 1,
@@ -80,12 +78,12 @@ impl Offline {
     fn stream(&mut self, cam: &Camera) -> Result<bool> {
         let sections = self.scene.visible(cam);
         if !sections.is_empty() && !self.scene.has_palette() {
-            let bytes = span(&mut *self.file, &self.scene.manifest.palette.span)?;
+            let bytes = self.scene.manifest.palette.span.read(&mut *self.file)?;
             self.scene.set_palette(&bytes)?;
             self.ranges += 1;
         }
         for &id in sections.iter().take(1) {
-            let bytes = span(&mut *self.file, &self.scene.manifest.chunks[id].span)?;
+            let bytes = self.scene.manifest.chunks[id].span.read(&mut *self.file)?;
             self.scene.add(id, &bytes)?;
             self.ranges += 1;
         }
