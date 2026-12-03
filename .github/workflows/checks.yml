@@ -31,6 +31,8 @@ jobs:
           uv sync --locked
       - name: Check source contracts
         run: |
-          uv run python src/map/format_geojson.py --check
-          uv run python src/map/build_authored.py
-          uv run python -m unittest tests.test_routing_targets tests.test_authored_map -v
+          uv run --locked python -m src.map.format_geojson --check
+          uv run --locked python -m src.map.build_authored
+          uv run --locked python -m src.twin
+          uv run --locked python -m src.twin.room_link_audit --pack-dir build/twin
+          uv run --locked --with pytest==9.2.0 python -m pytest -ra -q
