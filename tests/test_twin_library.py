@@ -13,6 +13,7 @@ from src.twin.atrium import Frame, assemble, mapped_shells
 from src.twin.building import Built
 from src.twin.forecourt import layout, rail
 from src.twin.landmarks import surface_details
+from src.twin.lettering import load as load_signs
 from src.twin.planting import plant
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +43,8 @@ def test_true_treads_under_paint_and_visible_court(maps):
     profile=g['terraced_atrium']
     assert len(mapped_shells(profile,index))==5
     out=Built(g['id'])
-    assemble(out,profile,index,[],g['wall'])
+    signs = load_signs(ROOT/'twin/vocabulary/glyphs', read('twin/vocabulary/materials.json'))
+    assemble(out,profile,index,[],g['wall'],signs)
     tread=out.unique[profile['riser_paint']]
     triangles=np.array(tread.positions).reshape(-1,3,3)
     normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])

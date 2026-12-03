@@ -98,7 +98,9 @@ class SportsTests(unittest.TestCase):
     def test_old_gym_roof_colored_emblem_and_concave_slot(self):
         name='体育馆(旧馆)';key='仙林/'+name; rule=read('twin/buildings/'+name+'.json')['gym']
         index=self.forms[key];values=[m for v in index.values() for m in v];b=Built(key)
-        old_hall(b,rule,values)
+        from src.twin.lettering import load as load_signs
+        signs = load_signs(ROOT/'twin/vocabulary/glyphs', read('twin/vocabulary/materials.json'))
+        old_hall(b,rule,values,signs)
         for m in ['sport-roof-blue','lacquer-vermilion','paint-navy','sport-court-fill','foliage-autumn-gold']:
             self.assertGreater(len(b.unique[m]),0)
         whole=max(values,key=lambda m:m[2]-m[1])[0]

@@ -33,5 +33,6 @@
   "sport-court-fill": {"base_color": "#4D7C74", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "plain"}, "emission": null},
   "sport-roof-blue": {"base_color": "#3190C2", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null},
   "sport-roof-alloy": {"base_color": "#C0C8CB", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null},
-  "sport-fence": {"base_color": "#3F655C", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null}
+  "sport-fence": {"base_color": "#3F655C", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null},
+  "lettering-brass": {"base_color": "#CEAA5B", "roughness": 0.26, "metallic": 0.82, "pattern": {"kind": "plain"}, "emission": null}
 }

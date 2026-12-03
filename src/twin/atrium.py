@@ -10,7 +10,7 @@ import math
 from shapely.geometry import Polygon, box as rect
 from shapely.ops import unary_union
 
-from .lettering import write as write_legend
+from . import lettering
 from .mesh import box, flat, walls
 
 
@@ -55,7 +55,7 @@ def prism(part, poly, z0, z1):
         flat(part,poly,z0,up=False)
 
 
-def assemble(out, profile, index, rooms, wall):
+def assemble(out, profile, index, rooms, wall, signs):
     from .building import Placement, room_at
     frame = Frame(profile['facing'])
     slab = frame.slab
@@ -162,7 +162,9 @@ def assemble(out, profile, index, rooms, wall):
     # Slender beam above the canopy keeps the lettering legible without a photo billboard.
     slab(out.part('paint-navy'),u0-depth-.12,v_center-canopy_w/2,can_top+.05,
          u0-depth+.02,v_center+canopy_w/2,can_top+1.03,underside=True)
-    write_legend(stone,frame,profile['canopy_legend'],u0-depth-.18,v_center,can_top+.10,.82,.088)
+    right = (-frame.v[0], -frame.v[1])
+    name = lettering.get(signs, profile['canopy_sign'])
+    lettering.write(out.part(name.material), name, frame.xy(u0-depth-.17,v_center), right, can_top+.10)
     # Crown, with sky visible between the louvres and beneath the projecting eave.
     for u in (rim[0],rim[2]-1.):
         slab(stone,u,rim[1],rim_top-1.,u+1.,rim[3],cap_top,underside=True)
@@ -179,7 +181,8 @@ def assemble(out, profile, index, rooms, wall):
         width=(rim[3]-rim[1])/13.-.68
         slab(out.part('stone-dark-grey'),rim[0]+.85,v-width/2,rim_top-.14,
              rim[2]-.8,v+width/2,rim_top+.15,underside=True)
-    write_legend(stone,frame,profile['crown_legend'],u0-.26,v_center,glass_top+.60,2.75,.23)
+    name = lettering.get(signs, profile['crown_sign'])
+    lettering.write(out.part(name.material), name, frame.xy(u0-.24,v_center), right, glass_top+.60)
     # Raised internal roof court: shallow court floor is separate from the two
     # deep side light wells. Neither a roof-sized filled block nor a through-hole.
     well=profile['roof_well']

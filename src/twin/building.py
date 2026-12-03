@@ -93,10 +93,11 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         from .residence import build as build_residence
         return build_residence(grammar, record, masses)
     out = Built(grammar['id'])
+    signs = vocabulary.get('glyphs', {})
     if gym := grammar.get('gym'):
         from .sports_halls import new_hall, old_hall
         if gym['kind']=='paired-halls': new_hall(out,gym,masses,form_ids or {})
-        elif gym['kind']=='hall-and-annex': old_hall(out,gym,masses)
+        elif gym['kind']=='hall-and-annex': old_hall(out,gym,masses,signs)
         else: raise ValueError(f"unknown sports hall profile {gym['kind']}")
         return out
     wall = grammar.get('wall', 'tile-white')
@@ -114,7 +115,7 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     if front := grammar.get('terraced_atrium'):
         from .atrium import mapped_shells, assemble
         solids = mapped_shells(front, form_ids or {})
-        assemble(out, front, form_ids or {}, rooms, wall)
+        assemble(out, front, form_ids or {}, rooms, wall, signs)
     top = max(t for _, _, t in solids)
     levels = int(record.get('levels', 1))
     floors = storeys(grammar, levels, top)
@@ -173,14 +174,14 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     out.observation_part = None
     if grammar.get('public_hall_details'):
         from .public_halls import features
-        features(out, grammar, form_ids or {})
+        features(out, grammar, form_ids or {}, signs)
 
     if academic := grammar.get('academic_detail'):
         from .academic import detail
         if len(solids) != 1:
             raise ValueError(f'{out.id}: facade details require one mapped mass')
         polygon, _, height = solids[0]
-        detail(out, polygon, height, academic)
+        detail(out, polygon, height, academic, signs)
     anchored_roof_equipment(out, grammar, solids, vocabulary)
 
     for feature in grammar.get('features', []):
@@ -191,7 +192,7 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
                     band_around(out, g, t-feature['h_m'], t+parapet, .10, feature['material'])
             continue
         if feature.get('kind') == 'colonnade':
-            colonnade(out, feature, solids)
+            colonnade(out, feature, solids, signs)
             continue
         at = entrances.get(feature.get('entrance'))
         if at is None:

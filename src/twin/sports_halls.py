@@ -7,6 +7,7 @@ from shapely.geometry import Polygon, LineString, Point, box as rect
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
+from . import lettering
 from .mesh import Part, flat, walls
 from .sports import Frame
 from .sports_components import line3
@@ -206,7 +207,7 @@ def new_hall(out,pr,masses,index):
     transfer(out,fr,parts)
 
 
-def old_hall(out,pr,masses):
+def old_hall(out,pr,masses,signs=None):
     g,base,H=max(masses,key=lambda m:m[2]-m[1]);center=g.centroid
     fr=Frame(center.x,center.y,math.radians(pr['axis_deg']));p=fr.unmap(g).simplify(.24)
     x0,y0,x1,y1=p.bounds;s=y0+(y1-y0)*pr['main_fraction']
@@ -231,6 +232,13 @@ def old_hall(out,pr,masses):
                             panels.append(sq(1.2,z,L-1.2,z+.86,.24))
                 face_panels(parts,edge,L,h,panels,'tile-white')
                 if is_main and L>16 and (a[0]+b[0])/2<x0+2. and abs(a[1]-b[1])>L*.9:
+                    if spec := pr.get('west_sign'):
+                        name = lettering.get(signs or {}, spec['sign'])
+                        along, bottom = L*spec['along'], h*spec['base_fraction']
+                        if not name.width_m/2 < along < L-name.width_m/2 or bottom+name.height_m > h:
+                            raise ValueError(f'{out.id}: west sign does not fit beside the rings')
+                        lettering.write(parts[name.material], name, edge.xy(along,-.06),
+                                        (math.cos(edge.a),math.sin(edge.a)), bottom)
                     # The west end faces the new hall. Five open rings sit above a low
                     # projecting entry screen; neither occupies the long glazed side.
                     r=min(1.62,L*.044);cx=L*.5;cz=h*.65

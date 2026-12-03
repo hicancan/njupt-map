@@ -124,6 +124,7 @@
         -2
       ],
       "square_post_m": 1.2,
+      "roof_sign": {"sign": "university-name", "along": 0.5, "inset_m": 0.4, "rise_m": 0.08},
       "support_inset_m": 1.42,
       "anchor_mass_top_m": 20.4,
       "observation_part": "south-gate"

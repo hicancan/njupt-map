@@ -107,8 +107,8 @@
       "side_flange_m": 2.1
     },
     "riser_paint": "tread-painted-cyan",
-    "canopy_legend": "LIBRARY",
-    "crown_legend": "图书馆",
+    "canopy_sign": "library-entry",
+    "crown_sign": "library-crown",
     "door_width_m": 6.2,
     "opening_lights": [
       [

@@ -87,6 +87,9 @@
     }
   ],
   "academic_detail": {
+    "titles": [
+      {"sign": "geography-biology-southwest", "near_m": [-17.9, -10.0], "along": 0.14, "top_m": 15.8, "outset_m": 0.29}
+    ],
     "blank_bays": [
       {
         "near_m": [

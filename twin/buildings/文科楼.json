@@ -83,11 +83,9 @@
           37
         ],
         "along": 0.232,
-        "cap_height_m": 1.76,
-        "leading_m": 0.27,
         "top_m": 17.3,
-        "confirmed_chars": "文科",
-        "material": "paint-navy"
+        "outset_m": 0.35,
+        "sign": "liberal-arts-north"
       }
     ],
     "blank_bays": [
