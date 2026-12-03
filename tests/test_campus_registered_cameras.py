@@ -51,3 +51,30 @@ class CampusCamera(unittest.TestCase):
             e=np.linalg.norm(uv-[p['pixel_xy'] for p in pts],axis=1)
             np.testing.assert_allclose(e,[p['error_px'] for p in pts],atol=.003)
             self.assertAlmostEqual(float(np.sqrt((e**2).mean())),c[name],delta=.003)
+
+    def test_materials_courtyard_uses_real_map_hole_and_keeps_all_holdouts(self):
+        camera = json.loads((ROOT/'bindings/cameras/campus/BV1934y1g7zT-144.json').read_bytes())
+        source = camera['source']
+        catalog = json.loads((ROOT/'observations/catalog.json').read_bytes())['sources']
+        self.assertEqual(source['sha256'], catalog[source['id']]['sha256'])
+        features = json.loads((ROOT/'map/layers/building_forms.geojson').read_bytes())['features']
+        form_id = 'form/仙林/材料科学与工程学院-新大楼/287'
+        feature = next(f for f in features if f['properties']['id'] == form_id)
+        polygon = _local(shape(feature['geometry']), origin_of(load_layers(ROOT)))
+        rings = [polygon.exterior, *polygon.interiors]
+        self.assertEqual(len(camera['controls']), 8)
+        self.assertEqual(len(camera['holdouts']), 6)
+        self.assertTrue(all(p['ring_index'] == 0 for p in camera['controls']))
+        self.assertEqual(sum(p['ring_index'] == 1 for p in camera['holdouts']), 4)
+        for group, key in [('controls', 'residual_px'), ('holdouts', 'holdout_rms_px')]:
+            pts = camera[group]
+            for p in pts:
+                self.assertEqual(p['form'], form_id)
+                xy = rings[p['ring_index']].coords[p['vertex_index']]
+                z = 0. if p['height'] == 'ground' else feature['properties']['top']
+                np.testing.assert_allclose(p['world_m'], [*xy, z], rtol=0., atol=1.e-5)
+            uv, depth = _project(camera, [p['world_m'] for p in pts])
+            self.assertTrue((depth > 0).all())
+            e = np.linalg.norm(uv - [p['pixel_xy'] for p in pts], axis=1)
+            np.testing.assert_allclose(e, [p['error_px'] for p in pts], atol=.003)
+            self.assertAlmostEqual(float(np.sqrt((e**2).mean())), camera[key], delta=.003)

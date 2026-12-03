@@ -1,0 +1,514 @@
+{
+  "source": {
+    "id": "bilibili-BV1934y1g7zT",
+    "seconds": 144,
+    "sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"
+  },
+  "width": 1920,
+  "height": 1080,
+  "method": "pnp_square_pixels_centered_principal_point_clip_focal",
+  "keyframe_seconds": 144,
+  "focal_keyframe_seconds": 144,
+  "annotation": "manual",
+  "validation_scope": "Materials college ring at campus/building massing scale. Horizontal orientation checked against the northeastern roundabout in the adjacent wide view. Eight outer controls resolve pose; two entrance-setback and four internal courtyard points are independent of the fit. Largest courtyard disagreement must not be erased.",
+  "controls": [
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 187,
+      "height": "top",
+      "world_m": [
+        -135.7628,
+        248.40474,
+        22.3
+      ],
+      "pixel_xy": [
+        231.86364,
+        513.31818
+      ],
+      "error_px": 4.195
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 187,
+      "height": "ground",
+      "world_m": [
+        -135.7628,
+        248.40474,
+        0.0
+      ],
+      "pixel_xy": [
+        260.22727,
+        799.13636
+      ],
+      "error_px": 4.106
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 123,
+      "height": "top",
+      "world_m": [
+        -165.15869,
+        298.80826,
+        22.3
+      ],
+      "pixel_xy": [
+        971.5,
+        720.59091
+      ],
+      "error_px": 4.114
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 123,
+      "height": "ground",
+      "world_m": [
+        -165.15869,
+        298.80826,
+        0.0
+      ],
+      "pixel_xy": [
+        973.68182,
+        1045.68182
+      ],
+      "error_px": 12.162
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 94,
+      "height": "top",
+      "world_m": [
+        -186.3429,
+        300.60368,
+        22.3
+      ],
+      "pixel_xy": [
+        1266.04545,
+        644.22727
+      ],
+      "error_px": 16.749
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 94,
+      "height": "ground",
+      "world_m": [
+        -186.3429,
+        300.60368,
+        0.0
+      ],
+      "pixel_xy": [
+        1259.5,
+        971.5
+      ],
+      "error_px": 8.694
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 52,
+      "height": "top",
+      "world_m": [
+        -227.73731,
+        276.60723,
+        22.3
+      ],
+      "pixel_xy": [
+        1543.13636,
+        402.04545
+      ],
+      "error_px": 14.083
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 52,
+      "height": "ground",
+      "world_m": [
+        -227.73731,
+        276.60723,
+        0.0
+      ],
+      "pixel_xy": [
+        1514.77273,
+        694.40909
+      ],
+      "error_px": 13.119
+    }
+  ],
+  "holdouts": [
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 108,
+      "height": "top",
+      "world_m": [
+        -180.15909,
+        291.00974,
+        22.3
+      ],
+      "pixel_xy": [
+        1124.22727,
+        604.95455
+      ],
+      "error_px": 17.587
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 0,
+      "vertex_index": 108,
+      "height": "ground",
+      "world_m": [
+        -180.15909,
+        291.00974,
+        0.0
+      ],
+      "pixel_xy": [
+        1124.22727,
+        936.59091
+      ],
+      "error_px": 28.368
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 1,
+      "vertex_index": 0,
+      "height": "top",
+      "world_m": [
+        -178.3609,
+        281.22656,
+        22.3
+      ],
+      "pixel_xy": [
+        993.31818,
+        574.40909
+      ],
+      "error_px": 17.411
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 1,
+      "vertex_index": 99,
+      "height": "top",
+      "world_m": [
+        -162.94288,
+        255.60509,
+        22.3
+      ],
+      "pixel_xy": [
+        583.13636,
+        480.59091
+      ],
+      "error_px": 54.363
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 1,
+      "vertex_index": 64,
+      "height": "top",
+      "world_m": [
+        -195.1568,
+        237.60622,
+        22.3
+      ],
+      "pixel_xy": [
+        836.22727,
+        334.40909
+      ],
+      "error_px": 77.926
+    },
+    {
+      "form": "form/仙林/材料科学与工程学院-新大楼/287",
+      "ring_index": 1,
+      "vertex_index": 33,
+      "height": "top",
+      "world_m": [
+        -209.55531,
+        263.22375,
+        22.3
+      ],
+      "pixel_xy": [
+        1231.13636,
+        408.59091
+      ],
+      "error_px": 13.368
+    }
+  ],
+  "position": [
+    -89.7853684,
+    429.0970297,
+    99.9366763
+  ],
+  "quaternion": [
+    0.14309016065,
+    0.52775490591,
+    0.8100202303,
+    0.21181877095
+  ],
+  "fov_v_deg": 21.38256999,
+  "residual_px": 10.758,
+  "holdout_rms_px": 42.079,
+  "silhouette": {
+    "buildings": [
+      "仙林/材料科学与工程学院-新大楼"
+    ],
+    "positive_polygons": [
+      [
+        [
+          229.68,
+          508.95
+        ],
+        [
+          687.86,
+          279.86
+        ],
+        [
+          738.05,
+          288.59
+        ],
+        [
+          775.14,
+          273.32
+        ],
+        [
+          831.86,
+          268.95
+        ],
+        [
+          873.32,
+          247.14
+        ],
+        [
+          901.68,
+          238.41
+        ],
+        [
+          921.32,
+          214.41
+        ],
+        [
+          936.59,
+          218.77
+        ],
+        [
+          943.14,
+          242.77
+        ],
+        [
+          1015.14,
+          249.32
+        ],
+        [
+          1058.77,
+          258.05
+        ],
+        [
+          1091.5,
+          255.86
+        ],
+        [
+          1115.5,
+          260.23
+        ],
+        [
+          1146.05,
+          255.86
+        ],
+        [
+          1172.23,
+          262.41
+        ],
+        [
+          1211.5,
+          266.77
+        ],
+        [
+          1222.41,
+          247.14
+        ],
+        [
+          1237.68,
+          249.32
+        ],
+        [
+          1239.86,
+          279.86
+        ],
+        [
+          1318.41,
+          299.5
+        ],
+        [
+          1370.77,
+          312.59
+        ],
+        [
+          1418.77,
+          325.68
+        ],
+        [
+          1444.95,
+          325.68
+        ],
+        [
+          1447.14,
+          356.23
+        ],
+        [
+          1497.32,
+          362.77
+        ],
+        [
+          1530.05,
+          373.68
+        ],
+        [
+          1532.23,
+          402.05
+        ],
+        [
+          1547.5,
+          406.41
+        ],
+        [
+          1523.5,
+          670.41
+        ],
+        [
+          1501.68,
+          711.86
+        ],
+        [
+          1252.95,
+          973.68
+        ],
+        [
+          1132.95,
+          934.41
+        ],
+        [
+          1102.41,
+          962.77
+        ],
+        [
+          988.95,
+          1043.5
+        ],
+        [
+          962.77,
+          1047.86
+        ],
+        [
+          260.23,
+          801.32
+        ]
+      ]
+    ],
+    "evaluation_polygons": [
+      [
+        [
+          192.59,
+          186.05
+        ],
+        [
+          1588.95,
+          186.05
+        ],
+        [
+          1588.95,
+          1067.5
+        ],
+        [
+          192.59,
+          1067.5
+        ]
+      ]
+    ],
+    "ignore_polygons": [
+      [
+        [
+          862.41,
+          240.59
+        ],
+        [
+          930.05,
+          203.5
+        ],
+        [
+          991.14,
+          216.59
+        ],
+        [
+          1015.14,
+          253.68
+        ],
+        [
+          1069.68,
+          255.86
+        ],
+        [
+          1091.5,
+          244.95
+        ],
+        [
+          1170.05,
+          244.95
+        ],
+        [
+          1176.59,
+          271.14
+        ],
+        [
+          1215.86,
+          266.77
+        ],
+        [
+          1220.23,
+          242.77
+        ],
+        [
+          1250.77,
+          244.95
+        ],
+        [
+          1250.77,
+          288.59
+        ],
+        [
+          1309.68,
+          292.95
+        ],
+        [
+          1340.23,
+          303.86
+        ],
+        [
+          1316.23,
+          321.32
+        ],
+        [
+          1191.86,
+          290.77
+        ],
+        [
+          1065.32,
+          288.59
+        ],
+        [
+          980.23,
+          266.77
+        ],
+        [
+          879.86,
+          268.95
+        ]
+      ]
+    ],
+    "method": "External silhouette traced from the 2023 frame, excluding the uncertain thin rooftop pipe/mast skyline. Four exterior corner pairs also contribute to pose, so an external silhouette score is conditional and is not independent proof of wing depths. Inner-court roof line errors are reported as held landmarks."
+  }
+}
