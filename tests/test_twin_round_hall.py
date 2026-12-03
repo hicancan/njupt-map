@@ -68,3 +68,34 @@ def test_mapped_slab_is_not_extruded_again_by_the_column_rule():
     detailed = Built('仙林/圆楼')
     colonnade(detailed, square, forms.values())
     assert 'tile-warm-grey' in detailed.unique
+
+
+def test_east_service_wall_rests_on_gallery_and_does_not_create_a_new_penthouse():
+    forms, _ = round_forms()
+    wall, base, top = forms['上廊东端实墙']
+    roof, soffit, _ = forms['高层敞廊板']
+    gallery, _, deck_z = forms['环廊层']
+    assert abs(base-deck_z) < .01 and abs(top-soffit) < .01
+    assert roof.buffer(.025).covers(wall) and gallery.buffer(.025).covers(wall)
+    assert forms['87'][2] == 23.5
+
+
+def test_depth_stations_keep_the_east_portico_permeable():
+    import pytest
+    forms, _ = round_forms()
+    f = json.loads((ROOT/'twin/buildings/圆楼.json').read_bytes())['features'][2]
+    assert len(f['support_stations_m']) == 3 and len(f['support_cross_stations_m']) == 4
+    assert all(b-a > 3 for a, b in zip(f['support_cross_stations_m'], f['support_cross_stations_m'][1:]))
+    with pytest.raises(ValueError, match='under the slab'):
+        colonnade(Built('仙林/圆楼'), {**f, 'support_cross_stations_m': [-100, 100]}, forms.values())
+
+
+def test_optional_id_pass_labels_exactly_the_separate_gate_and_apron():
+    grammar = json.loads((ROOT/'twin/buildings/圆楼.json').read_bytes())
+    assert grammar['features'][0]['observation_part'] == 'south-gate'
+    assert all('observation_part' not in f for f in grammar['features'][1:])
+    assert len(grammar['observation_parts']['external-apron']) == 5
+    out = Built('仙林/圆楼')
+    assert out.part('paint-grey').material == 'paint-grey'
+    out.observation_part = 'south-gate'
+    assert out.part('paint-grey').material == 'paint-grey@south-gate'
