@@ -1,0 +1,172 @@
+use campus_render::scene::{sun, Camera, Scene};
+use glam::Vec3;
+use serde_json::json;
+// Two triangles with distinct materials / IDs permit testing which instance survived streaming.
+fn section(meshes: &[(bool, i16)], instances: &[(u16, u16, u16, u16, f32)]) -> Vec<u8> {
+    let mut v = Vec::from(*b"NJTS");
+    for n in [
+        meshes.len(),
+        instances.len(),
+        meshes.len() * 3,
+        meshes.len() * 3,
+        0,
+        0,
+        0,
+    ] {
+        v.extend((n as u32).to_le_bytes());
+    }
+    for (j, (palette, _)) in meshes.iter().enumerate() {
+        for n in [j * 3, 3, j * 3, 3] {
+            v.extend((n as u32).to_le_bytes());
+        }
+        v.extend(1f32.to_le_bytes());
+        v.extend(0u16.to_le_bytes());
+        v.extend((*palette as u16).to_le_bytes());
+    }
+    for &(_, z) in meshes {
+        for &[x, y] in &[[-1i16, -1], [1, -1], [0, 1]] {
+            for comp in [x, y, z] {
+                v.extend(comp.to_le_bytes());
+            }
+            v.extend([0, 0, 127, 255]);
+            v.extend([0; 6]);
+        }
+    }
+    for _ in meshes {
+        for i in [0u32, 1, 2] {
+            v.extend(i.to_le_bytes());
+        }
+    }
+    for &(mesh, bld, room, flags, dx) in instances {
+        for p in [dx, 0., 0.] {
+            v.extend(p.to_le_bytes());
+        }
+        for q in [0i16, 0, 0, 32767] {
+            v.extend(q.to_le_bytes());
+        }
+        for val in [mesh, bld, room, flags] {
+            v.extend(val.to_le_bytes());
+        }
+        v.extend([0; 4]);
+    }
+    v
+}
+fn fixture() -> (serde_json::Value, Vec<u8>, Vec<u8>, Vec<u8>) {
+    let e = section(&[(false, 0)], &[(1, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
+    let p = section(&[(true, 2)], &[]);
+    let c = section(&[(false, 1)], &[(1, 0, 65535, 0, 0.), (0, 0, 0, 0, 0.)]);
+    let m = json!({"format":"njupt-twin/1","pack":"twin.pack","eager":{"offset":0,"length":e.len()},
+        "palette":{"offset":e.len(),"length":p.len(),"count":1},
+        "chunks":[{"id":"0_0","bounds":[-3,-3,3,3],"offset":e.len()+p.len(),"length":c.len(),"buildings":[0]}],
+        "buildings":["A","B"],"rooms":["A-101"],
+        "materials":[{"base_color":"#eeeeee","roughness":0.3,"metallic":0,"pattern":{"kind":"plain"},"emission":"room"}]});
+    (m, e, p, c)
+}
+fn setup() -> (Scene, Vec<u8>) {
+    let (m, e, p, c) = fixture();
+    let mut scene = Scene::new(&m.to_string(), &e).unwrap();
+    scene.set_palette(&p).unwrap();
+    (scene, c)
+}
+#[test]
+fn eager_has_no_palette_and_detail_is_atomic() {
+    let (m, e, p, c) = fixture();
+    let mut s = Scene::new(&m.to_string(), &e).unwrap();
+    assert_eq!(s.bake().i.len(), 6);
+    assert!(!s.has_palette());
+    assert!(s.add(0, &c).is_err());
+    let mut unflagged = p.clone();
+    unflagged[54] = 0;
+    assert!(s.set_palette(&unflagged).is_err());
+    let mut wrong_count = m.clone();
+    wrong_count["palette"]["count"] = json!(0);
+    let ee = section(&[(false, 0)], &[(0, 0, 65535, 1, 0.), (0, 1, 65535, 1, 5.)]);
+    let mut bad = Scene::new(&wrong_count.to_string(), &ee).unwrap();
+    assert!(bad.set_palette(&p).is_err());
+    let referenced = section(&[(false, 0)], &[(0, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
+    assert!(Scene::new(&m.to_string(), &referenced).is_err());
+    let misplaced = section(&[(true, 0)], &[(1, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
+    assert!(Scene::new(&m.to_string(), &misplaced).is_err());
+    s.set_palette(&p).unwrap();
+    let dangling = section(&[(false, 1)], &[(2, 0, 65535, 0, 0.), (0, 0, 0, 0, 0.)]);
+    assert!(s.add(0, &dangling).is_err());
+    assert_eq!(s.bake().i.len(), 6);
+    s.add(0, &c).unwrap();
+    let total = s.bake().i.len();
+    assert_eq!(
+        s.bake_section(None).i.len() + s.bake_section(Some(0)).i.len(),
+        total
+    );
+}
+#[test]
+fn ranks_all_chunks_by_default_eye_with_stable_ties() {
+    let (mut m, e, _, c) = fixture();
+    let src = m["chunks"][0].clone();
+    m["chunks"] = json!([]);
+    for (j, bounds) in [
+        [-20, -60, 0, -40],
+        [-48, -713, -32, -697],
+        [-44, -709, -36, -701],
+        [-50, -670, -30, -650],
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut v = src.clone();
+        v["id"] = json!(j.to_string());
+        v["bounds"] = json!(bounds);
+        v["offset"] = json!(src["offset"].as_u64().unwrap() + j as u64 * c.len() as u64);
+        m["chunks"].as_array_mut().unwrap().push(v);
+    }
+    let s = Scene::new(&m.to_string(), &e).unwrap();
+    assert_eq!(s.priority(), &[1, 2, 3, 0]);
+    let visible = s.visible(&crate_camera());
+    let expected: Vec<_> = s
+        .priority()
+        .iter()
+        .copied()
+        .filter(|id| visible.contains(id))
+        .collect();
+    assert_eq!(visible, expected);
+}
+fn crate_camera() -> Camera {
+    campus_render::orbit(0., 960, 540)
+}
+#[test]
+fn lod_removes_only_replaced_building_after_validation() {
+    let (mut s, c) = setup();
+    assert!(s.add(0, &c[..c.len() - 1]).is_err());
+    assert_eq!(s.bake().i.len(), 6);
+    s.add(0, &c).unwrap();
+    s.add(0, &c).unwrap();
+    let g = s.bake();
+    assert_eq!(g.i.len(), 9);
+    assert_eq!(g.v.iter().filter(|v| v.position[2] == 0.).count(), 3);
+    assert_eq!(g.v.iter().filter(|v| v.position[2] == 2.).count(), 3);
+}
+#[test]
+fn lit_rooms_do_not_light_neighbor() {
+    let (mut s, c) = setup();
+    s.add(0, &c).unwrap();
+    assert!(s.set_lights(&[4]).is_err());
+    s.set_lights(&[0]).unwrap();
+    let g = s.bake();
+    assert_eq!(g.v.iter().filter(|v| v.light > 0.).count(), 3);
+}
+#[test]
+fn actual_mesh_picking_and_visibility() {
+    let (mut s, c) = setup();
+    let cam = Camera::looking(Vec3::new(0., -4., 10.), Vec3::ZERO, 960, 540);
+    assert_eq!(s.visible(&cam), vec![0]);
+    s.add(0, &c).unwrap();
+    assert!(s.visible(&cam).is_empty());
+    assert_eq!(s.bake().pick(&cam, 0.5, 0.5), Some(0));
+    assert_eq!(s.bake().pick(&cam, 0., 0.), None);
+}
+#[test]
+fn local_and_utc_instant_match() {
+    let morning = sun("2026-06-21T09:00:00+08:00").unwrap();
+    assert!(morning.x > 0. && morning.z > 0.);
+    assert!(morning.abs_diff_eq(sun("2026-06-21T01:00:00Z").unwrap(), 1e-5));
+    assert!(sun("2026-06-21T23:00:00").unwrap().z < 0.);
+}
