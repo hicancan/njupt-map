@@ -1,0 +1,7 @@
+[
+  {"place":"仙林/北门","model":"campus-entrance-pavilions","yaw_deg":15,
+   "params":{"width_m":7.6,"depth_m":6.0,"height_m":4.7,"pair_spacing_m":22.5},
+   "basis":{"scope":"partial","source":"bilibili-BV1jD4y1z7Zu@2330","observed":"两侧浅灰矮体量、端部凸起、青绿色开敞格栅，前侧有深色窗带。","inferred":"尺度、两亭间距与方位为现有地图点附近的外观估计；非测绘数据，不描述通行管理。"}},
+  {"place":"仙林/东门","model":null,"basis":{"scope":"point-only","observed":"校门名称和点位来自地图；向东门方向拍摄不能确认门面。","checked":["BV1MpNBzSERZ","BV15M411d7go","BV1E24y1j7b7"]}},
+  {"place":"仙林/西门","model":null,"basis":{"scope":"point-only","observed":"BV13eh86nENv 记录老西门一带历史街景，不能用来复原现行西门立面。","checked":["BV13eh86nENv"]}}
+]

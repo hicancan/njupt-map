@@ -15,10 +15,12 @@ from shapely.geometry import Point, shape
 
 from ..map.authored import M_TO_WGS, ROOT, _local, load_layers
 from . import building as grammar_mod
+from .academic import mapped_shells
 from .coarse import coarse_parts
 from .components import GENERATORS
 from .courtyard import courtyard_surfaces
 from .forecourt import layout as forecourt_layout
+from .gateways import layout as gateway_layout
 from .ground import lake_relief, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
@@ -101,7 +103,11 @@ def main():
         if g.get('map_clearance'):
             from .public_halls import sheltered_masses
             masses[bid] = sheltered_masses(masses[bid], float(records[bid]['properties']['min_height_m']))
-        built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary,
+        shells = masses[bid]
+        if g.get('shell_profile') == 'mapped-footprint':
+            footprint = local(shape(records[bid]['geometry']))
+            shells = mapped_shells(bid, footprint, shells, g.get('courtyard_override'))
+        built[bid] = grammar_mod.build(g, records[bid]['properties'], shells, entrances, rooms, vocabulary,
                                        form_ids[bid], mass_labels.get(bid, {}) if args.label_parts else None)
 
     # 2. authored exceptions reserve their placements before inferred planting
@@ -128,6 +134,9 @@ def main():
     sport_file = landscape / 'sports.json'
     sports = sport_layout(layers, local, rules, load_json(sport_file) if sport_file.exists() else [])
     landscape_placements.extend(sports.items)
+    gate_path = landscape / 'gates.json'
+    if gate_path.exists():
+        landscape_placements.extend(gateway_layout(layers, local, load_json(gate_path)))
     inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
                            campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards,
                            front_beds=front_beds, residence_beds=residence_beds, woodlands=load_json(woodlands) if woodlands.exists() else [])

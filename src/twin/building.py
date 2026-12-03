@@ -173,6 +173,12 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         from .public_halls import features
         features(out, grammar, form_ids or {})
 
+    if academic := grammar.get('academic_detail'):
+        from .academic import detail
+        if len(solids) != 1:
+            raise ValueError(f'{out.id}: facade details require one mapped mass')
+        polygon, _, height = solids[0]
+        detail(out, polygon, height, academic)
     anchored_roof_equipment(out, grammar, solids, vocabulary)
 
     for feature in grammar.get('features', []):
@@ -230,6 +236,11 @@ def band_around(out: Built, polygon: Polygon, z0, z1, depth, material):
 
 def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, rooms):
     rules = grammar.get('facades', [])
+    regions = []
+    academic = grammar.get('academic_detail', {})
+    if panel_specs := academic.get('panels', []) + academic.get('blank_bays', []):
+        from .academic import panel_regions, panel_replaces_bay
+        regions = panel_regions(polygon, panel_specs)
     for ring_kind, ring in rings(polygon):
         for run in paths(ring, grammar.get('facade_chord_m', 0.)):
             length = run.length
@@ -267,6 +278,9 @@ def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, ro
                                 if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))
                                                       or not math.isfinite(v) or v <= 0):
                                     raise ValueError(f"{grammar['id']}: invalid facade {dim}={v!r}")
+                            if regions and panel_replaces_bay(regions,cx,cy,z+c.get('sill_m',0.),
+                                                            params.get('w_m',0.),params.get('h_m',0.)):
+                                continue
                             room = room_at(rooms, grammar['id'], level, cx - nx * 1.5, cy - ny * 1.5)
                             out.placements.append(Placement(c['c'], params, cx, cy, z + c.get('sill_m', 0.), yaw, room))
                         break
