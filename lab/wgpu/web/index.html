@@ -1,3 +1,87 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="data:,"><title>仙林 · 校园地图</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#e7e9e8;color:#172722;font:14px system-ui,sans-serif}canvas{width:100vw;height:100dvh;display:block;touch-action:none}aside{position:fixed;left:16px;top:16px;background:#fffffff0;padding:12px 16px;border-radius:8px;max-width:min(92vw,550px);box-shadow:0 2px 15px #10241922}h1{font-size:16px;margin:0 0 4px}small{display:block;color:#46534e}output{display:block;margin-top:6px}details{margin-top:8px}pre{white-space:pre-wrap;max-height:45vh;overflow:auto}</style>
-<canvas></canvas><aside><h1>南邮仙林 · 校园地图</h1><small>拖动旋转／双指缩放及平移／右键平移／点击选楼</small><output id="status">正在载入…</output><details><summary>渲染信息</summary><pre id="stats"></pre></details></aside><script type="module" src="app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./campus.css">
+  <title>南邮仙林 · 渲染接口示例</title>
+</head>
+<body>
+<main id="map" aria-label="南邮仙林三维校园">
+  <canvas tabindex="0" aria-label="三维地图。方向键平移，加减键缩放，Home 返回初始视图。"></canvas>
+  <aside id="interface">
+    <div id="map-labels" aria-hidden="true"></div>
+    <svg id="selection-outline" aria-hidden="true"></svg>
+    <div id="selection-marker" hidden aria-hidden="true"></div>
+
+    <header id="brand" class="panel">
+      <span class="brand-mark" aria-hidden="true">邮</span>
+      <div><small>南京邮电大学</small><h1>仙林校区 <span>接口示例</span></h1></div>
+    </header>
+    <section id="search" class="panel" aria-label="地图搜索">
+      <form id="search-form" role="search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search-input" type="search" placeholder="搜索楼名、房号" aria-label="搜索楼名、房号" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" autocomplete="off" disabled>
+        <span class="key-hint" aria-hidden="true">/</span>
+      </form>
+      <ul id="search-list" role="listbox" aria-label="搜索结果" hidden></ul>
+      <p id="search-empty" role="status" hidden></p>
+    </section>
+
+    <section id="performance" class="panel" aria-label="实时帧率">
+      <div class="perf-top"><span id="backend">等待图形初始化</span><span id="chunk-count">— / — 块</span></div>
+      <div class="perf-grid">
+        <span><b id="fps">—</b> <small>FPS</small></span>
+        <span><b id="p95">—</b> <small>P95 ms</small></span>
+      </div>
+      <button id="copy-metrics" type="button" disabled>复制 JSON</button>
+      <p id="copy-status" role="status" hidden></p>
+      <textarea id="copy-text" aria-label="可手动复制的帧率报告" rows="5" readonly hidden></textarea>
+    </section>
+
+    <div id="startup" class="panel" data-kind="loading" role="status"><span class="status-light"></span><span id="status">正在加载校区模型…</span></div>
+    <div id="navigation">
+      <button id="home" class="panel" type="button" aria-label="返回初始视图" title="返回初始视图" disabled>
+        <span id="north-arrow" aria-hidden="true">▴</span><span>北</span>
+      </button>
+      <details id="help" class="panel">
+        <summary>操作说明</summary>
+        <p>单指拖动平移。双指捏合缩放、转动地图，同向上下滑调整俯仰。</p>
+        <p>鼠标拖动平移，按住 Shift 或右键拖动旋转，滚轮缩放；点建筑看名称与类别。</p>
+        <p>性能显示是屏幕动画帧间隔，不是单独的 GPU 耗时。</p>
+      </details>
+    </div>
+
+    <section id="entity-card" class="panel" aria-label="选中对象" hidden>
+      <button id="close-card" type="button" aria-label="取消选择">×</button>
+      <small id="entity-kicker"></small><h2 id="entity-title"></h2>
+      <p id="entity-description"></p>
+      <label id="room-demo" hidden>利用率演示
+        <select id="room-state"><option value="">无状态</option><option value="lit">点亮</option>
+          <option value="free">空闲</option><option value="busy">使用中</option></select>
+      </label>
+    </section>
+
+    <section id="timeline" class="panel" aria-label="北京时间">
+      <div class="time-heading">
+        <div><label for="time">北京时间</label><small id="time-mode">跟随现在</small></div>
+        <time id="time-value">--:--</time>
+        <button id="time-now" type="button" disabled>现在</button>
+      </div>
+      <input id="time" type="range" min="0" max="1439" step="1" value="0" disabled>
+      <div class="time-scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <p>夜窗为模拟，不代表实时使用情况。</p>
+    </section>
+  <pre id="stats" hidden></pre>
+  </aside>
+</main>
+<noscript>此预览需要 JavaScript。</noscript>
+<script>
+if (location.protocol === 'file:') document.querySelector('#status').textContent =
+  '请通过 HTTPS 或本机 localhost 打开整站，不能直接双击 index.html。';
+</script>
+<script type="module" src="./boot.mjs"></script>
+</body>
+</html>

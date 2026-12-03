@@ -1,0 +1,7 @@
+{
+  "name": "@njupt/campus-renderer",
+  "version": "0.1.0",
+  "type": "module",
+  "types": "./campus-renderer.d.ts",
+  "exports": {".": {"types": "./campus-renderer.d.ts", "import": "./campus-renderer.js"}}
+}

@@ -212,3 +212,38 @@ fn horizontal_water_is_discovered_and_mirror_fixes_the_waterline() {
     assert_eq!(mirror.transform_point3(p), p);
     assert_eq!(mirror.transform_point3(p + Vec3::Z * 3.), p - Vec3::Z * 3.);
 }
+
+#[test]
+fn room_state_and_highlight_touch_only_affected_geometry() {
+    let (mut s, c) = setup();
+    s.add(0, &c).unwrap();
+    let baseline = s.appearance.clone();
+    assert!(s.set_room_states(&[0, 12], &[1, 2]).is_err());
+    assert!(!s.section_appearance_changed(Some(0), &baseline));
+    for (mode, code) in [(1, 1.), (2, -1.), (3, -2.)] {
+        s.set_room_states(&[0], &[mode]).unwrap();
+        assert!(!s.section_appearance_changed(None, &baseline));
+        assert!(s.section_appearance_changed(Some(0), &baseline));
+        assert_eq!(s.bake().v.iter().filter(|v| v.light == code).count(), 3);
+    }
+    s.set_highlight(1, 0).unwrap(); // Contains a room, so building B stays untouched.
+    assert_eq!(s.bake().v.iter().filter(|v| v.light == -10.).count(), 3);
+    assert!(!s.section_appearance_changed(None, &baseline));
+    s.set_highlight(0, u32::MAX).unwrap();
+    assert_eq!(s.bake().v.iter().filter(|v| v.light < -6.).count(), 6);
+    s.set_highlight(u32::MAX, u32::MAX).unwrap();
+    assert!(!s.bake().v.iter().any(|v| v.light < -6.));
+}
+#[test]
+fn room_pick_uses_nearest_linked_surface_not_room_name_or_footprint() {
+    let (mut s, c) = setup();
+    let cam = Camera::looking(Vec3::new(0., -0.15, 10.), Vec3::ZERO, 512, 512);
+    let hit = s.bake().hit_entity(&cam, 0.5, 0.5).unwrap();
+    assert_eq!((hit.building, hit.room), (0, None));
+    s.add(0, &c).unwrap();
+    let hit = s.bake().hit_entity(&cam, 0.5, 0.5).unwrap();
+    assert_eq!((hit.building, hit.room), (0, Some(0)));
+    let reverse = Camera::looking(Vec3::new(0., -0.15, -10.), Vec3::ZERO, 512, 512);
+    let hit = s.bake().hit_entity(&reverse, 0.5, 0.5).unwrap();
+    assert_eq!((hit.building, hit.room), (0, None));
+}

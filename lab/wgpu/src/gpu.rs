@@ -6,7 +6,7 @@ use crate::{
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Quat, Vec3};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::BTreeMap;
 use wgpu::{self as w, util::DeviceExt};
 const RG: w::TextureFormat = w::TextureFormat::Rgba8Unorm;
 const SHADOW_SIZE: u32 = 2048;
@@ -47,7 +47,7 @@ pub struct Renderer {
     eager: Batch,
     detail: BTreeMap<usize, Batch>,
     hidden: usize,
-    room_lights: HashSet<u16>,
+    appearance: RoomAppearance,
     frame: w::Buffer,
     lights: [w::Buffer; 2],
     shade: PassPipelines,
@@ -591,7 +591,7 @@ impl Renderer {
                 eager,
                 detail,
                 hidden: scene.hidden_count(),
-                room_lights: scene.lights.clone(),
+                appearance: scene.appearance.clone(),
                 frame,
                 lights,
                 shade,
@@ -617,14 +617,17 @@ impl Renderer {
         ))
     }
     pub fn reload(&mut self, s: &Scene) {
-        let relight = self.room_lights != s.lights;
-        if relight || self.hidden != s.hidden_count() {
+        let changed = self.appearance != s.appearance;
+        if self.hidden != s.hidden_count()
+            || (changed && s.section_appearance_changed(None, &self.appearance))
+        {
             self.eager = Batch::new(&self.device, s.bake_section(None));
             self.hidden = s.hidden_count();
         }
-        if relight {
-            self.detail.clear();
-            self.room_lights.clone_from(&s.lights);
+        if changed {
+            self.detail
+                .retain(|id, _| !s.section_appearance_changed(Some(*id), &self.appearance));
+            self.appearance.clone_from(&s.appearance);
         }
         for id in s.loaded() {
             self.detail
@@ -644,11 +647,14 @@ impl Renderer {
         self.detail.get(&id).is_some_and(|b| b.visible(cam.vp()))
     }
     pub fn pick(&self, cam: &Camera, x: f32, y: f32) -> Option<u16> {
+        self.pick_entity(cam, x, y).map(|h| h.building)
+    }
+    pub fn pick_entity(&self, cam: &Camera, x: f32, y: f32) -> Option<EntityHit> {
+        let vp = cam.vp();
         self.batches()
-            .filter(|b| b.visible(cam.vp()))
-            .filter_map(|b| b.geometry.hit(cam, x, y))
-            .min_by(|a, b| a.1.total_cmp(&b.1))
-            .map(|h| h.0)
+            .filter(|b| b.visible(vp))
+            .filter_map(|b| b.geometry.hit_entity(cam, x, y))
+            .min_by(|a, b| a.distance.total_cmp(&b.distance))
     }
     pub fn geometry_budget(&self) -> GeometryBudget {
         let mut sum = GeometryBudget::default();

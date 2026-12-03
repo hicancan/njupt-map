@@ -246,6 +246,50 @@ impl Section {
         Ok(Self { meshes, instances })
     }
 }
+const NO_ID: u16 = u16::MAX;
+
+/// Part of appearance that is baked into the existing vertex data.
+#[derive(Clone, Default, PartialEq, Eq)]
+pub struct RoomAppearance {
+    states: BTreeMap<u16, u8>,
+    highlight: Option<Highlight>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Highlight {
+    Building(u16),
+    Room(u16),
+}
+
+impl RoomAppearance {
+    fn vertex_code(&self, instance: &Instance) -> f32 {
+        // Positive codes above 1 are reserved for renderer geometry metadata.
+        let mode = match self.states.get(&instance.room) {
+            Some(1) => 1.,
+            Some(2) => -1.,
+            Some(3) => -2.,
+            _ => 0.,
+        };
+        let highlighted = match self.highlight {
+            Some(Highlight::Room(id)) => instance.room == id,
+            Some(Highlight::Building(id)) => instance.building == id,
+            None => false,
+        };
+        if highlighted {
+            mode - 8.
+        } else {
+            mode
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct EntityHit {
+    pub building: u16,
+    pub room: Option<u16>,
+    pub distance: f32,
+}
+
 pub struct Scene {
     pub manifest: Manifest,
     eager: Section,
@@ -253,7 +297,7 @@ pub struct Scene {
     priority: Vec<usize>,
     sections: BTreeMap<usize, Section>,
     hidden: HashSet<u16>,
-    pub lights: HashSet<u16>,
+    pub appearance: RoomAppearance,
 }
 #[derive(Default)]
 pub struct Geometry {
@@ -263,7 +307,7 @@ pub struct Geometry {
     pub bounds: Option<(Vec3, Vec3)>,
     pub v: Vec<Vertex>,
     pub i: Vec<u32>,
-    pick: Vec<(u16, usize, usize, Vec3, Vec3)>,
+    pick: Vec<(u16, u16, usize, usize, Vec3, Vec3)>,
 }
 impl Scene {
     pub fn new(json: &str, b: &[u8]) -> Result<Self> {
@@ -319,7 +363,7 @@ impl Scene {
             priority,
             sections: BTreeMap::new(),
             hidden: HashSet::new(),
-            lights: HashSet::new(),
+            appearance: RoomAppearance::default(),
         };
         s.validate(&s.eager, true)?;
         Ok(s)
@@ -441,11 +485,53 @@ impl Scene {
     pub fn set_lights(&mut self, keys: &[usize]) -> Result<()> {
         ensure!(
             keys.iter()
-                .all(|i| *i < self.manifest.rooms.len() && *i < 65535),
+                .all(|i| *i < self.manifest.rooms.len() && *i < NO_ID as usize),
             "bad room index"
         );
-        self.lights = keys.iter().map(|i| *i as u16).collect();
+        self.appearance.states = keys.iter().map(|&id| (id as u16, 1)).collect();
         Ok(())
+    }
+    pub fn set_room_states(&mut self, ids: &[u32], modes: &[u8]) -> Result<()> {
+        ensure!(ids.len() == modes.len(), "room state length mismatch");
+        let mut states = BTreeMap::new();
+        for (&id, &mode) in ids.iter().zip(modes) {
+            ensure!(
+                (id as usize) < self.manifest.rooms.len()
+                    && id < u32::from(NO_ID)
+                    && (1..=3).contains(&mode),
+                "bad room state"
+            );
+            states.insert(id as u16, mode);
+        }
+        self.appearance.states = states;
+        Ok(())
+    }
+    pub fn set_highlight(&mut self, building: u32, room: u32) -> Result<()> {
+        fn checked(id: u32, size: usize) -> Result<Option<u16>> {
+            if id == u32::MAX {
+                return Ok(None);
+            }
+            ensure!(
+                (id as usize) < size && id < u32::from(NO_ID),
+                "unknown highlight id"
+            );
+            Ok(Some(id as u16))
+        }
+        let b = checked(building, self.manifest.buildings.len())?;
+        let r = checked(room, self.manifest.rooms.len())?;
+        self.appearance.highlight = r
+            .map(Highlight::Room)
+            .or_else(|| b.map(Highlight::Building));
+        Ok(())
+    }
+    pub fn section_appearance_changed(&self, id: Option<usize>, old: &RoomAppearance) -> bool {
+        let s = id.map_or(&self.eager, |i| &self.sections[&i]);
+        s.instances.iter().any(|inst| {
+            if id.is_none() && inst.coarse && self.hidden.contains(&inst.building) {
+                return false;
+            }
+            old.vertex_code(inst) != self.appearance.vertex_code(inst)
+        })
     }
     pub fn bake(&self) -> Geometry {
         let mut g = Geometry::default();
@@ -494,12 +580,13 @@ impl Scene {
             let ib = g.i.len();
             let mut mn = Vec3::splat(f32::MAX);
             let mut mx = -mn;
+            let vertex_code = self.appearance.vertex_code(inst);
             for v in &m.verts {
                 let mut v = *v;
                 let p = inst.q * Vec3::from_array(v.position) + inst.pos;
                 v.position = p.to_array();
                 v.normal = (inst.q * Vec3::from_array(v.normal)).to_array();
-                v.light = self.lights.contains(&inst.room) as u8 as f32;
+                v.light = vertex_code;
                 mn = mn.min(p);
                 mx = mx.max(p);
                 g.v.push(v)
@@ -509,7 +596,8 @@ impl Scene {
                 g.bounds = Some(g.bounds.map_or((mn, mx), |(a, b)| (a.min(mn), b.max(mx))));
             }
             if inst.building != 65535 {
-                g.pick.push((inst.building, ib, g.i.len(), mn, mx));
+                g.pick
+                    .push((inst.building, inst.room, ib, g.i.len(), mn, mx));
             }
         }
     }
@@ -526,15 +614,18 @@ impl Geometry {
     }
 
     pub fn pick(&self, cam: &Camera, x: f32, y: f32) -> Option<u16> {
-        self.hit(cam, x, y).map(|h| h.0)
+        self.hit_entity(cam, x, y).map(|h| h.building)
     }
     pub fn hit(&self, cam: &Camera, x: f32, y: f32) -> Option<(u16, f32)> {
+        self.hit_entity(cam, x, y).map(|h| (h.building, h.distance))
+    }
+    pub fn hit_entity(&self, cam: &Camera, x: f32, y: f32) -> Option<EntityHit> {
         let inv = cam.vp().inverse();
         let near = inv.project_point3(Vec3::new(2. * x - 1., 1. - 2. * y, 0.));
         let dir = (inv.project_point3(Vec3::new(2. * x - 1., 1. - 2. * y, 1.)) - near).normalize();
         let mut best = f32::MAX;
         let mut hit = None;
-        for &(id, a, b, mn, mx) in &self.pick {
+        for &(building, room, a, b, mn, mx) in &self.pick {
             let t0 = (mn - near) / dir;
             let t1 = (mx - near) / dir;
             if t0.min(t1).max_element().max(0.) > t0.max(t1).min_element().min(best) {
@@ -556,11 +647,15 @@ impl Geometry {
                 let d = e2.dot(q) / det;
                 if u >= 0. && v >= 0. && u + v <= 1. && d > 0. && d < best {
                     best = d;
-                    hit = Some(id)
+                    hit = Some(EntityHit {
+                        building,
+                        room: (room != NO_ID).then_some(room),
+                        distance: d,
+                    });
                 }
             }
         }
-        hit.map(|id| (id, best))
+        hit
     }
 }
 pub fn sun(iso: &str) -> Result<Vec3> {

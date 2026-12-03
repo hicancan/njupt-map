@@ -14,6 +14,8 @@ fn err(e: impl std::fmt::Display) -> JsValue {
 #[wasm_bindgen]
 pub struct Viewer {
     surface: wgpu::Surface<'static>,
+    instance: wgpu::Instance,
+    gl: bool,
     renderer: Renderer,
     scene: Scene,
     config: wgpu::SurfaceConfiguration,
@@ -50,10 +52,28 @@ impl Viewer {
             .map_err(err)?;
         Ok(Self {
             surface,
+            instance: inst,
+            gl,
             renderer,
             scene,
             config: config.ok_or_else(|| err("no surface configuration"))?,
         })
+    }
+    pub fn bind_canvas(&mut self, canvas: web_sys::HtmlCanvasElement) -> Result<(), JsValue> {
+        if self.gl {
+            return Err(err("WebGL 2 cannot move between canvas contexts."));
+        }
+        let (width, height) = (canvas.width().max(1), canvas.height().max(1));
+        let surface = self
+            .instance
+            .create_surface(wgpu::SurfaceTarget::Canvas(canvas))
+            .map_err(err)?;
+        self.config.width = width;
+        self.config.height = height;
+        surface.configure(&self.renderer.device, &self.config);
+        self.renderer.resize(width, height);
+        self.surface = surface;
+        Ok(())
     }
     pub fn adapter(&self) -> String {
         self.renderer.adapter_name.clone()
@@ -85,6 +105,16 @@ impl Viewer {
         self.renderer.reload(&self.scene);
         Ok(())
     }
+    pub fn room_states(&mut self, ids: &[u32], states: &[u8]) -> Result<(), JsValue> {
+        self.scene.set_room_states(ids, states).map_err(err)?;
+        self.renderer.reload(&self.scene);
+        Ok(())
+    }
+    pub fn highlight(&mut self, building: u32, room: u32) -> Result<(), JsValue> {
+        self.scene.set_highlight(building, room).map_err(err)?;
+        self.renderer.reload(&self.scene);
+        Ok(())
+    }
     pub fn frame(&mut self, json: &str, iso: &str, t: f32) -> Result<u32, JsValue> {
         let c: Camera = serde_json::from_str(json).map_err(err)?;
         c.check().map_err(err)?;
@@ -106,6 +136,20 @@ impl Viewer {
             .renderer
             .pick(&c, x, y)
             .map(|i| self.scene.manifest.buildings[i as usize].clone()))
+    }
+    pub fn pick_entity(&self, json: &str, x: f32, y: f32) -> Result<String, JsValue> {
+        let c: Camera = serde_json::from_str(json).map_err(err)?;
+        c.check().map_err(err)?;
+        let hit = if (0.0..=1.0).contains(&x) && (0.0..=1.0).contains(&y) {
+            self.renderer.pick_entity(&c, x, y)
+        } else {
+            None
+        };
+        let building = hit.map(|h| &self.scene.manifest.buildings[h.building as usize]);
+        let room = hit
+            .and_then(|h| h.room)
+            .map(|r| &self.scene.manifest.rooms[r as usize]);
+        Ok(serde_json::json!({ "building":building, "room":room }).to_string())
     }
 }
 #[wasm_bindgen]

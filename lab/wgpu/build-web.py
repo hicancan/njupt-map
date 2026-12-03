@@ -7,33 +7,47 @@ import os
 import shutil
 import subprocess
 
+from preview_data import bundle
+
 root = Path(__file__).resolve().parent
 os.chdir(root)
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--variant", choices=("auto","dual", "webgpu-only"), default="auto")
 p.add_argument("--out", type=Path, default=root / "web")
 p.add_argument("--wasm-opt", default=os.environ.get("WASM_OPT") or shutil.which("wasm-opt"))
+p.add_argument("--wasm-bindgen", default=os.environ.get("WASM_BINDGEN") or shutil.which("wasm-bindgen"))
+p.add_argument("--library-only", action="store_true", help="omit the integration demo and benchmark page")
+p.add_argument("--renderer-revision", default=None, help="renderer source commit recorded with the measures")
+p.add_argument("--scene-root", type=Path, help="pinned twin source checkout for the label index")
+p.add_argument("--scene-data", type=Path, help="input directory with manifest and pack from that checkout")
+p.add_argument("--scene-revision", default=None, help="source commit recorded with the measures")
 p.add_argument("--skip-wasm-opt", action="store_true", help="unoptimized developer build")
 p.add_argument("--report", type=Path)
 args = p.parse_args()
 if not args.skip_wasm_opt and not args.wasm_opt:
     p.error("Install Binaryen wasm-opt, set WASM_OPT, or explicitly choose --skip-wasm-opt.")
+if not args.wasm_bindgen:
+    p.error("Install wasm-bindgen CLI matching Cargo.lock, or set WASM_BINDGEN.")
+if bool(args.scene_root) != bool(args.scene_data):
+    p.error("--scene-root and --scene-data are required together.")
 dst = args.out.resolve()
 dst.mkdir(parents=True, exist_ok=True)
 
 def run(*cmd):
     subprocess.run(list(map(str, cmd)), check=True)
 
-def summary(path):
-    data = path.read_bytes()
+def sized(data):
     return {"bytes": len(data), "gzip": len(gzip.compress(data, compresslevel=9, mtime=0))}
+
+def summary(path):
+    return sized(path.read_bytes())
 
 def build(variant):
     flags = ["--no-default-features"] if variant == "webgpu-only" else []
     run("cargo", "build", "--locked", "--profile", "web", "--target", "wasm32-unknown-unknown", "--lib", *flags)
     target = Path(json.loads(subprocess.check_output(["cargo", "metadata", "--no-deps", "--format-version", "1"]))["target_directory"])
     dest = dst / "pkg" / variant
-    run("wasm-bindgen", "--target", "web", "--no-typescript", "--out-dir", dest,
+    run(args.wasm_bindgen, "--target", "web", "--no-typescript", "--out-dir", dest,
         target / "wasm32-unknown-unknown/web/campus_render.wasm")
     # wgpu 0.20's WebGPU binding predates the varying-slot limit. Translate
     # only this descriptor at our import boundary, not any browser globals.
@@ -67,20 +81,67 @@ def build(variant):
         for path in paths.values():
             path.unlink()
     return {"wasm_candidates": candidates, "selected": selected}
-for name in ("app.js","index.html","loader.mjs"):
+library = ["campus-renderer.js", "runtime.mjs", "pack.mjs", "map.mjs", "camera.mjs"]
+demo = ["index.html", "campus.css", "boot.mjs", "app.js", "controls.mjs", "time.mjs"]
+metadata = ["package.json", "campus-renderer.d.ts"]
+later = ["interface.mjs"]
+benchmark = ["benchmark.mjs", "loader.mjs"]
+entry = library + ([] if args.library_only else demo)
+assets = entry + metadata + ([] if args.library_only else later + benchmark)
+for name in assets:
     if dst != root / "web":
         shutil.copyfile(root / "web" / name, dst / name)
 variants = ["webgpu-only","dual"] if args.variant == "auto" else [args.variant]
 built = {v:build(v) for v in variants}
 (dst/"pkg/mode.js").write_text(f"export default '{args.variant}';\n", encoding="utf8")
-common = ["app.js","index.html","loader.mjs","pkg/mode.js"]
-files = {name:summary(dst/name) for name in common + [
+common = entry + ["pkg/mode.js"]
+files = {name:summary(dst/name) for name in assets + ["pkg/mode.js"] + [
     f"pkg/{v}/{f}" for v in variants for f in ("campus_render.js","campus_render_bg.wasm")]}
+
 def total(names):
+    names = tuple(names)
     return {k:sum(files[n][k] for n in names) for k in ("bytes","gzip")}
+
+def front(used):
+    return [f for f in files if f in common or any(f.startswith(f"pkg/{v}/") for v in used)]
+
 report = {"mode":args.variant, "variants":built, "files":files,
-          "first_route":total([f for f in files if f in common or f.startswith(f"pkg/{variants[0]}/")]),
-          "entire_site":total(files), "gzip_method":"individual files, level 9, scene excluded"}
+          "first_route":total(front(variants[:1])), "entire_site":total(files),
+          "renderer_revision":args.renderer_revision,"library_only":args.library_only,
+          "gzip_method":"individual files, level 9, no headers or cache"}
+if args.scene_root:
+    m, input_summary = bundle(args.scene_root.resolve(),args.scene_data.resolve(),dst/"data")
+    manifest = summary(dst/"data"/"manifest.json")
+    payload = (dst/"data"/"twin.pack").read_bytes()
+    eager = sized(payload[m["eager"]["offset"]:m["eager"]["offset"]+m["eager"]["length"]])
+    full = sized(payload)
+    groups = {"webgpu":variants[:1]}
+    if "dual" in variants:
+        groups["webgl2"] = ["dual"]
+    if args.variant == "auto":
+        groups["webgpu_initialization_failure"] = variants
+    by_route = {}
+    for name,v in groups.items():
+        static = total(front(v))
+        comp = static["gzip"] + manifest["gzip"]
+        raw = static["bytes"] + manifest["bytes"]
+        by_route[name] = {
+            "variants":v,"shell":total(common),"renderer":total(f for f in front(v) if f not in common),
+            "wasm":{k:files[f"pkg/{k}/campus_render_bg.wasm"] for k in v},
+            "manifest":manifest,"eager":eager,"full_pack":full,
+            "first_screen_gzip_independent":comp + eager["gzip"],
+            "first_screen_gzip_with_identity_range":comp + eager["bytes"],
+            "first_screen_identity_range":raw + eager["bytes"],
+            "first_screen_gzip_full_pack":comp + full["gzip"],
+            "first_screen_gzip_shell_identity_full_pack":comp + full["bytes"],
+            "first_screen_identity_full_pack":raw + full["bytes"],
+        }
+    report["preview"] = {
+        "scene_revision":args.scene_revision,"source":input_summary,"routes":by_route,
+        "after_first_screen": {"labels_json":summary(dst/"data"/"labels.json"),"interface":total([] if args.library_only else later)},
+        "chunks":len(m["chunks"]),"palette_bytes":m["palette"]["length"],
+        "full_file_fallback_cap_bytes":32*1024*1024,
+    }
 s=json.dumps(report,indent=2)+"\n"
 if args.report:
     args.report.write_text(s,encoding="utf8")

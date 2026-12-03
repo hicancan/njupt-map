@@ -86,6 +86,19 @@ fn cast_shadow(p:vec3<f32>,n:vec3<f32>,sun_height:f32)->f32 {
 }
 fn oct(n:vec3<f32>)->vec2<f32>{let v=n/(abs(n.x)+abs(n.y)+abs(n.z));if v.z<0.{return (1.-abs(v.yx))*sign(v.xy)*.5+.5;}return v.xy*.5+.5;}
 struct Out {@location(0) hdr:vec4<f32>, @location(1) nd:vec4<f32>}
+fn room_appearance(base:vec3<f32>,code:f32,emission:f32,day:f32)->vec3<f32> {
+ let highlighted=code < -6.0;
+ let room_mode=code+select(0.0,8.0,highlighted);
+ var color=base;
+ if room_mode>0.5 && room_mode<1.5 {
+    color+=emission*(1.0-day)*vec3<f32>(2.7,1.65,0.48);
+ } else if room_mode < -0.5 && emission > 0.0 {
+    let usage=select(vec3<f32>(0.05,0.63,0.40),vec3<f32>(0.92,0.26,0.06),room_mode < -1.5);
+    color=mix(color,usage*0.64,0.54)+usage*(1.0-day)*0.65;
+ }
+ if highlighted { color=mix(color,vec3<f32>(1.50,0.76,0.12),0.48); }
+ return color;
+}
 @fragment fn fs(i:V)->Out {
  let m=palette.entries[min(i.mat,63u)];let kind=u32(m.size_joint_kind.w+.5);let uv=i.uv;let width=max(fwidth(uv),vec2<f32>(.0001));
  var n=normalize(i.n);var base=m.base_rough.rgb;let rough=max(m.base_rough.w,.05);let metal=m.joint_metal.w;
@@ -152,7 +165,7 @@ struct Out {@location(0) hdr:vec4<f32>, @location(1) nd:vec4<f32>}
         +(sky_env+glint*direct*shadow*1.6)*env_fresnel
         +spec*irradiance*nl*shadow*0.22;
  }
- color+=m.extra.y*min(i.lit,1.)*(1.0-day)*vec3<f32>(2.7,1.65,0.48);
+ color=room_appearance(color,i.lit,m.extra.y,day);
  let depth=clamp(log2(1.+distance(frame.eye.xyz,i.p))/13.,0.,1.);let dd=round(depth*65534.);
  let category=select(select(1.0,0.75,kind==7u),0.60,kind==9u);
  var o:Out;o.hdr=vec4<f32>(sqrt(max(color,vec3<f32>(0.0))/(1.+max(color,vec3<f32>(0.0)))),category);o.nd=vec4<f32>(oct(n),floor(dd/256.)/255.,(dd-256.*floor(dd/256.))/255.);return o;
@@ -173,7 +186,6 @@ struct Out {@location(0) hdr:vec4<f32>, @location(1) nd:vec4<f32>}
     let diffuse=clamp(dot(n,frame.sun.xyz),0.,1.);
     let ambient=mix(vec3<f32>(.025,.03,.058),vec3<f32>(.255,.30,.36),day);
     let visibility=cast_shadow(i.p,n,frame.sun.z);
-    let lit=(base*(ambient+solar_tint(frame.sun.z)*diffuse*day*.78*visibility))*(.46+.54*i.ao)
-        +m.extra.y*min(i.lit,1.)*(1.-day)*vec3<f32>(2.7,1.65,.48);
+    let lit=room_appearance(base*(ambient+solar_tint(frame.sun.z)*diffuse*day*.78*visibility)*(.46+.54*i.ao),i.lit,m.extra.y,day);
     return vec4<f32>(sqrt(max(lit,vec3<f32>(0.))/(1.+max(lit,vec3<f32>(0.)))),1.);
 }

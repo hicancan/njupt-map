@@ -19,6 +19,8 @@ Drag to orbit, right-drag or shift-drag to pan, scroll to zoom and click to pick
 
 ## Web
 
+For the typed attach API and integration example, see [Browser renderer API](PREVIEW.md).
+
 Install the wasm32-unknown-unknown Rust target, wasm-bindgen-cli 0.2.130, Binaryen wasm-opt and Node 22+ (for the browser tests).
 
 ```sh
@@ -28,7 +30,7 @@ node serve.mjs ../../build/twin 8317 127.0.0.1 results/site
 
 Open `http://127.0.0.1:8317/` or deploy the built site over HTTPS next to the data. The default site contains two independently downloadable packages. When WebGPU is available, only the small WebGPU-only package is imported. Without the API it goes straight to the dual package and WebGL 2. If the small package cannot initialize a working renderer, the page creates a fresh canvas and imports the dual package on demand. Both paths reuse the same manifest and eager bytes. An explicit `?backend=gl` or `?backend=webgpu` is a diagnostic override. Single-variant lab distributions are still available with `--variant dual` or `--variant webgpu-only`.
 
-The first display uses only eager local meshes. The palette is fetched once after that presentation, just before the first eligible chunk. Its mesh indices are 0 through P−1; local references in *each* other section are offset by P. Bad references, incorrectly flagged meshes and failed or combined byte ranges do not retire coarse geometry. All requests to the pack require an exact single-range HTTP 206 response.
+The first display uses only eager local meshes. The palette is fetched once after that presentation, just before the first eligible chunk. Its mesh indices are 0 through P−1; local references in *each* other section are offset by P. Bad references, incorrectly flagged meshes and failed or combined byte ranges do not retire coarse geometry. The legacy benchmark requires an exact single-range HTTP 206 response. The browser API also handles a bounded single full-file response as described in its integration guide.
 
 All manifest chunks receive a fixed rank by squared horizontal distance from their center to the default camera eye (−40, −705, 113 m), with manifest index breaking ties. The client's frustum filters this order: it fetches the nearest eligible unrequested chunk, then checks the current camera again. Ranking the entire campus does not imply fetching every chunk on one orbit. Validated detail replaces only its own coarse buildings. Persistent per-chunk GPU buffers avoid rebuilding the entire loaded campus; the opaque pass and each shadow cascade cull batches against their actual mesh bounds.
 
