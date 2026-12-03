@@ -41,3 +41,7 @@ uv run python -m src.twin.compare "$camera" --score-set "$score_profile" --pack-
 ```
 
 用带相同相机、画幅尺寸和语义分组的图做跨轮比较，记录实际 `twin.pack` 的 SHA。仓库只保存数值坐标、来源哈希和程序。原帧、任何私有可视化和掩膜位图均不进入仓库与场景包。
+
+## Independent waterfront check
+
+See [independent-shore-review.json](independent-shore-review.json) for the separate 2025 bridge-and-pool registration, observations from the 2026 reverse view, withheld controls, and limits. These diagnostic fits were not used in the frozen three-frame scoring. The shore and road are unchanged; the stone plinth and shallow overhanging deck are distinct authored volumes.
