@@ -29,7 +29,14 @@ def round_forms():
 def test_waterside_landing_and_setbacks_follow_the_mapped_bank():
     forms, lake = round_forms()
     platform, foot, coping = forms['湖侧台基']
-    assert (foot, coping) == (-.50, .82)
+    assert (foot, coping) == (-.50, .52)
+    deck, soffit, finish = forms['临湖悬挑平台']
+    assert (soffit, finish) == (.52, .82)
+    assert deck.is_valid and deck.geom_type == 'Polygon'
+    assert 1.0 < deck.intersection(lake).area < 5.0
+    assert deck.difference(platform.buffer(.91)).area < .1
+    assert platform.difference(deck.buffer(.03)).area < .6
+    assert Point(139.,-718.).distance(deck) < 1.5
     # Seven-decimal WGS84 rounding along a coincident shore is not a new pier.
     assert platform.intersection(lake).area < .2
     lobby, middle, gallery = (forms[k][0] for k in ('入口层', '80', '环廊层'))
@@ -94,7 +101,8 @@ def test_optional_id_pass_labels_exactly_the_separate_gate_and_apron():
     grammar = json.loads((ROOT/'twin/buildings/圆楼.json').read_bytes())
     assert grammar['features'][0]['observation_part'] == 'south-gate'
     assert all('observation_part' not in f for f in grammar['features'][1:])
-    assert len(grammar['observation_parts']['external-apron']) == 5
+    assert len(grammar['observation_parts']['external-apron']) == 6
+    assert 'form/仙林/圆楼/临湖悬挑平台' in grammar['observation_parts']['external-apron']
     out = Built('仙林/圆楼')
     assert out.part('paint-grey').material == 'paint-grey'
     out.observation_part = 'south-gate'
