@@ -94,6 +94,18 @@ target. Rooms with a connected threshold target their own room. Other rooms,
 floors and places inside a building keep their identity but route only to the
 building's outdoor entrance. The diagram-derived walkable network is schematic,
 not surveyed wayfinding, accessibility certification, or evacuation guidance.
+
+Optional `network.json` `labels` map existing target IDs to display text. Common
+place names and room labels such as `教1-102` never replace lookup keys. Unnamed
+features get generic descriptions such as `未命名建筑 024`, not invented common
+names. Unnamed entrances retain their authored number when a building has
+several; the number does not assert a direction or step-free access. Corridor
+paths keep branch points, thresholds and vertical cores. Safe through-chains
+store bends in edge shapes. Only small bends (at most 0.20 m before coordinate
+rounding) are shortened, and never below the source span's minimum clearance
+when checked in metric coordinates.
+Marginal paths retain their original trace; the floor diagram does not establish
+clearance for a body, mobility device or a surveyed stair landing.
 See [the indoor evidence and exclusions](../bindings/indoor-routing.json).
 For authoring QA, `uv run python -m src.map.build_authored --indoor-audit build/indoor-audit.json`
 writes an optional detailed receipt outside the published space package.

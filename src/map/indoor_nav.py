@@ -18,6 +18,8 @@ MAX_GRADE_GAP_M = .30
 MAX_PERIMETER_GAP_M = .25
 MAX_OUTDOOR_JOIN_M = .35
 XY_ROUNDING_M = .018  # Graph WGS84 coordinates are quantized to seven decimals.
+CORRIDOR_SIMPLIFY_M = .20
+CORRIDOR_CLEARANCE_M = .24 + XY_ROUNDING_M  # Default walking radius plus wire rounding.
 
 
 def _by_parent(features):
@@ -135,6 +137,39 @@ def _canonical_bytes(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n').encode('utf-8')
 
 
+def route_labels(graph, entities):
+    """Use common display names without changing keys or destination lookup."""
+    def name(props):
+        value = props.get('name')
+        return value.strip() if isinstance(value, str) else ''
+
+    def building_name(target):
+        if common := name(entities[target]['properties']):
+            return common
+        serial = target.rsplit('/', 1)[-1]
+        return f'未命名建筑 {serial}' if serial.isascii() and serial.isdecimal() else '未命名建筑'
+
+    entrances = Counter(entities[target]['properties'].get('parent') for target in graph['targets']
+                        if entities[target]['properties'].get('kind') == 'entrance')
+    labels = {}
+    for target in sorted(graph['targets']):
+        props = entities[target]['properties']
+        kind, label = props.get('kind'), name(props)
+        if kind == 'room':
+            building = graph['nodes'][graph['targets'][target][0]][4]
+            label = f'{building_name(building)}-{label}' if label else f'{building_name(building)}未命名房间'
+        elif kind == 'building':
+            label = building_name(target)
+        elif kind == 'entrance' and not label:
+            parent = building_name(props['parent'])
+            label = f'{parent}{" " if parent.startswith("未命名建筑 ") else ""}入口'
+            ordinal = target.rsplit('/', 1)[-1]
+            if entrances[props['parent']] > 1 and ordinal.isascii() and ordinal.isdecimal():
+                label = f'{label} {ordinal}'
+        labels[target] = label or {'area': '未命名区域', 'floor': '未命名楼层'}.get(kind, '未命名地点')
+    return labels
+
+
 def outdoor_digest(outdoor, combined):
     """Verify the new version leaves each legacy outdoor record and ordering untouched."""
     n, e = len(outdoor['nodes']), len(outdoor['edges'])
@@ -248,12 +283,15 @@ def compile_indoor(outdoor, layers, map_dir):
     graph, qa = with_indoor(outdoor, floors, entries, to_metric=WGS_TO_M, from_metric=M_TO_WGS,
                             outdoor_height=grade,
                             policy=IndoorPolicy(entrance_tolerance_m=MAX_PERIMETER_GAP_M,
-                                                max_road_link_m=MAX_OUTDOOR_JOIN_M))
+                                                max_road_link_m=MAX_OUTDOOR_JOIN_M,
+                                                corridor_simplify_m=CORRIDOR_SIMPLIFY_M,
+                                                corridor_clearance_m=CORRIDOR_CLEARANCE_M))
     for item in qa['entrances']:
         entry_audit[item['id']].update(item)
     qa['entrances'] = entry_audit
     qa['omitted_floors'] = omitted
     qa['summary'] = validate_indoor(outdoor, graph, floors, qa, grade)
+    qa['summary']['simplification'] = qa['simplification']
     qa['summary']['entrances'] = dict(Counter(e.get('reason', 'at_grade_connection')
                                              for e in entry_audit.values()))
     return graph, qa
