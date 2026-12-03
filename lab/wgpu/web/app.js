@@ -22,7 +22,7 @@ function metresPerPixel({center,zoom}) {
 const angle = d => d * Math.PI / 180;
 
 async function demo() {
-  const renderer = await attach(canvas,{manifestUrl:url('manifest.json'),packUrl:url('twin.pack')});
+  const renderer = await attach(canvas,{manifestUrl:url('manifest.json'),packUrl:url('twin.pack'),interactive:false});
   // Diagnostic handle for the integration tests; the renderer itself installs no globals.
   window.campusDemo = {renderer,state};
   const base = renderer.getCamera();

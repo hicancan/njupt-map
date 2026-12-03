@@ -1,5 +1,8 @@
 //! NJTS streaming scene. Nothing here knows about the map author's source layers.
-use crate::look::{Crown, CrownShape, GeometryBudget, WaterPlane};
+use crate::{
+    look::{Crown, CrownShape, GeometryBudget, WaterPlane},
+    terrain::Terrain,
+};
 use anyhow::{anyhow, bail, ensure, Context, Result};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Quat, Vec2, Vec3, Vec4};
@@ -83,6 +86,8 @@ pub struct Manifest {
     pub buildings: Vec<String>,
     pub rooms: Vec<String>,
     pub materials: Vec<Material>,
+    pub origin_easting_northing: Option<[f64; 2]>,
+    pub origin_lonlat: Option<[f64; 2]>,
 }
 impl Manifest {
     pub fn pack_size(&self) -> Result<u64> {
@@ -136,8 +141,16 @@ pub struct Camera {
     pub fov_v_deg: f32,
     pub width: u32,
     pub height: u32,
+    /// Normalized half-viewport offsets, positive right/down. Archived cameras omit it.
+    #[serde(default, skip_serializing_if = "zero_offset")]
+    pub center_offset: [f32; 2],
+}
+fn zero_offset(offset: &[f32; 2]) -> bool {
+    *offset == [0., 0.]
 }
 impl Camera {
+    pub const NEAR_M: f32 = 0.5;
+    pub const FAR_M: f32 = 6000.;
     pub fn check(&self) -> Result<()> {
         ensure!(
             self.width > 0
@@ -146,6 +159,7 @@ impl Camera {
                 && self.height <= 16384
                 && self.fov_v_deg > 1.
                 && self.fov_v_deg < 179.
+                && self.center_offset.iter().all(|v| v.abs() <= 1.)
                 && self
                     .position
                     .iter()
@@ -157,12 +171,15 @@ impl Camera {
         Ok(())
     }
     pub fn vp(&self) -> Mat4 {
-        Mat4::perspective_rh(
+        let mut projection = Mat4::perspective_rh(
             self.fov_v_deg.to_radians(),
             self.width as f32 / self.height as f32,
-            0.5,
-            6000.,
-        ) * Mat4::from_rotation_translation(
+            Self::NEAR_M,
+            Self::FAR_M,
+        );
+        projection.z_axis.x = -self.center_offset[0];
+        projection.z_axis.y = self.center_offset[1];
+        projection * Mat4::from_rotation_translation(
             Quat::from_array(self.quaternion).normalize(),
             self.position.into(),
         )
@@ -175,6 +192,7 @@ impl Camera {
                 .normalize()
                 .to_array(),
             fov_v_deg: 50.,
+            center_offset: [0., 0.],
             width: w,
             height: h,
         }
@@ -385,6 +403,7 @@ pub struct Scene {
     hidden: HashSet<u16>,
     pub appearance: RoomAppearance,
     building_meta: BuildingMetadata,
+    terrain: Terrain,
 }
 #[derive(Default)]
 pub struct Geometry {
@@ -666,7 +685,7 @@ impl Scene {
         };
         priority.sort_by(|&a, &b| distance(a).total_cmp(&distance(b)).then(a.cmp(&b)));
         let building_meta = building_metadata(&manifest, &eager);
-        let s = Self {
+        let mut s = Self {
             manifest,
             eager,
             palette: None,
@@ -675,8 +694,25 @@ impl Scene {
             hidden: HashSet::new(),
             appearance: RoomAppearance::default(),
             building_meta,
+            terrain: Terrain::default(),
         };
         s.validate(&s.eager, true)?;
+        // The eager terrain and water remain the same while buildings are
+        // hidden, flattened, or replaced. Index their actual quantized faces.
+        let palette_count = s.manifest.palette.count;
+        s.terrain = Terrain::from_triangles(
+            s.eager.instances.iter()
+                .filter(|inst| inst.building == NO_ID && !inst.coarse && !inst.context)
+                .flat_map(|inst| {
+                    let mesh = &s.eager.meshes[inst.mesh - palette_count];
+                    mesh.idx.chunks_exact(3).map(move |ids| {
+                        [ids[0], ids[1], ids[2]].map(|i| {
+                            (inst.pos + inst.q * Vec3::from_array(mesh.verts[i as usize].position))
+                                .to_array()
+                        })
+                    })
+                }),
+        );
         Ok(s)
     }
     fn validate(&self, s: &Section, eager: bool) -> Result<()> {
@@ -744,15 +780,22 @@ impl Scene {
         }
         Ok(())
     }
+    /// The same immutable land and water surface drawn from the eager pack.
+    pub fn terrain(&self) -> &Terrain {
+        &self.terrain
+    }
     pub fn visible(&self, cam: &Camera) -> Vec<usize> {
         let vp = cam.vp();
+        let [bottom, top] = self.terrain.height_range().unwrap_or([0., 0.]);
+        let bottom = (bottom as f32).min(0.) - 2.;
+        let top = (top as f32).max(0.) + 150.;
         self.priority
             .iter()
             .copied()
             .filter(|j| {
                 let [x0, y0, x1, y1] = self.manifest.chunks[*j].bounds;
                 !self.sections.contains_key(j)
-                    && intersects(vp, Vec3::new(x0, y0, -2.), Vec3::new(x1, y1, 150.))
+                    && intersects(vp, Vec3::new(x0, y0, bottom), Vec3::new(x1, y1, top))
             })
             .collect()
     }
@@ -1225,6 +1268,7 @@ mod visibility_tests {
             hidden: HashSet::from([0]),
             appearance: RoomAppearance::default(),
             building_meta,
+            terrain: Terrain::default(),
         }
     }
 

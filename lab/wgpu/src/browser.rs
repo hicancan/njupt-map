@@ -4,6 +4,9 @@ use crate::{
     scene::{sun, Camera, Scene},
 };
 use wasm_bindgen::prelude::*;
+
+#[path = "browser_camera.rs"]
+mod camera_bridge;
 #[wasm_bindgen]
 pub fn supports_webgl() -> bool {
     cfg!(feature = "webgl-fallback")

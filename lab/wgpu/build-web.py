@@ -82,7 +82,7 @@ def build(variant):
         for path in paths.values():
             path.unlink()
     return {"wasm_candidates": candidates, "selected": selected}
-library = ["twinview.js", "runtime.mjs", "pack.mjs", "map.mjs", "camera.mjs"]
+library = ["twinview.js", "runtime.mjs", "pack.mjs", "map.mjs", "camera.mjs", "camera-controller.mjs", "camera-input.mjs"]
 demo = ["index.html", "campus.css", "boot.mjs", "app.js", "controls.mjs", "time.mjs"]
 metadata = ["package.json", "twinview.d.ts"]
 later = ["interface.mjs"]

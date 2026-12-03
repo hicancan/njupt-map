@@ -1,3 +1,4 @@
+import {sceneCamera} from './camera-model-mock.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createRuntime} from '../web/runtime.mjs';
@@ -15,6 +16,7 @@ test('presentation calls coalesce without reloading scene data or overwriting ro
     reader:{read:()=>assert.fail('presentation controls must not fetch data')},
     backend:'WebGPU',adapter:'test',variant:'webgpu-only',
     viewer:{
+      map_camera:(view,w,h,pw,ph)=>JSON.stringify(sceneCamera(JSON.parse(view),scene.origin_easting_northing,w,h,pw,ph)),
       frame:(_,time)=>calls.push(['draw',time]),
       needed:()=>[], set_hidden:ids=>calls.push(['hidden',...ids]),
       set_appearance:value=>calls.push(['appearance',value]),

@@ -1,6 +1,7 @@
 import mode from './pkg/mode.js';
 import {packReader} from './pack.mjs';
 import {createRuntime} from './runtime.mjs';
+import {bindCameraInput} from './camera-input.mjs';
 
 const raf = () => new Promise(resolve => requestAnimationFrame(resolve));
 const inUse = new WeakSet();
@@ -16,12 +17,14 @@ function sizeFor(canvas) {
   return {cssW,cssH,pxW:Math.max(1,Math.round(cssW*ratio)),pxH:Math.max(1,Math.round(cssH*ratio))};
 }
 
-/** Mount a reusable canvas renderer. It registers no camera or DOM input handlers. */
-export async function attach(canvas, {manifestUrl,packUrl,transparentSky = false} = {}) {
+/** Mount a reusable campus map. Disable built-in input for externally driven views. */
+export async function attach(canvas, {manifestUrl,packUrl,transparentSky = false,interactive = true,
+  camera,cameraLimits} = {}) {
   if (!canvas?.ownerDocument || canvas.tagName !== 'CANVAS') throw new TypeError('expected an HTMLCanvasElement');
   if (inUse.has(canvas)) throw Error('This canvas already has a twinview renderer');
   if (!manifestUrl || !packUrl) throw new TypeError('manifestUrl and packUrl are required');
   if (typeof transparentSky !== 'boolean') throw new TypeError('transparentSky must be a boolean');
+  if (typeof interactive !== 'boolean') throw new TypeError('interactive must be a boolean');
   if (location.protocol === 'file:') throw Error('Use HTTPS or localhost, not a local index.html file');
   const epoch = performance.now(), abort = new AbortController();
   const transport = {bytes:0,requests:0,mode:null};
@@ -91,7 +94,10 @@ export async function attach(canvas, {manifestUrl,packUrl,transparentSky = false
       inUse.delete(canvas);
     };
     active = createRuntime({canvas,viewer,manifest,reader,transport,variant,backend,adapter:viewer.adapter(),
-      env:{epoch,size:()=>measured,now:()=>performance.now(),raf:requestAnimationFrame.bind(window),
+      camera,cameraLimits,bindInput:interactive ? handlers=>bindCameraInput(canvas,handlers) : undefined,
+      env:{epoch,size:()=>measured,measure:onResize,now:()=>performance.now(),
+        reducedMotion:()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        raf:requestAnimationFrame.bind(window),
         cancel:cancelAnimationFrame.bind(window),abort:detach,hidden:()=>document.hidden,
         visibility: listener => {
           document.addEventListener('visibilitychange',listener);

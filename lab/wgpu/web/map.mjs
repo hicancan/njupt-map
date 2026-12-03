@@ -6,12 +6,14 @@ export function projection(camera, width, height) {
   const up = [2*(x*y-z*w), 1-2*(x*x+z*z), 2*(y*z+x*w)];
   const back = [2*(x*z+y*w), 2*(y*z-x*w), 1-2*(x*x+y*y)];
   const scale = height / (2 * Math.tan(fov_v_deg * Math.PI / 360));
+  const xScale = scale * (camera.width && camera.height ? width*camera.height/(height*camera.width) : 1);
+  const [ox,oy] = camera.center_offset ?? [0,0];
   return ([px,py,pz]) => {
     const a = px-ex, b = py-ey, c = pz-ez;
     const depth = -(a*back[0]+b*back[1]+c*back[2]);
     if (!(depth >= .5 && depth <= 6000)) return null;
-    return [width/2 + (a*right[0]+b*right[1]+c*right[2])*scale/depth,
-      height/2 - (a*up[0]+b*up[1]+c*up[2])*scale/depth, depth];
+    return [width*(1+ox)/2 + (a*right[0]+b*right[1]+c*right[2])*xScale/depth,
+      height*(1+oy)/2 - (a*up[0]+b*up[1]+c*up[2])*scale/depth, depth];
   };
 }
 

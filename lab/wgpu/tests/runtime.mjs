@@ -1,6 +1,7 @@
+import {sceneCamera} from './camera-model-mock.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cameraOptions,geoScenePoint,sceneCamera,utm50} from '../web/camera.mjs';
+import {cameraOptions,geoScenePoint,utm50} from '../web/camera.mjs';
 import {projection} from '../web/map.mjs';
 import {createRuntime} from '../web/runtime.mjs';
 
@@ -18,6 +19,7 @@ function engine() {
     return new Uint8Array(32);
   }};
   const viewer={
+    map_camera:(view,w,h,pw,ph)=>JSON.stringify(sceneCamera(JSON.parse(view),m.origin_easting_northing,w,h,pw,ph)),
     frame:(p,iso)=>calls.push(['draw',JSON.parse(p),iso]),
     needed:()=>Uint32Array.from([0,1].filter(i=>!ready.has(i))),
     set_palette:()=>calls.push(['palette']),

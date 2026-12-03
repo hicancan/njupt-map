@@ -1,4 +1,5 @@
-import {cameraOptions, geoScenePoint, sceneCamera, shiftCenter} from './camera.mjs';
+import {geoScenePoint, shiftCenter} from './camera.mjs';
+import {createCameraController} from './camera-controller.mjs';
 import {intervals, projection} from './map.mjs';
 
 const NONE = 0xffffffff;
@@ -11,17 +12,14 @@ function unit(value, name) {
   return value;
 }
 const noHit = () => ({building:null,room:null});
-const sameCamera = (a,b) => a.zoom === b.zoom && a.pitch === b.pitch && a.bearing === b.bearing
-  && a.center[0] === b.center[0] && a.center[1] === b.center[1];
-
-export function createRuntime({canvas,viewer,manifest,reader,transport,variant,backend,adapter,env}) {
+export function createRuntime({canvas,viewer,manifest,reader,transport,variant,backend,adapter,
+  camera: initialCamera,cameraLimits,bindInput,env}) {
   const origin = [...manifest.origin_easting_northing];
   const buildings = Object.freeze([...manifest.buildings]), rooms = Object.freeze([...manifest.rooms]);
   const buildingIndex = new Map(buildings.map((id,i)=>[id,i]));
   const roomIndex = new Map(rooms.map((id,i)=>[id,i]));
   const loaded = [], listeners = new Set(), samples = [];
   const started = env.epoch ?? env.now();
-  let control = cameraOptions({center:shiftCenter(manifest.origin_lonlat,-40,-545),zoom:17.2,bearing:0,pitch:51});
   let time = new Date().toISOString(), sceneJSON, toScreen, size, prior = null, fps = null, lastSample = -Infinity;
   let lastStats = null, first = null, firstDetail = null, drawnJSON, error = null, streaming = false;
   let checkedCamera, hasPalette = false, requestId, dead = false, presentedId = null;
@@ -32,21 +30,34 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
   let appearance = 0, flatten = 1, fade = 0, appearanceDirty = false, buildingViewDirty = false;
 
   const verify = () => { if (dead) throw Error('Renderer is disposed'); };
-  function prepare(measure = false) {
-    if (measure || !size) {
-      const measured = env.size(canvas);
-      if (!size || measured.cssW !== size.cssW || measured.cssH !== size.cssH
-          || measured.pxW !== size.pxW || measured.pxH !== size.pxH) {
-        size = measured;
-        if (canvas.width !== measured.pxW) canvas.width = measured.pxW;
-        if (canvas.height !== measured.pxH) canvas.height = measured.pxH;
-        sceneJSON = null;
-      }
+  function measure() {
+    const next = env.size(canvas);
+    if (!size || next.cssW !== size.cssW || next.cssH !== size.cssH
+        || next.pxW !== size.pxW || next.pxH !== size.pxH) {
+      size = next;
+      if (canvas.width !== next.pxW) canvas.width = next.pxW;
+      if (canvas.height !== next.pxH) canvas.height = next.pxH;
+      sceneJSON = null;
     }
+    return size;
+  }
+  const camera = createCameraController({
+    initial:{center:shiftCenter(manifest.origin_lonlat,-40,-545),zoom:17.2,bearing:0,pitch:51},
+    camera:initialCamera,cameraLimits,viewer,verify,changed:()=>{ sceneJSON=null; },
+    size:measure,prepared:()=>{ prepare(); return {model:sceneJSON,size}; },
+    refresh:()=>{ env.measure?.(); measure(); },
+    presented:(x,y)=>{
+      const {cssW,cssH} = measure();
+      return drawnJSON ? JSON.parse(viewer.map_unproject(drawnJSON,cssW,cssH,x,y)) : null;
+    },
+    now:env.now,reducedMotion:env.reducedMotion ?? (()=>false),report:env.report,
+  });
+  camera.bind(bindInput);
+  function prepare() {
+    measure();
     if (!sceneJSON) {
-      const model = sceneCamera(control,origin,size.cssW,size.cssH,size.pxW,size.pxH);
-      sceneJSON = JSON.stringify(model);
-      toScreen = projection(model,size.cssW,size.cssH);
+      sceneJSON = camera.model(size);
+      toScreen = projection(JSON.parse(sceneJSON),size.cssW,size.cssH);
     }
   }
   function notify(now) {
@@ -89,7 +100,9 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
   function draw(now, initial = false) {
     if (dead) return;
     try {
-      prepare(true);
+      camera.tick(now);
+      if (dead) return;
+      prepare();
       if (nextHidden) {
         viewer.set_hidden(Uint32Array.from(nextHidden));
         hidden = nextHidden;
@@ -143,6 +156,7 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
     if (dead) return;
     dead = true;
     if (requestId != null) env.cancel(requestId);
+    camera.dispose();
     stopObservingVisibility?.();
     env.abort();
     viewer.free?.();
@@ -150,15 +164,7 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
   }
   const api = {
     scene: Object.freeze({buildings,rooms,origin:Object.freeze(origin)}),
-    setCamera(value) {
-      verify();
-      const next = cameraOptions(value);
-      if (!sameCamera(next,control)) {
-        control = next;
-        sceneJSON = null;
-      }
-    },
-    getCamera() { verify(); return {...control,center:[...control.center]}; },
+    ...camera.api,
     setTime(date) {
       verify();
       if (Object.prototype.toString.call(date) !== '[object Date]' || !Number.isFinite(date.getTime())) {
@@ -210,12 +216,18 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
     },
     pick(x,y) {
       verify();
+      const {cssW,cssH} = measure();
       if (!Number.isFinite(x) || !Number.isFinite(y) || !drawnJSON
-          || x < 0 || y < 0 || x >= size.cssW || y >= size.cssH) return noHit();
-      return JSON.parse(viewer.pick_entity(drawnJSON,x/size.cssW,y/size.cssH));
+          || x < 0 || y < 0 || x >= cssW || y >= cssH) return noHit();
+      return JSON.parse(viewer.pick_entity(drawnJSON,x/cssW,y/cssH));
     },
     project(point) {
       verify();
+      if (Array.isArray(point) && point.length === 2) {
+        const z = camera.api.groundHeight(point);
+        if (z === null) return null;
+        point = [...point,z];
+      }
       prepare();
       const p = toScreen(geoScenePoint(point,origin));
       return p ? {x:p[0],y:p[1],depthM:p[2]} : null;
