@@ -22,6 +22,7 @@ from .forecourt import layout as forecourt_layout
 from .ground import lake_relief, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
+from .site_furniture import layout as furniture_layout
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
 TWIN = ROOT / 'twin'
@@ -96,14 +97,19 @@ def main():
     courtyards = [(bid, local(shape(records[bid]['geometry'])), g['courtyard_planting'])
                   for bid, g in grammars.items() if 'courtyard_planting' in g]
     forecourt_path = landscape / 'forecourts.json'
-    forecourts, front_beds = forecourt_layout(layers, local, load_json(forecourt_path) if forecourt_path.exists() else [], rules)
+    plaza_entries = load_json(forecourt_path) if forecourt_path.exists() else []
+    forecourts, front_beds = forecourt_layout(layers, local, plaza_entries, rules)
+    woodlands = landscape / 'woodlands.json'
+    site_path = landscape / 'site-furniture.json'
+    landscape_parts, landscape_placements = furniture_layout(
+        layers, local, rules, plaza_entries, forecourts, load_json(site_path) if site_path.exists() else [])
     inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
                            campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards,
-                           front_beds=front_beds)
-    tree_placements = []
+                           front_beds=front_beds, woodlands=load_json(woodlands) if woodlands.exists() else [])
     for pt, p in authored_trees + inferred_trees:
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
-        tree_placements.append(grammar_mod.Placement(f"tree-{p['species']}", params, pt.x, pt.y, 0., 0.))
+        component = f"tree-{p['species']}" + ('-autumn' if p.get('autumn') else '')
+        landscape_placements.append(grammar_mod.Placement(component, params, pt.x, pt.y, 0., p.get('yaw',0.)))
 
     # 3. the palette: each distinct component, parameters and materials once
     def key_of(pl, wall):
@@ -119,7 +125,7 @@ def main():
             k = key_of(pl, grammars[bid].get('wall', 'tile-white'))
             keys[k[0]] = k
             uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((bid, pl, k))
-    for pl in tree_placements:
+    for pl in landscape_placements:
         k = key_of(pl, 'tile-white')
         keys[k[0]] = k
         uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((None, pl, k))
@@ -142,8 +148,10 @@ def main():
 
     # 4. eager: ground tiles and every building's coarse mass
     area = campus.buffer(250)
-    ground = surfaces(layers, local, rules, area) + list(courtyard_surfaces(courtyards, rules)) + forecourts
-    for (i, j), by_material in sorted(tiles(ground, area.bounds, relief=lake_relief(layers, local, rules)).items()):
+    ground = surfaces(layers, local, rules, area) + list(courtyard_surfaces(courtyards, rules)) + forecourts + landscape_parts
+    linework = {(material,z) for material,_,z in landscape_parts if material != 'asphalt'}
+    for (i, j), by_material in sorted(tiles(ground, area.bounds, relief=lake_relief(layers, local, rules),
+                                            linework=linework).items()):
         corner = (i * 256., j * 256., 0.)
         for material, part in sorted(by_material.items()):
             eager.instances.append(Instance(len(eager.meshes), *corner))

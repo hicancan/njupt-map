@@ -1,0 +1,21 @@
+[
+  {
+    "id": "仙林/鼎山/近图书馆混交林",
+    "green": "仙林/greens/018",
+    "anchor": "仙林/鼎山",
+    "extent_m": [[-150,-128],[-115,-143],[-52,-148],[4,-151],[28,-138],[55,-106],[69,-63],[53,-2],[42,59],[-38,69],[-104,50],[-131,-6]],
+    "setback_m": 1.35,
+    "edge_m": 8,
+    "density_per_ha": 390,
+    "minimum_spacing_m": 4.2,
+    "species": {"camphor": 5, "ginkgo": 1},
+    "autumn_species": "ginkgo",
+    "autumn_fraction": 0.23,
+    "autumn_patch_m": 47,
+    "basis": {
+      "observations": ["bilibili-BV1bN41177FV@160"],
+      "observed": "北侧鼎山近景为相接的大树冠，有明显的绿、黄和橙色层次；邻近主轴草坪中段为空地。",
+      "inferred": "范围限定在地图鼎山绿地的近馆一侧；树种是已有外观原型，非树木普查。黄色叶簇表示该季节在参考帧看见的比例；不推定现时物候和树高。"
+    }
+  }
+]

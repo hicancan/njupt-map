@@ -18,5 +18,7 @@
   "foliage":        { "base_color": "#4C6B34", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "foliage", "variation": 0.2 }, "emission": null },
   "bark":           { "base_color": "#5A4A3C", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "bark" }, "emission": null },
   "shore-masonry":  { "base_color": "#929491", "roughness": 0.94, "metallic": 0, "pattern": { "kind": "brick", "size_m": [0.62, 0.18], "joint_m": 0.012, "joint_color": "#746F66", "variation": 0.09 }, "emission": null },
+  "lacquer-vermilion": { "base_color": "#C31C27", "roughness": 0.68, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
+  "foliage-autumn-gold": { "base_color": "#B78A32", "roughness": 0.84, "metallic": 0, "pattern": { "kind": "foliage", "variation": 0.2 }, "emission": null },
   "tread-painted-cyan": { "base_color": "#66AFBD", "roughness": 0.85, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null }
 }

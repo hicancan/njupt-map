@@ -7,6 +7,7 @@ import random
 from collections import defaultdict
 
 from shapely import union_all
+from shapely.affinity import translate
 from shapely.geometry import Point, Polygon, box, shape
 
 from .landmarks import surface_details
@@ -85,7 +86,7 @@ def court_polygons(geom, profile):
                     yield patch
 
 
-def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_beds=()):
+def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_beds=(), woodlands=()):
     if not spec:
         return []
     allowed, spatial = planting_zones(layers, local, rules, spec, campus)
@@ -225,4 +226,98 @@ def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_bed
                 placed+=1
                 if placed>=count:
                     break
+    # Woodlands have their own close spacing, retain existing trees, and stop at
+    # the named map green plus the author-selected extent. Distant grounds never
+    # turn into woodland merely because an exterior observation exists.
+    for profile in sorted(woodlands, key=lambda e:e["id"]):
+        from .forecourt import selected
+        area, = selected(layers['greens'], [profile['green']], local)
+        anchor, = selected(layers['places'], [profile['anchor']], local)
+        extent = translate(Polygon(profile["extent_m"]), anchor.x, anchor.y)
+        if not extent.is_valid:
+            raise ValueError(f"invalid woodland extent: {profile['id']}")
+        if campus_allowed is None:
+            global_spec = {k:v for k,v in spec.items() if k != "bounds_m"}
+            campus_allowed, _ = planting_zones(layers, local, rules, global_spec, campus)
+        zone = extent.intersection(area).intersection(campus_allowed).buffer(-profile["setback_m"])
+        gen = rng(profile["id"]+"/woodland")
+        spacing = Spacing(profile["minimum_spacing_m"])
+        for p in fixed:
+            spacing.add(p)
+        for p,_ in trees:
+            spacing.add(p)
+        _woodland(trees, zone, spacing, gen, profile)
     return trees
+
+
+def _woodland(trees, zone, spacing, gen, profile):
+    """Poisson-disk stands with a compact palette and a controlled autumn fraction."""
+    species = list(profile['species'])
+    weights = list(profile['species'].values())
+    autumn = profile['autumn_species']
+    ratio = profile['autumn_fraction']
+    if not 0 <= ratio <= 1 or autumn not in species:
+        raise ValueError('invalid woodland autumn profile')
+    radius = spacing.size
+    sites = []
+    skirt = profile.get('edge_m',0.)
+    for poly in sorted(getattr(zone,'geoms',(zone,)), key=lambda g:(-g.area,g.bounds)):
+        if poly.geom_type != 'Polygon' or poly.area < 32.:
+            continue
+        goal = round(poly.area*profile['density_per_ha']/10000)
+        if goal <= 0:
+            continue
+        active = []
+        placed = 0
+
+        def add_here(p):
+            nonlocal placed
+            if not poly.contains(p) or spacing.near(p):
+                return False
+            if skirt:
+                cover = min(1.,.18+.82*poly.boundary.distance(p)/skirt)
+                if gen.random() > cover:
+                    return False
+            sites.append(p)
+            active.append(p)
+            spacing.add(p)
+            placed += 1
+            return True
+
+        west,south,east,north = poly.bounds
+        attempts = 0
+        # Try a new seed if clearings or pre-existing trees divide a polygon
+        # into disjoint patches for this minimum separation.
+        while placed < goal and attempts < 80:
+            if not active:
+                q = poly.representative_point() if attempts == 0 else Point(
+                    gen.uniform(west,east),gen.uniform(south,north))
+                attempts += 1
+                add_here(q)
+                continue
+            i = gen.randrange(len(active))
+            centre = active[i]
+            for _ in range(24):
+                ang = gen.uniform(0,math.tau)
+                rad = radius*math.sqrt(gen.uniform(1,4))
+                if add_here(Point(centre.x+rad*math.cos(ang),centre.y+rad*math.sin(ang))):
+                    break
+            else:
+                active[i] = active[-1]
+                active.pop()
+    # Slowly varying patches make the colour read at aerial distance. A little
+    # independent variation mixes the two leaf states at each patch edge.
+    autumn_scale = math.tau/profile.get('autumn_patch_m',47.)
+    def tone(i):
+        x,y = sites[i].x*autumn_scale,sites[i].y*autumn_scale
+        return math.sin(x*.71+y*.36)+.55*math.sin(y*.73-x*.47)+gen.uniform(-.62,.62)
+
+    ranked = sorted(range(len(sites)),key=tone,reverse=True)
+    turning = set(ranked[:round(len(ranked)*ratio)])
+    for i,p in enumerate(sites):
+        tree = autumn if i in turning else gen.choices(species,weights=weights)[0]
+        height,crown = TREE_SIZES[tree]
+        grade = gen.randrange(3)
+        trees.append((p, {'species':tree,'height_m':height+grade-1,'crown_m':crown+grade-1,
+                          'seed':grade,'rule':'woodland','autumn':i in turning,
+                          'yaw':gen.uniform(0,math.tau)}))

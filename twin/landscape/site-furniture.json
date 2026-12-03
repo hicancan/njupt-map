@@ -1,0 +1,34 @@
+[
+  {
+    "id": "仙林/图书馆/西侧广场设施",
+    "forecourt": "仙林/图书馆/鼎新大道北段",
+    "letter_sign": {
+      "entrance": "仙林/图书馆/entrance/03",
+      "lawn": "仙林/greens/018",
+      "offset_m": [-72, 13],
+      "yaw_deg": -88.5,
+      "parameters": {"text": "I♥NJUPT", "height_m": 1.2, "gap_m": 0.1, "base_m": 0.1, "extrusion_m": 0.18, "plinth_depth_m": 0.36}
+    },
+    "cycle_strips": {
+      "entrance": "仙林/图书馆/entrance/03",
+      "aisle_half_m": 10.5,
+      "rows": [
+        {"edge": 0, "span_m": [-64, 52], "offset_m": 1.25, "pitch_m": 1.05, "occupancy": 0.78, "accent_fraction": 0.36, "seed": 5274},
+        {"edge": 1, "span_m": [-47, 62], "offset_m": 1.3, "pitch_m": 1.0, "occupancy": 0.72, "accent_fraction": 0.29, "seed": 1872}
+      ]
+    },
+    "motor_bays": {
+      "anchor": "仙林/图书馆南侧停车场",
+      "along": "仙林/way/0449",
+      "offset_m": -9.05,
+      "depth_m": 4.6,
+      "pitch_m": 2.55,
+      "runs": [{"start_m": 2.35, "bays": 4}, {"start_m": 17.5, "bays": 5}]
+    },
+    "basis": {
+      "observations": ["bilibili-BV1pRj3zAEXG@36", "bilibili-BV1S3411H7VX@187"],
+      "observed": "西草坪上的白色立体字、红心和细长红底；图书馆台阶广场两缘成列停放自行车，中央通行；南翼外有机动车。",
+      "inferred": "字标尺寸与相对移位、车位线间距和自行车排距由画面比例估计，非现行车位划线调查；停车占用仅表示一例，不复刻某一时刻的车辆。"
+    }
+  }
+]
