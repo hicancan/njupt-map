@@ -36,7 +36,7 @@ twin/
 └── landscape/
     ├── ground.json          map 图层类别 → 材质
     └── trees.geojson        树：Point，属性 species、height_m、crown_m
-src/twin/                    编译器（Python 3.12，uv），生成器代码在 src/twin/components/
+src/twin/                    编译器（Python 3.12，uv）：uv run python -m src.twin；预览 uv run python -m src.twin.preview
 ```
 
 **并行规则：** 楼与楼互不依赖，各自一份文件，可以同时改；词汇表是共享的，只有维护者改，需要新构件或新材质时先提需求，不要自己往词汇表里加。
@@ -106,7 +106,7 @@ src/twin/                    编译器（Python 3.12，uv），生成器代码�
                        "defaults": { "w_m": 1.8, "h_m": 1.5, "frame_m": 0.06, "mullions": [2, 1], "reveal_m": 0.12 } } }
 ```
 
-生成器是 `src/twin/components/<generator>.py` 里的函数，签名为 `build(params) -> list[Part]`，每个 Part 是一种材质的一块网格（局部坐标、米制，原点在构件底边中点，+Y 指向墙外）。
+生成器是 `src/twin/components.py` 里的函数，签名为 `build(params) -> list[Part]`，每个 Part 是一种材质的一块网格（局部坐标、米制，原点在构件底边中点，+Y 指向墙外）。
 
 ## 六、编译产物
 
