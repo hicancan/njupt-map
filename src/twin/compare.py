@@ -71,15 +71,15 @@ def _project(camera, xyz):
 
 def packed_silhouette(camera, directory):
     """Equivalent to preview mesh placement, isolated on black for an ID pass."""
-    from .pack import COARSE, PALETTE, read_section
+    from .pack import COARSE, read_section, resolve
     directory = Path(directory)
     manifest = json.loads((directory/'manifest.json').read_bytes())
     blob = (directory/manifest['pack']).read_bytes()
     def section(r):
         i = r['offset']
         return read_section(blob[i:i+r['length']])
-    eager = section(manifest['eager'])
-    palette_size = sum(bool(row[6] & PALETTE) for row in eager[0])
+    eager, palette = section(manifest['eager']), section(manifest['palette'])
+    count = manifest['palette']['count']
     ids = {manifest['buildings'].index(b) for b in target(camera)['buildings']}
     excluded = excluded_material_ids(camera, manifest)
     detailed = {b for chunk in manifest['chunks'] for b in chunk['buildings']}
@@ -91,12 +91,8 @@ def packed_silhouette(camera, directory):
             x, y, z, qx, qy, qz, qw, mesh, building, _, flags, _ = row
             if building not in ids or (not is_chunk and flags & COARSE and building in detailed):
                 continue
-            if is_chunk and mesh < palette_size:
-                table, v, ix, _ = eager
-            else:
-                table, v, ix, _ = local
-                mesh -= palette_size if is_chunk else 0
-            off, nv, fi, ni, scale, material, _ = table[mesh]
+            (table, v, ix, _), k = resolve(palette, count, local, mesh)
+            off, nv, fi, ni, scale, material, _ = table[k]
             if material in excluded:
                 continue
             rot = quaternion_matrix([qx, qy, qz, qw])

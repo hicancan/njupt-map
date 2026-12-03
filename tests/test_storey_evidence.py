@@ -59,14 +59,15 @@ class StoreyEvidenceTests(unittest.TestCase):
     def test_emissive_room_links_include_nonpalette_and_check_building_identity(self):
         part=Part('demo');part.quad((0,0,0),(1,0,0),(1,0,1),(0,0,1),(0,0),(1,0),(1,1),(0,1))
         shared=mesh_from(part,0,palette=True); local=mesh_from(part,0)
-        body=encode(Section([shared],[]),1,0)
+        eager=encode(Section([],[])); body=encode(Section([shared],[]))
         def run(bid):
             inst=[Instance(0,0,0,0,building=0,room=0),Instance(1,0,0,0,building=bid,room=1),
                   Instance(1,1,0,0,building=0,room=NONE)]
-            ch=encode(Section([local],inst),1,1)
-            mf=dict(eager=dict(offset=0,length=len(body)),chunks=[dict(offset=len(body),length=len(ch))],
+            ch=encode(Section([local],inst))
+            mf=dict(eager=dict(offset=0,length=len(eager)),palette=dict(offset=len(eager),length=len(body),count=1),
+                    chunks=[dict(offset=len(eager)+len(body),length=len(ch))],
                     buildings=['C/X','C/Y'],rooms=['C/R1','C/R2'],materials=[dict(emission='room')])
-            return coverage(mf,body+ch,{'C/R1':'C/X/1','C/R2':'C/X/2'})
+            return coverage(mf,eager+body+ch,{'C/R1':'C/X/1','C/R2':'C/X/2'})
         self.assertEqual(run(0)['rooms_with_lightable_glass'],2)
         self.assertEqual(run(0)['lightable_glass_instances_with_room'],2)
         with self.assertRaisesRegex(ValueError,'parent building'):run(1)

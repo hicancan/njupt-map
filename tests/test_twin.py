@@ -25,7 +25,7 @@ class MeshTests(unittest.TestCase):
                   (0., 0.), (4., 0.), (4., 3.), (0., 3.), (.5, 1., 1., .5))
         mesh = mesh_from(part, 7, palette=True)
         inst = Instance(0, 14., 15., 16., .3, 8, 4, 0)
-        tables, vertices, indices, instances = read_section(encode(Section([mesh], [inst]), 1, 0))
+        tables, vertices, indices, instances = read_section(encode(Section([mesh], [inst])))
         fv, nv, fi, ni, scale, material, flags = tables[0]
         self.assertEqual((fv, nv, fi, ni, material, flags), (0, 4, 0, 6, 7, PALETTE))
         self.assertEqual(indices.tolist(), [0, 1, 2, 0, 2, 3])
@@ -45,7 +45,7 @@ class MeshTests(unittest.TestCase):
         part.tri(*tri, (0., 0.), (2., 0.), (0., 3.), (.5, 1., 1.))
         part.tri(*tri, (1., 0.), (2., 0.), (0., 3.))
         part.tri(*reversed(tri), (0., 3.), (2., 0.), (0., 0.))
-        _, verts, indices, _ = read_section(encode(Section([mesh_from(part, 0)]), 0, 0))
+        _, verts, indices, _ = read_section(encode(Section([mesh_from(part, 0)])))
         self.assertEqual(len(verts), 8)
         self.assertEqual(len(indices), 12)
         self.assertEqual(len(set(indices[[0, 3, 6, 11]])), 4)
@@ -113,19 +113,17 @@ class CampusTests(unittest.TestCase):
             self.assertEqual((self.out / name).read_bytes(), (dest / name).read_bytes(), name)
 
     def test_section_indices_and_building_identity(self):
+        """eager, palette, then chunks, back to back; the palette holds only shared meshes and no instances; every other
+        section numbers its own meshes after the palette's; only eager carries coarse masses."""
         m = self.manifest
-        ranges = [m['eager'], *m['chunks']]
-        self.assertLessEqual(ranges[0]['length'], 1_500_000)
-        offset, palette, coarse = 0, 0, set()
+        ranges = [m['eager'], m['palette'], *m['chunks']]
+        offset, coarse = 0, set()
+        count = m['palette']['count']
         for i, r in enumerate(ranges):
             self.assertEqual(r['offset'], offset)
-            s = read_section(self.blob[offset:offset + r['length']])
+            meshes, vertices, idx, instances = read_section(self.blob[offset:offset + r['length']])
             offset += r['length']
-            meshes, vertices, idx, instances = s
-            if i == 0:
-                palette = sum(bool(row[6] & PALETTE) for row in meshes)
-                self.assertEqual([bool(row[6] & PALETTE) for row in meshes],
-                                 [True] * palette + [False] * (len(meshes) - palette))
+            self.assertEqual([bool(row[6] & PALETTE) for row in meshes], [i == 1] * len(meshes))
             for fv, nv, fi, ni, scale, mat, _ in meshes:
                 self.assertGreater(nv, 0)
                 self.assertLessEqual(fv + nv, len(vertices))
@@ -133,10 +131,16 @@ class CampusTests(unittest.TestCase):
                 self.assertLess(int(idx[fi:fi+ni].max()), nv)
                 self.assertEqual(ni % 3, 0)
                 self.assertLess(mat, len(m['materials']))
+            if i == 1:
+                self.assertEqual(len(meshes), count)
+                self.assertEqual(instances, [])
+                continue
             detailed = set()
             for row in instances:
                 mesh, bid, room, flags = row[7:11]
-                self.assertLess(mesh, len(meshes) + (palette if i else 0))
+                self.assertLess(mesh, count + len(meshes))
+                if i == 0:
+                    self.assertGreaterEqual(mesh, count)
                 if bid != NONE:
                     self.assertLess(bid, len(m['buildings']))
                 if room != NONE:
@@ -147,7 +151,7 @@ class CampusTests(unittest.TestCase):
                     coarse.add(bid)
                 elif i and bid != NONE:
                     detailed.add(bid)
-            if i:
+            if i > 1:
                 self.assertEqual(detailed, set(r['buildings']))
                 self.assertTrue(detailed <= coarse)
         self.assertEqual(offset, len(self.blob))

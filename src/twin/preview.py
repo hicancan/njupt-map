@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from ..map.authored import ROOT
-from .pack import COARSE, read_section
+from .pack import COARSE, read_section, resolve
 
 
 def rotate(points, q):
@@ -30,10 +30,9 @@ def main():
     args = parser.parse_args()
     manifest = json.loads((args.dir / 'manifest.json').read_text(encoding='utf-8'))
     blob = (args.dir / 'twin.pack').read_bytes()
-    e = manifest['eager']
-    eager = read_section(blob[e['offset']:e['offset'] + e['length']])
-    palette = [k for k, m in enumerate(eager[0]) if m[6] & 1]
-    sections = [(eager, False)] + [(read_section(blob[c['offset']:c['offset'] + c['length']]), True) for c in manifest['chunks']]
+    read = lambda d: read_section(blob[d['offset']:d['offset'] + d['length']])
+    palette, count = read(manifest['palette']), manifest['palette']['count']
+    sections = [read(manifest['eager'])] + [read(c) for c in manifest['chunks']]
     detailed = {b for c in manifest['chunks'] for b in c['buildings']}
     names = [m['id'] for m in manifest['materials']]
     colours = {m['id']: m['base_color'] for m in manifest['materials']}
@@ -47,16 +46,12 @@ def main():
         v = verts[first_vertex:first_vertex + count]
         p = v['p'].astype(np.float64) * scale
         return p[idx[first_index:first_index + icount]], material
-    for section, is_chunk in sections:
+    for section in sections:
         for inst in section[3]:
             x, y, z, qx, qy, qz, qw, mesh, building, room, flags, _ = inst
             if flags & COARSE and building in detailed:
                 continue
-            if mesh < len(palette) and is_chunk:
-                points, material = mesh_points(eager, mesh)
-            else:
-                local = mesh - len(palette) if is_chunk else mesh
-                points, material = mesh_points(section, local)
+            points, material = mesh_points(*resolve(palette, count, section, mesh))
             q = np.array([qx, qy, qz, qw]) / 32767
             world = rotate(points, q) + [x, y, z]
             if centre is None:

@@ -157,6 +157,7 @@ build/twin/
   "origin_lonlat": [118.93, 32.11],
   "pack": "twin.pack",
   "eager": { "offset": 0, "length": 0 },
+  "palette": { "offset": 0, "length": 0, "count": 0 },
   "chunks": [ { "id": "0_0", "bounds": [0, 0, 128, 128], "offset": 0, "length": 0, "buildings": [0] } ],
   "buildings": ["仙林/教1"],
   "rooms": ["仙林/教3-601"],
@@ -171,11 +172,11 @@ build/twin/
 
 对普通立面的房间夜窗，从玻璃向内作中心和两侧三条短射线；先确定首个连续楼板，再在边缘配准容差内查同层房间。中心至少与一侧一致，遇到楼板断缝、竖向核心或跨房窗则留空。外观开间容许近似，按房间发光是模型关联，不是窗位实测。着色器和灯光颜色不改变。
 
-客户端只发两类请求：先取 `manifest.json`，再对 `twin.pack` 发**单段** Range 请求，先取 `eager`，之后每个进入视野的块各取一次。EdgeOne 对多段 Range 会回整包，所以永远不合并多段。
+客户端只发两类请求：先取 `manifest.json`，再对 `twin.pack` 发**单段** Range 请求：先取 `eager` 画第一帧，然后取 `palette` 和进入视野的块，每段一次。文件里三者依次排列：eager、palette、块。EdgeOne 对多段 Range 会回整包，所以永远不合并多段。
 
 ### twin.pack
 
-`eager` 段和每个块都是同一种“节”（section），小端序：
+`eager`、`palette` 和每个块都是同一种“节”（section），小端序：
 
 ```
 SectionHeader（32 字节）
@@ -197,13 +198,14 @@ u32 Index[index_count]    相对本网格 first_vertex
 Instance[instance_count]（32 字节）
   f32 x, y, z             校园坐标
   i16 qx, qy, qz, qw      四元数，snorm16
-  u16 mesh                全局网格号：0..P-1 为 eager 里的调色板网格，P 以上为本节自己的网格（P + 本节下标）
+  u16 mesh                全局网格号：0..P-1 在 palette 段（P = palette.count），P 以上为本节自己的网格（P + 本节下标）；eager 和块同一规则
   u16 building            buildings 下标，0xFFFF = 无
   u16 room                rooms 下标，0xFFFF = 无
   u16 flags               bit0 = 粗模
 ```
 
-- **eager 段：** 全部调色板网格、全校地面、全部楼的粗模体量（`flags` bit0）。拿到它就能画第一帧。
+- **eager 段：** 第一帧画的全部东西，且只有这些：全校地面、全部楼的粗模体量（实例 `flags` bit0）。
+- **palette 段：** 全部调色板网格（网格 `flags` bit0），没有实例；只有画精细块时才需要，所以不进第一帧。
 - **块：** 128 米网格；一个块装着中心落在其中的楼的精细几何（墙体是本节网格，窗等构件是调色板实例）和树、字标、自行车等就地实例。
 - **替换规则：** 一栋楼所在的块加载完，渲染器隐藏这栋楼的粗模实例。
 - **一个构件多种材质时**，拆成同一变换的几个实例，每个实例引用一块单材质网格。
