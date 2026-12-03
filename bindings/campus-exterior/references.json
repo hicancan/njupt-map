@@ -45,6 +45,9 @@
         "map-2017"
       ],
       "clips": {
+        "BV1614y1d7S9@0.0": "context",
+        "BV1614y1d7S9@14": "exterior",
+        "BV1614y1d7S9@74": "exterior",
         "BV1PqDQB2Epk@121.767": "group",
         "BV1jD4y1z7Zu@1789.792": "exterior"
       }
@@ -63,6 +66,10 @@
         "map-2017"
       ],
       "clips": {
+        "BV15M411d7go@731": "exterior",
+        "BV1E24y1j7b7@64": "exterior",
+        "BV1NX4y1i7Xt@0.0": "context",
+        "BV1NX4y1i7Xt@9": "exterior",
         "BV1PqDQB2Epk@83.933": "prior_segment_link",
         "BV1Y2XvBpE86@0.0": "exterior",
         "BV1jD4y1z7Zu@754.0": "prior_segment_link",
@@ -220,11 +227,17 @@
         "BV11Y41177ci@208.167": "prior_segment_link",
         "BV11Y41177ci@218.3": "prior_segment_link",
         "BV11Y41177ci@226.667": "prior_segment_link",
+        "BV15M411d7go@118.06": "exterior",
+        "BV15M411d7go@140.06": "context",
+        "BV15M411d7go@521.4": "partial",
+        "BV15M411d7go@581.4": "context",
         "BV1934y1g7zT@22.867": "exterior",
         "BV1934y1g7zT@318.0": "prior_segment_link",
         "BV1934y1g7zT@333.0": "prior_segment_link",
         "BV1934y1g7zT@58.0": "prior_segment_link",
         "BV1934y1g7zT@8.9": "prior_segment_link",
+        "BV1E24y1j7b7@306.53": "exterior",
+        "BV1E24y1j7b7@337.8": "context",
         "BV1PqDQB2Epk@76.433": "prior_segment_link",
         "BV1PqDQB2Epk@83.933": "prior_segment_link",
         "BV1S3411H7VX@143.967": "prior_segment_link",
@@ -285,8 +298,13 @@
       "clips": {
         "BV11Y41177ci@235.833": "prior_segment_link",
         "BV11Y41177ci@6.0": "prior_segment_link",
+        "BV15M411d7go@290.3": "exterior",
+        "BV15M411d7go@317.9": "exterior",
+        "BV15M411d7go@33.9": "exterior",
+        "BV15M411d7go@87.9": "context",
         "BV1934y1g7zT@280.0": "prior_segment_link",
         "BV1934y1g7zT@343.0": "prior_segment_link",
+        "BV1E24y1j7b7@0.0": "exterior",
         "BV1PqDQB2Epk@2.0": "prior_segment_link",
         "BV1PqDQB2Epk@60.733": "prior_segment_link",
         "BV1PqDQB2Epk@66.167": "prior_segment_link",
@@ -314,6 +332,7 @@
         "gallery-13"
       ],
       "clips": {
+        "BV15M411d7go@243.5": "partial",
         "BV1jD4y1z7Zu@2358.0": "prior_segment_link",
         "BV1jD4y1z7Zu@2440.0": "prior_segment_link"
       }
@@ -326,6 +345,7 @@
       ],
       "other_catalog_sources": [],
       "clips": {
+        "BV15M411d7go@473.1": "exterior",
         "BV1934y1g7zT@308.0": "group",
         "BV1PqDQB2Epk@114.2": "prior_segment_link",
         "BV1TL4y1a7nJ@93.88": "prior_segment_link",
@@ -985,6 +1005,7 @@
         "new-gym-03"
       ],
       "clips": {
+        "BV15M411d7go@678.9": "construction",
         "BV1934y1g7zT@178.0": "prior_segment_link",
         "BV1934y1g7zT@230.0": "prior_segment_link",
         "BV1934y1g7zT@231.767": "prior_segment_link",
@@ -1616,6 +1637,8 @@
         "gallery-13"
       ],
       "clips": {
+        "BV15M411d7go@232.1": "partial",
+        "BV15M411d7go@255.8": "partial",
         "BV1jD4y1z7Zu@2358.0": "prior_segment_link",
         "BV1jD4y1z7Zu@2470.0": "prior_segment_link"
       }
@@ -1841,7 +1864,9 @@
         "map_only_no_matched_facade_photo"
       ],
       "other_catalog_sources": [],
-      "clips": {}
+      "clips": {
+        "BV15M411d7go@434.2": "exterior"
+      }
     },
     "仙林/计算机学院、软件学院、网络空间安全学院": {
       "zone": "Z2",
@@ -1854,6 +1879,7 @@
         "gallery-13"
       ],
       "clips": {
+        "BV15M411d7go@248.7": "partial",
         "BV1jD4y1z7Zu@2358.0": "prior_segment_link",
         "BV1jD4y1z7Zu@2388.0": "exterior"
       }
@@ -1905,6 +1931,7 @@
       ],
       "other_catalog_sources": [],
       "clips": {
+        "BV15M411d7go@478.75": "exterior",
         "BV1934y1g7zT@308.0": "group",
         "BV1PqDQB2Epk@114.2": "prior_segment_link",
         "BV1jD4y1z7Zu@2058.0": "prior_segment_link"
@@ -1925,7 +1952,18 @@
       "map_layer": "places",
       "known_binding_scope": [],
       "other_catalog_sources": [],
-      "clips": {}
+      "clips": {
+        "BV15M411d7go@0.0": "partial",
+        "BV15M411d7go@290.3": "exterior",
+        "BV15M411d7go@33.9": "exterior",
+        "BV15M411d7go@511.8": "context",
+        "BV15M411d7go@822.16": "context",
+        "BV15M411d7go@87.9": "context",
+        "BV1E24y1j7b7@0.0": "exterior",
+        "BV1E24y1j7b7@12.3": "context",
+        "BV1MpNBzSERZ@42.95": "exterior",
+        "BV1MpNBzSERZ@80.75": "exterior"
+      }
     },
     "仙林/西门": {
       "zone": "Z2",
@@ -1959,6 +1997,7 @@
       "known_binding_scope": [],
       "other_catalog_sources": [],
       "clips": {
+        "BV15M411d7go@655.2": "exterior",
         "BV1934y1g7zT@195.0": "exterior",
         "BV1jD4y1z7Zu@2242.0": "exterior"
       }
@@ -1968,14 +2007,54 @@
       "map_layer": "places",
       "known_binding_scope": [],
       "other_catalog_sources": [],
-      "clips": {}
+      "clips": {
+        "BV15M411d7go@576.2": "exterior"
+      }
     },
     "仙林/战邮广场": {
       "zone": "context",
       "map_layer": "places",
       "known_binding_scope": [],
       "other_catalog_sources": [],
-      "clips": {}
+      "clips": {
+        "BV15M411d7go@369.7": "exterior",
+        "BV15M411d7go@581.4": "context",
+        "BV1pmbV6SEM4@36": "context"
+      }
+    },
+    "仙林/门诊部": {
+      "zone": "Z3",
+      "map_layer": "places",
+      "known_binding_scope": [],
+      "other_catalog_sources": [],
+      "clips": {
+        "BV15M411d7go@458.8": "exterior"
+      }
+    },
+    "仙林/兰苑": {
+      "zone": "Z5",
+      "map_layer": "places",
+      "known_binding_scope": [],
+      "other_catalog_sources": [],
+      "clips": {
+        "BV15M411d7go@713": "group"
+      }
+    },
+    "仙林/鼎山": {
+      "zone": "Z1",
+      "map_layer": "places",
+      "known_binding_scope": [],
+      "other_catalog_sources": [],
+      "clips": {
+        "BV15M411d7go@140.06": "context",
+        "BV15M411d7go@202.6": "exterior",
+        "BV1E24y1j7b7@145.8": "context",
+        "BV1E24y1j7b7@166.46": "exterior",
+        "BV1E24y1j7b7@337.8": "context",
+        "BV1whiuBDE8C@0.0": "context",
+        "BV1whiuBDE8C@119.41": "partial",
+        "BV1whiuBDE8C@144.4": "context"
+      }
     }
   },
   "clips": {
@@ -2123,6 +2202,1036 @@
       "filming_date": null,
       "prior_asset_links": [
         "仙林/圆楼"
+      ]
+    },
+    "BV15M411d7go@0.0": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s001",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        0.0,
+        33.9
+      ],
+      "location": "南门外校园名石墙与向北的前广场",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 18.267,
+          "role": "partial",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 25.633,
+          "role": "partial",
+          "labels": [
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@33.9": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s002",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        33.9,
+        87.9
+      ],
+      "location": "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 39.4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 61.4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 78,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@87.9": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s003",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        87.9,
+        118.06
+      ],
+      "location": "自南门向内教学楼及门廊下柱列，含一次航拍插入",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 93.5,
+          "role": "context",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 107.5,
+          "role": "context",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@118.06": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s004",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        118.06,
+        140.06
+      ],
+      "location": "图书馆西草坪向东的正立面、台阶和落地中庭玻璃",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/图书馆"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 123.567,
+          "role": "exterior",
+          "labels": [
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 134.567,
+          "role": "exterior",
+          "labels": [
+            "图书馆"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@140.06": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s005",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        140.06,
+        202.6
+      ],
+      "location": "由图书馆西侧扫向鼎山草地、树带和缓坡",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/图书馆",
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 151.067,
+          "role": "context",
+          "labels": [
+            "图书馆",
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 184.067,
+          "role": "context",
+          "labels": [
+            "图书馆",
+            "鼎山"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@202.6": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s006",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        202.6,
+        219.06
+      ],
+      "location": "鼎山草地孤树和当年白色校园文字装置；不推定现有文字或尺寸",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 205.167,
+          "role": "exterior",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 210.667,
+          "role": "exterior",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@232.1": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s008",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        232.1,
+        243.5
+      ],
+      "location": "电光学科楼口述及相关镜头；提到自动化时不赋给邻楼",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 232.4,
+          "role": "partial",
+          "labels": [
+            "电子与光学工程学院、柔性材料(未来技术)学院"
+          ]
+        },
+        {
+          "seconds": 235.8,
+          "role": "partial",
+          "labels": [
+            "电子与光学工程学院、柔性材料(未来技术)学院"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@243.5": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s009",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        243.5,
+        248.7
+      ],
+      "location": "画内明确标识地理与生物信息学院、第4幢地生学科楼",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/地理与生物信息学院"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 244.9,
+          "role": "partial",
+          "labels": [
+            "地理与生物信息学院"
+          ]
+        },
+        {
+          "seconds": 246,
+          "role": "partial",
+          "labels": [
+            "地理与生物信息学院"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@248.7": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s010",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        248.7,
+        255.8
+      ],
+      "location": "第6幢计算机学科楼字幕段，仅绑定明确题注时间",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/计算机学院、软件学院、网络空间安全学院"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 249.7,
+          "role": "partial",
+          "labels": [
+            "计算机学院、软件学院、网络空间安全学院"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@255.8": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s011",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        255.8,
+        290.3
+      ],
+      "location": "院系入口与楼段交叉剪辑；262秒有电子与光学工程学院叠字，后续无对应门牌不扩大归属",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 262.3,
+          "role": "partial",
+          "labels": [
+            "电子与光学工程学院、柔性材料(未来技术)学院"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@290.3": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s012",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        290.3,
+        313
+      ],
+      "location": "湖边步道向南门方向看圆楼、柱线及岸侧水面",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 290.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        },
+        {
+          "seconds": 295.967,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        },
+        {
+          "seconds": 301.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@317.9": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s014",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        317.9,
+        359
+      ],
+      "location": "红亭/台阶一侧到圆楼与湖面倒影，树遮部分底边",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/圆楼"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 323.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 334.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 345.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 356.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@369.7": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s016",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        369.7,
+        434.2
+      ],
+      "location": "战邮广场绿地剪影、弧形路径、顶廊与纪念雕塑",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/战邮广场"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 386.233,
+          "role": "exterior",
+          "labels": [
+            "战邮广场"
+          ]
+        },
+        {
+          "seconds": 402.733,
+          "role": "exterior",
+          "labels": [
+            "战邮广场"
+          ]
+        },
+        {
+          "seconds": 425.733,
+          "role": "exterior",
+          "labels": [
+            "战邮广场"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@434.2": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s017",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        434.2,
+        458.8
+      ],
+      "location": "行政楼南侧沿路圆弧落地窗、街道及院内连接",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/行政楼"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 443.5,
+          "role": "exterior",
+          "labels": [
+            "行政楼"
+          ]
+        },
+        {
+          "seconds": 456,
+          "role": "exterior",
+          "labels": [
+            "行政楼"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@458.8": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s018",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        458.8,
+        473.1
+      ],
+      "location": "实牌“门诊部”，口述一度称学生事务中心",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/门诊部"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 460,
+          "role": "exterior",
+          "labels": [
+            "门诊部"
+          ]
+        },
+        {
+          "seconds": 464.4,
+          "role": "exterior",
+          "labels": [
+            "门诊部"
+          ]
+        },
+        {
+          "seconds": 469.8,
+          "role": "exterior",
+          "labels": [
+            "门诊部"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@473.1": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s019",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        473.1,
+        478.75
+      ],
+      "location": "活动中心外角及“学生活动中心”墙牌",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/大学生活动中心"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 475.367,
+          "role": "exterior",
+          "labels": [
+            "大学生活动中心"
+          ]
+        },
+        {
+          "seconds": 477.9,
+          "role": "exterior",
+          "labels": [
+            "大学生活动中心"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@478.75": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s020",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        478.75,
+        483.69
+      ],
+      "location": "“金松青春剧场”墙牌、玻璃雨棚与宽台阶",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/青春剧场"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 481.1,
+          "role": "exterior",
+          "labels": [
+            "青春剧场"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@511.8": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s022",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        511.8,
+        521.4
+      ],
+      "location": "南门外主跨连续墙字与两侧柱",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 511.833,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 517.367,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@521.4": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s023",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        521.4,
+        576.2
+      ],
+      "location": "校史及教学蒙太奇，包括未标区的镜头；只引用明显图书馆",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/图书馆"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 549.367,
+          "role": "partial",
+          "labels": [
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 575.25,
+          "role": "partial",
+          "labels": [
+            "图书馆"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@576.2": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s024",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        576.2,
+        581.4
+      ],
+      "location": "画内标“南区体育场”，红跑道、深浅交替的绿色条纹内场",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南区运动场"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 577.5,
+          "role": "exterior",
+          "labels": [
+            "南区运动场"
+          ]
+        },
+        {
+          "seconds": 579.1,
+          "role": "exterior",
+          "labels": [
+            "南区运动场"
+          ]
+        },
+        {
+          "seconds": 581,
+          "role": "exterior",
+          "labels": [
+            "南区运动场"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@581.4": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s025",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        581.4,
+        591.3
+      ],
+      "location": "战邮和图书馆西广场蒙太奇，不能从剪辑推导连接",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/图书馆",
+        "仙林/战邮广场"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 581.467,
+          "role": "context",
+          "labels": [
+            "战邮广场",
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 585.5,
+          "role": "context",
+          "labels": [
+            "战邮广场",
+            "图书馆"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@655.2": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s027",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        655.2,
+        678.9
+      ],
+      "location": "北区运动场红跑道、有盖拱顶看台与另一侧较低看台",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/北区运动场"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 657.3,
+          "role": "exterior",
+          "labels": [
+            "北区运动场"
+          ]
+        },
+        {
+          "seconds": 668.3,
+          "role": "exterior",
+          "labels": [
+            "北区运动场"
+          ]
+        },
+        {
+          "seconds": 673.8,
+          "role": "exterior",
+          "labels": [
+            "北区运动场"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@678.9": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s028",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        678.9,
+        701.65
+      ],
+      "location": "由北区运动场看新馆的外墙、斜檐及窗带；同期仍施工",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/新体育馆"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 684.8,
+          "role": "construction",
+          "labels": [
+            "新体育馆"
+          ]
+        },
+        {
+          "seconds": 690.3,
+          "role": "construction",
+          "labels": [
+            "新体育馆"
+          ]
+        },
+        {
+          "seconds": 701.3,
+          "role": "construction",
+          "labels": [
+            "新体育馆"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@713": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s030",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        713,
+        717.4
+      ],
+      "location": "兰苑“学生公寓7—12栋”公用出入口，非楼号逐栋识别",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/兰苑"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 713.9,
+          "role": "group",
+          "labels": [
+            "兰苑"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@731": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s032",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        731,
+        746.5
+      ],
+      "location": "二食堂正面，实牌“第二食堂”，中央柱和完整门头",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/二食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 734.033,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 738.2,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 743.7,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        }
+      ]
+    },
+    "BV15M411d7go@822.16": {
+      "source_id": "bilibili-BV15M411d7go",
+      "annotation_id": "bilibili-BV15M411d7go-s034",
+      "public_url": "https://www.bilibili.com/video/BV15M411d7go",
+      "interval_s": [
+        822.16,
+        827.612
+      ],
+      "location": "短片尾：南门校训墙、迎新石等局部历史画面",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-12-08T19:10:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 822.167,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 823.833,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV1614y1d7S9@0.0": {
+      "source_id": "bilibili-BV1614y1d7S9",
+      "annotation_id": "bilibili-BV1614y1d7S9-s001",
+      "public_url": "https://www.bilibili.com/video/BV1614y1d7S9",
+      "interval_s": [
+        0.0,
+        14
+      ],
+      "location": "南三食堂附近道路和自行车停放，树遮立面",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-07-02T12:27:37+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/三食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 6,
+          "role": "context",
+          "labels": [
+            "三食堂"
+          ]
+        }
+      ]
+    },
+    "BV1614y1d7S9@14": {
+      "source_id": "bilibili-BV1614y1d7S9",
+      "annotation_id": "bilibili-BV1614y1d7S9-s002",
+      "public_url": "https://www.bilibili.com/video/BV1614y1d7S9",
+      "interval_s": [
+        14,
+        44
+      ],
+      "location": "南三食堂街侧：逐渐靠近白灰砖柱、下层玻璃店面、梯级与铺地",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-07-02T12:27:37+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/三食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 24,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        },
+        {
+          "seconds": 30,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        },
+        {
+          "seconds": 37,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        }
+      ]
+    },
+    "BV1614y1d7S9@74": {
+      "source_id": "bilibili-BV1614y1d7S9",
+      "annotation_id": "bilibili-BV1614y1d7S9-s004",
+      "public_url": "https://www.bilibili.com/video/BV1614y1d7S9",
+      "interval_s": [
+        74,
+        96
+      ],
+      "location": "同楼外扶梯、绿带/绿檐与侧楼层入口",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-07-02T12:27:37+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/三食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 77,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        },
+        {
+          "seconds": 83,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        },
+        {
+          "seconds": 89,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        },
+        {
+          "seconds": 92,
+          "role": "exterior",
+          "labels": [
+            "三食堂"
+          ]
+        }
       ]
     },
     "BV1934y1g7zT@8.9": {
@@ -2552,6 +3661,228 @@
         "仙林/新体育馆"
       ]
     },
+    "BV1E24y1j7b7@0.0": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s001",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        0.0,
+        12.3
+      ],
+      "location": "南门圆楼与超长的矩形架空门廊；门廊下可看到柱和远侧校园",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 8,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ]
+    },
+    "BV1E24y1j7b7@12.3": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s002",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        12.3,
+        41.6
+      ],
+      "location": "南门中轴内侧广场及教学簇背景，只作入口关系",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 24.367,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 36.4,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV1E24y1j7b7@64": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s005",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        64,
+        89
+      ],
+      "location": "二食堂远景横向正面及广场步道，幕墙开间可见",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/二食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 68.067,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 80.067,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        }
+      ]
+    },
+    "BV1E24y1j7b7@145.8": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s008",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        145.8,
+        166.46
+      ],
+      "location": "沿鼎山一侧的道路、草坡与路边由近至远的树",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 155.7,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ]
+    },
+    "BV1E24y1j7b7@166.46": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s009",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        166.46,
+        185.3
+      ],
+      "location": "鼎山草地、树冠与图书馆相对位置",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 170.467,
+          "role": "exterior",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 174.467,
+          "role": "exterior",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ]
+    },
+    "BV1E24y1j7b7@306.53": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s014",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        306.53,
+        337.8
+      ],
+      "location": "图书馆西向斜视的连续开间、玻璃主楼和一侧台阶",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/图书馆"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 310.533,
+          "role": "exterior",
+          "labels": [
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 330.533,
+          "role": "exterior",
+          "labels": [
+            "图书馆"
+          ]
+        }
+      ]
+    },
+    "BV1E24y1j7b7@337.8": {
+      "source_id": "bilibili-BV1E24y1j7b7",
+      "annotation_id": "bilibili-BV1E24y1j7b7-s015",
+      "public_url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "interval_s": [
+        337.8,
+        349.412
+      ],
+      "location": "鼎山草坪及图书馆前地面活动，地标只见部分",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-04-02T16:54:07+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/图书馆",
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 342.533,
+          "role": "context",
+          "labels": [
+            "鼎山",
+            "图书馆"
+          ]
+        }
+      ]
+    },
     "BV1KG3v6gEUY@29": {
       "source_id": "bilibili-BV1KG3v6gEUY",
       "annotation_id": "bilibili-BV1KG3v6gEUY-s004",
@@ -2572,6 +3903,131 @@
           "role": "group",
           "labels": [
             "K组团"
+          ]
+        }
+      ]
+    },
+    "BV1MpNBzSERZ@42.95": {
+      "source_id": "bilibili-BV1MpNBzSERZ",
+      "annotation_id": "bilibili-BV1MpNBzSERZ-s002",
+      "public_url": "https://www.bilibili.com/video/BV1MpNBzSERZ",
+      "interval_s": [
+        42.95,
+        45.48
+      ],
+      "location": "有南门名墙、主门廊及两侧建筑；演员遮部分前景",
+      "eligibility": "current_candidate",
+      "annotation_confidence": 0.95,
+      "published": "2025-06-17T18:51:03+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 42.96,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 45.44,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV1MpNBzSERZ@80.75": {
+      "source_id": "bilibili-BV1MpNBzSERZ",
+      "annotation_id": "bilibili-BV1MpNBzSERZ-s005",
+      "public_url": "https://www.bilibili.com/video/BV1MpNBzSERZ",
+      "interval_s": [
+        80.75,
+        82.62
+      ],
+      "location": "南门校名主跨和两侧柱，正轴取景，含影视布景",
+      "eligibility": "current_candidate",
+      "annotation_confidence": 0.95,
+      "published": "2025-06-17T18:51:03+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/南门"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 80.76,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        }
+      ]
+    },
+    "BV1NX4y1i7Xt@0.0": {
+      "source_id": "bilibili-BV1NX4y1i7Xt",
+      "annotation_id": "bilibili-BV1NX4y1i7Xt-s001",
+      "public_url": "https://www.bilibili.com/video/BV1NX4y1i7Xt",
+      "interval_s": [
+        0.0,
+        9
+      ],
+      "location": "二食堂前自拍，建筑本体部分遮挡",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.82,
+      "published": "2023-07-01T13:13:52+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/二食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 7,
+          "role": "context",
+          "labels": [
+            "二食堂"
+          ]
+        }
+      ]
+    },
+    "BV1NX4y1i7Xt@9": {
+      "source_id": "bilibili-BV1NX4y1i7Xt",
+      "annotation_id": "bilibili-BV1NX4y1i7Xt-s002",
+      "public_url": "https://www.bilibili.com/video/BV1NX4y1i7Xt",
+      "interval_s": [
+        9,
+        32.1
+      ],
+      "location": "二食堂门前广场到玻璃门；浅灰门框、连续幕墙及进深",
+      "eligibility": "excluded_historical",
+      "annotation_confidence": 0.95,
+      "published": "2023-07-01T13:13:52+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/二食堂"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 14,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 21,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 24.5,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
           ]
         }
       ]
@@ -4112,6 +5568,32 @@
         }
       ]
     },
+    "BV1pmbV6SEM4@36": {
+      "source_id": "bilibili-BV1pmbV6SEM4",
+      "annotation_id": "bilibili-BV1pmbV6SEM4-s003",
+      "public_url": "https://www.bilibili.com/video/BV1pmbV6SEM4",
+      "interval_s": [
+        36,
+        41.9
+      ],
+      "location": "战邮雕塑从车内窗上缘掠过",
+      "eligibility": "current_candidate",
+      "annotation_confidence": 0.82,
+      "published": "2026-09-09T09:00:00+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/战邮广场"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 37.333,
+          "role": "context",
+          "labels": [
+            "战邮广场"
+          ]
+        }
+      ]
+    },
     "BV1v841187oD@11.0": {
       "source_id": "bilibili-BV1v841187oD",
       "annotation_id": "bilibili-BV1v841187oD-s002",
@@ -4270,6 +5752,98 @@
           "role": "exterior",
           "labels": [
             "体育馆(旧馆)"
+          ]
+        }
+      ]
+    },
+    "BV1whiuBDE8C@0.0": {
+      "source_id": "bilibili-BV1whiuBDE8C",
+      "annotation_id": "bilibili-BV1whiuBDE8C-s001",
+      "public_url": "https://www.bilibili.com/video/BV1whiuBDE8C",
+      "interval_s": [
+        0.0,
+        19.98
+      ],
+      "location": "2025日期蒙太奇、主路及鼎山草地，画面日期标题不等于拍摄日",
+      "eligibility": "current_candidate",
+      "annotation_confidence": 0.82,
+      "published": "2025-12-31T22:55:33+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 13.981,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 16.984,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ]
+    },
+    "BV1whiuBDE8C@119.41": {
+      "source_id": "bilibili-BV1whiuBDE8C",
+      "annotation_id": "bilibili-BV1whiuBDE8C-s006",
+      "public_url": "https://www.bilibili.com/video/BV1whiuBDE8C",
+      "interval_s": [
+        119.41,
+        122.2
+      ],
+      "location": "鼎山开阔草地 I♥NJUPT 装置背面，背景树带和建筑",
+      "eligibility": "current_candidate",
+      "annotation_confidence": 0.82,
+      "published": "2025-12-31T22:55:33+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 119.419,
+          "role": "partial",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ]
+    },
+    "BV1whiuBDE8C@144.4": {
+      "source_id": "bilibili-BV1whiuBDE8C",
+      "annotation_id": "bilibili-BV1whiuBDE8C-s008",
+      "public_url": "https://www.bilibili.com/video/BV1whiuBDE8C",
+      "interval_s": [
+        144.4,
+        147.58
+      ],
+      "location": "鼎山日落，孤树与周边草坪",
+      "eligibility": "current_candidate",
+      "annotation_confidence": 0.82,
+      "published": "2025-12-31T22:55:33+08:00",
+      "filming_date": null,
+      "prior_asset_links": [
+        "仙林/鼎山"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 144.411,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 147.414,
+          "role": "context",
+          "labels": [
+            "鼎山"
           ]
         }
       ]

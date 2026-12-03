@@ -12837,8 +12837,8 @@
         "height": 1920,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1Nq3p6qEu3": {
       "id": "bilibili-BV1Nq3p6qEu3",
@@ -12882,8 +12882,8 @@
         "height": 720,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1pmbV6SEM4": {
       "id": "bilibili-BV1pmbV6SEM4",
@@ -12927,8 +12927,8 @@
         "height": 720,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1BirrYREvF": {
       "id": "bilibili-BV1BirrYREvF",
@@ -12972,8 +12972,8 @@
         "height": 1920,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV15L411G7Gv": {
       "id": "bilibili-BV15L411G7Gv",
@@ -13017,8 +13017,8 @@
         "height": 1280,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1AbeueyE2d": {
       "id": "bilibili-BV1AbeueyE2d",
@@ -13062,8 +13062,8 @@
         "height": 1920,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1CrK26pETW": {
       "id": "bilibili-BV1CrK26pETW",
@@ -13107,8 +13107,8 @@
         "height": 1920,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1NX4y1i7Xt": {
       "id": "bilibili-BV1NX4y1i7Xt",
@@ -13152,8 +13152,8 @@
         "height": 720,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1MpNBzSERZ": {
       "id": "bilibili-BV1MpNBzSERZ",
@@ -13197,8 +13197,8 @@
         "height": 1080,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1whiuBDE8C": {
       "id": "bilibili-BV1whiuBDE8C",
@@ -13242,8 +13242,8 @@
         "height": 1080,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV15M411d7go": {
       "id": "bilibili-BV15M411d7go",
@@ -13287,8 +13287,8 @@
         "height": 1080,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1E24y1j7b7": {
       "id": "bilibili-BV1E24y1j7b7",
@@ -13332,8 +13332,8 @@
         "height": 1080,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1614y1d7S9": {
       "id": "bilibili-BV1614y1d7S9",
@@ -13377,8 +13377,8 @@
         "height": 1080,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "bilibili-BV1y94y1S7EK": {
       "id": "bilibili-BV1y94y1S7EK",
@@ -13422,8 +13422,8 @@
         "height": 1080,
         "codec": "h264"
       },
-      "selection_status": "pending_timeline_review",
-      "current_input_status": "candidate_requires_component_verification"
+      "selection_status": "timeline_screened",
+      "current_input_status": "reviewed_segment_specific"
     },
     "njupt-teaching5-estate-2023": {
       "id": "njupt-teaching5-estate-2023",

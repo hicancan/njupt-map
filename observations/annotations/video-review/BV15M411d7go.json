@@ -1,0 +1,1675 @@
+{
+  "schema_version": "1",
+  "source_id": "bilibili-BV15M411d7go",
+  "source_sha256": "e92c115a89fcdfe98c137f2a2698078429bf9323ca14ed1fe9b1eb885df01e1c",
+  "duration_seconds": 827.612,
+  "published_at": "2023-12-08T19:10:00+08:00",
+  "filming_date": null,
+  "target_state": "2026-09-30",
+  "temporal_basis": "发表日期只限定最晚可能采集时间；没有把发布日期或片中特效日期当作全片拍摄日。",
+  "review": {
+    "method": "arrival_batch_exterior_semantic_timeline",
+    "sampling": {
+      "interval_seconds": 5.5,
+      "scene_threshold": 0.33,
+      "method": "sequential full-source decode, fixed time steps union scene cuts; manually inspect all contact sheets, read labels at full resolution on key segments"
+    },
+    "seen_sheet_count": 8,
+    "limitations": [
+      "缩略图网格与过镜阈值可能漏掉很短的镜头；时间区间为语义导航窗，非切点精度。",
+      "review_seek_seconds 为本机抽帧请求时标，非摄影测量精确PTS。",
+      "同片中相邻剪辑不能单独确定空间毗邻；组团不能推定各单栋；无身份、室内路径及私人数据登记。",
+      "官方片中的设计与演出剪辑不等于实测；原视频和抽帧不随 Git 或软件发行。"
+    ],
+    "full_frame_manual_review": false
+  },
+  "segments": [
+    {
+      "id": "bilibili-BV15M411d7go-s001",
+      "start_seconds": 0.0,
+      "end_seconds": 33.9,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "南门外校园名石墙与向北的前广场",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门"
+      ],
+      "map_object_ids": [
+        "仙林/南门"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "南门外校园名石墙与向北的前广场"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        18.267,
+        25.633
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 18.267,
+          "role": "partial",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 25.633,
+          "role": "partial",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s002",
+      "start_seconds": 33.9,
+      "end_seconds": 87.9,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "map_object_ids": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        39.4,
+        61.4,
+        78
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 39.4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 61.4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 78,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "exterior",
+        "仙林/圆楼": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s003",
+      "start_seconds": 87.9,
+      "end_seconds": 118.06,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "自南门向内教学楼及门廊下柱列，含一次航拍插入",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "map_object_ids": [
+        "仙林/南门",
+        "仙林/圆楼"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "自南门向内教学楼及门廊下柱列，含一次航拍插入"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        93.5,
+        107.5
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 93.5,
+          "role": "context",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 107.5,
+          "role": "context",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "context",
+        "仙林/圆楼": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s004",
+      "start_seconds": 118.06,
+      "end_seconds": 140.06,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "图书馆西草坪向东的正立面、台阶和落地中庭玻璃",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/图书馆"
+      ],
+      "map_object_ids": [
+        "仙林/图书馆"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "图书馆西草坪向东的正立面、台阶和落地中庭玻璃"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        123.567,
+        134.567
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 123.567,
+          "role": "exterior",
+          "labels": [
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 134.567,
+          "role": "exterior",
+          "labels": [
+            "图书馆"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/图书馆": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s005",
+      "start_seconds": 140.06,
+      "end_seconds": 202.6,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "由图书馆西侧扫向鼎山草地、树带和缓坡",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/图书馆",
+        "仙林/鼎山"
+      ],
+      "map_object_ids": [
+        "仙林/图书馆",
+        "仙林/鼎山"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "由图书馆西侧扫向鼎山草地、树带和缓坡"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        151.067,
+        184.067
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 151.067,
+          "role": "context",
+          "labels": [
+            "图书馆",
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 184.067,
+          "role": "context",
+          "labels": [
+            "图书馆",
+            "鼎山"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/图书馆": "context",
+        "仙林/鼎山": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s006",
+      "start_seconds": 202.6,
+      "end_seconds": 219.06,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "鼎山草地孤树和当年白色校园文字装置；不推定现有文字或尺寸",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/鼎山"
+      ],
+      "map_object_ids": [
+        "仙林/鼎山"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "鼎山草地孤树和当年白色校园文字装置；不推定现有文字或尺寸"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        205.167,
+        210.667
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 205.167,
+          "role": "exterior",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 210.667,
+          "role": "exterior",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/鼎山": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s007",
+      "start_seconds": 219.06,
+      "end_seconds": 232.1,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "多栋院系楼远景和横向间距，单体需要后续字幕/门牌",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "多栋院系楼远景和横向间距，单体需要后续字幕/门牌"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        224.567,
+        230.067
+      ]
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s008",
+      "start_seconds": 232.1,
+      "end_seconds": 243.5,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "电光学科楼口述及相关镜头；提到自动化时不赋给邻楼",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
+      ],
+      "map_object_ids": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "电光学科楼口述及相关镜头；提到自动化时不赋给邻楼"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        232.4,
+        235.8
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 232.4,
+          "role": "partial",
+          "labels": [
+            "电子与光学工程学院、柔性材料(未来技术)学院"
+          ]
+        },
+        {
+          "seconds": 235.8,
+          "role": "partial",
+          "labels": [
+            "电子与光学工程学院、柔性材料(未来技术)学院"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s009",
+      "start_seconds": 243.5,
+      "end_seconds": 248.7,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "画内明确标识地理与生物信息学院、第4幢地生学科楼",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/地理与生物信息学院"
+      ],
+      "map_object_ids": [
+        "仙林/地理与生物信息学院"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "画内明确标识地理与生物信息学院、第4幢地生学科楼"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        244.9,
+        246
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 244.9,
+          "role": "partial",
+          "labels": [
+            "地理与生物信息学院"
+          ]
+        },
+        {
+          "seconds": 246,
+          "role": "partial",
+          "labels": [
+            "地理与生物信息学院"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/地理与生物信息学院": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s010",
+      "start_seconds": 248.7,
+      "end_seconds": 255.8,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "第6幢计算机学科楼字幕段，仅绑定明确题注时间",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/计算机学院、软件学院、网络空间安全学院"
+      ],
+      "map_object_ids": [
+        "仙林/计算机学院、软件学院、网络空间安全学院"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "第6幢计算机学科楼字幕段，仅绑定明确题注时间"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        249.7
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 249.7,
+          "role": "partial",
+          "labels": [
+            "计算机学院、软件学院、网络空间安全学院"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/计算机学院、软件学院、网络空间安全学院": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s011",
+      "start_seconds": 255.8,
+      "end_seconds": 290.3,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "院系入口与楼段交叉剪辑；262秒有电子与光学工程学院叠字，后续无对应门牌不扩大归属",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
+      ],
+      "map_object_ids": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "院系入口与楼段交叉剪辑；262秒有电子与光学工程学院叠字，后续无对应门牌不扩大归属"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        262.3
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 262.3,
+          "role": "partial",
+          "labels": [
+            "电子与光学工程学院、柔性材料(未来技术)学院"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s012",
+      "start_seconds": 290.3,
+      "end_seconds": 313,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "湖边步道向南门方向看圆楼、柱线及岸侧水面",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/圆楼",
+        "仙林/南门"
+      ],
+      "map_object_ids": [
+        "仙林/圆楼",
+        "仙林/南门"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "湖边步道向南门方向看圆楼、柱线及岸侧水面"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        290.467,
+        295.967,
+        301.467
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 290.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        },
+        {
+          "seconds": 295.967,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        },
+        {
+          "seconds": 301.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/圆楼": "exterior",
+        "仙林/南门": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s013",
+      "start_seconds": 313,
+      "end_seconds": 317.9,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "湖岸动物围栏小景，不作建筑观测",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "湖岸动物围栏小景，不作建筑观测"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        313.0
+      ]
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s014",
+      "start_seconds": 317.9,
+      "end_seconds": 359,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "红亭/台阶一侧到圆楼与湖面倒影，树遮部分底边",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/圆楼"
+      ],
+      "map_object_ids": [
+        "仙林/圆楼"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "红亭/台阶一侧到圆楼与湖面倒影，树遮部分底边"
+      ],
+      "basis": "不同于旧航拍的地面方向；倒影不计建筑本体。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        323.467,
+        334.467,
+        345.467,
+        356.467
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 323.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 334.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 345.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 356.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/圆楼": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s015",
+      "start_seconds": 359,
+      "end_seconds": 369.7,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "走向战邮广场的树丛和小路",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "走向战邮广场的树丛和小路"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        364.567
+      ]
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s016",
+      "start_seconds": 369.7,
+      "end_seconds": 434.2,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "战邮广场绿地剪影、弧形路径、顶廊与纪念雕塑",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/战邮广场"
+      ],
+      "map_object_ids": [
+        "仙林/战邮广场"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "战邮广场绿地剪影、弧形路径、顶廊与纪念雕塑"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        386.233,
+        402.733,
+        425.733
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 386.233,
+          "role": "exterior",
+          "labels": [
+            "战邮广场"
+          ]
+        },
+        {
+          "seconds": 402.733,
+          "role": "exterior",
+          "labels": [
+            "战邮广场"
+          ]
+        },
+        {
+          "seconds": 425.733,
+          "role": "exterior",
+          "labels": [
+            "战邮广场"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/战邮广场": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s017",
+      "start_seconds": 434.2,
+      "end_seconds": 458.8,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "行政楼南侧沿路圆弧落地窗、街道及院内连接",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/行政楼"
+      ],
+      "map_object_ids": [
+        "仙林/行政楼"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "行政楼南侧沿路圆弧落地窗、街道及院内连接"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        443.5,
+        456
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 443.5,
+          "role": "exterior",
+          "labels": [
+            "行政楼"
+          ]
+        },
+        {
+          "seconds": 456,
+          "role": "exterior",
+          "labels": [
+            "行政楼"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/行政楼": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s018",
+      "start_seconds": 458.8,
+      "end_seconds": 473.1,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "实牌“门诊部”，口述一度称学生事务中心",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/门诊部"
+      ],
+      "map_object_ids": [
+        "仙林/门诊部"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "实牌“门诊部”，口述一度称学生事务中心"
+      ],
+      "basis": "入口文字优先；只确证历史门诊部地点和雨篷，不能作现学生事务中心楼归属。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        460,
+        464.4,
+        469.8
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 460,
+          "role": "exterior",
+          "labels": [
+            "门诊部"
+          ]
+        },
+        {
+          "seconds": 464.4,
+          "role": "exterior",
+          "labels": [
+            "门诊部"
+          ]
+        },
+        {
+          "seconds": 469.8,
+          "role": "exterior",
+          "labels": [
+            "门诊部"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/门诊部": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s019",
+      "start_seconds": 473.1,
+      "end_seconds": 478.75,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "活动中心外角及“学生活动中心”墙牌",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/大学生活动中心"
+      ],
+      "map_object_ids": [
+        "仙林/大学生活动中心"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "活动中心外角及“学生活动中心”墙牌"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        475.367,
+        477.9
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 475.367,
+          "role": "exterior",
+          "labels": [
+            "大学生活动中心"
+          ]
+        },
+        {
+          "seconds": 477.9,
+          "role": "exterior",
+          "labels": [
+            "大学生活动中心"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/大学生活动中心": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s020",
+      "start_seconds": 478.75,
+      "end_seconds": 483.69,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "“金松青春剧场”墙牌、玻璃雨棚与宽台阶",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/青春剧场"
+      ],
+      "map_object_ids": [
+        "仙林/青春剧场"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "“金松青春剧场”墙牌、玻璃雨棚与宽台阶"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        481.1
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 481.1,
+          "role": "exterior",
+          "labels": [
+            "青春剧场"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/青春剧场": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s021",
+      "start_seconds": 483.69,
+      "end_seconds": 511.8,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "主讲人与校史说明，不定位街后建筑",
+      "space_type": "graphic",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "主讲人与校史说明，不定位街后建筑"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s022",
+      "start_seconds": 511.8,
+      "end_seconds": 521.4,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "南门外主跨连续墙字与两侧柱",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门"
+      ],
+      "map_object_ids": [
+        "仙林/南门"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "南门外主跨连续墙字与两侧柱"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        511.833,
+        517.367
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 511.833,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 517.367,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s023",
+      "start_seconds": 521.4,
+      "end_seconds": 576.2,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "校史及教学蒙太奇，包括未标区的镜头；只引用明显图书馆",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/图书馆"
+      ],
+      "map_object_ids": [
+        "仙林/图书馆"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "校史及教学蒙太奇，包括未标区的镜头；只引用明显图书馆"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        549.367,
+        575.25
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 549.367,
+          "role": "partial",
+          "labels": [
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 575.25,
+          "role": "partial",
+          "labels": [
+            "图书馆"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/图书馆": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s024",
+      "start_seconds": 576.2,
+      "end_seconds": 581.4,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "画内标“南区体育场”，红跑道、深浅交替的绿色条纹内场",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南区运动场"
+      ],
+      "map_object_ids": [
+        "仙林/南区运动场"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "画内标“南区体育场”，红跑道、深浅交替的绿色条纹内场"
+      ],
+      "basis": "对侧为浅绿色细柱长廊与树，不见大型看台；本镜头不能排除视野外两侧。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        577.5,
+        579.1,
+        581
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 577.5,
+          "role": "exterior",
+          "labels": [
+            "南区运动场"
+          ]
+        },
+        {
+          "seconds": 579.1,
+          "role": "exterior",
+          "labels": [
+            "南区运动场"
+          ]
+        },
+        {
+          "seconds": 581,
+          "role": "exterior",
+          "labels": [
+            "南区运动场"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南区运动场": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s025",
+      "start_seconds": 581.4,
+      "end_seconds": 591.3,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "战邮和图书馆西广场蒙太奇，不能从剪辑推导连接",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/战邮广场",
+        "仙林/图书馆"
+      ],
+      "map_object_ids": [
+        "仙林/战邮广场",
+        "仙林/图书馆"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "战邮和图书馆西广场蒙太奇，不能从剪辑推导连接"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        581.467,
+        585.5
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 581.467,
+          "role": "context",
+          "labels": [
+            "战邮广场",
+            "图书馆"
+          ]
+        },
+        {
+          "seconds": 585.5,
+          "role": "context",
+          "labels": [
+            "战邮广场",
+            "图书馆"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/战邮广场": "context",
+        "仙林/图书馆": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s026",
+      "start_seconds": 591.3,
+      "end_seconds": 655.2,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "球场、校园道路与运动馆近边，球场不赋给相邻建筑",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "球场、校园道路与运动馆近边，球场不赋给相邻建筑"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        607.867,
+        647.033
+      ]
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s027",
+      "start_seconds": 655.2,
+      "end_seconds": 678.9,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "北区运动场红跑道、有盖拱顶看台与另一侧较低看台",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/北区运动场"
+      ],
+      "map_object_ids": [
+        "仙林/北区运动场"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "北区运动场红跑道、有盖拱顶看台与另一侧较低看台"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        657.3,
+        668.3,
+        673.8
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 657.3,
+          "role": "exterior",
+          "labels": [
+            "北区运动场"
+          ]
+        },
+        {
+          "seconds": 668.3,
+          "role": "exterior",
+          "labels": [
+            "北区运动场"
+          ]
+        },
+        {
+          "seconds": 673.8,
+          "role": "exterior",
+          "labels": [
+            "北区运动场"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/北区运动场": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s028",
+      "start_seconds": 678.9,
+      "end_seconds": 701.65,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "由北区运动场看新馆的外墙、斜檐及窗带；同期仍施工",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/新体育馆"
+      ],
+      "map_object_ids": [
+        "仙林/新体育馆"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "由北区运动场看新馆的外墙、斜檐及窗带；同期仍施工"
+      ],
+      "basis": "北操场向南的实景与BV1934y1g7zT 252秒的新馆体量/屋面匹配；口述字幕写老体育馆—训练馆，旧馆蓝屋顶和五环正立面形态与主体不同。仅认新馆施工期墙体。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        684.8,
+        690.3,
+        701.3
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 684.8,
+          "role": "construction",
+          "labels": [
+            "新体育馆"
+          ]
+        },
+        {
+          "seconds": 690.3,
+          "role": "construction",
+          "labels": [
+            "新体育馆"
+          ]
+        },
+        {
+          "seconds": 701.3,
+          "role": "construction",
+          "labels": [
+            "新体育馆"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/新体育馆": "construction"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s029",
+      "start_seconds": 701.65,
+      "end_seconds": 713,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "宿舍区道路、自行车和未读到编号的楼群；红柱绿篷暂未单体定位",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "宿舍区道路、自行车和未读到编号的楼群；红柱绿篷暂未单体定位"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        701.7,
+        707.3
+      ]
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s030",
+      "start_seconds": 713,
+      "end_seconds": 717.4,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "兰苑“学生公寓7—12栋”公用出入口，非楼号逐栋识别",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/兰苑"
+      ],
+      "map_object_ids": [
+        "仙林/兰苑"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "兰苑“学生公寓7—12栋”公用出入口，非楼号逐栋识别"
+      ],
+      "basis": "圆柱上跨、灰小砖和栏杆可见；勿把共同门厅分赋给各栋。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        713.9
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 713.9,
+          "role": "group",
+          "labels": [
+            "兰苑"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/兰苑": "group"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s031",
+      "start_seconds": 717.4,
+      "end_seconds": 731,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "独立剪辑内的阳台型宿舍外观；在“南一食堂”口述时只见宿舍及环岛",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "独立剪辑内的阳台型宿舍外观；在“南一食堂”口述时只见宿舍及环岛"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        717.44,
+        726.24
+      ]
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s032",
+      "start_seconds": 731,
+      "end_seconds": 746.5,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "二食堂正面，实牌“第二食堂”，中央柱和完整门头",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/二食堂"
+      ],
+      "map_object_ids": [
+        "仙林/二食堂"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "二食堂正面，实牌“第二食堂”，中央柱和完整门头"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        734.033,
+        738.2,
+        743.7
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 734.033,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 738.2,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 743.7,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/二食堂": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s033",
+      "start_seconds": 746.5,
+      "end_seconds": 822.16,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "二食堂内部动线及食物，不作外观",
+      "space_type": "interior",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "二食堂内部动线及食物，不作外观"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV15M411d7go-s034",
+      "start_seconds": 822.16,
+      "end_seconds": 827.612,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "短片尾：南门校训墙、迎新石等局部历史画面",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门"
+      ],
+      "map_object_ids": [
+        "仙林/南门"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "短片尾：南门校训墙、迎新石等局部历史画面"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        822.167,
+        823.833
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 822.167,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 823.833,
+          "role": "context",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "context"
+      }
+    }
+  ]
+}

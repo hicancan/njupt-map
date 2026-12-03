@@ -1,0 +1,156 @@
+{
+  "schema_version": "1",
+  "source_id": "bilibili-BV1NX4y1i7Xt",
+  "source_sha256": "c16606f020848b59a6f0683898d548fd948d1a712d46c5893ec9e8c18b8a765f",
+  "duration_seconds": 222.289,
+  "published_at": "2023-07-01T13:13:52+08:00",
+  "filming_date": null,
+  "target_state": "2026-09-30",
+  "temporal_basis": "发表日期只限定最晚可能采集时间；没有把发布日期或片中特效日期当作全片拍摄日。",
+  "review": {
+    "method": "arrival_batch_exterior_semantic_timeline",
+    "sampling": {
+      "interval_seconds": 3.5,
+      "scene_threshold": 0.33,
+      "method": "sequential full-source decode, fixed time steps union scene cuts; manually inspect all contact sheets, read labels at full resolution on key segments"
+    },
+    "seen_sheet_count": 3,
+    "limitations": [
+      "缩略图网格与过镜阈值可能漏掉很短的镜头；时间区间为语义导航窗，非切点精度。",
+      "review_seek_seconds 为本机抽帧请求时标，非摄影测量精确PTS。",
+      "同片中相邻剪辑不能单独确定空间毗邻；组团不能推定各单栋；无身份、室内路径及私人数据登记。",
+      "官方片中的设计与演出剪辑不等于实测；原视频和抽帧不随 Git 或软件发行。"
+    ],
+    "full_frame_manual_review": false
+  },
+  "segments": [
+    {
+      "id": "bilibili-BV1NX4y1i7Xt-s001",
+      "start_seconds": 0.0,
+      "end_seconds": 9,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "二食堂前自拍，建筑本体部分遮挡",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/二食堂"
+      ],
+      "map_object_ids": [
+        "仙林/二食堂"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "二食堂前自拍，建筑本体部分遮挡"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        7
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 7,
+          "role": "context",
+          "labels": [
+            "二食堂"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/二食堂": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV1NX4y1i7Xt-s002",
+      "start_seconds": 9,
+      "end_seconds": 32.1,
+      "campus": "xianlin",
+      "status": "excluded",
+      "eligibility": "excluded_historical",
+      "place_label": "二食堂门前广场到玻璃门；浅灰门框、连续幕墙及进深",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/二食堂"
+      ],
+      "map_object_ids": [
+        "仙林/二食堂"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "二食堂门前广场到玻璃门；浅灰门框、连续幕墙及进深"
+      ],
+      "basis": "标题与该段门牌和幕墙吻合；历史材料。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "exclusion_reason": "2023及以前发表的镜头仅作历史参考，不列为当前建模输入。",
+      "review_seek_seconds": [
+        14,
+        21,
+        24.5
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 14,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 21,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        },
+        {
+          "seconds": 24.5,
+          "role": "exterior",
+          "labels": [
+            "二食堂"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/二食堂": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV1NX4y1i7Xt-s003",
+      "start_seconds": 32.1,
+      "end_seconds": 222.289,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "食堂内部、楼层与窗口，不用作外装",
+      "space_type": "interior",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "食堂内部、楼层与窗口，不用作外装"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    }
+  ]
+}
