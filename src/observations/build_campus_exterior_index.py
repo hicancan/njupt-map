@@ -17,14 +17,15 @@ MANUAL = {
  'BV1pRj3zAEXG': [(36,'exterior','图书馆')],
  'BV1934y1g7zT': [(37,'exterior','图书馆'),(150,'exterior','材料科学与工程学院-新大楼'),(201,'exterior','北区运动场'),(252,'construction','新体育馆'),(310,'group','大学生活动中心|青春剧场'),(316,'family','宿舍')],
  'BV1aj411m7PU': [(99,'exterior','图书馆')],
- 'BV1S3411H7VX': [(187,'exterior','图书馆'),(128,'partial','文科楼'),(80,'family','宿舍')],
+ 'BV1S3411H7VX': [(187,'exterior','图书馆'),(128,'context','文科楼'),(80,'family','宿舍')],
  'BV1bN41177FV': [(160,'context','图书馆')],
- 'BV1jD4y1z7Zu': [(2330,'exterior','北门'),(2400,'exterior','计算机学院、软件学院、网络空间安全学院'),(2478,'partial','文科楼'),(1820,'exterior','三食堂'),(2250,'exterior','北区运动场')],
+ 'BV1jD4y1z7Zu': [(2330,'exterior','北门'),(2400,'exterior','计算机学院、软件学院、网络空间安全学院'),(2478,'partial','文科楼'),(1820,'exterior','三食堂'),(2250,'exterior','北区运动场'),(2190,'exterior','体育馆(旧馆)'),(2211,'exterior','体育馆(旧馆)')],
  'BV1Y2XvBpE86': [(2,'exterior','二食堂')],
  'BV1PqDQB2Epk': [(126,'group','三食堂|荷苑|桂苑|柳苑|李苑|桃苑'),(154,'context','北门|新体育馆|材料科学与工程学院-新大楼'),(158,'group','樱苑|青教公寓'),(79,'context','一食堂')],
  'BV118QgBPEMk': [(12,'construction','南四食堂|K组团')],
  'BV1KG3v6gEUY': [(33,'group','K组团')],
- 'BV1TL4y1a7nJ': [(100,'exterior','体育馆(旧馆)')]
+ 'BV1TL4y1a7nJ': [(100,'exterior','一食堂')],
+ 'BV1wh411z7pw': [(22,'exterior','体育馆(旧馆)')]
 }
 EXTRA={'东门':'Z2','南门':'Z2','西门':'Z2','北门':'Z2','学生事务服务中心':'Z3','北区运动场':'Z4','南区运动场':'Z4','战邮广场':'context'}
 def zone(k,c):
@@ -55,7 +56,7 @@ def main(root):
             if any(t in local for t in ('indoor','interior','map_insert','graphic')):continue
             ex=s.get('eligibility','')
             if ex in ('excluded_other_campus','not_relevant'):continue
-            linked=sorted({old[x] for x in s.get('asset_ids',[]) if x in old} & ({norm(k) for k in buildings}|set(eplaces)))
+            linked=sorted({old.get(x,norm(x)) for x in s.get('asset_ids',[])} & ({norm(k) for k in buildings}|set(eplaces)))
             examined=[(t,role,labels.split('|')) for t,role,labels in MANUAL.get(v,[]) if s['start_seconds']<=t<s['end_seconds']]
             place_context=[]
             if "东门方向" in s.get("place_label",""):place_context.append(("仙林/东门","direction_only"))

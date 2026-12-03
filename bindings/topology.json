@@ -5906,15 +5906,17 @@
       "uncertainties": []
     },
     "observed.BV1TL4y1a7nJ.s019": {
-      "label": "仙林旧体育馆",
+      "label": "仙林南一食堂（画面题注）",
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [
-        "osm_way_223944208"
+        "仙林/一食堂"
       ],
-      "map_feature_ids": [],
+      "map_feature_ids": [
+        "仙林/一食堂"
+      ],
       "map_object_ids": [
-        "osm_way_223944208"
+        "仙林/一食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5929,7 +5931,9 @@
           "segment_id": "bilibili-BV1TL4y1a7nJ-s019"
         }
       ],
-      "uncertainties": []
+      "uncertainties": [
+        "摄影日期不详，不能据此证明当前外观。"
+      ]
     },
     "observed.BV1TL4y1a7nJ.s020": {
       "label": "波特兰学院建筑外部",
