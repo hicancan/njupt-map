@@ -22,6 +22,7 @@ from .forecourt import layout as forecourt_layout
 from .ground import lake_relief, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
+from .place_anchors import located_places
 from .site_furniture import layout as furniture_layout
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
@@ -198,6 +199,7 @@ def main():
         'origin_easting_northing': origin, 'origin_lonlat': [round(v, 7) for v in M_TO_WGS(*origin)],
         'pack': 'twin.pack', 'eager': {}, 'chunks': [],
         'buildings': building_ids, 'rooms': room_ids,
+        'place_anchors': located_places(layers, records, masses, grammars, local),
         'materials': [{'id': name, **vocabulary['materials'][name]} for name in sorted(vocabulary['materials'])],
     }
     ordered = [(f'{i}_{j}', (i * CHUNK_M, j * CHUNK_M, (i + 1) * CHUNK_M, (j + 1) * CHUNK_M), sorted(c['buildings']), c['section'])

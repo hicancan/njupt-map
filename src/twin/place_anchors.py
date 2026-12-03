@@ -1,0 +1,25 @@
+"""3-D label anchors for authored, floor-located points. A floor locator is not a shop threshold."""
+from shapely.geometry import shape
+from ..map.place_levels import resolved_place_parents
+from .building import CAP_M, storeys
+
+
+def located_places(layers, records, masses, grammars, local):
+    parents = resolved_place_parents(layers)
+    out = []
+    for f in sorted(layers['places'], key=lambda f: f['properties']['id']):
+        p = f['properties']
+        if 'parent' not in p:
+            continue
+        floor = parents[p['id']]
+        bid, lev = floor.rsplit('/', 1); n = int(lev)
+        b = records[bid]['properties']
+        solid_tops = [t for _, base, t in masses.get(bid, []) if t-base >= CAP_M]
+        top = max(solid_tops, default=float(b['height_m']))
+        z = storeys(grammars.get(bid, {}), int(b['levels']), top)[n - 1][0]
+        x, y = local(shape(f['geometry'])).coords[0]
+        anchor = {'id': p['id'], 'floor': floor, 'position_m': [round(x, 3), round(y, 3), round(z, 3)]}
+        if 'floor_sector' in p:
+            anchor['floor_sector'] = p['floor_sector']
+        out.append(anchor)
+    return out

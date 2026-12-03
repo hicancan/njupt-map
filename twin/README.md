@@ -154,6 +154,8 @@ build/twin/
 }
 ```
 
+`place_anchors` 仅列明确挂楼层的地点：`id` 为地点 ID，`floor` 为地图楼层 ID，`position_m` 为同一校园米制坐标系下的 POI 平面位置和模型层底标高。可选 `floor_sector` 表示楼层内的方位。它们适合作楼层定位、店名标记，不是商铺门槛、门脸朝向或客流入口；缺少店面观测时不生成实体门脸。
+
 客户端只发两类请求：先取 `manifest.json`，再对 `twin.pack` 发**单段** Range 请求，先取 `eager`，之后每个进入视野的块各取一次。EdgeOne 对多段 Range 会回整包，所以永远不合并多段。
 
 ### twin.pack

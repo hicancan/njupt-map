@@ -35,9 +35,11 @@ afar, 2 closer, 3 close up. The entities and tiles carry `category`, `group`
 and `tier`; clients classify nothing themselves. Building `style_hint` follows
 the category defaults in the same file and is stored only for overrides.
 
-`places.geojson` is one layer of points, on campus and around it. A place's
-containment is read from its geometry, never authored: its `parent` is the
-building its point lies in, if any, and its id is under `仙林/` inside the
+`places.geojson` is one layer of points, on campus and around it. Its point inherits the unique building covering it. When a public source also establishes a
+floor, its authored `parent` may name that floor in the same building; a conflict,
+ambiguous footprint or nonexistent floor does not silently produce an indoor location.
+An optional `floor_sector` (north/east/south/west) describes a part of that floor,
+not a door direction. An unlocated level stays unknown. A place's id is under `仙林/` inside the
 campus wall and under `周边/` outside it. Every place 高德 lists nearby is
 authored here unless it is a road name, an address or a closed business;
 `bindings/amap.json` says which authored id answers each 高德 place, and

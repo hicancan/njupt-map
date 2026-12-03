@@ -1,0 +1,40 @@
+{
+  "source": "observations/providers/amap/仙林/places.jsonl",
+  "claims": [
+    {
+      "place": "仙林/一食堂库迪咖啡",
+      "poi": "B0LKH5R0D1",
+      "claim": "floor",
+      "check": "address explicitly names building and floor; authored point within that building",
+      "not_observed": "shop threshold or orientation"
+    },
+    {
+      "place": "仙林/匠心卤",
+      "poi": "B0MALS5YSB",
+      "claim": "floor",
+      "check": "address explicitly names building and floor; authored point within that building",
+      "not_observed": "shop threshold or orientation"
+    },
+    {
+      "place": "仙林/图书馆瑞幸咖啡",
+      "poi": "B0J6M9TMNI",
+      "claim": "floor",
+      "check": "address explicitly names building and floor; authored point within that building",
+      "not_observed": "shop threshold or orientation"
+    },
+    {
+      "place": "仙林/罗森便利店",
+      "poi": "B0KA67BXU4",
+      "claim": "floor and north floor sector",
+      "check": "address explicitly names building and floor; authored point within that building",
+      "not_observed": "shop threshold or orientation"
+    }
+  ],
+  "held": [
+    {
+      "place": "仙林/三食堂库迪咖啡",
+      "poi": "B0K2P5DMAA",
+      "reason": "address says third canteen F2; authored point is outside the footprint, so floor binding withheld"
+    }
+  ]
+}

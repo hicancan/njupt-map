@@ -1,0 +1,38 @@
+"""A 2-D point can identify a building. An observed floor is an additional, checked relation."""
+from __future__ import annotations
+from shapely.geometry import shape
+from shapely.strtree import STRtree
+
+
+def contained(layers):
+    buildings = [(f['properties']['id'], shape(f['geometry'])) for f in layers['buildings']]
+    tree = STRtree([geom for _, geom in buildings])
+    parents = {}
+    for f in layers['places']:
+        inside = tree.query(shape(f['geometry']), predicate='covered_by')
+        if len(inside) == 1:
+            parents[f['properties']['id']] = buildings[int(inside[0])][0]
+    return parents
+
+
+def resolved_place_parents(layers):
+    """An explicit floor must exist in the unique building covering the point. No nearest-building fallback."""
+    parents = contained(layers)
+    levels = {f['properties']['id']: int(f['properties']['levels']) for f in layers['buildings']}
+    for f in layers['places']:
+        p = f['properties']
+        if 'parent' not in p:
+            if 'floor_sector' in p:
+                raise ValueError(f"{p['id']}: a floor sector needs an observed floor")
+            continue
+        declared = p['parent']
+        if not isinstance(declared, str):
+            raise ValueError(f"{p['id']}: expected an authored floor id")
+        bid, _, suffix = declared.rpartition('/')
+        if (bid != parents.get(p['id']) or bid not in levels or not suffix.isascii()
+                or not suffix.isdecimal() or suffix != str(int(suffix)) or not 1 <= int(suffix) <= levels[bid]):
+            raise ValueError(f"{p['id']}: explicit floor is not in its uniquely containing building")
+        if 'floor_sector' in p and p['floor_sector'] not in {'north', 'south', 'east', 'west'}:
+            raise ValueError(f"{p['id']}: unknown floor sector")
+        parents[p['id']] = declared
+    return parents
