@@ -1,3 +1,4 @@
+import {lighting,skyKtx} from './lighting.mjs';
 import {decode,batch,orbit,solar,visible,fromCamera} from './pack.mjs';
 const params=new URLSearchParams(location.search), cv=document.querySelector('canvas'), label=document.querySelector('output');
 let F=window.Filament; const manifestURL=new URL('./data/manifest.json',location.href);
@@ -25,21 +26,24 @@ async function init(){
     const em=F.EntityManager.get(),cam=e.createCamera(em.create());view.setScene(scene);view.setCamera(cam);
     const mat=e.createMaterial(materialBytes),cache=new Map(),roomSet=new Set((params.get('rooms')||'').split(',').filter(Boolean).map(Number));
     const sun=solar(params.get('time')||'2026-06-21T10:00:00+08:00'),night=sun[2]<-.035;
-    const light=em.create(), sd=night?[.35,-.25,.90]:sun, lux=night?65:Math.max(1000,90000*Math.sqrt(Math.max(.03,sun[2])));
-    F.LightManager.Builder(F.LightManager$Type.DIRECTIONAL).direction(sd.map(x=>-x)).color(night?[.45,.54,.8]:[1,.95,.86]).intensity(lux)
-        .castShadows(true).shadowOptions({mapSize:1024,shadowCascades:3,cascadeSplitPositions:[.12,.4,.75],shadowFar:350}).build(e,light);
-    scene.addEntity(light);const sh=new Float32Array(27);sh.set(night?[.35,.42,.65]:[.76,.85,1]);
-    const ibl=F.IndirectLight.Builder().irradianceSh(3,sh).intensity(night?100:20000).build(e);scene.setIndirectLight(ibl);
-    const sky=F.Skybox.Builder().color(night?[.009,.016,.032,1]:[.53,.71,.88,1]).build(e);scene.setSkybox(sky);
-    view.setAmbientOcclusionOptions({enabled:true,radius:1.5,intensity:1});view.setBloomOptions({enabled:true,strength:.085});
+    const rig=lighting(sun), light=em.create(), sd=sun[2]<=0?[.35,-.25,.90]:sun;
+    F.LightManager.Builder(F.LightManager$Type.DIRECTIONAL).direction(sd.map(x=>-x)).color(sun[2]<=0?[.46,.57,.86]:rig.sunTint)
+        .intensity(sun[2]<=0?14:rig.lux).castShadows(true).shadowOptions({mapSize:2048,shadowCascades:4,cascadeSplitPositions:[.07,.22,.53],shadowFar:820,normalBias:.35,constantBias:.008,stable:true}).build(e,light);
+    scene.addEntity(light);const env=e.createTextureFromKtx1(skyKtx(rig),{srgb:false}),sh=new Float32Array(27);
+    sh.set(night?[.46,.53,.70]:[.65,.72,.81]);
+    const ibl=F.IndirectLight.Builder().reflections(env).irradianceSh(3,sh).intensity(rig.ambient).build(e);scene.setIndirectLight(ibl);
+    scene.setSkybox(F.Skybox.Builder().environment(env).build(e));
+    view.setFogOptions({enabled:true,distance:105,heightFalloff:0,density:.00105,maximumOpacity:.87,cutOffDistance:3500,color:rig.horizon});
+    view.setAmbientOcclusionOptions({enabled:true,radius:2.6,intensity:1.35,resolution:.5});view.setBloomOptions({enabled:true,strength:.13});
     view.setAntiAliasing(F.View$AntiAliasing.FXAA);
     const color=F.ColorGrading.Builder().toneMapping(F.ColorGrading$ToneMapping.ACES).build(e);view.setColorGrading(color);
-    cam.setExposure(8,night?1/8:1/125,night?125:100);
+    cam.setExposure(8,64/2**rig.ev,100);
+    progress.ev100=rig.ev;progress.detailBuildings=[];progress.hiddenCoarseBatches=0;progress.foliageInstances=0;progress.emittingGlassInstances=0;
     function material(index,on){
         const k=index+':'+on;if(cache.has(k))return cache.get(k);
         const a=m.materials[index],p=a.pattern||{},i=mat.createInstance();
         i.setFloat3Parameter('base',rgb(a.base_color));i.setFloat3Parameter('joint',rgb(p.joint_color||a.base_color));
-        i.setFloat2Parameter('cell',p.size_m||[.5,.5]);for(const [name,v] of Object.entries({rough:a.roughness,metal:a.metallic,kind:Math.max(0,kinds.indexOf(p.kind)),variation:p.variation??.08,jointWidth:p.joint_m||.005,glow:night&&on&&a.emission==='room'?4:0,phase:0}))i.setFloatParameter(name,v);
+        i.setFloat2Parameter('cell',p.size_m||[.5,.5]);for(const [name,v] of Object.entries({sunVector:sun,skyZenith:rig.zenith,skyHorizon:rig.horizon,skyLow:rig.low}))i.setFloat3Parameter(name,v);for(const [name,v] of Object.entries({rough:a.roughness,metal:a.metallic,kind:Math.max(0,kinds.indexOf(p.kind)),variation:p.variation??.08,jointWidth:p.joint_m||.005,glow:night&&on&&a.emission==='room'?160:0,phase:0,skyFlux:rig.ambient,sunFlux:rig.lux,glint:rig.glint}))i.setFloatParameter(name,v);
         cache.set(k,i);return i;
     }
     const refs=new Map(),coarse=new Map(),geo=[],state=new Map();let palette=[],assetBytes=0;
@@ -65,8 +69,19 @@ async function init(){
         if(resp.status!==206||!cr?.startsWith('bytes '+s.offset+'-'+end+'/'))throw Error('Single range rejected: '+key);
         const buf=await resp.arrayBuffer();if(buf.byteLength!==s.length)throw Error('Short range');
         const section=decode(buf);if(isEager)palette=section.meshes.slice(0,section.meshes.findIndex(x=>!(x.flags&1))<0?section.meshes.length:section.meshes.findIndex(x=>!(x.flags&1)));
-        const gs=batch(section,palette,isEager,roomSet);for(const g of gs)add(g);
-        if(!isEager)for(const id of s.buildings)for(const ent of coarse.get(id)||[])scene.remove(ent);
+        const gs=batch(section,palette,isEager,roomSet),ids=new Set();
+        if(!isEager)for(const i of section.instances){
+            const mesh=i.mesh<palette.length?palette[i.mesh]:section.meshes[i.mesh-palette.length],p=m.materials[mesh.mat];
+            if(i.building!==65535 && !(i.flags&1))ids.add(i.building);
+            if(p.id==='foliage')progress.foliageInstances++;
+            if(night && roomSet.has(i.room) && p.emission==='room')progress.emittingGlassInstances++;
+        }
+        if(!isEager && (ids.size!==s.buildings.length||!s.buildings.every(id=>ids.has(id))))throw Error('Detail geometry / manifest building mismatch: '+key);
+        for(const g of gs)add(g);
+        if(!isEager)for(const id of ids){
+            for(const ent of coarse.get(id)||[]){scene.remove(ent);progress.hiddenCoarseBatches++;}
+            coarse.delete(id);progress.detailBuildings.push(m.buildings[id]);
+        }
         state.set(key,'ready');assetBytes+=buf.byteLength;progress.sections.push({id:key,bytes:buf.byteLength,batches:gs.length});
     }
     let current=orbit(),angle=0,elevation=Math.atan2(105,160),dist=Math.hypot(105,160),target=[-40,-545,8],fixed=null;

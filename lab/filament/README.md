@@ -28,37 +28,61 @@ The portable Windows zip contains the executable, native shader, measurement DLL
 
 The optional native draw-count layer needs the headers from Khronos Vulkan-Headers v1.4.321. Configure `-DVULKAN_HEADERS=C:/path/to/Vulkan-Headers-1.4.321/include` and rebuild. Before running the native benchmark, set `VK_LAYER_PATH` to the directory containing the DLL and JSON, and `VK_INSTANCE_LAYERS=VK_LAYER_CAMPUS_draw_count` **in the benchmark process environment only**. No system registration. Without instrumentation `mean_draw_calls` is null, never substituted with scene object counts.
 
-## What is measured
+## Matched four-view comparison
 
-The shared 30-second orbit looks at (−40, −545, 8), radius 160 m, eye 105 m above target, 50° vertical field of view, 960×540. The test pack SHA-256 is `37479bd6703849fad535cb28fddca26e1ab6b77ec17e530fba4b9d6b9aefb8b2`. Do not compare these results to another scene or claim phone performance from desktop numbers.
+The current acceptance fixture is the full campus scene at `twin@0e60ee0`: 20 detail chunks, eight detailed buildings, 808 trees, 629 room IDs and a lowered lake. The 2,802,268-byte pack has SHA-256 `e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595`. It is byte-identical to the peer renderer's round-two fixture. The experiment freezes the input; later authoring changes require a fresh paired capture.
 
-| Backend | First frame | Eager payload | Mean / P95 frame | Draw API calls / frame |
-|---|---:|---:|---:|---:|
-| Windows, RTX 5060 Laptop, native Vulkan | 283.4 ms | 892,660 B | 0.687 / 0.776 ms | 249.19 |
-| Windows, RTX 5060 Laptop, Chrome 158 / ANGLE D3D11 | 1,462.6 ms | 892,660 B | 4.177 / 4.300 ms | 250.19 |
-| Cloud, Chrome 158 / software SwiftShader | 597.3 ms | 892,660 B | 274.1 / 333.3 ms | 249.08 |
+`benchmarks/round2/gate.json` and `teaching.json` are the unmodified reference cameras from the other renderer. The local time is September 21, 2026 in Nanjing, not an arbitrary summer midday. The last three images share the exact same transform and vertical field of view. The night window switch selects the first 314 **room identifiers** by SHA-256 order; the 309 enabled glass instances in this view have those IDs. It is a controlled input, not an occupancy prediction.
 
-Desktop native numbers measure a synchronous offscreen, unpaced harness, **not display refresh rate**. Browser records intervals between actual Filament frame submissions; skipped animation callbacks do not earn frames. Web counters wrap WebGL2 draw calls, not app batch counts. `first_frame_download_bytes` sums encoded resource bodies observed by the browser before its first displayed-frame callback, including the web engine; the Windows loopback server served uncompressed assets (5,801,918 B). It excludes HTTP headers. Eager-only bytes are reported separately. `?bench=1&width=960&height=540` populates `window.twin.benchmark`; `tools/win-bench.ps1` uses an isolated Chrome profile, checks GPU identity and writes JSON + PNG. The JSON in `results/` is measured output, not estimates.
+| Image | Beijing time | Active triangles | Tree crowns loaded | Luma p10 / p50 / p90¹ |
+|---|---:|---:|---:|---|
+| A · south plaza and round hall | 12:00 | 660,759 | 777 | 58 / 126 / 180 |
+| B · teaching blocks | 12:00 | 625,187 | 589 | 49 / 124 / 183 |
+| C · same teaching camera | 17:30 | 625,187 | 589 | 44 / 107 / 139 |
+| D · same teaching camera | 20:00 | 625,187 | 589 | 12 / 30 / 51 |
 
-The complete static web distribution, including JS, WASM and material but excluding campus data, is **1,947,943 B gzip** (per-file compression; see `results/web-size.json`). `python tools/size.py` recomputes it after any change. The native and web shader packages both use the same material source. Geometry is expanded and batched per building/coarse flag/material/lighting state: 82,289 triangles across the eager+detail fixture. This costs more vertex memory than hardware instancing; batched buildings remain individually pickable.
+¹ Luma on 8-bit sRGB pixels, `(54R+183G+19B)>>8`. No shot contained a pixel with all three RGB channels at or above 250. A and B's submitted triangles match the reference exactly. Color grading intentionally remains the responsibility of each renderer; these are not copies of the reference PNGs.
 
-## Rendering
-
-The material handles plain, tile, brick, stone, paving, asphalt, grass, glass, metal, water, foliage and bark. Grout is filtered in screen space, water animates its tangent-space normals, room glass changes emission only when requested. The shader uses packed UVs in metres, baked vertex AO and Filament PBR. Fixed-site astronomical sun direction, three shadow cascades, irradiance lighting, a uniform day/night sky, SSAO, ACES tone mapping, bloom and FXAA are enabled in both front ends. These are prototype choices: sky is not a weather simulation, and rough unmapped buildings remain coarse. There is no photo texture, synthetic room data, or claim of whole-campus geometric fidelity.
-
-## Android
-
-`tools/android.ps1 -Data <build/twin>` produces a locally test-signed **offline Android WebView APK**, not a JNI/Vulkan port. It embeds the same official Filament WASM, shader, renderer and compiled pack. Its HTTPS asset interceptor implements bounded range reads without Internet permission. Building requires JDK (`javac`, `jar`, `keytool`), Android platform 36 and build tools 36.0.0. The packaged archive was checked, v2/v3 signatures verified, and the embedded pack and viewer compared to the build inputs. **Not installed or benchmarked on a physical phone.** On a spare test handset, launch the optional benchmark with the Activity’s boolean extra `benchmark=true`; it writes `benchmark.json` in the application’s own files after the 30-second orbit.
-
-## Tests
+To reproduce all four 1920×1080 images, controls and a pixel-level report:
 
 ```sh
-node tests/pack.test.mjs ../../build/twin
-python tests/browser.py --chrome /path/to/chromium --url 'http://127.0.0.1:8862/?width=960&height=540'
+python benchmarks/round2/capture.py --render PATH/TO/campus-filament.exe --data PATH/TO/twin --material out/vendor/surface-native.filamat --out out/captures --control --ablations
+python benchmarks/round2/verify.py --capture out/captures --reference PATH/TO/reference-captures --data PATH/TO/twin --out out/captures/metrics.json
 ```
 
-The first test checks packed mesh indices, finite vertices, sun, quaternion sign and frustum behavior against the real pack. The browser test verified that choosing the teaching block returns `仙林/教3`, then dragged/zoomed and checked that the image changed. Android package tests are independent of runtime acceptance.
+The camera matrices, model hash, selected window IDs, dimensions and clocks are matched. Absolute metric thresholds are not a measure of closeness to a photograph. The camera receipt identifies the visible subset and counts per shot, so a bright coarse mass cannot pass as a detailed facade. No source footage or observation photos are distributed.
 
-Source size (renderer, physical lines including comments/blank lines, excluding external SDKs and binaries): 619.
+### Geometry and light
 
-Source size (support, physical lines including comments/blank lines, excluding external SDKs and binaries): 209.
+* **Detail activation:** geometry is inserted before coarse IDs are retired. The section's actual detailed IDs must agree with the manifest; each replaced building is retired once. Missing normals are repaired before tangent construction: incident area-weighted normal, then an outward mesh-local direction for an entirely collapsed neighborhood. In this fixture 46 quantized crown-tip normals in six foliage meshes touch only degenerate triangles. This previously aborted entire tree-bearing sections; valid source normals are not changed. All eight detailed IDs retire 16 coarse batches; the remaining 109 coarse-only buildings stay visible.
+* **Lighting:** sun direction in local east/north/up coordinates drives direct illuminance, colour, exposure and a procedural angular sky. Altitude-dependent linear RGB sky and haze are shared between the cubemap, lighting and glass/water response. Four 2048-pixel shadow cascades cover 820 metres. Baked vertex AO modulates indirect light; Filament SSAO models additional contact occlusion. ACES and FXAA operate after HDR lighting.
+* **Materials:** the chapter's 12 material patterns share a procedural shader. Glass reflects the sky using its view angle; water combines three animated, phase-warped wave bands, Fresnel and a solar glint. Only selected room-emissive glass lights at night; bloom spreads its highlights. A matched all-dark control isolates that circuit.
+* **Effect switches tested on the Windows GPU:** maximum RGB-channel change **>32/255** occurred in 130,428 pixels for the B shadow switch, 6,942 for SSAO, 3,146 for a water phase shift in A, 9,682 for the half-on versus off night state and 213 for bloom alone. See `benchmarks/round2/windows-captures.json` for the full hashes and outputs.
+
+### Runtime costs
+
+| Windows native Vulkan, RTX 5060 Laptop | Result |
+|---|---:|
+| Fixed 960×540 orbit, wall-clock duration | 30.001 s |
+| Frames completed (GPU fence before next frame) | 13,237 |
+| Eager first frame | 263.91 ms |
+| Mean / P95 completed frame | 2.266 / 2.657 ms |
+| Vulkan draw commands / frame, including cascades and post-processing | 1,185.39 |
+| Pack bytes at first frame / full orbit | 1,220,700 / 2,802,268 |
+
+This is an unpaced native offscreen render on the real Windows GPU, not a display refresh rate or an Android score. The orbit starts at (−40, −705, 113), looks at (−40, −545, 8), radius 160 m, vertical field of view 50°, June 21 at 10:00 Beijing. Draws are intercepted with the private Vulkan layer, not estimated from scene object counts. Manifest bytes (24,518) are separate from pack bytes.
+
+The production web files, including the official engine and the web shader, total **4,897,060 bytes raw / 1,950,516 bytes gzip**, excluding campus data. Each resource is compressed separately, at level 9. `python tools/size.py` recomputes the distribution payload; `python tools/lines.py` counts physical first-party renderer lines (including comments/blank lines), with the test/build tools separate. Source files, metrics and exclusions are enumerated under `benchmarks/round2/`.
+
+### Browser checks
+
+The real WebGL2 runtime was exercised at noon and at night with the teaching camera. Each run made 16 independent single-range requests, all HTTP 206, replaced eight detail IDs / 16 coarse batches, loaded 589 tree crowns, reported no runtime error, and picked `仙林/教4` on the foreground facade. The number of emitting glass instances changed from 0 to 309. This check used desktop Chromium with SwiftShader; it is functional coverage, not a Windows or mobile Web performance benchmark. The older, smaller scene's results in `results/` are retained as historical evidence only.
+
+```sh
+node tests/pack.test.mjs PATH/TO/twin
+python tests/browser-round2.py --chrome PATH/TO/chromium --url http://127.0.0.1:8862 --data PATH/TO/twin --out out/web-round2
+```
+
+### Android native
+
+The round-two Android client uses the official Filament Android JNI runtime on a native Surface rather than embedding a browser. Android-specific installation/build details and the separate on-device or emulator evidence live in `android/`. The historical first-round WebView package is not evidence for the native route.

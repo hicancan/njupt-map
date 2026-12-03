@@ -2,6 +2,8 @@
 #include <optional>
 #define NOMINMAX
 #include "pack.hpp"
+#include "lighting.hpp"
+#include <filament/Texture.h>
 #include <backend/PixelBufferDescriptor.h>
 #include <filament/Engine.h>
 #include <filament/Renderer.h>
@@ -56,26 +58,50 @@ struct App{
     f::Engine* eng=nullptr;f::Scene* scene;f::Renderer* renderer;f::View* view;f::Camera* camera;f::SwapChain* swap;
     Entity cameraEntity{},lightEntity{}; f::IndirectLight* ibl=nullptr; f::Skybox* sky=nullptr; f::ColorGrading* grade=nullptr;
     struct Geom{Entity ent; f::VertexBuffer* vb;f::IndexBuffer* ix;};std::vector<Geom> geometries;
+    Lighting rig; f::Texture* env=nullptr;
+    size_t detailInstances=0,treeCrowns=0,enabledRoomWindows=0,hiddenCoarse=0,totalTriangles=0,hiddenTriangles=0;
+    std::map<int,size_t> coarseTri;std::set<int> detailed;
     f::Material* surface;std::vector<f::MaterialInstance*> water;std::map<std::pair<int,bool>,f::MaterialInstance*> mats;
     Json manifest;std::ifstream pack;std::set<int> lit;std::vector<Mesh> palette;std::set<std::string> loaded;
     std::map<int,std::vector<Entity>> coarse; std::map<int,std::string> picks;int active=0;uint64_t bytes=0;bool night=false;
-    App(const Path& data,const Path& mat,const Camera& c,const std::string& time,std::set<int> lights,void* window,f::Engine::Backend backend):manifest(json(data/"manifest.json")),pack(data/"twin.pack",std::ios::binary),lit(std::move(lights)){
+    App(const Path& data,const Path& mat,const Camera& c,const std::string& time,std::set<int> lights,void* window,f::Engine::Backend backend,const std::string& control):manifest(json(data/"manifest.json")),pack(data/"twin.pack",std::ios::binary),lit(std::move(lights)),rig(sunlight(time)){
         if(manifest.at("format")!="njupt-twin/1"||manifest.at("pack")!="twin.pack"||!pack)throw std::runtime_error("Unknown twin");
         eng=f::Engine::create(backend);if(!eng)throw std::runtime_error("GPU backend unavailable");
         scene=eng->createScene();view=eng->createView();renderer=eng->createRenderer();cameraEntity=utils::EntityManager::get().create();camera=eng->createCamera(cameraEntity);
         swap=window?eng->createSwapChain(window,f::SwapChain::CONFIG_READABLE):eng->createSwapChain(c.width,c.height,f::SwapChain::CONFIG_READABLE);
         view->setScene(scene);view->setCamera(camera);view->setAntiAliasing(f::View::AntiAliasing::FXAA);
-        auto ao=view->getAmbientOcclusionOptions();ao.enabled=true;ao.radius=1.5f;ao.intensity=1;view->setAmbientOcclusionOptions(ao);
-        auto bl=view->getBloomOptions();bl.enabled=true;bl.strength=.085f;view->setBloomOptions(bl);
+        view->setShadowingEnabled(control!="shadow-off");
+        auto ao=view->getAmbientOcclusionOptions();ao.enabled=control!="ssao-off";ao.radius=2.6f;ao.intensity=1.35f;ao.quality=f::QualityLevel::MEDIUM;ao.resolution=.5f;view->setAmbientOcclusionOptions(ao);
+        auto bl=view->getBloomOptions();bl.enabled=control!="bloom-off";bl.strength=.13f;view->setBloomOptions(bl);
         f::ACESToneMapper tm;grade=f::ColorGrading::Builder().toneMapper(&tm).build(*eng);view->setColorGrading(grade);
-        auto sc=sunlight(time);night=sc[2]<-.035;auto dir=night?V3{.35f,-.25f,.90f}:sc;
-        const float lux=night?65.f:std::max(1000.f,90000.f*std::sqrt(std::max(.03f,sc[2])));
-        f::LightManager::ShadowOptions sh{};sh.mapSize=1024;sh.shadowCascades=3;sh.cascadeSplitPositions[0]=.12f;sh.cascadeSplitPositions[1]=.4f;sh.cascadeSplitPositions[2]=.75f;sh.shadowFar=350;
-        auto light=lightEntity=utils::EntityManager::get().create();f::LightManager::Builder(f::LightManager::Type::DIRECTIONAL).direction(-v3(dir)).color(night?fm::float3{.45,.54,.8}:fm::float3{1,.95,.86}).intensity(lux).castShadows(true).shadowOptions(sh).build(*eng,light);scene->addEntity(light);
-        fm::float3 coeff[9]{};coeff[0]=night?fm::float3{.35,.42,.65}:fm::float3{.76,.85,1};
-        ibl=f::IndirectLight::Builder().irradiance(3,coeff).intensity(night?100.f:20000.f).build(*eng);scene->setIndirectLight(ibl);
-        sky=f::Skybox::Builder().color(night?fm::float4{.009,.016,.032,1}:fm::float4{.53,.71,.88,1}).build(*eng);scene->setSkybox(sky);
-        camera->setExposure(8,night?1.f/8:1.f/125,night?125:100);auto bin=read(mat);
+        const V3 sc=rig.sun;night=sc[2]<-.035f;auto dir=sc[2]<=0?unit(V3{.35f,-.25f,.90f}):sc;
+        f::LightManager::ShadowOptions sh{};sh.mapSize=2048;sh.shadowCascades=4;
+        sh.cascadeSplitPositions[0]=.07f;sh.cascadeSplitPositions[1]=.22f;sh.cascadeSplitPositions[2]=.53f;
+        sh.shadowFar=820;sh.normalBias=.35f;sh.constantBias=.008f;sh.stable=true;
+        auto light=lightEntity=utils::EntityManager::get().create();
+        f::LightManager::Builder(f::LightManager::Type::DIRECTIONAL).direction(-v3(dir))
+            .color(sc[2]<=0?fm::float3{.46f,.57f,.86f}:v3(rig.sunTint))
+            .intensity(sc[2]<=0?14.f:rig.lux).castShadows(true).shadowOptions(sh).build(*eng,light);
+        scene->addEntity(light);
+        constexpr int size=64, levels=7;using Tex=f::Texture;
+        env=Tex::Builder().width(size).height(size).levels(levels).sampler(Tex::Sampler::SAMPLER_CUBEMAP)
+            .format(Tex::InternalFormat::RGBA8).build(*eng);
+        for(int l=0;l<levels;l++){
+            const int w=size>>l;auto* data=new Bytes(w*w*6*4);size_t i=0;
+            for(int face=0;face<6;face++)for(int y=0;y<w;y++)for(int x=0;x<w;x++){
+                V3 ray=cubeRay(face,2.f*(x+.5f)/w-1,2.f*(y+.5f)/w-1);
+                for(auto k:rig.skyAt(ray,float(l)/(levels-1)))(*data)[i++]=uint8_t(std::round(255*std::clamp(k,0.f,1.f)));
+                (*data)[i++]=255;
+            }
+            env->setImage(*eng,l,0,0,0,w,w,6,{data->data(),data->size(),b::PixelDataFormat::RGBA,b::PixelDataType::UBYTE,
+                uint8_t(1),0,0,0,[](void*,size_t,void* p){delete static_cast<Bytes*>(p);},data});
+        }
+        fm::float3 coeff[9]{};coeff[0]=night?fm::float3{.46,.53,.70}:fm::float3{.65,.72,.81};
+        ibl=f::IndirectLight::Builder().irradiance(3,coeff).reflections(env).intensity(rig.ambient).build(*eng);scene->setIndirectLight(ibl);
+        sky=f::Skybox::Builder().environment(env).build(*eng);scene->setSkybox(sky);
+        auto fog=view->getFogOptions();fog.enabled=true;fog.distance=105;fog.heightFalloff=0;fog.density=.00105f;
+        fog.maximumOpacity=.87f;fog.cutOffDistance=3500;fog.color=v3(rig.horizon);view->setFogOptions(fog);
+        camera->setExposure(8.f,64.f/std::exp2(rig.ev),100.f);auto bin=read(mat);
         surface=f::Material::Builder().package(bin.data(),bin.size()).build(*eng);load(manifest.at("eager"),true);
     }
     ~App(){
@@ -84,7 +110,7 @@ struct App{
         eng->destroy(view);eng->destroy(scene);
         for(auto g:geometries){eng->destroy(g.ent);em.destroy(g.ent);eng->destroy(g.vb);eng->destroy(g.ix);}
         for(auto const& [k,i]:mats)eng->destroy(i);
-        eng->destroy(surface);eng->destroy(ibl);eng->destroy(sky);eng->destroy(grade);
+        eng->destroy(surface);eng->destroy(ibl);eng->destroy(sky);eng->destroy(env);eng->destroy(grade);
         eng->destroy(lightEntity);em.destroy(lightEntity);eng->destroyCameraComponent(cameraEntity);em.destroy(cameraEntity);
         eng->destroy(renderer);eng->destroy(swap);eng->flushAndWait();f::Engine::destroy(&eng);
     }
@@ -95,12 +121,25 @@ struct App{
         auto kind=p.value("kind",std::string("plain"));auto k=std::find(ks.begin(),ks.end(),kind);if(k==ks.end())throw std::runtime_error("Unknown pattern");
         auto cell=p.value("size_m",std::array<float,2>{.5,.5});auto base=a.at("base_color").get<std::string>();
         i->setParameter("base",color(base));i->setParameter("joint",color(p.value("joint_color",base)));i->setParameter("cell",fm::float2{cell[0],cell[1]});
-        i->setParameter("jointWidth",p.value("joint_m",.005f));i->setParameter("variation",p.value("variation",.08f));i->setParameter("rough",a.at("roughness").get<float>());i->setParameter("metal",a.at("metallic").get<float>());i->setParameter("kind",float(k-ks.begin()));i->setParameter("glow",night&&lit&&a.contains("emission")&&a.at("emission")=="room"?4.f:0.f);i->setParameter("phase",0.f);if(kind=="water")water.push_back(i);return mats[key]=i;
+        i->setParameter("jointWidth",p.value("joint_m",.005f));i->setParameter("variation",p.value("variation",.08f));i->setParameter("rough",a.at("roughness").get<float>());i->setParameter("metal",a.at("metallic").get<float>());i->setParameter("kind",float(k-ks.begin()));i->setParameter("glow",night&&lit&&a.contains("emission")&&a.at("emission")=="room"?160.f:0.f);
+        i->setParameter("sunVector",v3(rig.sun));i->setParameter("skyZenith",v3(rig.zenith));i->setParameter("skyHorizon",v3(rig.horizon));i->setParameter("skyLow",v3(rig.low));i->setParameter("skyFlux",rig.skyFlux);i->setParameter("sunFlux",rig.sunFlux);i->setParameter("glint",rig.glint);i->setParameter("phase",0.f);if(kind=="water")water.push_back(i);return mats[key]=i;
     }
     void load(const Json& sec,bool eager){
         auto raw=range(pack,sec);bytes+=raw.size();auto section=parse(raw);if(eager)for(auto& m:section.meshes){if(!(m.flags&1))break;palette.push_back(m);}
+        std::set<int> installed;
+        if(!eager)for(auto const& it:section.instances){
+            const auto& mesh=it.mesh<palette.size()?palette.at(it.mesh):section.meshes.at(it.mesh-palette.size());
+            const auto& mat=manifest.at("materials").at(mesh.material);
+            if(mat.at("id")=="foliage")treeCrowns++;
+            if(it.bldg!=65535 && !(it.flags&1))installed.insert(it.bldg);
+            if(night&&it.room!=65535&&lit.contains(it.room)&&mat.contains("emission")&&mat.at("emission")=="room")enabledRoomWindows++;
+        }
+        if(!eager && installed!=sec.at("buildings").get<std::set<int>>())throw std::runtime_error("Detail geometry and manifest building IDs disagree");
+        if(!eager)detailInstances+=section.instances.size();
         for(auto&& [key,g]:batch(section,palette,eager,lit)){
-            if(g.ix.empty())continue;using Vb=f::VertexBuffer;using A=f::VertexAttribute;using Ty=Vb::AttributeType;
+            if(g.ix.empty())continue;auto ntri=g.ix.size()/3;totalTriangles+=ntri;
+            if(std::get<1>(key))coarseTri[std::get<0>(key)]+=ntri;
+            using Vb=f::VertexBuffer;using A=f::VertexAttribute;using Ty=Vb::AttributeType;
             auto vb=Vb::Builder().bufferCount(1).vertexCount(uint32_t(g.verts.size())).attribute(A::POSITION,0,Ty::FLOAT3,0,52).attribute(A::TANGENTS,0,Ty::FLOAT4,12,52).attribute(A::UV0,0,Ty::FLOAT2,28,52).attribute(A::COLOR,0,Ty::FLOAT4,36,52).build(*eng);
             auto ix=f::IndexBuffer::Builder().indexCount(uint32_t(g.ix.size())).bufferType(f::IndexBuffer::IndexType::UINT).build(*eng);
             vb->setBufferAt(*eng,0,transfer(g.verts));ix->setBuffer(*eng,transfer(g.ix));
@@ -108,8 +147,16 @@ struct App{
             f::RenderableManager::Builder(1).boundingBox({v3(mul(add(g.lo,g.hi),.5)),v3(h)}).geometry(0,f::RenderableManager::PrimitiveType::TRIANGLES,vb,ix).material(0,material(mid,on)).castShadows(true).receiveShadows(true).build(*eng,ent);
             geometries.push_back({ent,vb,ix});scene->addEntity(ent);active++;if(isc)coarse[bid].push_back(ent);if(bid!=65535)picks[ent.getId()]=manifest.at("buildings").at(bid).get<std::string>();
         }
-        if(!eager){for(int bid:sec.at("buildings"))for(auto ent:coarse[bid]){scene->remove(ent);active--;}}
+        // Add every material batch first; only then retire this building's eager meshes.
+        if(!eager)for(int bid:installed)if(detailed.insert(bid).second){
+            for(auto ent:coarse[bid]){scene->remove(ent);active--;hiddenCoarse++;}
+            hiddenTriangles+=coarseTri[bid];coarse.erase(bid);
+        }
     }
+    Json audit()const{return {{"loaded_chunk_ids",loaded},{"building_ids_with_detail",detailed},{"hidden_coarse_batches",hiddenCoarse},
+        {"active_scene_triangles",totalTriangles-hiddenTriangles},{"streamed_instances",detailInstances},{"foliage_instances",treeCrowns},
+        {"selected_room_ids",lit.size()},{"emitting_glass_instances",enabledRoomWindows},{"pack_bytes_read",bytes},
+        {"solar_vector",rig.sun},{"solar_ev100",rig.ev},{"sun_lux",rig.lux},{"sky_lux",rig.ambient}};}
     void stream(const Camera& c){for(auto const& ch:manifest.at("chunks")){auto id=ch.at("id").get<std::string>();if(!loaded.contains(id)&&visible(ch.at("bounds"),c)){load(ch,false);loaded.insert(id);}}}
     bool draw(const Camera& c,float phase,Bytes* pixels=nullptr){
         view->setViewport({0,0,uint32_t(c.width),uint32_t(c.height)});camera->setProjection(c.fov,double(c.width)/c.height,.2,4000,f::Camera::Fov::VERTICAL);camera->lookAt(v3(c.eye),v3(c.at),v3(c.up));
@@ -151,11 +198,13 @@ int main(int argc,char**argv){try{
     if(mode=="view")throw std::runtime_error("Native interactive view requires Windows; use web viewer on Linux");
 #endif
     auto backend=args["--backend"]=="gl"?f::Engine::Backend::OPENGL:f::Engine::Backend::VULKAN;
-    App app(args.contains("--data")?args.at("--data"):"build/twin",args.contains("--material")?args.at("--material"):"surface-native.filamat",c,time,rooms,handle,backend);
+    App app(args.contains("--data")?args.at("--data"):"build/twin",args.contains("--material")?args.at("--material"):"surface-native.filamat",c,time,rooms,handle,backend,args["--control"]);
     auto frame=[&](const Camera& cc,float s,Bytes* p=nullptr){while(!app.draw(cc,s,p))std::this_thread::sleep_for(std::chrono::milliseconds(1));app.eng->flushAndWait();};
     frame(c,0);auto ff=ms(initial);auto eager=app.bytes;app.stream(c);
     if(mode=="render"){
-        Bytes pixels;frame(c,0);frame(c,0,&pixels);stbi_flip_vertically_on_write(0);
+        float phase=args.contains("--phase")?std::stof(args.at("--phase")):0.f;Bytes pixels;frame(c,phase);frame(c,phase,&pixels);// Readback rows from the Vulkan headless swap chain match the top-left camera raster.
+        stbi_flip_vertically_on_write(0);
+        if(args.contains("--stats")){std::ofstream a(args["--stats"]);a<<app.audit().dump(2)<<"\n";}
         if(!stbi_write_png(args.at("--out").c_str(),c.width,c.height,4,pixels.data(),c.width*4))throw std::runtime_error("Cannot save PNG");
     }else if(mode=="benchmark"){
         using Counter=uint64_t(*)();Counter counter=nullptr;
@@ -166,7 +215,7 @@ int main(int argc,char**argv){try{
         std::vector<double> dt;double renderables=0;auto start=Clock::now(),prev=start;
         do{Camera cc=orbit(ms(start)/1000);app.stream(cc);frame(cc,float(ms(start)/1000));auto now=Clock::now();dt.push_back(std::chrono::duration<double,std::milli>(now-prev).count());prev=now;renderables+=app.active;}while(ms(start)<30000);
         double total=0;for(auto x:dt)total+=x;std::sort(dt.begin(),dt.end());Json j={{"renderer","filament"},{"backend",args["--backend"]=="gl"?"opengl":"vulkan"},{"time",time},{"width",960},{"height",540},{"duration_ms",total},{"frame_count",dt.size()},{"first_frame_ms",ff},{"first_frame_data_bytes",eager},{"total_pack_bytes",app.bytes},{"mean_frame_ms",total/dt.size()},{"p95_frame_ms",dt[size_t(std::ceil(dt.size()*.95))-1]},{"mean_draw_calls",nullptr},{"mean_scene_batches",renderables/dt.size()},{"frame_completion","flushAndWait: completed GPU work; no frame pipelining"}};
-        if(counter&&counter()>drawStart){j["mean_draw_calls"]=double(counter()-drawStart)/dt.size();j["draw_counter"]="Vulkan loader layer: vkCmdDraw* commands, including shadow and post passes";}
+        j["detail"]=app.audit();if(counter&&counter()>drawStart){j["mean_draw_calls"]=double(counter()-drawStart)/dt.size();j["draw_counter"]="Vulkan loader layer: vkCmdDraw* commands, including shadow and post passes";}
         std::ofstream out(args.at("--out"));out<<j.dump(2)<<"\n";if(!out)throw std::runtime_error("Cannot write benchmark");}
 #ifdef _WIN32
     else{MSG msg{};auto t=Clock::now();while(!ctrl.close){while(PeekMessageW(&msg,nullptr,0,0,PM_REMOVE)){TranslateMessage(&msg);DispatchMessageW(&msg);}c=ctrl.get();app.stream(c);if(ctrl.pick){auto [x,y]=*ctrl.pick;ctrl.pick.reset();app.view->pick(x,y,[&](const f::View::PickingQueryResult& r){auto it=app.picks.find(r.renderable.getId());if(it!=app.picks.end()){const auto &id=it->second;int n=MultiByteToWideChar(CP_UTF8,0,id.data(),int(id.size()),nullptr,0);std::wstring w(n,0);MultiByteToWideChar(CP_UTF8,0,id.data(),int(id.size()),w.data(),n);SetWindowTextW((HWND)handle,w.c_str());std::cout<<id<<std::endl;}});}if(!app.draw(c,float(ms(t)/1000)))std::this_thread::sleep_for(std::chrono::milliseconds(1));}app.eng->flushAndWait();}

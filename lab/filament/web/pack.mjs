@@ -12,10 +12,26 @@ export function decode(buf) {
             const k=vo+16*(f0+j);vert.set([i16(k)*s,i16(k+2)*s,i16(k+4)*s,d.getInt8(k+6)/127,d.getInt8(k+7)/127,d.getInt8(k+8)/127,d.getUint8(k+9)/255,i16(k+10)/64,i16(k+12)/64],9*j);
         }
         const ix=new Uint32Array(nn);for(let j=0;j<nn;j++){ix[j]=u32(io+4*(i0+j));if(ix[j]>=n)throw Error("Vertex index");}
-        return {vert,ix,mat:u16(o+20),flags:u16(o+22)};
+        repairNormals(vert,ix);return {vert,ix,mat:u16(o+20),flags:u16(o+22)};
     });
     const instances=Array.from({length:ni},(_,i)=>{const o=xo+i*32;return {p:[f(o),f(o+4),f(o+8)],q:unit([12,14,16,18].map(k=>i16(o+k)/32767)),mesh:u16(o+20),building:u16(o+22),room:u16(o+24),flags:u16(o+26)};});
     return {meshes,instances};
+}
+export function repairNormals(v,ix){
+    const n=v.length/9,zero=[];for(let i=0;i<n;i++)if(!(v[i*9+3]||v[i*9+4]||v[i*9+5]))zero.push(i);
+    if(!zero.length)return;
+    const sums=new Map(zero.map(i=>[i,[0,0,0]])),center=[0,0,0];
+    for(let i=0;i<n;i++)for(let k=0;k<3;k++)center[k]+=v[9*i+k]/n;
+    for(let t=0;t+2<ix.length;t+=3){
+        const [a,b,c]=[ix[t],ix[t+1],ix[t+2]];if(!sums.has(a)&&!sums.has(b)&&!sums.has(c))continue;
+        const e=[0,1,2].map(k=>v[9*b+k]-v[9*a+k]),f=[0,1,2].map(k=>v[9*c+k]-v[9*a+k]);
+        const face=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]];
+        for(const id of [a,b,c])if(sums.has(id))for(let k=0;k<3;k++)sums.get(id)[k]+=face[k];
+    }
+    for(const [id,s] of sums){
+        let norm=s;if(Math.hypot(...norm)<1e-6)norm=center.map((x,k)=>v[9*id+k]-x);
+        v.set(Math.hypot(...norm)<1e-6?[0,0,1]:unit(norm),9*id+3);
+    }
 }
 export const unit=a=>{const l=Math.hypot(...a);if(!l)throw Error("Zero vector");return a.map(x=>x/l)};
 export function rot(q,x,y,z) {

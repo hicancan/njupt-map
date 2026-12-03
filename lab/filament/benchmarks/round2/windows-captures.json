@@ -1,0 +1,305 @@
+{
+  "controls": {
+    "bloom-off": {
+      "peak": 178,
+      "pixels_over_32": 213,
+      "pixels_over_8": 564
+    },
+    "control-off": {
+      "peak": 235,
+      "pixels_over_32": 9682,
+      "pixels_over_8": 11059
+    },
+    "shadow-off": {
+      "peak": 142,
+      "pixels_over_32": 130428,
+      "pixels_over_8": 245007
+    },
+    "ssao-off": {
+      "peak": 96,
+      "pixels_over_32": 6942,
+      "pixels_over_8": 218825
+    },
+    "water-motion": {
+      "peak": 51,
+      "pixels_over_32": 3146,
+      "pixels_over_8": 24040
+    }
+  },
+  "date": "2026-09-21 Asia/Shanghai",
+  "manifest_sha256": "36c2f46d1436bc6966e0626f1e2d2882c0830d03399fa2961819cbc7834e19ac",
+  "pack_sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+  "shots": [
+    {
+      "active_scene_triangles": 660759,
+      "building_ids_with_detail": [
+        12,
+        50,
+        51,
+        52,
+        53,
+        54,
+        95,
+        111
+      ],
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "emitting_glass_instances": 0,
+      "file": "A-南门广场与圆楼.png",
+      "foliage_instances": 777,
+      "hidden_coarse_batches": 16,
+      "id": "A",
+      "loaded_chunk_ids": [
+        "-1_-3",
+        "-1_-4",
+        "-1_-5",
+        "-1_-6",
+        "-1_-7",
+        "-2_-3",
+        "-2_-4",
+        "-2_-5",
+        "0_-3",
+        "0_-4",
+        "0_-5",
+        "0_-6",
+        "0_-7",
+        "1_-3",
+        "1_-4",
+        "1_-5",
+        "1_-6",
+        "1_-7"
+      ],
+      "luma_p01_p10_p50_p90_p99": [
+        35,
+        58,
+        126,
+        180,
+        186
+      ],
+      "near_white_pixels": 0,
+      "pack_bytes_read": 2800220,
+      "reference_luma": [
+        38,
+        54,
+        126,
+        184,
+        191
+      ],
+      "reference_sha256": "087025d3227e1f1bae801c223cefd3e496c4ae718a49d0e952c54ff6558a971b",
+      "selected_room_ids": 0,
+      "sha256": "a407cb76871790eca3a502c483371ab835a57fbedf44110638a3148ed5dfb66a",
+      "sky_lux": 11843.5390625,
+      "solar_ev100": 14.2031888961792,
+      "solar_vector": [
+        -0.01109711080789566,
+        -0.5208655595779419,
+        0.853566586971283
+      ],
+      "streamed_instances": 14631,
+      "sun_lux": 85910.9296875
+    },
+    {
+      "active_scene_triangles": 625187,
+      "building_ids_with_detail": [
+        12,
+        50,
+        51,
+        52,
+        53,
+        54,
+        95,
+        111
+      ],
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "emitting_glass_instances": 0,
+      "file": "B-教学组团俯瞰.png",
+      "foliage_instances": 589,
+      "hidden_coarse_batches": 16,
+      "id": "B",
+      "loaded_chunk_ids": [
+        "-1_-3",
+        "-1_-4",
+        "-1_-5",
+        "-1_-6",
+        "-1_-7",
+        "-2_-4",
+        "-2_-5",
+        "-2_-6",
+        "-2_-7",
+        "0_-3",
+        "0_-4",
+        "0_-5",
+        "0_-6",
+        "0_-7",
+        "1_-3"
+      ],
+      "luma_p01_p10_p50_p90_p99": [
+        33,
+        49,
+        124,
+        183,
+        186
+      ],
+      "near_white_pixels": 0,
+      "pack_bytes_read": 2788092,
+      "reference_luma": [
+        36,
+        51,
+        125,
+        179,
+        191
+      ],
+      "reference_sha256": "40e11a374748493fb7750bf6066f74908be896b192ad3cf851027949fc73a509",
+      "selected_room_ids": 0,
+      "sha256": "90f30f5b005d3732a41f13eb3c7e0b6260a893acbc3b687224c1bcacc41e590d",
+      "sky_lux": 11843.5390625,
+      "solar_ev100": 14.2031888961792,
+      "solar_vector": [
+        -0.01109711080789566,
+        -0.5208655595779419,
+        0.853566586971283
+      ],
+      "streamed_instances": 14255,
+      "sun_lux": 85910.9296875
+    },
+    {
+      "active_scene_triangles": 625187,
+      "building_ids_with_detail": [
+        12,
+        50,
+        51,
+        52,
+        53,
+        54,
+        95,
+        111
+      ],
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "emitting_glass_instances": 0,
+      "file": "C-教学组团-1730.png",
+      "foliage_instances": 589,
+      "hidden_coarse_batches": 16,
+      "id": "C",
+      "loaded_chunk_ids": [
+        "-1_-3",
+        "-1_-4",
+        "-1_-5",
+        "-1_-6",
+        "-1_-7",
+        "-2_-4",
+        "-2_-5",
+        "-2_-6",
+        "-2_-7",
+        "0_-3",
+        "0_-4",
+        "0_-5",
+        "0_-6",
+        "0_-7",
+        "1_-3"
+      ],
+      "luma_p01_p10_p50_p90_p99": [
+        34,
+        44,
+        107,
+        139,
+        149
+      ],
+      "near_white_pixels": 0,
+      "pack_bytes_read": 2788092,
+      "reference_luma": [
+        35,
+        52,
+        99,
+        180,
+        209
+      ],
+      "reference_sha256": "092559d0e635f921e226f3b80b9fe905eb3c337f25b823a2d7c06a6b9ac3c893",
+      "selected_room_ids": 0,
+      "sha256": "35487cf139f67ec57f009d8b6d217b841370256da7ed788bed123af27b83809f",
+      "sky_lux": 7305.2158203125,
+      "solar_ev100": 13.185004234313965,
+      "solar_vector": [
+        -0.9928149580955505,
+        -0.05404691398143768,
+        0.10675832629203796
+      ],
+      "streamed_instances": 14255,
+      "sun_lux": 38139.11328125
+    },
+    {
+      "active_scene_triangles": 625187,
+      "building_ids_with_detail": [
+        12,
+        50,
+        51,
+        52,
+        53,
+        54,
+        95,
+        111
+      ],
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "emitting_glass_instances": 309,
+      "file": "D-教学组团-2000.png",
+      "foliage_instances": 589,
+      "hidden_coarse_batches": 16,
+      "id": "D",
+      "loaded_chunk_ids": [
+        "-1_-3",
+        "-1_-4",
+        "-1_-5",
+        "-1_-6",
+        "-1_-7",
+        "-2_-4",
+        "-2_-5",
+        "-2_-6",
+        "-2_-7",
+        "0_-3",
+        "0_-4",
+        "0_-5",
+        "0_-6",
+        "0_-7",
+        "1_-3"
+      ],
+      "luma_p01_p10_p50_p90_p99": [
+        6,
+        12,
+        30,
+        51,
+        55
+      ],
+      "near_white_pixels": 0,
+      "pack_bytes_read": 2788092,
+      "reference_luma": [
+        3,
+        7,
+        26,
+        52,
+        60
+      ],
+      "reference_sha256": "79a8bcc24f564d7115aafadafaffd00415bee9bc8e7ca39cb8b5d5529ebf04a8",
+      "selected_room_ids": 314,
+      "sha256": "14b92b3b79b1c6a68824d350aa6036ef8abafbe2623219bbd27bd4a80d110067",
+      "sky_lux": 22,
+      "solar_ev100": 5.915070056915283,
+      "solar_vector": [
+        -0.8601148724555969,
+        0.2797785997390747,
+        -0.4265282154083252
+      ],
+      "streamed_instances": 14255,
+      "sun_lux": 0
+    }
+  ]
+}

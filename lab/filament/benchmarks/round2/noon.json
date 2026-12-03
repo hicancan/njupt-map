@@ -1,0 +1,22 @@
+{
+  "range_status": [
+    206
+  ],
+  "requests": 16,
+  "picked": "仙林/教4",
+  "detail_buildings": [
+    "仙林/行政楼",
+    "仙林/教3",
+    "仙林/特大教室",
+    "仙林/教2",
+    "仙林/教4",
+    "仙林/教5",
+    "仙林/圆楼",
+    "仙林/教1"
+  ],
+  "retired_batches": 16,
+  "tree_crowns": 589,
+  "emitting_glass": 0,
+  "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "errors": []
+}

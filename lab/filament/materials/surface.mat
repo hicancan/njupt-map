@@ -4,7 +4,10 @@ material {
         {type:float3,name:base}, {type:float3,name:joint},
         {type:float2,name:cell}, {type:float,name:jointWidth}, {type:float,name:variation},
         {type:float,name:rough}, {type:float,name:metal}, {type:float,name:kind},
-        {type:float,name:glow}, {type:float,name:phase}
+        {type:float,name:glow}, {type:float,name:phase},
+        {type:float3,name:sunVector}, {type:float3,name:skyZenith},
+        {type:float3,name:skyHorizon}, {type:float3,name:skyLow},
+        {type:float,name:skyFlux}, {type:float,name:sunFlux}, {type:float,name:glint}
     ]
 }
 fragment {
@@ -12,6 +15,11 @@ fragment {
         vec3 q = fract(vec3(p.xyx) * .1031);
         q += dot(q, q.yzx + 33.33);
         return fract((q.x + q.y) * q.z);
+    }
+    vec3 reflectedSky(vec3 d) {
+        vec3 radiance=mix(materialParams.skyZenith,materialParams.skyHorizon,exp(-4.5*max(d.z,0.0)));
+        if(d.z<0.0)radiance=mix(materialParams.skyHorizon,materialParams.skyLow,1.0-exp(3.2*d.z));
+        return radiance;
     }
     void material(inout MaterialInputs material) {
         vec2 uv = getUV0(); float k = materialParams.kind;
@@ -44,13 +52,33 @@ fragment {
         }
         if (k == 9.0) {
             float t=materialParams.phase;
-            vec2 w=vec2(cos(uv.x*.9+uv.y*.35+t),sin(uv.y*.72-uv.x*.3+t*.7));
-            material.normal=normalize(vec3(.10*w,1.0));
+            vec2 p=getUserWorldPosition().xy;
+            // Three wind bands; gently warp their phase instead of drawing parallel bright lines.
+            float a=dot(p,vec2(1.7,.49))+.80*t+.75*sin(dot(p,vec2(.12,-.085)));
+            float b=dot(p,vec2(-.43,2.31))-.74*t+.60*cos(dot(p,vec2(.068,.17)));
+            float c=dot(p,vec2(3.4,1.55))+1.35*t+sin(dot(p,vec2(.27,-.14)));
+            vec2 w=.064*vec2(1.0,.29)*cos(a)+.043*vec2(-.19,1.0)*cos(b)
+                  +.032*vec2(.91,.41)*cos(c)/(1.0+fwidth(c)*fwidth(c));
+            material.normal=normalize(vec3(w,1.0));
+            color*=vec3(.52,.75,.74);r=.17+.025*cos(b)*cos(a);
         }
         prepareMaterial(material);
         material.baseColor=vec4(color,1.0); material.metallic=materialParams.metal;
         material.roughness=clamp(r,.045,1.0);
         material.ambientOcclusion=getColor().r;
-        material.emissive=vec4(vec3(1.0,.56,.23)*materialParams.glow,0.0);
+        // Schlick response to the same procedural sky as the background.
+        // The reflected water normal contains the animated wave slopes above.
+        vec3 light=vec3(0.0);
+        if (k==7.0 || k==9.0) {
+            vec3 n=normalize(getWorldNormalVector()),v=normalize(getWorldViewVector());
+            vec3 ray=reflect(-v,n);
+            float fres=k==7.0 ? .20+.72*pow(1.0-abs(dot(n,v)),5.0)
+                               : .028+.86*pow(1.0-abs(dot(n,v)),5.0);
+            light+=reflectedSky(ray)*materialParams.skyFlux*fres*.58;
+            if(k==9.0)light+=vec3(1.0,.86,.65)*materialParams.sunFlux*.24*
+                materialParams.glint*pow(max(dot(ray,materialParams.sunVector),0.0),120.0);
+        }
+        light+=vec3(1.0,.58,.27)*materialParams.glow;
+        material.emissive=vec4(light,1.0);
     }
 }

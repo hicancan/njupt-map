@@ -18,3 +18,25 @@ const root=process.argv[2];if(root){
   }
   console.log(JSON.stringify({batches,triangles:tris,room_emissive_batches:roomGlass,chunks:m.chunks.length}));
 }
+if(root){
+  const {lighting,skyKtx,skyAt}=await import('../web/lighting.mjs');
+  const m=JSON.parse(await readFile(root+'/manifest.json','utf8')),p=await readFile(root+'/twin.pack');
+  const section=s=>decode(p.buffer.slice(p.byteOffset+s.offset,p.byteOffset+s.offset+s.length));
+  const eager=section(m.eager),palette=eager.meshes.filter(x=>x.flags&1),coarse=new Set(eager.instances.filter(i=>i.flags&1).map(i=>i.building)),locked=new Set();
+  let crowns=0,room=0;
+  for(const ch of m.chunks){
+    const s=section(ch);const ids=new Set();
+    for(const i of s.instances){
+      const mesh=i.mesh<palette.length?palette[i.mesh]:s.meshes[i.mesh-palette.length];
+      const mat=m.materials[mesh.mat];if(i.building!==65535 && !(i.flags&1))ids.add(i.building);
+      if(mat.id==='foliage')crowns++;if(mat.emission==='room'&&i.room!==65535)room++;
+    }
+    assert.deepEqual([...ids].sort(),[...ch.buildings].sort());
+    for (const id of ids){assert.ok(coarse.delete(id),'detail must replace an existing coarse ID');assert.ok(!locked.has(id));locked.add(id);}
+  }
+  assert.ok(crowns>0);assert.ok(room>0);
+  assert.ok([...coarse].every(i=>!locked.has(i)));
+  const sky=lighting(solar('2026-09-21T12:00:00+08:00')),night=lighting(solar('2026-09-21T20:00:00+08:00'));assert.ok(sky.ev>night.ev+5);
+  assert.notDeepEqual(skyAt(sky,[0,0,1]),skyAt(sky,[0,1,0]));assert.equal(new DataView(skyKtx(sky).buffer).getUint32(52,true),6);
+  console.log(JSON.stringify({replacedBuildings:[...locked].map(i=>m.buildings[i]),nonReplacedCoarse:coarse.size,foliageInstances:crowns,roomWindowInstances:room}));
+}

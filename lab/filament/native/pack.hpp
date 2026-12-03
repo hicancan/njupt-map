@@ -39,6 +39,20 @@ template<class T> T num(const Bytes& b,size_t p){static_assert(std::endian::nati
 struct V {V3 p,n;float ao;std::array<float,2> uv;};
 struct Vertex {V3 p;Q4 tangent;std::array<float,2> uv; std::array<float,4> color;};static_assert(sizeof(Vertex)==52);
 struct Mesh {std::vector<V> verts;std::vector<uint32_t> ix;uint16_t material,flags;};
+// Packed normals may vanish at quantized crown tips. Repair only undefined
+// normals in mesh-local coordinates; keep every authored non-zero normal intact.
+inline void repairNormals(Mesh& m){
+    bool needs=false;for(auto const& v:m.verts)needs|=dot(v.n,v.n)<1e-12f;
+    if(!needs)return;std::vector<V3> sum(m.verts.size(),V3{});
+    V3 center{};for(auto const& v:m.verts)center=add(center,v.p);center=mul(center,1.f/m.verts.size());
+    for(size_t j=0;j+2<m.ix.size();j+=3){auto a=m.ix[j],b=m.ix[j+1],c=m.ix[j+2];
+        auto fn=cross(sub(m.verts[b].p,m.verts[a].p),sub(m.verts[c].p,m.verts[a].p));
+        for(auto i:{a,b,c})sum[i]=add(sum[i],fn);}
+    for(size_t i=0;i<m.verts.size();i++)if(dot(m.verts[i].n,m.verts[i].n)<1e-12f){
+        V3 n=sum[i];if(dot(n,n)<1e-12f)n=sub(m.verts[i].p,center);
+        m.verts[i].n=dot(n,n)<1e-12f?V3{0,0,1}:unit(n);
+    }
+}
 struct Inst {V3 p;Q4 q;uint16_t mesh,bldg,room,flags;};
 struct Section {std::vector<Mesh> meshes;std::vector<Inst> instances;};
 inline Section parse(const Bytes& b){
@@ -52,7 +66,7 @@ inline Section parse(const Bytes& b){
         Mesh a{{},{},num<uint16_t>(b,o+20),num<uint16_t>(b,o+22)};a.verts.reserve(nv);a.ix.reserve(nt);
         for(uint32_t k=0;k<nv;k++){size_t h=vo+(fv+k)*16ull;V t{};for(int l=0;l<3;l++){t.p[l]=num<int16_t>(b,h+l*2)*scale;t.n[l]=num<int8_t>(b,h+6+l)/127.f;}
             t.ao=b[h+9]/255.f;t.uv={num<int16_t>(b,h+10)/64.f,num<int16_t>(b,h+12)/64.f};a.verts.push_back(t);}
-        for(uint32_t k=0;k<nt;k++){auto x=num<uint32_t>(b,io+4ull*(fi+k));if(x>=nv)throw std::runtime_error("Mesh index");a.ix.push_back(x);}s.meshes.push_back(std::move(a));}
+        for(uint32_t k=0;k<nt;k++){auto x=num<uint32_t>(b,io+4ull*(fi+k));if(x>=nv)throw std::runtime_error("Mesh index");a.ix.push_back(x);}repairNormals(a);s.meshes.push_back(std::move(a));}
     for(uint32_t k=0;k<i;k++){size_t o=xo+k*32ull;Inst t{};for(int j=0;j<3;j++)t.p[j]=num<float>(b,o+4*j);for(int j=0;j<4;j++)t.q[j]=num<int16_t>(b,o+12+2*j)/32767.f;t.q=normalize(t.q);
         t.mesh=num<uint16_t>(b,o+20);t.bldg=num<uint16_t>(b,o+22);t.room=num<uint16_t>(b,o+24);t.flags=num<uint16_t>(b,o+26);s.instances.push_back(t);}
     return s;
