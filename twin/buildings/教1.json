@@ -1,0 +1,73 @@
+{
+  "id": "仙林/教1",
+  "storeys": {"levels_m": [3.9, 3.55, 3.55, 3.55, 3.65]},
+  "plinth": {"height_m": 0.4, "material": "granite-grey"},
+  "wall": "tile-warm-grey",
+  "facades": [
+    {
+      "where": {"ring": "outer", "min_length_m": 11},
+      "bay_m": 4.0,
+      "margin_m": 0.9,
+      "rhythm": "A",
+      "floors": {
+        "1": {"A": [{"c": "window-ribbon", "w_m": 3.1, "h_m": 2.25, "sill_m": 0.62}]},
+        "2-4": {"A": [{"c": "window-ribbon", "w_m": 3.05, "h_m": 2.05, "sill_m": 0.73}]},
+        "5-": {"A": [{"c": "window-ribbon", "w_m": 3.4, "h_m": 1.65, "sill_m": 0.9}]}
+      },
+      "piers": {"c": "pier", "w_m": 0.6, "depth_m": 0.3}
+    },
+    {
+      "where": {"ring": "inner", "min_length_m": 6},
+      "bay_m": 3.75,
+      "margin_m": 0.3,
+      "rhythm": "AB",
+      "floors": {
+        "1": {
+          "A": [
+            {"c": "arcade-bay", "w_m": "bay", "d_m": 1.75, "h_m": "storey", "rail_m": 0},
+            {"c": "classroom-doorlight", "w_m": 2.9, "h_m": 2.75, "sill_m": 0.18}
+          ],
+          "B": [
+            {"c": "arcade-bay", "w_m": "bay", "d_m": 1.75, "h_m": "storey", "rail_m": 0},
+            {"c": "window-ribbon", "w_m": 2.65, "h_m": 0.69, "sill_m": 2.16}
+          ]
+        },
+        "2-": {
+          "A": [
+            {"c": "arcade-bay", "w_m": "bay", "d_m": 1.75, "h_m": "storey", "rail_m": 0.95},
+            {"c": "classroom-doorlight", "w_m": 2.9, "h_m": 2.75, "sill_m": 0.18}
+          ],
+          "B": [
+            {"c": "arcade-bay", "w_m": "bay", "d_m": 1.75, "h_m": "storey", "rail_m": 0.95},
+            {"c": "window-ribbon", "w_m": 2.65, "h_m": 0.69, "sill_m": 2.16}
+          ]
+        }
+      }
+    },
+    {
+      "where": {"ring": "outer", "facing": ["E"], "min_length_m": 6.5},
+      "bay_m": 8,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {"all": {"A": [{"c": "vent-grid", "sill_m": 1.1}]}}
+    }
+  ],
+  "bands": [
+    {"c": "floor-band", "floors": "2-", "material": "paint-grey", "h_m": 0.25, "depth_m": 0.21},
+    {"c": "cornice", "at": "top", "h_m": 0.38, "depth_m": 0.55}
+  ],
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.65,
+    "material": "roof-membrane",
+    "equipment": [{"c": "roof-stair-box", "offset_m": [19, 5], "w_m": 3.5, "d_m": 4.5, "h_m": 2.2}]
+  },
+  "features": [
+    {"c": "entrance-canopy", "entrance": "仙林/教1/entrance/01", "w_m": 6.0, "d_m": 2.6, "h_m": 3.4, "columns": 2}
+  ],
+  "basis": {
+    "observations": ["bilibili-BV1PqDQB2Epk@15", "bilibili-BV1934y1g7zT@282", "bilibili-BV1PqDQB2Epk@37"],
+    "observed": "从南门向北看，教1在高门廊左侧。孔洞、跨轴门廊和圆楼是三个不同对象，门廊不重复计入教1。院落轮廓从地图读取。",
+    "inferred": "片中南向立面可见数个等宽大格，两侧留出实墙；窗、首层雨棚的宽度由格距推定。 短东向端墙以成组小孔与主窗区分，具体孔数及背阴侧分格未测。 教2端墙3×3孔组用作同族近似，未对本栋逐个数孔。"
+  }
+}
