@@ -1,0 +1,687 @@
+{
+  "source": {
+    "id": "bilibili-BV1934y1g7zT",
+    "seconds": 52,
+    "sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"
+  },
+  "width": 1920,
+  "height": 1080,
+  "method": "pnp_square_pixels_centered_principal_point_clip_focal",
+  "keyframe_seconds": 52,
+  "focal_keyframe_seconds": 52,
+  "annotation": "manual",
+  "validation_scope": "Regional cross-building pose for gross comparison only. The library roof and silhouette were never fitted. Campus ENU camera, 1920x1080. Do not infer as-built wall positions or current cladding from the 2023 source.",
+  "controls": [
+    {
+      "form": "form/仙林/图书馆/64",
+      "vertex_index": 1,
+      "height": "ground",
+      "world_m": [
+        70.10605,
+        -138.47588,
+        0.0
+      ],
+      "pixel_xy": [
+        422.96667,
+        774.96667
+      ],
+      "error_px": 15.726
+    },
+    {
+      "form": "form/仙林/图书馆/63",
+      "vertex_index": 0,
+      "height": "ground",
+      "world_m": [
+        70.10317,
+        -224.88385,
+        0.0
+      ],
+      "pixel_xy": [
+        1071.5,
+        1005.36667
+      ],
+      "error_px": 1.853
+    },
+    {
+      "form": "form/仙林/二食堂/7",
+      "vertex_index": 10,
+      "height": "top",
+      "world_m": [
+        202.62488,
+        -143.38081,
+        12.7
+      ],
+      "pixel_xy": [
+        1048.03333,
+        290.7
+      ],
+      "error_px": 29.485
+    },
+    {
+      "form": "form/仙林/二食堂/7",
+      "vertex_index": 15,
+      "height": "top",
+      "world_m": [
+        245.40052,
+        -142.1827,
+        12.7
+      ],
+      "pixel_xy": [
+        1131.23333,
+        227.76667
+      ],
+      "error_px": 8.249
+    },
+    {
+      "form": "form/仙林/二食堂/7",
+      "vertex_index": 24,
+      "height": "top",
+      "world_m": [
+        246.60462,
+        -252.17028,
+        12.7
+      ],
+      "pixel_xy": [
+        1756.3,
+        333.15333
+      ],
+      "error_px": 21.341
+    },
+    {
+      "form": "form/仙林/二食堂/7",
+      "vertex_index": 1,
+      "height": "top",
+      "world_m": [
+        205.02604,
+        -252.77023,
+        12.7
+      ],
+      "pixel_xy": [
+        1709.36667,
+        414.86
+      ],
+      "error_px": 20.781
+    },
+    {
+      "form": "form/仙林/竹苑15栋/423",
+      "vertex_index": 17,
+      "height": "top",
+      "world_m": [
+        323.77031,
+        -149.89623,
+        19.3
+      ],
+      "pixel_xy": [
+        1324.51333,
+        96.56667
+      ],
+      "error_px": 20.247
+    },
+    {
+      "form": "form/仙林/竹苑14栋/419",
+      "vertex_index": 30,
+      "height": "top",
+      "world_m": [
+        316.13372,
+        -200.48481,
+        19.3
+      ],
+      "pixel_xy": [
+        1592.67333,
+        148.62
+      ],
+      "error_px": 17.656
+    },
+    {
+      "form": "form/仙林/竹苑13栋/417",
+      "vertex_index": 22,
+      "height": "top",
+      "world_m": [
+        312.66111,
+        -240.60679,
+        19.3
+      ],
+      "pixel_xy": [
+        1817.52667,
+        191.5
+      ],
+      "error_px": 30.936
+    }
+  ],
+  "holdouts": [
+    {
+      "form": "form/仙林/图书馆/64",
+      "vertex_index": 0,
+      "height": "ground",
+      "world_m": [
+        70.10293,
+        -162.05484,
+        0.0
+      ],
+      "pixel_xy": [
+        617.1,
+        838.96667
+      ],
+      "error_px": 44.54
+    },
+    {
+      "form": "form/仙林/图书馆/64",
+      "vertex_index": 1,
+      "height": "top",
+      "world_m": [
+        70.10605,
+        -138.47588,
+        12.4
+      ],
+      "pixel_xy": [
+        414.43333,
+        681.1
+      ],
+      "error_px": 12.417
+    },
+    {
+      "form": "form/仙林/图书馆/64",
+      "vertex_index": 0,
+      "height": "top",
+      "world_m": [
+        70.10293,
+        -162.05484,
+        12.4
+      ],
+      "pixel_xy": [
+        612.83333,
+        738.7
+      ],
+      "error_px": 50.252
+    },
+    {
+      "form": "form/仙林/图书馆/63",
+      "vertex_index": 0,
+      "height": "top",
+      "world_m": [
+        70.10317,
+        -224.88385,
+        12.4
+      ],
+      "pixel_xy": [
+        1075.76667,
+        890.16667
+      ],
+      "error_px": 13.698
+    },
+    {
+      "form": "form/仙林/图书馆/63",
+      "vertex_index": 5,
+      "height": "top",
+      "world_m": [
+        70.1013,
+        -249.06169,
+        12.4
+      ],
+      "pixel_xy": [
+        1368.03333,
+        992.56667
+      ],
+      "error_px": 57.884
+    },
+    {
+      "form": "form/仙林/图书馆/69",
+      "vertex_index": 7,
+      "height": "top",
+      "world_m": [
+        86.3023,
+        -137.8757,
+        21.1
+      ],
+      "pixel_xy": [
+        433.63333,
+        587.23333
+      ],
+      "error_px": 75.067
+    },
+    {
+      "form": "form/仙林/图书馆/69",
+      "vertex_index": 8,
+      "height": "top",
+      "world_m": [
+        138.68015,
+        -137.88156,
+        21.1
+      ],
+      "pixel_xy": [
+        740.83333,
+        393.1
+      ],
+      "error_px": 18.911
+    },
+    {
+      "form": "form/仙林/图书馆/71",
+      "vertex_index": 7,
+      "height": "top",
+      "world_m": [
+        139.28134,
+        -249.05548,
+        21.1
+      ],
+      "pixel_xy": [
+        1560.03333,
+        582.96667
+      ],
+      "error_px": 11.27
+    },
+    {
+      "form": "form/仙林/图书馆/70",
+      "vertex_index": 4,
+      "height": "top",
+      "world_m": [
+        85.70432,
+        -249.05994,
+        21.1
+      ],
+      "pixel_xy": [
+        1368.03333,
+        888.03333
+      ],
+      "error_px": 73.78
+    },
+    {
+      "form": "form/仙林/竹苑15栋/423",
+      "vertex_index": 18,
+      "height": "top",
+      "world_m": [
+        323.77147,
+        -162.08495,
+        19.3
+      ],
+      "pixel_xy": [
+        1401.52667,
+        111.5
+      ],
+      "error_px": 5.701
+    },
+    {
+      "form": "form/仙林/竹苑14栋/419",
+      "vertex_index": 29,
+      "height": "top",
+      "world_m": [
+        316.12975,
+        -191.30174,
+        19.3
+      ],
+      "pixel_xy": [
+        1512.67333,
+        137.52667
+      ],
+      "error_px": 18.884
+    },
+    {
+      "form": "form/仙林/竹苑13栋/417",
+      "vertex_index": 21,
+      "height": "top",
+      "world_m": [
+        312.6576,
+        -227.23141,
+        19.3
+      ],
+      "pixel_xy": [
+        1721.52667,
+        179.55333
+      ],
+      "error_px": 18.717
+    }
+  ],
+  "position": [
+    -59.3291936,
+    -296.6174375,
+    127.6602933
+  ],
+  "quaternion": [
+    0.45949616126,
+    -0.24239275811,
+    -0.42220319152,
+    0.74286842285
+  ],
+  "fov_v_deg": 30.77401491,
+  "residual_px": 20.424,
+  "holdout_rms_px": 41.336,
+  "silhouette": {
+    "buildings": [
+      "仙林/图书馆"
+    ],
+    "positive_polygons": [
+      [
+        [
+          376.03,
+          664.03
+        ],
+        [
+          420.83,
+          623.5
+        ],
+        [
+          435.77,
+          604.3
+        ],
+        [
+          425.1,
+          591.5
+        ],
+        [
+          732.3,
+          388.83
+        ],
+        [
+          764.3,
+          388.83
+        ],
+        [
+          772.83,
+          399.5
+        ],
+        [
+          898.7,
+          427.23
+        ],
+        [
+          958.43,
+          403.77
+        ],
+        [
+          975.5,
+          395.23
+        ],
+        [
+          1261.37,
+          461.37
+        ],
+        [
+          1233.63,
+          501.9
+        ],
+        [
+          1295.5,
+          523.23
+        ],
+        [
+          1312.57,
+          521.1
+        ],
+        [
+          1331.77,
+          527.5
+        ],
+        [
+          1555.77,
+          582.97
+        ],
+        [
+          1547.23,
+          612.83
+        ],
+        [
+          1587.77,
+          638.43
+        ],
+        [
+          1547.23,
+          732.3
+        ],
+        [
+          1508.83,
+          815.5
+        ],
+        [
+          1491.77,
+          856.03
+        ],
+        [
+          1504.57,
+          888.03
+        ],
+        [
+          1476.83,
+          915.77
+        ],
+        [
+          1466.17,
+          960.57
+        ],
+        [
+          1423.5,
+          1001.1
+        ],
+        [
+          1397.9,
+          1080.03
+        ],
+        [
+          1306.17,
+          1080.03
+        ],
+        [
+          1082.17,
+          1011.77
+        ],
+        [
+          1075.77,
+          998.97
+        ],
+        [
+          1009.63,
+          975.5
+        ],
+        [
+          958.43,
+          958.43
+        ],
+        [
+          928.57,
+          890.17
+        ],
+        [
+          930.7,
+          860.3
+        ],
+        [
+          838.97,
+          1009.63
+        ],
+        [
+          719.5,
+          966.97
+        ],
+        [
+          751.5,
+          881.63
+        ],
+        [
+          706.7,
+          858.17
+        ],
+        [
+          689.63,
+          858.17
+        ],
+        [
+          640.57,
+          832.57
+        ],
+        [
+          619.23,
+          847.5
+        ],
+        [
+          420.83,
+          779.23
+        ],
+        [
+          414.43,
+          693.9
+        ],
+        [
+          416.57,
+          678.97
+        ]
+      ]
+    ],
+    "evaluation_polygons": [
+      [
+        [
+          277.9,
+          341.9
+        ],
+        [
+          1662.43,
+          341.9
+        ],
+        [
+          1662.43,
+          1077.9
+        ],
+        [
+          277.9,
+          1077.9
+        ]
+      ]
+    ],
+    "ignore_polygons": [
+      [
+        [
+          1382.97,
+          1080.03
+        ],
+        [
+          1414.97,
+          1009.63
+        ],
+        [
+          1449.1,
+          949.9
+        ],
+        [
+          1476.83,
+          892.3
+        ],
+        [
+          1513.1,
+          858.17
+        ],
+        [
+          1549.37,
+          890.17
+        ],
+        [
+          1534.43,
+          964.83
+        ],
+        [
+          1568.57,
+          1003.23
+        ],
+        [
+          1566.43,
+          1077.9
+        ]
+      ],
+      [
+        [
+          1056.57,
+          992.57
+        ],
+        [
+          1088.57,
+          1013.9
+        ],
+        [
+          1193.1,
+          1041.63
+        ],
+        [
+          1235.77,
+          1056.57
+        ],
+        [
+          1276.3,
+          1075.77
+        ],
+        [
+          1254.97,
+          1077.9
+        ],
+        [
+          1139.77,
+          1077.9
+        ],
+        [
+          1054.43,
+          1028.83
+        ]
+      ],
+      [
+        [
+          1013.9,
+          621.37
+        ],
+        [
+          1080.03,
+          664.03
+        ],
+        [
+          1146.17,
+          672.57
+        ],
+        [
+          1208.03,
+          540.3
+        ],
+        [
+          1184.57,
+          536.03
+        ],
+        [
+          1120.57,
+          555.23
+        ]
+      ],
+      [
+        [
+          851.77,
+          557.37
+        ],
+        [
+          949.9,
+          452.83
+        ],
+        [
+          1154.7,
+          493.37
+        ],
+        [
+          1069.37,
+          595.77
+        ],
+        [
+          992.57,
+          608.57
+        ]
+      ]
+    ],
+    "method": "Manual visible external envelope, read directly from frame before scoring any packed model. Exclude two uncertain inner courtyards and known tree interruptions at the south foot. The image crops the southern base; image edges are not model edges."
+  },
+  "witness_regions": {
+    "canteen2": {
+      "buildings": [
+        "仙林/二食堂"
+      ],
+      "use": "Four major roof corners anchor the camera. The outline is not a certified independent evaluation for this object."
+    },
+    "dorms": {
+      "buildings": [
+        "仙林/竹苑13栋",
+        "仙林/竹苑14栋",
+        "仙林/竹苑15栋"
+      ],
+      "use": "Location of the three east-running roofs behind the canteen. Some rear eaves constrain the camera; opposite rear-eave checks are withheld. Not an independent facade or colour audit."
+    }
+  }
+}
