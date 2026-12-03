@@ -2,55 +2,54 @@ package edu.njupt.twin.filament;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.content.res.AssetFileDescriptor;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import java.io.*;
-import java.util.*;
-import java.util.regex.*;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import android.view.*;
+import android.widget.*;
+import android.util.Log;
+import android.graphics.Color;
 
-/** The campus pack, Filament runtime and shader are APK assets. No network permission. */
-public final class CampusViewer extends Activity {
-    static final String HOST="campus.invalid";
-    static final Pattern RANGE=Pattern.compile("bytes=(\\d+)-(\\d+)");
-    private WebView view;
+/** A local SurfaceView owns the Filament swap chain; no browser or network is involved. */
+public final class CampusViewer extends Activity implements SurfaceHolder.Callback,Choreographer.FrameCallback {
+    CampusScene campus; SurfaceView surface; TextView caption; boolean running,scheduled,multitouch,dragged;
+    float lx,ly,startX,startY,span; int preset,time;
+    final String[] names={"teaching","gate"}, times={"12:00","17:30","20:00"};
+    int dp(float x){return Math.round(getResources().getDisplayMetrics().density*x);}
+    void label(String s){caption.setText(s);}
     @Override public void onCreate(Bundle b){
-        super.onCreate(b);view=new WebView(this);setContentView(view);
-        view.getSettings().setJavaScriptEnabled(true);view.getSettings().setAllowContentAccess(false);view.getSettings().setAllowFileAccess(false);
-        view.setWebViewClient(new WebViewClient(){
-            @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return !HOST.equals(r.getUrl().getHost());}
-            @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){
-                if(!"https".equals(r.getUrl().getScheme())||!HOST.equals(r.getUrl().getHost()))return reply(403,"Forbidden","text/plain",new byte[0]);
-                String p=r.getUrl().getPath(); if(p==null||p.contains("..")||p.indexOf('\\')>=0)return reply(400,"Bad Request","text/plain",new byte[0]);
-                if(p.equals("/"))p="/index.html";String name="site"+p;
-                try{
-                    if(p.equals("/data/twin.pack")){
-                        String h=null;for(Map.Entry<String,String> e:r.getRequestHeaders().entrySet())if(e.getKey().equalsIgnoreCase("Range"))h=e.getValue();
-                        if(h==null)return reply(416,"Range Required","text/plain",new byte[0]);Matcher m=RANGE.matcher(h);
-                        if(!m.matches())return reply(416,"Invalid Range","text/plain",new byte[0]);
-                        long a=Long.parseLong(m.group(1)),z=Long.parseLong(m.group(2));
-                        try(AssetFileDescriptor fd=getAssets().openFd(name); InputStream f=fd.createInputStream()){
-                            long size=fd.getLength();if(a<0||z<a||z>=size||z-a>=Integer.MAX_VALUE)return reply(416,"Invalid Range","text/plain",new byte[0]);
-                            long pos=0;while(pos<a){long n=f.skip(a-pos);if(n==0){if(f.read()==-1)throw new EOFException();n=1;}pos+=n;}
-                            byte[] bytes=new byte[(int)(z-a+1)];new DataInputStream(f).readFully(bytes);
-                            WebResourceResponse out=reply(206,"Partial Content","application/octet-stream",bytes);Map<String,String> headers=new HashMap<>(out.getResponseHeaders());
-                            headers.put("Content-Range","bytes "+a+"-"+z+"/"+size);headers.put("Accept-Ranges","bytes");out.setResponseHeaders(headers);return out;
-                        }
-                    }
-                    String mime=p.endsWith(".html")?"text/html":p.endsWith(".mjs")||p.endsWith(".js")?"text/javascript":p.endsWith(".wasm")?"application/wasm":p.endsWith(".json")?"application/json":"application/octet-stream";
-                    return new WebResourceResponse(mime,null,getAssets().open(name));
-                }catch(Exception e){return reply(404,"Not Found","text/plain",new byte[0]);}
-            }
-        });
-        boolean bench=getIntent().getBooleanExtra("benchmark",false);view.loadUrl("https://"+HOST+"/index.html"+(bench?"?bench=1&width=960&height=540":""));if(bench)poll();
+        super.onCreate(b);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        FrameLayout frame=new FrameLayout(this);surface=new SurfaceView(this);surface.getHolder().setFormat(android.graphics.PixelFormat.RGBA_8888);frame.addView(surface,new FrameLayout.LayoutParams(-1,-1));
+        LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(8),0,dp(8),0);row.setBackgroundColor(0xcc17242c);
+        caption=new TextView(this);caption.setTextColor(Color.WHITE);caption.setTextSize(13);caption.setPadding(dp(8),0,dp(8),0);label("加载校园…");
+        Button place=new Button(this);Button clock=new Button(this);row.addView(place);row.addView(clock);row.addView(caption);
+        FrameLayout.LayoutParams at=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.START);frame.addView(row,at);setContentView(frame);
+        String v=getIntent().getStringExtra("preset");preset="gate".equals(v)?1:0;time=Math.min(2,Math.max(0,getIntent().getIntExtra("time",0)));
+        String[] places={"教学组团","南门广场"};place.setText(places[preset]);clock.setText(times[time]);
+        String backend=getIntent().getStringExtra("backend");
+        boolean vulkan="vulkan".equals(backend)||(backend==null&&getPackageManager().hasSystemFeature("android.hardware.vulkan.version",0x00401000));
+        try{campus=new CampusScene(getAssets(),this::label,names[preset],"2026-09-21T"+times[time]+":00+08:00",vulkan);}
+        catch(Throwable e){Log.e(CampusScene.TAG,"Startup failed",e);label("初始化失败："+e.getMessage());return;}
+        place.setOnClickListener(x->{try{preset=1-preset;campus.preset(names[preset]);place.setText(places[preset]);}catch(Exception e){campus.fail(e);}});
+        clock.setOnClickListener(x->{try{time=(time+1)%3;campus.time(time);clock.setText(times[time]);}catch(Exception e){campus.fail(e);}});
+        surface.getHolder().addCallback(this);surface.setOnTouchListener((view,event)->gesture(event));
+        surface.setContentDescription("仙林校园三维视图：单指旋转，双指平移缩放，轻触识别建筑");
     }
-    void poll(){view.postDelayed(()->view.evaluateJavascript("JSON.stringify(window.twin && window.twin.benchmark || null)",s->{try{Object raw=new JSONArray("["+s+"]").get(0);if(raw instanceof String&&!raw.equals("null")){JSONObject measured=new JSONObject((String)raw);try(Writer w=new OutputStreamWriter(openFileOutput("benchmark.json",MODE_PRIVATE),"UTF-8")){w.write(measured.toString(2));}return;}}catch(Exception ignored){}if(!isFinishing()&&!isDestroyed())poll();}),1200);}
-    static WebResourceResponse reply(int code,String reason,String mime,byte[] data){Map<String,String> h=new HashMap<>();h.put("Content-Length",""+data.length);return new WebResourceResponse(mime,null,code,reason,h,new ByteArrayInputStream(data));}
-    @Override public void onPause(){view.onPause();super.onPause();}
-    @Override public void onResume(){super.onResume();view.onResume();}
-    @Override public void onDestroy(){view.destroy();super.onDestroy();}
+    boolean gesture(MotionEvent e){
+        switch(e.getActionMasked()){
+        case MotionEvent.ACTION_DOWN:lx=startX=e.getX();ly=startY=e.getY();dragged=false;multitouch=false;return true;
+        case MotionEvent.ACTION_POINTER_DOWN:if(e.getPointerCount()==2){multitouch=true;dragged=true;lx=(e.getX(0)+e.getX(1))/2;ly=(e.getY(0)+e.getY(1))/2;span=Math.max(1,(float)Math.hypot(e.getX(0)-e.getX(1),e.getY(0)-e.getY(1)));}return true;
+        case MotionEvent.ACTION_MOVE:
+            if(e.getPointerCount()==2){float cx=(e.getX(0)+e.getX(1))/2,cy=(e.getY(0)+e.getY(1))/2,d=Math.max(1,(float)Math.hypot(e.getX(0)-e.getX(1),e.getY(0)-e.getY(1)));
+                campus.orbit.move(cx-lx,cy-ly,d/span);lx=cx;ly=cy;span=d;
+            }else if(!multitouch){float x=e.getX(),y=e.getY();if(Math.hypot(x-startX,y-startY)>dp(4))dragged=true;if(dragged)campus.orbit.orbit(x-lx,y-ly);lx=x;ly=y;}return true;
+        case MotionEvent.ACTION_UP:if(!dragged)campus.pick((int)e.getX(),(int)e.getY());return true;default:return true;
+        }
+    }
+    void schedule(){if(running&&campus!=null&&campus.swap!=null&&!scheduled){scheduled=true;Choreographer.getInstance().postFrameCallback(this);}}
+    void unschedule(){Choreographer.getInstance().removeFrameCallback(this);scheduled=false;}
+    @Override public void doFrame(long time){scheduled=false;if(running&&campus!=null){campus.frame(time);schedule();}}
+    @Override public void surfaceCreated(SurfaceHolder h){if(campus!=null){campus.attach(h.getSurface());schedule();}}
+    @Override public void surfaceChanged(SurfaceHolder h,int format,int w,int hgt){if(campus!=null)campus.resize(w,hgt);}
+    @Override public void surfaceDestroyed(SurfaceHolder h){unschedule();if(campus!=null)campus.detach();}
+    @Override public void onResume(){super.onResume();running=true;schedule();}
+    @Override public void onPause(){running=false;unschedule();super.onPause();}
+    @Override public void onDestroy(){unschedule();if(campus!=null){campus.close();campus=null;}super.onDestroy();}
 }
