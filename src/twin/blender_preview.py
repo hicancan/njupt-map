@@ -10,7 +10,6 @@ background at native resolution for src.twin.compare. No video pixels are used.
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -19,7 +18,7 @@ from mathutils import Vector
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.twin.pack import COARSE, read_section
+from src.twin.pack import COARSE, load_pack, read_packed_section
 from src.twin.camera_profile import excluded_material_ids, load as load_camera, target
 
 
@@ -72,9 +71,8 @@ def render(args):
         raise ValueError('calibrated camera requires native aspect ratio')
     if args.silhouette and tuple(size) != native_size:
         raise ValueError('silhouette metrics require native resolution')
-    manifest = json.loads((args.dir / 'manifest.json').read_bytes())
-    blob = (args.dir / manifest['pack']).read_bytes()
-    section = lambda r: read_section(blob[r['offset']:r['offset']+r['length']])
+    manifest, blob = load_pack(args.dir)
+    section = lambda descriptor: read_packed_section(blob, descriptor)
     eager = section(manifest['eager'])
     p_count = manifest['palette']['count']
     targets = ({manifest['buildings'].index(name) for name in target(observation)['buildings']}

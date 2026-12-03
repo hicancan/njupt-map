@@ -1,5 +1,7 @@
 import copy
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from shapely.geometry import Point, box, mapping
@@ -9,7 +11,7 @@ from src.map.place_levels import resolved_place_parents
 from src.map.storey_levels import derive_floors, floor_index
 from src.twin.building import storeys
 from src.twin.mesh import Part
-from src.twin.pack import NONE, Instance, Section, encode, mesh_from
+from src.twin.pack import NONE, Instance, Section, load_pack, mesh_from, write
 from src.twin.place_anchors import located_places
 from src.twin.room_link_audit import coverage
 
@@ -59,15 +61,15 @@ class StoreyEvidenceTests(unittest.TestCase):
     def test_emissive_room_links_include_nonpalette_and_check_building_identity(self):
         part=Part('demo');part.quad((0,0,0),(1,0,0),(1,0,1),(0,0,1),(0,0),(1,0),(1,1),(0,1))
         shared=mesh_from(part,0,palette=True); local=mesh_from(part,0)
-        eager=encode(Section([],[])); body=encode(Section([shared],[]))
         def run(bid):
             inst=[Instance(0,0,0,0,building=0,room=0),Instance(1,0,0,0,building=bid,room=1),
                   Instance(1,1,0,0,building=0,room=NONE)]
-            ch=encode(Section([local],inst))
-            mf=dict(eager=dict(offset=0,length=len(eager)),palette=dict(offset=len(eager),length=len(body),count=1),
-                    chunks=[dict(offset=len(eager)+len(body),length=len(ch))],
-                    buildings=['C/X','C/Y'],rooms=['C/R1','C/R2'],materials=[dict(emission='room')])
-            return coverage(mf,eager+body+ch,{'C/R1':'C/X/1','C/R2':'C/X/2'})
+            mf=dict(buildings=['C/X','C/Y'],rooms=['C/R1','C/R2'],materials=[dict(emission='room')])
+            with TemporaryDirectory() as directory:
+                path=Path(directory)
+                write(path,mf,Section([shared]),Section(),[('0_0',(0,0,128,128),[0,1],Section([local],inst))])
+                manifest,blob=load_pack(path)
+            return coverage(manifest,blob,{'C/R1':'C/X/1','C/R2':'C/X/2'})
         self.assertEqual(run(0)['rooms_with_lightable_glass'],2)
         self.assertEqual(run(0)['lightable_glass_instances_with_room'],2)
         with self.assertRaisesRegex(ValueError,'parent building'):run(1)

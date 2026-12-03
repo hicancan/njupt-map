@@ -151,14 +151,14 @@ build/twin/
 
 ```json
 {
-  "format": "njupt-twin/1",
+  "format": "njupt-twin/2",
   "crs": "EPSG:32650",
   "origin_easting_northing": [0, 0],
   "origin_lonlat": [118.93, 32.11],
   "pack": "twin.pack",
-  "eager": { "offset": 0, "length": 0 },
-  "palette": { "offset": 0, "length": 0, "count": 0 },
-  "chunks": [ { "id": "0_0", "bounds": [0, 0, 128, 128], "offset": 0, "length": 0, "buildings": [0] } ],
+  "eager": { "offset": 0, "length": 100, "raw_length": 320 },
+  "palette": { "offset": 100, "length": 50, "raw_length": 152, "count": 1 },
+  "chunks": [ { "id": "0_0", "bounds": [0, 0, 128, 128], "offset": 150, "length": 235, "raw_length": 788, "buildings": [0] } ],
   "buildings": ["仙林/教1"],
   "rooms": ["仙林/教3-601"],
   "materials": [ { "id": "tile-white", "base_color": "#E8E6E1", "roughness": 0.55, "metallic": 0, "pattern": {}, "emission": null } ]
@@ -172,11 +172,13 @@ build/twin/
 
 对普通立面的房间夜窗，从玻璃向内作中心和两侧三条短射线；先确定首个连续楼板，再在边缘配准容差内查同层房间。中心至少与一侧一致，遇到楼板断缝、竖向核心或跨房窗则留空。外观开间容许近似，按房间发光是模型关联，不是窗位实测。整窗不能唯一归属时，仅沿已有竖梃和教室门的两片独立玻璃分别核验；每片中心及两侧三条射线须一致，否则该片不亮。只改变块内玻璃的房间标记和分片，不新增洞口或改变着色器、首屏、调色板。
 
-客户端只发两类请求：先取 `manifest.json`，再对 `twin.pack` 发**单段** Range 请求：先取 `eager` 画第一帧，然后取 `palette` 和进入视野的块，每段一次。文件里三者依次排列：eager、palette、块。EdgeOne 对多段 Range 会回整包，所以永远不合并多段。
+每个段描述符的 `offset` 是在 `twin.pack` 中从零起算的压缩字节偏移，`length` 是压缩字节数，`raw_length` 是解压后完整 NJTS 节的精确字节数。每段的压缩长度为 2 字节至 32 MiB，解压长度为 32 字节至 32 MiB。段按 eager、palette、块的顺序连续存放，覆盖整包而无间隙。
+
+先取 `manifest.json`，再按 `Range: bytes=<offset>-<offset+length-1>` 从 `twin.pack` 取**单段**压缩数据：先取 `eager` 画第一帧，然后取 `palette` 和进入视野的块。Range 服务返回 `206 Partial Content` 和匹配的 `Content-Range`；`twin.pack` 禁止加 HTTP `Content-Encoding`，确保线上偏移与包一致。不可把多个区间拼成多段 Range；清单自身可独立使用 HTTP 压缩。
 
 ### twin.pack
 
-`eager`、`palette` 和每个块都是同一种“节”（section），小端序：
+`eager`、`palette` 和每个块各自是一个完整的 raw DEFLATE 流（32 KiB 窗口，无共享字典、无 zlib/gzip 封装）；编译器用固定的 zlib 级别 9 和默认策略。只生成这一种格式，不提供单独首屏文件或未压缩包。解码器必须读到流结尾，不得接受未读尾字节、拼接流或与 `raw_length` 不符的结果。解压后，各段采用相同的 NJTS 二进制布局，网格索引及调色板编号不变；所有字段为小端序：
 
 ```
 SectionHeader（32 字节）
@@ -202,6 +204,7 @@ Instance[instance_count]（32 字节）
   u16 building            buildings 下标，0xFFFF = 无
   u16 room                rooms 下标，0xFFFF = 无
   u16 flags               bit0 = 粗模
+  u32 reserved
 ```
 
 - **eager 段：** 第一帧画的全部东西，且只有这些：全校地面、全部楼的粗模体量（实例 `flags` bit0）。

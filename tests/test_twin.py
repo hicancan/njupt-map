@@ -1,11 +1,12 @@
 """Binary contract, spatial identity, ambient occlusion and build isolation."""
-import json
+import copy
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 
 import numpy as np
 from shapely.geometry import Polygon
@@ -13,7 +14,8 @@ from shapely.geometry import Polygon
 from src.twin.coarse import coarse_parts
 from src.twin.components import window
 from src.twin.mesh import Part, flat, walls
-from src.twin.pack import NONE, COARSE, PALETTE, Instance, Section, encode, mesh_from, read_section
+from src.twin.pack import (COARSE, MAX_SECTION_SIZE, NONE, PALETTE, Instance, Section, decode_section,
+                           encode, load_pack, mesh_from, read_packed_section, read_section, validate_pack, write)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +82,66 @@ class MeshTests(unittest.TestCase):
         np.testing.assert_equal(mesh_from(frame, 0, palette=True, receiver='window').ao, frame.ao)
 
 
+class WireTests(unittest.TestCase):
+    def test_one_complete_raw_stream_with_exact_decoded_length(self):
+        raw = encode(Section(instances=[Instance(0, 1., 2., 3.)]))
+        wire = zlib.compress(raw, level=9, wbits=-15)
+        self.assertEqual(decode_section(wire, len(raw)), raw)
+        for label, bad, size in (
+            ('short input', wire[:-1], len(raw)),
+            ('extra data', wire + b'\0', len(raw)),
+            ('concatenated streams', wire + wire, len(raw)),
+            ('zlib wrapper', zlib.compress(raw), len(raw)),
+            ('gzip wrapper', zlib.compress(raw, wbits=31), len(raw)),
+            ('decoded overrun', wire, len(raw) - 1),
+            ('decoded underrun', wire, len(raw) + 1),
+            ('excessive allocation', wire, MAX_SECTION_SIZE + 1),
+        ):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                decode_section(bad, size)
+
+    def test_valid_stream_is_not_enough_for_an_njts_section(self):
+        raw = encode(Section())
+        for bad in (b'\0' * len(raw), raw + b'\0', raw[:4] + b'\xff' * 4 + raw[8:]):
+            wire = zlib.compress(bad, wbits=-15)
+            with self.subTest(raw=bad), self.assertRaisesRegex(ValueError, 'NJTS'):
+                read_packed_section(wire, {'offset': 0, 'length': len(wire), 'raw_length': len(bad)})
+
+    def test_writer_ranges_and_layout_rejection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            manifest = {}
+            raw = encode(Section())
+            size = write(path, manifest, Section(), Section(), [('0_0', [0, 0, 128, 128], [], Section())])
+            loaded, wire = load_pack(path)
+            self.assertEqual({p.name for p in path.iterdir()}, {'manifest.json', 'twin.pack'})
+        self.assertEqual(loaded, manifest)
+        self.assertEqual(loaded['format'], 'njupt-twin/2')
+        self.assertEqual(len(wire), size)
+        for span in (loaded['eager'], loaded['palette'], *loaded['chunks']):
+            start = span['offset']
+            isolated = wire[start:start + span['length']]
+            self.assertEqual(len(raw), span['raw_length'])
+            self.assertEqual(zlib.decompress(isolated, wbits=-15), raw)
+        for name, edit in (
+            ('old manifest', lambda m: m.update(format='njupt-twin/1')),
+            ('uncanonical file', lambda m: m.update(pack='other.pack')),
+            ('missing decoded length', lambda m: m['eager'].pop('raw_length')),
+            ('zero-length span', lambda m: m['eager'].update(length=0)),
+            ('invalid offset type', lambda m: m['eager'].update(offset=False)),
+            ('wrong chunk table', lambda m: m.update(chunks={})),
+            ('gap', lambda m: m['palette'].update(offset=m['palette']['offset'] + 1)),
+            ('overlap', lambda m: m['palette'].update(offset=m['palette']['offset'] - 1)),
+        ):
+            bad = copy.deepcopy(loaded)
+            edit(bad)
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                validate_pack(bad, len(wire))
+        for wrong_size in (len(wire) - 1, len(wire) + 1):
+            with self.assertRaisesRegex(ValueError, 'size'):
+                validate_pack(loaded, wrong_size)
+
+
 class CampusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -87,8 +149,7 @@ class CampusTests(unittest.TestCase):
         cls.root = Path(cls.tmp.name)
         cls.out = cls.root / 'reference'
         cls.compile(ROOT, cls.out)
-        cls.manifest = json.loads((cls.out / 'manifest.json').read_bytes())
-        cls.blob = (cls.out / 'twin.pack').read_bytes()
+        cls.manifest, cls.blob = load_pack(cls.out)
 
     @classmethod
     def tearDownClass(cls):
@@ -121,7 +182,7 @@ class CampusTests(unittest.TestCase):
         count = m['palette']['count']
         for i, r in enumerate(ranges):
             self.assertEqual(r['offset'], offset)
-            meshes, vertices, idx, instances = read_section(self.blob[offset:offset + r['length']])
+            meshes, vertices, idx, instances = read_packed_section(self.blob, r)
             offset += r['length']
             self.assertEqual([bool(row[6] & PALETTE) for row in meshes], [i == 1] * len(meshes))
             for fv, nv, fi, ni, scale, mat, _ in meshes:
