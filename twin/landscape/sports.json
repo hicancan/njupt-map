@@ -1,0 +1,15 @@
+[
+  {"surface":"仙林/sports/010","type":"football","play_m":[105,68],"straight_m":83.5,"radius_m":36.5,"lanes":8,"lane_m":1.22,"apron_m":2.9,"mowing_bands":15,"basis":"bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+   "training_sectors_m":[[[59,26],[73.5,5.5],[59,2]],[[72.5,-7],[59,-26.5],[58.5,-1]]],
+   "practice_goals_m":[[26.5,-34.3],[-26,-34.3],[-25.5,35]],
+   "stands":[{"side":1,"front_m":51.4,"module_m":8,"bays":12,"rows":18,"tread_m":0.74,"rise_m":0.40,"canopy_bays":[1,2,3,4,5,6,7,8,9,10],"eave_m":10.9,"arch_m":3.7},{"side":-1,"front_m":52.7,"module_m":8,"bays":13,"rows":17,"tread_m":0.74,"rise_m":0.39}]},
+  {"surface":"仙林/sports/008","type":"football","play_m":[105,68],"straight_m":83.5,"radius_m":36.5,"lanes":8,"lane_m":1.22,"apron_m":1.5,"mowing_bands":13,"turf":"sport-turf-south","stripe":"sport-turf-south-band","basis":"bilibili-BV15M411d7go@577.5–581: 南区体育场题注，红跑道和明暗绿带可见；其余侧看台未有可定位证据。"},
+  {"surface":"仙林/sports/001","type":"basketball","material":"sport-track","padding_m":[4,2.7],"fence_m":3.8},
+  {"surface":"仙林/sports/002","type":"tennis","material":"sport-track","padding_m":[8,5.2],"fence_m":3.8},
+  {"surface":"仙林/sports/003","type":"basketball","material":"sport-track","padding_m":[4,2.7],"fence_m":3.8},
+  {"surface":"仙林/sports/004","type":"handball","material":"sport-track","padding_m":[2,0.4],"fence_m":3.0},
+  {"surface":"仙林/sports/005","type":"volleyball","material":"sport-apron","padding_m":[4,3],"fence_m":3.0},
+  {"surface":"仙林/sports/006","type":"tennis","material":"sport-track","padding_m":[8,5.2],"fence_m":3.8},
+  {"surface":"仙林/sports/007","type":"volleyball","material":"sport-apron","padding_m":[4,3],"fence_m":3.0,"play_along":[0,0.5]},
+  {"surface":"仙林/sports/009","type":"handball","material":"sport-track","padding_m":[2,0.4],"fence_m":3.0}
+]

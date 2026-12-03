@@ -24,6 +24,7 @@ from .materials import resolve_wall_tones
 from .planting import plant
 from .place_anchors import located_places
 from .site_furniture import layout as furniture_layout
+from .sports import layout as sport_layout, tiled_faces
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
 TWIN = ROOT / 'twin'
@@ -114,6 +115,9 @@ def main():
     site_path = landscape / 'site-furniture.json'
     landscape_parts, landscape_placements = furniture_layout(
         layers, local, rules, plaza_entries, forecourts, load_json(site_path) if site_path.exists() else [])
+    sport_file = landscape / 'sports.json'
+    sports = sport_layout(layers, local, rules, load_json(sport_file) if sport_file.exists() else [])
+    landscape_placements.extend(sports.items)
     inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
                            campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards,
                            front_beds=front_beds, woodlands=load_json(woodlands) if woodlands.exists() else [])
@@ -163,7 +167,7 @@ def main():
 
     eager = Section()
     palette_ids = {}                             # (key, slot index) -> global mesh id
-    for k_text in sorted(t for t, n in uses.items() if n >= 2):
+    for k_text in sorted(t for t, n in uses.items() if n >= 2 and keys[t][1].get('delivery') != 'local'):
         k = keys[k_text]
         for s, (material, part) in enumerate(parts_of(k)):
             palette_ids[(k_text, s)] = len(eager.meshes)
@@ -196,6 +200,12 @@ def main():
     def chunk_at(x, y):
         key = (math.floor(x / CHUNK_M), math.floor(y / CHUNK_M))
         return chunks.setdefault(key, {'section': Section(), 'buildings': set()})
+    for (i,j), parts in sorted(tiled_faces(sports.faces, CHUNK_M).items()):
+        cx,cy=(i+.5)*CHUNK_M,(j+.5)*CHUNK_M
+        section=chunk_at(cx,cy)['section']
+        for material,part in sorted(parts.items()):
+            section.instances.append(Instance(palette_count+len(section.meshes),cx,cy,0.))
+            section.meshes.append(mesh_from(part,material_ids[material],(cx,cy,0.)))
     for bid, b in built.items():
         cx, cy = centres[bid]
         ch = chunk_at(cx, cy); ch['buildings'].add(building_index[bid])
@@ -209,11 +219,15 @@ def main():
             cx, cy = centres[bid]
             ch = chunk_at(cx, cy); tag = building_index[bid]
         room = room_index.get(pl.room, NONE) if pl.room else NONE
+        local_meshes = ch.setdefault('mesh_refs', {})
         for s, (material, part) in enumerate(parts_of(k)):
             if (k[0], s) in palette_ids:
                 mesh = palette_ids[(k[0], s)]
+            elif (k[0], s) in local_meshes:
+                mesh = local_meshes[k[0], s]
             else:
                 mesh = palette_count + len(ch['section'].meshes)
+                local_meshes[k[0], s] = mesh
                 is_window = k[1]['generator'] in ('window', 'curtain_wall')
                 ch['section'].meshes.append(mesh_from(part, material_ids[material], receiver='window' if is_window else None))
             ch['section'].instances.append(Instance(mesh, pl.x, pl.y, pl.z, pl.yaw, tag, room))

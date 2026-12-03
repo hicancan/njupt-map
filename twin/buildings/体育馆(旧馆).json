@@ -1,0 +1,5 @@
+{
+  "id": "仙林/体育馆(旧馆)", "wall": "tile-white", "roof": {"material":"sport-roof-blue"},
+  "gym": {"kind":"hall-and-annex", "axis_deg":30, "main_fraction":0.655, "annex_height_ratio":0.74},
+  "basis":{"observations":["bilibili-BV1wh411z7pw@00:22","bilibili-BV1jD4y1z7Zu@36:30","bilibili-BV1jD4y1z7Zu@36:51"],"note":"馆体、侧翼和连接部随地图外轮廓。蓝色双坡屋顶嵌在深色边带内，东南长面为格窗，西端相对封闭；侧翼高度、窗格、屋脊起拱按历史影像比例估计，现状涂装未普查。"}
+}
