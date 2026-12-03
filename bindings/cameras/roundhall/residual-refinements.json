@@ -294,6 +294,648 @@
           }
         }
       }
+    },
+    {
+      "id": "entrance-floor-dry-margin-study",
+      "accepted": false,
+      "visual_sources": [
+        {
+          "id": "bilibili-BV15M411d7go",
+          "times_s": [
+            290.467,
+            295.967,
+            345.467,
+            350.967,
+            356.467
+          ]
+        },
+        {
+          "id": "bilibili-BV1pRj3zAEXG",
+          "times_s": [
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "trial": "Only widen the curved entry wall by at most 0.45 m within the solid plinth and upper floor envelope, keeping the outer water polygon, western seam, original height and plan center. The trial added 47.776 and removed 4.119 square metres.",
+      "reason": "A small silhouette gain does not disambiguate the west and north water-side contact; the second-frame edge error grows. Independent views show the relative step and stone support, not this widened precise arc. Do not publish the approximation as an authored floor footprint.",
+      "scores": {
+        "197.5": {
+          "before": {
+            "iou": 0.7393505504209895,
+            "boundary_mean_px": 19.068705596709627,
+            "roi_fn_fp_px": [
+              5731,
+              5
+            ]
+          },
+          "rejected": {
+            "iou": 0.7422859947687984,
+            "boundary_mean_px": 19.010403944963695,
+            "roi_fn_fp_px": [
+              5127,
+              27
+            ]
+          }
+        },
+        "198": {
+          "before": {
+            "iou": 0.7769813405118503,
+            "boundary_mean_px": 20.998465214034393,
+            "roi_fn_fp_px": [
+              3219,
+              326
+            ]
+          },
+          "rejected": {
+            "iou": 0.7803746304654711,
+            "boundary_mean_px": 21.147891089964133,
+            "roi_fn_fp_px": [
+              2759,
+              490
+            ]
+          }
+        },
+        "199": {
+          "before": {
+            "iou": 0.7225373556636441,
+            "boundary_mean_px": 18.61554371320368,
+            "roi_fn_fp_px": [
+              6950,
+              0
+            ]
+          },
+          "rejected": {
+            "iou": 0.7275420875420875,
+            "boundary_mean_px": 18.428470069508315,
+            "roi_fn_fp_px": [
+              6846,
+              0
+            ]
+          }
+        }
+      },
+      "locked_pose_contact_sensitivity": {
+        "197.5": {
+          "ground_trace_source_native_px": [
+            [
+              716,
+              669
+            ],
+            [
+              738,
+              679
+            ],
+            [
+              761,
+              686
+            ],
+            [
+              789,
+              693
+            ],
+            [
+              823,
+              698
+            ],
+            [
+              855,
+              700
+            ],
+            [
+              898,
+              702
+            ],
+            [
+              935,
+              696
+            ],
+            [
+              971,
+              692
+            ],
+            [
+              1007,
+              683
+            ],
+            [
+              1029,
+              673
+            ],
+            [
+              1055,
+              654
+            ]
+          ],
+          "ground_plane_sensitivity": [
+            {
+              "assumed_z_m": -0.5,
+              "points_wet": 7,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -4.84,
+                -3.696,
+                -2.718,
+                -1.634,
+                -0.26,
+                0.348,
+                2.21,
+                2.111,
+                3.066,
+                3.064,
+                2.371,
+                0.888
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                2.749,
+                1.701,
+                0.695,
+                -0.662,
+                -1.95,
+                -2.836,
+                -4.294,
+                -4.138,
+                -4.793,
+                -4.82,
+                -4.275,
+                -3.163
+              ]
+            },
+            {
+              "assumed_z_m": 0,
+              "points_wet": 8,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -3.746,
+                -2.63,
+                -1.417,
+                -0.206,
+                1.146,
+                1.746,
+                3.562,
+                3.462,
+                4.279,
+                4.233,
+                3.504,
+                1.721
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                1.793,
+                0.508,
+                -0.622,
+                -2.06,
+                -3.365,
+                -4.253,
+                -5.669,
+                -5.476,
+                -6.06,
+                -5.963,
+                -5.31,
+                -3.912
+              ]
+            },
+            {
+              "assumed_z_m": 0.82,
+              "points_wet": 10,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -1.962,
+                -0.462,
+                0.716,
+                2.145,
+                3.452,
+                4.065,
+                5.78,
+                5.683,
+                6.267,
+                6.222,
+                5.363,
+                3.092
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                0.02,
+                -1.569,
+                -2.839,
+                -4.363,
+                -5.703,
+                -6.579,
+                -7.926,
+                -7.677,
+                -8.156,
+                -7.912,
+                -7.113,
+                -5.335
+              ]
+            }
+          ]
+        },
+        "198": {
+          "ground_trace_source_native_px": [
+            [
+              682,
+              686
+            ],
+            [
+              702,
+              694
+            ],
+            [
+              727,
+              701
+            ],
+            [
+              763,
+              707
+            ],
+            [
+              805,
+              709
+            ],
+            [
+              845,
+              709
+            ],
+            [
+              888,
+              707
+            ],
+            [
+              924,
+              701
+            ],
+            [
+              959,
+              693
+            ],
+            [
+              983,
+              683
+            ],
+            [
+              1001,
+              673
+            ],
+            [
+              1017,
+              662
+            ]
+          ],
+          "ground_plane_sensitivity": [
+            {
+              "assumed_z_m": -0.5,
+              "points_wet": 5,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -6.545,
+                -5.398,
+                -4.705,
+                -3.569,
+                -2.681,
+                -1.88,
+                -0.223,
+                0.493,
+                1.324,
+                1.253,
+                0.94,
+                0.75
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                4.118,
+                3.476,
+                2.598,
+                1.461,
+                0.484,
+                -0.572,
+                -1.802,
+                -2.407,
+                -3.016,
+                -3.009,
+                -2.929,
+                -2.937
+              ]
+            },
+            {
+              "assumed_z_m": 0,
+              "points_wet": 6,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -5.426,
+                -4.363,
+                -3.505,
+                -2.389,
+                -1.432,
+                -0.703,
+                0.911,
+                1.474,
+                2.29,
+                2.125,
+                1.817,
+                1.313
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                3.269,
+                2.446,
+                1.45,
+                0.227,
+                -0.767,
+                -1.796,
+                -2.971,
+                -3.484,
+                -3.999,
+                -3.882,
+                -3.679,
+                -3.529
+              ]
+            },
+            {
+              "assumed_z_m": 0.82,
+              "points_wet": 8,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -3.675,
+                -2.667,
+                -1.537,
+                -0.453,
+                0.617,
+                1.325,
+                2.772,
+                3.293,
+                3.874,
+                3.686,
+                3.256,
+                2.635
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                1.723,
+                0.664,
+                -0.482,
+                -1.796,
+                -2.82,
+                -3.81,
+                -4.889,
+                -5.296,
+                -5.661,
+                -5.39,
+                -5.015,
+                -4.641
+              ]
+            }
+          ]
+        },
+        "199": {
+          "ground_trace_source_native_px": [
+            [
+              616,
+              725
+            ],
+            [
+              634,
+              735
+            ],
+            [
+              663,
+              740
+            ],
+            [
+              697,
+              745
+            ],
+            [
+              731,
+              745
+            ],
+            [
+              772,
+              742
+            ],
+            [
+              813,
+              735
+            ],
+            [
+              847,
+              727
+            ],
+            [
+              880,
+              717
+            ],
+            [
+              907,
+              706
+            ],
+            [
+              928,
+              692
+            ],
+            [
+              942,
+              676
+            ]
+          ],
+          "ground_plane_sensitivity": [
+            {
+              "assumed_z_m": -0.5,
+              "points_wet": 10,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -5.443,
+                -1.203,
+                0.851,
+                2.72,
+                4.118,
+                5.142,
+                5.882,
+                6.236,
+                6.181,
+                6.366,
+                5.597,
+                4.22
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                0.771,
+                -1.279,
+                -2.772,
+                -4.847,
+                -6.137,
+                -7.37,
+                -8.088,
+                -8.493,
+                -8.7,
+                -8.546,
+                -7.591,
+                -5.993
+              ]
+            },
+            {
+              "assumed_z_m": 0,
+              "points_wet": 11,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -3.827,
+                0.259,
+                2.169,
+                4.066,
+                5.483,
+                6.489,
+                7.199,
+                7.547,
+                7.432,
+                7.432,
+                6.677,
+                5.079
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                -0.289,
+                -2.489,
+                -4.083,
+                -6.21,
+                -7.506,
+                -8.724,
+                -9.412,
+                -9.776,
+                -9.936,
+                -9.72,
+                -8.691,
+                -6.968
+              ]
+            },
+            {
+              "assumed_z_m": 0.82,
+              "points_wet": 11,
+              "total_points": 12,
+              "water_offsets_positive_toward_water_m": [
+                -1.178,
+                2.556,
+                4.33,
+                6.339,
+                7.722,
+                8.697,
+                9.359,
+                9.696,
+                9.553,
+                9.215,
+                8.449,
+                6.646
+              ],
+              "entrance_offsets_positive_inside_current_lobby_m": [
+                -2.166,
+                -4.559,
+                -6.283,
+                -8.446,
+                -9.752,
+                -10.944,
+                -11.585,
+                -11.907,
+                -11.975,
+                -11.676,
+                -10.55,
+                -8.67
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "red-roof-fixed-rim-review",
+      "accepted": false,
+      "geometry_trial": "None; the source anchors on form 87 and the fixed pose cannot be moved to eliminate residuals.",
+      "visual_sources": [
+        {
+          "id": "bilibili-BV15M411d7go",
+          "times_s": [
+            345.467,
+            350.967,
+            356.467
+          ]
+        },
+        {
+          "id": "bilibili-BV1pRj3zAEXG",
+          "times_s": [
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "reason": "The same set-back red perimeter and open roof is visible, with no reliable evidence for another higher mass. The red-rim region cannot disambiguate camera extrapolation from architectural dimensions at the available scale. Distances here are diagnostic, not an extra masking criterion.",
+      "scores_unchanged": {
+        "197.5": {
+          "iou": 0.7393505504209895,
+          "boundary_mean_px": 19.068705596709627,
+          "roi_fn_fp_px": [
+            4653,
+            19
+          ]
+        },
+        "198": {
+          "iou": 0.7769813405118503,
+          "boundary_mean_px": 20.998465214034393,
+          "roi_fn_fp_px": [
+            3589,
+            173
+          ]
+        },
+        "199": {
+          "iou": 0.7225373556636441,
+          "boundary_mean_px": 18.61554371320368,
+          "roi_fn_fp_px": [
+            4338,
+            0
+          ]
+        }
+      },
+      "roof_heldout_corners_px": [
+        14.9,
+        19.83,
+        29.9
+      ],
+      "roof_diagnostic_over_raw_review_roi": {
+        "197.5": {
+          "red_roof_raw_roi_fn_px": 4653,
+          "red_roof_raw_roi_distances_to_predicted_boundary_px_percentiles50_90_95_100": [
+            9.0,
+            19.0,
+            21.0,
+            25.0
+          ],
+          "roof_fn_within_15_20_30_px_of_model": [
+            3668,
+            4347,
+            4653
+          ]
+        },
+        "198": {
+          "red_roof_raw_roi_fn_px": 3589,
+          "red_roof_raw_roi_distances_to_predicted_boundary_px_percentiles50_90_95_100": [
+            7.616,
+            14.142,
+            16.0,
+            19.0
+          ],
+          "roof_fn_within_15_20_30_px_of_model": [
+            3336,
+            3589,
+            3589
+          ]
+        },
+        "199": {
+          "red_roof_raw_roi_fn_px": 4338,
+          "red_roof_raw_roi_distances_to_predicted_boundary_px_percentiles50_90_95_100": [
+            10.198,
+            21.84,
+            23.77,
+            27.893
+          ],
+          "roof_fn_within_15_20_30_px_of_model": [
+            2945,
+            3670,
+            4338
+          ]
+        }
+      }
     }
   ]
 }
