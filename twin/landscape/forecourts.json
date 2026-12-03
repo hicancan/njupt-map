@@ -1,0 +1,96 @@
+[
+  {
+    "id": "仙林/图书馆/鼎新大道北段",
+    "rails": [
+      [
+        "仙林/way/0474",
+        "仙林/way/0475",
+        "仙林/way/0476",
+        "仙林/way/0477",
+        "仙林/way/0478",
+        "仙林/way/0479",
+        "仙林/way/0480",
+        "仙林/way/0481",
+        "仙林/way/0482",
+        "仙林/way/0483",
+        "仙林/way/0484",
+        "仙林/way/0485",
+        "仙林/way/0486",
+        "仙林/way/0487",
+        "仙林/way/0488",
+        "仙林/way/0489",
+        "仙林/way/0490",
+        "仙林/way/0491",
+        "仙林/way/0492"
+      ],
+      [
+        "仙林/way/0496",
+        "仙林/way/0497",
+        "仙林/way/0498",
+        "仙林/way/0499",
+        "仙林/way/0500",
+        "仙林/way/0501",
+        "仙林/way/0502",
+        "仙林/way/0503",
+        "仙林/way/0504",
+        "仙林/way/0505",
+        "仙林/way/0506",
+        "仙林/way/0507",
+        "仙林/way/0508",
+        "仙林/way/0509",
+        "仙林/way/0510",
+        "仙林/way/0511",
+        "仙林/way/0512",
+        "仙林/way/0513",
+        "仙林/way/0514",
+        "仙林/way/0515"
+      ]
+    ],
+    "paving_pitch_m": 4.8,
+    "seam_m": 0.18,
+    "planting": [
+      {
+        "greens": [
+          "仙林/greens/088",
+          "仙林/greens/089"
+        ],
+        "species": "camphor",
+        "size_factor": 0.56,
+        "coverage": 0.13,
+        "setback_m": 1.45
+      },
+      {
+        "greens": [
+          "仙林/greens/090",
+          "仙林/greens/092"
+        ],
+        "species": "ginkgo",
+        "size_factor": 0.86,
+        "coverage": 0.23,
+        "setback_m": 1.8
+      },
+      {
+        "greens": [
+          "仙林/greens/015",
+          "仙林/greens/016",
+          "仙林/greens/017"
+        ],
+        "max_distance_from_paving_m": 32,
+        "species": "camphor",
+        "size_factor": 0.9,
+        "coverage": 0.3,
+        "setback_m": 1.45
+      }
+    ],
+    "basis": {
+      "observations": [
+        "bilibili-BV1bN41177FV@160",
+        "bilibili-BV1pRj3zAEXG@36",
+        "bilibili-BV1S3411H7VX@187"
+      ],
+      "observed": "图书馆西入口的台阶通向一整块南北向铺地；草坪中部保持开放，主楼翼前和外围有低矮绿化、成组小乔木。",
+      "inferred": "铺地区界以地图两列步行路径的连续折线围合；铺装接缝、树种和密度按比例估计，未逐株调查。 靠南的一段保留原有南门轴线终点，两侧仅在地图绿地靠步行轴的32米窄带生成乔木；不改变整片草坪。"
+    },
+    "join_existing_promenade": true
+  }
+]

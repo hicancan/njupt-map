@@ -1,0 +1,149 @@
+{
+  "id": "仙林/图书馆",
+  "storeys": {
+    "levels_m": [
+      4.1,
+      4.1,
+      3.9,
+      3.9,
+      3.9
+    ]
+  },
+  "wall": "tile-white",
+  "facades": [
+    {
+      "where": {
+        "min_length_m": 5.5
+      },
+      "bay_m": 2.85,
+      "margin_m": 0.5,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 1.2,
+              "h_m": 3.0,
+              "sill_m": 0.57
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "roof": {
+    "material": "stone-dark-grey",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "height_m": 0.1,
+      "lip_m": 0.1,
+      "material": "tile-white"
+    }
+  },
+  "basis": {
+    "observations": [
+      "bilibili-BV1934y1g7zT@37",
+      "bilibili-BV1S3411H7VX@187",
+      "bilibili-BV1pRj3zAEXG@36",
+      "bilibili-BV1aj411m7PU@99",
+      "library-official-floor-02",
+      "library-official-floor-05",
+      "library-36-steps",
+      "bilibili-BV1bN41177FV@160"
+    ],
+    "observed": "现有地图分段与楼层平面给出双翼、入口及院洞；草坪正面与西南斜视可辨低前翼、窄竖窗、长百叶、中央深色玻璃幕墙和双侧高墙；台阶经馆方报道为36级，画面可见金属扶手、架空雨篷。屋面近景显示中央矩形天井、两侧深院及两翼成排设备。 2016年馆方报道和2022、2025年发布的影像可见踢面彩绘；踏面仍为灰石。字牌与玻璃分格是分开的构件。 斜视可见若干外突上悬小窗；高翼檐下有连续暗色百叶，两侧屋面有平整蓝灰色阵列及浅色设备组。",
+    "inferred": "台阶踢高、踏深、局部平台及幕墙窗格节距为按可见尺度估计；地图中的台阶和雨篷是体量分段，不是实心构件。上层天井的墙厚与内底高程、后立面窗格、设备排的个数从可见比例归纳，不是实测。 彩绘仅表示分布、主色与暖色带，不复制原画，也不据旧影像断言现况；题字用自绘笔画占位，不摹刻原书法。 外推窗的位置、开启量与屋面板数量为代表性布置，不判定蓝灰阵列的设备用途。"
+  },
+  "facade_chord_m": 1.1,
+  "bands": [
+    {
+      "c": "cornice",
+      "at": "top",
+      "material": "concrete-light",
+      "h_m": 0.35,
+      "depth_m": 0.42
+    }
+  ],
+  "terraced_atrium": {
+    "facing": "W",
+    "shells": [
+      "form/仙林/图书馆/46",
+      "form/仙林/图书馆/47",
+      "form/仙林/图书馆/48",
+      "form/仙林/图书馆/49",
+      "form/仙林/图书馆/50"
+    ],
+    "steps": "form/仙林/图书馆/44",
+    "canopy": "form/仙林/图书馆/45",
+    "atrium": "form/仙林/图书馆/59",
+    "crown": "form/仙林/图书馆/60",
+    "crown_cap": "form/仙林/图书馆/77",
+    "roof_rims": [
+      "form/仙林/图书馆/51",
+      "form/仙林/图书馆/52",
+      "form/仙林/图书馆/53",
+      "form/仙林/图书馆/54"
+    ],
+    "plant_units": [
+      "form/仙林/图书馆/55",
+      "form/仙林/图书馆/56",
+      "form/仙林/图书馆/57",
+      "form/仙林/图书馆/58"
+    ],
+    "risers": 36,
+    "tread_m": 0.39,
+    "rise_m": 0.145,
+    "landing_m": 2.1,
+    "glass_grid": [
+      14,
+      9
+    ],
+    "fin_count": 12,
+    "roof_well": {
+      "back_inset_m": 4.3,
+      "wall_width_m": 3.9,
+      "floor_down_m": 4.2,
+      "side_flange_m": 2.1
+    },
+    "riser_paint": "tread-painted-cyan",
+    "canopy_legend": "LIBRARY",
+    "crown_legend": "图书馆",
+    "door_width_m": 6.2,
+    "opening_lights": [
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        10,
+        7
+      ]
+    ],
+    "wing_louvre_depth_m": 1.24
+  }
+}

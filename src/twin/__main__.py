@@ -18,6 +18,7 @@ from . import building as grammar_mod
 from .coarse import coarse_parts
 from .components import GENERATORS
 from .courtyard import courtyard_surfaces
+from .forecourt import layout as forecourt_layout
 from .ground import lake_relief, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
@@ -56,12 +57,14 @@ def main():
     grammars = resolve_wall_tones(vocabulary['materials'], grammars)
     material_ids = {name: i for i, name in enumerate(sorted(vocabulary['materials']))}
 
-    masses = {}
+    masses, form_ids = {}, {}
     for f in forms:
         p = f['properties']
         g = local(shape(f['geometry']))
         for polygon in getattr(g, 'geoms', [g]):
-            masses.setdefault(p['building'], []).append((polygon, float(p['base']), float(p['top'])))
+            mass = (polygon, float(p['base']), float(p['top']))
+            masses.setdefault(p['building'], []).append(mass)
+            form_ids.setdefault(p['building'], {}).setdefault(p['id'], []).append(mass)
     records = {f['properties']['id']: f for f in layers['buildings']}
     entrances = {f['properties']['id']: local(shape(f['geometry'])) for f in layers['entrances']}
     rooms = [(f['properties']['id'], f['properties']['parent'], local(shape(f['geometry']))) for f in layers['rooms']]
@@ -80,7 +83,8 @@ def main():
     for bid, g in grammars.items():
         if bid not in masses:
             raise SystemExit(f'{bid} has no building_forms masses')
-        built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary)
+        built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary,
+                                       form_ids[bid])
 
     # 2. authored exceptions reserve their placements before inferred planting
     landscape = TWIN / 'landscape'
@@ -91,8 +95,11 @@ def main():
     planting = landscape / 'planting.json'
     courtyards = [(bid, local(shape(records[bid]['geometry'])), g['courtyard_planting'])
                   for bid, g in grammars.items() if 'courtyard_planting' in g]
+    forecourt_path = landscape / 'forecourts.json'
+    forecourts, front_beds = forecourt_layout(layers, local, load_json(forecourt_path) if forecourt_path.exists() else [], rules)
     inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
-                           campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards)
+                           campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards,
+                           front_beds=front_beds)
     tree_placements = []
     for pt, p in authored_trees + inferred_trees:
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
@@ -135,7 +142,7 @@ def main():
 
     # 4. eager: ground tiles and every building's coarse mass
     area = campus.buffer(250)
-    ground = surfaces(layers, local, rules, area) + list(courtyard_surfaces(courtyards, rules))
+    ground = surfaces(layers, local, rules, area) + list(courtyard_surfaces(courtyards, rules)) + forecourts
     for (i, j), by_material in sorted(tiles(ground, area.bounds, relief=lake_relief(layers, local, rules)).items()):
         corner = (i * 256., j * 256., 0.)
         for material, part in sorted(by_material.items()):
