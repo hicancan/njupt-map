@@ -1,0 +1,34 @@
+"""Checked metadata for additional cameras, independent of packed geometry or video."""
+from pathlib import Path
+import json
+import unittest
+
+import numpy as np
+from shapely.geometry import shape
+from src.map.authored import _local, load_layers
+from src.twin.__main__ import origin_of
+from src.twin.compare import _project
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CampusCamera(unittest.TestCase):
+    def test_north_field_ground_and_image_measurements(self):
+        camera = json.loads((ROOT/'bindings/cameras/campus/BV1934y1g7zT-201.json').read_bytes())
+        catalog = json.loads((ROOT/'observations/catalog.json').read_bytes())['sources']
+        self.assertEqual(camera['source']['sha256'], catalog[camera['source']['id']]['sha256'])
+        features = json.loads((ROOT/'map/layers/sports.geojson').read_bytes())['features']
+        pitch = next(s for s in features if s['properties']['id'] == camera['map_geometry'])
+        turf = _local(shape(pitch['geometry']), origin_of(load_layers(ROOT)))
+        self.assertEqual(len(camera['controls']), 4)
+        self.assertEqual(len(camera['holdouts']), 7)
+        for point in camera['controls']:
+            xy = turf.exterior.coords[point['vertex_index']]
+            np.testing.assert_allclose(point['world_m'], [*xy, 0.], rtol=0, atol=1e-5)
+        for group, key in [('controls', 'residual_px'), ('holdouts', 'holdout_rms_px')]:
+            points = camera[group]
+            uv, z = _project(camera, [p['world_m'] for p in points])
+            self.assertTrue((z > 0).all())
+            measured = np.linalg.norm(uv - [p['pixel_xy'] for p in points], axis=1)
+            np.testing.assert_allclose(measured, [p['error_px'] for p in points], atol=.002)
+            self.assertAlmostEqual(np.sqrt(np.mean(measured**2)), camera[key], delta=.002)
