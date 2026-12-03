@@ -170,3 +170,45 @@ fn local_and_utc_instant_match() {
     assert!(morning.abs_diff_eq(sun("2026-06-21T01:00:00Z").unwrap(), 1e-5));
     assert!(sun("2026-06-21T23:00:00").unwrap().z < 0.);
 }
+
+#[test]
+fn a_tagged_authored_crown_becomes_one_compact_instance() {
+    let (mut m, e, mut p, c) = fixture();
+    m["materials"][0]["pattern"]["kind"] = json!("foliage");
+    // Make the palette mesh genuinely volumetric in its authored vertex envelope.
+    p[56 + 4..56 + 6].copy_from_slice(&(-1i16).to_le_bytes());
+    p[56 + 16 + 4..56 + 16 + 6].copy_from_slice(&1i16.to_le_bytes());
+    // Remove building/room identity only from the shared foliage instance.
+    let mut c = c;
+    let last = c.len() - 32;
+    c[last + 22..last + 26].fill(255);
+    let mut s = Scene::new(&m.to_string(), &e).unwrap();
+    s.set_palette(&p).unwrap();
+    s.add(0, &c).unwrap();
+    let legacy = s.bake_section(Some(0)).budget();
+    let new = s.bake_view(Some(0), true);
+    assert_eq!(new.crowns.len(), 1);
+    assert_eq!(new.i.len(), 3);
+    assert_eq!(new.budget().crown_instance_bytes, 48);
+    assert_eq!(new.budget().legacy_total(), legacy.total());
+    assert!(new.budget().total() < legacy.total());
+}
+#[test]
+fn horizontal_water_is_discovered_and_mirror_fixes_the_waterline() {
+    use glam::Mat4;
+    let (mut m, mut e, _, _) = fixture();
+    m["materials"][0]["pattern"]["kind"] = json!("water");
+    let local_x = 56 + 16;
+    e[local_x..local_x + 2].copy_from_slice(&3i16.to_le_bytes());
+    let first = e.len() - 64;
+    for shift in [0, 32] {
+        e[first + shift + 8..first + shift + 12].copy_from_slice(&(-0.5f32).to_le_bytes());
+    }
+    let s = Scene::new(&m.to_string(), &e).unwrap();
+    let w = s.reflection_plane().unwrap();
+    assert_eq!(w.level, -0.5);
+    let mirror = w.view_projection(Mat4::IDENTITY);
+    let p = Vec3::new(3., 2., -0.5);
+    assert_eq!(mirror.transform_point3(p), p);
+    assert_eq!(mirror.transform_point3(p + Vec3::Z * 3.), p - Vec3::Z * 3.);
+}

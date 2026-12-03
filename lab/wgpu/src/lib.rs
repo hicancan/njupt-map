@@ -3,6 +3,7 @@ mod android;
 #[cfg(target_arch = "wasm32")]
 mod browser;
 pub mod gpu;
+pub mod look;
 pub mod scene;
 pub fn orbit(seconds: f32, w: u32, h: u32) -> scene::Camera {
     let a = seconds * std::f32::consts::TAU / 30.;

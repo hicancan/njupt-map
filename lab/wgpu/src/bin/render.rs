@@ -203,6 +203,7 @@ mod native {
                 "first_detail_visible_ms": first_detail_ms,
                 "first_detail_chunk": first_detail_id.map(|i| &scene.manifest.chunks[i].id),
                 "loaded_chunks": scene.loaded().count(),
+                "geometry_budget": r.geometry_budget(),
                 "renderer": "wgpu", "backend": r.adapter_name, "time": time,
                 "width": cam.width, "height": cam.height, "duration_ms": duration_ms,
                 "frame_count": n, "first_frame_ms": first, "first_frame_data_bytes": m.eager.length,
@@ -219,12 +220,23 @@ mod native {
             if visible(&mut scene, &cam, &mut file, &mut bytes, usize::MAX)? {
                 r.reload(&scene);
             }
-            r.draw(&target, &cam, sun, 0.);
+            let draws = r.draw(&target, &cam, sun, 0.);
+            if let Some(path) = value("--reflection-out") {
+                let mirror = r
+                    .mirror_buffer(&cam)
+                    .context("no planar water is visible in this camera")?;
+                save(&r, mirror, mirror.width(), mirror.height(), &path)?;
+            }
             let path = value("--out").context("give --out image.png, --view, or --bench")?;
             save(&r, &out, cam.width, cam.height, &path)?;
             println!(
                 "{}",
-                serde_json::json!({"adapter":r.adapter_name,"out":path,"scene_bytes":bytes,"triangles":r.triangles(),"first_eager_ms":first})
+                serde_json::json!({
+                    "adapter":r.adapter_name,"out":path,"scene_bytes":bytes,"triangles":r.triangles(),
+                    "first_eager_ms":first,"draw_calls":draws,"geometry_budget":r.geometry_budget(),
+                    "lake_plane_m":r.lake_plane().map(|p| p.level),
+                    "planar_pass":r.mirror_buffer(&cam).is_some(),
+                })
             );
         }
         Ok(())

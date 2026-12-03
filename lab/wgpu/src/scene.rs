@@ -1,4 +1,5 @@
 //! NJTS streaming scene. Nothing here knows about the map author's source layers.
+use crate::look::{Crown, CrownShape, GeometryBudget, WaterPlane};
 use anyhow::{anyhow, bail, ensure, Context, Result};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Quat, Vec3, Vec4};
@@ -142,6 +143,7 @@ struct Mesh {
     verts: Vec<Vertex>,
     idx: Vec<u32>,
     palette: bool,
+    crown: Option<CrownShape>,
 }
 struct Instance {
     pos: Vec3,
@@ -165,7 +167,7 @@ fn f(b: &[u8], i: usize) -> f32 {
     f32::from_bits(ui(b, i))
 }
 impl Section {
-    fn parse(b: &[u8], mats: usize) -> Result<Self> {
+    fn parse(b: &[u8], mats: &[Material]) -> Result<Self> {
         ensure!(b.len() >= 32 && &b[..4] == b"NJTS", "invalid NJTS header");
         let [m, n, v, k] = [4, 8, 12, 16].map(|i| ui(b, i) as usize);
         ensure!(
@@ -187,7 +189,7 @@ impl Section {
                     && d <= k
                     && e <= k - d
                     && e % 3 == 0
-                    && (material as usize) < mats
+                    && (material as usize) < mats.len()
                     && scale.is_finite(),
                 "bad NJTS mesh {j}"
             );
@@ -210,10 +212,17 @@ impl Section {
                 ensure!((val as usize) < c, "invalid index");
                 idx.push(val);
             }
+            let palette = us(b, h + 22) & 1 != 0;
+            let crown = if palette && mats[material as usize].pattern.kind == "foliage" {
+                CrownShape::read(&verts)
+            } else {
+                None
+            };
             meshes.push(Mesh {
                 verts,
                 idx,
-                palette: us(b, h + 22) & 1 != 0,
+                palette,
+                crown,
             });
         }
         let mut instances = Vec::with_capacity(n);
@@ -248,6 +257,9 @@ pub struct Scene {
 }
 #[derive(Default)]
 pub struct Geometry {
+    pub crowns: Vec<Crown>,
+    pub crown_bounds: Option<(Vec3, Vec3)>,
+    pub legacy_foliage_bytes: usize,
     pub bounds: Option<(Vec3, Vec3)>,
     pub v: Vec<Vertex>,
     pub i: Vec<u32>,
@@ -262,7 +274,7 @@ impl Scene {
                 && manifest.eager.length == b.len() as u64,
             "unsupported manifest or eager size"
         );
-        let eager = Section::parse(b, manifest.materials.len())?;
+        let eager = Section::parse(b, &manifest.materials)?;
         ensure!(
             manifest.eager.offset == 0
                 && manifest.palette.span.offset == manifest.eager.length
@@ -343,7 +355,7 @@ impl Scene {
             bytes.len() as u64 == self.manifest.palette.span.length,
             "palette size mismatch"
         );
-        let sec = Section::parse(bytes, self.manifest.materials.len())?;
+        let sec = Section::parse(bytes, &self.manifest.materials)?;
         ensure!(
             sec.instances.is_empty()
                 && sec.meshes.len() == self.manifest.palette.count
@@ -360,7 +372,7 @@ impl Scene {
         }
         let c = self.manifest.chunks.get(id).context("unknown chunk")?;
         ensure!(b.len() as u64 == c.span.length, "chunk byte count mismatch");
-        let sec = Section::parse(b, self.manifest.materials.len())?;
+        let sec = Section::parse(b, &self.manifest.materials)?;
         self.validate(&sec, false)?;
         self.hidden.extend(c.buildings.iter().copied());
         self.sections.insert(id, sec);
@@ -387,6 +399,45 @@ impl Scene {
     pub fn hidden_count(&self) -> usize {
         self.hidden.len()
     }
+    pub fn reflection_plane(&self) -> Option<WaterPlane> {
+        let mut groups = BTreeMap::<i32, (f32, Vec3, Vec3)>::new();
+        for inst in &self.eager.instances {
+            let m = &self.eager.meshes[inst.mesh - self.manifest.palette.count];
+            let Some(v) = m.verts.first() else { continue };
+            if self.manifest.materials[v.material as usize].pattern.kind != "water" {
+                continue;
+            }
+            let world = |v: &Vertex| inst.pos + inst.q * Vec3::from_array(v.position);
+            let pts: Vec<_> = m.verts.iter().map(world).collect();
+            let (lo, hi) = pts
+                .iter()
+                .fold((pts[0], pts[0]), |(a, b), &p| (a.min(p), b.max(p)));
+            if hi.z - lo.z > 0.01 {
+                continue;
+            }
+            let area = m
+                .idx
+                .chunks_exact(3)
+                .map(|t| {
+                    let (a, b, c) = (pts[t[0] as usize], pts[t[1] as usize], pts[t[2] as usize]);
+                    ((b - a).cross(c - a)).z.abs() * 0.5
+                })
+                .sum::<f32>();
+            let level = ((hi.z + lo.z) * 500.).round() as i32;
+            let g = groups.entry(level).or_insert((0., lo, hi));
+            g.0 += area;
+            g.1 = g.1.min(lo);
+            g.2 = g.2.max(hi);
+        }
+        let (level, (area, min, max)) = groups
+            .into_iter()
+            .max_by(|a, b| a.1 .0.total_cmp(&b.1 .0))?;
+        (area > 4.).then_some(WaterPlane {
+            level: level as f32 / 1000.,
+            min,
+            max,
+        })
+    }
     pub fn set_lights(&mut self, keys: &[usize]) -> Result<()> {
         ensure!(
             keys.iter()
@@ -398,19 +449,22 @@ impl Scene {
     }
     pub fn bake(&self) -> Geometry {
         let mut g = Geometry::default();
-        self.append(&self.eager, true, &mut g);
+        self.append(&self.eager, true, false, &mut g);
         for section in self.sections.values() {
-            self.append(section, false, &mut g);
+            self.append(section, false, false, &mut g);
         }
         g
     }
     pub fn bake_section(&self, id: Option<usize>) -> Geometry {
+        self.bake_view(id, false)
+    }
+    pub fn bake_view(&self, id: Option<usize>, crowns: bool) -> Geometry {
         let mut g = Geometry::default();
         let s = id.map_or(&self.eager, |i| &self.sections[&i]);
-        self.append(s, id.is_none(), &mut g);
+        self.append(s, id.is_none(), crowns, &mut g);
         g
     }
-    fn append(&self, s: &Section, eager: bool, g: &mut Geometry) {
+    fn append(&self, s: &Section, eager: bool, crowns: bool, g: &mut Geometry) {
         let p = self.manifest.palette.count;
         for inst in &s.instances {
             if eager && inst.coarse && self.hidden.contains(&inst.building) {
@@ -421,6 +475,21 @@ impl Scene {
             } else {
                 &s.meshes[inst.mesh - p]
             };
+            if crowns && !eager && inst.building == u16::MAX && inst.room == u16::MAX {
+                if let Some((crown, min, max)) = m
+                    .crown
+                    .and_then(|shape| shape.instance(inst.pos, inst.q, m.verts[0].material))
+                {
+                    g.crowns.push(crown);
+                    g.legacy_foliage_bytes += m.verts.len() * std::mem::size_of::<Vertex>()
+                        + m.idx.len() * std::mem::size_of::<u32>();
+                    g.crown_bounds = Some(
+                        g.crown_bounds
+                            .map_or((min, max), |(a, b)| (a.min(min), b.max(max))),
+                    );
+                    continue;
+                }
+            }
             let base = g.v.len() as u32;
             let ib = g.i.len();
             let mut mn = Vec3::splat(f32::MAX);
@@ -446,6 +515,16 @@ impl Scene {
     }
 }
 impl Geometry {
+    pub fn budget(&self) -> GeometryBudget {
+        GeometryBudget {
+            mesh_bytes: self.v.len() * std::mem::size_of::<Vertex>()
+                + self.i.len() * std::mem::size_of::<u32>(),
+            crown_instance_bytes: self.crowns.len() * std::mem::size_of::<Crown>(),
+            legacy_foliage_bytes: self.legacy_foliage_bytes,
+            crown_instances: self.crowns.len(),
+        }
+    }
+
     pub fn pick(&self, cam: &Camera, x: f32, y: f32) -> Option<u16> {
         self.hit(cam, x, y).map(|h| h.0)
     }

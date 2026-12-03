@@ -1,5 +1,8 @@
 //! The native, WebGPU, and WebGL 2 paths share the same draw graph and WGSL.
-use crate::scene::*;
+use crate::{
+    look::{Crown, GeometryBudget, WaterPlane, CROWN_CARDS},
+    scene::*,
+};
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Quat, Vec3};
@@ -10,6 +13,8 @@ const SHADOW_SIZE: u32 = 2048;
 const DEP: w::TextureFormat = w::TextureFormat::Depth24Plus;
 const ATTRS: [w::VertexAttribute; 6] =
     w::vertex_attr_array![0=>Float32x3,1=>Float32x3,2=>Float32x2,3=>Float32,4=>Uint32,5=>Float32];
+const CANOPY_ATTRS: [w::VertexAttribute; 5] =
+    w::vertex_attr_array![0=>Float32x4,1=>Float32x4,2=>Float32x2,3=>Uint32,4=>Float32];
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 struct Frame {
@@ -17,11 +22,14 @@ struct Frame {
     inv: [f32; 16],
     near: [f32; 16],
     far: [f32; 16],
+    reflected_vp: [f32; 16],
     eye: [f32; 4],
     sun: [f32; 4],
     screen: [f32; 4],
     view: [f32; 4],
     cascade: [f32; 4],
+    shadow_texel_m: [f32; 4],
+    water: [f32; 4],
 }
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -42,8 +50,10 @@ pub struct Renderer {
     room_lights: HashSet<u16>,
     frame: w::Buffer,
     lights: [w::Buffer; 2],
-    shade: w::RenderPipeline,
-    shadow: w::RenderPipeline,
+    shade: PassPipelines,
+    shadow: PassPipelines,
+    reflect: PassPipelines,
+    lake: Option<WaterPlane>,
     post: w::RenderPipeline,
     sh_group: [w::BindGroup; 2],
     surf_group: w::BindGroup,
@@ -54,6 +64,8 @@ pub struct Renderer {
     nd: w::TextureView,
     depth: w::TextureView,
     point: w::Sampler,
+    mirror: MirrorTargets,
+    mirror_sampler: w::Sampler,
     width: u32,
     height: u32,
 }
@@ -86,6 +98,40 @@ fn texture(
     })
     .create_view(&Default::default())
 }
+struct MirrorTargets {
+    color: w::Texture,
+    view: w::TextureView,
+    depth: w::TextureView,
+}
+impl MirrorTargets {
+    fn new(d: &w::Device, width: u32, height: u32) -> Self {
+        let (width, height) = (width.div_ceil(2), height.div_ceil(2));
+        let color = d.create_texture(&w::TextureDescriptor {
+            label: Some("planar radiance"),
+            size: w::Extent3d {
+                width,
+                height,
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: w::TextureDimension::D2,
+            format: RG,
+            usage: w::TextureUsages::RENDER_ATTACHMENT
+                | w::TextureUsages::TEXTURE_BINDING
+                | w::TextureUsages::COPY_SRC,
+            view_formats: &[],
+        });
+        let view = color.create_view(&Default::default());
+        let depth = texture(d, "mirror depth", width, height, DEP, false);
+        Self { color, view, depth }
+    }
+}
+struct PassPipelines {
+    mesh: w::RenderPipeline,
+    crown: w::RenderPipeline,
+}
+
 fn mesh_buffers(d: &w::Device, g: &Geometry) -> (w::Buffer, w::Buffer, u32) {
     let buf = |name, bytes: &[u8], usage| {
         d.create_buffer_init(&w::util::BufferInitDescriptor {
@@ -113,21 +159,41 @@ struct Batch {
     vertex: w::Buffer,
     index: w::Buffer,
     count: u32,
+    crown: Option<w::Buffer>,
 }
 impl Batch {
     fn new(device: &w::Device, geometry: Geometry) -> Self {
         let (vertex, index, count) = mesh_buffers(device, &geometry);
+        let crown = (!geometry.crowns.is_empty()).then(|| {
+            device.create_buffer_init(&w::util::BufferInitDescriptor {
+                label: Some("instanced canopies"),
+                contents: bytemuck::cast_slice(&geometry.crowns),
+                usage: w::BufferUsages::VERTEX,
+            })
+        });
         Self {
             geometry,
             vertex,
             index,
             count,
+            crown,
         }
     }
     fn visible(&self, matrix: Mat4) -> bool {
         self.geometry
             .bounds
             .is_some_and(|(a, b)| intersects(matrix, a, b))
+    }
+    fn crown_visible(&self, matrix: Mat4) -> bool {
+        self.geometry
+            .crown_bounds
+            .is_some_and(|(a, b)| intersects(matrix, a, b))
+    }
+    fn draw_crowns<'a>(&'a self, pass: &mut w::RenderPass<'a>) {
+        if let Some(b) = &self.crown {
+            pass.set_vertex_buffer(0, b.slice(..));
+            pass.draw(0..6 * CROWN_CARDS, 0..self.geometry.crowns.len() as u32);
+        }
     }
     fn draw<'a>(&'a self, p: &mut w::RenderPass<'a>) {
         p.set_vertex_buffer(0, self.vertex.slice(..));
@@ -173,19 +239,27 @@ fn layout(d: &w::Device, items: &[(w::ShaderStages, w::BindingType)]) -> w::Bind
             .collect::<Vec<_>>(),
     })
 }
+#[derive(Clone, Copy)]
+enum Input {
+    Mesh,
+    Crown,
+    Screen,
+}
+fn shader(d: &w::Device, name: &str, src: &'static str) -> w::ShaderModule {
+    d.create_shader_module(w::ShaderModuleDescriptor {
+        label: Some(name),
+        source: w::ShaderSource::Wgsl(src.into()),
+    })
+}
 fn draw_pipe(
     d: &w::Device,
     name: &str,
-    src: &str,
+    module: &w::ShaderModule,
     bind: &w::BindGroupLayout,
     formats: &[w::TextureFormat],
-    vb: bool,
-    depth: bool,
+    input: Input,
+    entries: (&str, Option<&str>),
 ) -> w::RenderPipeline {
-    let module = d.create_shader_module(w::ShaderModuleDescriptor {
-        label: Some(name),
-        source: w::ShaderSource::Wgsl(src.into()),
-    });
     let pipe_layout = d.create_pipeline_layout(&w::PipelineLayoutDescriptor {
         label: Some(name),
         bind_group_layouts: &[bind],
@@ -201,27 +275,38 @@ fn draw_pipe(
             })
         })
         .collect::<Vec<_>>();
-    let vertices = [w::VertexBufferLayout {
-        array_stride: std::mem::size_of::<Vertex>() as u64,
-        step_mode: w::VertexStepMode::Vertex,
-        attributes: if formats.is_empty() {
-            &ATTRS[..1]
-        } else {
-            &ATTRS
+    let vertices = [match input {
+        Input::Crown => w::VertexBufferLayout {
+            array_stride: std::mem::size_of::<Crown>() as u64,
+            step_mode: w::VertexStepMode::Instance,
+            attributes: &CANOPY_ATTRS,
+        },
+        _ => w::VertexBufferLayout {
+            array_stride: std::mem::size_of::<Vertex>() as u64,
+            step_mode: w::VertexStepMode::Vertex,
+            attributes: if formats.is_empty() {
+                &ATTRS[..1]
+            } else {
+                &ATTRS
+            },
         },
     }];
     d.create_render_pipeline(&w::RenderPipelineDescriptor {
         label: Some(name),
         layout: Some(&pipe_layout),
         vertex: w::VertexState {
-            module: &module,
-            entry_point: "vs",
+            module,
+            entry_point: entries.0,
             compilation_options: Default::default(),
-            buffers: if vb { &vertices } else { &[] },
+            buffers: if matches!(input, Input::Screen) {
+                &[]
+            } else {
+                &vertices
+            },
         },
-        fragment: (!formats.is_empty()).then_some(w::FragmentState {
-            module: &module,
-            entry_point: "fs",
+        fragment: entries.1.map(|entry_point| w::FragmentState {
+            module,
+            entry_point,
             compilation_options: Default::default(),
             targets: &targets,
         }),
@@ -229,7 +314,7 @@ fn draw_pipe(
             cull_mode: None,
             ..Default::default()
         },
-        depth_stencil: depth.then_some(w::DepthStencilState {
+        depth_stencil: (!matches!(input, Input::Screen)).then_some(w::DepthStencilState {
             format: DEP,
             depth_write_enabled: true,
             depth_compare: w::CompareFunction::LessEqual,
@@ -356,6 +441,11 @@ impl Renderer {
                     fr,
                     w::BindingType::Sampler(w::SamplerBindingType::Filtering),
                 ),
+                (fr, tex(w::TextureSampleType::Float { filterable: true })),
+                (
+                    fr,
+                    w::BindingType::Sampler(w::SamplerBindingType::Filtering),
+                ),
             ],
         );
         let sh_group = [0, 1].map(|i| group(&d, &sl, &[lights[i].as_entire_binding()]));
@@ -376,45 +466,121 @@ impl Renderer {
         let nd = texture(&d, "normal and depth", width, height, RG, true);
         let depth = texture(&d, "depth", width, height, DEP, false);
         let point = d.create_sampler(&Default::default());
+        let mirror = MirrorTargets::new(&d, width, height);
+        let mirror_sampler = d.create_sampler(&w::SamplerDescriptor {
+            mag_filter: w::FilterMode::Linear,
+            min_filter: w::FilterMode::Linear,
+            ..Default::default()
+        });
         let post_group = group(
             &d,
             &pl,
-            &[frame.as_entire_binding(), tv(&hdr), tv(&nd), sp(&point)],
+            &[
+                frame.as_entire_binding(),
+                tv(&hdr),
+                tv(&nd),
+                sp(&point),
+                tv(&mirror.view),
+                sp(&mirror_sampler),
+            ],
         );
-        let shade = draw_pipe(
+        let surface_module = shader(
             &d,
-            "materials",
+            "surface and reflected materials",
             concat!(
+                include_str!("frame.wgsl"),
                 include_str!("atmosphere.wgsl"),
+                include_str!("crown.wgsl"),
                 include_str!("surface.wgsl")
             ),
-            &sf,
-            &[RG, RG],
-            true,
-            true,
         );
-        let shadow = draw_pipe(
+        let shadow_module = shader(
             &d,
-            "shadow",
-            include_str!("shadow.wgsl"),
-            &sl,
-            &[],
-            true,
-            true,
+            "cascade material cutouts",
+            concat!(include_str!("crown.wgsl"), include_str!("shadow.wgsl")),
         );
+        let post_module = shader(
+            &d,
+            "tone and aerial perspective",
+            concat!(
+                include_str!("frame.wgsl"),
+                include_str!("atmosphere.wgsl"),
+                include_str!("post.wgsl")
+            ),
+        );
+        let shade = PassPipelines {
+            mesh: draw_pipe(
+                &d,
+                "materials",
+                &surface_module,
+                &sf,
+                &[RG, RG],
+                Input::Mesh,
+                ("vs", Some("fs")),
+            ),
+            crown: draw_pipe(
+                &d,
+                "canopy materials",
+                &surface_module,
+                &sf,
+                &[RG, RG],
+                Input::Crown,
+                ("vs_crown", Some("fs")),
+            ),
+        };
+        let shadow = PassPipelines {
+            mesh: draw_pipe(
+                &d,
+                "solid shadow",
+                &shadow_module,
+                &sl,
+                &[],
+                Input::Mesh,
+                ("vs", None),
+            ),
+            crown: draw_pipe(
+                &d,
+                "canopy shadow",
+                &shadow_module,
+                &sl,
+                &[],
+                Input::Crown,
+                ("vs_crown", Some("fs_crown")),
+            ),
+        };
+        let reflect = PassPipelines {
+            mesh: draw_pipe(
+                &d,
+                "mirror surfaces",
+                &surface_module,
+                &sf,
+                &[RG],
+                Input::Mesh,
+                ("vs_reflected", Some("fs_reflected")),
+            ),
+            crown: draw_pipe(
+                &d,
+                "mirror canopies",
+                &surface_module,
+                &sf,
+                &[RG],
+                Input::Crown,
+                ("vs_reflected_crown", Some("fs_reflected")),
+            ),
+        };
         let post = draw_pipe(
             &d,
             "resolve",
-            concat!(include_str!("atmosphere.wgsl"), include_str!("post.wgsl")),
+            &post_module,
             &pl,
             &[format],
-            false,
-            false,
+            Input::Screen,
+            ("vs", Some("fs")),
         );
         let eager = Batch::new(&d, scene.bake_section(None));
         let detail = scene
             .loaded()
-            .map(|id| (id, Batch::new(&d, scene.bake_section(Some(id)))))
+            .map(|id| (id, Batch::new(&d, scene.bake_view(Some(id), true))))
             .collect();
         Ok((
             Self {
@@ -430,6 +596,8 @@ impl Renderer {
                 lights,
                 shade,
                 shadow,
+                reflect,
+                lake: scene.reflection_plane(),
                 post,
                 sh_group,
                 surf_group,
@@ -440,6 +608,8 @@ impl Renderer {
                 nd,
                 depth,
                 point,
+                mirror,
+                mirror_sampler,
                 width,
                 height,
             },
@@ -459,14 +629,16 @@ impl Renderer {
         for id in s.loaded() {
             self.detail
                 .entry(id)
-                .or_insert_with(|| Batch::new(&self.device, s.bake_section(Some(id))));
+                .or_insert_with(|| Batch::new(&self.device, s.bake_view(Some(id), true)));
         }
     }
     fn batches(&self) -> impl Iterator<Item = &Batch> {
         std::iter::once(&self.eager).chain(self.detail.values())
     }
     pub fn triangles(&self) -> u64 {
-        self.batches().map(|b| b.count as u64 / 3).sum()
+        self.batches()
+            .map(|b| b.count as u64 / 3 + b.geometry.crowns.len() as u64 * 2 * CROWN_CARDS as u64)
+            .sum()
     }
     pub fn detail_in_view(&self, id: usize, cam: &Camera) -> bool {
         self.detail.get(&id).is_some_and(|b| b.visible(cam.vp()))
@@ -478,13 +650,51 @@ impl Renderer {
             .min_by(|a, b| a.1.total_cmp(&b.1))
             .map(|h| h.0)
     }
-    fn draw_batches<'a>(&'a self, p: &mut w::RenderPass<'a>, matrix: Mat4) -> u32 {
-        let mut draws = 0;
-        for b in self.batches().filter(|b| b.visible(matrix)) {
-            b.draw(p);
-            draws += 1;
+    pub fn geometry_budget(&self) -> GeometryBudget {
+        let mut sum = GeometryBudget::default();
+        for b in self.batches() {
+            sum.merge(b.geometry.budget());
         }
-        draws
+        sum
+    }
+    pub fn lake_plane(&self) -> Option<WaterPlane> {
+        self.lake
+    }
+    pub fn mirror_buffer(&self, cam: &Camera) -> Option<&w::Texture> {
+        self.visible_lake(cam, cam.vp()).map(|_| &self.mirror.color)
+    }
+    fn visible_lake(&self, cam: &Camera, vp: Mat4) -> Option<WaterPlane> {
+        self.lake
+            .filter(|p| cam.position[2] > p.level + 0.05 && intersects(vp, p.min, p.max))
+    }
+    fn draw_pass<'a>(
+        &'a self,
+        p: &mut w::RenderPass<'a>,
+        parts: &'a PassPipelines,
+        matrix: Mat4,
+        clip_z: f32,
+    ) -> u32 {
+        let mut count = 0;
+        p.set_pipeline(&parts.mesh);
+        for b in self.batches().filter(|b| {
+            b.count > 0
+                && b.visible(matrix)
+                && b.geometry.bounds.is_some_and(|(_, hi)| hi.z >= clip_z)
+        }) {
+            b.draw(p);
+            count += 1;
+        }
+        p.set_pipeline(&parts.crown);
+        for b in self.batches().filter(|b| {
+            b.crown_visible(matrix)
+                && b.geometry
+                    .crown_bounds
+                    .is_some_and(|(_, hi)| hi.z >= clip_z)
+        }) {
+            b.draw_crowns(p);
+            count += 1;
+        }
+        count
     }
     pub fn resize(&mut self, width: u32, height: u32) {
         if self.width == width && self.height == height {
@@ -496,6 +706,7 @@ impl Renderer {
         self.hdr = texture(d, "radiance", width, height, RG, true);
         self.nd = texture(d, "normal depth", width, height, RG, true);
         self.depth = texture(d, "depth", width, height, DEP, false);
+        self.mirror = MirrorTargets::new(d, width, height);
         self.post_group = group(
             d,
             &self.post_layout,
@@ -504,6 +715,8 @@ impl Renderer {
                 w::BindingResource::TextureView(&self.hdr),
                 w::BindingResource::TextureView(&self.nd),
                 w::BindingResource::Sampler(&self.point),
+                w::BindingResource::TextureView(&self.mirror.view),
+                w::BindingResource::Sampler(&self.mirror_sampler),
             ],
         );
     }
@@ -542,21 +755,29 @@ impl Renderer {
             ));
             // Depth runs upstream enough to retain e.g. a building just outside the framing.
             let light_offset = r + 200.0;
-            Mat4::orthographic_rh(-r, r, -r, r, 0.1, 2.0 * light_offset)
-                * Mat4::look_at_rh(snapped + light * light_offset, snapped, up)
+            (
+                Mat4::orthographic_rh(-r, r, -r, r, 0.1, 2.0 * light_offset)
+                    * Mat4::look_at_rh(snapped + light * light_offset, snapped, up),
+                texel,
+            )
         });
+        let lake = self.visible_lake(cam, vp);
+        let reflected_vp = lake.map_or(Mat4::IDENTITY, |p| p.view_projection(vp));
         self.queue.write_buffer(
             &self.frame,
             0,
             bytemuck::bytes_of(&Frame {
                 vp: vp.to_cols_array(),
                 inv: vp.inverse().to_cols_array(),
-                near: shadow[0].to_cols_array(),
-                far: shadow[1].to_cols_array(),
+                near: shadow[0].0.to_cols_array(),
+                far: shadow[1].0.to_cols_array(),
+                reflected_vp: reflected_vp.to_cols_array(),
                 eye: eye.extend(1.).to_array(),
                 sun: sun.extend(0.).to_array(),
                 view: dir.extend(0.).to_array(),
                 cascade: [split, overlap, 1.0 / SHADOW_SIZE as f32, far],
+                shadow_texel_m: [shadow[0].1, shadow[1].1, 0., 0.],
+                water: lake.map_or([0.; 4], |p| [p.level, 1., 0., 0.]),
                 screen: [
                     self.width as f32,
                     self.height as f32,
@@ -583,7 +804,7 @@ impl Renderer {
             self.queue.write_buffer(
                 &self.lights[j],
                 0,
-                bytemuck::cast_slice(&shadow[j].to_cols_array()),
+                bytemuck::cast_slice(&shadow[j].0.to_cols_array()),
             );
             let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
                 label: Some("cascade"),
@@ -592,9 +813,25 @@ impl Renderer {
                 timestamp_writes: None,
                 occlusion_query_set: None,
             });
-            p.set_pipeline(&self.shadow);
             p.set_bind_group(0, &self.sh_group[j], &[]);
-            draws += self.draw_batches(&mut p, shadow[j]);
+            if sun.z >= -0.008 {
+                draws += self.draw_pass(&mut p, &self.shadow, shadow[j].0, f32::NEG_INFINITY);
+            }
+        }
+        if let Some(p) = lake {
+            let mut pass = e.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("planar lake reflection"),
+                color_attachments: &[Some(w::RenderPassColorAttachment {
+                    view: &self.mirror.view,
+                    resolve_target: None,
+                    ops: op(w::Color::TRANSPARENT),
+                })],
+                depth_stencil_attachment: Some(depth(&self.mirror.depth)),
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            pass.set_bind_group(0, &self.surf_group, &[]);
+            draws += self.draw_pass(&mut pass, &self.reflect, reflected_vp, p.level + 0.019);
         }
         // WebGL 2 forbids drawBuffers([COLOR_ATTACHMENT1]) without a NONE slot 0.
         // Clear the second MRT as attachment 0, then load it in the geometry pass.
@@ -633,9 +870,8 @@ impl Renderer {
                 timestamp_writes: None,
                 occlusion_query_set: None,
             });
-            p.set_pipeline(&self.shade);
             p.set_bind_group(0, &self.surf_group, &[]);
-            draws += self.draw_batches(&mut p, vp);
+            draws += self.draw_pass(&mut p, &self.shade, vp, f32::NEG_INFINITY);
         }
         {
             let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
