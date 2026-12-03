@@ -170,6 +170,19 @@ Instance[instance_count]（32 字节）
 - **替换规则：** 一栋楼所在的块加载完，渲染器隐藏这栋楼的粗模实例。
 - **一个构件多种材质时**，拆成同一变换的几个实例，每个实例引用一块单材质网格。
 
+### 编译与预览
+
+在仓库根目录执行：
+
+```sh
+uv run python -m src.twin --out build/twin
+uv run python -m unittest discover -s tests -p test_twin.py -v
+blender -b -t 4 --python-exit-code 1 -P src/twin/blender_preview.py -- \
+  --dir build/twin --building 仙林/教3 --out build/twin/jiao3.png
+```
+
+Blender 直接读取编译包；加 `--eager-only` 可检查首屏粗模。
+
 ## 七、渲染器契约
 
 渲染器只读 `build/twin/`，输入是相机、时刻 t 和房间亮灯表（`rooms` 下标的集合），输出画面。对照实验期间每个渲染器原型都必须提供：
