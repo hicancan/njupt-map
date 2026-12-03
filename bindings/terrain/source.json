@@ -15,5 +15,11 @@
   "accessed": "2026-12-03",
   "local_absolute_origin_m": 33.5,
   "author_layer": "map/layers/terrain.geojson",
-  "raw": "Local observation only; it is not required by or included in the compiler product."
+  "raw": "Local observation only; it is not required by or included in the compiler product.",
+  "shore_revision": {
+    "working_water_egm2008_m": 16.5,
+    "bank_crest_egm2008_m": 17.0,
+    "bank_height_m": 0.5,
+    "basis": "Median of independently selected unroofed plaza raster cells, rounded to the authored increment before applying the existing bank reveal; not an image-tuned or surveyed water elevation."
+  }
 }

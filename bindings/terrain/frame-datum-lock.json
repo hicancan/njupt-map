@@ -1,0 +1,20 @@
+{
+  "reference_revision": "e86cf012969d8892d7a6df5fc405520a62ddaae6",
+  "method": "One published round-one vertical conversion per existing frozen camera. Within a view, flat, first terrain and corrected terrain use exactly the same physical camera. Translate flat Z coordinates by the same constant; do not recompute the reference-building grade from the corrected pack.",
+  "mark_sha256": "65923e8cc2537f3864a9e7f76604336debec635e7b5dc3136db2a1c2f0900786",
+  "cameras": {
+    "campus/BV1934y1g7zT-52": {
+      "camera_z_shift_m": -15.050274203215935,
+      "camera_sha256": "1fe72ec94f6ebf5dddb164c0f05c268b23164698f49c4bb792da887edc2bec69"
+    },
+    "BV1bN41177FV-31": {
+      "camera_z_shift_m": -15.52717265787711,
+      "camera_sha256": "3fba17cb820c5a9b1ad44f1e6c2b13ac67b51cf8b28c02d48016c255faf23eab"
+    },
+    "BV1S3411H7VX-198": {
+      "camera_z_shift_m": -17.315851887439308,
+      "camera_sha256": "8a7060c41b7488107f5d43601b758130fdffab835f74237c676c29b39de55795"
+    }
+  },
+  "first_terrain_sha256": "14884827a0182df2b1d5292b7f1a095aba6562df3c61c677fca02a5c506bed21"
+}
