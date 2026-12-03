@@ -48,8 +48,11 @@ def colonnade(out, feature, solids):
         colonnade_roof(out, feature, x0, x1, d, plan, z, th)
         return
     post=out.part('alu-grey')
+    rows = feature.get('support_cross_stations_m', (-d+.48, d-.48))
+    if not rows or len(set(rows)) != len(rows) or any(abs(y) >= d for y in rows):
+        raise ValueError(f'{out.id}: support rows must be distinct and under the slab')
     for x in feature['support_stations_m']:
-        for y in (-d+.48,d-.48):
+        for y in rows:
             cx,cy=world(x,y)
             base = feature.get('support_base_m',0)
             if 'rectangular_post_m' in feature:

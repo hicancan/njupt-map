@@ -1,0 +1,21 @@
+{
+  "native_size": [
+    1920,
+    1080
+  ],
+  "annotations_file": "roundhall-footage-masks.json",
+  "annotations_sha256": "5df7f9b3bfc7cebb8d769fcae8d7770f9b27f0d395cbc6614393a48df2c3fd69",
+  "exclude_materials": [
+    "concrete-light@south-gate",
+    "granite-grey@external-apron",
+    "paint-grey@external-apron",
+    "paint-grey@south-gate",
+    "paving-grey@external-apron",
+    "roof-membrane@external-apron",
+    "roof-membrane@south-gate",
+    "tile-warm-grey@external-apron",
+    "tile-warm-grey@south-gate",
+    "tile-white@external-apron",
+    "tile-white@south-gate"
+  ]
+}
