@@ -32,6 +32,7 @@ from .place_anchors import located_places
 from .site_furniture import layout as furniture_layout
 from .sports import layout as sport_layout, tiled_faces
 from .terrain import Terrain
+from . import ground_life, world_context
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
 TWIN = ROOT / 'twin'
@@ -56,6 +57,8 @@ def main():
     parser.add_argument('--out', type=Path, default=ROOT / 'build' / 'twin')
     parser.add_argument('--label-parts', action='store_true',
                         help='separate declared architectural subjects in an ID-pass pack; coordinates and surface parameters stay identical')
+    parser.add_argument('--world-report', type=Path,
+                        help='write exterior-context and illustrative-prop counts separately from the scene')
     args = parser.parse_args()
 
     layers = load_layers(ROOT)
@@ -71,6 +74,8 @@ def main():
     terrain.set_water([w for w, _ in water_surfaces])
     vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
+    world_templates = {**GENERATORS, **ground_life.GENERATORS, 'context-pane': world_context.pane}
+    vocabulary['components'].update({**world_context.PREFABS, **ground_life.PREFABS})
     grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}
 
     from .residence import resolve as resolve_residences
@@ -137,6 +142,10 @@ def main():
                 terrain.foundation(built[bid].part(material), grade_shell, base_z[bid])
 
     # 2. authored exceptions reserve their placements before inferred planting
+    world_path = landscape / 'world-context.json'
+    exterior = world_context.layout(layers, local, campus, area, rules,
+                                    load_json(world_path) if world_path.exists() else {}, CHUNK_M,
+                                    terrain=terrain if terrain.active else None)
     authored_trees = [(local(shape(f['geometry'])), f['properties'])
                       for f in load_json(landscape / 'trees.geojson')['features']]
     planting = landscape / 'planting.json'
@@ -152,8 +161,9 @@ def main():
         residence_beds = yards(layers, local, load_json(residence_yards))
     woodlands = landscape / 'woodlands.json'
     site_path = landscape / 'site-furniture.json'
+    furniture_specs = load_json(site_path) if site_path.exists() else []
     landscape_parts, landscape_placements = furniture_layout(
-        layers, local, rules, plaza_entries, forecourts, load_json(site_path) if site_path.exists() else [])
+        layers, local, rules, plaza_entries, forecourts, furniture_specs)
     sport_file = landscape / 'sports.json'
     sports = sport_layout(layers, local, rules, load_json(sport_file) if sport_file.exists() else [])
     landscape_placements.extend(sports.items)
@@ -167,6 +177,12 @@ def main():
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
         component = f"tree-{p['species']}" + ('-autumn' if p.get('autumn') else '')
         landscape_placements.append(grammar_mod.Placement(component, params, pt.x, pt.y, 0., p.get('yaw',0.)))
+
+    life_path = landscape / 'ground-life.json'
+    ground_props, flower_faces, life_report = ground_life.lay(
+        layers, local, campus, rules, load_json(life_path) if life_path.exists() else {},
+        furniture_specs, plaza_entries, forecourts, landscape_placements)
+    landscape_placements.extend(ground_props)
 
     if terrain.active:
         for pl in landscape_placements:
@@ -182,16 +198,16 @@ def main():
         return json.dumps([pl.component, params, slots], ensure_ascii=False, sort_keys=True), spec, params, slots
     uses = {}
     keys = {}
-    keyed = []                                   # (bid or None, placement, key)
+    keyed = []                                   # (bid or None, placement, key, chunk anchor)
     for bid, b in built.items():
         for pl in b.placements:
             k = key_of(pl, grammars[bid].get('wall', 'tile-white'))
             keys[k[0]] = k
-            uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((bid, pl, k))
-    for pl in landscape_placements:
+            uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((bid, pl, k, centres[bid]))
+    for pl, anchor in [*((p,(p.x,p.y)) for p in landscape_placements), *exterior.placements]:
         k = key_of(pl, 'tile-white')
         keys[k[0]] = k
-        uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((None, pl, k))
+        uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((None, pl, k, anchor))
 
     # Subobject annotation is orthogonal to appearance. Reserve only aliases
     # actually emitted, and only in a separately requested diagnostic pack.
@@ -208,7 +224,7 @@ def main():
     def parts_of(k):
         if k[0] not in generated:
             _, spec, params, slots = k
-            generated[k[0]] = [(slots[slot], part) for slot, part in GENERATORS[spec['generator']](params).items() if len(part)]
+            generated[k[0]] = [(slots[slot], part) for slot, part in world_templates[spec['generator']](params).items() if len(part)]
         return generated[k[0]]
 
     palette, eager = Section(), Section()
@@ -246,28 +262,33 @@ def main():
     def chunk_at(x, y):
         key = (math.floor(x / CHUNK_M), math.floor(y / CHUNK_M))
         return chunks.setdefault(key, {'section': Section(), 'buildings': set()})
-    for (i,j), parts in sorted(tiled_faces(sports.faces, CHUNK_M, terrain if terrain.active else None).items()):
-        cx,cy=(i+.5)*CHUNK_M,(j+.5)*CHUNK_M
-        section=chunk_at(cx,cy)['section']
-        for material,part in sorted(parts.items()):
-            section.instances.append(Instance(palette_count+len(section.meshes),cx,cy,0.))
-            section.meshes.append(mesh_from(part,material_ids[material],(cx,cy,0.)))
+    for groups in (tiled_faces(sports.faces + flower_faces, CHUNK_M,
+                                terrain if terrain.active else None), exterior.faces):
+        for (i,j), parts in sorted(groups.items()):
+            cx,cy=(i+.5)*CHUNK_M,(j+.5)*CHUNK_M
+            section=chunk_at(cx,cy)['section']
+            for material,part in sorted(parts.items()):
+                section.instances.append(Instance(palette_count+len(section.meshes),cx,cy,0.))
+                section.meshes.append(mesh_from(part,material_ids[material],(cx,cy,0.)))
+    for (x,y,z),parts in exterior.shells:
+        section=chunk_at(x,y)['section']
+        for part in parts:
+            section.instances.append(Instance(palette_count+len(section.meshes), x,y,z,
+                                              flags=world_context.CONTEXT_BUILDING))
+            section.meshes.append(mesh_from(part,material_ids[part.material],(x,y,z)))
     for bid, b in built.items():
         cx, cy = centres[bid]
         ch = chunk_at(cx, cy); ch['buildings'].add(building_index[bid])
         for material, part in sorted(b.unique.items()):
             ch['section'].instances.append(Instance(palette_count + len(ch['section'].meshes), cx, cy, base_z[bid], building=building_index[bid]))
             ch['section'].meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.), receiver='building'))
-    for bid, pl, k in keyed:
-        if bid is None:
-            ch = chunk_at(pl.x, pl.y); tag = NONE
-            z = pl.z
-        else:
-            cx, cy = centres[bid]
-            ch = chunk_at(cx, cy); tag = building_index[bid]
-            z = pl.z + base_z[bid]
+    for bid, pl, k, anchor in keyed:
+        ch = chunk_at(*anchor)
+        tag = NONE if bid is None else building_index[bid]
+        z = pl.z if bid is None else pl.z + base_z[bid]
         room = room_index.get(pl.room, NONE) if pl.room else NONE
         local_meshes = ch.setdefault('mesh_refs', {})
+        flags = world_context.CONTEXT_BUILDING if pl.component == 'context-pane' else 0
         for s, (material, part) in enumerate(parts_of(k)):
             if pl.pane_rooms and vocabulary['materials'][material].get('emission') == 'room':
                 # Only an already divided vertical opening can enter this branch.
@@ -290,7 +311,7 @@ def main():
                 local_meshes[k[0], s] = mesh
                 is_window = k[1]['generator'] in ('window', 'curtain_wall')
                 ch['section'].meshes.append(mesh_from(part, material_ids[material], receiver='window' if is_window else None))
-            ch['section'].instances.append(Instance(mesh, pl.x, pl.y, z, pl.yaw, tag, room))
+            ch['section'].instances.append(Instance(mesh, pl.x, pl.y, z, pl.yaw, tag, room, flags))
 
     manifest = {
         'crs': 'EPSG:32650',
@@ -304,6 +325,10 @@ def main():
     ordered = [(f'{i}_{j}', (i * CHUNK_M, j * CHUNK_M, (i + 1) * CHUNK_M, (j + 1) * CHUNK_M), sorted(c['buildings']), c['section'])
                for (i, j), c in sorted(chunks.items())]
     size = write(args.out, manifest, palette, eager, ordered)
+    if args.world_report:
+        args.world_report.parent.mkdir(parents=True, exist_ok=True)
+        args.world_report.write_text(json.dumps({'context': exterior.report, 'ground': life_report}, ensure_ascii=False, indent=2)+'\n',
+                                     encoding='utf-8')
     instances = sum(len(c[3].instances) for c in ordered)
     uncompressed = sum(r['raw_length'] for r in [manifest['eager'], manifest['palette'], *manifest['chunks']])
     print(f"twin: {len(built)} detailed buildings, {palette_count} palette meshes, {len(ordered)} chunks, "

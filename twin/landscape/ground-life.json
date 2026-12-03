@@ -1,0 +1,19 @@
+{
+  "seed": 20261203,
+  "flowers": [
+    {"green": "仙林/greens/020", "length_m": 11.0, "width_m": 1.45, "layout_count": 2},
+    {"green": "仙林/greens/022", "length_m": 8.0, "width_m": 1.3, "layout_count": 1}
+  ],
+  "lamps": [
+    {"way": "仙林/way/022", "step_m": 17, "side": 1},
+    {"way": "仙林/way/117", "step_m": 21, "side": -1},
+    {"way": "仙林/way/004", "until_m": 335, "step_m": 26, "side": 1}
+  ],
+  "people": [
+    {"way": "仙林/way/022", "stride_m": 10.0, "occupancy": 0.72},
+    {"way": "仙林/way/117", "stride_m": 13.0, "occupancy": 0.58},
+    {"way": "仙林/way/004", "until_m": 400, "stride_m": 15.0, "occupancy": 0.62}
+  ],
+  "parking_fraction": 0.62,
+  "more_library_cycles": 15
+}
