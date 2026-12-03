@@ -13,14 +13,14 @@ import sys
 import numpy as np
 from PIL import Image
 from shapely import contains_xy, union_all
-from shapely.geometry import Point, Polygon, shape
+from shapely.geometry import Point, Polygon, box, shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.map.authored import M_TO_WGS, WGS_TO_M, _local, load_layers
 
 TILE_SHA256 = 'a630f65dd4c957f56ce2c6d1263156bb625dbf71949cd8f58f272ed43eae465b'
-WATERS = ('仙林/waters/001', '仙林/waters/005', '仙林/waters/006', '仙林/waters/012')
+DSM_LAKES = ('仙林/waters/001', '仙林/waters/005', '仙林/waters/006', '仙林/waters/012')
 
 
 def raster(tiff, origin, bounds):
@@ -120,40 +120,67 @@ def derive(root, tiff):
             if hill.distance(Point(xg,yg)) <= 30:
                 setpt(xg,yg,'relief')
 
-    # The native 30 m bins of an edited water body generally repeat one level.
-    # Read only interior returns, never the bright shoreline or quay edge.
-    water_controls = []
-    for key in WATERS:
-        poly = waters[key]
-        samples = raw[contains_xy(poly.buffer(-16.), x,y)]
-        if len(samples) < 4:
-            raise ValueError(f'{key}: too few interior elevation returns')
-        h = round(float(np.quantile(samples,.25))*2)/2
+    # Special case: the native edited-water returns are historic. Estimate a
+    # working level from a dry plaza grade tied to the constructed retaining
+    # reveal. The plaza span excludes the end screened by the south portico.
+    plaza = Polygon(next(local(f).coords for f in layers['ways']
+                         if f['properties']['id'] == '仙林/way/004'))
+    west,south,east,north = plaza.bounds
+    open_plaza = plaza.intersection(box(west,south+85.,east,south+245.))
+    plaza_returns = raw[valid & contains_xy(open_plaza,x,y)]
+    if len(plaza_returns) < 4:
+        raise ValueError('too few non-building dry plaza samples for the crest tie')
+    plaza_crest = round(float(np.median(plaza_returns))*2)/2.
+    bank = .5
+    controls = []
+    for key,poly in sorted(waters.items()):
         p = poly.representative_point()
-        water_controls.append((key,p.x,p.y,h,len(samples),np.quantile(samples,[.10,.5,.9]).tolist()))
-        if key == WATERS[0]:
-            # A low, gently sloping bank within the native cell scale: avoid
-            # propagating void water returns, tree spikes or roofs to the rim.
-            ring = poly.exterior
-            for i in range(0,ceil(ring.length/70)):
-                p = ring.interpolate(i*70)
-                tx,ty = round(p.x,2),round(p.y,2)
-                z = estimate(tx,ty,xz[valid],raw[valid],0.)
-                setpt(tx,ty,'shore',max(h+.5,min(h+2.,z)))
+        if key == DSM_LAKES[0]:
+            h = plaza_crest-bank
+            basis = 'dry-plaza-grade-minus-bank'
+            n = len(plaza_returns)
+        elif key == '仙林/waters/003':
+            # Preserve the published ceremonial pool's separate, approximate
+            # 15.70 m model level to the existing half-metre author increment.
+            h = 15.5
+            basis = 'previous-pool-grade-inferred'
+            n = 0
+        elif key in DSM_LAKES:
+            # Read only interior returns of the other large edited lakes.
+            samples = raw[contains_xy(poly.buffer(-16.),x,y)]
+            if len(samples) < 4:
+                raise ValueError(f'{key}: too few interior elevation returns')
+            h = round(float(np.quantile(samples,.25))*2)/2.
+            basis = 'interior-dsm'
+            n = len(samples)
+        else:
+            # An unresolvable small mapped pond still has one explicit trial
+            # level. Anchor to the lower third of its surrounding grade.
+            r = max(getattr(poly,'geoms',[poly]),key=lambda g:g.area).exterior
+            heights = []
+            for at in np.linspace(0.,r.length,8,endpoint=False):
+                q = r.interpolate(at)
+                heights.append(estimate(q.x,q.y,xz[valid],raw[valid],0.))
+            h = round(float(np.quantile(heights,1/3))*2)/2.
+            basis = 'nearby-grade-inferred'
+            n = len(heights)
+        controls.append((key,p.x,p.y,h,bank if key==DSM_LAKES[0] else 0.,n,basis))
     setpt(0.,0.,'datum')
     out = []
-    def feature(fid,x,y,z,kind,**attrs):
+    def feature(fid,x,y,kind,**attrs):
         geometry = {'type':'Point','coordinates':[round(v,7) for v in M_TO_WGS(x+origin[0],y+origin[1])]}
         return {'type':'Feature','geometry':geometry,
-                'properties': {'id':fid,'height_m':z,'kind':kind,**attrs}}
+                'properties': {'id':fid,'kind':kind,**attrs}}
     for i,((xg,yg),(kind,h)) in enumerate(sorted(zones.items()),1):
-        out.append(feature(f'仙林/terrain/{i:03d}',xg,yg,h,kind))
-    for key,x,y,h,_,_ in water_controls:
-        out.append(feature(f'仙林/terrain/lake-{key.rsplit("/",1)[1]}',x,y,h,'water-level',water=key))
+        out.append(feature(f'仙林/terrain/{i:03d}',xg,yg,kind,height_m=h))
+    for key,x,y,h,bank_h,_,_ in controls:
+        out.append(feature(f'仙林/terrain/lake-{key.rsplit("/",1)[1]}',x,y,'water-level',
+                           water=key,water_level_m=h,bank_height_m=bank_h))
     return {'type':'FeatureCollection','name':'terrain','features':out}, {
         'origin':origin,'datum_egm2008_m':zones[(0.,0.)][1],
         'heights_egm2008_m':[min(z for _,z in zones.values()),max(z for _,z in zones.values())],
-        'water_controls':water_controls,'control_count':len(zones), 'accepted_dem_cells':int(valid.sum()),
+        'water_controls':controls,'plaza_crest_egm2008_m':plaza_crest,
+        'plaza_dsm_samples_m':plaza_returns.round(3).tolist(),'control_count':len(zones), 'accepted_dem_cells':int(valid.sum()),
     }
 
 

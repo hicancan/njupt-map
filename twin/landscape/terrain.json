@@ -1,0 +1,15 @@
+{
+  "aprons": [
+    {
+      "green": "仙林/greens/018",
+      "route": "仙林/way/007",
+      "connector": "仙林/way/029",
+      "building": "仙林/图书馆",
+      "edge_reach_m": 20.0,
+      "road_width_m": 6.0,
+      "walk_width_m": 4.0,
+      "verge_width_m": 2.0,
+      "blend_m": 24.0
+    }
+  ]
+}

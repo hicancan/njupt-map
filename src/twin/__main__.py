@@ -24,7 +24,7 @@ from .courtyard import courtyard_surfaces
 from .forecourt import layout as forecourt_layout
 from .gateways import layout as gateway_layout
 from .glazing import partition_glass
-from .ground import lake_relief, level_waters, surfaces, tiles
+from .ground import grade_ties, lake_relief, level_waters, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
 from .room_windows import WindowRooms
@@ -72,6 +72,9 @@ def main():
     terrain = Terrain.load(ROOT / 'map' / 'layers' / 'terrain.geojson', local)
     water_surfaces = level_waters(layers, local, rules, terrain, area) if terrain.active else []
     terrain.set_water([w for w, _ in water_surfaces])
+    if terrain.active:
+        grade_path = landscape / 'terrain.json'
+        grade_ties(terrain, water_surfaces, layers, local, load_json(grade_path) if grade_path.is_file() else {})
     vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
     world_templates = {**GENERATORS, **ground_life.GENERATORS, 'context-pane': world_context.pane}

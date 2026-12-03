@@ -7,8 +7,8 @@ import json
 import math
 
 import numpy as np
-from shapely import STRtree, constrained_delaunay_triangles, delaunay_triangles, get_coordinates, get_parts
-from shapely.geometry import LineString, MultiPoint, Point, shape
+from shapely import STRtree, constrained_delaunay_triangles, delaunay_triangles, get_coordinates, get_parts, union_all
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, shape
 from shapely.geometry.polygon import orient
 from shapely.ops import nearest_points
 
@@ -39,6 +39,24 @@ class Facet:
 class Water:
     polygon: object
     height_m: float
+    bank_height_m: float = 0.
+    visible: object = None
+
+    @property
+    def crest_m(self):
+        return self.height_m + self.bank_height_m
+
+
+@dataclass(frozen=True)
+class GradeTie:
+    core: object
+    height_m: float
+    blend_m: float
+
+    def field(self, x, y, fallback):
+        d = min(1.,self.core.distance(Point(x,y))/self.blend_m)
+        t = d*d*(3.-2.*d)
+        return self.height_m*(1.-t)+fallback*t
 
 
 class DrapedPart(Part):
@@ -50,7 +68,21 @@ class DrapedPart(Part):
     def arrays(self):
         positions, _, uv, ao = super().arrays()
         normals = np.asarray([self.terrain.normal(x,y) for x,y,_ in positions]).reshape(-1,3)
-        return positions,normals,uv,ao
+        if not len(positions):
+            return positions,normals,uv,ao
+        # Keep nearby terrain triangles together so the existing compression
+        # dictionary sees recurring small coordinates and adjacency. This is
+        # only ordering within one material, never a planar simplification.
+        centres = positions.reshape(-1,3,3).mean(axis=1)[:,:2]
+        x,y = np.floor(centres-centres.min(axis=0)).astype(np.uint32).T
+        def spread(v):
+            v = (v | (v<<8)) & 0x00FF00FF
+            v = (v | (v<<4)) & 0x0F0F0F0F
+            v = (v | (v<<2)) & 0x33333333
+            return (v | (v<<1)) & 0x55555555
+        order = np.argsort(spread(x) | (spread(y)<<1),kind='stable')
+        order = (order[:,None]*3+np.arange(3)).ravel()
+        return positions[order],normals[order],uv[order],ao[order]
 
 
 class Terrain:
@@ -59,9 +91,10 @@ class Terrain:
     ground() is the land-grade TIN. height() also resolves mapped, horizontal
     water surfaces. Use ground() for foundations and approaches on dry banks.
     """
-    def __init__(self, heights=None, origin_m=None, water_m=None):
+    def __init__(self, heights=None, origin_m=None, water_m=None, bank_m=None):
         self.origin_m = origin_m
         self.water_m = water_m or {}
+        self.bank_m = bank_m or {}
         self.waters = ()
         self._water_index = STRtree([])
         self.facets = []
@@ -72,21 +105,89 @@ class Terrain:
         self.domain = points.convex_hull
         if self.domain.geom_type != 'Polygon':
             raise ValueError('terrain controls must cover a two-dimensional area')
+        self._replace([self._face(tri, lambda x,y:heights[x,y])
+                       for tri in delaunay_triangles(points).geoms])
+        self._outline = self.domain.boundary
+
+    @staticmethod
+    def _face(triangle, height):
+        a,b,c = triangle.exterior.coords[:3]
+        za,zb,zc = (height(*p) for p in (a,b,c))
+        u = np.subtract(b,a); v = np.subtract(c,a)
+        sx,sy = np.linalg.solve(np.stack((u,v)),[zb-za,zc-za])
+        return Facet(triangle,(*a,za),sx,sy,(a,b,c))
+
+    def _replace(self, facets):
+        self.facets = facets
         normals = defaultdict(lambda: np.zeros(3))
-        for tri in delaunay_triangles(points).geoms:
-            a, b, c = tri.exterior.coords[:3]
-            za, zb, zc = (heights[p] for p in (a,b,c))
-            u = np.subtract(b,a); v = np.subtract(c,a)
-            sx, sy = np.linalg.solve(np.stack((u,v)), [zb-za, zc-za])
-            self.facets.append(Facet(tri, (*a, za), sx, sy, (a,b,c)))
-            normal = np.array([-sx,-sy,1.])
+        for f in facets:
+            normal = np.array([-f.east_slope,-f.north_slope,1.])
             normal /= np.linalg.norm(normal)
-            for p in (a,b,c):
+            for p in f.points:
                 normals[p] += normal
         self._normals = {p:n/np.linalg.norm(n) for p,n in normals.items()}
         self._normal_cache = {}
-        self._index = STRtree([f.polygon for f in self.facets])
-        self._outline = self.domain.boundary
+        self._index = STRtree([f.polygon for f in facets])
+        self._planes = None
+
+    def constrain(self, tie: GradeTie, protected=None):
+        """Cut the existing mesh at a datum strip and a finite easing collar.
+
+        Shade and sample this same result; never add a second surface on top
+        of the original grade. Geometry outside the blend stays byte-identical.
+        """
+        if not self.active:
+            return
+        core, width = tie.core, tie.blend_m
+        if core.is_empty or not core.is_valid or not math.isfinite(width) or width<=0:
+            raise ValueError('invalid grade tie')
+        if protected is not None and core.intersection(protected).area>_EPS:
+            raise ValueError('grade ties cannot assign two elevations to a core')
+        # Mesh the collar once, not again inside every old DSM face. Only the
+        # outer join has to carry old face intersections for a crack-free seam.
+        middle = core.buffer(width/2,quad_segs=1).simplify(1.,preserve_topology=True).union(core)
+        edge = core.buffer(width,quad_segs=1).simplify(1.3,preserve_topology=True).union(middle)
+        if protected is not None:
+            middle = middle.difference(protected)
+            edge = edge.difference(protected)
+        if not self.domain.covers(edge):
+            edge = edge.intersection(self.domain)
+            middle = middle.intersection(edge)
+            core = core.intersection(edge)
+
+        def node(coords):
+            return [q for a,b in zip(coords,coords[1:]) if a!=b
+                    for q in self.edge_points(LineString([a,b]))[:-1]]
+        outer = []
+        for p in get_parts(edge):
+            if p.geom_type=='Polygon' and p.area>=_EPS:
+                outer.append(Polygon(node(p.exterior.coords),[node(r.coords) for r in p.interiors]))
+        support = union_all(outer)
+        rim = edge.boundary
+        def height(x,y):
+            p = Point(x,y)
+            if core.covers(p) or core.boundary.distance(p)<1e-7:
+                return tie.height_m
+            base = self.ground(x,y)
+            if rim.distance(p)<1e-7:
+                return base  # outside is the untouched raw control plane
+            return tie.field(x,y,base)
+
+        def faces(geometry, z):
+            for piece in get_parts(geometry):
+                if piece.geom_type=='Polygon' and piece.area>=_EPS:
+                    for tri in constrained_delaunay_triangles(piece).geoms:
+                        if tri.area>=_EPS:
+                            yield self._face(tri,z)
+        changed = [f for f in self.facets if f.polygon.intersection(edge).area>=_EPS]
+        changed_ids = {id(f) for f in changed}
+        rebuilt = [f for f in self.facets if id(f) not in changed_ids]
+        for f in changed:
+            rebuilt.extend(faces(f.polygon.difference(edge),f.height))
+        partitions = (core, middle.difference(core), support.difference(middle))
+        for region in partitions:
+            rebuilt.extend(faces(region,height))
+        self._replace(rebuilt)
 
     @classmethod
     def load(cls, path, local):
@@ -95,20 +196,27 @@ class Terrain:
         content = json.loads(path.read_bytes())
         if content.get('type') != 'FeatureCollection':
             raise ValueError('terrain layer must be a FeatureCollection')
-        points, water, ids, datum = {}, {}, set(), None
+        points, water, banks, ids, datum = {}, {}, {}, set(), None
         for f in content['features']:
             q = f['properties']
-            k, key, z = q['kind'], q['id'], q['height_m']
+            k, key = q['kind'], q['id']
             xy = local(shape(f['geometry']))
-            if key in ids or not isinstance(xy, Point) or not math.isfinite(z):
+            if key in ids or not isinstance(xy, Point) or xy.is_empty:
                 raise ValueError(f'invalid terrain control {key}')
             ids.add(key)
             if k == 'water-level':
                 which = q['water']
-                if which in water:
-                    raise ValueError(f'duplicate water level {which}')
+                if which in water or 'height_m' in q:
+                    raise ValueError(f'{which}: exactly one authored water_level_m is allowed')
+                z, bank = q['water_level_m'], q['bank_height_m']
+                if not math.isfinite(z) or not math.isfinite(bank) or bank<0.:
+                    raise ValueError(f'invalid water or bank height for {which}')
                 water[which] = (xy,z)
+                banks[which] = bank
                 continue
+            z = q['height_m']
+            if not math.isfinite(z):
+                raise ValueError(f'invalid ground height {key}')
             key_xy = xy.coords[0]
             if k == 'datum':
                 if datum is not None or math.hypot(*key_xy) > .025:
@@ -123,7 +231,7 @@ class Terrain:
         if datum is None:
             raise ValueError('terrain has no vertical datum')
         return cls({xy:z-datum for xy,z in points.items()}, datum,
-                   {k:(p,z-datum) for k,(p,z) in water.items()})
+                   {k:(p,z-datum) for k,(p,z) in water.items()}, banks)
 
     @property
     def datum(self):
@@ -146,6 +254,13 @@ class Terrain:
         indices = self._index.query(p, predicate='intersects')
         if len(indices):
             return self.facets[min(indices)].height(x,y)
+        closest = self.facets[self._index.nearest(p)]
+        if closest.polygon.distance(p)<1e-6:
+            # GEOS can round two copies of a noded seam to opposite sides of
+            # a double. Do not mistake a microscopic crack for off-campus XY.
+            return closest.height(x,y)
+        if self.domain.covers(p):
+            raise ValueError('a point inside the authored terrain is not triangulated')
         # Context props outside the convex hull get the closest supported grade
         # instead of aggressively extrapolating across unsigned terrain.
         nearest = nearest_points(self._outline, p)[0]
@@ -204,16 +319,29 @@ class Terrain:
         return [edge.coords[0], *[edge.interpolate(t).coords[0] for t in inside],
                 edge.coords[-1]]
 
-    def drape(self, part, polygon, lift=0., facets=None):
-        """Constrain all triangles to the same grade planes, preserving holes."""
+    def drape(self, part, polygon, lift=0.):
+        """Clip to grade planes, dissolving redundant triangles on the same plane."""
         if not self.active:
             flat(part, polygon, lift)
             return
         if not self.domain.covers(polygon):
             raise ValueError('draped geometry outside the authored terrain extent')
-        for face in self.facets_on(polygon) if facets is None else facets:
-            block = polygon.intersection(face.polygon)
-            for piece in get_parts(block):
+        if self._planes is None:
+            groups = defaultdict(list)
+            for f in self.facets:
+                # These tolerances are many orders finer than pack quantization
+                # and remove only numerical differences in a common plane.
+                k = (round(f.east_slope,12),round(f.north_slope,12),round(f.height(0.,0.),9))
+                groups[k].append(f)
+            self._planes = []
+            for values in groups.values():
+                areas = ([values[0].polygon] if len(values)==1 else
+                         get_parts(union_all([f.polygon for f in values]).simplify(1e-7,preserve_topology=True)))
+                self._planes.extend((p,values[0]) for p in areas if p.geom_type=='Polygon')
+            self._plane_index = STRtree([p for p,_ in self._planes])
+        for i in sorted(self._plane_index.query(polygon,predicate='intersects')):
+            p,face = self._planes[i]
+            for piece in get_parts(polygon.intersection(p)):
                 if piece.geom_type != 'Polygon' or piece.area < _EPS:
                     continue
                 for t in constrained_delaunay_triangles(piece).geoms:
