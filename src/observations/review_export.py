@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import re
 from fractions import Fraction
 from pathlib import Path
@@ -217,18 +216,22 @@ def validate_data(catalog: dict, annotations: list[dict], topology: dict, campus
 
 
 def build_payload(catalog: dict, annotations: list[dict], topology: dict, campus: dict,
-                  root: Path, output: Path) -> tuple[dict, dict]:
+                  root: Path) -> tuple[dict, dict]:
     sources = catalog["sources"]
     by_source = {a["source_id"]: a for a in annotations}
     frame_sources = {sid: source for sid, source in sources.items() if source.get("kind") == "selected_video_frame"}
+    root = root.resolve()
+    observations = root / "observations"
 
     def local_url(relative: str | None):
         if not relative:
             return None
         path = (root / relative).resolve()
-        if not path.is_relative_to(root.resolve()):
-            raise ValueError(f"Source path leaves repository: {relative}")
-        return quote(os.path.relpath(path, output).replace("\\", "/"), safe="/")
+        if not path.is_relative_to(observations):
+            raise ValueError(f"Source path leaves observations: {relative}")
+        # The page is always root/build/review/index.html. Build its URL
+        # from that layout, not from a potentially aliased Windows path.
+        return quote("../../" + path.relative_to(root).as_posix(), safe="/")
 
     videos = []
     for sid, annotation in by_source.items():
@@ -304,13 +307,16 @@ $('#relations').innerHTML=['current_candidate','excluded_historical','excluded_o
 
 
 def export(root: Path = ROOT) -> dict:
+    root = root.resolve()
     catalog, annotations, topology, campus = inputs(root)
     errors = validate_data(catalog, annotations, topology, campus)
     if errors:
         raise ValueError("Formal review validation failed:\n" + "\n".join(errors))
     output = root / "build/review"
+    if output.resolve() != output:
+        raise ValueError("Review output must be inside root/build/review")
+    payload, coverage = build_payload(catalog, annotations, topology, campus, root)
     output.mkdir(parents=True, exist_ok=True)
-    payload, coverage = build_payload(catalog, annotations, topology, campus, root, output)
     data = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     (output / "index.html").write_text(PAGE.replace("__DATA__", data), encoding="utf-8")
     summary = payload["summary"]

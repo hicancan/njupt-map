@@ -99,11 +99,21 @@ class ReviewExportTests(unittest.TestCase):
             page = (root / "build/review/index.html").read_text(encoding="utf-8")
             self.assertNotIn("校园</script>", page)
             self.assertIn("\\u003c/script\\u003e", page)
-            self.assertIn("../../observations/videos/", page)
+            self.assertIn("../../observations/videos/%E6%A0%A1%E5%9B%AD.mp4", page)
             self.assertEqual(summary["videos"], 1)
             coverage = json.loads((root / "build/review/coverage.json").read_text(encoding="utf-8"))
             self.assertEqual(coverage["current_candidate_asset_count"], 1)
             self.assertNotIn("entrance", coverage["assets"])
+
+    def test_export_rejects_sources_outside_the_observations_tree(self):
+        catalog = copy.deepcopy(self.catalog)
+        catalog["sources"]["video"]["local_path"] = "observations/../map/campus.qgs"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(review, "inputs", return_value=(catalog, self.annotations, self.topology, self.campus)):
+                with self.assertRaisesRegex(ValueError, "leaves observations"):
+                    review.export(root)
+            self.assertFalse((root / "build/review/index.html").exists())
 
 
 if __name__ == "__main__":
