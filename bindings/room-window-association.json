@@ -1,0 +1,21 @@
+{
+  "schema": "modeled-room-aperture-evidence/1",
+  "basis": {
+    "primary": "authored same-floor plates, room boundaries and mapped cores in map/layers",
+    "secondary": "window spans, levels and outward bearings from twin building grammars",
+    "does_not_claim": "surveyed window-to-room coordinates, external institutional room IDs, grades or occupancy"
+  },
+  "method": {
+    "status": "deterministic modeled estimate",
+    "max_shell_to_drawn_plate_m": 2.7,
+    "max_plate_to_room_m": 1.24,
+    "minimum_room_depth_m": 0.23,
+    "checks": [
+      "Only glass-enabled facade apertures can receive a room tag",
+      "Use the first same-floor continuous plate segment",
+      "Require a unique central room and agreement from at least one lateral sample",
+      "Never skip an intersecting stair, lift, toilet or another room to find a target",
+      "Leave unsupported or straddling panes unlabeled; no synthetic window"
+    ]
+  }
+}

@@ -11,6 +11,7 @@ from shapely.ops import unary_union
 from .facade_runs import paths
 from .landmarks import colonnade
 from .mesh import Part, box, flat, rings, walls
+from .room_windows import aperture_width
 
 FACINGS = (('N', 0.), ('E', 90.), ('S', 180.), ('W', 270.))
 CAP_M = .6          # forms thinner than this are caps on the mass below, drawn by the grammar's bands
@@ -85,7 +86,7 @@ def seeded(text: str) -> float:
 
 
 def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: list, vocabulary: dict,
-          form_ids: dict | None = None, observation_parts: dict | None = None) -> Built:
+          form_ids: dict | None = None, observation_parts: dict | None = None, *, window_rooms=None) -> Built:
     """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
     if 'residence' in grammar:
         from .residence import build as build_residence
@@ -161,7 +162,7 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
                 for level, (z, _) in enumerate(floors, 1):
                     if base < z < height - 1 and floor_selector(b['floors'], level, levels):
                         band_around(out, polygon, z - spec['h_m'] / 2, z + spec['h_m'] / 2, spec['depth_m'], material)
-        facades(out, grammar, polygon, base, height, floors, levels, wall, rooms)
+        facades(out, grammar, polygon, base, height, floors, levels, wall, rooms, vocabulary, window_rooms)
         if height >= top - .01:
             roof_equipment(out, grammar, polygon, height)
         if out.observation_part:
@@ -234,7 +235,8 @@ def band_around(out: Built, polygon: Polygon, z0, z1, depth, material):
             flat(part, piece, z0, up=False)
 
 
-def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, rooms):
+def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, rooms,
+            vocabulary=None, window_rooms=None):
     rules = grammar.get('facades', [])
     regions = []
     academic = grammar.get('academic_detail', {})
@@ -281,7 +283,12 @@ def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, ro
                             if regions and panel_replaces_bay(regions,cx,cy,z+c.get('sill_m',0.),
                                                             params.get('w_m',0.),params.get('h_m',0.)):
                                 continue
-                            room = room_at(rooms, grammar['id'], level, cx - nx * 1.5, cy - ny * 1.5)
+                            room = None
+                            width = aperture_width(c['c'], params, vocabulary) if window_rooms is not None else None
+                            if width is not None:
+                                room = window_rooms.room(grammar['id'], level, cx, cy, nx, ny, width)
+                            elif window_rooms is None:
+                                room = room_at(rooms, grammar['id'], level, cx - nx * 1.5, cy - ny * 1.5)
                             out.placements.append(Placement(c['c'], params, cx, cy, z + c.get('sill_m', 0.), yaw, room))
                         break
             if 'piers' in rule:
