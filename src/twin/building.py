@@ -4,7 +4,9 @@ from dataclasses import dataclass, field
 import hashlib
 import math
 
-from shapely.geometry import Point, Polygon
+from shapely import affinity
+from shapely.geometry import Point, Polygon, box as footprint_box
+from shapely.ops import unary_union
 
 from .facade_runs import paths
 from .landmarks import colonnade
@@ -114,6 +116,8 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         if height >= top - .01:
             roof_equipment(out, grammar, polygon, height)
 
+    anchored_roof_equipment(out, grammar, solids, vocabulary)
+
     for feature in grammar.get('features', []):
         if feature.get('kind') == 'roof-screen':
             for g, _, t in solids:
@@ -176,6 +180,15 @@ def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, ro
                             continue
                         for c in bays.get(letter, []):
                             params = {k: v for k, v in c.items() if k not in ('c', 'sill_m')}
+                            if params.get('w_m') == 'bay':
+                                params['w_m'] = bay
+                            if params.get('h_m') == 'storey':
+                                params['h_m'] = h
+                            for dim in ('w_m', 'h_m'):
+                                v = params.get(dim)
+                                if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))
+                                                      or not math.isfinite(v) or v <= 0):
+                                    raise ValueError(f"{grammar['id']}: invalid facade {dim}={v!r}")
                             room = room_at(rooms, grammar['id'], level, cx - nx * 1.5, cy - ny * 1.5)
                             out.placements.append(Placement(c['c'], params, cx, cy, z + c.get('sill_m', 0.), yaw, room))
                         break
@@ -229,6 +242,8 @@ def roof_equipment(out: Built, grammar, polygon: Polygon, height):
     minx, miny, maxx, maxy = inset.bounds
     taken = []
     for k, item in enumerate(grammar.get('roof', {}).get('equipment', [])):
+        if 'offset_m' in item:
+            continue
         params = {k2: v for k2, v in item.items() if k2 not in ('c', 'count')}
         for i in range(int(item.get('count', 1))):
             for attempt in range(40):
@@ -239,3 +254,31 @@ def roof_equipment(out: Built, grammar, polygon: Polygon, height):
                     taken.append(p)
                     out.placements.append(Placement(item['c'], params, x, y, height, 0.))
                     break
+
+def anchored_roof_equipment(out, grammar, solids, vocabulary):
+    """Place a single measured assembly on the exposed roof that supports its entire footprint."""
+    items = [i for i in grammar.get('roof', {}).get('equipment', []) if 'offset_m' in i]
+    if not items:
+        return
+    centre = unary_union([g for g, _, _ in solids]).centroid
+    for item in items:
+        if item.get('count', 1) != 1:
+            raise ValueError(f"{out.id}: explicit roof placement takes one assembly")
+        dx, dy = item['offset_m']
+        x, y = centre.x + dx, centre.y + dy
+        yaw = math.radians(item.get('yaw_deg', 0.))
+        params = {k: v for k, v in item.items() if k not in ('c', 'count', 'offset_m', 'yaw_deg')}
+        spec = {**vocabulary['components'][item['c']]['defaults'], **params}
+        w, d = spec['w_m'], spec['d_m']
+        foot = footprint_box(-w/2, -d/2, w/2, d/2)
+        foot = affinity.translate(affinity.rotate(foot, yaw, origin=(0, 0), use_radians=True), x, y)
+        roofs = sorted(solids, key=lambda a: -a[2])
+        for polygon, _, height in roofs:
+            if not polygon.covers(foot):
+                continue
+            if any(other.intersection(foot).area > 1e-6 for other, _, t in roofs if t > height+.01):
+                continue
+            out.placements.append(Placement(item['c'], params, x, y, height, yaw))
+            break
+        else:
+            raise ValueError(f"{out.id}: {item['c']} footprint at {item['offset_m']} is outside an exposed roof")
