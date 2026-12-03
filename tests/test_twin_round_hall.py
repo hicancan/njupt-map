@@ -50,8 +50,9 @@ def test_portico_is_open_beneath_real_slabs_and_the_screen_has_a_recess():
     forms, _ = round_forms()
     assert forms['临湖敞廊板'][1:] == (12.65, 13.29)
     assert forms['高层敞廊板'][1:] == (20.34, 20.81)
-    point = Point(139., -718.)
+    point = Point(137., -718.)
     assert forms['临湖敞廊板'][0].contains(point)
+    assert not forms['临湖敞廊板'][0].covers(Point(140., -718.))
     assert not any(poly.contains(point) and base < 7 < top for poly, base, top in forms.values())
     terrace = forms['屋面检修台'][0].representative_point()
     assert forms['屋面检修台'][2] < forms['82'][2] - 1

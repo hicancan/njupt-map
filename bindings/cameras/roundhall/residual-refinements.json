@@ -35,7 +35,7 @@
           "note": "Independent oblique view confirms posts supporting the low plate above the pale waterside ledge; published date does not prove capture date."
         }
       ],
-      "measured_approximation": "Fit coherent equal spacing in a tight pre-existing bay range with fixed shaft section, soffit and deck. The five same-shot controls are uncertainties, not independent precision measurements. The individual time-holdout sensitivity was checked as a debugging step, not an independent benchmark. Dimensions are rounded to 0.05 m.",
+      "measured_approximation": "Fit coherent equal spacing in a tight pre-existing bay range with fixed shaft section, soffit and deck. The fixed same-shot calibration retains known reprojection uncertainty. The individual time-holdout sensitivity was checked as a debugging step, not an independent benchmark. Dimensions are rounded to 0.05 m.",
       "before_u_m": [
         47,
         52.7,
@@ -111,6 +111,185 @@
             "portico_column_roi_fn_fp_px": [
               4122,
               3920
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "high-connector-seat-study",
+      "accepted": false,
+      "reason": "Independent ground views show some high shafts ending at the bridge roof; not all projections of the two terminal uprights agree with the mapped high slab. Moving the entire damaged group worsened 198 and 199 s; retained previous geometry.",
+      "putative_support_base_m": 14.03,
+      "putative_cross_stations_m": [
+        -5.1,
+        5.1
+      ],
+      "scores": {
+        "197.5": {
+          "before": {
+            "iou": 0.7332575630954371,
+            "boundary_mean_px": 19.517470775704044,
+            "roi_fn_fp_px": [
+              1432,
+              4718
+            ]
+          },
+          "rejected": {
+            "iou": 0.737189292543021,
+            "boundary_mean_px": 17.83865449076614,
+            "roi_fn_fp_px": [
+              3030,
+              1583
+            ]
+          }
+        },
+        "198": {
+          "before": {
+            "iou": 0.7675229541919623,
+            "boundary_mean_px": 21.664656324657194,
+            "roi_fn_fp_px": [
+              1271,
+              3785
+            ]
+          },
+          "rejected": {
+            "iou": 0.7542107474315396,
+            "boundary_mean_px": 20.600007369334808,
+            "roi_fn_fp_px": [
+              3218,
+              1435
+            ]
+          }
+        },
+        "199": {
+          "before": {
+            "iou": 0.7152263155088767,
+            "boundary_mean_px": 19.00923638300172,
+            "roi_fn_fp_px": [
+              3347,
+              2542
+            ]
+          },
+          "rejected": {
+            "iou": 0.7098444196955891,
+            "boundary_mean_px": 18.826034143405757,
+            "roi_fn_fp_px": [
+              4736,
+              642
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "low-portico-exposed-eave",
+      "accepted": true,
+      "scope": "Only the exposed eastern edge of form/仙林/圆楼/临湖敞廊板 is shortened. Keep heading, width, adjoining edge, soffit, plate thickness, seats, post grid, and stone/shore. No revised footprint elsewhere.",
+      "exposed_u_end_m": {
+        "before": 64.4,
+        "after": 61.55
+      },
+      "anchored_local_frame": "Same western datum as low colonnade. No camera transform.",
+      "sources": [
+        {
+          "id": "bilibili-BV1S3411H7VX",
+          "times_s": [
+            197.5,
+            198,
+            199
+          ],
+          "independent_of_score": false,
+          "observed_outer_south_corner_native_px": [
+            [
+              550,
+              498
+            ],
+            [
+              491,
+              521
+            ],
+            [
+              413,
+              589
+            ]
+          ],
+          "note": "Three same-shot sightings of the outer corner; robust plan fit at elevations 13.29 and 14.20 has east position 138.6 m. The north outline is partly a wall intersection, so do not rotate the entire mapped slab or change its height from this fit."
+        },
+        {
+          "id": "bilibili-BV15M411d7go",
+          "times_s": [
+            290.467,
+            295.967,
+            345.467,
+            350.967,
+            356.467
+          ],
+          "note": "Low plate separates from the roof adjoining the drum and the side overhang remains visibly bounded by the outer shafts."
+        },
+        {
+          "id": "bilibili-BV1pRj3zAEXG",
+          "times_s": [
+            17,
+            18,
+            19
+          ],
+          "note": "Oblique view confirms the slab as a lightweight rectangular canopy, not the entire pale semicircular lower platform."
+        }
+      ],
+      "pack_sha256": "e4004f020c7b29add15cb274662614daedb58d770a9134caccf7744584b1f54a",
+      "scores": {
+        "197.5": {
+          "before": {
+            "iou": 0.7332575630954371,
+            "boundary_mean_px": 19.517470775704044,
+            "roi_fn_fp_px": [
+              1589,
+              3166
+            ]
+          },
+          "after": {
+            "iou": 0.7393505504209895,
+            "boundary_mean_px": 19.068705596709627,
+            "roi_fn_fp_px": [
+              1590,
+              2734
+            ]
+          }
+        },
+        "198": {
+          "before": {
+            "iou": 0.7675229541919623,
+            "boundary_mean_px": 21.664656324657194,
+            "roi_fn_fp_px": [
+              983,
+              3994
+            ]
+          },
+          "after": {
+            "iou": 0.7769813405118503,
+            "boundary_mean_px": 20.998465214034393,
+            "roi_fn_fp_px": [
+              983,
+              3825
+            ]
+          }
+        },
+        "199": {
+          "before": {
+            "iou": 0.7152263155088767,
+            "boundary_mean_px": 19.00923638300172,
+            "roi_fn_fp_px": [
+              1243,
+              3997
+            ]
+          },
+          "after": {
+            "iou": 0.7225373556636441,
+            "boundary_mean_px": 18.61554371320368,
+            "roi_fn_fp_px": [
+              1315,
+              2556
             ]
           }
         }
