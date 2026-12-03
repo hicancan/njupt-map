@@ -3,7 +3,9 @@
 blender -b -t 4 -P src/twin/blender_preview.py -- --dir build/twin --building 仙林/教3 --out /tmp/jiao3.png
 
 --eye and --aim are offsets in campus metres (east, north, up) from the chosen building centre;
---eager-only renders the first frame. No observations, source geometry, GPU or Blender addons are used.
+--eager-only renders the first frame. --camera reads calibrated ENU pose/intrinsics.
+--silhouette with --camera renders only the selected building(s) on transparent
+background at native resolution for src.twin.compare. No video pixels are used.
 """
 from __future__ import annotations
 
@@ -28,7 +30,9 @@ def read_args():
     p.add_argument('--eye', nargs=3, type=float, default=[135., -205., 112.])
     p.add_argument('--aim', nargs=3, type=float, default=[0., 0., 8.])
     p.add_argument('--radius', type=float, default=240.)
-    p.add_argument('--size', nargs=2, type=int, default=[960, 540])
+    p.add_argument('--size', nargs=2, type=int, metavar=('WIDTH', 'HEIGHT'))
+    p.add_argument('--camera', type=Path, help='registered ENU camera JSON')
+    p.add_argument('--silhouette', action='store_true', help='isolated building mask (requires --camera)')
     p.add_argument('--samples', type=int, default=32)
     p.add_argument('--eager-only', action='store_true')
     return p.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
@@ -55,12 +59,23 @@ def make_material(entry):
 
 
 def render(args):
+    observation = json.loads(args.camera.read_bytes()) if args.camera else None
+    if args.silhouette and not observation:
+        raise ValueError('--silhouette requires --camera')
+    native_size = (observation['width'], observation['height']) if observation else None
+    size = args.size or native_size or (960, 540)
+    if native_size and size[0] * native_size[1] != size[1] * native_size[0]:
+        raise ValueError('calibrated camera requires native aspect ratio')
+    if args.silhouette and tuple(size) != native_size:
+        raise ValueError('silhouette metrics require native resolution')
     manifest = json.loads((args.dir / 'manifest.json').read_bytes())
     blob = (args.dir / manifest['pack']).read_bytes()
     section = lambda r: read_section(blob[r['offset']:r['offset']+r['length']])
     eager = section(manifest['eager'])
     p_count = sum(bool(r[6] & PALETTE) for r in eager[0])
-    bid = manifest['buildings'].index(args.building)
+    targets = ({manifest['buildings'].index(name) for name in observation['silhouette']['buildings']}
+               if args.silhouette else None)
+    bid = min(targets) if targets else manifest['buildings'].index(args.building)
     here = next(r for r in eager[3] if r[8] == bid and r[10] & COARSE)
     origin = np.array(here[:2])
     chunks = [] if args.eager_only else manifest['chunks']
@@ -81,13 +96,15 @@ def render(args):
     for si, data in enumerate(sections):
         for row in data[3]:
             x, y, z, qx, qy, qz, qw, ref, building, _, flags, _ = row
+            if targets is not None and building not in targets:
+                continue
             if si == 0 and flags & COARSE and building in detailed:
                 continue
             key = (si, ref - p_count) if si and ref >= p_count else (0, ref)
             if key not in bounds:
                 coords = buffers(*key)[0]
                 bounds[key] = float(np.linalg.norm(coords[:, :2], axis=1).max())
-            if np.linalg.norm(np.array([x, y]) - origin) > args.radius + bounds[key]:
+            if targets is None and np.linalg.norm(np.array([x, y]) - origin) > args.radius + bounds[key]:
                 continue
             if key not in meshes:
                 positions, visibility, faces, mat = buffers(*key)
@@ -119,13 +136,28 @@ def render(args):
     camera = bpy.context.object
     camera.rotation_euler = (Vector(args.aim)-camera.location).to_track_quat('-Z', 'Y').to_euler()
     camera.data.lens = 37.
+    if observation:
+        east, north, height = observation['position']
+        camera.location = (east-origin[0], north-origin[1], height)
+        x, y, z, w = observation['quaternion']
+        camera.rotation_mode = 'QUATERNION'
+        camera.rotation_quaternion = (w, x, y, z)
+        camera.data.sensor_fit = 'VERTICAL'
+        camera.data.lens = camera.data.sensor_height / (2*np.tan(np.radians(observation['fov_v_deg'])/2))
+    if args.silhouette:
+        scene.render.film_transparent = True
+        scene.render.image_settings.color_mode = 'RGBA'
+        # Geometry alpha yields a simple semantic ID pass independent of albedo,
+        # shadows and environmental lighting.
+        scene.render.filter_size = .01
+
     camera.data.clip_end = max(2000., args.radius * 3.)
     scene.camera = camera
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
     scene.cycles.samples = args.samples
     scene.cycles.use_denoising = False
-    scene.render.resolution_x, scene.render.resolution_y = args.size
+    scene.render.resolution_x, scene.render.resolution_y = size
     scene.render.resolution_percentage = 100
     args.out.parent.mkdir(parents=True, exist_ok=True)
     scene.render.filepath = str(args.out.resolve())
