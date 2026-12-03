@@ -156,7 +156,7 @@ def cycles(profile, entry, layers, local, ground_rules, plaza):
     return ([] if lines.is_empty else [('paint-grey',lines,.158)]),objects
 
 
-def bays(profile, layers, local, ground_rules):
+def parking_layout(profile, layers, local, ground_rules):
     """Short marked bays off a mapped service road; keep access and greens clear."""
     centre, = selected(layers['places'],[profile['anchor']],local)
     drive, = selected(layers['ways'],[profile['along']],local)
@@ -181,7 +181,7 @@ def bays(profile, layers, local, ground_rules):
         elif rule := ground_rules['ways'].get(props['kind']):
             keep.append(g.buffer(rule['width_m']/2+.25,cap_style=2))
     keep = union_all(keep)
-    pads, lines = [], []
+    pads, lines, slots = [], [], []
     for group in groups:
         for i in range(group['bays']):
             u = group['start_m']+i*pitch
@@ -189,13 +189,18 @@ def bays(profile, layers, local, ground_rules):
             if bay.intersection(keep).area > 1.e-6:
                 continue
             pads.append(bay)
+            slots.append((bay.centroid, theta+math.pi/2, bay))
             for x in (u,u+pitch):
                 lines.append(transform(rect(x-.052,v+.15,x+.052,v+depth-.055)))
             lines.append(transform(rect(u,v+depth-.12,u+pitch,v+depth-.022)))
     if not pads:
         raise ValueError('parking layout has no unconstrained bays')
     pavement = union_all(pads)
-    return [('asphalt',pavement,.142),('tile-white',union_all(lines).intersection(pavement),.156)]
+    return [('asphalt',pavement,.142),('tile-white',union_all(lines).intersection(pavement),.156)], slots
+
+
+def bays(profile, layers, local, ground_rules):
+    return parking_layout(profile, layers, local, ground_rules)[0]
 
 
 def layout(layers, local, ground_rules, plaza_entries, plaza_parts, entries):

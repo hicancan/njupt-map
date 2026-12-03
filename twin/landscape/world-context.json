@@ -1,0 +1,19 @@
+{
+  "window_distance_to_campus_m": 220,
+  "window_distance_to_lake_m": 430,
+  "road_margin_m": 65,
+  "road_classes": ["secondary", "tertiary", "residential", "unclassified", "service", "living_street"],
+  "bridge": {
+    "way": "仙林/way/1405",
+    "approach_check_way": "仙林/way/116",
+    "water": "仙林/waters/001",
+    "extension_m": 4.0,
+    "carriage_m": 5.0,
+    "deck_m": 6.4,
+    "arch_rise_m": 0.72,
+    "deck_thickness_m": 0.32,
+    "rail_h_m": 1.08,
+    "post_spacing_m": 3.2,
+    "pier_fractions": [0.33, 0.66]
+  }
+}
