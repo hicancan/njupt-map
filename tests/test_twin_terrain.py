@@ -10,8 +10,8 @@ from shapely.geometry import LineString, Polygon, box, shape
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
 from src.twin.ground import mapped_terrain, tiles
-from src.twin.mesh import Part
-from src.twin.terrain import GradeTie, Terrain, Water
+from twinview_compile.mesh import Part
+from twinview_compile.terrain import GradeTie, Terrain, Water
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -117,13 +117,14 @@ class TerrainTests(unittest.TestCase):
         layers = load_layers(ROOT)
         origin = origin_of(layers)
         local = lambda g:_local(g,origin)
-        model = Terrain.load(path, local)
+        datum_info = json.loads((ROOT/'twin/landscape/vertical-datum.json').read_bytes())
+        model = Terrain.load(path, local, datum_info=datum_info)
         self.assertAlmostEqual(model.ground(0.,0.),0.,places=8)
         self.assertEqual(model.datum['crs'],'EPSG:3855')
         self.assertEqual(model.datum['origin_m'],33.5)
         self.assertEqual(Terrain.load(path.with_name('missing.geojson'),local).ground(0.,0.),0.)
         campus = local(shape(layers['campuses'][0]['geometry']))
-        model, entries = mapped_terrain(ROOT/'map',layers,local,campus.buffer(250.))
+        model, entries = mapped_terrain(ROOT/'map',layers,local,campus.buffer(250.),datum_info=datum_info)
         self.assertEqual(set(model.water_m),{f['properties']['id'] for f in layers['waters']})
         xy,expect = model.water_m['仙林/waters/001']
         self.assertAlmostEqual(model.height(xy.x,xy.y),expect)

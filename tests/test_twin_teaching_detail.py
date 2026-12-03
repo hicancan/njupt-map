@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 from shapely.geometry import Polygon, box
 
-from src.twin.building import Built, fit_parapet_cap
-from src.twin.courtyard import courtyard_surfaces
-from src.twin.materials import resolve_wall_tones, wall_material
-from src.twin.planting import court_polygons
-from src.twin.teaching_components import roof_riser, roof_service_frame, roof_unit_row
+from twinview_compile.building import Built, fit_parapet_cap
+from twinview_compile.courtyard import courtyard_surfaces
+from twinview_compile.materials import resolve_wall_tones, wall_material
+from twinview_compile.planting import court_polygons
+from twinview_compile.teaching_components import roof_riser, roof_service_frame, roof_unit_row
 
 
 def test_dual_buildings_share_one_material_tone_without_changing_base():

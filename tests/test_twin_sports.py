@@ -10,10 +10,10 @@ from shapely.geometry import Point, Polygon, box, shape
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.building import Built
-from src.twin.sports import Frame, Layout, axes, court, layout, tiled_faces
-from src.twin.sports_halls import new_hall, old_hall
-from src.twin.compare import _project
+from twinview_compile.building import Built
+from twinview_compile.sports import Frame, Layout, axes, court, layout, tiled_faces
+from twinview_compile.sports_halls import new_hall, old_hall
+from twinview_compile.compare import _project
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(p):return json.loads((ROOT/p).read_bytes())
@@ -98,7 +98,7 @@ class SportsTests(unittest.TestCase):
     def test_old_gym_roof_colored_emblem_and_concave_slot(self):
         name='体育馆(旧馆)';key='仙林/'+name; rule=read('twin/buildings/'+name+'.json')['gym']
         index=self.forms[key];values=[m for v in index.values() for m in v];b=Built(key)
-        from src.twin.lettering import load as load_signs
+        from twinview_compile.lettering import load as load_signs
         signs = load_signs(ROOT/'twin/vocabulary/glyphs', read('twin/vocabulary/materials.json'))
         old_hall(b,rule,values,signs)
         for m in ['sport-roof-blue','lacquer-vermilion','paint-navy','sport-court-fill','foliage-autumn-gold']:

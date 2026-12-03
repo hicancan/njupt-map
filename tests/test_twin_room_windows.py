@@ -2,7 +2,7 @@ import unittest
 
 from shapely.geometry import MultiPolygon, box
 
-from src.twin.room_windows import WindowRooms
+from twinview_compile.room_windows import WindowRooms
 
 
 def wall(rooms, plate=None, cores=()):

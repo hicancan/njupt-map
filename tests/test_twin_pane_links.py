@@ -4,11 +4,11 @@ import numpy as np
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
-from src.twin.building import quantize
-from src.twin.components import window
-from src.twin.glazing import partition_glass
-from src.twin.room_windows import WindowRooms, aperture_rooms
-from src.twin.teaching_components import classroom_doorlight
+from twinview_compile.building import quantize
+from twinview_compile.components import window
+from twinview_compile.glazing import partition_glass
+from twinview_compile.room_windows import WindowRooms, aperture_rooms
+from twinview_compile.teaching_components import classroom_doorlight
 
 
 class PaneLinks(unittest.TestCase):

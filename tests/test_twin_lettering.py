@@ -12,11 +12,11 @@ from shapely.ops import unary_union
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.academic import _edge
-from src.twin.building import Built
-from src.twin.landmarks import colonnade
-from src.twin.lettering import get, load, write
-from src.twin.mesh import Part
+from twinview_compile.academic import _edge
+from twinview_compile.building import Built
+from twinview_compile.landmarks import colonnade
+from twinview_compile.lettering import get, load, write
+from twinview_compile.mesh import Part
 
 ROOT = Path(__file__).resolve().parents[1]
 VOCAB = ROOT/'twin/vocabulary'

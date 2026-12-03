@@ -7,7 +7,7 @@ import numpy as np
 from shapely.geometry import shape
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.compare import _project
+from twinview_compile.compare import _project
 
 ROOT = Path(__file__).resolve().parents[1]
 

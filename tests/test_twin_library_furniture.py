@@ -8,13 +8,14 @@ from shapely import union_all
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import load_json, origin_of
-from src.twin.forecourt import layout as forecourts, selected
+from twinview_compile.forecourt import layout as forecourts, selected
 from src.twin.ground import tiles
-from src.twin.planting import Spacing, plant, planting_zones
-from src.twin.site_furniture import LETTERS, campus_letter_sign, layout
+from twinview_compile.planting import Spacing, plant, planting_zones
+from twinview_compile.site_furniture import campus_letter_sign, layout, sign_alphabet
 
 
 ROOT = Path(__file__).resolve().parents[1]
+LETTERS = sign_alphabet(load_json(ROOT/'twin/vocabulary/site-signs.json'))
 
 
 @pytest.fixture(scope='module')
@@ -31,7 +32,7 @@ def context():
 def test_lawn_sign_extrudes_letters_with_real_p_counter(context):
     _,_,read,*_ = context
     p = read('site-furniture.json')[0]['letter_sign']['parameters']
-    parts = campus_letter_sign(p)
+    parts = campus_letter_sign(p, LETTERS)
     h,base,gap = p['height_m'],p['base_m'],p['gap_m']
     glyphs = p['text']
     widths = [LETTERS[c][0]*h+gap for c in glyphs]
@@ -57,8 +58,8 @@ def test_lawn_sign_extrudes_letters_with_real_p_counter(context):
 def test_parking_retains_main_approach_and_compiled_lines(context):
     layers,local,read,ground,entries,plaza,_ = context
     config = read('site-furniture.json')
-    surfaces,props = layout(layers,local,ground,entries,plaza,config)
-    assert layout(layers,local,ground,entries,plaza,config)[1] == props
+    surfaces,props = layout(layers,local,ground,entries,plaza,config,alphabet=LETTERS)
+    assert layout(layers,local,ground,entries,plaza,config,alphabet=LETTERS)[1] == props
     paving = union_all([g for mat,g,_ in plaza if mat=='paving-grey'])
     sign, = [x for x in props if x.component == 'campus-letter-sign']
     assert (sign.x,sign.y,sign.z) == pytest.approx((-2.794, -175.977, .02),abs=.015)

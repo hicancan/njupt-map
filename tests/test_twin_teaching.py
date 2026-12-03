@@ -4,8 +4,8 @@ import unittest
 
 from shapely.geometry import Polygon, box
 
-from src.twin.building import Built, anchored_roof_equipment, facades
-from src.twin.teaching_components import roof_pyramids, classroom_doorlight, gallery, vent_grid
+from twinview_compile.building import Built, anchored_roof_equipment, facades
+from twinview_compile.teaching_components import roof_pyramids, classroom_doorlight, gallery, vent_grid
 
 
 class TeachingAssemblies(unittest.TestCase):

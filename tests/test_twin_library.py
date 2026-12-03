@@ -9,12 +9,12 @@ from shapely.ops import unary_union
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.atrium import Frame, assemble, mapped_shells
-from src.twin.building import Built
-from src.twin.forecourt import layout, rail
-from src.twin.landmarks import surface_details
-from src.twin.lettering import load as load_signs
-from src.twin.planting import plant
+from twinview_compile.atrium import Frame, assemble, mapped_shells
+from twinview_compile.building import Built
+from twinview_compile.forecourt import layout, rail
+from twinview_compile.landmarks import surface_details
+from twinview_compile.lettering import load as load_signs
+from twinview_compile.planting import plant
 
 ROOT = Path(__file__).resolve().parents[1]
 

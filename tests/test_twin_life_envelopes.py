@@ -10,9 +10,9 @@ from shapely.ops import unary_union
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import load_json, origin_of
-from src.twin.building import Built, anchored_roof_equipment, build
-from src.twin.public_halls import front_plane, roof_arc
-from src.twin.teaching_components import roof_riser
+from twinview_compile.building import Built, anchored_roof_equipment, build
+from twinview_compile.public_halls import front_plane, roof_arc
+from twinview_compile.teaching_components import roof_riser
 
 ROOT = Path(__file__).resolve().parents[1]
 

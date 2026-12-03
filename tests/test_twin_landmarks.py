@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from shapely.geometry import Polygon, shape
-from src.twin.facade_runs import paths
+from twinview_compile.facade_runs import paths
 
 
 def test_unsplit_edges_remain_straight_by_default():
@@ -35,7 +35,7 @@ def test_hero_planting_is_deterministic_and_keeps_spatial_clearances():
     from collections import Counter
     from src.map.authored import _local, load_layers
     from src.twin.__main__ import origin_of
-    from src.twin.planting import plant, planting_zones
+    from twinview_compile.planting import plant, planting_zones
 
     root = Path(__file__).resolve().parents[1]
     layers = load_layers(root)
@@ -83,7 +83,7 @@ def test_lowered_lake_replaces_interior_ground_across_tile_edges():
 
 def test_courtyard_reuses_the_instance_palette_and_scope():
     from shapely.geometry import box
-    from src.twin.planting import plant
+    from twinview_compile.planting import plant
 
     campus = box(0,0,100,100)
     hole = box(10,10,60,60)

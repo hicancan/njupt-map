@@ -1,0 +1,69 @@
+{
+  "context-pane": {
+    "generator": "context-pane",
+    "materials": {
+      "surface": "paint-navy"
+    },
+    "defaults": {}
+  },
+  "world-lamp": {
+    "generator": "world-lamp",
+    "defaults": {},
+    "materials": {
+      "post": "paint-navy",
+      "glass": "concrete-light"
+    }
+  },
+  "world-car-light": {
+    "generator": "world-car",
+    "defaults": {},
+    "materials": {
+      "shell": "concrete-light",
+      "glazing": "paint-navy",
+      "tire": "stone-dark-grey"
+    }
+  },
+  "world-car-dark": {
+    "generator": "world-car",
+    "defaults": {},
+    "materials": {
+      "shell": "paint-navy",
+      "glazing": "stone-dark-grey",
+      "tire": "stone-dark-grey"
+    }
+  },
+  "world-person-neutral": {
+    "generator": "world-person",
+    "defaults": {},
+    "materials": {
+      "top": "paint-grey",
+      "lower": "paint-navy",
+      "head": "paving-grey"
+    }
+  },
+  "world-person-warm": {
+    "generator": "world-person",
+    "defaults": {},
+    "materials": {
+      "top": "sport-track",
+      "lower": "paint-navy",
+      "head": "paving-grey"
+    }
+  },
+  "world-bloom-red": {
+    "generator": "world-bloom",
+    "defaults": {},
+    "materials": {
+      "leaf": "sport-fence",
+      "petal": "lacquer-vermilion"
+    }
+  },
+  "world-bloom-muted": {
+    "generator": "world-bloom",
+    "defaults": {},
+    "materials": {
+      "leaf": "sport-fence",
+      "petal": "sport-track"
+    }
+  }
+}

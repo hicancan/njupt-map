@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 
 [[package]]
@@ -37,6 +37,7 @@ dependencies = [
     { name = "psutil" },
     { name = "pyproj" },
     { name = "shapely" },
+    { name = "twinview-compile" },
     { name = "wayfind-graph-builder" },
 ]
 
@@ -55,6 +56,7 @@ requires-dist = [
     { name = "pymupdf", marker = "extra == 'observations'", specifier = "==1.28.2" },
     { name = "pyproj", specifier = "==3.8.0" },
     { name = "shapely", specifier = "==2.1.2" },
+    { name = "twinview-compile", git = "https://github.com/hicancan/twinview.git?subdirectory=compile&rev=530ccdd59d8b6a86698f8bcfbef676e0a582ca03" },
     { name = "wayfind-graph-builder", git = "https://github.com/hicancan/wayfind.git?subdirectory=python&rev=b1e7ab9e0dd78470a8c943ef890e8cdac2f2613d" },
 ]
 provides-extras = ["observations"]
@@ -203,6 +205,16 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/a0/704c7292f7014c7e74ec84eddb7b109e1fbae74a16deae9c1504b1d15565/shapely-2.1.2-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:980c777c612514c0cf99bc8a9de6d286f5e186dcaf9091252fcd444e5638193d", size = 4152714, upload-time = "2025-09-24T13:50:39.9Z" },
     { url = "https://files.pythonhosted.org/packages/53/46/319c9dc788884ad0785242543cdffac0e6530e4d0deb6c4862bc4143dcf3/shapely-2.1.2-cp312-cp312-win32.whl", hash = "sha256:9111274b88e4d7b54a95218e243282709b330ef52b7b86bc6aaf4f805306f454", size = 1542745, upload-time = "2025-09-24T13:50:41.414Z" },
     { url = "https://files.pythonhosted.org/packages/ec/bf/cb6c1c505cb31e818e900b9312d514f381fbfa5c4363edfce0fcc4f8c1a4/shapely-2.1.2-cp312-cp312-win_amd64.whl", hash = "sha256:743044b4cfb34f9a67205cee9279feaf60ba7d02e69febc2afc609047cb49179", size = 1722861, upload-time = "2025-09-24T13:50:43.35Z" },
+]
+
+[[package]]
+name = "twinview-compile"
+version = "0.1.0"
+source = { git = "https://github.com/hicancan/twinview.git?subdirectory=compile&rev=530ccdd59d8b6a86698f8bcfbef676e0a582ca03#530ccdd59d8b6a86698f8bcfbef676e0a582ca03" }
+dependencies = [
+    { name = "numpy" },
+    { name = "pyproj" },
+    { name = "shapely" },
 ]
 
 [[package]]

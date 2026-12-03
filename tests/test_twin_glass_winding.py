@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from src.twin.components import curtain_wall, window
+from twinview_compile.components import curtain_wall, window
 
 
 class ExteriorGlassTests(unittest.TestCase):

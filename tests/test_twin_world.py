@@ -8,9 +8,9 @@ import unittest
 
 from shapely.geometry import LineString, box
 
-from src.twin.ground_life import car, lamp
-from src.twin.pack import read_packed_section
-from src.twin.world_context import CONTEXT_BUILDING, bridge, pane, profile_kind, vertical_profile
+from twinview_compile.ground_life import car, lamp
+from twinview_compile.pack import read_packed_section
+from twinview_compile.world_context import CONTEXT_BUILDING, bridge, pane, profile_kind, vertical_profile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,12 +18,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class WorldRuleTests(unittest.TestCase):
     def test_mapped_heights_override_display_profiles(self):
-        self.assertEqual(vertical_profile({'height_m':61.2,'levels':18},'small'),(61.2,18,'height_m'))
-        self.assertEqual(vertical_profile({'levels':6},'residential'),(19.2,6,'levels'))
-        self.assertEqual(vertical_profile({},'ordinary'),(10.8,3,'estimate'))
-        self.assertEqual(profile_kind({'name':'住宅'},80),'small')
+        policy = json.loads((ROOT/'twin/landscape/world-context.json').read_bytes())['profile_policy']
+        profiles = policy['profiles']
+        self.assertEqual(vertical_profile({'height_m':61.2,'levels':18},profiles['small']),(61.2,18,'height_m'))
+        self.assertEqual(vertical_profile({'levels':6},profiles['residential']),(19.2,6,'levels'))
+        self.assertEqual(vertical_profile({},profiles['ordinary']),(10.8,3,'estimate'))
+        self.assertEqual(profile_kind({'name':'住宅'},80,policy['name_groups']),'small')
         with self.assertRaises(ValueError):
-            vertical_profile({'height_m':0},'ordinary')
+            vertical_profile({'height_m':0},profiles['ordinary'])
         self.assertEqual(len(pane({'width_m':1.7,'height_m':1.3,'mount_m':5.0})['surface']),2)
 
     def test_bridge_eases_to_later_shared_lake_level(self):
@@ -73,6 +75,36 @@ class CampusWorldTests(unittest.TestCase):
                 self.assertEqual(rows[key]['height_basis'],'height_m')
         self.assertTrue(all((r['panes']==0) for r in rows.values() if r['lod']=='shell'))
         self.assertTrue(all(r['id'] not in self.manifest['buildings'] for r in rows.values()))
+
+    def test_label_metadata_comes_from_the_author_layers(self):
+        from shapely.geometry import Point, shape
+        from shapely.ops import transform
+        from src.map.authored import WGS_TO_M
+        layer_by_kind = {'way':'ways', 'water':'waters', 'green':'greens', 'sport':'sports',
+                         'surface':'surfaces', 'context':'context_buildings'}
+        names = {}
+        for kind, layer in layer_by_kind.items():
+            features = json.loads((ROOT/'map/layers'/f'{layer}.geojson').read_bytes())['features']
+            for feature in features:
+                if (text := feature['properties'].get('name')):
+                    names.setdefault((kind,text), []).append(transform(WGS_TO_M, shape(feature['geometry'])))
+        labels = self.manifest['labels']
+        self.assertTrue(labels)
+        for item in labels:
+            kind, text = item['kind'], item['text']
+            point = Point(*WGS_TO_M(*item['at'][:2]))
+            authored = names[(kind,text)]
+            self.assertIn(item['tier'], (1,2,3))
+            if kind == 'way':
+                self.assertLessEqual(min(line.distance(point) for line in authored), .02)
+                self.assertTrue(0. <= item['bearing'] < 360.)
+            else:
+                self.assertTrue(any(part.contains(point) for part in authored))
+                self.assertNotIn('bearing',item)
+        self.assertGreater(len([item for item in labels if item['text'] == '仙境路']), 2)
+        self.assertTrue(any(item['text'] == '鼎山' and item['kind'] == 'green' for item in labels))
+        lake, = [item for item in labels if item['text'] == '中博湖' and item['kind'] == 'water']
+        self.assertEqual((lake['tier'], lake['at'][2]), (1,-17.))
 
     def test_context_flag_is_not_a_campus_or_room_identity(self):
         def section(span):
