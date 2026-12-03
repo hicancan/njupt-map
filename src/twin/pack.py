@@ -7,7 +7,10 @@ import struct
 
 import numpy as np
 
-from .mesh import Part
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .mesh import Part
 
 MAGIC = b'NJTS'
 UV_UNIT = 64          # pattern coordinates are stored in 1/64 metre
@@ -44,8 +47,18 @@ class Section:
     instances: list = field(default_factory=list)
 
 
-def mesh_from(part: Part, material: int, origin=(0., 0., 0.), palette=False) -> Mesh:
+def mesh_from(part: Part, material: int, origin=(0., 0., 0.), palette=False, receiver=None) -> Mesh:
     p, n, uv, ao = part.arrays()
+    if not palette and len(p):
+        if receiver == 'building':
+            # Down-facing band/eave soffits receive mostly ground bounce (no direct sky).
+            ao = np.minimum(ao, 1. - .36 * np.maximum(0., -n[:, 2]))
+        elif receiver == 'window':
+            # Local +Y is outward. Recessed jambs and panes near the back of the
+            # surround see less sky than the proud front frame. Preserve authored AO.
+            depth = p[:, 1].max()
+            if depth > 1.e-6:
+                ao = np.minimum(ao, .72 + .28 * np.clip(p[:, 1] / depth, 0., 1.))
     return Mesh(material, p - np.asarray(origin), n, uv, ao, palette)
 
 
@@ -65,12 +78,15 @@ def encode(section: Section, palette_count: int, local_base: int) -> bytes:
         ao = np.clip(np.round(mesh.ao * 255), 0, 255).astype('u1')
         v = np.zeros(count, dtype=[('p', '<i2', 3), ('n', 'i1', 3), ('ao', 'u1'), ('uv', '<i2', 2), ('r', '<u2')])
         v['p'], v['n'], v['ao'], v['uv'] = q, nrm, ao, uv
-        vertices.append(v.tobytes())
-        idx = np.arange(count, dtype='<u4')
-        indices.append(idx.tobytes())
-        tables.append(struct.pack('<IIIIfHH', first_vertex, count, first_index, count, scale, mesh.material,
+        # Weld complete *encoded* vertices, not positions: UV seams, hard normals and AO survive.
+        # Number by first use (triangle order); indices remain relative to this mesh's first vertex.
+        _, first, inverse = np.unique(v.view('V16'), return_index=True, return_inverse=True)
+        order = first.argsort()
+        vertices.append(v[first[order]].tobytes())
+        indices.append(order.argsort()[inverse].astype('<u4').tobytes())
+        tables.append(struct.pack('<IIIIfHH', first_vertex, len(first), first_index, count, scale, mesh.material,
                                   PALETTE if mesh.palette else 0))
-        first_vertex += count; first_index += count
+        first_vertex += len(first); first_index += count
     inst = []
     for i in section.instances:
         half = i.yaw / 2

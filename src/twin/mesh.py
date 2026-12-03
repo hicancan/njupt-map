@@ -78,13 +78,22 @@ def rings(polygon: Polygon):
 
 def walls(part: Part, polygon: Polygon, z0, z1, occlude_foot=True, inward=False):
     """Vertical faces around every ring, facing out of the solid (or into it); the foot darkened at the ground."""
-    for _, ring in rings(polygon):
+    for kind, ring in rings(polygon):
+        # An inner ring sees less open sky, especially at its foot. A long narrow
+        # courtyard has a smaller effective width (4 area / perimeter) than a plaza.
+        if kind == 'inner':
+            court = Polygon(ring)
+            width = 4. * court.area / max(court.length, 1e-6)
+            openness = width / max(width + 2. * (z1 - z0), 1e-6)
+            court_foot = .56 + .44 * openness
+        else:
+            court_foot = 1.
         along = 0.
         for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
             length = math.hypot(x1 - x0, y1 - y0)
             if length < 1e-6:
                 continue
-            foot = .55 if occlude_foot and z0 <= .01 else 1.
+            foot = (.55 if occlude_foot and z0 <= .01 else 1.) * court_foot
             if inward:
                 part.quad((x1, y1, z0), (x0, y0, z0), (x0, y0, z1), (x1, y1, z1),
                           (along + length, z0), (along, z0), (along, z1), (along + length, z1), (foot, foot, 1., 1.))

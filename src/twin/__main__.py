@@ -15,9 +15,9 @@ from shapely.geometry import Point, shape
 
 from ..map.authored import M_TO_WGS, ROOT, _local, load_layers
 from . import building as grammar_mod
+from .coarse import coarse_parts
 from .components import GENERATORS
 from .ground import surfaces, tiles
-from .mesh import Part, flat, walls
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
 TWIN = ROOT / 'twin'
@@ -60,6 +60,7 @@ def main():
     records = {f['properties']['id']: f for f in layers['buildings']}
     entrances = {f['properties']['id']: local(shape(f['geometry'])) for f in layers['entrances']}
     rooms = [(f['properties']['id'], f['properties']['parent'], local(shape(f['geometry']))) for f in layers['rooms']]
+    centres = {bid: local(shape(f['geometry'])).centroid.coords[0] for bid, f in records.items()}
     building_ids = sorted(records)
     building_index = {b: i for i, b in enumerate(building_ids)}
     room_ids = sorted(r[0] for r in rooms)
@@ -90,13 +91,16 @@ def main():
         slots = resolve(spec['materials'], wall)
         return json.dumps([pl.component, params, slots], ensure_ascii=False, sort_keys=True), spec, params, slots
     uses = {}
+    keys = {}
     keyed = []                                   # (bid or None, placement, key)
     for bid, b in built.items():
         for pl in b.placements:
             k = key_of(pl, grammars[bid].get('wall', 'tile-white'))
+            keys[k[0]] = k
             uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((bid, pl, k))
     for pl in tree_placements:
         k = key_of(pl, 'tile-white')
+        keys[k[0]] = k
         uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((None, pl, k))
 
     generated = {}
@@ -109,7 +113,7 @@ def main():
     eager = Section()
     palette_ids = {}                             # (key, slot index) -> global mesh id
     for k_text in sorted(t for t, n in uses.items() if n >= 2):
-        k = next(kk for _, _, kk in keyed if kk[0] == k_text)
+        k = keys[k_text]
         for s, (material, part) in enumerate(parts_of(k)):
             palette_ids[(k_text, s)] = len(eager.meshes)
             eager.meshes.append(mesh_from(part, material_ids[material], palette=True))
@@ -127,18 +131,12 @@ def main():
     for bid in building_ids:
         if bid not in masses:
             continue
-        if bid in built:
-            coarse = built[bid].coarse
-        else:
-            coarse = {}
-            for polygon, base, top in masses[bid]:
-                walls(coarse.setdefault('tile-white', Part('tile-white')), polygon, base, top)
-                flat(coarse.setdefault('roof-membrane', Part('roof-membrane')), polygon, top)
-        c = records[bid] and shape(records[bid]['geometry'])
-        cx, cy = local(c).centroid.coords[0]
+        g = grammars.get(bid, {})
+        coarse = coarse_parts(masses[bid], g.get('wall', 'tile-white'), g.get('roof', {}).get('material', 'roof-membrane'))
+        cx, cy = centres[bid]
         for material, part in sorted(coarse.items()):
             eager.instances.append(Instance(len(eager.meshes), cx, cy, 0., building=building_index[bid], flags=COARSE))
-            eager.meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.)))
+            eager.meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.), receiver='building'))
 
     # 5. chunks: detailed buildings and trees by where their centre falls
     chunks = {}
@@ -146,16 +144,16 @@ def main():
         key = (math.floor(x / CHUNK_M), math.floor(y / CHUNK_M))
         return chunks.setdefault(key, {'section': Section(), 'buildings': set()})
     for bid, b in built.items():
-        cx, cy = local(shape(records[bid]['geometry'])).centroid.coords[0]
+        cx, cy = centres[bid]
         ch = chunk_at(cx, cy); ch['buildings'].add(building_index[bid])
         for material, part in sorted(b.unique.items()):
             ch['section'].instances.append(Instance(palette_count + len(ch['section'].meshes), cx, cy, 0., building=building_index[bid]))
-            ch['section'].meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.)))
+            ch['section'].meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.), receiver='building'))
     for bid, pl, k in keyed:
         if bid is None:
             ch = chunk_at(pl.x, pl.y); tag = NONE
         else:
-            cx, cy = local(shape(records[bid]['geometry'])).centroid.coords[0]
+            cx, cy = centres[bid]
             ch = chunk_at(cx, cy); tag = building_index[bid]
         room = room_index.get(pl.room, NONE) if pl.room else NONE
         for s, (material, part) in enumerate(parts_of(k)):
@@ -163,7 +161,8 @@ def main():
                 mesh = palette_ids[(k[0], s)]
             else:
                 mesh = palette_count + len(ch['section'].meshes)
-                ch['section'].meshes.append(mesh_from(part, material_ids[material]))
+                is_window = k[1]['generator'] in ('window', 'curtain_wall')
+                ch['section'].meshes.append(mesh_from(part, material_ids[material], receiver='window' if is_window else None))
             ch['section'].instances.append(Instance(mesh, pl.x, pl.y, pl.z, pl.yaw, tag, room))
 
     manifest = {
