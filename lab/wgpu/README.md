@@ -61,6 +61,17 @@ The expanded scene is byte-identical at `twin@2cc537f` and `twin@0e60ee0` (SHA-2
 
 On the same Windows machine, Chrome produced 30-second orbit runs on WebGPU and WebGL 2 without errors. At 960×540, mean frame intervals were 4.32 and 4.44 ms respectively, first eager frame 256 and 679 ms. Both used four draws, requested the eager range plus 20 detail chunks and correctly picked 教3. These are offscreen/native and headless-browser measurements, not promises about phone/interactive frame rates.
 
+## Matched native orbit
+
+See [benchmarks/round2/matched-native-windows.json](benchmarks/round2/matched-native-windows.json) for the round-two renderer on the same scene, orbit, solar instant and completion clock as the Filament 960×540 benchmark. The eager clock stops at the first completed GPU frame; the 30-second clock begins after loading initial visible detail. The benchmark allows no GPU frame pipelining. Run with `--bench --width 960 --height 540` for parity and `--bench --width 1920 --height 1080` for the separate full-HD result.
+
+| RTX 5060 Laptop Vulkan, native offscreen | Eager frame | Mean completed interval | P95 | Frames |
+|---|---:|---:|---:|---:|
+| 960×540 | 385.346 ms | 1.119 ms | 1.219 ms | 26,810 |
+| 1920×1080 | 223.836 ms | 2.061 ms | 2.341 ms | 14,559 |
+
+Both runs used 4 render-pass draws per frame and read 1,220,700 pack bytes for the eager frame and 2,802,268 in total (manifest 24,518 bytes separately). The first-frame numbers are single observations, sensitive to driver/pipeline cache and process startup. `python tools/footprint.py` counts first-party physical lines using the same split as Filament and gzips each actual web resource separately at level 9.
+
 ## First-round reference measurements
 
 One fixed 960×540 orbit, 50° vertical FOV, aimed at (-40,-545,8), eye offset (160 sin θ,-160 cos θ,105), θ covering 2π in 30 s. Time 2026-06-21 10:00 Beijing. Scene pack SHA-256 `37479bd6703849fad535cb28fddca26e1ab6b77ec17e530fba4b9d6b9aefb8b2`: 20,167-byte manifest, 892,660-byte eager, 181,144-byte detail block, **82,190 rendered triangles** with detail. This is the compressed 教3 test scene, not a claim for the final campus.

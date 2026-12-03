@@ -117,10 +117,15 @@ mod native {
         }
         let time = value("--time").unwrap_or("2026-06-21T10:00:00+08:00".into());
         let sun = sun(&time)?;
+        let bench = std::env::args().any(|a| a == "--bench");
         let cam = if let Some(p) = value("--camera") {
+            ensure!(!bench, "--bench uses the fixed orbit; use --width/--height for resolution");
             serde_json::from_slice(&fs::read(p)?)?
         } else {
-            orbit(0., 960, 540)
+            let dimension = |arg, default| -> Result<u32> {
+                value(arg).map_or(Ok(default), |s| s.parse().with_context(|| format!("invalid {arg}")))
+            };
+            orbit(0., dimension("--width", 960)?, dimension("--height", 540)?)
         };
         cam.check()?;
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
@@ -135,30 +140,51 @@ mod native {
         ))?;
         let out = tex(&r, cam.width, cam.height);
         let target = out.create_view(&Default::default());
-        let draws = r.draw(&target, &cam, sun, 0.);
+        r.draw(&target, &cam, sun, 0.);
         r.device.poll(wgpu::Maintain::Wait);
         let first = start.elapsed().as_secs_f64() * 1000.;
         let firstbytes = bytes;
-        if std::env::args().any(|a| a == "--bench") {
+        if bench {
+            // Match the comparison harness: first visible-chunk load is outside
+            // both clocks, later loads count in their completed frame interval.
+            if visible(&mut scene, &cam, &mut file, &mut bytes)? {
+                r.reload(&scene);
+            }
             let begin = Instant::now();
+            let mut previous = begin;
             let mut frames = vec![];
+            let mut draws = 0u64;
+            let mut duration_ms;
             loop {
                 let ts = begin.elapsed().as_secs_f32();
-                if ts >= 30. {
-                    break;
-                }
-                let tick = Instant::now();
                 let c = orbit(ts, cam.width, cam.height);
                 if visible(&mut scene, &c, &mut file, &mut bytes)? {
                     r.reload(&scene);
                 }
-                r.draw(&target, &c, sun, ts);
+                draws += r.draw(&target, &c, sun, ts) as u64;
                 r.device.poll(wgpu::Maintain::Wait);
-                frames.push(tick.elapsed().as_secs_f64() * 1000.);
+                let now = Instant::now();
+                frames.push((now - previous).as_secs_f64() * 1000.);
+                previous = now;
+                duration_ms = (now - begin).as_secs_f64() * 1000.;
+                if duration_ms >= 30_000. {
+                    break;
+                }
             }
             frames.sort_by(f64::total_cmp);
             let n = frames.len();
-            let obj = serde_json::json!({"backend":r.adapter_name,"first_frame_ms":first,"first_frame_scene_bytes":firstbytes,"scene_bytes":bytes,"frames":n,"average_frame_ms":frames.iter().sum::<f64>()/n as f64,"p95_frame_ms":frames[(n*95).div_ceil(100)-1],"draw_calls_per_frame":draws,"duration_s":begin.elapsed().as_secs_f64(),"width":cam.width,"height":cam.height,"mode":"native offscreen; waits for GPU each frame"});
+            let obj = serde_json::json!({
+                "renderer": "wgpu", "backend": r.adapter_name, "time": time,
+                "width": cam.width, "height": cam.height, "duration_ms": duration_ms,
+                "frame_count": n, "first_frame_ms": first, "first_frame_data_bytes": m.eager.length,
+                "total_pack_bytes": bytes - json.len() as u64, "manifest_bytes": json.len(),
+                "mean_frame_ms": duration_ms / n as f64, "p95_frame_ms": frames[(n * 95).div_ceil(100) - 1],
+                "mean_draw_calls": draws as f64 / n as f64, "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+                "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+                "first_frame_scene_bytes": firstbytes, "scene_bytes": bytes, "frames": n,
+                "average_frame_ms": duration_ms / n as f64, "draw_calls_per_frame": draws as f64 / n as f64,
+                "duration_s": duration_ms / 1000., "mode":"native offscreen"
+            });
             println!("{}", serde_json::to_string_pretty(&obj)?);
         } else {
             if visible(&mut scene, &cam, &mut file, &mut bytes)? {

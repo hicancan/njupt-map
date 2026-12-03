@@ -1,0 +1,72 @@
+{
+  "figure_pipeline": "lab-wgpu@c6ced68 (unchanged shaders)",
+  "scene": {
+    "twin_revision": "0e60ee0",
+    "sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+    "pack_bytes": 2802268,
+    "manifest_bytes": 24518
+  },
+  "protocol": {
+    "duration_seconds": 30,
+    "date_time": "2026-06-21T10:00:00+08:00",
+    "orbit": "(-40+160sin(theta), -545-160cos(theta), 113) toward (-40,-545,8), theta=2*pi*t/30",
+    "up": "(0,0,1)",
+    "vertical_fov_degrees": 50,
+    "first_frame": "process entry to completed eager-only frame",
+    "steady_state": "first visible-chunk stream/rebuild excluded; later streaming, frame submit, GPU completion and wall interval included",
+    "sampling": "one sequential run per resolution on Windows, 960x540 first, no explicit shader/disk cache flush; no frame pipelining",
+    "comparison": "Filament windows-native.json at lab-filament@c970e83 matches 960x540. 1080p is separately reported."
+  },
+  "runs": [
+    {
+      "average_frame_ms": 1.119016531145095,
+      "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+      "draw_calls_per_frame": 4,
+      "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+      "duration_ms": 30000.833199999997,
+      "duration_s": 30.0008332,
+      "first_frame_data_bytes": 1220700,
+      "first_frame_ms": 385.3455,
+      "first_frame_scene_bytes": 1245218,
+      "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+      "frame_count": 26810,
+      "frames": 26810,
+      "height": 540,
+      "manifest_bytes": 24518,
+      "mean_draw_calls": 4,
+      "mean_frame_ms": 1.119016531145095,
+      "mode": "native offscreen",
+      "p95_frame_ms": 1.2191999999999998,
+      "renderer": "wgpu",
+      "scene_bytes": 2826786,
+      "time": "2026-06-21T10:00:00+08:00",
+      "total_pack_bytes": 2802268,
+      "width": 960
+    },
+    {
+      "average_frame_ms": 2.0605894772992652,
+      "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+      "draw_calls_per_frame": 4,
+      "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+      "duration_ms": 30000.1222,
+      "duration_s": 30.0001222,
+      "first_frame_data_bytes": 1220700,
+      "first_frame_ms": 223.8357,
+      "first_frame_scene_bytes": 1245218,
+      "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+      "frame_count": 14559,
+      "frames": 14559,
+      "height": 1080,
+      "manifest_bytes": 24518,
+      "mean_draw_calls": 4,
+      "mean_frame_ms": 2.0605894772992652,
+      "mode": "native offscreen",
+      "p95_frame_ms": 2.3414,
+      "renderer": "wgpu",
+      "scene_bytes": 2826786,
+      "time": "2026-06-21T10:00:00+08:00",
+      "total_pack_bytes": 2802268,
+      "width": 1920
+    }
+  ]
+}
