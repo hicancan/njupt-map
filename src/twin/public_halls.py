@@ -112,6 +112,24 @@ def portal(out, spec, form):
               pw/2-jamb, depth+canopy, z+ph*.58+.28)
 
 
+def podium_cladding(out, spec, form):
+    """Separate low-wing facing, recessed window band and overhanging upper fascia on its mapped form."""
+    footprint, base, top = max(form, key=lambda row: row[0].area)
+    h = top-base
+    for layer in spec['layers']:
+        lower, upper = layer['height_fraction']
+        if not 0 <= lower < upper <= 1: raise ValueError('podium cladding height outside mapped wing')
+        parts = out.part(layer['material'])
+        skin = footprint.simplify(.25, preserve_topology=True).buffer(layer['projection_m'], join_style=2)
+        for f in polygons(skin):
+            walls(parts, f, base+h*lower, base+h*upper, occlude_foot=False)
+            # Show soffits where the fascia returns; do not fill across adjacent higher roofs.
+            lip = f.difference(footprint)
+            for edge in polygons(lip):
+                flat(parts,edge,base+h*lower,up=False)
+                flat(parts,edge,base+h*upper)
+
+
 def roof_arc(out, spec, form):
     """A clipped raised crescent, not a circular auditorium invented outside the surveyed roof."""
     p, _, top = max(form, key=lambda row: row[0].area)
@@ -121,7 +139,35 @@ def roof_arc(out, spec, form):
     def ellipse(a, b, shift=0):
         ring = affinity.scale(Point(0, shift).buffer(1, quad_segs=24), a, b, origin=(0,shift))
         return affinity.translate(affinity.rotate(ring, angle, origin=(0,0)), x, y)
-    plan = ellipse(rx, ry).difference(ellipse(rx*.88, ry*.94, ry*.27)).intersection(p.buffer(-.6))
+    safe = p.buffer(-.6)
+    if 'joined_spine' in spec:
+        # The aerial view shows a red vertical parapet around a grey half-roof meeting a straight
+        # service gallery. Preserve the visible deck and a thin rim, not a thick painted C on the roof.
+        def orient(g):
+            return affinity.translate(affinity.rotate(g,angle,origin=(0,0)), x, y)
+        half = orient(rectangle(-rx*1.2,-ry*1.2,rx*1.2,.25))
+        deck = ellipse(rx,ry).intersection(half).intersection(safe)
+        rise = spec['rise_m']
+        for geom in polygons(deck):
+            # The flat back of the D disappears into the adjoining slatted service gallery.
+            rim = geom.difference(geom.buffer(-.35))
+            for q in polygons(rim):
+                red = out.part(spec['material']);walls(red,q,top,top+rise,occlude_foot=False)
+                flat(out.part('alu-grey'),q,top+rise)
+            flat(out.part('alu-grey'),geom,top+rise-.36)
+        spine = spec['joined_spine']; lw, ld = spine['length_m']/2, spine['depth_m']
+        strips = [rectangle(-lw,0,lw,.28), rectangle(-lw,ld-.28,lw,ld)]
+        n = round(2*lw/spine['pitch_m'])
+        for i in range(n+1):
+            at = min(2*lw-.20,i*2*lw/n)
+            strips.append(rectangle(-lw+at,.28,-lw+at+.20,ld-.28))
+        for strip in strips:
+            for q in polygons(orient(strip).intersection(safe)):
+                material = out.part('paint-grey')
+                walls(material,q,top+.10,top+rise+.4,occlude_foot=False)
+                flat(material,q,top+rise+.4)
+        return
+    plan = ellipse(rx, ry).difference(ellipse(rx*.88, ry*.94, ry*.27)).intersection(safe)
     for q in polygons(plan):
         part = out.part(spec['material']); walls(part, q, top, top+spec['rise_m'], occlude_foot=False)
         flat(part, q, top+spec['rise_m'])
@@ -133,5 +179,6 @@ def features(out, grammar, forms):
             raise ValueError(f'{out.id}: unknown mapped hall form {spec["source_form"]}')
         form = forms[spec['source_form']]
         if spec['kind'] == 'portal': portal(out, spec, form)
+        elif spec['kind'] == 'podium-cladding': podium_cladding(out, spec, form)
         elif spec['kind'] == 'roof-arc': roof_arc(out, spec, form)
         else: raise ValueError(f'{out.id}: unsupported hall detail {spec["kind"]}')

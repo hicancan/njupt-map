@@ -43,26 +43,57 @@
       "k_complete_20260901_image_00",
       "bilibili-BV118QgBPEMk@00:12"
     ],
-    "note": "沿用地图分段、外轮廓和层数。校方 K 组团竣工图集：白灰高翼窄长竖窗、朱橙低翼门套、退入玻璃入口。2026 年 4 月影像仅辅助识别高低体量。排除图集中宿舍阳台的样式，细部尺度推定。"
+    "note": "校方 K 组团竣工图集：低翼的连续橙色墙体围住浅灰门套，其上是退入的暗带和出挑的白色面层；高翼有密排竖窗。另张现场施工图只辅助识别体量，不混用邻栋宿舍样式。未调查的侧面色带延续、精确高度和门洞数均为近似。"
   },
   "facade_chord_m": 10.0,
   "public_hall_details": [
     {
+      "kind": "podium-cladding",
+      "source_form": "form/仙林/南四食堂/34",
+      "layers": [
+        {
+          "height_fraction": [
+            0,
+            0.56
+          ],
+          "projection_m": 0.48,
+          "material": "facade-oxide-orange"
+        },
+        {
+          "height_fraction": [
+            0.56,
+            0.68
+          ],
+          "projection_m": 0.52,
+          "material": "glass-dark"
+        },
+        {
+          "height_fraction": [
+            0.68,
+            1.0
+          ],
+          "projection_m": 0.87,
+          "material": "tile-white"
+        }
+      ]
+    },
+    {
       "kind": "portal",
       "source_form": "form/仙林/南四食堂/34",
       "bearing": 74,
-      "width_m": 25.0,
-      "height_m": 10.6,
-      "surround": "facade-oxide-orange",
-      "portal_width_m": 19.8,
-      "portal_height_m": 8.4,
+      "width_m": 19.6,
+      "height_m": 6.25,
+      "surround": "concrete-light",
+      "portal_width_m": 18.9,
+      "portal_height_m": 6.15,
       "jamb_m": 1.15,
       "canopy_depth_m": 2.15,
       "glazing": "glass-dark",
       "structural_grid": [
         0,
         1
-      ]
+      ],
+      "front_depth_m": 0.92
     }
   ]
 }
