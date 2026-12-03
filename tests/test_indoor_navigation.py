@@ -56,6 +56,27 @@ class IndoorNavigationTest(unittest.TestCase):
                     pending.append(next_node)
         self.assertTrue(all(n in seen for room in graph['room_targets'] for n in graph['targets'][room]))
 
+    def test_labels_are_display_only_and_use_common_names(self):
+        labels = self.graph['labels']
+        self.assertEqual(labels.keys(), self.graph['targets'].keys())
+        self.assertEqual(labels['仙林/教1-102'], '教1-102')
+        self.assertEqual(labels['仙林/教4-609'], '教4-609')
+        self.assertEqual(labels['仙林/教1/entrance/01'], '教1入口 01')
+        self.assertEqual(labels['仙林/教1/entrance/02'], '教1入口 02')
+        self.assertEqual(labels['仙林/东门'], '东门')
+        self.assertEqual(labels['仙林/图书馆'], '图书馆')
+        self.assertEqual(labels['仙林/建筑/024'], '未命名建筑 024')
+        self.assertEqual(labels['仙林/建筑/024/entrance/01'], '未命名建筑 024 入口')
+        self.assertNotIn('教1-102', self.graph['targets'])
+
+    def test_corridor_compaction_keeps_walk_shapes_and_removes_only_small_bends(self):
+        counts = self.checks['indoor_routing']['simplification']
+        self.assertGreater(counts['nodes_removed'], 0)
+        self.assertEqual(counts['nodes_removed'], counts['edges_removed'])
+        self.assertLessEqual(counts['max_shortcut_offset_m'], .20)
+        self.assertTrue(any(trace for edge, trace in zip(self.graph['edges'], self.graph['shapes'])
+                            if edge[-1] == 'path' and self.graph['nodes'][edge[0]][2] != 0))
+
     def test_outdoor_legacy_view_is_verified_as_bytes(self):
         original = {'format': 'wayfind-graph/1', 'flags': {'walk': 1},
                     'nodes': [[1.0, 2], [3, 4]], 'edges': [[0, 1, 5.0, 1, -1]],

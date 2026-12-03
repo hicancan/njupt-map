@@ -14,7 +14,7 @@ if not __package__:
 from wayfind_graph import build_outdoor, nearest_node, routing_target_id, shortest_distances
 
 from .authored import WGS_TO_M
-from .indoor_nav import compile_indoor
+from .indoor_nav import compile_indoor, route_labels
 from .place_levels import contained, resolved_place_parents, used_areas
 from .storey_levels import derive_floors
 from .tiles import write_pmtiles, render_preview
@@ -207,6 +207,7 @@ def main():
     if OBS.exists():
         dump(ROOT/'bindings'/'route-gates.json',gate)
     network, indoor_qa = compile_indoor(outdoor, layers, ROOT/'map')
+    network['labels'] = route_labels(network, routing_entities)
     if args.indoor_audit:
         dump(args.indoor_audit,indoor_qa)
     reachable_rooms=set(network['room_targets'])
