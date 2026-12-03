@@ -1,0 +1,63 @@
+{
+  "package": {
+    "name": "campus-wgpu-native.apk",
+    "bytes": 15671997,
+    "sha256": "bf41be16a31d61485dd59fc8d47ac8fecc9a0f1941d153d7c3c722269931369c",
+    "abis": {
+      "arm64-v8a": {
+        "library_bytes": 6074648,
+        "sha256": "fd782b4a326368970da01a03bf8a280cd8d43f27094c938ce702bf9dec6ed2c2"
+      },
+      "x86_64": {
+        "library_bytes": 6768416,
+        "sha256": "b8522222a7afdf1b72afe2ffefd34200fb17dcae3aa2aa839e2a332342ce60d7"
+      }
+    },
+    "pack_sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+    "elf_and_zip_alignment_bytes": 16384,
+    "required_api": 26,
+    "has_code_dex": false,
+    "internet_permission": false,
+    "signatures": [
+      "v2",
+      "v3"
+    ],
+    "android_framework_entry": "android.app.NativeActivity",
+    "ndk": "28.2.13676358",
+    "sdk_build_tools": "36.1.0",
+    "rust": "1.96.0"
+  },
+  "runtime_test": {
+    "app": "edu.njupt.twin.wgpu",
+    "device": "isolated emulator, Android 36 x86_64, swangle",
+    "network_disabled": true,
+    "scene_ready": "12-03 12:25:52.828  1988  2023 I XianlinWgpu: scene-ready: Vulkan: SwiftShader Device (LLVM 10.0.0) ranges=14 triangles=534056 draws=4",
+    "resumed_scene_ready": "12-03 12:26:11.980  1988  2023 I XianlinWgpu: scene-ready: Vulkan: SwiftShader Device (LLVM 10.0.0) ranges=14 triangles=534056 draws=4",
+    "day": {
+      "width": 640,
+      "height": 480,
+      "sample_pixels": 2432,
+      "nonblack": 2432,
+      "colors": 43,
+      "median_luma": 104
+    },
+    "night": {
+      "width": 640,
+      "height": 480,
+      "sample_pixels": 2432,
+      "nonblack": 2006,
+      "colors": 32,
+      "median_luma": 42
+    },
+    "night_log": "12-03 12:26:00.933  1988  2023 I XianlinWgpu: time=2026-09-21T20:00:00+08:00 rooms=314",
+    "picked": [
+      "仙林/教4"
+    ],
+    "day_sha256": "c20fe7aeee96c95a63412b53ae94623d1c33b585ad0cb541e93e03172c3fe454",
+    "night_sha256": "5915b9296d4796f710dcf22e85ba6079ec5b2c4ec8f60e7166ed2efe407218ab",
+    "adapter": "Vulkan: SwiftShader Device (LLVM 10.0.0)",
+    "visual_check": "Day and night Android screenshots visually inspected, no OS/black-screen substitution.",
+    "emulator_stopped": true,
+    "arm64_runtime": "not measured; ARM64 ELF and APK entry verified"
+  }
+}

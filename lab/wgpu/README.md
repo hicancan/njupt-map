@@ -29,15 +29,9 @@ Open `http://127.0.0.1:8317/`. Use `?bench=1` for the paired 30-second route, `?
 
 WebGPU is tried first. If its adapter or context creation fails, a fresh canvas tries WebGL 2; both backends share scene, materials and camera code. The build script adapts the retired WebGPU component-limit key at the wasm import boundary for present-day browsers. No browser globals are changed. The static host streams a **single byte range** per fetch: manifest → eager → one request per first visible chunk. A server returning 200 or a mismatched Content-Range fails without accepting the full pack. Wheel/pinch navigation considers chunks not yet seen; ID picking tests bounding boxes then actual triangles.
 
-### Offline Android APK (WebView host)
+### Native offline Android APK
 
-After building `web/pkg`, set `ANDROID_HOME` and `JAVA_HOME` to an Android SDK with build-tools / platform JAR and a JDK, then:
-
-```sh
-python android/build.py --data ../../build/twin --out results/campus-twin-debug.apk
-```
-
-This generates a signed test APK with the same Rust/WASM renderer, web page, manifest and pack. The WebView intercepts its own HTTPS origin and serves bounded pack ranges from APK assets. No INTERNET permission, emulator, Gradle download, or server is required at runtime. APK signing is intentionally per build, with a disposable debug identity; use your own stable release key for distribution. This is **not** an Android-native Vulkan implementation. Device frame times require a separate on-device run.
+The current Android target links this crate as `libcampus_render.so` and presents on an Android NativeActivity Vulkan surface. It uses the same NJTS decoder, range culling, geometry, room lights and WGSL as the native desktop renderer. It has no DEX, HTML, JavaScript, WASM, browser engine or Internet permission. See [android/README.md](android/README.md) for the build and independent emulator check. The previous WebView package remains only a historical measurement.
 
 ## Rendering and cost
 
@@ -72,6 +66,8 @@ See [benchmarks/round2/matched-native-windows.json](benchmarks/round2/matched-na
 
 Both runs used 4 render-pass draws per frame and read 1,220,700 pack bytes for the eager frame and 2,802,268 in total (manifest 24,518 bytes separately). The first-frame numbers are single observations, sensitive to driver/pipeline cache and process startup. `python tools/footprint.py` counts first-party physical lines using the same split as Filament and gzips each actual web resource separately at level 9.
 
+The current browser distribution totals **4,640,880 B raw / 1,130,768 B gzip**, with the scene excluded. First-party physical source: **2,293 runtime lines** (1,833 desktop/shared/Web; 460 Android host) and **487 tooling/test lines**. Full per-file accounting in [benchmarks/round2/footprint.json](benchmarks/round2/footprint.json). Adding the Android target did not change the Web WASM or JavaScript bytes. The verified dual-ABI native APK is **15,671,997 B**, including the scene; its 640×480 emulator test is functional coverage, not phone performance.
+
 ## First-round reference measurements
 
 One fixed 960×540 orbit, 50° vertical FOV, aimed at (-40,-545,8), eye offset (160 sin θ,-160 cos θ,105), θ covering 2π in 30 s. Time 2026-06-21 10:00 Beijing. Scene pack SHA-256 `37479bd6703849fad535cb28fddca26e1ab6b77ec17e530fba4b9d6b9aefb8b2`: 20,167-byte manifest, 892,660-byte eager, 181,144-byte detail block, **82,190 rendered triangles** with detail. This is the compressed 教3 test scene, not a claim for the final campus.
@@ -86,4 +82,4 @@ See [benchmarks/windows.json](benchmarks/windows.json) for exact samples. Browse
 
 Both Chrome runs returned building ID **仙林/教3** and displayed the campus in screenshots. Both recorded exactly two pack ranges: bytes 0–892659 and 892660–1073803. WebGPU did not disclose an adapter model. On Linux, the headless CLI rendered day and night using Vulkan SwiftShader. Switching all 58 room IDs present in the test chunk on at night changed 13,327 of 518,400 pixels (maximum channel difference 230). Room-selected tests verify the neighbor remains unlit. Four Rust regression tests cover validated detail replacement, palette reuse, exact ray hits, per-room lighting and UTC+8 solar timing.
 
-The minimal website (`index.html`, `app.js`, generated wasm and JS) is **1,127,679 bytes** summed after gzip level 9 per file; scene excluded. Source line counts (`splitlines`, including blank lines and comments, excluding generated files and locks): 1,589 Rust/WGSL/browser; 61 Android host/manifest; 168 test, build and server. An Android debug APK was packaged and verified with v2/v3 signing, **2,220,840 bytes**. Physical Android runtime was not measured; an in-use phone was left untouched. D3D12 is a supported native backend but was not benchmarked. Campus-wide recognition accuracy, matched-photo IoU, and comparison to the existing online map are separate evaluations.
+The minimal website (`index.html`, `app.js`, generated wasm and JS) is **1,127,679 bytes** summed after gzip level 9 per file; scene excluded. Source line counts (`splitlines`, including blank lines and comments, excluding generated files and locks): 1,589 Rust/WGSL/browser; 61 Android host/manifest; 168 test, build and server. The historical WebView debug APK was **2,220,840 bytes**. That measurement does not describe the current NativeActivity package. D3D12 is a supported native backend but was not benchmarked. Campus-wide recognition accuracy, matched-photo IoU, and comparison to the existing online map are separate evaluations.

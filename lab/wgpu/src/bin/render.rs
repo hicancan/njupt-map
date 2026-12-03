@@ -1,5 +1,5 @@
 //! Usage: render --data build/twin --camera c.json --time ISO --out image.png
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
 mod native {
     use anyhow::{ensure, Context, Result};
     use campus_render::{
@@ -348,9 +348,9 @@ mod native {
         Ok(())
     }
 }
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
 fn main() -> anyhow::Result<()> {
     native::run()
 }
-#[cfg(target_arch = "wasm32")]
+#[cfg(any(target_arch = "wasm32", target_os = "android"))]
 fn main() {}

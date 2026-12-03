@@ -1,0 +1,51 @@
+{
+  "unit": "physical source lines; comments and blanks count; manifests, vendor, generated and data excluded",
+  "runtime": {
+    "src/android.rs": 460,
+    "src/atmosphere.wgsl": 40,
+    "src/bin/render.rs": 356,
+    "src/browser.rs": 101,
+    "src/gpu.rs": 595,
+    "src/lib.rs": 16,
+    "src/post.wgsl": 128,
+    "src/scene.rs": 445,
+    "src/shadow.wgsl": 3,
+    "src/surface.wgsl": 97,
+    "web/app.js": 49,
+    "web/index.html": 3
+  },
+  "runtime_total": 2293,
+  "harness_tests_tools": {
+    "android/build.py": 138,
+    "android/smoke.ps1": 122,
+    "benchmarks/round2/capture.py": 39,
+    "build-web.py": 27,
+    "serve.mjs": 7,
+    "tests/browser-smoke.mjs": 9,
+    "tests/contract.rs": 100,
+    "tools/footprint.py": 45
+  },
+  "support_total": 487,
+  "web": {
+    "index.html": {
+      "bytes": 1046,
+      "gzip": 724
+    },
+    "app.js": {
+      "bytes": 5803,
+      "gzip": 2623
+    },
+    "pkg/campus_render.js": {
+      "bytes": 104030,
+      "gzip": 16188
+    },
+    "pkg/campus_render_bg.wasm": {
+      "bytes": 4530001,
+      "gzip": 1111233
+    }
+  },
+  "web_total": {
+    "bytes": 4640880,
+    "gzip": 1130768
+  }
+}

@@ -18,8 +18,13 @@ anyhow = "1"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 pollster = "0.4"
+
+[target.'cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))'.dependencies]
 png = "0.17"
 winit = { version="0.30",default-features=false,features=["rwh_06","x11"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = {version="0.30",default-features=false,features=["rwh_06","android-native-activity"]}
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "=0.2.130"
