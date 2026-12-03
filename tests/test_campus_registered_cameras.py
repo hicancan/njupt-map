@@ -78,3 +78,20 @@ class CampusCamera(unittest.TestCase):
             e = np.linalg.norm(uv - [p['pixel_xy'] for p in pts], axis=1)
             np.testing.assert_allclose(e, [p['error_px'] for p in pts], atol=.003)
             self.assertAlmostEqual(float(np.sqrt((e**2).mean())), camera[key], delta=.003)
+
+    def test_whole_object_withheld_including_lens(self):
+        import importlib.util
+        if importlib.util.find_spec('cv2') is None or importlib.util.find_spec('scipy') is None:
+            self.skipTest('the optional camera refit dependencies are required')
+        modpath = ROOT/'bindings/cameras/campus/check_groups.py'
+        spec = importlib.util.spec_from_file_location('campus_groups', modpath)
+        group = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(group)
+        c = json.loads((modpath.parent/'BV1934y1g7zT-52.json').read_bytes())
+        for name, n, rms, bounded in [('dining', 4, 46.427, False),
+                                      ('housing', 6, 39.611, False),
+                                      ('library', 11, 204.950, True)]:
+            r = group.evaluate(c, name)
+            self.assertEqual((r['controls'] + r['withheld'], r['withheld']), (21, n))
+            self.assertEqual(r['hit_focal_limit'], bounded)
+            self.assertAlmostEqual(r['held_rms_px'], rms, delta=.03)

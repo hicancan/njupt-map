@@ -23,3 +23,15 @@ The dining and dormitory controls are useful to position this frame in Z3/Z5; th
 [BV1934y1g7zT at 144 s](BV1934y1g7zT-144.json) is a close oblique view of the courtyard, steps, rooftop pipes and the shape of the southeast entrance. Eight roof/ground points on four exterior corners give **10.76 px RMS**. Six points withheld from the fit (two entrance vertices and four inner-courtyard vertices) give **42.08 px RMS**, worst **77.93 px**. Project each inner-ring vertex against the correct polygon hole: ring 0 is the exterior; ring 1 is the first interior. The courtyard discrepancies are meaningful, not rejection criteria to drop a measured point.
 
 The traced exterior, excluding the fine roof pipe/mast skyline, scores **IoU 0.9629**, mean boundary error **9.86 px** and P95 **27.20 px** on pack `1de32b67e75190d73d036b337e1d311520056b346eb251f63bae81a7f6255919`. Four external corners served the pose fit, and even the coarse model already has this outer footprint: that score does **not** certify actual interior setbacks, pipe racks or facade detail. Use the six withheld landmarks and side-by-side views when reviewing Z2 work.
+
+### How much of the 52 s position survives removing an entire object?
+
+Run `python bindings/cameras/campus/check_groups.py` to refit the pose **and focal length** from scratch with every point on the listed group withheld. All 21 source marks are used exactly once per trial as either a control or a check; the held points cannot constrain the lens. These three tests are on **one frame**, not extra views.
+
+| Object left out | Other-object controls | Held marks | Held RMS / worst (px, 1920×1080) | What the image supports |
+|---|---:|---:|---:|---|
+| Z3 second dining hall | 17 | 4 | 46.43 / 57.41 | Independently consistent with the building's placement at block scale, not an opening-by-opening model. |
+| Z5 bamboo residences 13, 14, 15 | 15 | 6 | 39.61 / 52.84 | Three rows of roof eaves behind the dining hall. No evidence of facade colour or individual window bays from this frame. |
+| Z1 entire library | 10 | 11 | 204.95 / 262.59 | **Rejected**: focal estimate hits 3300 px at the search boundary. The other buildings alone do not constrain the library in the foreground. |
+
+The previously reported Z1 silhouette check retains **two library ground points**. Its roof was not fitted, but the 0.8530 IoU must not be read as wholly independent of the building. This grouped ablation exposes the limitation without replacing its original published camera.
