@@ -26,6 +26,7 @@ class Placement:
     z: float
     yaw: float                   # radians about +z; local +y turns to (-sin yaw, cos yaw)
     room: str | None = None
+    observation_part: str | None = None
 
 
 @dataclass
@@ -35,7 +36,12 @@ class Built:
     placements: list = field(default_factory=list)
     coarse: dict = field(default_factory=dict)          # material -> Part
 
+    # Optional segmentation label. The ordinary scene always leaves this empty.
+    observation_part: str | None = None
+
     def part(self, material, coarse=False):
+        if self.observation_part:
+            material = f'{material}@{self.observation_part}'
         bucket = self.coarse if coarse else self.unique
         return bucket.setdefault(material, Part(material))
 
@@ -79,7 +85,7 @@ def seeded(text: str) -> float:
 
 
 def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: list, vocabulary: dict,
-          form_ids: dict | None = None) -> Built:
+          form_ids: dict | None = None, observation_parts: dict | None = None) -> Built:
     """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
     out = Built(grammar['id'])
     wall = grammar.get('wall', 'tile-white')
@@ -106,6 +112,9 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     parapet = roof.get('parapet_m', 0.)
 
     for polygon, base, height in solids:
+        if observation_parts is not None:
+            out.observation_part = observation_parts.get((polygon, base, height))
+        first_placement = len(out.placements)
         # A stone deck or suspended slab has its own exposed top/soffit.
         # Reserve these volumes for plain finishes, without facade-band or
         # parapet repeats on the interior of a load-bearing platform.
@@ -146,7 +155,11 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         facades(out, grammar, polygon, base, height, floors, levels, wall, rooms)
         if height >= top - .01:
             roof_equipment(out, grammar, polygon, height)
+        if out.observation_part:
+            for pl in out.placements[first_placement:]:
+                pl.observation_part = out.observation_part
 
+    out.observation_part = None
     if grammar.get('public_hall_details'):
         from .public_halls import features
         features(out, grammar, form_ids or {})
@@ -154,6 +167,7 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     anchored_roof_equipment(out, grammar, solids, vocabulary)
 
     for feature in grammar.get('features', []):
+        out.observation_part = feature.get('observation_part') if observation_parts is not None else None
         if feature.get('kind') == 'roof-screen':
             for g, _, t in solids:
                 if abs(t-top) < .02:
@@ -167,8 +181,9 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
             continue
         polygon = max((g for g, _, _ in solids), key=lambda g: -g.exterior.distance(at))
         x, y, yaw = on_edge(polygon, at)
-        params = {k: v for k, v in feature.items() if k not in ('c', 'entrance')}
-        out.placements.append(Placement(feature['c'], params, x, y, 0., yaw))
+        params = {k: v for k, v in feature.items() if k not in ('c', 'entrance', 'observation_part')}
+        out.placements.append(Placement(feature['c'], params, x, y, 0., yaw, observation_part=out.observation_part))
+    out.observation_part = None
     return out
 
 

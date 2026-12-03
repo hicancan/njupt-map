@@ -46,6 +46,8 @@ def resolve(slots: dict, wall: str):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--out', type=Path, default=ROOT / 'build' / 'twin')
+    parser.add_argument('--label-parts', action='store_true',
+                        help='separate declared architectural subjects in an ID-pass pack; coordinates and surface parameters stay identical')
     args = parser.parse_args()
 
     layers = load_layers(ROOT)
@@ -57,16 +59,21 @@ def main():
     grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}
 
     grammars = resolve_wall_tones(vocabulary['materials'], grammars)
-    material_ids = {name: i for i, name in enumerate(sorted(vocabulary['materials']))}
-
     masses, form_ids = {}, {}
+    mass_labels = {}
+    labelled_forms = {fid: label for grammar in grammars.values()
+                      for label, ids in grammar.get('observation_parts', {}).items() for fid in ids} if args.label_parts else {}
+    if labelled_forms.keys() - {f['properties']['id'] for f in forms}:
+        raise ValueError('an observation part names a missing mapped volume')
     for f in forms:
         p = f['properties']
         g = local(shape(f['geometry']))
         for polygon in getattr(g, 'geoms', [g]):
-            mass = (polygon, float(p['base']), float(p['top']))
+            mass = polygon, float(p['base']), float(p['top'])
             masses.setdefault(p['building'], []).append(mass)
             form_ids.setdefault(p['building'], {}).setdefault(p['id'], []).append(mass)
+            if p['id'] in labelled_forms:
+                mass_labels.setdefault(p['building'], {})[mass] = labelled_forms[p['id']]
     records = {f['properties']['id']: f for f in layers['buildings']}
     entrances = {f['properties']['id']: local(shape(f['geometry'])) for f in layers['entrances']}
     rooms = [(f['properties']['id'], f['properties']['parent'], local(shape(f['geometry']))) for f in layers['rooms']]
@@ -89,7 +96,7 @@ def main():
             from .public_halls import sheltered_masses
             masses[bid] = sheltered_masses(masses[bid], float(records[bid]['properties']['min_height_m']))
         built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary,
-                                       form_ids[bid])
+                                       form_ids[bid], mass_labels.get(bid, {}) if args.label_parts else None)
 
     # 2. authored exceptions reserve their placements before inferred planting
     landscape = TWIN / 'landscape'
@@ -120,6 +127,8 @@ def main():
         spec = vocabulary['components'][pl.component]
         params = grammar_mod.quantize({**spec['defaults'], **pl.params})
         slots = resolve(spec['materials'], wall)
+        if pl.observation_part:
+            slots = {slot: f'{material}@{pl.observation_part}' for slot, material in slots.items()}
         return json.dumps([pl.component, params, slots], ensure_ascii=False, sort_keys=True), spec, params, slots
     uses = {}
     keys = {}
@@ -134,6 +143,17 @@ def main():
         keys[k[0]] = k
         uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((None, pl, k))
 
+    # Subobject annotation is orthogonal to appearance. Reserve only aliases
+    # actually emitted, and only in a separately requested diagnostic pack.
+    if args.label_parts:
+        materials = vocabulary['materials']
+        emitted = {m for b in built.values() for m in set(b.unique) | set(b.coarse)}
+        emitted.update(m for _, _, _, slots in keys.values() for m in slots.values())
+        for m in sorted(emitted):
+            if '@' in m:
+                base, role = m.rsplit('@', 1)
+                materials[m] = {**materials[base], 'source_material': base, 'observation_part': role}
+    material_ids = {name: i for i, name in enumerate(sorted(vocabulary['materials']))}
     generated = {}
     def parts_of(k):
         if k[0] not in generated:
