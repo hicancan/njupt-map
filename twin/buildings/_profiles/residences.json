@@ -1,0 +1,39 @@
+{
+  "classic": {
+    "wall": "tile-white",
+    "pitch_m": 3.6,
+    "balcony_m": 0.85,
+    "bay_width_m": 2.8,
+    "roof_material": "granite-grey"
+  },
+  "court": {
+    "wall": "tile-white",
+    "pitch_m": 3.75,
+    "balcony_m": 1.05,
+    "bay_width_m": 3,
+    "roof_material": "roof-membrane",
+    "floor_ledge_m": 0.46
+  },
+  "new": {
+    "wall": "tile-warm-grey",
+    "pitch_m": 3.8,
+    "balcony_m": 0.9,
+    "bay_width_m": 2.9,
+    "roof_material": "roof-membrane",
+    "floor_ledge_m": 0.52
+  },
+  "quiet": {
+    "wall": "tile-white",
+    "pitch_m": 3.9,
+    "balcony_m": 0,
+    "bay_width_m": 2.65,
+    "roof_material": "roof-membrane"
+  },
+  "recess": {
+    "wall": "tile-white",
+    "pitch_m": 3.85,
+    "balcony_m": 1.1,
+    "bay_width_m": 2.95,
+    "roof_material": "roof-membrane"
+  }
+}

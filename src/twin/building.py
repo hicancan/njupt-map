@@ -87,6 +87,9 @@ def seeded(text: str) -> float:
 def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: list, vocabulary: dict,
           form_ids: dict | None = None, observation_parts: dict | None = None) -> Built:
     """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
+    if 'residence' in grammar:
+        from .residence import build as build_residence
+        return build_residence(grammar, record, masses)
     out = Built(grammar['id'])
     if gym := grammar.get('gym'):
         from .sports_halls import new_hall, old_hall
