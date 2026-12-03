@@ -129,3 +129,36 @@ node tests/preview-browser.mjs /path/to/chrome /path/to/example /path/to/review
 The browser test can load an official MapLibre GL JS bundle via `MAPLIBRE_JS`
 to compare actual ground projection in Chrome. Its portrait touch run is
 desktop browser emulation, not a phone performance test.
+
+
+## Interior layer handoff
+
+Use a dedicated overlay canvas above the host map. Set `transparentSky: true`
+at attach time to make the renderer's empty background transparent; actual
+terrain, foliage, architecture and water remain opaque. It is false by default.
+
+```ts
+// Present an interior layer while keeping the remaining campus legible.
+renderer.setHidden(['仙林/教3']);
+renderer.setFlatten(0.14);
+renderer.setFade(1);
+
+// Returning to the exterior. Any transition is animated by the host.
+renderer.setHidden([]);
+renderer.setFlatten(1);
+renderer.setFade(0);
+renderer.setAppearance('auto');
+```
+
+Hidden canonical buildings are absent from coarse/detail, picking, shadows
+and lake reflections. The list replaces the previous list; unknown IDs and
+room IDs are ignored. Flatten and fade affect visible campus and tagged
+context buildings, not terrain, foliage or water. Heights scale about each
+building's base; a fully flat footprint can coincide with the ground. Fade
+mixes building color toward the local authored ground tone up to 72%, without
+making geometry translucent. The renderer does not animate setters. Changing
+flatten or fade is a frame-uniform update and performs no mesh rebuild.
+
+Appearance defaults to `auto` (specified time and solar elevation). Use
+`light` or `dark` to force fixed day or night lighting. Those modes leave room
+state and the specified time intact; switching back to auto uses that time.

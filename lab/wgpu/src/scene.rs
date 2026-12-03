@@ -2,7 +2,7 @@
 use crate::look::{Crown, CrownShape, GeometryBudget, WaterPlane};
 use anyhow::{anyhow, bail, ensure, Context, Result};
 use bytemuck::{Pod, Zeroable};
-use glam::{Mat4, Quat, Vec3, Vec4};
+use glam::{Mat4, Quat, Vec2, Vec3, Vec4};
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashSet};
 
@@ -213,6 +213,9 @@ pub struct Vertex {
     pub ao: f32,
     pub material: u32,
     pub light: f32,
+    /// Low 25 bits: signed base millimetres. High 7: ground material index + 1.
+    /// Zero high bits mark geometry without a building transform.
+    pub building: u32,
 }
 #[derive(Clone)]
 struct Mesh {
@@ -228,6 +231,7 @@ struct Instance {
     building: u16,
     room: u16,
     coarse: bool,
+    context: bool,
 }
 struct Section {
     meshes: Vec<Mesh>,
@@ -280,6 +284,7 @@ impl Section {
                     ao: b[p + 9] as f32 / 255.,
                     material,
                     light: 0.,
+                    building: 0,
                 });
             }
             let mut idx = Vec::with_capacity(e);
@@ -317,6 +322,7 @@ impl Section {
                 building: us(b, i + 22),
                 room: us(b, i + 24),
                 coarse: us(b, i + 26) & 1 != 0,
+                context: us(b, i + 26) & 2 != 0,
             });
         }
         Ok(Self { meshes, instances })
@@ -329,6 +335,7 @@ const NO_ID: u16 = u16::MAX;
 pub struct RoomAppearance {
     states: BTreeMap<u16, u8>,
     highlight: Option<Highlight>,
+    hidden_buildings: HashSet<u16>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -338,6 +345,9 @@ enum Highlight {
 }
 
 impl RoomAppearance {
+    fn hides(&self, instance: &Instance) -> bool {
+        self.hidden_buildings.contains(&instance.building)
+    }
     fn vertex_code(&self, instance: &Instance) -> f32 {
         // Positive codes above 1 are reserved for renderer geometry metadata.
         let mode = match self.states.get(&instance.room) {
@@ -374,6 +384,7 @@ pub struct Scene {
     sections: BTreeMap<usize, Section>,
     hidden: HashSet<u16>,
     pub appearance: RoomAppearance,
+    building_meta: BuildingMetadata,
 }
 #[derive(Default)]
 pub struct Geometry {
@@ -383,8 +394,258 @@ pub struct Geometry {
     pub bounds: Option<(Vec3, Vec3)>,
     pub v: Vec<Vertex>,
     pub i: Vec<u32>,
-    pick: Vec<(u16, u16, usize, usize, Vec3, Vec3)>,
+    pick: Vec<PickMesh>,
+    building_bases: Option<(f32, f32)>,
 }
+struct PickMesh {
+    building: u16,
+    room: u16,
+    indexes: std::ops::Range<usize>,
+    min: Vec3,
+    max: Vec3,
+    base_z: Option<f32>,
+}
+const BASE_MASK: u32 = (1 << 25) - 1;
+const GROUND_CELL: f32 = 48.;
+
+fn encode_building(base_z: f32, ground: u32) -> u32 {
+    let mm = (base_z * 1000.).round().clamp(-16_777_216., 16_777_215.) as i32;
+    ((ground + 1) << 25) | ((mm as u32) & BASE_MASK)
+}
+fn decode_base(bits: u32) -> f32 {
+    ((bits << 7) as i32 >> 7) as f32 * 0.001
+}
+fn is_land(kind: &str) -> bool {
+    matches!(kind, "asphalt" | "grass" | "paving" | "stone" | "tile")
+}
+type AnchorKey = (u32, u32, u32);
+fn anchor_key(p: Vec3) -> AnchorKey {
+    (p.x.to_bits(), p.y.to_bits(), p.z.to_bits())
+}
+struct BuildingMetadata {
+    by_building: Vec<u32>,
+    by_context: BTreeMap<AnchorKey, u32>,
+    ground: Option<GroundLookup>,
+    fallback: u32,
+}
+impl BuildingMetadata {
+    fn index_context(&mut self, section: &Section) {
+        let Self {
+            by_context,
+            ground,
+            fallback,
+            ..
+        } = self;
+        for inst in section.instances.iter().filter(|i| i.context) {
+            by_context.entry(anchor_key(inst.pos)).or_insert_with(|| {
+                let material = ground
+                    .as_ref()
+                    .map_or(*fallback, |g| g.sample(inst.pos.truncate()));
+                encode_building(inst.pos.z, material)
+            });
+        }
+    }
+
+    fn for_instance(&self, inst: &Instance) -> u32 {
+        if inst.context {
+            return self
+                .by_context
+                .get(&anchor_key(inst.pos))
+                .copied()
+                .unwrap_or_else(|| encode_building(inst.pos.z, self.fallback));
+        }
+        self.by_building
+            .get(inst.building as usize)
+            .copied()
+            .unwrap_or(0)
+    }
+}
+
+struct LandTriangle {
+    points: [Vec2; 3],
+    z: f32,
+    material: u32,
+}
+fn capture_triangle_distance(t: [Vec2; 3], p: Vec2) -> f32 {
+    let (mut pos, mut neg, mut best) = (false, false, f32::MAX);
+    for i in 0..3 {
+        let edge = t[(i + 1) % 3] - t[i];
+        let delta = p - t[i];
+        let cross = edge.perp_dot(delta);
+        pos |= cross > 0.;
+        neg |= cross < 0.;
+        let denom = edge.length_squared();
+        if denom > 0. {
+            let k = ((delta.x * edge.x + delta.y * edge.y) / denom).clamp(0., 1.);
+            best = best.min((delta - edge * k).length_squared());
+        }
+    }
+    if pos && neg {
+        best
+    } else {
+        0.
+    }
+}
+fn ground_cell(p: Vec2) -> (i32, i32) {
+    (
+        (p.x / GROUND_CELL).floor() as i32,
+        (p.y / GROUND_CELL).floor() as i32,
+    )
+}
+
+struct GroundLookup {
+    land: Vec<LandTriangle>,
+    cells: BTreeMap<(i32, i32), Vec<usize>>,
+    broad: Vec<usize>,
+    fallback: u32,
+}
+impl GroundLookup {
+    fn new(manifest: &Manifest, eager: &Section) -> Self {
+        let mut land = Vec::new();
+        let mut cells = BTreeMap::<(i32, i32), Vec<usize>>::new();
+        let mut broad = Vec::new();
+        let fallback = manifest
+            .materials
+            .iter()
+            .position(|m| m.pattern.kind == "grass")
+            .or_else(|| {
+                manifest
+                    .materials
+                    .iter()
+                    .position(|m| is_land(&m.pattern.kind))
+            })
+            .unwrap_or(0) as u32;
+        for inst in eager
+            .instances
+            .iter()
+            .filter(|i| i.building == NO_ID && !i.context)
+        {
+            let Some(mesh) = inst
+                .mesh
+                .checked_sub(manifest.palette.count)
+                .and_then(|i| eager.meshes.get(i))
+            else {
+                continue;
+            };
+            let Some(v) = mesh.verts.first() else {
+                continue;
+            };
+            let kind = manifest.materials[v.material as usize]
+                .pattern
+                .kind
+                .as_str();
+            if !is_land(kind) {
+                continue;
+            }
+            let w = |i: u32| inst.q * Vec3::from_array(mesh.verts[i as usize].position) + inst.pos;
+            for t in mesh.idx.chunks_exact(3) {
+                let [a, b, c] = [w(t[0]), w(t[1]), w(t[2])];
+                let [p, q, r] = [a.truncate(), b.truncate(), c.truncate()];
+                // Walls around the lake or road apron do not represent its ground surface.
+                if ((q - p).perp_dot(r - p)).abs() < 1e-5 {
+                    continue;
+                }
+                let (x0, y0) = ground_cell(p.min(q).min(r));
+                let (x1, y1) = ground_cell(p.max(q).max(r));
+                let id = land.len();
+                land.push(LandTriangle {
+                    points: [p, q, r],
+                    z: (a.z + b.z + c.z) / 3.,
+                    material: v.material,
+                });
+                if i64::from(x1) - i64::from(x0) > 15 || i64::from(y1) - i64::from(y0) > 15 {
+                    broad.push(id); // Prevent giant triangles consuming memory in the grid.
+                } else {
+                    for x in x0..=x1 {
+                        for y in y0..=y1 {
+                            cells.entry((x, y)).or_default().push(id);
+                        }
+                    }
+                }
+            }
+        }
+        Self {
+            land,
+            cells,
+            broad,
+            fallback,
+        }
+    }
+    fn sample(&self, p: Vec2) -> u32 {
+        let Self {
+            land,
+            cells,
+            broad,
+            fallback,
+        } = self;
+        let cell = ground_cell(p);
+        let mut best = (f32::INFINITY, f32::NEG_INFINITY, *fallback);
+        let mut measure = |t: &LandTriangle| {
+            let d = capture_triangle_distance(t.points, p);
+            if d < best.0
+                || (d == best.0 && (t.z > best.1 || (t.z == best.1 && t.material < best.2)))
+            {
+                best = (d, t.z, t.material);
+            }
+        };
+        for &id in broad {
+            measure(&land[id]);
+        }
+        for x in cell.0.saturating_sub(1)..=cell.0.saturating_add(1) {
+            for y in cell.1.saturating_sub(1)..=cell.1.saturating_add(1) {
+                if let Some(ids) = cells.get(&(x, y)) {
+                    for &id in ids {
+                        measure(&land[id]);
+                    }
+                }
+            }
+        }
+        if best.0 > GROUND_CELL * GROUND_CELL {
+            // The rare anchor outside sampled coverage still receives the true nearest land.
+            for t in land {
+                let d = capture_triangle_distance(t.points, p);
+                if d < best.0
+                    || (d == best.0 && (t.z > best.1 || (t.z == best.1 && t.material < best.2)))
+                {
+                    best = (d, t.z, t.material);
+                }
+            }
+        }
+        best.2
+    }
+}
+
+fn building_metadata(manifest: &Manifest, eager: &Section) -> BuildingMetadata {
+    let ground = GroundLookup::new(manifest, eager);
+    let fallback = ground.fallback;
+    let mut by_building = vec![0; manifest.buildings.len()];
+    for inst in &eager.instances {
+        if !inst.context && inst.coarse {
+            if let Some(metadata) = by_building.get_mut(inst.building as usize) {
+                if *metadata == 0 {
+                    *metadata = encode_building(inst.pos.z, ground.sample(inst.pos.truncate()));
+                }
+            }
+        }
+    }
+    for metadata in &mut by_building {
+        if *metadata == 0 {
+            *metadata = encode_building(0., fallback);
+        }
+    }
+    let mut metadata = BuildingMetadata {
+        by_building,
+        by_context: BTreeMap::new(),
+        ground: (!ground.land.is_empty()).then_some(ground),
+        fallback,
+    };
+    metadata.index_context(eager);
+    if manifest.chunks.is_empty() {
+        metadata.ground = None;
+    }
+    metadata
+}
+
 impl Scene {
     pub fn new(json: &str, b: &[u8]) -> Result<Self> {
         Self::from_manifest(serde_json::from_str(json)?, b)
@@ -404,6 +665,7 @@ impl Scene {
             ((l + r) * 0.5 - x).powi(2) + ((b + t) * 0.5 - y).powi(2)
         };
         priority.sort_by(|&a, &b| distance(a).total_cmp(&distance(b)).then(a.cmp(&b)));
+        let building_meta = building_metadata(&manifest, &eager);
         let s = Self {
             manifest,
             eager,
@@ -412,6 +674,7 @@ impl Scene {
             sections: BTreeMap::new(),
             hidden: HashSet::new(),
             appearance: RoomAppearance::default(),
+            building_meta,
         };
         s.validate(&s.eager, true)?;
         Ok(s)
@@ -434,6 +697,10 @@ impl Scene {
             ensure!(
                 i.room == 65535 || (i.room as usize) < self.manifest.rooms.len(),
                 "bad room reference"
+            );
+            ensure!(
+                !i.context || (i.building == NO_ID && i.room == NO_ID),
+                "noncanonical context must not carry an entity id"
             );
         }
         Ok(())
@@ -469,8 +736,12 @@ impl Scene {
         );
         let sec = Section::parse(b, &self.manifest.materials)?;
         self.validate(&sec, false)?;
+        self.building_meta.index_context(&sec);
         self.hidden.extend(c.buildings.iter().copied());
         self.sections.insert(id, sec);
+        if self.sections.len() == self.manifest.chunks.len() {
+            self.building_meta.ground = None;
+        }
         Ok(())
     }
     pub fn visible(&self, cam: &Camera) -> Vec<usize> {
@@ -575,13 +846,24 @@ impl Scene {
             .or_else(|| b.map(Highlight::Building));
         Ok(())
     }
+    pub fn set_hidden(&mut self, ids: &[u32]) -> Result<()> {
+        ensure!(
+            ids.iter()
+                .all(|&id| (id as usize) < self.manifest.buildings.len() && id < u32::from(NO_ID)),
+            "bad hidden building index"
+        );
+        self.appearance.hidden_buildings = ids.iter().map(|&id| id as u16).collect();
+        Ok(())
+    }
     pub fn section_appearance_changed(&self, id: Option<usize>, old: &RoomAppearance) -> bool {
         let s = id.map_or(&self.eager, |i| &self.sections[&i]);
         s.instances.iter().any(|inst| {
             if id.is_none() && inst.coarse && self.hidden.contains(&inst.building) {
                 return false;
             }
-            old.vertex_code(inst) != self.appearance.vertex_code(inst)
+            let hidden_now = self.appearance.hides(inst);
+            old.hides(inst) != hidden_now
+                || (!hidden_now && old.vertex_code(inst) != self.appearance.vertex_code(inst))
         })
     }
     pub fn bake(&self) -> Geometry {
@@ -604,7 +886,9 @@ impl Scene {
     fn append(&self, s: &Section, eager: bool, crowns: bool, g: &mut Geometry) {
         let p = self.manifest.palette.count;
         for inst in &s.instances {
-            if eager && inst.coarse && self.hidden.contains(&inst.building) {
+            if self.appearance.hides(inst)
+                || (eager && inst.coarse && self.hidden.contains(&inst.building))
+            {
                 continue;
             }
             let m = if inst.mesh < p {
@@ -612,7 +896,7 @@ impl Scene {
             } else {
                 &s.meshes[inst.mesh - p]
             };
-            if crowns && !eager && inst.building == u16::MAX && inst.room == u16::MAX {
+            if crowns && !eager && !inst.context && inst.building == NO_ID && inst.room == NO_ID {
                 if let Some((crown, min, max)) = m
                     .crown
                     .and_then(|shape| shape.instance(inst.pos, inst.q, m.verts[0].material))
@@ -632,12 +916,21 @@ impl Scene {
             let mut mn = Vec3::splat(f32::MAX);
             let mut mx = -mn;
             let vertex_code = self.appearance.vertex_code(inst);
+            let building = self.building_meta.for_instance(inst);
+            if building != 0 && !m.idx.is_empty() {
+                let z = decode_base(building);
+                g.building_bases = Some(
+                    g.building_bases
+                        .map_or((z, z), |(a, b)| (a.min(z), b.max(z))),
+                );
+            }
             for v in &m.verts {
                 let mut v = *v;
                 let p = inst.q * Vec3::from_array(v.position) + inst.pos;
                 v.position = p.to_array();
                 v.normal = (inst.q * Vec3::from_array(v.normal)).to_array();
                 v.light = vertex_code;
+                v.building = building;
                 mn = mn.min(p);
                 mx = mx.max(p);
                 g.v.push(v)
@@ -646,9 +939,23 @@ impl Scene {
             if !m.idx.is_empty() {
                 g.bounds = Some(g.bounds.map_or((mn, mx), |(a, b)| (a.min(mn), b.max(mx))));
             }
-            if inst.building != 65535 {
-                g.pick
-                    .push((inst.building, inst.room, ib, g.i.len(), mn, mx));
+            let opaque_land = eager
+                && m.verts.first().is_some_and(|v| {
+                    let kind = self.manifest.materials[v.material as usize]
+                        .pattern
+                        .kind
+                        .as_str();
+                    is_land(kind) || kind == "water"
+                });
+            if !m.idx.is_empty() && (inst.building != NO_ID || inst.context || opaque_land) {
+                g.pick.push(PickMesh {
+                    building: inst.building,
+                    room: inst.room,
+                    indexes: ib..g.i.len(),
+                    min: mn,
+                    max: mx,
+                    base_z: (building != 0).then(|| decode_base(building)),
+                });
             }
         }
     }
@@ -670,20 +977,65 @@ impl Geometry {
     pub fn hit(&self, cam: &Camera, x: f32, y: f32) -> Option<(u16, f32)> {
         self.hit_entity(cam, x, y).map(|h| (h.building, h.distance))
     }
+    pub fn scaled_bounds(&self, scale: f32) -> Option<(Vec3, Vec3)> {
+        let (mut low, mut high) = self.bounds?;
+        if let Some((a, b)) = self.building_bases {
+            let transformed_low = flatten_z(low.z, if scale <= 1. { a } else { b }, scale);
+            let transformed_high = flatten_z(high.z, if scale <= 1. { b } else { a }, scale);
+            low.z = low.z.min(transformed_low);
+            high.z = high.z.max(transformed_high);
+        }
+        Some((low, high))
+    }
+
     pub fn hit_entity(&self, cam: &Camera, x: f32, y: f32) -> Option<EntityHit> {
+        self.ray_hit(cam, x, y, 1., false)
+    }
+    pub fn hit_entity_scaled(&self, cam: &Camera, x: f32, y: f32, scale: f32) -> Option<EntityHit> {
+        self.ray_hit_scaled(cam, x, y, scale)
+            .filter(|h| h.building != NO_ID)
+    }
+    /// Includes opaque ground/context as a hit with no entity ID. Compare hits
+    /// across batches by distance before discarding that sentinel.
+    pub fn ray_hit_scaled(&self, cam: &Camera, x: f32, y: f32, scale: f32) -> Option<EntityHit> {
+        self.ray_hit(cam, x, y, scale, true)
+    }
+    fn ray_hit(
+        &self,
+        cam: &Camera,
+        x: f32,
+        y: f32,
+        scale: f32,
+        blockers: bool,
+    ) -> Option<EntityHit> {
+        if !scale.is_finite() || scale < 0. {
+            return None;
+        }
         let inv = cam.vp().inverse();
         let near = inv.project_point3(Vec3::new(2. * x - 1., 1. - 2. * y, 0.));
         let dir = (inv.project_point3(Vec3::new(2. * x - 1., 1. - 2. * y, 1.)) - near).normalize();
         let mut best = f32::MAX;
         let mut hit = None;
-        for &(building, room, a, b, mn, mx) in &self.pick {
-            let t0 = (mn - near) / dir;
-            let t1 = (mx - near) / dir;
-            if t0.min(t1).max_element().max(0.) > t0.max(t1).min_element().min(best) {
+        for shape in &self.pick {
+            if !blockers && shape.building == NO_ID {
                 continue;
             }
-            for t in self.i[a..b].chunks_exact(3) {
-                let p = |i: usize| Vec3::from_array(self.v[t[i] as usize].position);
+            let (mut mn, mut mx) = (shape.min, shape.max);
+            if let Some(z) = shape.base_z {
+                mn.z = flatten_z(mn.z, z, scale);
+                mx.z = flatten_z(mx.z, z, scale);
+            }
+            if !ray_bounds(near, dir, mn, mx, best) {
+                continue;
+            }
+            for t in self.i[shape.indexes.clone()].chunks_exact(3) {
+                let p = |i: usize| {
+                    let mut p = Vec3::from_array(self.v[t[i] as usize].position);
+                    if let Some(z) = shape.base_z {
+                        p.z = flatten_z(p.z, z, scale);
+                    }
+                    p
+                };
                 let e1 = p(1) - p(0);
                 let e2 = p(2) - p(0);
                 let h = dir.cross(e2);
@@ -699,8 +1051,8 @@ impl Geometry {
                 if u >= 0. && v >= 0. && u + v <= 1. && d > 0. && d < best {
                     best = d;
                     hit = Some(EntityHit {
-                        building,
-                        room: (room != NO_ID).then_some(room),
+                        building: shape.building,
+                        room: (shape.room != NO_ID && scale > 0.).then_some(shape.room),
                         distance: d,
                     });
                 }
@@ -709,6 +1061,35 @@ impl Geometry {
         hit
     }
 }
+fn flatten_z(z: f32, base: f32, scale: f32) -> f32 {
+    if scale == 1. {
+        z
+    } else {
+        base + (z - base) * scale
+    }
+}
+fn ray_bounds(o: Vec3, d: Vec3, low: Vec3, high: Vec3, limit: f32) -> bool {
+    let (mut begin, mut end) = (0f32, limit);
+    for axis in 0..3 {
+        if d[axis].abs() <= 1e-10 {
+            if o[axis] < low[axis] || o[axis] > high[axis] {
+                return false;
+            }
+        } else {
+            let (a, b) = (
+                (low[axis] - o[axis]) / d[axis],
+                (high[axis] - o[axis]) / d[axis],
+            );
+            begin = begin.max(a.min(b));
+            end = end.min(a.max(b));
+            if begin > end {
+                return false;
+            }
+        }
+    }
+    true
+}
+
 pub fn sun(iso: &str) -> Result<Vec3> {
     use chrono::{DateTime, Datelike, FixedOffset, NaiveDateTime, TimeZone, Timelike};
     let tz = FixedOffset::east_opt(8 * 3600).unwrap();
@@ -753,4 +1134,203 @@ pub fn rgb(s: &str) -> Result<[f32; 3]> {
             ((c + 0.055) / 1.055).powf(2.4)
         }
     }))
+}
+
+#[cfg(test)]
+mod visibility_tests {
+    use super::*;
+
+    fn instance(x: f32, z: f32, mesh: usize, building: u16, room: u16, coarse: bool) -> Instance {
+        Instance {
+            pos: Vec3::new(x, 0., z),
+            q: Quat::IDENTITY,
+            mesh,
+            building,
+            room,
+            coarse,
+            context: false,
+        }
+    }
+
+    fn mesh(z: f32, material: u32) -> Mesh {
+        let verts = [[-4., -4., z], [4., -4., z], [0., 4., z]].map(|position| Vertex {
+            position,
+            normal: [0., 0., 1.],
+            uv: [0.; 2],
+            ao: 1.,
+            material,
+            light: 0.,
+            building: 0,
+        });
+        Mesh {
+            verts: verts.into(),
+            idx: vec![0, 1, 2],
+            palette: false,
+            crown: None,
+        }
+    }
+
+    fn scene(context: bool) -> Scene {
+        let mut manifest: Manifest = serde_json::from_str(
+            r##"{
+            "format":"njupt-twin/2", "pack":"twin.pack", "eager":{"offset":0,"length":14,"raw_length":32},
+            "palette":{"count":0,"offset":14,"length":14,"raw_length":32}, "chunks":[],
+            "buildings":["Main", "Neighbor"], "rooms":["Main-101"],
+            "materials":[
+                {"base_color":"#556677","metallic":0,"roughness":1,"pattern":{"kind":"plain"}},
+                {"base_color":"#228844","metallic":0,"roughness":1,"pattern":{"kind":"grass"}},
+                {"base_color":"#837194","metallic":0,"roughness":1,"pattern":{"kind":"paving"}}
+            ]
+        }"##,
+        )
+        .unwrap();
+        let mut eager = Section {
+            meshes: vec![mesh(0., 1), mesh(0., 2), mesh(6., 0)],
+            instances: vec![
+                instance(0., -1., 0, NO_ID, NO_ID, false),
+                instance(20., 0., 1, NO_ID, NO_ID, false),
+                instance(0., 1.234, 2, 0, NO_ID, true),
+                instance(20., -2.127, 2, 1, NO_ID, true),
+            ],
+        };
+        if context {
+            eager.instances.push(Instance {
+                context: true,
+                ..instance(0., 3., 2, NO_ID, NO_ID, false)
+            });
+        }
+        manifest.chunks = (0..2)
+            .map(|id| Chunk {
+                id: id.to_string(),
+                bounds: [-128., -128., 128., 128.],
+                buildings: vec![],
+                span: Span {
+                    offset: 28 + id * 14,
+                    length: 14,
+                    raw_length: 264,
+                },
+            })
+            .collect();
+        let building_meta = building_metadata(&manifest, &eager);
+        let detail = Section {
+            meshes: vec![mesh(1., 0)],
+            instances: vec![instance(0., 6.234, 0, 0, 0, false)],
+        };
+        Scene {
+            manifest,
+            eager,
+            palette: Some(vec![]),
+            priority: vec![],
+            sections: BTreeMap::from([(0, detail)]),
+            hidden: HashSet::from([0]),
+            appearance: RoomAppearance::default(),
+            building_meta,
+        }
+    }
+
+    #[test]
+    fn canonical_mask_removes_coarse_and_detail_without_replacing_lod_state() {
+        let mut scene = scene(false);
+        let baseline = scene.appearance.clone();
+        assert!(scene.set_hidden(&[0, 12]).is_err());
+        assert!(!scene.section_appearance_changed(Some(0), &baseline));
+        scene.set_hidden(&[0]).unwrap();
+        assert!(!scene.section_appearance_changed(None, &baseline)); // its eager shell was already retired
+        assert!(scene.section_appearance_changed(Some(0), &baseline));
+        assert!(scene.bake_section(Some(0)).i.is_empty());
+        scene.set_hidden(&[]).unwrap();
+        assert_eq!(scene.bake_section(Some(0)).i.len(), 3);
+        assert_eq!(scene.hidden_count(), 1);
+        scene.set_hidden(&[1]).unwrap();
+        assert!(scene.section_appearance_changed(None, &baseline));
+        assert_eq!(scene.bake_section(None).i.len(), 6); // only the two land patches
+    }
+
+    #[test]
+    fn ground_material_and_base_are_shared_by_all_building_parts() {
+        let scene = scene(true);
+        assert_eq!(std::mem::offset_of!(Vertex, building), 44);
+        assert_eq!(std::mem::size_of::<Vertex>(), 48);
+        let detail = scene.bake_section(Some(0));
+        let eager = scene.bake_section(None);
+        assert_eq!(detail.v[0].building >> 25, 2); // grass under Main
+        assert!((decode_base(detail.v[0].building) - 1.234).abs() < 1e-6);
+        assert_eq!(eager.v[6].building >> 25, 3); // paved Neighbor
+        assert!((decode_base(eager.v[6].building) + 2.127).abs() < 1e-6);
+        assert_eq!(eager.v[0].building, 0);
+        assert_eq!(eager.v[9].building >> 25, 2); // contextual roof; never an entity
+        assert!((decode_base(eager.v[9].building) - 3.).abs() < 1e-6);
+    }
+
+    #[test]
+    fn streaming_context_parts_share_nearest_material_and_quantized_base() {
+        // Distinct shell and window heights encoded in their mesh vertices.
+        // They carry the same footprint transform in the NJTS instances.
+        let mut raw = b"NJTS".to_vec();
+        for count in [2u32, 2, 6, 6, 0, 0, 0] {
+            raw.extend(count.to_le_bytes());
+        }
+        for offset in [0u32, 3] {
+            for count in [offset, 3, offset, 3] {
+                raw.extend(count.to_le_bytes());
+            }
+            raw.extend(1f32.to_le_bytes());
+            raw.extend([0; 4]);
+        }
+        for z in [4i16, 3] {
+            for pos in [[-1i16, -1, z], [1, -1, z], [0, 1, z]] {
+                for value in pos {
+                    raw.extend(value.to_le_bytes());
+                }
+                raw.extend([0; 10]);
+            }
+        }
+        for i in [0u32, 1, 2, 0, 1, 2] {
+            raw.extend(i.to_le_bytes());
+        }
+        for mesh in [0u16, 1] {
+            for c in [20f32, 0., 2.345] {
+                raw.extend(c.to_le_bytes());
+            }
+            for value in [0u16, 0, 0, 32767, mesh, NO_ID, NO_ID, 2] {
+                raw.extend(value.to_le_bytes());
+            }
+            raw.extend([0; 4]);
+        }
+        let mut scene = scene(false);
+        assert!(scene.building_meta.by_context.is_empty());
+        assert!(scene.building_meta.ground.is_some());
+        assert!(scene.add(1, &raw[..raw.len() - 1]).is_err());
+        assert!(scene.building_meta.by_context.is_empty());
+        scene.add(1, &raw).unwrap();
+        assert!(scene.building_meta.ground.is_none()); // all chunks now loaded
+        assert_eq!(scene.building_meta.by_context.len(), 1);
+        let section = scene.bake_section(Some(1));
+        let key = section.v[0].building;
+        assert_eq!(key >> 25, 3); // nearest pavement; fallback is grass (2)
+        assert!((decode_base(key) - 2.345).abs() < 1e-6);
+        assert!(section.v.iter().all(|v| v.building == key));
+        assert_ne!(section.v[0].position[2], section.v[3].position[2]);
+    }
+
+    #[test]
+    fn scaled_hit_matches_transformed_triangle_and_respects_opaque_context() {
+        let geom = scene(false).bake_section(Some(0));
+        let cam = Camera::looking(Vec3::new(0., -0.01, 20.), Vec3::ZERO, 512, 512);
+        let a = geom.hit_entity_scaled(&cam, 0.5, 0.5, 1.).unwrap();
+        let b = geom.hit_entity_scaled(&cam, 0.5, 0.5, 0.5).unwrap();
+        let z = geom.hit_entity_scaled(&cam, 0.5, 0.5, 0.).unwrap();
+        assert_eq!((a.building, a.room), (0, Some(0)));
+        assert_eq!(z.room, None);
+        assert!((b.distance - a.distance - 3.).abs() < 0.005);
+        let (min, max) = geom.scaled_bounds(0.).unwrap();
+        assert!(min.z < 1.235 && max.z > 7.233);
+        let both = scene(true).bake();
+        assert_eq!(both.hit_entity(&cam, 0.5, 0.5).unwrap().room, Some(0));
+        assert_eq!(
+            both.ray_hit_scaled(&cam, 0.5, 0.5, 1.).unwrap().building,
+            NO_ID
+        );
+        assert!(both.hit_entity_scaled(&cam, 0.5, 0.5, 1.).is_none());
+    }
 }

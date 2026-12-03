@@ -14,6 +14,7 @@ export interface Camera {
 }
 
 export type RoomState = 'lit' | 'free' | 'busy';
+export type Appearance = 'auto' | 'light' | 'dark';
 export interface PickResult {
   building: EntityId | null;
   /** Only when the visible mesh hit has an authored room binding. */
@@ -49,6 +50,8 @@ export interface FrameStats {
 export interface AttachOptions {
   manifestUrl: string | URL;
   packUrl: string | URL;
+  /** Default false. Make only the rendered background transparent, not geometry or reflections. */
+  transparentSky?: boolean;
 }
 
 export interface CampusRenderer {
@@ -63,6 +66,14 @@ export interface CampusRenderer {
   setTime(time: Date): void;
   /** Replace all room states. Unknown ID strings are ignored; unlisted rooms are unlit. */
   setRoomStates(states: ReadonlyMap<EntityId, RoomState>): void;
+  /** Replace hidden canonical building IDs. Pass [] to show all. Unknown/room IDs are ignored. */
+  setHidden(ids: readonly EntityId[]): void;
+  /** Default auto uses the supplied time; light and dark force fixed day/night lighting. */
+  setAppearance(mode: Appearance): void;
+  /** Building height multiplier in [0,1] relative to each base. Default 1. */
+  setFlatten(scale: number): void;
+  /** Blend building shading toward local ground, up to 72% at amount 1. Default 0. */
+  setFade(amount: number): void;
   /** Null clears. A noncanonical/unknown ID returns false without changing selection. */
   setHighlight(buildingOrRoom: EntityId | null): boolean;
   /** CSS pixels from the top-left of the caller's canvas, on the last presented view. */

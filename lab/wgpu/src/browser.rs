@@ -19,6 +19,7 @@ pub struct Viewer {
     renderer: Renderer,
     scene: Scene,
     config: wgpu::SurfaceConfiguration,
+    appearance: u8,
 }
 #[wasm_bindgen]
 impl Viewer {
@@ -28,6 +29,7 @@ impl Viewer {
         manifest: String,
         eager: Vec<u8>,
         gl: bool,
+        transparent_sky: Option<bool>,
     ) -> Result<Viewer, JsValue> {
         if gl && !supports_webgl() {
             return Err(err("This WebGPU-only build has no WebGL 2 fallback."));
@@ -47,9 +49,11 @@ impl Viewer {
         let surface = inst
             .create_surface(wgpu::SurfaceTarget::Canvas(canvas))
             .map_err(err)?;
-        let (renderer, config) = Renderer::create(&inst, Some(&surface), &scene, width, height)
-            .await
-            .map_err(err)?;
+        let (renderer, config) = Renderer::create_with_alpha(
+            &inst,Some(&surface),&scene,width,height,transparent_sky.unwrap_or(false),
+        )
+        .await
+        .map_err(err)?;
         Ok(Self {
             surface,
             instance: inst,
@@ -57,6 +61,7 @@ impl Viewer {
             renderer,
             scene,
             config: config.ok_or_else(|| err("no surface configuration"))?,
+            appearance: 0,
         })
     }
     pub fn bind_canvas(&mut self, canvas: web_sys::HtmlCanvasElement) -> Result<(), JsValue> {
@@ -110,6 +115,21 @@ impl Viewer {
         self.renderer.reload(&self.scene);
         Ok(())
     }
+    pub fn set_hidden(&mut self, ids: &[u32]) -> Result<(), JsValue> {
+        self.scene.set_hidden(ids).map_err(err)?;
+        self.renderer.reload(&self.scene);
+        Ok(())
+    }
+    pub fn set_appearance(&mut self, value: u8) -> Result<(), JsValue> {
+        if value > 2 {
+            return Err(err("appearance must be auto (0), light (1), or dark (2)"));
+        }
+        self.appearance = value;
+        Ok(())
+    }
+    pub fn set_building_view(&mut self, flatten: f32, fade: f32) -> Result<(), JsValue> {
+        self.renderer.set_building_view(flatten, fade).map_err(err)
+    }
     pub fn highlight(&mut self, building: u32, room: u32) -> Result<(), JsValue> {
         self.scene.set_highlight(building, room).map_err(err)?;
         self.renderer.reload(&self.scene);
@@ -126,7 +146,12 @@ impl Viewer {
         }
         let frame = self.surface.get_current_texture().map_err(err)?;
         let view = frame.texture.create_view(&Default::default());
-        let draws = self.renderer.draw(&view, &c, sun(iso).map_err(err)?, t);
+        let solar = match self.appearance {
+            1 => glam::Vec3::new(-0.36, -0.32, 0.87).normalize(),
+            2 => glam::Vec3::new(-0.04, 0.52, -0.85).normalize(),
+            _ => sun(iso).map_err(err)?,
+        };
+        let draws = self.renderer.draw(&view, &c, solar, t);
         frame.present();
         Ok(draws)
     }

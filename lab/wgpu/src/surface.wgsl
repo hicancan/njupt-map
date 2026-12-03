@@ -5,9 +5,14 @@ struct Palette {entries:array<Material,64>}
 @group(0) @binding(2) var shadow_near:texture_depth_2d;
 @group(0) @binding(3) var shadow_far:texture_depth_2d;
 @group(0) @binding(4) var shadow_sample:sampler_comparison;
-struct In {@location(0) p:vec3<f32>,@location(1) n:vec3<f32>,@location(2) uv:vec2<f32>,@location(3) ao:f32,@location(4) mat:u32,@location(5) lit:f32}
-struct V {@builtin(position) clip:vec4<f32>,@location(0) p:vec3<f32>,@location(1) n:vec3<f32>,@location(2) uv:vec2<f32>,@location(3) ao:f32,@location(4) @interpolate(flat) mat:u32,@location(5) lit:f32}
-@vertex fn vs(i:In)->V{var o:V;o.clip=frame.vp*vec4<f32>(i.p,1);o.p=i.p;o.n=i.n;o.uv=i.uv;o.ao=i.ao;o.mat=i.mat;o.lit=i.lit;return o;}
+struct In {@location(0) p:vec3<f32>,@location(1) n:vec3<f32>,@location(2) uv:vec2<f32>,@location(3) ao:f32,@location(4) mat:u32,@location(5) lit:f32,@location(6) building:u32}
+struct V {@builtin(position) clip:vec4<f32>,@location(0) p:vec3<f32>,@location(1) n:vec3<f32>,@location(2) uv:vec2<f32>,@location(3) ao:f32,@location(4) @interpolate(flat) mat:u32,@location(5) features:vec2<f32>}
+fn mesh_vertex(i:In,vp:mat4x4<f32>)->V {
+    let p=building_position(i.p,i.building,frame.presentation.x);
+    let n=building_normal(i.n,i.building,frame.presentation.x);
+    return V(vp*vec4<f32>(p,1.),p,n,i.uv,i.ao,i.mat,vec2<f32>(i.lit,f32(ground_material_key(i.building))));
+}
+@vertex fn vs(i:In)->V{ return mesh_vertex(i,frame.vp); }
 fn hash(p:vec2<f32>)->f32{let v=fract(vec3<f32>(p.xyx)*vec3<f32>(0.1031,0.11369,0.13787));let r=v+dot(v,v.yzx+19.19);return fract((r.x+r.y)*r.z);}
 fn noise(p:vec2<f32>)->f32{let u=fract(p);let t=u*u*(3.-2.*u);let c=floor(p);return mix(mix(hash(c),hash(c+vec2<f32>(1,0)),t.x),mix(hash(c+vec2<f32>(0,1)),hash(c+1.),t.x),t.y);}
 // Box-filter the true joint coverage rather than fading distant masonry to
@@ -41,14 +46,14 @@ fn masonry(base:vec3<f32>,joint_color:vec3<f32>,uv:vec2<f32>,footprint:vec2<f32>
 }
 @vertex fn vs_crown(i:CrownInput,@builtin(vertex_index) vid:u32)->V {
     let c=crown_point(i,vid);
-    return V(frame.vp*vec4<f32>(c.p,1.),c.p,c.n,c.uv,0.86,i.mat,2.+c.seed);
+    return V(frame.vp*vec4<f32>(c.p,1.),c.p,c.n,c.uv,0.86,i.mat,vec2<f32>(2.+c.seed,0.));
 }
 @vertex fn vs_reflected(i:In)->V {
-    return V(frame.reflected_vp*vec4<f32>(i.p,1.),i.p,i.n,i.uv,i.ao,i.mat,i.lit);
+    return mesh_vertex(i,frame.reflected_vp);
 }
 @vertex fn vs_reflected_crown(i:CrownInput,@builtin(vertex_index) vid:u32)->V {
     let c=crown_point(i,vid);
-    return V(frame.reflected_vp*vec4<f32>(c.p,1.),c.p,c.n,c.uv,0.86,i.mat,2.+c.seed);
+    return V(frame.reflected_vp*vec4<f32>(c.p,1.),c.p,c.n,c.uv,0.86,i.mat,vec2<f32>(2.+c.seed,0.));
 }
 fn shadow_uv(m:mat4x4<f32>,p:vec3<f32>)->vec3<f32>{let q=m*vec4<f32>(p,1.);return vec3<f32>(q.x*.5+.5,.5-q.y*.5,q.z);}
 fn in_map(q:vec3<f32>)->bool{return all(q>vec3<f32>(.005,.005,0))&&all(q<vec3<f32>(.995,.995,1));}
@@ -86,6 +91,14 @@ fn cast_shadow(p:vec3<f32>,n:vec3<f32>,sun_height:f32)->f32 {
 }
 fn oct(n:vec3<f32>)->vec2<f32>{let v=n/(abs(n.x)+abs(n.y)+abs(n.z));if v.z<0.{return (1.-abs(v.yx))*sign(v.xy)*.5+.5;}return v.xy*.5+.5;}
 struct Out {@location(0) hdr:vec4<f32>, @location(1) nd:vec4<f32>}
+fn building_fade(color:vec3<f32>,key:f32,day:f32,visibility:f32)->vec3<f32> {
+    if key<.5 || frame.presentation.y<=0. { return color; }
+    let ground=palette.entries[min(u32(key+.5)-1u,63u)].base_rough.rgb;
+    let h=frame.sun.z;
+    let sky=vec3<f32>(.34,.40,.51)*mix(vec3<f32>(.19,.235,.35),vec3<f32>(1.),day);
+    let direct=.96*solar_tint(h)*(2.85/PI*smoothstep(-.019,.12,h)*max(h,0.)*visibility);
+    return mix(color,ground*(sky+direct),frame.presentation.y*.72);
+}
 fn room_appearance(base:vec3<f32>,code:f32,emission:f32,day:f32)->vec3<f32> {
  let highlighted=code < -6.0;
  let room_mode=code+select(0.0,8.0,highlighted);
@@ -104,8 +117,8 @@ fn room_appearance(base:vec3<f32>,code:f32,emission:f32,day:f32)->vec3<f32> {
  var n=normalize(i.n);var base=m.base_rough.rgb;let rough=max(m.base_rough.w,.05);let metal=m.joint_metal.w;
  let world_footprint=length(fwidth(i.p.xy));
  let variation=m.extra.x;let size=max(m.size_joint_kind.xy,vec2<f32>(.001));let t=frame.screen.z;
- let card=i.lit>=2.;
- if card && crown_coverage(uv,i.lit-2.)<0. {discard;}
+ let card=i.features.x>=2.;
+ if card && crown_coverage(uv,i.features.x-2.)<0. {discard;}
  if kind==1u||kind==2u||kind==4u {base=masonry(base,m.joint_metal.rgb,uv,width,i.p,size,m.size_joint_kind.z,variation,kind);}
  if kind==3u{base*=1.+variation*(noise(uv*1.7)+.45*noise(uv*9.)-.72);}
  if kind==5u{base*=1.+variation*(noise(uv*28.)+noise(uv*1.2)-1.);}
@@ -127,7 +140,7 @@ fn room_appearance(base:vec3<f32>,code:f32,emission:f32,day:f32)->vec3<f32> {
  }
  if kind==10u{
     if card {
-        let w=uv*vec2<f32>(1.,1.4)+fract(i.lit)*11.;
+        let w=uv*vec2<f32>(1.,1.4)+fract(i.features.x)*11.;
         let bunch=.5*crown_noise(w*3.7)+.5*crown_noise(w*9.1);
         let exposure=smoothstep(-.95,.92,uv.y);
         base*=.61+.51*bunch+.28*exposure;
@@ -165,7 +178,7 @@ fn room_appearance(base:vec3<f32>,code:f32,emission:f32,day:f32)->vec3<f32> {
         +(sky_env+glint*direct*shadow*1.6)*env_fresnel
         +spec*irradiance*nl*shadow*0.22;
  }
- color=room_appearance(color,i.lit,m.extra.y,day);
+ color=building_fade(room_appearance(color,i.features.x,m.extra.y,day),i.features.y,day,shadow);
  let depth=clamp(log2(1.+distance(frame.eye.xyz,i.p))/13.,0.,1.);let dd=round(depth*65534.);
  let category=select(select(1.0,0.75,kind==7u),0.60,kind==9u);
  var o:Out;o.hdr=vec4<f32>(sqrt(max(color,vec3<f32>(0.0))/(1.+max(color,vec3<f32>(0.0)))),category);o.nd=vec4<f32>(oct(n),floor(dd/256.)/255.,(dd-256.*floor(dd/256.))/255.);return o;
@@ -177,15 +190,16 @@ fn room_appearance(base:vec3<f32>,code:f32,emission:f32,day:f32)->vec3<f32> {
     let m=palette.entries[min(i.mat,63u)];
     let kind=u32(m.size_joint_kind.w+.5);
     if i.p.z<frame.water.x+.020 || kind==9u { discard; }
-    if i.lit>=2. && crown_coverage(i.uv,i.lit-2.)<0. { discard; }
+    if i.features.x>=2. && crown_coverage(i.uv,i.features.x-2.)<0. { discard; }
     var base=m.base_rough.rgb; let n=normalize(i.n);
     let day=daylight(frame.sun.z);
-    if kind==10u && i.lit>=2. {
-        base*=.68+.45*crown_noise(i.uv*6.+fract(i.lit)*12.);
+    if kind==10u && i.features.x>=2. {
+        base*=.68+.45*crown_noise(i.uv*6.+fract(i.features.x)*12.);
     }
     let diffuse=clamp(dot(n,frame.sun.xyz),0.,1.);
     let ambient=mix(vec3<f32>(.025,.03,.058),vec3<f32>(.255,.30,.36),day);
     let visibility=cast_shadow(i.p,n,frame.sun.z);
-    let lit=room_appearance(base*(ambient+solar_tint(frame.sun.z)*diffuse*day*.78*visibility)*(.46+.54*i.ao),i.lit,m.extra.y,day);
+    let surface=room_appearance(base*(ambient+solar_tint(frame.sun.z)*diffuse*day*.78*visibility)*(.46+.54*i.ao),i.features.x,m.extra.y,day);
+    let lit=building_fade(surface,i.features.y,day,visibility);
     return vec4<f32>(sqrt(max(lit,vec3<f32>(0.))/(1.+max(lit,vec3<f32>(0.)))),1.);
 }

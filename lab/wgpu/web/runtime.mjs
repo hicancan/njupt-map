@@ -3,6 +3,13 @@ import {intervals, projection} from './map.mjs';
 
 const NONE = 0xffffffff;
 const modes = new Map([['lit',1],['free',2],['busy',3]]);
+const appearances = new Map([['auto',0],['light',1],['dark',2]]);
+function unit(value, name) {
+  if (!Number.isFinite(value) || value < 0 || value > 1) {
+    throw new RangeError(`${name} must be a finite number in [0, 1]`);
+  }
+  return value;
+}
 const noHit = () => ({building:null,room:null});
 const sameCamera = (a,b) => a.zoom === b.zoom && a.pitch === b.pitch && a.bearing === b.bearing
   && a.center[0] === b.center[0] && a.center[1] === b.center[1];
@@ -21,6 +28,8 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
   const resetTiming = () => { samples.length=0; prior=null; fps=null; lastSample=-Infinity; };
   const stopObservingVisibility = env.visibility?.(resetTiming);
   let roomModes = new Map(), nextRoomModes = null, highlight = null, changedHighlight = false;
+  let hidden = new Set(), nextHidden = null;
+  let appearance = 0, flatten = 1, fade = 0, appearanceDirty = false, buildingViewDirty = false;
 
   const verify = () => { if (dead) throw Error('Renderer is disposed'); };
   function prepare(measure = false) {
@@ -81,6 +90,19 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
     if (dead) return;
     try {
       prepare(true);
+      if (nextHidden) {
+        viewer.set_hidden(Uint32Array.from(nextHidden));
+        hidden = nextHidden;
+        nextHidden = null;
+      }
+      if (appearanceDirty) {
+        viewer.set_appearance(appearance);
+        appearanceDirty = false;
+      }
+      if (buildingViewDirty) {
+        viewer.set_building_view(flatten,fade);
+        buildingViewDirty = false;
+      }
       if (nextRoomModes) {
         viewer.room_states(Uint32Array.from(nextRoomModes.keys()),Uint8Array.from(nextRoomModes.values()));
         roomModes = nextRoomModes;
@@ -156,6 +178,29 @@ export function createRuntime({canvas,viewer,manifest,reader,transport,variant,b
       const target = nextRoomModes || roomModes;
       if (target.size === next.size && [...next].every(([id,s])=>target.get(id) === s)) return;
       nextRoomModes = next;
+    },
+    setHidden(ids) {
+      verify();
+      if (!Array.isArray(ids) || !ids.every(id=>typeof id === 'string')) throw new TypeError('expected an array of building IDs');
+      const next = new Set(ids.map(id=>buildingIndex.get(id)).filter(id=>id !== undefined));
+      const target = nextHidden || hidden;
+      if (target.size !== next.size || [...next].some(id=>!target.has(id))) nextHidden=next;
+    },
+    setAppearance(mode) {
+      verify();
+      if (!appearances.has(mode)) throw new TypeError('appearance must be auto, light, or dark');
+      const next = appearances.get(mode);
+      if (next !== appearance) { appearance=next; appearanceDirty=true; }
+    },
+    setFlatten(scale) {
+      verify();
+      const next = unit(scale,'flatten scale');
+      if (next !== flatten) { flatten=next; buildingViewDirty=true; }
+    },
+    setFade(amount) {
+      verify();
+      const next = unit(amount,'fade amount');
+      if (next !== fade) { fade=next; buildingViewDirty=true; }
     },
     setHighlight(id) {
       verify();

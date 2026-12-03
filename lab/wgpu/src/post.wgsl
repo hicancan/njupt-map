@@ -85,6 +85,9 @@ fn aces(c:vec3<f32>)->vec3<f32> {
 @fragment fn fs(i:V)->@location(0)vec4<f32> {
     let p=i.uv;let texel=1./f.screen.xy;
     let pixel=textureSampleLevel(scene,samp,p,0.);
+    // Output premultiplied transparent background only. Opaque geometry, including
+    // the separately classified water surface, keeps its original RGB and alpha.
+    if f.presentation.z>.5 && pixel.a<.5 { return vec4<f32>(0.); }
     let ndata=textureSampleLevel(geo,samp,p,0.);
     let d=depth(ndata);
     let direct=ray(p);

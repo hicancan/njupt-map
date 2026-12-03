@@ -11,8 +11,9 @@ use wgpu::{self as w, util::DeviceExt};
 const RG: w::TextureFormat = w::TextureFormat::Rgba8Unorm;
 const SHADOW_SIZE: u32 = 2048;
 const DEP: w::TextureFormat = w::TextureFormat::Depth24Plus;
-const ATTRS: [w::VertexAttribute; 6] =
-    w::vertex_attr_array![0=>Float32x3,1=>Float32x3,2=>Float32x2,3=>Float32,4=>Uint32,5=>Float32];
+const ATTRS: [w::VertexAttribute; 7] =
+    w::vertex_attr_array![0=>Float32x3,1=>Float32x3,2=>Float32x2,3=>Float32,4=>Uint32,5=>Float32,6=>Uint32];
+const SHADOW_ATTRS: [w::VertexAttribute; 2] = [ATTRS[0], ATTRS[6]];
 const CANOPY_ATTRS: [w::VertexAttribute; 5] =
     w::vertex_attr_array![0=>Float32x4,1=>Float32x4,2=>Float32x2,3=>Uint32,4=>Float32];
 #[repr(C)]
@@ -30,6 +31,13 @@ struct Frame {
     cascade: [f32; 4],
     shadow_texel_m: [f32; 4],
     water: [f32; 4],
+    presentation: [f32; 4],
+}
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct ShadowFrame {
+    vp: [f32; 16],
+    presentation: [f32; 4],
 }
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -48,6 +56,7 @@ pub struct Renderer {
     detail: BTreeMap<usize, Batch>,
     hidden: usize,
     appearance: RoomAppearance,
+    presentation: [f32; 4],
     frame: w::Buffer,
     lights: [w::Buffer; 2],
     shade: PassPipelines,
@@ -179,9 +188,9 @@ impl Batch {
             crown,
         }
     }
-    fn visible(&self, matrix: Mat4) -> bool {
+    fn visible(&self, matrix: Mat4, flatten: f32) -> bool {
         self.geometry
-            .bounds
+            .scaled_bounds(flatten)
             .is_some_and(|(a, b)| intersects(matrix, a, b))
     }
     fn crown_visible(&self, matrix: Mat4) -> bool {
@@ -285,7 +294,7 @@ fn draw_pipe(
             array_stride: std::mem::size_of::<Vertex>() as u64,
             step_mode: w::VertexStepMode::Vertex,
             attributes: if formats.is_empty() {
-                &ATTRS[..1]
+                &SHADOW_ATTRS
             } else {
                 &ATTRS
             },
@@ -341,6 +350,17 @@ impl Renderer {
         width: u32,
         height: u32,
     ) -> Result<(Self, Option<w::SurfaceConfiguration>)> {
+        Self::create_with_alpha(instance,surface,scene,width,height,false).await
+    }
+
+    pub async fn create_with_alpha(
+        instance: &w::Instance,
+        surface: Option<&w::Surface<'_>>,
+        scene: &Scene,
+        width: u32,
+        height: u32,
+        transparent_sky: bool,
+    ) -> Result<(Self, Option<w::SurfaceConfiguration>)> {
         let ad = instance
             .request_adapter(&w::RequestAdapterOptions {
                 power_preference: w::PowerPreference::HighPerformance,
@@ -351,7 +371,12 @@ impl Renderer {
             .context("no compatible GPU adapter")?;
         let info = ad.get_info();
         let adapter_name = format!("{:?}: {}", info.backend, info.name);
-        let config = surface.and_then(|s| s.get_default_config(&ad, width, height));
+        let mut config = surface.and_then(|s| s.get_default_config(&ad, width, height));
+        if transparent_sky && info.backend == w::Backend::BrowserWebGpu {
+            if let Some(c) = &mut config {
+                c.alpha_mode = w::CompositeAlphaMode::PreMultiplied;
+            }
+        }
         let format = config
             .as_ref()
             .map_or(w::TextureFormat::Rgba8UnormSrgb, |c| c.format);
@@ -395,7 +420,7 @@ impl Renderer {
         }
         let palette = uniform(&d, "materials", bytemuck::cast_slice(&mats));
         let frame = uniform(&d, "frame", bytemuck::bytes_of(&Frame::zeroed()));
-        let lights = [0, 1].map(|_| uniform(&d, "cascade", &[0u8; 64]));
+        let lights = [0, 1].map(|_| uniform(&d, "cascade", bytemuck::bytes_of(&ShadowFrame::zeroed())));
         let shadows =
             [0, 1].map(|_| texture(&d, "shadow atlas tile", SHADOW_SIZE, SHADOW_SIZE, DEP, true));
         let comp = d.create_sampler(&w::SamplerDescriptor {
@@ -491,13 +516,18 @@ impl Renderer {
                 include_str!("frame.wgsl"),
                 include_str!("atmosphere.wgsl"),
                 include_str!("crown.wgsl"),
+                include_str!("building_view.wgsl"),
                 include_str!("surface.wgsl")
             ),
         );
         let shadow_module = shader(
             &d,
             "cascade material cutouts",
-            concat!(include_str!("crown.wgsl"), include_str!("shadow.wgsl")),
+            concat!(
+                include_str!("crown.wgsl"),
+                include_str!("building_view.wgsl"),
+                include_str!("shadow.wgsl"),
+            ),
         );
         let post_module = shader(
             &d,
@@ -592,6 +622,7 @@ impl Renderer {
                 detail,
                 hidden: scene.hidden_count(),
                 appearance: scene.appearance.clone(),
+                presentation: [1.,0.,transparent_sky as u8 as f32,0.],
                 frame,
                 lights,
                 shade,
@@ -635,6 +666,13 @@ impl Renderer {
                 .or_insert_with(|| Batch::new(&self.device, s.bake_view(Some(id), true)));
         }
     }
+    pub fn set_building_view(&mut self, flatten: f32, fade: f32) -> Result<()> {
+        anyhow::ensure!((0.0..=1.0).contains(&flatten) && (0.0..=1.0).contains(&fade),
+            "flatten and fade must be within [0, 1]");
+        self.presentation[0] = flatten;
+        self.presentation[1] = fade;
+        Ok(())
+    }
     fn batches(&self) -> impl Iterator<Item = &Batch> {
         std::iter::once(&self.eager).chain(self.detail.values())
     }
@@ -644,17 +682,19 @@ impl Renderer {
             .sum()
     }
     pub fn detail_in_view(&self, id: usize, cam: &Camera) -> bool {
-        self.detail.get(&id).is_some_and(|b| b.visible(cam.vp()))
+        self.detail.get(&id).is_some_and(|b| b.visible(cam.vp(),self.presentation[0]))
     }
     pub fn pick(&self, cam: &Camera, x: f32, y: f32) -> Option<u16> {
         self.pick_entity(cam, x, y).map(|h| h.building)
     }
     pub fn pick_entity(&self, cam: &Camera, x: f32, y: f32) -> Option<EntityHit> {
         let vp = cam.vp();
+        let flatten = self.presentation[0];
         self.batches()
-            .filter(|b| b.visible(vp))
-            .filter_map(|b| b.geometry.hit_entity(cam, x, y))
+            .filter(|b| b.visible(vp,flatten))
+            .filter_map(|b| b.geometry.ray_hit_scaled(cam, x, y, flatten))
             .min_by(|a, b| a.distance.total_cmp(&b.distance))
+            .filter(|h| h.building != u16::MAX)
     }
     pub fn geometry_budget(&self) -> GeometryBudget {
         let mut sum = GeometryBudget::default();
@@ -684,8 +724,8 @@ impl Renderer {
         p.set_pipeline(&parts.mesh);
         for b in self.batches().filter(|b| {
             b.count > 0
-                && b.visible(matrix)
-                && b.geometry.bounds.is_some_and(|(_, hi)| hi.z >= clip_z)
+                && b.geometry.scaled_bounds(self.presentation[0])
+                    .is_some_and(|(lo, hi)| hi.z >= clip_z && intersects(matrix,lo,hi))
         }) {
             b.draw(p);
             count += 1;
@@ -784,6 +824,7 @@ impl Renderer {
                 cascade: [split, overlap, 1.0 / SHADOW_SIZE as f32, far],
                 shadow_texel_m: [shadow[0].1, shadow[1].1, 0., 0.],
                 water: lake.map_or([0.; 4], |p| [p.level, 1., 0., 0.]),
+                presentation: self.presentation,
                 screen: [
                     self.width as f32,
                     self.height as f32,
@@ -810,7 +851,10 @@ impl Renderer {
             self.queue.write_buffer(
                 &self.lights[j],
                 0,
-                bytemuck::cast_slice(&shadow[j].0.to_cols_array()),
+                bytemuck::bytes_of(&ShadowFrame {
+                    vp:shadow[j].0.to_cols_array(),
+                    presentation:self.presentation,
+                }),
             );
             let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
                 label: Some("cascade"),

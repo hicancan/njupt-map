@@ -17,10 +17,11 @@ function sizeFor(canvas) {
 }
 
 /** Mount a reusable canvas renderer. It registers no camera or DOM input handlers. */
-export async function attach(canvas, {manifestUrl,packUrl} = {}) {
+export async function attach(canvas, {manifestUrl,packUrl,transparentSky = false} = {}) {
   if (!canvas?.ownerDocument || canvas.tagName !== 'CANVAS') throw new TypeError('expected an HTMLCanvasElement');
   if (inUse.has(canvas)) throw Error('This canvas already has a campus renderer');
   if (!manifestUrl || !packUrl) throw new TypeError('manifestUrl and packUrl are required');
+  if (typeof transparentSky !== 'boolean') throw new TypeError('transparentSky must be a boolean');
   if (location.protocol === 'file:') throw Error('Use HTTPS or localhost, not a local index.html file');
   const epoch = performance.now(), abort = new AbortController();
   const transport = {bytes:0,requests:0,mode:null};
@@ -56,7 +57,7 @@ export async function attach(canvas, {manifestUrl,packUrl} = {}) {
         const {pxW,pxH} = sizeFor(canvas);
         scratch.width = canvas.width = pxW;
         scratch.height = canvas.height = pxH;
-        viewer = await module.Viewer.create(scratch,raw,eager,false);
+        viewer = await module.Viewer.create(scratch,raw,eager,false,transparentSky);
         viewer.bind_canvas(canvas);
         backend = 'WebGPU'; variant = small;
       } catch (error) {
@@ -72,7 +73,9 @@ export async function attach(canvas, {manifestUrl,packUrl} = {}) {
       const {raw,eager} = await scene;
       const {pxW,pxH} = sizeFor(canvas);
       canvas.width = pxW; canvas.height = pxH;
-      viewer = await (await bundle).Viewer.create(canvas,raw,eager,true);
+      if (transparentSky && !canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true})
+          ?.getContextAttributes()?.alpha) throw Error('WebGL 2 needs an alpha-enabled canvas for transparent sky');
+      viewer = await (await bundle).Viewer.create(canvas,raw,eager,true,transparentSky);
       backend = 'WebGL2'; variant = 'dual';
     }
     const {manifest,reader} = await scene;
