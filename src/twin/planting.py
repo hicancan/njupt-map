@@ -85,7 +85,7 @@ def court_polygons(geom, profile):
                     yield patch
 
 
-def plant(layers, local, rules, spec, campus, fixed=(), courtyards=()):
+def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_beds=()):
     if not spec:
         return []
     allowed, spatial = planting_zones(layers, local, rules, spec, campus)
@@ -202,4 +202,27 @@ def plant(layers, local, rules, spec, campus, fixed=(), courtyards=()):
                         p = Point(seed.x+r*math.cos(a),seed.y+r*math.sin(a))
                     if patch.contains(p):
                         add(p, gen.choices(green["species"],weights=green["weights"])[0], "green", gen)
+    # Select only named forecourt beds. The open central lawn is intentionally
+    # absent. Add these last so older campus instances keep their positions.
+    for ident, planted, profile in sorted(front_beds, key=lambda item: item[0]):
+        if campus_allowed is None:
+            campus_allowed, _ = planting_zones(layers, local, rules,
+                {k:v for k,v in spec.items() if k != "bounds_m"}, campus)
+        zone = planted.intersection(campus_allowed).buffer(-profile["setback_m"])
+        if zone.is_empty:
+            continue
+        x0,y0,x1,y1=zone.bounds
+        species=profile["species"]
+        size=profile["size_factor"]
+        count=round(zone.area*profile["coverage"]/(math.pi*(TREE_SIZES[species][1]*size/2)**2))
+        gen=rng(ident+"/forecourt")
+        placed=0
+        for _ in range(35*count):
+            pt=Point(gen.uniform(x0,x1),gen.uniform(y0,y1))
+            if add(pt,species,"forecourt",gen,zone):
+                for prop in ("height_m","crown_m"):
+                    trees[-1][1][prop]=max(1,round(trees[-1][1][prop]*size))
+                placed+=1
+                if placed>=count:
+                    break
     return trees

@@ -78,11 +78,16 @@ def seeded(text: str) -> float:
     return int(hashlib.sha256(text.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
 
 
-def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: list, vocabulary: dict) -> Built:
+def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: list, vocabulary: dict,
+          form_ids: dict | None = None) -> Built:
     """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
     out = Built(grammar['id'])
     wall = grammar.get('wall', 'tile-white')
     solids = [(g, b, t) for g, b, t in masses if t - b >= CAP_M]
+    if front := grammar.get('terraced_atrium'):
+        from .atrium import mapped_shells, assemble
+        solids = mapped_shells(front, form_ids or {})
+        assemble(out, front, form_ids or {}, rooms, wall)
     top = max(t for _, _, t in solids)
     levels = int(record.get('levels', 1))
     floors = storeys(grammar, levels, top)
