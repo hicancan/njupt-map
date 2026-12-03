@@ -1,0 +1,27 @@
+{
+  "schema": "njupt-look-color-regions/1",
+  "size": [1920, 1080],
+  "profiles": {
+    "teaching-mid": {"camera": "bindings/cameras/BV1934y1g7zT-283.json", "source": "bilibili-BV1934y1g7zT", "seconds": 283, "video_sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"},
+    "teaching-far": {"camera": "bindings/cameras/BV1bN41177FV-32.json", "source": "bilibili-BV1bN41177FV", "seconds": 32, "video_sha256": "05123891d9ab0484abb764a034a58b227552757dc274f793ee4b4c2daecb8de7"},
+    "library-canopy": {"camera": "bindings/cameras/campus/BV1934y1g7zT-52.json", "source": "bilibili-BV1934y1g7zT", "seconds": 52, "video_sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"},
+    "college-courtyard": {"camera": "bindings/cameras/campus/BV1934y1g7zT-144.json", "source": "bilibili-BV1934y1g7zT", "seconds": 144, "video_sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"},
+    "roundhall-lake": {"camera": "bindings/cameras/roundhall/BV1S3411H7VX-198.json", "source": "bilibili-BV1S3411H7VX", "seconds": 198, "video_sha256": "a4f3cd0f20a3b6e5a6ee484d012565f2de54db417688802320837f64060b1241"},
+    "roundhall-heldout": {"camera": "bindings/cameras/roundhall/BV1S3411H7VX-197.5.json", "source": "bilibili-BV1S3411H7VX", "seconds": 197.5, "video_sha256": "a4f3cd0f20a3b6e5a6ee484d012565f2de54db417688802320837f64060b1241"}
+  },
+  "regions": [
+    {"view":"teaching-mid","target":"sky","role":"fit","xyxy":[510,40,1380,88],"note":"Upper sky only; avoid the black side bars and skyline."},
+    {"view":"teaching-mid","target":"haze","role":"fit","xyxy":[410,101,710,111],"note":"Thin high-horizon air strip above visible roofs."},
+    {"view":"teaching-far","target":"sky","role":"holdout","xyxy":[540,24,1160,73],"note":"Other source and lens; clipped highlights rejected independently."},
+    {"view":"roundhall-lake","target":"haze","role":"holdout","xyxy":[660,32,1100,68],"note":"Bright near-horizon air above the city; clipping can make this region unusable."},
+    {"view":"roundhall-lake","target":"water","role":"fit","xyxy":[200,847,470,1005],"note":"Interior lake patch away from the shoreline and white bridges. Reflection still contributes."},
+    {"view":"roundhall-lake","target":"water","role":"fit","xyxy":[975,887,1310,1060],"note":"Second quiet lake patch away from the clipped specular reflection and outer bank."},
+    {"view":"roundhall-heldout","target":"water","role":"holdout","xyxy":[850,904,1280,1052],"note":"Same shot at 197.5 s, different frame; temporal holdout, not an independent lake view."},
+    {"view":"teaching-mid","target":"grass","role":"fit","xyxy":[490,909,615,1001],"note":"Teaching lawn clear of roofs and the lane; exclude dark/bright gradients."},
+    {"view":"library-canopy","target":"grass","role":"holdout","xyxy":[179,258,337,361],"note":"Broad library lawn, different location/shot."},
+    {"view":"teaching-far","target":"paving-grey","role":"fit","xyxy":[1440,738,1496,781],"note":"Interior of diagonal hardscape, not edge paint or adjacent planting."},
+    {"view":"library-canopy","target":"paving-grey","role":"holdout","xyxy":[251,919,395,979],"note":"Lower forecourt hardscape well away from the stair and trees."},
+    {"view":"teaching-mid","target":"roof-membrane","role":"fit","xyxy":[748,647,845,688],"note":"Teaching roof field; the inner courtyard and darker enclosure are masked out."},
+    {"view":"college-courtyard","target":"roof-membrane","role":"holdout","xyxy":[311,513,546,551],"note":"Lower continuous near wing roof of materials college, separate shot."}
+  ]
+}
