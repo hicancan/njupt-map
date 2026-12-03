@@ -1,0 +1,24 @@
+{
+  "id": "仙林/连廊",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    }
+  },
+  "facades": [],
+  "basis": {
+    "observations": [],
+    "note": "两片投影同属地图连廊；净高以 buildings.min_height_m（3.8 m）为底，保留架空通行面。缺少能辨明侧面细部的独立照片，不推定开窗或店铺。"
+  },
+  "map_clearance": true
+}

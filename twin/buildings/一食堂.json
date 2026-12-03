@@ -1,0 +1,78 @@
+{
+  "id": "仙林/一食堂",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    },
+    "equipment": [
+      {
+        "c": "roof-headhouse",
+        "count": 1,
+        "w_m": 6.0,
+        "d_m": 4.0,
+        "h_m": 2.1
+      }
+    ]
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 7
+      },
+      "bay_m": 5.4,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 3.4,
+              "h_m": 2.3,
+              "sill_m": 0.95
+            }
+          ]
+        }
+      },
+      "piers": {
+        "c": "pier",
+        "w_m": 0.62,
+        "depth_m": 0.52
+      }
+    }
+  ],
+  "basis": {
+    "observations": [
+      "bilibili-BV1TL4y1a7nJ@01:40"
+    ],
+    "note": "沿用地图分段、外轮廓和层数。2021 年画面确认浅色横向楼板、挑檐、重复柱列；林冠遮挡的底层及背面以简化规则推定。"
+  },
+  "facade_chord_m": 10.0,
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "h_m": 0.22,
+      "depth_m": 0.75,
+      "material": "concrete-light"
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.36,
+      "depth_m": 0.87,
+      "material": "paint-grey"
+    }
+  ]
+}

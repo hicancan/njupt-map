@@ -1,0 +1,101 @@
+{
+  "id": "仙林/二食堂",
+  "wall": "tile-white",
+  "plinth": {
+    "height_m": 0.35,
+    "material": "granite-grey"
+  },
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.25,
+    "parapet_cap": {
+      "material": "paint-grey",
+      "height_m": 0.1,
+      "lip_m": 0.05
+    }
+  },
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 7
+      },
+      "bay_m": 4.9,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {
+        "all": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 3.2,
+              "h_m": 2.05,
+              "sill_m": 0.95
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "basis": {
+    "observations": [
+      "bilibili-BV1Y2XvBpE86@00:02",
+      "bilibili-BV1934y1g7zT@00:52",
+      "bilibili-BV1NX4y1i7Xt@00:13",
+      "bilibili-BV1E24y1j7b7@01:16"
+    ],
+    "note": "沿用地图分段、外轮廓和层数。正立面的通高金属玻璃格网、中央入口框架可辨。东西位置依据图书馆同框的航拍关系；侧翼窗数和开间尺寸为近似。 中部幕墙的横梁、密竖梃与通长挑檐以正面近景辨形；侧翼尺度推定。 两条独立正面镜头均可读“第二食堂”，确认低位大跨门楣、中柱与左右两处玻璃入口。"
+  },
+  "facade_chord_m": 10.0,
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "h_m": 0.22,
+      "depth_m": 0.3,
+      "material": "concrete-light"
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "h_m": 0.36,
+      "depth_m": 0.42,
+      "material": "paint-grey"
+    }
+  ],
+  "public_hall_details": [
+    {
+      "kind": "portal",
+      "source_form": "form/仙林/二食堂/5",
+      "bearing": 269,
+      "slide_m": 3.0,
+      "width_m": 62.0,
+      "height_m": 12.0,
+      "surround": "concrete-light",
+      "portal_width_m": 33.0,
+      "portal_height_m": 5.15,
+      "jamb_m": 0.83,
+      "canopy_depth_m": 0.0,
+      "top_overhang_m": 2.05,
+      "structural_grid": [
+        0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1
+      ],
+      "spandrels": [
+        0.32,
+        0.66
+      ],
+      "mullion_pitch_m": 2.4,
+      "centre_pier": true,
+      "beam_m": 0.92
+    }
+  ]
+}
