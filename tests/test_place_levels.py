@@ -59,3 +59,22 @@ class PlaceLevelTests(unittest.TestCase):
         self.assertTrue(set(expected).issubset(anchors))
         self.assertEqual(anchors['仙林/罗森便利店'].get('floor_sector'),'north')
         self.assertFalse(any('door' in i or 'yaw' in i for i in yes))
+
+    def test_outdoor_region_membership_preserves_independent_route_and_has_no_3d_floor(self):
+        campus = feature('C',box(-4,-4,10,10),kind='campus')
+        region = feature('C/garden',box(0,0,5,5),kind='area',name='Garden',parent='C')
+        building = feature('C/B',box(6,6,8,8),kind='building',levels=1,height_m=4)
+        kiosk = feature('C/P',Point(1,1),kind='place',parent='C/garden')
+        stop = feature('C/S',Point(0,-2),kind='place',parent='C')
+        layers={'campuses':[campus],'greens':[region],'buildings':[building],'places':[kiosk,stop]}
+        parents=resolved_place_parents(layers)
+        self.assertEqual(parents,{'C/P':'C/garden','C/S':'C'})
+        entities={f['properties']['id']:f for f in [campus,region,building,kiosk,stop]}
+        self.assertEqual(routing_target_id('C/P',entities),'C/P')
+        self.assertEqual(routing_target_id('C/S',entities),'C/S')
+        self.assertEqual(located_places(layers,{'C/B':building},{},{},lambda g:g),[])
+        for point in (Point(9,1), Point(7,7), Point(-5,0)):
+            with self.assertRaises(ValueError):
+                resolved_place_parents({**layers,'places':[feature('C/P',point,parent='C/garden')]})
+        with self.assertRaises(ValueError):
+            resolved_place_parents({**layers,'places':[feature('C/P',Point(1,1),parent='C/garden',floor_sector='west')]})

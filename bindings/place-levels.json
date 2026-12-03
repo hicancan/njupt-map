@@ -28,6 +28,30 @@
       "claim": "floor and north floor sector",
       "check": "address explicitly names building and floor; authored point within that building",
       "not_observed": "shop threshold or orientation"
+    },
+    {
+      "place": "仙林/中天科技报告厅",
+      "poi": "B0LA1RAG8H",
+      "claim": "floor",
+      "check": "official NJUPT venue page states the floor; author point lies in the same building",
+      "official_url": "https://scie.njupt.edu.cn/2025/1024/c2889a290562/page.htm",
+      "not_observed": "indoor door or exact frontage"
+    },
+    {
+      "place": "仙林/校史馆",
+      "poi": "B0FFFCL272",
+      "claim": "floor",
+      "check": "official NJUPT venue page states the floor; author point lies in the same building",
+      "official_url": "https://dag.njupt.edu.cn/_t2636/1342/list.htm",
+      "not_observed": "indoor door or exact frontage"
+    },
+    {
+      "place": "仙林/通信展览馆",
+      "poi": "B0FFI6UPTL",
+      "claim": "floor",
+      "check": "official NJUPT venue page states the floor; author point lies in the same building",
+      "official_url": "https://dag.njupt.edu.cn/1358/list.htm",
+      "not_observed": "indoor door or exact frontage"
     }
   ],
   "held": [
@@ -35,6 +59,209 @@
       "place": "仙林/三食堂库迪咖啡",
       "poi": "B0K2P5DMAA",
       "reason": "address says third canteen F2; authored point is outside the footprint, so floor binding withheld"
+    },
+    {
+      "place": "仙林/未来信息学科交叉中心",
+      "poi": "B0FFGO1LT0",
+      "reason": "literal provider floor address points to an optoelectronics building while the authored point is in a different named building; floor withheld"
+    },
+    {
+      "place": "仙林/星巴克",
+      "poi": "B0MGTZ6TSR",
+      "reason": "address only names 梅苑 and a unit on floor 1; current point is outside individual building footprints"
+    },
+    {
+      "place": "仙林/会动篮球训练营",
+      "poi": "B0LBFCZ9VI",
+      "reason": "provider only names 体育馆一楼; campus has multiple sports buildings, and neither a first-party building choice nor a shop-front is verified"
     }
-  ]
+  ],
+  "outdoors": [
+    {
+      "place": "仙林/2食堂公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/一食堂东侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/东门",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 校门 location; building not implied"
+    },
+    {
+      "place": "仙林/北区西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/北门",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 校门 location; building not implied"
+    },
+    {
+      "place": "仙林/南门",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 校门 location; building not implied"
+    },
+    {
+      "place": "仙林/图书馆南侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/大学生活动中心东侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/大学生活动中心转盘公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/大活转盘公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/学科楼停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/学科楼停车场·2XSR",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/学科楼停车场·出入口",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/学科楼南侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/学科楼西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/学科楼转盘公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/教1西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教2西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教4北侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教4西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教5东北停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教5西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教5西北停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/教师公寓停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/新体育馆西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/无涯亭",
+      "parent": "仙林/greens/025",
+      "check": "same named public garden; authored point within its mapped polygon"
+    },
+    {
+      "place": "仙林/桃苑22栋停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/梅苑1栋公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/梅苑2栋公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/梅苑5栋公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/荷苑49栋停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/行政楼东北停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/行政楼公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    },
+    {
+      "place": "仙林/行政楼西侧停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/西门",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 校门 location; building not implied"
+    },
+    {
+      "place": "仙林/通信展览馆停车场",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 停车场 location; building not implied"
+    },
+    {
+      "place": "仙林/青教公寓公交站",
+      "parent": "仙林",
+      "check": "author point within campus on outdoor 公交站 location; building not implied"
+    }
+  ],
+  "outdoor_service_reference": "https://hqjt.njupt.edu.cn/bcskb/list.htm"
 }
