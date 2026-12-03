@@ -1,7 +1,8 @@
 """The ground from the map's own layers: each class of surface laid over the one below, cut into tiles."""
 from __future__ import annotations
 
-from shapely import union_all
+from collections import defaultdict
+from shapely import STRtree, union_all
 from shapely.geometry import LineString, Polygon, box as rect, shape
 from shapely.ops import transform
 
@@ -49,14 +50,21 @@ def tiles(pieces, bounds):
     """{(i, j): {material: Part}}, each tile's pattern coordinates measured from its own corner."""
     minx, miny, maxx, maxy = bounds
     out = {}
+    # Dissolve at each authored elevation before simplification and clipping. Adjacent
+    # cells therefore receive the same edge intersections; water/road/grass do not mix.
+    groups = defaultdict(list)
+    for material, polygon, z in pieces:
+        groups[material, z].append(polygon)
+    patches = [(material, z, p) for (material, z), group in sorted(groups.items())
+               for p in polygons(union_all(group).simplify(.25, preserve_topology=True))]
+    tree = STRtree([p for _, _, p in patches])
     i0, j0 = int(minx // TILE_M), int(miny // TILE_M)
     i1, j1 = int(maxx // TILE_M), int(maxy // TILE_M)
     for i in range(i0, i1 + 1):
         for j in range(j0, j1 + 1):
             cell = rect(i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M)
-            for material, polygon, z in pieces:
-                if not polygon.intersects(cell):
-                    continue
+            for index in sorted(tree.query(cell, predicate="intersects")):
+                material, z, polygon = patches[index]
                 for piece in polygons(polygon.intersection(cell)):
                     flat(out.setdefault((i, j), {}).setdefault(material, Part(material)), piece, z)
     return out
