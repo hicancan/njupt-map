@@ -83,7 +83,14 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
     out = Built(grammar['id'])
     wall = grammar.get('wall', 'tile-white')
-    solids = [(g, b, t) for g, b, t in masses if t - b >= CAP_M]
+    def finish_for(base, height):
+        return next((spec for spec in grammar.get('mass_finishes', ())
+                     if all(abs(u-v) < .005 for u, v in
+                            zip(spec['interval_m'], (base, height), strict=True))), None)
+
+    # An explicitly finished suspended slab is a volume at its actual level,
+    # even if thinner than the generic decorative-cap cutoff.
+    solids = [(g, b, t) for g, b, t in masses if t - b >= CAP_M or finish_for(b, t)]
     if step := grammar.get('stepped_hall'):
         from .public_halls import stepped_hall
         solids = stepped_hall(solids, step)
@@ -99,6 +106,18 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
     parapet = roof.get('parapet_m', 0.)
 
     for polygon, base, height in solids:
+        # A stone deck or suspended slab has its own exposed top/soffit.
+        # Reserve these volumes for plain finishes, without facade-band or
+        # parapet repeats on the interior of a load-bearing platform.
+        finish = finish_for(base, height)
+        if finish:
+            for coarse in (False, True):
+                face = out.part(finish['wall'], coarse)
+                walls(face, polygon, base, height)
+                flat(out.part(finish['top'], coarse), polygon, height)
+                if base > 0:
+                    flat(face, polygon, base, up=False)
+            continue
         # coarse stand-in: the same mass, plain
         walls(out.part(wall, True), polygon, base, height); flat(out.part(roof.get('material', 'roof-membrane'), True), polygon, height)
         walls(out.part(wall), polygon, base, height + parapet)

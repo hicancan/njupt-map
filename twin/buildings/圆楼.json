@@ -3,11 +3,11 @@
   "wall": "tile-warm-grey",
   "storeys": {
     "levels_m": [
-      3.9,
-      3.9,
-      3.9,
       3.8,
       3.8,
+      3.8,
+      3.8,
+      4.1,
       3.9
     ]
   },
@@ -124,25 +124,76 @@
         -2
       ],
       "square_post_m": 1.2,
-      "support_inset_m": 1.42
+      "support_inset_m": 1.42,
+      "anchor_mass_top_m": 20.4
     },
     {
       "kind": "colonnade",
       "heading_deg": 1.5,
-      "span_m": [
-        7.2,
-        58
-      ],
-      "width_m": 25.4,
-      "soffit_m": 20.35,
-      "support_base_m": 2.1,
-      "slab_m": 0.44,
+      "support_base_m": 0.82,
       "edge_beam_m": 0.16,
-      "post_radius_m": 0.5,
       "support_stations_m": [
-        8.4,
-        54.8
-      ]
+        1.4,
+        10.8,
+        39.6
+      ],
+      "anchor_mass_top_m": 20.4,
+      "slab_interval_m": [
+        20.34,
+        20.81
+      ],
+      "rectangular_post_m": [
+        1.5,
+        1.0
+      ],
+      "roof_ribs_m": [
+        1,
+        1.7,
+        2.4,
+        3.1,
+        3.8,
+        4.5,
+        5.2,
+        5.9
+      ],
+      "rib_width_m": 0.11,
+      "rib_depth_fraction": 0.62
+    },
+    {
+      "kind": "colonnade",
+      "anchor_mass_top_m": 20.4,
+      "heading_deg": 1.5,
+      "edge_beam_m": 0.24,
+      "support_base_m": 0.82,
+      "support_stations_m": [
+        47.2,
+        54.8,
+        62.0
+      ],
+      "slab_interval_m": [
+        12.65,
+        13.29
+      ],
+      "rectangular_post_m": [
+        1.08,
+        1.12
+      ],
+      "roof_ribs_m": [
+        50.8,
+        51.45,
+        52.1,
+        52.75,
+        53.4,
+        54.05,
+        54.7,
+        55.35,
+        56.0,
+        56.65,
+        57.3,
+        57.95
+      ],
+      "rib_width_m": 0.1,
+      "rib_depth_fraction": 0.55
     },
     {
       "kind": "roof-screen",
@@ -156,8 +207,56 @@
       "bilibili-BV1934y1g7zT@343",
       "bilibili-BV1bN41177FV@43",
       "bilibili-BV1bN41177FV@196",
-      "bilibili-BV1jD4y1z7Zu@100"
+      "bilibili-BV1jD4y1z7Zu@100",
+      "bilibili-BV1S3411H7VX@197.5",
+      "bilibili-BV1S3411H7VX@198",
+      "bilibili-BV1S3411H7VX@199",
+      "bilibili-BV1S3411H7VX@203",
+      "bilibili-BV1bN41177FV@208",
+      "gallery-07"
     ],
-    "note": "弧形分层带窗与挑檐据南北两个视角；高程、层数、轮廓取地图，开间、线脚和窗高为推定。 南门在地图为地点而非独立建筑，高架门廊从圆楼西端连至教1；南门高架屋面整体平直，双排方柱、檐带、开敞的顶缘栏及横肋参照 196 秒北面与 282 秒南面辨认；13 m 进深、13.1 m 檐下、0.93 m 主板及 1.2 m 方柱为比例估计。 明确可见的顶部赭红色围护仅包覆已有最高体量，上层宽墩、底层局部开窗，未按开间虚构重复玻璃。"
-  }
+    "note": "南北两侧的独立航拍均可辨认：主楼为带形窗圆筒，最高矩形屋盖架在环廊之上；东侧临湖平台上另有较低的敞廊，西面接南门高架通廊。主楼圆心与半径取地图长弧，入口层、标准层和上环廊沿同轴逐级挑出。石台边界取建筑低矮弧段和中博湖岸线，未移动湖面或桥轴。各层挑出量、门廊进深和柱距为观察估计。 校方《圆楼霞光》从桥外低角度显示东侧敞廊的独立顶板、透空柱间和上下屋盖分离；窄肋位置为近似，未据图外推下伏水岸。 343 秒俯视可见顶层红围护向内退成检修面，保留屋顶控制点外轮廓；内收量和高差为比例估计。"
+  },
+  "mass_finishes": [
+    {
+      "interval_m": [
+        -0.5,
+        0.82
+      ],
+      "wall": "granite-grey",
+      "top": "paving-grey"
+    },
+    {
+      "interval_m": [
+        19.55,
+        20.4
+      ],
+      "wall": "concrete-light",
+      "top": "roof-membrane"
+    },
+    {
+      "interval_m": [
+        20.34,
+        20.81
+      ],
+      "wall": "concrete-light",
+      "top": "roof-membrane"
+    },
+    {
+      "interval_m": [
+        12.65,
+        13.29
+      ],
+      "wall": "concrete-light",
+      "top": "roof-membrane"
+    },
+    {
+      "interval_m": [
+        20.38,
+        22.04
+      ],
+      "wall": "concrete-light",
+      "top": "roof-membrane"
+    }
+  ]
 }
