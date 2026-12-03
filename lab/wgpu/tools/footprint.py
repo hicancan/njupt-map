@@ -29,7 +29,7 @@ def paths_to_lines(paths):
 
 source, tools = paths_to_lines(runtime), paths_to_lines(support)
 dist = [root / "web" / name for name in
-        ("index.html", "app.js", "pkg/campus_render.js", "pkg/campus_render_bg.wasm")]
+        ("index.html", "app.js", "pkg/twinview.js", "pkg/twinview_bg.wasm")]
 web = {}
 for p in dist:
     data = p.read_bytes()

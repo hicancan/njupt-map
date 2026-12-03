@@ -97,7 +97,7 @@ async function probe(backend,url) {
       ['tree',[-31,8,17]],['turf',[7,-12,4]],['pond',[0,-20,4.055]]]
       .map(([k,[e,n,h]])=>[k,[...shiftCenter(physicalOrigin,e,n),h]]));
     await evalJs(`(async()=>{
-      const {attach}=await import('/campus-renderer.js');
+      const {attach}=await import('/twinview.js');
       window.points=${JSON.stringify(coords)};
       window.view={center:${JSON.stringify(physicalOrigin)},zoom:19.4,bearing:0,pitch:56};
       window.waitDraw=async (n=4)=>{

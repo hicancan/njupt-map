@@ -1,11 +1,11 @@
-# Browser renderer API
+# twinview browser API
 
-Use the module in an existing page, rather than mounting another map application.
+Use the `twinview` package in an existing page, rather than mounting another map application.
 It requires a dedicated HTML canvas whose CSS size the host controls. The module
 does not take over navigation, alter the host page, or read a timetable.
 
 ```ts
-import {attach, type RoomState} from './campus-renderer.js';
+import {attach, type RoomState} from './twinview.js';
 
 const renderer = await attach(canvas, {
   manifestUrl: './data/manifest.json',
@@ -46,7 +46,7 @@ const unsubscribe = renderer.onFrame(({fps, p95FrameMs, backend, chunksLoaded}) 
   not animate, reset the viewer, or enqueue asynchronous camera work. A single
   render loop uses the latest camera, with at most one section in flight.
   Projection comparison assumes the same CSS viewport, default vertical field
-  of view, zero padding/roll, Mercator with no terrain, and the Xianlin vicinity.
+  of view, zero padding/roll, Mercator with no terrain, and a view near the scene origin.
   Geometry is UTM; local scale and grid convergence are matched at the camera
   center, not globally reprojected. Expect small residual offsets, not an exact
   overlay. This is a separate opaque renderer, not a shared-context custom layer.
@@ -122,7 +122,7 @@ From `lab/wgpu`, run:
 cargo test --locked --test contract
 node tests/http-pack.mjs /path/to/scene
 node --test tests/loader.mjs tests/preview.mjs tests/runtime.mjs
-tsc --strict --module nodenext --moduleResolution nodenext --lib ES2022,DOM --noEmit tests/campus-consumer.mts
+tsc --strict --module nodenext --moduleResolution nodenext --lib ES2022,DOM --noEmit tests/twinview-consumer.mts
 node tests/preview-browser.mjs /path/to/chrome /path/to/example /path/to/review
 ```
 

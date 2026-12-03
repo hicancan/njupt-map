@@ -1,4 +1,4 @@
-use campus_render::scene::{sun, Camera, Manifest, Scene, Span};
+use twinview::scene::{sun, Camera, Manifest, Scene, Span};
 use flate2::{write::DeflateEncoder, Compression};
 use glam::Vec3;
 use serde_json::json;
@@ -140,7 +140,7 @@ fn ranks_all_chunks_by_default_eye_with_stable_ties() {
     assert_eq!(visible, expected);
 }
 fn crate_camera() -> Camera {
-    campus_render::orbit(0., 960, 540)
+    twinview::orbit(0., 960, 540)
 }
 #[test]
 fn lod_removes_only_replaced_building_after_validation() {

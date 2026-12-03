@@ -24,7 +24,7 @@ async function main(){
   function fit(){const d=Math.min(devicePixelRatio,1.5);canvas.width=(bench||proof)?960:Math.max(1,Math.round(innerWidth*d));canvas.height=(bench||proof)?540:Math.max(1,Math.round(innerHeight*d));}fit();
   const {viewer:v,orbit:orbit_camera,variant}=await openRenderer({
     mode,force:query.get('backend'),hasGpu:!!(isSecureContext && navigator.gpu),
-    load:variant=>{state.requested_variants.push(variant);return import('./pkg/'+variant+'/campus_render.js');},
+    load:variant=>{state.requested_variants.push(variant);return import('./pkg/'+variant+'/twinview.js');},
     scene,canvas,replace:old=>{canvas=old.cloneNode(false);old.replaceWith(canvas);fit();return canvas;},
     note:message=>state.fallback_reasons.push(message),
   });

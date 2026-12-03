@@ -2,7 +2,7 @@
 #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
 mod native {
     use anyhow::{ensure, Context, Result};
-    use campus_render::{
+    use twinview::{
         gpu::Renderer,
         orbit,
         scene::{sun, Camera, Manifest, Scene},

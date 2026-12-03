@@ -1,7 +1,7 @@
 {
-  "name": "@njupt/campus-renderer",
+  "name": "twinview",
   "version": "0.1.0",
   "type": "module",
-  "types": "./campus-renderer.d.ts",
-  "exports": {".": {"types": "./campus-renderer.d.ts", "import": "./campus-renderer.js"}}
+  "types": "./twinview.d.ts",
+  "exports": {".": {"types": "./twinview.d.ts", "import": "./twinview.js"}}
 }

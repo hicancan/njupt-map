@@ -1,4 +1,4 @@
-import {attach, type Camera, type RoomState} from '../web/campus-renderer.js';
+import {attach, type Camera, type RoomState} from '../web/twinview.js';
 
 async function host(canvas: HTMLCanvasElement, mapCamera: Camera) {
   const renderer = await attach(canvas,{manifestUrl:'./data/manifest.json',packUrl:new URL('./data/twin.pack', location.href)});

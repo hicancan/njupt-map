@@ -49,10 +49,10 @@ def build(variant):
     target = Path(json.loads(subprocess.check_output(["cargo", "metadata", "--no-deps", "--format-version", "1"]))["target_directory"])
     dest = dst / "pkg" / variant
     run(args.wasm_bindgen, "--target", "web", "--no-typescript", "--out-dir", dest,
-        target / "wasm32-unknown-unknown/web/campus_render.wasm")
+        target / "wasm32-unknown-unknown/web/twinview.wasm")
     # wgpu 0.20's WebGPU binding predates the varying-slot limit. Translate
     # only this descriptor at our import boundary, not any browser globals.
-    loader = dest / "campus_render.js"
+    loader = dest / "twinview.js"
     s = loader.read_text(encoding="utf-8")
     call = "const ret = arg0.requestDevice(arg1);"
     assert s.count(call) == 1, "bindings changed; review the WebGPU compatibility adapter"
@@ -66,7 +66,7 @@ def build(variant):
                 }
                 const ret = arg0.requestDevice(arg1);"""), encoding="utf-8")
 
-    wasm = dest / "campus_render_bg.wasm"
+    wasm = dest / "twinview_bg.wasm"
     before = summary(wasm)
     candidates = {"wasm_bindgen": before}
     selected = "wasm_bindgen"
@@ -82,9 +82,9 @@ def build(variant):
         for path in paths.values():
             path.unlink()
     return {"wasm_candidates": candidates, "selected": selected}
-library = ["campus-renderer.js", "runtime.mjs", "pack.mjs", "map.mjs", "camera.mjs"]
+library = ["twinview.js", "runtime.mjs", "pack.mjs", "map.mjs", "camera.mjs"]
 demo = ["index.html", "campus.css", "boot.mjs", "app.js", "controls.mjs", "time.mjs"]
-metadata = ["package.json", "campus-renderer.d.ts"]
+metadata = ["package.json", "twinview.d.ts"]
 later = ["interface.mjs"]
 benchmark = ["benchmark.mjs", "loader.mjs"]
 entry = library + ([] if args.library_only else demo)
@@ -97,7 +97,7 @@ built = {v:build(v) for v in variants}
 (dst/"pkg/mode.js").write_text(f"export default '{args.variant}';\n", encoding="utf8")
 common = entry + ["pkg/mode.js"]
 files = {name:summary(dst/name) for name in assets + ["pkg/mode.js"] + [
-    f"pkg/{v}/{f}" for v in variants for f in ("campus_render.js","campus_render_bg.wasm")]}
+    f"pkg/{v}/{f}" for v in variants for f in ("twinview.js","twinview_bg.wasm")]}
 
 def total(names):
     names = tuple(names)
@@ -133,7 +133,7 @@ if args.scene_root:
         raw = static["bytes"] + manifest["bytes"]
         by_route[name] = {
             "variants":v,"shell":total(common),"renderer":total(f for f in front(v) if f not in common),
-            "wasm":{k:files[f"pkg/{k}/campus_render_bg.wasm"] for k in v},
+            "wasm":{k:files[f"pkg/{k}/twinview_bg.wasm"] for k in v},
             "manifest":manifest,"eager":eager,"full_pack":full,
             "first_screen_gzip_shell_identity_range":comp + eager["wire_bytes"],
             "first_screen_identity_range":raw + eager["wire_bytes"],

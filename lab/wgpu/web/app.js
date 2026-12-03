@@ -1,5 +1,5 @@
 // A small host application exercising the renderer's public interface.
-import {attach} from './campus-renderer.js';
+import {attach} from './twinview.js';
 import {bindControls, clamp} from './controls.mjs';
 import {fov, meanRadius, shiftCenter, bearingWrap} from './camera.mjs';
 import {isoInBeijing, simulatedLights} from './time.mjs';

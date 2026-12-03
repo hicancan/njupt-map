@@ -54,7 +54,7 @@ export interface AttachOptions {
   transparentSky?: boolean;
 }
 
-export interface CampusRenderer {
+export interface Twinview {
   readonly scene: Readonly<{
     buildings: readonly EntityId[];
     rooms: readonly EntityId[];
@@ -87,4 +87,4 @@ export interface CampusRenderer {
 }
 
 /** Requires a dedicated HTMLCanvasElement with no pre-existing rendering context. */
-export function attach(canvas: HTMLCanvasElement, options: AttachOptions): Promise<CampusRenderer>;
+export function attach(canvas: HTMLCanvasElement, options: AttachOptions): Promise<Twinview>;

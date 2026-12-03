@@ -50,9 +50,9 @@ def build_so(abi, target, llvm, tmp, target_dir, profile):
     # Rust invokes clang directly, avoiding Android's Windows cmd shim.
     env[platform + "_RUSTFLAGS"] = f"-C link-arg=--target={target}{MIN_API}"
     run("cargo", "build", "--profile", profile, "--locked", "--target", target, "--lib", cwd=ROOT, env=env)
-    so = tmp / abi / "libcampus_render.so"
+    so = tmp / abi / "libtwinview_native.so"
     so.parent.mkdir()
-    shutil.copy2(target_dir / target / profile / so.name, so)
+    shutil.copy2(target_dir / target / profile / "libtwinview.so", so)
     run(exe(llvm / "llvm-strip"), "--strip-unneeded", so)
     load = [line for line in out(exe(llvm / "llvm-readelf"), "-lW", so).splitlines()
             if line.lstrip().startswith("LOAD ")]
@@ -89,7 +89,7 @@ def main():
     align = exe(tool / "zipalign")
     target_dir = v.target_dir.resolve()
     abis = list(dict.fromkeys(v.abi or ABIS))
-    with tempfile.TemporaryDirectory(prefix="twin-wgpu-native-") as td:
+    with tempfile.TemporaryDirectory(prefix="twinview-native-") as td:
         t = Path(td)
         payload = t / "assets" / "data"
         payload.mkdir(parents=True)
@@ -110,7 +110,7 @@ def main():
         signed = t / "signed.apk"
         run(align, "-P", "16", "-f", "4", raw, t / "aligned.apk")
         run(exe(java / "keytool"), "-genkeypair", "-keystore", t / "debug.p12", "-storepass", "android",
-            "-alias", "debug", "-dname", "CN=Campus wgpu Native Debug", "-keyalg", "RSA", "-keysize",
+            "-alias", "debug", "-dname", "CN=Twinview Native Debug", "-keyalg", "RSA", "-keysize",
             "2048", "-validity", "1000")
         run(signer, "sign", "--ks", t / "debug.p12", "--ks-pass", "pass:android", "--out", signed, t / "aligned.apk")
         run(signer, "verify", "--verbose", signed)
@@ -120,7 +120,7 @@ def main():
             names = set(z.namelist())
             require(not any(n.endswith((".dex", ".js", ".wasm", ".html")) for n in names), "not a native-only package")
             require({n for n in names if n.endswith(".so")} ==
-                    {f"lib/{abi}/libcampus_render.so" for abi in abis}, "packaged ABI mismatch")
+                    {f"lib/{abi}/libtwinview_native.so" for abi in abis}, "packaged ABI mismatch")
             for name in ("twin.pack", "manifest.json"):
                 require(z.read(f"assets/data/{name}") == (v.data / name).read_bytes(), "packaged scene differs from input")
             require(z.getinfo("assets/data/twin.pack").compress_type == zipfile.ZIP_STORED, "asset pack must support direct ranges")

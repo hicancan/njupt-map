@@ -1,6 +1,6 @@
-# Xianlin campus renderer
+# twinview
 
-This standalone Rust client reads only a compiled `njupt-twin/2` manifest and pack. It uses the same scene decoder, material shaders, cascaded shadows, sky, water, room lighting and picking on the web and on native devices.
+The twinview engine reads only a compiled `njupt-twin/2` manifest and pack. It uses the same scene decoder, material shaders, cascaded shadows, sky, water, room lighting and picking on the web and on native devices.
 
 ## Run
 

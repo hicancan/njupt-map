@@ -1,4 +1,4 @@
-# Offline native Android client
+# twinview offline Android client
 
 The NativeActivity uses the same Rust scene reader, Vulkan pipelines and picking as the desktop renderer. Its APK stores the compiled scene directly, needs no Internet permission and contains no WebView or WASM. It presents eager first, then seeks to the shared palette and visible detail chunks.
 

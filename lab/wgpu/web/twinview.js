@@ -5,7 +5,7 @@ import {createRuntime} from './runtime.mjs';
 const raf = () => new Promise(resolve => requestAnimationFrame(resolve));
 const inUse = new WeakSet();
 const requestModule = async name => {
-  const wasm = await import(`./pkg/${name}/campus_render.js`);
+  const wasm = await import(`./pkg/${name}/twinview.js`);
   await wasm.default();
   return wasm;
 };
@@ -19,7 +19,7 @@ function sizeFor(canvas) {
 /** Mount a reusable canvas renderer. It registers no camera or DOM input handlers. */
 export async function attach(canvas, {manifestUrl,packUrl,transparentSky = false} = {}) {
   if (!canvas?.ownerDocument || canvas.tagName !== 'CANVAS') throw new TypeError('expected an HTMLCanvasElement');
-  if (inUse.has(canvas)) throw Error('This canvas already has a campus renderer');
+  if (inUse.has(canvas)) throw Error('This canvas already has a twinview renderer');
   if (!manifestUrl || !packUrl) throw new TypeError('manifestUrl and packUrl are required');
   if (typeof transparentSky !== 'boolean') throw new TypeError('transparentSky must be a boolean');
   if (location.protocol === 'file:') throw Error('Use HTTPS or localhost, not a local index.html file');

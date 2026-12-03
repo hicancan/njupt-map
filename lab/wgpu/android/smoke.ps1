@@ -10,10 +10,10 @@ $env:ANDROID_AVD_HOME=Join-Path $env:ANDROID_USER_HOME 'avd'
 $env:ANDROID_ADB_SERVER_PORT="$ServerPort"
 $env:ADB_SERVER_SOCKET="tcp:127.0.0.1:$ServerPort"
 $serial="emulator-$Port"; $adb="$Sdk/platform-tools/adb.exe"; $emu="$Sdk/emulator/emulator.exe"
-$component='edu.njupt.twin.wgpu/android.app.NativeActivity'
+$component='org.twinview.nativepreview/android.app.NativeActivity'
 foreach($p in @($Temp,$env:ANDROID_USER_HOME,$env:ANDROID_AVD_HOME)){[IO.Directory]::CreateDirectory($p)|Out-Null}
 if (Get-NetTCPConnection -State Listen -EA SilentlyContinue | Where-Object LocalPort -in @($Port,($Port+1),$ServerPort)) {throw 'Choose unused emulator and ADB server ports'}
-$name='wgpu-parity-smoke';$avd=Join-Path $env:ANDROID_AVD_HOME "$name.avd"
+$name='twinview-parity-smoke';$avd=Join-Path $env:ANDROID_AVD_HOME "$name.avd"
 if(!(Test-Path "$avd/config.ini")){
     'no' | & "$Sdk/cmdline-tools/latest/bin/avdmanager.bat" create avd --name $name --path $avd --package 'system-images;android-36;google_apis;x86_64' --device pixel_2
     if($LASTEXITCODE){throw 'Could not create isolated x86_64 device'}
@@ -28,7 +28,7 @@ function Device {
     & $adb -P $ServerPort -s $serial @args
     if($LASTEXITCODE){throw "ADB command failed: $args"}
 }
-function Logs { Device logcat -d -s XianlinWgpu:I AndroidRuntime:E }
+function Logs { Device logcat -d -s Twinview:I AndroidRuntime:E }
 function Wait-Scene([int]$count) {
     for($i=0;$i -lt 50;$i++){
         $lines=@(Logs)
@@ -40,9 +40,9 @@ function Wait-Scene([int]$count) {
     throw "No native Vulkan scene-$count log."
 }
 function Snapshot([string]$name){
-    Device shell screencap -p /data/local/tmp/wgpu-parity.png | Out-Null
+    Device shell screencap -p /data/local/tmp/twinview-parity.png | Out-Null
     $p=Join-Path $Temp "$name.png"
-    Device pull /data/local/tmp/wgpu-parity.png $p | Out-Null
+    Device pull /data/local/tmp/twinview-parity.png $p | Out-Null
     return $p
 }
 function Pixels([string]$p) {
@@ -106,7 +106,7 @@ try{
     if($resumed.nonblack -le 0){throw 'No visible image after NativeActivity resume'}
     $log=Logs
     $result=[ordered]@{
-        app='edu.njupt.twin.wgpu';device='isolated emulator, Android 36 x86_64, swangle'
+        app='org.twinview.nativepreview';device='isolated emulator, Android 36 x86_64, swangle'
         network_disabled=$true;scene_ready=$ready;resumed_scene_ready=$resume
         day=$day;night=$night;night_log=$nightLog[-1].Line
         picked=@($log | Select-String 'picked:' | % Line)

@@ -33,7 +33,7 @@ extern "C" {
 fn log(priority: i32, message: impl AsRef<str>) {
     if let Ok(message) = CString::new(message.as_ref()) {
         // Android copies both strings within the call.
-        unsafe { __android_log_write(priority, c"XianlinWgpu".as_ptr(), message.as_ptr()) };
+        unsafe { __android_log_write(priority, c"Twinview".as_ptr(), message.as_ptr()) };
     }
 }
 

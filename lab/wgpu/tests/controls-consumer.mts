@@ -1,4 +1,4 @@
-import {attach, type EntityId} from '../web/campus-renderer.js';
+import {attach, type EntityId} from '../web/twinview.js';
 
 async function roomHost(canvas: HTMLCanvasElement, excluded: readonly EntityId[]) {
   const r = await attach(canvas,{manifestUrl:'data/manifest.json',packUrl:'data/twin.pack',transparentSky:true});
