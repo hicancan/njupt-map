@@ -1,0 +1,160 @@
+{
+  "id": "仙林/圆楼",
+  "wall": "tile-warm-grey",
+  "storeys": {
+    "levels_m": [
+      3.9,
+      3.9,
+      3.9,
+      3.8,
+      3.8,
+      3.9
+    ]
+  },
+  "facade_chord_m": 5,
+  "facades": [
+    {
+      "where": {
+        "ring": "outer",
+        "min_length_m": 7
+      },
+      "bay_m": 3.4,
+      "margin_m": 0.18,
+      "floors": {
+        "1": {
+          "A": [],
+          "B": [
+            {
+              "c": "window-casement",
+              "w_m": 2.9,
+              "h_m": 2.0,
+              "sill_m": 0.85
+            }
+          ]
+        },
+        "2-4": {
+          "A": [
+            {
+              "c": "window-ribbon",
+              "w_m": 2.95,
+              "h_m": 2.08,
+              "sill_m": 0.83,
+              "mullions": [
+                5,
+                2
+              ]
+            }
+          ],
+          "B": [
+            {
+              "c": "window-ribbon",
+              "w_m": 2.95,
+              "h_m": 2.08,
+              "sill_m": 0.83,
+              "mullions": [
+                5,
+                2
+              ]
+            }
+          ]
+        },
+        "5": {
+          "A": [
+            {
+              "c": "window-ribbon",
+              "w_m": 2.48,
+              "h_m": 1.82,
+              "sill_m": 0.94
+            }
+          ],
+          "B": []
+        },
+        "6": {
+          "A": [],
+          "B": []
+        }
+      },
+      "rhythm": "AAAAB"
+    }
+  ],
+  "bands": [
+    {
+      "c": "floor-band",
+      "floors": "2-",
+      "material": "tile-white",
+      "h_m": 0.5,
+      "depth_m": 0.2
+    },
+    {
+      "c": "cornice",
+      "at": "top",
+      "material": "tile-white",
+      "h_m": 0.38,
+      "depth_m": 0.35
+    }
+  ],
+  "roof": {
+    "kind": "flat",
+    "material": "roof-membrane",
+    "parapet_m": 0.22
+  },
+  "features": [
+    {
+      "kind": "colonnade",
+      "heading_deg": 1.5,
+      "span_m": [
+        -51,
+        12
+      ],
+      "width_m": 7.4,
+      "soffit_m": 13.3,
+      "slab_m": 0.58,
+      "edge_beam_m": 0.68,
+      "post_radius_m": 0.56,
+      "support_stations_m": [
+        -46,
+        -33,
+        -17,
+        -3
+      ],
+      "roof_ribs_m": [
+        -44,
+        -28,
+        -12
+      ]
+    },
+    {
+      "kind": "colonnade",
+      "heading_deg": 1.5,
+      "span_m": [
+        7.2,
+        58
+      ],
+      "width_m": 25.4,
+      "soffit_m": 20.35,
+      "support_base_m": 2.1,
+      "slab_m": 0.44,
+      "edge_beam_m": 0.16,
+      "post_radius_m": 0.5,
+      "support_stations_m": [
+        8.4,
+        54.8
+      ]
+    },
+    {
+      "kind": "roof-screen",
+      "h_m": 1.65,
+      "material": "roof-terracotta"
+    }
+  ],
+  "basis": {
+    "observations": [
+      "bilibili-BV1934y1g7zT@282",
+      "bilibili-BV1934y1g7zT@343",
+      "bilibili-BV1bN41177FV@43",
+      "bilibili-BV1bN41177FV@196",
+      "bilibili-BV1jD4y1z7Zu@100"
+    ],
+    "note": "弧形分层带窗与挑檐据南北两个视角；高程、层数、轮廓取地图，开间、线脚和窗高为推定。 南门在地图为地点而非独立建筑，高架门廊从圆楼西端连至教1；上盖支点与梁高按照片推估。 明确可见的顶部赭红色围护仅包覆已有最高体量，上层宽墩、底层局部开窗，未按开间虚构重复玻璃。"
+  }
+}
