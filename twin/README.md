@@ -47,7 +47,11 @@ src/twin/                    编译器（Python 3.12，uv）：uv run python -m 
 
 ## 三、坐标
 
-与 `src/map/authored.py` 的 `load_authored()` 一致：EPSG:32650 米制，减去校园质心原点 `origin_easting_northing`。X 向东，Y 向北，Z 向上，Z=0 为局部地面。旋转用四元数。
+平面与 `src/map/authored.py` 的 `load_authored()` 一致：EPSG:32650 米制，减去校园质心原点 `origin_easting_northing`。X 向东，Y 向北；**Z 为局部高程，0 为校园质心处地面**，并不代表每栋楼的首层。旋转用四元数。
+
+`map/layers/terrain.geojson` 只存 WGS84 七位小数的编制点，属性 `height_m` 为 EGM2008 正高。唯一的 `datum` 点定义质心零高；`grade`、`relief`、`shore` 提供地面控制，`water-level` 以地图水面 ID 单独定义水平面。`manifest.vertical_datum` 给出参考系及零点的正高；30 米采样和 0.5 米控制值取整不等于当地精度。输入出处、滤波、量测限制见 [高程依据](../bindings/terrain/README.md)。
+
+地表按 256 米几何瓦片裁切，一个连续的分段线性地面支撑道路、广场、树和室外构件；低地控制点稀、山坡较密。中博湖使用独立水平面，砌石岸壁随地面上缘就高，不改水面平面边界。建筑以轮廓下最低地面高程整体摆放，坡地贴地以同一参考面出勒脚；已建架空门廊和临水台不加堵墙。楼层、开间、体量原来的标高都以本栋楼底为相对参考，楼层地点同步抬降。128 米详细块和二维制图、寻路规则不变。旧片的相机含旧平板 Z=0，严格比较需明确同一高差基准；不要把旧 `position.z` 直接当作新基准。
 
 ## 四、楼的语法
 

@@ -5,7 +5,7 @@ from ..map.storey_levels import floor_index
 from .building import CAP_M, storeys
 
 
-def located_places(layers, records, masses, grammars, local):
+def located_places(layers, records, masses, grammars, local, base_z=None):
     parents = resolved_place_parents(layers)
     out = []
     for f in sorted(layers['places'], key=lambda f: f['properties']['id']):
@@ -23,6 +23,8 @@ def located_places(layers, records, masses, grammars, local):
         solid_tops = [t for _, base, t in masses.get(bid, []) if t-base >= CAP_M]
         top = max(solid_tops, default=float(b['height_m']))
         z = storeys(grammars.get(bid, {}), int(b['levels']), top)[n - 1][0]
+        if base_z is not None:
+            z += base_z[bid]
         x, y = local(shape(f['geometry'])).coords[0]
         anchor = {'id': p['id'], 'floor': floor, 'position_m': [round(x, 3), round(y, 3), round(z, 3)]}
         if 'floor_sector' in p:

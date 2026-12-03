@@ -1,0 +1,19 @@
+{
+  "product": "Copernicus GLO-30 Public DSM",
+  "release": "2021 public cloud-optimized GeoTIFF collection as distributed in the Registry of Open Data",
+  "doi": "https://doi.org/10.5270/esa-c5d3d65",
+  "provider_description": "https://registry.opendata.aws/copernicus-dem/",
+  "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+  "source_url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E118_00_DEM/Copernicus_DSM_COG_10_N32_00_E118_00_DEM.tif",
+  "tile": "Copernicus_DSM_COG_10_N32_00_E118_00_DEM",
+  "bytes": 48784929,
+  "sha256": "a630f65dd4c957f56ce2c6d1263156bb625dbf71949cd8f58f272ed43eae465b",
+  "horizontal_crs": "EPSG:4326",
+  "vertical_crs": "EPSG:3855",
+  "grid_arcsec": 1,
+  "source_type": "edited surface elevations, not a bare-earth model",
+  "accessed": "2026-12-03",
+  "local_absolute_origin_m": 33.5,
+  "author_layer": "map/layers/terrain.geojson",
+  "raw": "Local observation only; it is not required by or included in the compiler product."
+}

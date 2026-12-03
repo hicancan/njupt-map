@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "id": "ding-hill-lower-verge",
+      "camera": "campus/BV1934y1g7zT-52",
+      "anchor": "仙林/图书馆",
+      "layer": "greens",
+      "target": "仙林/greens/018",
+      "vertices_inclusive": [89, 98],
+      "kind": "grade",
+      "offset_m": 0.02,
+      "observed_px": [[106, 137], [171, 151], [236, 166], [304, 189], [376, 221], [451, 248], [520, 279], [584, 315], [640, 344], [705, 380], [760, 402]],
+      "crop": [65, 105, 850, 440],
+      "scope": "Visible lower verge below the line of trees beside the eastern path. The main Ding Hill ground crest is hidden by canopy; this is not its silhouette."
+    },
+    {
+      "id": "dingxin-avenue-grade",
+      "camera": "BV1bN41177FV-31",
+      "anchor": "仙林/教4",
+      "layer": "ways",
+      "target": "仙林/way/004",
+      "vertices_inclusive": [1, 3],
+      "kind": "grade",
+      "offset_m": 0.16,
+      "observed_px": [[773, 482], [806, 504], [851, 531], [874, 549], [927, 578], [954, 595], [995, 626], [1042, 654], [1102, 697], [1137, 720]],
+      "crop": [695, 435, 1200, 785],
+      "scope": "Runs beside the eastern treed apron where the paving border in the foreground can be traced; unresolved stair risers are not measurement points."
+    },
+    {
+      "id": "zhongbo-retaining-toe",
+      "camera": "BV1S3411H7VX-198",
+      "anchor": "仙林/教1",
+      "layer": "waters",
+      "target": "仙林/waters/001",
+      "vertices_inclusive": [65, 74],
+      "kind": "water",
+      "offset_m": -0.42,
+      "observed_px": [[1243, 749], [1295, 770], [1348, 792], [1400, 812], [1455, 836], [1508, 858], [1562, 880], [1603, 898]],
+      "crop": [1010, 545, 1720, 965],
+      "scope": "Wetted foot of the straight northeast masonry quay. Endpoints at vegetation and the rounded Roundhall terrace are intentionally not marked. A lateral mismatch survives, particularly where the old mapped ring bends earlier than the photograph."
+    }
+  ]
+}
