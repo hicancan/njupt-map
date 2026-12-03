@@ -1,0 +1,193 @@
+# twin：仙林校区的三维作者源
+
+`twin/` 和 `map/layers/` 一起构成数字孪生的全部作者源。三维校园从这两个目录编译出来，就好像只从它们一点一点搭起来的一样：
+
+- 删掉 `observations/` 和 `bindings/`，`map/` 加 `twin/` 仍然编译出完整孪生。
+- 编译产物 `build/twin/` 拿走就能独立运行，不再引用仓库里的任何东西。
+- 观测（B 站视频与帧、照片、平面图、高德资料）只通过作者决定进入 `twin/`，像素永远不进产物。
+
+## 一、模型
+
+校园像方块世界一样只用一套词汇描述，画面从描述推出来：
+
+```
+构件词汇 vocabulary/   共享的“方块种类”：材质与参数化构件（窗、柱、檐口、栏杆、树……）
+楼的语法 buildings/    每栋楼一份：体量、层高、立面节奏、用哪些构件，锚定 map 里的实体 id
+景观     landscape/    树的点位与树种、地面分类到材质的映射
+```
+
+一栋楼由下面几样东西推出来，凡是能从 `map/layers` 读到的，`twin/` 里不重复写：
+
+| 来自 `map/layers` | 来自 `twin/buildings/<id>.json` |
+|---|---|
+| 轮廓、高度、楼层数、体量分段（`building_forms`）、入口 | 层高分配、基座、墙面材质、立面规则、屋顶、檐口与线脚、特殊部件 |
+
+编译器把每个“构件 + 量化后的参数”去重成调色板里的一个网格，楼本身只剩一张实例表。体积主要由构件种类数决定，与楼的数量和窗户的数量基本无关。
+
+## 二、目录与所有权
+
+```
+twin/
+├── README.md                契约（本文件）
+├── vocabulary/
+│   ├── materials.json       材质表（只有维护者改）
+│   └── components.json      构件表：id → 生成器与默认参数（只有维护者改）
+├── buildings/<slug>.json    一栋楼一份，slug 为 id 去掉“仙林/”
+└── landscape/
+    ├── ground.json          map 图层类别 → 材质
+    └── trees.geojson        树：Point，属性 species、height_m、crown_m
+src/twin/                    编译器（Python 3.12，uv），生成器代码在 src/twin/components/
+```
+
+**并行规则：** 楼与楼互不依赖，各自一份文件，可以同时改；词汇表是共享的，只有维护者改，需要新构件或新材质时先提需求，不要自己往词汇表里加。
+
+## 三、坐标
+
+与 `src/map/authored.py` 的 `load_authored()` 一致：EPSG:32650 米制，减去校园质心原点 `origin_easting_northing`。X 向东，Y 向北，Z 向上，Z=0 为局部地面。旋转用四元数。
+
+## 四、楼的语法
+
+```json
+{
+  "id": "仙林/教3",
+  "storeys": { "ground_m": 4.2 },
+  "plinth": { "height_m": 0.6, "material": "granite-grey" },
+  "wall": "tile-white",
+  "facades": [
+    {
+      "where": { "ring": "outer", "facing": ["S", "N"], "min_length_m": 8 },
+      "bay_m": 3.9,
+      "margin_m": 1.5,
+      "rhythm": "A",
+      "floors": {
+        "1":   { "A": [{ "c": "window-casement", "w_m": 2.4, "h_m": 2.4, "sill_m": 0.6 }] },
+        "2-":  { "A": [{ "c": "window-casement", "w_m": 2.4, "h_m": 1.8, "sill_m": 0.9 }] }
+      },
+      "piers": { "c": "pier", "depth_m": 0.15 }
+    }
+  ],
+  "bands": [
+    { "c": "floor-band", "floors": "2-", "material": "paint-grey" },
+    { "c": "cornice", "at": "top" }
+  ],
+  "roof": { "kind": "flat", "parapet_m": 1.1, "material": "roof-membrane",
+            "equipment": [{ "c": "ac-condenser", "count": 6 }] },
+  "features": [
+    { "c": "entrance-canopy", "entrance": "仙林/教3/entrance/01", "w_m": 6, "d_m": 3 }
+  ],
+  "basis": { "observations": ["bilibili-BV1S3411H7VX@02:11"], "note": "南立面开间按航拍帧数出 14 间" }
+}
+```
+
+规则的含义：
+
+- **体量：** 默认用 `building_forms` 里这栋楼的分段（底标高、顶标高）。`masses` 字段可以覆盖，写局部米制多边形和 `base_m`/`top_m`。
+- **层高：** 楼层数来自 map。`ground_m` 给首层，其余楼层均分剩下的高度（扣掉女儿墙）；也可以用 `levels_m` 逐层写。
+- **立面选择：** 轮廓的每条边按外环/内院环（`ring`）、朝向（`facing`，按外法线归到 N/E/S/W）和长度筛选，靠前的规则先匹配，没匹配上的边只铺墙面。
+- **开间：** 边长减去两端 `margin_m` 后，均分成 `round(长度 / bay_m)` 个开间。`rhythm` 是循环使用的开间字母序列；`floors` 用 `"1"`、`"2-5"`、`"2-"`、`"top"` 选楼层，给出每种字母开间放什么构件。
+- **构件引用：** `c` 是 `components.json` 里的 id，其余字段是参数，单位一律米。参数按 5 厘米量化后参与调色板去重。
+- **`basis`：** 写这栋楼的依据（观测 id 加时间点、推定说明）。它是给人看的说明，编译器不读。
+
+## 五、词汇
+
+`materials.json`：
+
+```json
+{ "tile-white": { "base_color": "#E8E6E1", "roughness": 0.55, "metallic": 0,
+                  "pattern": { "kind": "tile", "size_m": [0.24, 0.06], "joint_m": 0.006, "joint_color": "#BDB8AE", "variation": 0.04 } } }
+```
+
+`pattern.kind` 取值固定：`plain`、`tile`、`brick`、`stone`、`paving`、`asphalt`、`grass`、`glass`、`metal`、`water`、`foliage`、`bark`。花纹全部在着色器里程序化生成，不带贴图文件。`emission: "room"` 表示夜里随所在房间亮灯。
+
+`components.json`：
+
+```json
+{ "window-casement": { "generator": "window", "materials": { "frame": "alu-grey", "glass": "glass-blue" },
+                       "defaults": { "w_m": 1.8, "h_m": 1.5, "frame_m": 0.06, "mullions": [2, 1], "reveal_m": 0.12 } } }
+```
+
+生成器是 `src/twin/components/<generator>.py` 里的函数，签名为 `build(params) -> list[Part]`，每个 Part 是一种材质的一块网格（局部坐标、米制，原点在构件底边中点，+Y 指向墙外）。
+
+## 六、编译产物
+
+```
+build/twin/
+├── manifest.json
+└── twin.pack
+```
+
+### manifest.json
+
+```json
+{
+  "format": "njupt-twin/1",
+  "crs": "EPSG:32650",
+  "origin_easting_northing": [0, 0],
+  "origin_lonlat": [118.93, 32.11],
+  "pack": "twin.pack",
+  "eager": { "offset": 0, "length": 0 },
+  "chunks": [ { "id": "0_0", "bounds": [0, 0, 128, 128], "offset": 0, "length": 0, "buildings": [0] } ],
+  "buildings": ["仙林/教1"],
+  "rooms": ["仙林/教3-601"],
+  "materials": [ { "id": "tile-white", "base_color": "#E8E6E1", "roughness": 0.55, "metallic": 0, "pattern": {}, "emission": null } ]
+}
+```
+
+客户端只发两类请求：先取 `manifest.json`，再对 `twin.pack` 发**单段** Range 请求，先取 `eager`，之后每个进入视野的块各取一次。EdgeOne 对多段 Range 会回整包，所以永远不合并多段。
+
+### twin.pack
+
+`eager` 段和每个块都是同一种“节”（section），小端序：
+
+```
+SectionHeader（32 字节）
+  char[4] magic = "NJTS"
+  u32 mesh_count, instance_count, vertex_count, index_count
+  u32 reserved[3]
+Mesh[mesh_count]（24 字节）
+  u32 first_vertex, vertex_count, first_index, index_count
+  f32 scale               顶点量化步长（米）
+  u16 material            materials 下标
+  u16 flags               bit0 = 调色板网格
+Vertex[vertex_count]（16 字节）
+  i16 x, y, z             乘 scale 得网格局部米制坐标
+  i8  nx, ny, nz          法线
+  u8  ao                  烘焙环境光遮蔽，255 = 无遮蔽
+  i16 u, v                物体空间花纹坐标，单位 1/64 米
+  u16 reserved
+u32 Index[index_count]    相对本网格 first_vertex
+Instance[instance_count]（32 字节）
+  f32 x, y, z             校园坐标
+  i16 qx, qy, qz, qw      四元数，snorm16
+  u16 mesh                全局网格号：0..P-1 为 eager 里的调色板网格，P 以上为本节自己的网格（P + 本节下标）
+  u16 building            buildings 下标，0xFFFF = 无
+  u16 room                rooms 下标，0xFFFF = 无
+  u16 flags               bit0 = 粗模
+```
+
+- **eager 段：** 全部调色板网格、全校地面、全部楼的粗模体量（`flags` bit0）。拿到它就能画第一帧。
+- **块：** 128 米网格；一个块装着中心落在其中的楼的精细几何（墙体是本节网格，窗等构件是调色板实例）和树。
+- **替换规则：** 一栋楼所在的块加载完，渲染器隐藏这栋楼的粗模实例。
+- **一个构件多种材质时**，拆成同一变换的几个实例，每个实例引用一块单材质网格。
+
+## 七、渲染器契约
+
+渲染器只读 `build/twin/`，输入是相机、时刻 t 和房间亮灯表（`rooms` 下标的集合），输出画面。对照实验期间每个渲染器原型都必须提供：
+
+- **效果：** 物理真实着色加上第五节的程序化花纹；按 t 计算太阳方位（北纬 32.11°，东经 118.93°，北京时间）；级联阴影；顶点环境光遮蔽加屏幕空间环境光遮蔽；天空；水面动画；色调映射；夜间窗户发光加泛光；抗锯齿。
+- **交互：** 地图式相机（平移、旋转、俯仰、缩放），点选返回 `buildings` 里的 id。
+- **无头出图：** `render --camera <相机文件> --time <ISO 时刻> --out <png>`。相机文件格式见 `bindings/cameras/`：`position`（校园坐标）、`quaternion`、`fov_v_deg`、`width`、`height`。
+- **测量：** 固定相机路径跑 30 秒，输出 JSON：首帧耗时、下载字节、平均帧时间、P95 帧时间、绘制调用数。
+
+## 八、对照实验（英雄片区）
+
+范围：教1–教5、特大教室、行政楼、圆楼、中博湖及其湖岸、南门广场。
+
+| 维度 | 怎么量 |
+|---|---|
+| 首屏 | 首帧耗时、首帧前下载字节 |
+| 流畅 | 网页（桌面 Chrome 与安卓真机 Chrome）及 Windows 原生的平均和 P95 帧时间 |
+| 像不像 | 同一相机下渲染图与 B 站帧的轮廓 IoU、边线对齐误差，以及评审意见 |
+| 代价 | 渲染器代码行数、网页包大小 |
+
+基线是现在线上的地图。新方案每个维度都不差，才进入全校铺开。

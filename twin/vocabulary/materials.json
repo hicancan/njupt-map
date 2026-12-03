@@ -1,0 +1,17 @@
+{
+  "alu-grey":       { "base_color": "#8E9399", "roughness": 0.35, "metallic": 0.9, "pattern": { "kind": "metal" }, "emission": null },
+  "asphalt":        { "base_color": "#3A3C3F", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "asphalt", "variation": 0.08 }, "emission": null },
+  "concrete-light": { "base_color": "#C9C6BF", "roughness": 0.85, "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.05 }, "emission": null },
+  "glass-dark":     { "base_color": "#2E3A44", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
+  "glass-blue":     { "base_color": "#3F5E78", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
+  "granite-grey":   { "base_color": "#8A8986", "roughness": 0.6,  "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.12 }, "emission": null },
+  "grass":          { "base_color": "#5E7F3E", "roughness": 0.95, "metallic": 0,   "pattern": { "kind": "grass", "variation": 0.15 }, "emission": null },
+  "paint-grey":     { "base_color": "#A9ABAD", "roughness": 0.7,  "metallic": 0,   "pattern": { "kind": "plain" }, "emission": null },
+  "paving-grey":    { "base_color": "#B8B3AA", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "paving", "size_m": [0.6, 0.6], "joint_m": 0.008, "joint_color": "#8F8A82", "variation": 0.06 }, "emission": null },
+  "roof-membrane":  { "base_color": "#BDB9B1", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.06 }, "emission": null },
+  "tile-white":     { "base_color": "#E3E1DC", "roughness": 0.55, "metallic": 0,   "pattern": { "kind": "tile", "size_m": [0.24, 0.06], "joint_m": 0.006, "joint_color": "#BDB8AE", "variation": 0.04 }, "emission": null },
+  "tile-warm-grey": { "base_color": "#CFCAC1", "roughness": 0.55, "metallic": 0,   "pattern": { "kind": "tile", "size_m": [0.24, 0.06], "joint_m": 0.006, "joint_color": "#A8A296", "variation": 0.05 }, "emission": null },
+  "water":          { "base_color": "#3E5A5E", "roughness": 0.03, "metallic": 0,   "pattern": { "kind": "water" }, "emission": null },
+  "foliage":        { "base_color": "#4C6B34", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "foliage", "variation": 0.2 }, "emission": null },
+  "bark":           { "base_color": "#5A4A3C", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "bark" }, "emission": null }
+}
