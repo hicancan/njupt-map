@@ -63,6 +63,16 @@ impl Viewer {
         c.check().map_err(err)?;
         Ok(self.scene.visible(&c).iter().map(|i| *i as u32).collect())
     }
+    pub fn priority(&self) -> Vec<u32> {
+        self.scene.priority().iter().map(|&i| i as u32).collect()
+    }
+    pub fn set_palette(&mut self, bytes: &[u8]) -> Result<(), JsValue> {
+        self.scene.set_palette(bytes).map_err(err)
+    }
+    pub fn detail_in_view(&self, id: u32, camera: &str) -> Result<bool, JsValue> {
+        let c: Camera = serde_json::from_str(camera).map_err(err)?;
+        Ok(self.renderer.detail_in_view(id as usize, &c))
+    }
     pub fn add(&mut self, idx: u32, bytes: &[u8]) -> Result<(), JsValue> {
         self.scene.add(idx as usize, bytes).map_err(err)?;
         self.renderer.reload(&self.scene);
@@ -94,7 +104,6 @@ impl Viewer {
         let c: Camera = serde_json::from_str(json).map_err(err)?;
         Ok(self
             .renderer
-            .geometry
             .pick(&c, x, y)
             .map(|i| self.scene.manifest.buildings[i as usize].clone()))
     }

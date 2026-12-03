@@ -79,7 +79,12 @@ impl Offline {
     }
     fn stream(&mut self, cam: &Camera) -> Result<bool> {
         let sections = self.scene.visible(cam);
-        for &id in &sections {
+        if !sections.is_empty() && !self.scene.has_palette() {
+            let bytes = span(&mut *self.file, &self.scene.manifest.palette.span)?;
+            self.scene.set_palette(&bytes)?;
+            self.ranges += 1;
+        }
+        for &id in sections.iter().take(1) {
             let bytes = span(&mut *self.file, &self.scene.manifest.chunks[id].span)?;
             self.scene.add(id, &bytes)?;
             self.ranges += 1;
@@ -261,10 +266,13 @@ impl App {
                     "scene-ready: {} ranges={} triangles={} draws={}",
                     v.gpu.adapter_name,
                     self.offline.ranges,
-                    v.gpu.geometry.i.len() / 3,
+                    v.gpu.triangles(),
                     draws
                 ),
             );
+        }
+        if !self.offline.scene.visible(&cam).is_empty() {
+            v.window.request_redraw();
         }
         Ok(())
     }
@@ -326,11 +334,10 @@ impl App {
                     } else {
                         self.last_tap = Some((Instant::now(), here));
                         let cam = self.pose.camera(v.config.width, v.config.height);
-                        if let Some(id) = v.gpu.geometry.pick(
-                            &cam,
-                            here.x / v.config.width as f32,
-                            here.y / units,
-                        ) {
+                        if let Some(id) =
+                            v.gpu
+                                .pick(&cam, here.x / v.config.width as f32, here.y / units)
+                        {
                             log(
                                 4,
                                 format!(

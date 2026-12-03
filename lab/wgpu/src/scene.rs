@@ -11,6 +11,12 @@ pub struct Span {
     pub length: u64,
 }
 #[derive(Clone, Deserialize)]
+pub struct Palette {
+    pub count: usize,
+    #[serde(flatten)]
+    pub span: Span,
+}
+#[derive(Clone, Deserialize)]
 pub struct Chunk {
     pub id: String,
     pub bounds: [f32; 4],
@@ -23,6 +29,7 @@ pub struct Manifest {
     pub format: String,
     pub pack: String,
     pub eager: Span,
+    pub palette: Palette,
     pub chunks: Vec<Chunk>,
     pub buildings: Vec<String>,
     pub rooms: Vec<String>,
@@ -95,30 +102,30 @@ impl Camera {
             height: h,
         }
     }
-    pub fn visible(&self, b: [f32; 4]) -> bool {
-        let vp = self.vp();
-        let mut mask = 0x3f;
-        for x in [b[0], b[2]] {
-            for y in [b[1], b[3]] {
-                for z in [-2., 150.] {
-                    let p = vp * Vec4::new(x, y, z, 1.);
-                    let bits = [
-                        p.x < -p.w,
-                        p.x > p.w,
-                        p.y < -p.w,
-                        p.y > p.w,
-                        p.z < 0.,
-                        p.z > p.w,
-                    ]
-                    .iter()
-                    .enumerate()
-                    .fold(0, |a, (i, v)| a | ((*v as u8) << i));
-                    mask &= bits;
-                }
+}
+// Conservative homogeneous clip test. Bounds on baked batches include all overhangs.
+pub fn intersects(vp: Mat4, min: Vec3, max: Vec3) -> bool {
+    let mut mask = 0x3f;
+    for x in [min.x, max.x] {
+        for y in [min.y, max.y] {
+            for z in [min.z, max.z] {
+                let p = vp * Vec4::new(x, y, z, 1.);
+                let bits = [
+                    p.x < -p.w,
+                    p.x > p.w,
+                    p.y < -p.w,
+                    p.y > p.w,
+                    p.z < 0.,
+                    p.z > p.w,
+                ]
+                .iter()
+                .enumerate()
+                .fold(0, |a, (i, v)| a | ((*v as u8) << i));
+                mask &= bits;
             }
         }
-        mask == 0
     }
+    mask == 0
 }
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -233,12 +240,15 @@ impl Section {
 pub struct Scene {
     pub manifest: Manifest,
     eager: Section,
-    palette: usize,
+    palette: Option<Vec<Mesh>>,
+    priority: Vec<usize>,
     sections: BTreeMap<usize, Section>,
     hidden: HashSet<u16>,
     pub lights: HashSet<u16>,
 }
+#[derive(Default)]
 pub struct Geometry {
+    pub bounds: Option<(Vec3, Vec3)>,
     pub v: Vec<Vertex>,
     pub i: Vec<u32>,
     pick: Vec<(u16, usize, usize, Vec3, Vec3)>,
@@ -253,15 +263,48 @@ impl Scene {
             "unsupported manifest or eager size"
         );
         let eager = Section::parse(b, manifest.materials.len())?;
-        let palette = eager.meshes.iter().take_while(|x| x.palette).count();
         ensure!(
-            !eager.meshes[palette..].iter().any(|x| x.palette),
-            "non-prefix palette"
+            manifest.eager.offset == 0
+                && manifest.palette.span.offset == manifest.eager.length
+                && manifest.palette.count <= 65_536
+                && manifest.palette.span.length >= 32,
+            "invalid palette descriptor"
         );
+        let mut end = manifest
+            .palette
+            .span
+            .offset
+            .checked_add(manifest.palette.span.length)
+            .context("palette span overflow")?;
+        for c in &manifest.chunks {
+            ensure!(
+                c.span.offset == end
+                    && c.span.length >= 32
+                    && c.buildings
+                        .iter()
+                        .all(|&b| (b as usize) < manifest.buildings.len())
+                    && c.bounds.iter().all(|v| v.is_finite())
+                    && c.bounds[0] <= c.bounds[2]
+                    && c.bounds[1] <= c.bounds[3],
+                "invalid chunk descriptor"
+            );
+            end = end
+                .checked_add(c.span.length)
+                .context("chunk span overflow")?;
+        }
+        // Rank every manifest chunk once. Camera motion only changes eligibility.
+        let [x, y, _] = crate::orbit(0., 960, 540).position;
+        let mut priority: Vec<_> = (0..manifest.chunks.len()).collect();
+        let distance = |i: usize| {
+            let [l, b, r, t] = manifest.chunks[i].bounds;
+            ((l + r) * 0.5 - x).powi(2) + ((b + t) * 0.5 - y).powi(2)
+        };
+        priority.sort_by(|&a, &b| distance(a).total_cmp(&distance(b)).then(a.cmp(&b)));
         let s = Self {
             manifest,
             eager,
-            palette,
+            palette: None,
+            priority,
             sections: BTreeMap::new(),
             hidden: HashSet::new(),
             lights: HashSet::new(),
@@ -270,14 +313,14 @@ impl Scene {
         Ok(s)
     }
     fn validate(&self, s: &Section, eager: bool) -> Result<()> {
+        let p = self.manifest.palette.count;
+        ensure!(
+            s.meshes.len() <= 65_536 - p && !s.meshes.iter().any(|m| m.palette),
+            "unexpected palette mesh in local section"
+        );
         for i in &s.instances {
             ensure!(
-                i.mesh
-                    < if eager {
-                        s.meshes.len()
-                    } else {
-                        self.palette + s.meshes.len()
-                    },
+                i.mesh < p + s.meshes.len() && (!eager || i.mesh >= p),
                 "bad mesh reference"
             );
             ensure!(
@@ -291,7 +334,27 @@ impl Scene {
         }
         Ok(())
     }
+    pub fn has_palette(&self) -> bool {
+        self.palette.is_some()
+    }
+    pub fn set_palette(&mut self, bytes: &[u8]) -> Result<()> {
+        ensure!(!self.has_palette(), "palette already loaded");
+        ensure!(
+            bytes.len() as u64 == self.manifest.palette.span.length,
+            "palette size mismatch"
+        );
+        let sec = Section::parse(bytes, self.manifest.materials.len())?;
+        ensure!(
+            sec.instances.is_empty()
+                && sec.meshes.len() == self.manifest.palette.count
+                && sec.meshes.iter().all(|m| m.palette),
+            "invalid palette contents"
+        );
+        self.palette = Some(sec.meshes);
+        Ok(())
+    }
     pub fn add(&mut self, id: usize, b: &[u8]) -> Result<()> {
+        ensure!(self.has_palette(), "load palette before detail");
         if self.sections.contains_key(&id) {
             return Ok(());
         }
@@ -304,13 +367,25 @@ impl Scene {
         Ok(())
     }
     pub fn visible(&self, cam: &Camera) -> Vec<usize> {
-        self.manifest
-            .chunks
+        let vp = cam.vp();
+        self.priority
             .iter()
-            .enumerate()
-            .filter(|(j, c)| !self.sections.contains_key(j) && cam.visible(c.bounds))
-            .map(|x| x.0)
+            .copied()
+            .filter(|j| {
+                let [x0, y0, x1, y1] = self.manifest.chunks[*j].bounds;
+                !self.sections.contains_key(j)
+                    && intersects(vp, Vec3::new(x0, y0, -2.), Vec3::new(x1, y1, 150.))
+            })
             .collect()
+    }
+    pub fn priority(&self) -> &[usize] {
+        &self.priority
+    }
+    pub fn loaded(&self) -> impl Iterator<Item = usize> + '_ {
+        self.sections.keys().copied()
+    }
+    pub fn hidden_count(&self) -> usize {
+        self.hidden.len()
     }
     pub fn set_lights(&mut self, keys: &[usize]) -> Result<()> {
         ensure!(
@@ -322,48 +397,59 @@ impl Scene {
         Ok(())
     }
     pub fn bake(&self) -> Geometry {
-        let mut g = Geometry {
-            v: Vec::new(),
-            i: Vec::new(),
-            pick: Vec::new(),
-        };
-        for (eager, s) in
-            std::iter::once((true, &self.eager)).chain(self.sections.values().map(|s| (false, s)))
-        {
-            for inst in &s.instances {
-                if eager && inst.coarse && self.hidden.contains(&inst.building) {
-                    continue;
-                }
-                let m = if eager || inst.mesh < self.palette {
-                    &self.eager.meshes[inst.mesh]
-                } else {
-                    &s.meshes[inst.mesh - self.palette]
-                };
-                let base = g.v.len() as u32;
-                let ib = g.i.len();
-                let mut mn = Vec3::splat(f32::MAX);
-                let mut mx = -mn;
-                for v in &m.verts {
-                    let mut v = *v;
-                    let p = inst.q * Vec3::from_array(v.position) + inst.pos;
-                    v.position = p.to_array();
-                    v.normal = (inst.q * Vec3::from_array(v.normal)).to_array();
-                    v.light = self.lights.contains(&inst.room) as u8 as f32;
-                    mn = mn.min(p);
-                    mx = mx.max(p);
-                    g.v.push(v)
-                }
-                g.i.extend(m.idx.iter().map(|i| base + i));
-                if inst.building != 65535 {
-                    g.pick.push((inst.building, ib, g.i.len(), mn, mx));
-                }
-            }
+        let mut g = Geometry::default();
+        self.append(&self.eager, true, &mut g);
+        for section in self.sections.values() {
+            self.append(section, false, &mut g);
         }
         g
+    }
+    pub fn bake_section(&self, id: Option<usize>) -> Geometry {
+        let mut g = Geometry::default();
+        let s = id.map_or(&self.eager, |i| &self.sections[&i]);
+        self.append(s, id.is_none(), &mut g);
+        g
+    }
+    fn append(&self, s: &Section, eager: bool, g: &mut Geometry) {
+        let p = self.manifest.palette.count;
+        for inst in &s.instances {
+            if eager && inst.coarse && self.hidden.contains(&inst.building) {
+                continue;
+            }
+            let m = if inst.mesh < p {
+                &self.palette.as_ref().expect("validated palette")[inst.mesh]
+            } else {
+                &s.meshes[inst.mesh - p]
+            };
+            let base = g.v.len() as u32;
+            let ib = g.i.len();
+            let mut mn = Vec3::splat(f32::MAX);
+            let mut mx = -mn;
+            for v in &m.verts {
+                let mut v = *v;
+                let p = inst.q * Vec3::from_array(v.position) + inst.pos;
+                v.position = p.to_array();
+                v.normal = (inst.q * Vec3::from_array(v.normal)).to_array();
+                v.light = self.lights.contains(&inst.room) as u8 as f32;
+                mn = mn.min(p);
+                mx = mx.max(p);
+                g.v.push(v)
+            }
+            g.i.extend(m.idx.iter().map(|i| base + i));
+            if !m.idx.is_empty() {
+                g.bounds = Some(g.bounds.map_or((mn, mx), |(a, b)| (a.min(mn), b.max(mx))));
+            }
+            if inst.building != 65535 {
+                g.pick.push((inst.building, ib, g.i.len(), mn, mx));
+            }
+        }
     }
 }
 impl Geometry {
     pub fn pick(&self, cam: &Camera, x: f32, y: f32) -> Option<u16> {
+        self.hit(cam, x, y).map(|h| h.0)
+    }
+    pub fn hit(&self, cam: &Camera, x: f32, y: f32) -> Option<(u16, f32)> {
         let inv = cam.vp().inverse();
         let near = inv.project_point3(Vec3::new(2. * x - 1., 1. - 2. * y, 0.));
         let dir = (inv.project_point3(Vec3::new(2. * x - 1., 1. - 2. * y, 1.)) - near).normalize();
@@ -395,7 +481,7 @@ impl Geometry {
                 }
             }
         }
-        hit
+        hit.map(|id| (id, best))
     }
 }
 pub fn sun(iso: &str) -> Result<Vec3> {

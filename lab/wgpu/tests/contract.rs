@@ -51,14 +51,86 @@ fn section(meshes: &[(bool, i16)], instances: &[(u16, u16, u16, u16, f32)]) -> V
     }
     v
 }
-fn setup() -> (Scene, Vec<u8>) {
-    let e = section(
-        &[(true, 2), (false, 0)],
-        &[(1, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)],
-    );
+fn fixture() -> (serde_json::Value, Vec<u8>, Vec<u8>, Vec<u8>) {
+    let e = section(&[(false, 0)], &[(1, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
+    let p = section(&[(true, 2)], &[]);
     let c = section(&[(false, 1)], &[(1, 0, 65535, 0, 0.), (0, 0, 0, 0, 0.)]);
-    let m = json!({"format":"njupt-twin/1","pack":"twin.pack","eager":{"offset":0,"length":e.len()},"chunks":[{"id":"0_0","bounds":[-3,-3,3,3],"offset":e.len(),"length":c.len(),"buildings":[0]}],"buildings":["A","B"],"rooms":["A-101"],"materials":[{"base_color":"#eeeeee","roughness":0.3,"metallic":0,"pattern":{"kind":"plain"},"emission":"room"}]});
-    (Scene::new(&m.to_string(), &e).unwrap(), c)
+    let m = json!({"format":"njupt-twin/1","pack":"twin.pack","eager":{"offset":0,"length":e.len()},
+        "palette":{"offset":e.len(),"length":p.len(),"count":1},
+        "chunks":[{"id":"0_0","bounds":[-3,-3,3,3],"offset":e.len()+p.len(),"length":c.len(),"buildings":[0]}],
+        "buildings":["A","B"],"rooms":["A-101"],
+        "materials":[{"base_color":"#eeeeee","roughness":0.3,"metallic":0,"pattern":{"kind":"plain"},"emission":"room"}]});
+    (m, e, p, c)
+}
+fn setup() -> (Scene, Vec<u8>) {
+    let (m, e, p, c) = fixture();
+    let mut scene = Scene::new(&m.to_string(), &e).unwrap();
+    scene.set_palette(&p).unwrap();
+    (scene, c)
+}
+#[test]
+fn eager_has_no_palette_and_detail_is_atomic() {
+    let (m, e, p, c) = fixture();
+    let mut s = Scene::new(&m.to_string(), &e).unwrap();
+    assert_eq!(s.bake().i.len(), 6);
+    assert!(!s.has_palette());
+    assert!(s.add(0, &c).is_err());
+    let mut unflagged = p.clone();
+    unflagged[54] = 0;
+    assert!(s.set_palette(&unflagged).is_err());
+    let mut wrong_count = m.clone();
+    wrong_count["palette"]["count"] = json!(0);
+    let ee = section(&[(false, 0)], &[(0, 0, 65535, 1, 0.), (0, 1, 65535, 1, 5.)]);
+    let mut bad = Scene::new(&wrong_count.to_string(), &ee).unwrap();
+    assert!(bad.set_palette(&p).is_err());
+    let referenced = section(&[(false, 0)], &[(0, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
+    assert!(Scene::new(&m.to_string(), &referenced).is_err());
+    let misplaced = section(&[(true, 0)], &[(1, 0, 65535, 1, 0.), (1, 1, 65535, 1, 5.)]);
+    assert!(Scene::new(&m.to_string(), &misplaced).is_err());
+    s.set_palette(&p).unwrap();
+    let dangling = section(&[(false, 1)], &[(2, 0, 65535, 0, 0.), (0, 0, 0, 0, 0.)]);
+    assert!(s.add(0, &dangling).is_err());
+    assert_eq!(s.bake().i.len(), 6);
+    s.add(0, &c).unwrap();
+    let total = s.bake().i.len();
+    assert_eq!(
+        s.bake_section(None).i.len() + s.bake_section(Some(0)).i.len(),
+        total
+    );
+}
+#[test]
+fn ranks_all_chunks_by_default_eye_with_stable_ties() {
+    let (mut m, e, _, c) = fixture();
+    let src = m["chunks"][0].clone();
+    m["chunks"] = json!([]);
+    for (j, bounds) in [
+        [-20, -60, 0, -40],
+        [-48, -713, -32, -697],
+        [-44, -709, -36, -701],
+        [-50, -670, -30, -650],
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut v = src.clone();
+        v["id"] = json!(j.to_string());
+        v["bounds"] = json!(bounds);
+        v["offset"] = json!(src["offset"].as_u64().unwrap() + j as u64 * c.len() as u64);
+        m["chunks"].as_array_mut().unwrap().push(v);
+    }
+    let s = Scene::new(&m.to_string(), &e).unwrap();
+    assert_eq!(s.priority(), &[1, 2, 3, 0]);
+    let visible = s.visible(&crate_camera());
+    let expected: Vec<_> = s
+        .priority()
+        .iter()
+        .copied()
+        .filter(|id| visible.contains(id))
+        .collect();
+    assert_eq!(visible, expected);
+}
+fn crate_camera() -> Camera {
+    campus_render::orbit(0., 960, 540)
 }
 #[test]
 fn lod_removes_only_replaced_building_after_validation() {

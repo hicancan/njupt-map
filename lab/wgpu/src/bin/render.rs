@@ -33,10 +33,21 @@ mod native {
         f.read_exact(&mut b)?;
         Ok(b)
     }
-    fn visible(s: &mut Scene, cam: &Camera, file: &mut File, bytes: &mut u64) -> Result<bool> {
+    fn visible(
+        s: &mut Scene,
+        cam: &Camera,
+        file: &mut File,
+        bytes: &mut u64,
+        limit: usize,
+    ) -> Result<bool> {
         let ids = s.visible(cam);
         let changed = !ids.is_empty();
-        for id in ids {
+        if changed && !s.has_palette() {
+            let p = span(file, &s.manifest.palette.span)?;
+            s.set_palette(&p)?;
+            *bytes += p.len() as u64;
+        }
+        for id in ids.into_iter().take(limit) {
             let b = span(file, &s.manifest.chunks[id].span)?;
             *bytes += b.len() as u64;
             s.add(id, &b)?;
@@ -119,11 +130,16 @@ mod native {
         let sun = sun(&time)?;
         let bench = std::env::args().any(|a| a == "--bench");
         let cam = if let Some(p) = value("--camera") {
-            ensure!(!bench, "--bench uses the fixed orbit; use --width/--height for resolution");
+            ensure!(
+                !bench,
+                "--bench uses the fixed orbit; use --width/--height for resolution"
+            );
             serde_json::from_slice(&fs::read(p)?)?
         } else {
             let dimension = |arg, default| -> Result<u32> {
-                value(arg).map_or(Ok(default), |s| s.parse().with_context(|| format!("invalid {arg}")))
+                value(arg).map_or(Ok(default), |s| {
+                    s.parse().with_context(|| format!("invalid {arg}"))
+                })
             };
             orbit(0., dimension("--width", 960)?, dimension("--height", 540)?)
         };
@@ -145,9 +161,19 @@ mod native {
         let first = start.elapsed().as_secs_f64() * 1000.;
         let firstbytes = bytes;
         if bench {
+            let first_detail_id = scene.visible(&cam).first().copied();
+            let mut first_detail_ms = None;
+            if visible(&mut scene, &cam, &mut file, &mut bytes, 1)? {
+                r.reload(&scene);
+                r.draw(&target, &cam, sun, 0.);
+                r.device.poll(wgpu::Maintain::Wait);
+                if r.detail_in_view(first_detail_id.unwrap(), &cam) {
+                    first_detail_ms = Some(start.elapsed().as_secs_f64() * 1000.);
+                }
+            }
             // Match the comparison harness: first visible-chunk load is outside
             // both clocks, later loads count in their completed frame interval.
-            if visible(&mut scene, &cam, &mut file, &mut bytes)? {
+            if visible(&mut scene, &cam, &mut file, &mut bytes, usize::MAX)? {
                 r.reload(&scene);
             }
             let begin = Instant::now();
@@ -158,7 +184,7 @@ mod native {
             loop {
                 let ts = begin.elapsed().as_secs_f32();
                 let c = orbit(ts, cam.width, cam.height);
-                if visible(&mut scene, &c, &mut file, &mut bytes)? {
+                if visible(&mut scene, &c, &mut file, &mut bytes, usize::MAX)? {
                     r.reload(&scene);
                 }
                 draws += r.draw(&target, &c, sun, ts) as u64;
@@ -174,6 +200,9 @@ mod native {
             frames.sort_by(f64::total_cmp);
             let n = frames.len();
             let obj = serde_json::json!({
+                "first_detail_visible_ms": first_detail_ms,
+                "first_detail_chunk": first_detail_id.map(|i| &scene.manifest.chunks[i].id),
+                "loaded_chunks": scene.loaded().count(),
                 "renderer": "wgpu", "backend": r.adapter_name, "time": time,
                 "width": cam.width, "height": cam.height, "duration_ms": duration_ms,
                 "frame_count": n, "first_frame_ms": first, "first_frame_data_bytes": m.eager.length,
@@ -187,7 +216,7 @@ mod native {
             });
             println!("{}", serde_json::to_string_pretty(&obj)?);
         } else {
-            if visible(&mut scene, &cam, &mut file, &mut bytes)? {
+            if visible(&mut scene, &cam, &mut file, &mut bytes, usize::MAX)? {
                 r.reload(&scene);
             }
             r.draw(&target, &cam, sun, 0.);
@@ -195,7 +224,7 @@ mod native {
             save(&r, &out, cam.width, cam.height, &path)?;
             println!(
                 "{}",
-                serde_json::json!({"adapter":r.adapter_name,"out":path,"scene_bytes":bytes,"triangles":r.geometry.i.len()/3,"first_eager_ms":first})
+                serde_json::json!({"adapter":r.adapter_name,"out":path,"scene_bytes":bytes,"triangles":r.triangles(),"first_eager_ms":first})
             );
         }
         Ok(())
@@ -227,6 +256,7 @@ mod native {
         ))?;
         let cfg = cfg.as_mut().context("no surface config")?;
         let start = Instant::now();
+        let mut eager_presented = false;
         let mut button = None;
         let mut cursor = [0., 0.];
         let mut travel = 0.;
@@ -288,7 +318,6 @@ mod native {
                         } else {
                             if b == MouseButton::Left && travel < 4. {
                                 let hit = r
-                                    .geometry
                                     .pick(
                                         &cam,
                                         cursor[0] / cam.width as f32,
@@ -317,7 +346,11 @@ mod native {
                                 pitch.sin(),
                             ) * radius;
                         cam = Camera::looking(p, center, cam.width, cam.height);
-                        match visible(&mut scene, &cam, &mut file, &mut bytes) {
+                        match if eager_presented {
+                            visible(&mut scene, &cam, &mut file, &mut bytes, 1)
+                        } else {
+                            Ok(false)
+                        } {
                             Ok(true) => r.reload(&scene),
                             Err(e) => {
                                 eprintln!("{e}");
@@ -335,6 +368,7 @@ mod native {
                                     start.elapsed().as_secs_f32(),
                                 );
                                 t.present();
+                                eager_presented = true;
                             }
                             Err(wgpu::SurfaceError::OutOfMemory) => el.exit(),
                             Err(_) => surf.configure(&r.device, cfg),

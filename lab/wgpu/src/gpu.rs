@@ -3,6 +3,7 @@ use crate::scene::*;
 use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Quat, Vec3};
+use std::collections::{BTreeMap, HashSet};
 use wgpu::{self as w, util::DeviceExt};
 const RG: w::TextureFormat = w::TextureFormat::Rgba8Unorm;
 const SHADOW_SIZE: u32 = 2048;
@@ -35,10 +36,10 @@ pub struct Renderer {
     pub queue: w::Queue,
     pub adapter_name: String,
     pub format: w::TextureFormat,
-    pub geometry: Geometry,
-    vertex: w::Buffer,
-    index: w::Buffer,
-    index_count: u32,
+    eager: Batch,
+    detail: BTreeMap<usize, Batch>,
+    hidden: usize,
+    room_lights: HashSet<u16>,
     frame: w::Buffer,
     lights: [w::Buffer; 2],
     shade: w::RenderPipeline,
@@ -106,6 +107,33 @@ fn mesh_buffers(d: &w::Device, g: &Geometry) -> (w::Buffer, w::Buffer, u32) {
         ),
         g.i.len() as u32,
     )
+}
+struct Batch {
+    geometry: Geometry,
+    vertex: w::Buffer,
+    index: w::Buffer,
+    count: u32,
+}
+impl Batch {
+    fn new(device: &w::Device, geometry: Geometry) -> Self {
+        let (vertex, index, count) = mesh_buffers(device, &geometry);
+        Self {
+            geometry,
+            vertex,
+            index,
+            count,
+        }
+    }
+    fn visible(&self, matrix: Mat4) -> bool {
+        self.geometry
+            .bounds
+            .is_some_and(|(a, b)| intersects(matrix, a, b))
+    }
+    fn draw<'a>(&'a self, p: &mut w::RenderPass<'a>) {
+        p.set_vertex_buffer(0, self.vertex.slice(..));
+        p.set_index_buffer(self.index.slice(..), w::IndexFormat::Uint32);
+        p.draw_indexed(0..self.count, 0, 0..1);
+    }
 }
 fn uniform(d: &w::Device, label: &str, bytes: &[u8]) -> w::Buffer {
     d.create_buffer_init(&w::util::BufferInitDescriptor {
@@ -383,18 +411,21 @@ impl Renderer {
             false,
             false,
         );
-        let geometry = scene.bake();
-        let (vertex, index, index_count) = mesh_buffers(&d, &geometry);
+        let eager = Batch::new(&d, scene.bake_section(None));
+        let detail = scene
+            .loaded()
+            .map(|id| (id, Batch::new(&d, scene.bake_section(Some(id)))))
+            .collect();
         Ok((
             Self {
                 device: d,
                 queue: q,
                 adapter_name,
                 format,
-                geometry,
-                vertex,
-                index,
-                index_count,
+                eager,
+                detail,
+                hidden: scene.hidden_count(),
+                room_lights: scene.lights.clone(),
                 frame,
                 lights,
                 shade,
@@ -416,8 +447,44 @@ impl Renderer {
         ))
     }
     pub fn reload(&mut self, s: &Scene) {
-        self.geometry = s.bake();
-        (self.vertex, self.index, self.index_count) = mesh_buffers(&self.device, &self.geometry);
+        let relight = self.room_lights != s.lights;
+        if relight || self.hidden != s.hidden_count() {
+            self.eager = Batch::new(&self.device, s.bake_section(None));
+            self.hidden = s.hidden_count();
+        }
+        if relight {
+            self.detail.clear();
+            self.room_lights.clone_from(&s.lights);
+        }
+        for id in s.loaded() {
+            self.detail
+                .entry(id)
+                .or_insert_with(|| Batch::new(&self.device, s.bake_section(Some(id))));
+        }
+    }
+    fn batches(&self) -> impl Iterator<Item = &Batch> {
+        std::iter::once(&self.eager).chain(self.detail.values())
+    }
+    pub fn triangles(&self) -> u64 {
+        self.batches().map(|b| b.count as u64 / 3).sum()
+    }
+    pub fn detail_in_view(&self, id: usize, cam: &Camera) -> bool {
+        self.detail.get(&id).is_some_and(|b| b.visible(cam.vp()))
+    }
+    pub fn pick(&self, cam: &Camera, x: f32, y: f32) -> Option<u16> {
+        self.batches()
+            .filter(|b| b.visible(cam.vp()))
+            .filter_map(|b| b.geometry.hit(cam, x, y))
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|h| h.0)
+    }
+    fn draw_batches<'a>(&'a self, p: &mut w::RenderPass<'a>, matrix: Mat4) -> u32 {
+        let mut draws = 0;
+        for b in self.batches().filter(|b| b.visible(matrix)) {
+            b.draw(p);
+            draws += 1;
+        }
+        draws
     }
     pub fn resize(&mut self, width: u32, height: u32) {
         if self.width == width && self.height == height {
@@ -511,6 +578,7 @@ impl Renderer {
             }),
             stencil_ops: None,
         };
+        let mut draws = 1; // full-screen resolve
         for j in 0..2 {
             self.queue.write_buffer(
                 &self.lights[j],
@@ -526,9 +594,7 @@ impl Renderer {
             });
             p.set_pipeline(&self.shadow);
             p.set_bind_group(0, &self.sh_group[j], &[]);
-            p.set_vertex_buffer(0, self.vertex.slice(..));
-            p.set_index_buffer(self.index.slice(..), w::IndexFormat::Uint32);
-            p.draw_indexed(0..self.index_count, 0, 0..1);
+            draws += self.draw_batches(&mut p, shadow[j]);
         }
         // WebGL 2 forbids drawBuffers([COLOR_ATTACHMENT1]) without a NONE slot 0.
         // Clear the second MRT as attachment 0, then load it in the geometry pass.
@@ -569,9 +635,7 @@ impl Renderer {
             });
             p.set_pipeline(&self.shade);
             p.set_bind_group(0, &self.surf_group, &[]);
-            p.set_vertex_buffer(0, self.vertex.slice(..));
-            p.set_index_buffer(self.index.slice(..), w::IndexFormat::Uint32);
-            p.draw_indexed(0..self.index_count, 0, 0..1);
+            draws += self.draw_batches(&mut p, vp);
         }
         {
             let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
@@ -590,6 +654,6 @@ impl Renderer {
             p.draw(0..3, 0..1);
         }
         self.queue.submit(Some(e.finish()));
-        4
+        draws
     }
 }
