@@ -13424,6 +13424,36 @@
       },
       "selection_status": "pending_timeline_review",
       "current_input_status": "candidate_requires_component_verification"
+    },
+    "njupt-teaching5-estate-2023": {
+      "id": "njupt-teaching5-estate-2023",
+      "kind": "remote_document",
+      "title": "南京邮电大学仙林校区教五材料学科楼物业服务招标中标公告",
+      "url": "https://zbb.njupt.edu.cn/cjgsfwl/7169.chtml",
+      "published_at": "2023-05-25",
+      "retrieved_at": "2026-12-03",
+      "photo_taken_at": null,
+      "status": "web_verified",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Reference metadata only; no publisher material is redistributed."
+      }
+    },
+    "njupt-materials-handover-2023": {
+      "id": "njupt-materials-handover-2023",
+      "kind": "remote_document",
+      "title": "我校仙林校区材料学科楼项目竣工交付仪式举行",
+      "url": "https://jjc.njupt.edu.cn/2023/1208/c6572a251650/page.htm",
+      "published_at": "2023-12-08",
+      "retrieved_at": "2026-12-03",
+      "photo_taken_at": null,
+      "status": "web_verified",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "Reference metadata only; no publisher material is redistributed."
+      }
     }
   }
 }

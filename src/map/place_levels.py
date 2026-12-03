@@ -3,6 +3,11 @@ from __future__ import annotations
 from shapely.geometry import shape
 from shapely.strtree import STRtree
 
+try:
+    from .storey_levels import floor_index
+except ImportError:  # build_authored also supports direct script execution
+    from storey_levels import floor_index
+
 
 def contained(layers):
     buildings = [(f['properties']['id'], shape(f['geometry'])) for f in layers['buildings']]
@@ -18,7 +23,7 @@ def contained(layers):
 def resolved_place_parents(layers):
     """An explicit floor must exist in the unique building covering the point. No nearest-building fallback."""
     parents = contained(layers)
-    levels = {f['properties']['id']: int(f['properties']['levels']) for f in layers['buildings']}
+    records = {f['properties']['id']: f['properties'] for f in layers['buildings']}
     for f in layers['places']:
         p = f['properties']
         if 'parent' not in p:
@@ -29,8 +34,7 @@ def resolved_place_parents(layers):
         if not isinstance(declared, str):
             raise ValueError(f"{p['id']}: expected an authored floor id")
         bid, _, suffix = declared.rpartition('/')
-        if (bid != parents.get(p['id']) or bid not in levels or not suffix.isascii()
-                or not suffix.isdecimal() or suffix != str(int(suffix)) or not 1 <= int(suffix) <= levels[bid]):
+        if bid != parents.get(p['id']) or bid not in records or floor_index(suffix, records[bid]) is None:
             raise ValueError(f"{p['id']}: explicit floor is not in its uniquely containing building")
         if 'floor_sector' in p and p['floor_sector'] not in {'north', 'south', 'east', 'west'}:
             raise ValueError(f"{p['id']}: unknown floor sector")

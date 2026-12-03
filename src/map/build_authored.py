@@ -10,10 +10,12 @@ from shapely.ops import unary_union, transform
 from shapely.strtree import STRtree
 try:
     from .place_levels import contained, resolved_place_parents
+    from .storey_levels import derive_floors
     from .tiles import write_pmtiles, render_preview, WGS_TO_M
     from .vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 except ImportError:
     from place_levels import contained, resolved_place_parents
+    from storey_levels import derive_floors
     from tiles import write_pmtiles, render_preview, WGS_TO_M
     from vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 
@@ -75,17 +77,6 @@ def routing_target_id(entity_id, entities):
         raise ValueError(f'indoor entity has no building: {entity_id}')
     return entity_id
 
-
-def derive_floors(buildings):
-    floors=[]
-    for building in buildings:
-        p=building['properties']; bid=feature_id(building)
-        levels=int(p['levels'])
-        for level in range(1,levels+1):
-            floors.append({'type':'Feature','properties':{
-                'id':f'{bid}/{level}','kind':'floor','name':f'{level}层',
-                'parent':bid,'level':level},'geometry':copy.deepcopy(building['geometry'])})
-    return floors
 
 def metric_point(c): return WGS_TO_M(*c)
 def dist(a,b): return math.hypot(a[0]-b[0],a[1]-b[1])
@@ -418,7 +409,8 @@ def main():
       for f in layers[layer]:
         p=f['properties']; category=p.get('category')
         item={'id':feature_id(f),'kind':kind,'name':p.get('name'),'parent':parents.get(feature_id(f),p.get('parent')),
-                                  'level':p.get('level'),'title':p.get('title'),'floor_sector':p.get('floor_sector'),'category':category,
+                                  'level':p.get('level'),'title':p.get('title'),'floor_sector':p.get('floor_sector'),
+                                  'outline_hint':p.get('outline_hint'),'category':category,
                                   'group':group(category) if category else None,'tier':tier(category) if category else None,'aliases':p.get('aliases'),
                                   'geometry':None if kind=='floor' else f.get('geometry')}
         item['routing']={'type':'target','id':routing_target_id(feature_id(f),routing_entities)}

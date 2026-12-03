@@ -1,0 +1,40 @@
+{
+  "schema": "campus-storey-evidence/1",
+  "buildings": [
+    {
+      "building": "仙林/教5",
+      "source_id": "njupt-teaching5-estate-2023",
+      "source_locator": "NYCG2023-F012, section 四 (service scope)",
+      "above_grade": 5,
+      "below_grade": 1,
+      "official_floor_area_m2": {
+        "above_total": 19916,
+        "below_total": 5624
+      },
+      "identity_checks": [
+        {
+          "poi": "B0FFGYHDBA",
+          "label": "第五教学楼内",
+          "containment": "public provider point is uniquely covered by the 教5 footprint"
+        },
+        {
+          "poi": "B0FFHGLKP7",
+          "different_building": "仙林/材料科学与工程学院-新大楼",
+          "source_id": "njupt-materials-handover-2023",
+          "note": "Separate building: handed over in December 2023, four above-grade storeys and one basement; its POI is not in 教5."
+        }
+      ],
+      "inference": {
+        "above": "Reuse the authored courtyard footprint as a schematic exterior projection for each numbered aboveground floor. Public facade grammar spacing cannot identify partitions behind those windows. Approximate storey heights split the existing shell; the exterior height is unchanged.",
+        "below": "A B1 entity is supported; its extent and depth are unknown. Published area alone does not locate a polygon.",
+        "not_claimed": [
+          "walkable slab",
+          "room outline",
+          "corridor",
+          "staircase position",
+          "real-time room occupancy"
+        ]
+      }
+    }
+  ]
+}

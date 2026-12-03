@@ -1,6 +1,7 @@
 """3-D label anchors for authored, floor-located points. A floor locator is not a shop threshold."""
 from shapely.geometry import shape
 from ..map.place_levels import resolved_place_parents
+from ..map.storey_levels import floor_index
 from .building import CAP_M, storeys
 
 
@@ -12,8 +13,11 @@ def located_places(layers, records, masses, grammars, local):
         if 'parent' not in p:
             continue
         floor = parents[p['id']]
-        bid, lev = floor.rsplit('/', 1); n = int(lev)
+        bid, lev = floor.rsplit('/', 1)
         b = records[bid]['properties']
+        n = floor_index(lev, b)
+        if n is None or n < 1:  # a basement ID supplies no z or below-grade shell
+            continue
         solid_tops = [t for _, base, t in masses.get(bid, []) if t-base >= CAP_M]
         top = max(solid_tops, default=float(b['height_m']))
         z = storeys(grammars.get(bid, {}), int(b['levels']), top)[n - 1][0]
