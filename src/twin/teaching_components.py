@@ -86,7 +86,18 @@ def roof_riser(p):
     if min(w, d) <= .8 or h <= .7:
         raise ValueError('roof riser dimensions have to support coping and vent')
     box(body, -w/2, -d/2, 0., w/2, d/2, h-.26)
-    box(coping, -w/2-.10, -d/2-.10, h-.26, w/2+.10, d/2+.10, h, bottom=True)
+    rim = p.get('rim_m')
+    if rim is None:
+        box(coping, -w/2-.10, -d/2-.10, h-.26, w/2+.10, d/2+.10, h, bottom=True)
+    else:
+        # The roof is pale inside a raised dark return, not a dark solid plate over the building.
+        if not .12 <= rim < min(w,d)/4:
+            raise ValueError('invalid headhouse rim width')
+        u, v = w/2+.10, d/2+.10
+        for y in (-v,v-rim):
+            box(coping,-u,y,h-.26,u,y+rim,h,bottom=True)
+        for x in (-u,u-rim):
+            box(coping,x,-v+rim,h-.26,x+rim,v-rim,h,bottom=True)
     for x in (-w*.21, 0., w*.21):
         box(vent, x-.10, d/2, h-.84, x+.10, d/2+.028, h-.37)
     return {'body': body, 'coping': coping, 'vent': vent}
