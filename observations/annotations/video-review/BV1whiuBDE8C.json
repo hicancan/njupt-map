@@ -1,0 +1,332 @@
+{
+  "schema_version": "1",
+  "source_id": "bilibili-BV1whiuBDE8C",
+  "source_sha256": "189ee57dfed7a75d551f91cc1295340972ececa4a8ceb2d23db56003d8a68a00",
+  "duration_seconds": 181.714,
+  "published_at": "2025-12-31T22:55:33+08:00",
+  "filming_date": null,
+  "target_state": "2026-09-30",
+  "temporal_basis": "发表日期只限定最晚可能采集时间；没有把发布日期或片中特效日期当作全片拍摄日。",
+  "review": {
+    "method": "arrival_batch_exterior_semantic_timeline",
+    "sampling": {
+      "interval_seconds": 3,
+      "scene_threshold": 0.33,
+      "method": "sequential full-source decode, fixed time steps union scene cuts; manually inspect all contact sheets, read labels at full resolution on key segments"
+    },
+    "seen_sheet_count": 4,
+    "limitations": [
+      "缩略图网格与过镜阈值可能漏掉很短的镜头；时间区间为语义导航窗，非切点精度。",
+      "review_seek_seconds 为本机抽帧请求时标，非摄影测量精确PTS。",
+      "同片中相邻剪辑不能单独确定空间毗邻；组团不能推定各单栋；无身份、室内路径及私人数据登记。",
+      "官方片中的设计与演出剪辑不等于实测；原视频和抽帧不随 Git 或软件发行。"
+    ],
+    "full_frame_manual_review": false
+  },
+  "segments": [
+    {
+      "id": "bilibili-BV1whiuBDE8C-s001",
+      "start_seconds": 0.0,
+      "end_seconds": 19.98,
+      "campus": "xianlin",
+      "status": "accepted",
+      "eligibility": "current_candidate",
+      "place_label": "2025日期蒙太奇、主路及鼎山草地，画面日期标题不等于拍摄日",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/鼎山"
+      ],
+      "map_object_ids": [
+        "仙林/鼎山"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "2025日期蒙太奇、主路及鼎山草地，画面日期标题不等于拍摄日"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        13.981,
+        16.984
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 13.981,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 16.984,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/鼎山": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s002",
+      "start_seconds": 19.98,
+      "end_seconds": 38.27,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "学习者采访、街道与草坪；楼体识别不足",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "学习者采访、街道与草坪；楼体识别不足"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        31.932,
+        36.136
+      ]
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s003",
+      "start_seconds": 38.27,
+      "end_seconds": 61.52,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "室内与手机、教室，不作外装",
+      "space_type": "interior",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "室内与手机、教室，不作外装"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s004",
+      "start_seconds": 61.52,
+      "end_seconds": 92.05,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "校内道路和树木远景，未识别校门",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "校内道路和树木远景，未识别校门"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        67.534,
+        85.519
+      ]
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s005",
+      "start_seconds": 92.05,
+      "end_seconds": 119.41,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "楼梯、室内和多处跨切；不能推定外墙归属",
+      "space_type": "interior",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "楼梯、室内和多处跨切；不能推定外墙归属"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s006",
+      "start_seconds": 119.41,
+      "end_seconds": 122.2,
+      "campus": "xianlin",
+      "status": "accepted",
+      "eligibility": "current_candidate",
+      "place_label": "鼎山开阔草地 I♥NJUPT 装置背面，背景树带和建筑",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/鼎山"
+      ],
+      "map_object_ids": [
+        "仙林/鼎山"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "鼎山开阔草地 I♥NJUPT 装置背面，背景树带和建筑"
+      ],
+      "basis": "119.419秒高清放大可读镜向字样与红心；款式与2023年白色标语分开，未测尺寸。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        119.419
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 119.419,
+          "role": "partial",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/鼎山": "partial"
+      }
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s007",
+      "start_seconds": 122.2,
+      "end_seconds": 144.4,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "寝教室与人物、道路，主体不可唯一识别",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "寝教室与人物、道路，主体不可唯一识别"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        139.906
+      ]
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s008",
+      "start_seconds": 144.4,
+      "end_seconds": 147.58,
+      "campus": "xianlin",
+      "status": "accepted",
+      "eligibility": "current_candidate",
+      "place_label": "鼎山日落，孤树与周边草坪",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/鼎山"
+      ],
+      "map_object_ids": [
+        "仙林/鼎山"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "鼎山日落，孤树与周边草坪"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.82,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        144.411,
+        147.414
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 144.411,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        },
+        {
+          "seconds": 147.414,
+          "role": "context",
+          "labels": [
+            "鼎山"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/鼎山": "context"
+      }
+    },
+    {
+      "id": "bilibili-BV1whiuBDE8C-s009",
+      "start_seconds": 147.58,
+      "end_seconds": 181.714,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "车厢、人物、校园局部与片尾，未能确认新大门立面",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "车厢、人物、校园局部与片尾，未能确认新大门立面"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        151.451,
+        154.588
+      ]
+    }
+  ]
+}

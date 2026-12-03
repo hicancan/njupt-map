@@ -1,0 +1,52 @@
+{
+  "schema_version": "1",
+  "source_id": "bilibili-BV13eh86nENv",
+  "source_sha256": "3a780907d7acb09694c73fa2f8e70672bfadec63ecc4f950a018a09182a84a18",
+  "duration_seconds": 50.233313,
+  "published_at": "2026-09-23T21:03:07+08:00",
+  "filming_date": null,
+  "target_state": "2026-09-30",
+  "temporal_basis": "发表日期只限定最晚可能采集时间；没有把发布日期或片中特效日期当作全片拍摄日。",
+  "review": {
+    "method": "arrival_batch_exterior_semantic_timeline",
+    "sampling": {
+      "interval_seconds": 1.8,
+      "scene_threshold": 0.33,
+      "method": "sequential full-source decode, fixed time steps union scene cuts; manually inspect all contact sheets, read labels at full resolution on key segments"
+    },
+    "seen_sheet_count": 2,
+    "limitations": [
+      "缩略图网格与过镜阈值可能漏掉很短的镜头；时间区间为语义导航窗，非切点精度。",
+      "review_seek_seconds 为本机抽帧请求时标，非摄影测量精确PTS。",
+      "同片中相邻剪辑不能单独确定空间毗邻；组团不能推定各单栋；无身份、室内路径及私人数据登记。",
+      "官方片中的设计与演出剪辑不等于实测；原视频和抽帧不随 Git 或软件发行。"
+    ],
+    "full_frame_manual_review": false
+  },
+  "segments": [
+    {
+      "id": "bilibili-BV13eh86nENv-s001",
+      "start_seconds": 0.0,
+      "end_seconds": 50.233313,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "视频标题所指旧西门周边商业街：连续沿街店铺、树木和车道。无现仙林西门校名、门柱或门体可定位。",
+      "space_type": "outdoor_street",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "视频标题所指旧西门周边商业街：连续沿街店铺、树木和车道。无现仙林西门校名、门柱或门体可定位。"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    }
+  ]
+}

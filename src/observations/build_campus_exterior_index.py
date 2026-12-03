@@ -27,7 +27,7 @@ MANUAL = {
  'BV1TL4y1a7nJ': [(100,'exterior','一食堂')],
  'BV1wh411z7pw': [(22,'exterior','体育馆(旧馆)')]
 }
-EXTRA={'东门':'Z2','南门':'Z2','西门':'Z2','北门':'Z2','学生事务服务中心':'Z3','北区运动场':'Z4','南区运动场':'Z4','战邮广场':'context'}
+EXTRA={'东门':'Z2','南门':'Z2','西门':'Z2','北门':'Z2','学生事务服务中心':'Z3','北区运动场':'Z4','南区运动场':'Z4','战邮广场':'context','门诊部':'Z3','兰苑':'Z5','鼎山':'Z1'}
 def zone(k,c):
     return ('Z5' if c=='宿舍' else 'Z1' if c=='图书馆' else 'Z2' if c=='学院' or k=='文科楼' else 'Z4' if c=='体育' else 'hero' if k in ('教1','教2','教3','教4','教5','特大教室','圆楼','行政楼') else 'Z3' if c in ('设施','食堂','场馆') else 'unassigned')
 def norm(s):
@@ -58,17 +58,21 @@ def main(root):
             if ex in ('excluded_other_campus','not_relevant'):continue
             linked=sorted({old.get(x,norm(x)) for x in s.get('asset_ids',[])} & ({norm(k) for k in buildings}|set(eplaces)))
             examined=[(t,role,labels.split('|')) for t,role,labels in MANUAL.get(v,[]) if s['start_seconds']<=t<s['end_seconds']]
+            recorded=s.get('checked_exterior_frames', [])
+            scoped=s.get('campus_exterior_roles', {})
+            if any(k not in linked for k in scoped):
+                raise ValueError(f'Exterior claim outside linked map objects: {s["id"]}')
             place_context=[]
             if "东门方向" in s.get("place_label",""):place_context.append(("仙林/东门","direction_only"))
             if "图书馆学生事务服务大厅" in s.get("place_label",""):place_context.append(("仙林/学生事务服务中心","historic_site_only"))
             if not examined and not linked and not place_context:continue
             key=f"{v}@{s['start_seconds']}"
             clip={'source_id':d['source_id'],'annotation_id':s['id'],'public_url':src.get('url'),'interval_s':[s['start_seconds'],s['end_seconds']],'location':s['place_label'],'eligibility':ex,'annotation_confidence':s.get('confidence'),'published':src.get('published_at'),'filming_date':src.get('photo_taken_at'),'prior_asset_links':linked}
-            if examined:
-                clip['checked_frames']=[dict(seconds=t,role=role,labels=names) for t,role,names in examined]
+            if examined or recorded:
+                clip['checked_frames']=sorted([dict(seconds=t,role=role,labels=names) for t,role,names in examined] + recorded,key=lambda r:r['seconds'])
             all_refs[key]=clip
             for k in linked:by_id[k].append([key,'prior_segment_link'])
-            for k,role in place_context:by_id[k].append([key,role])
+            for k,role in [*place_context,*scoped.items()]:by_id[k].append([key,role])
             for _,role,labels in examined:
                 for l in labels:
                     if l=='宿舍':matches=[b for b,c in buildings.items() if c=='宿舍' and not any(y.get('observation_group') in ('dormitory_ying','dormitory_k_and_canteen4') for y in grouped.get(b,[]))]

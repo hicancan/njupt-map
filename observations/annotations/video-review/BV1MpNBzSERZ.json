@@ -1,0 +1,333 @@
+{
+  "schema_version": "1",
+  "source_id": "bilibili-BV1MpNBzSERZ",
+  "source_sha256": "cfd3d169792194abde8b2211bb4cb5e8f9f4acb9595bc0d0e872e78b873e1e5a",
+  "duration_seconds": 368.76,
+  "published_at": "2025-06-17T18:51:03+08:00",
+  "filming_date": null,
+  "target_state": "2026-09-30",
+  "temporal_basis": "发表日期只限定最晚可能采集时间；没有把发布日期或片中特效日期当作全片拍摄日。",
+  "review": {
+    "method": "arrival_batch_exterior_semantic_timeline",
+    "sampling": {
+      "interval_seconds": 4,
+      "scene_threshold": 0.33,
+      "method": "sequential full-source decode, fixed time steps union scene cuts; manually inspect all contact sheets, read labels at full resolution on key segments"
+    },
+    "seen_sheet_count": 7,
+    "limitations": [
+      "缩略图网格与过镜阈值可能漏掉很短的镜头；时间区间为语义导航窗，非切点精度。",
+      "review_seek_seconds 为本机抽帧请求时标，非摄影测量精确PTS。",
+      "同片中相邻剪辑不能单独确定空间毗邻；组团不能推定各单栋；无身份、室内路径及私人数据登记。",
+      "官方片中的设计与演出剪辑不等于实测；原视频和抽帧不随 Git 或软件发行。"
+    ],
+    "full_frame_manual_review": false
+  },
+  "segments": [
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s001",
+      "start_seconds": 0.0,
+      "end_seconds": 42.95,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "剧情开场及路途；不作为校内建筑定位",
+      "space_type": "graphic",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "剧情开场及路途；不作为校内建筑定位"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s002",
+      "start_seconds": 42.95,
+      "end_seconds": 45.48,
+      "campus": "xianlin",
+      "status": "accepted",
+      "eligibility": "current_candidate",
+      "place_label": "有南门名墙、主门廊及两侧建筑；演员遮部分前景",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门"
+      ],
+      "map_object_ids": [
+        "仙林/南门"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "有南门名墙、主门廊及两侧建筑；演员遮部分前景"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        42.96,
+        45.44
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 42.96,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 45.44,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s003",
+      "start_seconds": 45.48,
+      "end_seconds": 71.12,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "室内蒙太奇与课堂，不作外部观测",
+      "space_type": "interior",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "室内蒙太奇与课堂，不作外部观测"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s004",
+      "start_seconds": 71.12,
+      "end_seconds": 80.75,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "校园人物场景，背后建筑局部不赋单体",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "校园人物场景，背后建筑局部不赋单体"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        73,
+        77.24
+      ]
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s005",
+      "start_seconds": 80.75,
+      "end_seconds": 82.62,
+      "campus": "xianlin",
+      "status": "accepted",
+      "eligibility": "current_candidate",
+      "place_label": "南门校名主跨和两侧柱，正轴取景，含影视布景",
+      "space_type": "outdoor",
+      "asset_ids": [
+        "仙林/南门"
+      ],
+      "map_object_ids": [
+        "仙林/南门"
+      ],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "南门校名主跨和两侧柱，正轴取景，含影视布景"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.95,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        80.76
+      ],
+      "checked_exterior_frames": [
+        {
+          "seconds": 80.76,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "campus_exterior_roles": {
+        "仙林/南门": "exterior"
+      }
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s006",
+      "start_seconds": 82.62,
+      "end_seconds": 97.35,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "校史馆/湖边/校内教学组团外景穿插，不从剪辑推导位置关系",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "校史馆/湖边/校内教学组团外景穿插，不从剪辑推导位置关系"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        82.64,
+        86.04,
+        88.92,
+        90.16
+      ]
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s007",
+      "start_seconds": 97.35,
+      "end_seconds": 110.7,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "组团通道中对称柱列及连廊，未能从此段单独定位栋号",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "组团通道中对称柱列及连廊，未能从此段单独定位栋号"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        97.36,
+        101.36,
+        105.36
+      ]
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s008",
+      "start_seconds": 110.7,
+      "end_seconds": 210.04,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "室内课业和短场景；未取得可定位外墙",
+      "space_type": "interior",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "室内课业和短场景；未取得可定位外墙"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s009",
+      "start_seconds": 210.04,
+      "end_seconds": 238,
+      "campus": "xianlin",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "夜间活动、远处窗灯；未获独立场地定位",
+      "space_type": "outdoor",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "夜间活动、远处窗灯；未获独立场地定位"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": [],
+      "review_seek_seconds": [
+        218.88,
+        222.88
+      ]
+    },
+    {
+      "id": "bilibili-BV1MpNBzSERZ-s010",
+      "start_seconds": 238,
+      "end_seconds": 368.76,
+      "campus": "unknown",
+      "status": "unknown",
+      "eligibility": "unresolved",
+      "place_label": "室内剧情、会场、实验和片尾图卡",
+      "space_type": "graphic",
+      "asset_ids": [],
+      "map_object_ids": [],
+      "map_feature_ids": [],
+      "place_ids": [],
+      "observed_features": [
+        "室内剧情、会场、实验和片尾图卡"
+      ],
+      "basis": "校区及资产级别按画面本身、连贯镜头或可辨标识判定；未参考用户私人记录。",
+      "uncertainties": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ],
+      "confidence": 0.62,
+      "observed_connections": [],
+      "selected_frame_pts_seconds": []
+    }
+  ]
+}
