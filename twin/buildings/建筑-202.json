@@ -1,11 +1,18 @@
 {
   "id": "仙林/建筑/202",
   "residence_profile": "new",
+  "exterior_detail": {
+    "courtyard_frame": {
+      "material": "facade-oxide-orange", "first_storey": 3, "storeys": 2,
+      "bays": 4, "pier_bays": [0, 1, 3, 4], "centre_fraction": 0.70,
+      "pier_m": 0.44, "beam_m": 0.42, "proud_m": 0.24
+    }
+  },
   "basis": {
     "observations": [
       "bilibili-BV1KG3v6gEUY@00:33",
       "k_complete_20260901_full_image_00_original"
     ],
-    "note": "K 区完工外景可辨浅色框架、凸出楼板与深基座；片区道路另据航拍，具体楼号、设备位置未单独识别。"
+    "note": "竣工庭院照片清晰显示跨两层的局部橙框。仅在片区选一栋朝庭院的长面作示意；202是制图选位，并非照片已定位该楼或确认了具体朝向。其余楼不复制。"
   }
 }

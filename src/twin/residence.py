@@ -2,8 +2,10 @@
 from itertools import pairwise
 from math import atan2, floor, hypot
 from shapely import union_all
-from shapely.geometry import Polygon
+from shapely.geometry import Point, Polygon
 from .mesh import Part, box, flat, rings, walls
+from .residence_detail import (bay_centres, cladded_wall, courtyard_frame, detail_for,
+                               edge_box, solar_rows)
 
 
 def resolve(grammars, profiles):
@@ -49,7 +51,8 @@ def balcony(p):
     frame=p['frame']; inset=p.get('recessed',False)
     box(shell,-a,-.025,0,a,d,.16,bottom=True)
     # A half-height masonry apron leaves the rail and dark recess visible overhead.
-    parapet=.2 if inset else .47 if frame else .69
+    open_rail=p.get('open_rail',False)
+    parapet=.2 if inset or open_rail else .47 if frame else .69
     box(shell,-a,d-.13,.16,a,d,parapet)
     if frame:
         for x in (-a,a-.16):
@@ -61,7 +64,7 @@ def balcony(p):
     for x in (-a+.075,0.,a-.075):
         box(metal,x-.025,d-.095,parapet,x+.025,d-.04,1.04)
     box(metal,-a,d-.10,1.00,a,d-.035,1.06)
-    if inset:
+    if inset or open_rail:
         for z in (.42,.62,.83):
             box(metal,-a,d-.105,z,a,d-.052,z+.043)
     if p['drying']:
@@ -91,15 +94,23 @@ def build(grammar, record, masses):
     main_area=bands[0][2].area
     full=max(t for b,t,p in bands if p.area > main_area*.5)
     floors=int(record['levels'])
+    detail=detail_for(profile,record,grammar)
+    core_finish=detail.get('riser_finish')
+    # The tall, mapped roof blocks supply the visible vertical finish zones;
+    # exclude roof caps and do not invent a shaft under a flat roof.
+    core_mask=(union_all([p for b,t,p in bands if t>full+.65 and p.area<main_area*.35]).buffer(.08)
+               if core_finish else Polygon())
     for ix,(base,top,plan) in enumerate(bands):
         next_plan=(bands[ix+1][2] if ix+1<len(bands) and abs(bands[ix+1][0]-top)<.01 else Polygon())
         is_cap=top-base<.65 and base>0
         for g in polygons(plan):
-            mat=out.part('paint-grey' if is_cap else wall)
+            material='paint-grey' if is_cap else wall
             if kind=='recess':
-                recessed_wall(mat,g,base,top,full,floors,fnx,fny,profile)
+                recessed_wall(out.part(material),g,base,top,full,floors,fnx,fny,profile)
+            elif not core_mask.is_empty:
+                cladded_wall(out,g,base,top,full,floors,core_mask,material,core_finish)
             else:
-                walls(mat,g,base,top)
+                walls(out.part(material),g,base,top)
             if base<.01 and top>2:
                 for skirt in polygons(g.buffer(.018,join_style=2)):
                     walls(out.part('granite-grey'),skirt,0.,.50)
@@ -107,7 +118,11 @@ def build(grammar, record, masses):
         for g in polygons(roof):
             if g.area<.05: continue
             flat(out.part(grammar['roof']['material']),g,top)
-            roof_edges(out,g,top,kind,abs(top-full)<.02 and next_plan.is_empty)
+            roof_edges(out,g,top,kind,abs(top-full)<.02 and next_plan.is_empty,detail.get('roof_rim'))
+            if detail.get('solar') and abs(top-full)<.02 and g.area>100.:
+                solar_rows(out,g,top,(fnx,fny),detail['solar'])
+    if 'courtyard_frame' in detail:
+        courtyard_frame(out,bands,full,floors,(fnx,fny),profile,detail['courtyard_frame'])
     pitch=profile['pitch_m']
     for floor_no in range(floors):
         z=floor_no*full/floors; fh=full/floors
@@ -131,20 +146,34 @@ def build(grammar, record, masses):
                         walls(mat,slab,z-.13,z,occlude_foot=False)
                         flat(mat,slab,z); flat(mat,slab,z-.13,up=False)
                     count=max(1,floor((length-1.05)/pitch)) if longwall else 1
-                    for i in range(count):
+                    if longwall and floor_no==floors-1 and (brow:=detail.get('upper_brow')):
+                        edge_box(out.part('concrete-light'),a,b,0.,length,0.,brow['depth_m'],
+                                 z+2.22,z+2.22+brow['height_m'])
+                    pair=detail.get('paired_bays',{}) if longwall and alignment>0 and floor_no>0 else {}
+                    centres=list(bay_centres(length,count,pair.get('shift_m',0.)))
+                    for i,u in enumerate(centres):
                         # Map centre on its wall (not the centre of a mass bounding box).
-                        t=(i+.5)/count; x=a[0]+dx*t; y=a[1]+dy*t
+                        t=u/length; x=a[0]+dx*t; y=a[1]+dy*t
                         pos=lambda cid,params,dz: out.placements.append(Placement(cid,params,x+nx*.018,y+ny*.018,z+dz,yaw))
                         can_deck=longwall and alignment>0 and floor_no>0 and kind!='quiet'
+                        if not core_mask.is_empty and core_mask.covers(Point(x,y)):
+                            # Dark mapped ends retain their contrasting bands, not borrowed balcony bays.
+                            continue
                         if longwall and kind=='classic' and floor_no==floors-1:
                             pos('window-ribbon',{'w_m':2.55,'h_m':1.15},1.0)
                         elif can_deck:
-                            if kind=='recess' and i+1<count and i%3==1:
-                                seam=length/count*.50
-                                out.placements.append(Placement('vent-grid',{'w_m':.68,'h_m':1.15,'cols':1,'rows':6},
+                            if pair and i%2==0 and i+1<count:
+                                edge_box(out.part('concrete-light'),a,b,u-profile['bay_width_m']/2,
+                                         centres[i+1]+profile['bay_width_m']/2,0.,pair['sill_m'],z-.13,z+.04)
+                            if pair and i+1<count and i%2==1:
+                                seam=(centres[i+1]-u)/2
+                                # A single-column grille uses half its pitch for the visible slat.
+                                out.placements.append(Placement('vent-grid',{'w_m':2*pair['vent_w_m'],'h_m':1.15,'cols':1,'rows':7},
                                         x+nx*.025+dx/length*seam,y+ny*.025+dy/length*seam,z+1.04,yaw))
-                            pos('residence-balcony',{'w_m':profile['bay_width_m'],'depth_m':profile['balcony_m'],
-                                'frame':kind in ('court','new','recess'),'recessed':kind=='recess','drying':kind!='quiet'},.05)
+                            pos('residence-balcony',{'w_m':detail.get('bay_width_m',profile['bay_width_m']),
+                                'depth_m':detail.get('balcony_m',profile['balcony_m']),
+                                'frame':kind in ('court','new','recess'),'recessed':kind=='recess','drying':kind!='quiet',
+                                **({'open_rail':True} if detail.get('open_rail') else {})},.05)
                         else:
                             pos('window-casement',{'w_m':1.7 if longwall else .95,'h_m':1.45 if longwall else 1.2},.85)
                             if longwall and alignment<0 and floor_no>0 and i%3==1 and kind!='quiet':
@@ -153,17 +182,20 @@ def build(grammar, record, masses):
     return out
 
 
-def roof_edges(out, g, top, profile, lower_roof):
+def roof_edges(out, g, top, profile, lower_roof, finish=None):
     """Raised lip is on the perimeter of the visible roof, including its setbacks."""
     from .building import Placement
     if g.area < 8.0: return
-    deck=g.buffer(-.19,join_style=2)
+    finish=finish or {}
+    deck=g.buffer(-finish.get('width_m',.19),join_style=2)
     if deck.is_empty: return
     rim=g.difference(deck)
     for piece in polygons(rim):
         if piece.area<.02: continue
-        walls(out.part('granite-grey'),piece,top,top+.22,occlude_foot=False)
-        flat(out.part('granite-grey'),piece,top+.22)
+        face=out.part(finish.get('material','granite-grey'))
+        height=finish.get('height_m',.22)
+        walls(face,piece,top,top+height,occlude_foot=False)
+        flat(face,piece,top+height)
     if not lower_roof or profile!='classic' or g.area<240:
         return
     # Northern roof runs have a squat end riser. Project inwards off a transverse
@@ -205,6 +237,7 @@ def yards(layers,local,entries):
 def recessed_wall(part, polygon, low, high, full, floors, fnx, fny, profile):
     """Open the front face geometrically; keep all gables, rear faces and blind sills."""
     fh=full/floors
+    shift=profile.get('detail',{}).get('paired_bays',{}).get('shift_m',0.)
     for _,ring in rings(polygon):
         for a,b in pairwise(ring):
             dx,dy=b[0]-a[0],b[1]-a[1]; length=hypot(dx,dy)
@@ -225,8 +258,7 @@ def recessed_wall(part, polygon, low, high, full, floors, fnx, fny, profile):
                 z0=max(low,j*fh+.05);z1=min(high,j*fh+.05+2.85)
                 if z1<=z0:continue
                 face(0,length,previous,z0);edge=0.
-                for i in range(n):
-                    x=length*((i+.5)/n)
+                for x in bay_centres(length,n,shift):
                     face(edge,x-half,z0,z1)
                     face(x-half,x+half,z0,z1,-profile['balcony_m']-.045)
                     edge=x+half

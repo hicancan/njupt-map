@@ -4,7 +4,20 @@
     "pitch_m": 3.6,
     "balcony_m": 0.85,
     "bay_width_m": 2.8,
-    "roof_material": "granite-grey"
+    "roof_material": "granite-grey",
+    "group_details": [
+      {
+        "groups": ["桃苑", "李苑", "柳苑", "桂苑", "荷苑"],
+        "detail": {
+          "upper_brow": {"depth_m": 0.32, "height_m": 0.17},
+          "roof_rim": {"material": "stone-dark-grey", "width_m": 0.24, "height_m": 0.28}
+        }
+      },
+      {
+        "groups": ["竹苑"],
+        "detail": {"roof_rim": {"material": "concrete-light", "width_m": 0.30, "height_m": 0.34}}
+      }
+    ]
   },
   "court": {
     "wall": "tile-white",
@@ -12,7 +25,25 @@
     "balcony_m": 1.05,
     "bay_width_m": 3,
     "roof_material": "roof-membrane",
-    "floor_ledge_m": 0.46
+    "floor_ledge_m": 0.46,
+    "group_details": [
+      {
+        "groups": ["樱苑"],
+        "detail": {
+          "balcony_m": 1.35,
+          "bay_width_m": 3.18,
+          "open_rail": true,
+          "riser_finish": {"wall": "stone-dark-grey", "band": "paint-navy", "band_m": 0.24},
+          "solar": {
+            "bank": {"w_m": 5.2, "d_m": 1.6, "rise_m": 0.65, "foot_m": 0.35, "modules": 4},
+            "rows": [0.30, 0.69],
+            "run_fraction": 0.72,
+            "gap_m": 0.45,
+            "clearance_m": 0.55
+          }
+        }
+      }
+    ]
   },
   "new": {
     "wall": "tile-warm-grey",
@@ -34,6 +65,7 @@
     "pitch_m": 3.85,
     "balcony_m": 1.1,
     "bay_width_m": 2.95,
-    "roof_material": "roof-membrane"
+    "roof_material": "roof-membrane",
+    "detail": {"paired_bays": {"shift_m": 0.20, "sill_m": 0.18, "vent_w_m": 0.86}}
   }
 }
