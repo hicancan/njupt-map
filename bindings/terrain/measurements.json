@@ -1,0 +1,172 @@
+{
+  "baseline_revision": "2893a818c25b8117c2d3af6e2ebce91d50ab4ec4",
+  "transport": "The original njupt-twin/1 encoder, Windows CPython 3.12. Each member compressed independently with Python gzip level 9, mtime=0. Excludes HTTP, assets, context and runtime timing.",
+  "flat": {
+    "manifest": 41273,
+    "eager": 937668,
+    "gzip_manifest": 6043,
+    "gzip_eager": 334012
+  },
+  "terrain": {
+    "manifest": 41861,
+    "eager": 966816,
+    "gzip_manifest": 6443,
+    "gzip_eager": 360275
+  },
+  "frame_edges": {
+    "ding-hill-lower-verge": {
+      "camera": "campus/BV1934y1g7zT-52",
+      "anchor": "仙林/图书馆",
+      "camera_z_shift_m": -15.0503,
+      "before": {
+        "mean_px": 8.066792483507951,
+        "rms_px": 11.795819203773108,
+        "p95_px": 22.225352823087263,
+        "per_mark_px": [
+          23.93362271047078,
+          20.517082935703748,
+          18.67296226041474,
+          12.054127235878921,
+          2.7347498801212087,
+          2.476763939076011,
+          0.7436249496421177,
+          0.8797363033425327,
+          1.7175416566159656,
+          0.013101356270411391,
+          4.99140409105103
+        ]
+      },
+      "after": {
+        "mean_px": 10.902264652725345,
+        "rms_px": 13.663739580077406,
+        "p95_px": 24.641470262664846,
+        "per_mark_px": [
+          26.86115479998691,
+          22.421785725342783,
+          19.20418373383079,
+          11.003182448270055,
+          0.33393475601765826,
+          1.4969246640622105,
+          4.414771437965199,
+          9.29852476206576,
+          11.09131666453553,
+          9.450680347100157,
+          4.348451840801737
+        ]
+      },
+      "observations": 11
+    },
+    "dingxin-avenue-grade": {
+      "camera": "BV1bN41177FV-31",
+      "anchor": "仙林/教4",
+      "camera_z_shift_m": -15.5272,
+      "before": {
+        "mean_px": 4.588470467506301,
+        "rms_px": 5.216711933185482,
+        "p95_px": 7.389296793935683,
+        "per_mark_px": [
+          6.657343138959448,
+          5.606267064575733,
+          6.712356774168346,
+          3.722566142828211,
+          7.395377604214129,
+          7.381864692484249,
+          2.972301416896187,
+          4.296842353508718,
+          0.15358032003209876,
+          0.9862051673958965
+        ]
+      },
+      "after": {
+        "mean_px": 3.6972494172719537,
+        "rms_px": 4.5982447806809885,
+        "p95_px": 8.340335999144838,
+        "per_mark_px": [
+          4.771919736444222,
+          2.2496227025875686,
+          1.4070553325082442,
+          2.659290231450611,
+          0.4457819873021027,
+          0.45411544367955353,
+          4.855365377620395,
+          3.521946026628801,
+          7.937325348290824,
+          8.670071986207212
+        ]
+      },
+      "observations": 10
+    },
+    "zhongbo-retaining-toe": {
+      "camera": "BV1S3411H7VX-198",
+      "anchor": "仙林/教1",
+      "camera_z_shift_m": -17.3159,
+      "before": {
+        "mean_px": 29.421299239633285,
+        "rms_px": 39.15484600211794,
+        "p95_px": 72.51219031851436,
+        "per_mark_px": [
+          13.679899958488214,
+          5.069361493742756,
+          3.194815802780509,
+          12.664106500180768,
+          23.4716202003437,
+          38.611452121880276,
+          58.76416425752719,
+          79.91497358212285
+        ]
+      },
+      "after": {
+        "mean_px": 41.43673021152754,
+        "rms_px": 51.182298946690075,
+        "p95_px": 87.62419760903727,
+        "per_mark_px": [
+          1.903069082574668,
+          11.255281003704194,
+          20.279533217524467,
+          30.483555354822084,
+          40.944976187265944,
+          56.39037645602017,
+          76.7662838155448,
+          93.470766574764
+        ]
+      },
+      "observations": 8
+    }
+  },
+  "v2_transport": {
+    "encoder_revision": "7dd43ee",
+    "scope": "The same campus source apart from the terrain point layer; topology, building detail and 128 m streaming unchanged. Raw LF manifest plus actual eager raw-DEFLATE wire. No exterior-world additions or HTTP encoding.",
+    "flat": {
+      "manifest_raw": 40755,
+      "manifest_gzip": 6352,
+      "eager_decoded": 937668,
+      "eager_wire": 333994,
+      "pack_wire": 2929636,
+      "pack_decoded": 10621244,
+      "validated_sections": 82,
+      "building_bases": 117,
+      "base_z_m": [
+        0,
+        0
+      ],
+      "first_frame_wire_plus_manifest": 374749,
+      "first_frame_decoded_plus_manifest": 978423
+    },
+    "terrain": {
+      "manifest_raw": 41343,
+      "manifest_gzip": 6734,
+      "eager_decoded": 966816,
+      "eager_wire": 360257,
+      "pack_wire": 3312312,
+      "pack_decoded": 11644676,
+      "validated_sections": 82,
+      "building_bases": 117,
+      "base_z_m": [
+        -20.447498321533203,
+        2.790029287338257
+      ],
+      "first_frame_wire_plus_manifest": 401600,
+      "first_frame_decoded_plus_manifest": 1008159
+    }
+  }
+}

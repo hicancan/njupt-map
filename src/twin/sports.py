@@ -250,7 +250,7 @@ def layout(layers,local,rules,settings):
     return out
 
 
-def tiled_faces(faces,cell_m):
+def tiled_faces(faces,cell_m,terrain=None):
     """Keep all fine field markings in local chunks; never bloat the first-frame pack."""
     by_cell={}
     for material,p,z in faces:
@@ -262,5 +262,9 @@ def tiled_faces(faces,cell_m):
                 for piece in polygons(p.intersection(box(lo,bo,lo+cell_m,bo+cell_m)),.0001):
                     if piece.area<.0001:continue
                     parts=by_cell.setdefault((i,j),{})
-                    flat(parts.setdefault(material,Part(material)),piece,z)
-    return by_cell
+                    part = parts.setdefault(material,Part(material))
+                    if terrain is None:
+                        flat(part,piece,z)
+                    else:
+                        terrain.drape(part,piece,z)
+    return {cell:{m:p for m,p in parts.items() if len(p)} for cell,parts in by_cell.items()}

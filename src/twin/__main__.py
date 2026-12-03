@@ -24,13 +24,14 @@ from .courtyard import courtyard_surfaces
 from .forecourt import layout as forecourt_layout
 from .gateways import layout as gateway_layout
 from .glazing import partition_glass
-from .ground import lake_relief, surfaces, tiles
+from .ground import lake_relief, level_waters, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
 from .room_windows import WindowRooms
 from .place_anchors import located_places
 from .site_furniture import layout as furniture_layout
 from .sports import layout as sport_layout, tiled_faces
+from .terrain import Terrain
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
 TWIN = ROOT / 'twin'
@@ -61,6 +62,13 @@ def main():
     forms = load_json(ROOT / 'map' / 'layers' / 'building_forms.geojson')['features']
     origin = origin_of(layers)
     local = lambda g: _local(g, origin)
+    landscape = TWIN / 'landscape'
+    rules = load_json(landscape / 'ground.json')
+    campus = local(shape(layers['campuses'][0]['geometry']))
+    area = campus.buffer(250)
+    terrain = Terrain.load(ROOT / 'map' / 'layers' / 'terrain.geojson', local)
+    water_surfaces = level_waters(layers, local, rules, terrain, area) if terrain.active else []
+    terrain.set_water([w for w, _ in water_surfaces])
     vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
     grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}
@@ -94,7 +102,9 @@ def main():
     for f in layers['cores']:
         cores[f['properties']['parent']].append(local(shape(f['geometry'])))
     window_rooms = WindowRooms(rooms, plates, cores)
-    centres = {bid: local(shape(f['geometry'])).centroid.coords[0] for bid, f in records.items()}
+    footprints = {bid: local(shape(f['geometry'])) for bid, f in records.items()}
+    centres = {bid: g.centroid.coords[0] for bid, g in footprints.items()}
+    base_z = {bid: terrain.grade_range(g)[0] for bid, g in footprints.items()}
     building_ids = sorted(records)
     building_index = {b: i for i, b in enumerate(building_ids)}
     room_ids = sorted(r[0] for r in rooms)
@@ -114,16 +124,19 @@ def main():
             masses[bid] = sheltered_masses(masses[bid], float(records[bid]['properties']['min_height_m']))
         shells = masses[bid]
         if g.get('shell_profile') == 'mapped-footprint':
-            footprint = local(shape(records[bid]['geometry']))
+            footprint = footprints[bid]
             shells = mapped_shells(bid, footprint, shells, g.get('courtyard_override'))
         built[bid] = grammar_mod.build(g, records[bid]['properties'], shells, entrances, rooms, vocabulary,
                                        form_ids[bid], mass_labels.get(bid, {}) if args.label_parts else None,
                                        window_rooms=window_rooms)
+        if terrain.active and not (g.get('map_clearance') or g.get('mass_finishes')):
+            material = g.get('plinth', {}).get('material', 'stone-dark-grey')
+            # Keep the decoration on land; no skirt around the lakeside deck or open portal.
+            grade_shell = next((p for p,b,t in shells if b <= .01 and t > 2.0), None)
+            if grade_shell is not None and terrain.grade_range(grade_shell)[1]-base_z[bid] >= .35:
+                terrain.foundation(built[bid].part(material), grade_shell, base_z[bid])
 
     # 2. authored exceptions reserve their placements before inferred planting
-    landscape = TWIN / 'landscape'
-    rules = load_json(landscape / 'ground.json')
-    campus = local(shape(layers['campuses'][0]['geometry']))
     authored_trees = [(local(shape(f['geometry'])), f['properties'])
                       for f in load_json(landscape / 'trees.geojson')['features']]
     planting = landscape / 'planting.json'
@@ -154,6 +167,10 @@ def main():
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
         component = f"tree-{p['species']}" + ('-autumn' if p.get('autumn') else '')
         landscape_placements.append(grammar_mod.Placement(component, params, pt.x, pt.y, 0., p.get('yaw',0.)))
+
+    if terrain.active:
+        for pl in landscape_placements:
+            pl.z += terrain.height(pl.x,pl.y)
 
     # 3. the palette: each distinct component, parameters and materials once
     def key_of(pl, wall):
@@ -204,11 +221,11 @@ def main():
     palette_count = len(palette.meshes)
 
     # 4. eager: ground tiles and every building's coarse mass
-    area = campus.buffer(250)
-    ground = surfaces(layers, local, rules, area) + list(courtyard_surfaces(courtyards, rules)) + forecourts + landscape_parts
+    ground = surfaces(layers, local, rules, area, terrain=terrain) + list(courtyard_surfaces(courtyards, rules)) + forecourts + landscape_parts
     linework = {(material,z) for material,_,z in landscape_parts if material != 'asphalt'}
-    for (i, j), by_material in sorted(tiles(ground, area.bounds, relief=lake_relief(layers, local, rules),
-                                            linework=linework).items()):
+    soup = tiles(ground, area.bounds, relief=() if terrain.active else lake_relief(layers, local, rules),
+                 linework=linework, terrain=terrain if terrain.active else None, water=water_surfaces)
+    for (i, j), by_material in sorted(soup.items()):
         corner = (i * 256., j * 256., 0.)
         for material, part in sorted(by_material.items()):
             eager.instances.append(Instance(palette_count + len(eager.meshes), *corner))
@@ -221,7 +238,7 @@ def main():
                               clearance_soffit=g.get('map_clearance', False))
         cx, cy = centres[bid]
         for material, part in sorted(coarse.items()):
-            eager.instances.append(Instance(palette_count + len(eager.meshes), cx, cy, 0., building=building_index[bid], flags=COARSE))
+            eager.instances.append(Instance(palette_count + len(eager.meshes), cx, cy, base_z[bid], building=building_index[bid], flags=COARSE))
             eager.meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.), receiver='building'))
 
     # 5. chunks: detailed buildings and trees by where their centre falls
@@ -229,7 +246,7 @@ def main():
     def chunk_at(x, y):
         key = (math.floor(x / CHUNK_M), math.floor(y / CHUNK_M))
         return chunks.setdefault(key, {'section': Section(), 'buildings': set()})
-    for (i,j), parts in sorted(tiled_faces(sports.faces, CHUNK_M).items()):
+    for (i,j), parts in sorted(tiled_faces(sports.faces, CHUNK_M, terrain if terrain.active else None).items()):
         cx,cy=(i+.5)*CHUNK_M,(j+.5)*CHUNK_M
         section=chunk_at(cx,cy)['section']
         for material,part in sorted(parts.items()):
@@ -239,14 +256,16 @@ def main():
         cx, cy = centres[bid]
         ch = chunk_at(cx, cy); ch['buildings'].add(building_index[bid])
         for material, part in sorted(b.unique.items()):
-            ch['section'].instances.append(Instance(palette_count + len(ch['section'].meshes), cx, cy, 0., building=building_index[bid]))
+            ch['section'].instances.append(Instance(palette_count + len(ch['section'].meshes), cx, cy, base_z[bid], building=building_index[bid]))
             ch['section'].meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.), receiver='building'))
     for bid, pl, k in keyed:
         if bid is None:
             ch = chunk_at(pl.x, pl.y); tag = NONE
+            z = pl.z
         else:
             cx, cy = centres[bid]
             ch = chunk_at(cx, cy); tag = building_index[bid]
+            z = pl.z + base_z[bid]
         room = room_index.get(pl.room, NONE) if pl.room else NONE
         local_meshes = ch.setdefault('mesh_refs', {})
         for s, (material, part) in enumerate(parts_of(k)):
@@ -259,7 +278,7 @@ def main():
                     if ref not in local_meshes:
                         local_meshes[ref] = palette_count + len(ch['section'].meshes)
                         ch['section'].meshes.append(mesh_from(pane, material_ids[material]))
-                    ch['section'].instances.append(Instance(local_meshes[ref], pl.x, pl.y, pl.z, pl.yaw,
+                    ch['section'].instances.append(Instance(local_meshes[ref], pl.x, pl.y, z, pl.yaw,
                                                              tag, room_index[owner] if owner else NONE))
                 continue
             if (k[0], s) in palette_ids:
@@ -271,15 +290,17 @@ def main():
                 local_meshes[k[0], s] = mesh
                 is_window = k[1]['generator'] in ('window', 'curtain_wall')
                 ch['section'].meshes.append(mesh_from(part, material_ids[material], receiver='window' if is_window else None))
-            ch['section'].instances.append(Instance(mesh, pl.x, pl.y, pl.z, pl.yaw, tag, room))
+            ch['section'].instances.append(Instance(mesh, pl.x, pl.y, z, pl.yaw, tag, room))
 
     manifest = {
         'crs': 'EPSG:32650',
         'origin_easting_northing': origin, 'origin_lonlat': [round(v, 7) for v in M_TO_WGS(*origin)],
         'buildings': building_ids, 'rooms': room_ids,
-        'place_anchors': located_places(layers, records, masses, grammars, local),
+        'place_anchors': located_places(layers, records, masses, grammars, local, base_z),
         'materials': [{'id': name, **vocabulary['materials'][name]} for name in sorted(vocabulary['materials'])],
     }
+    if terrain.active:
+        manifest['vertical_datum'] = terrain.datum
     ordered = [(f'{i}_{j}', (i * CHUNK_M, j * CHUNK_M, (i + 1) * CHUNK_M, (j + 1) * CHUNK_M), sorted(c['buildings']), c['section'])
                for (i, j), c in sorted(chunks.items())]
     size = write(args.out, manifest, palette, eager, ordered)
