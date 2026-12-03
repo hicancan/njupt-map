@@ -23,7 +23,7 @@ authored attributes; a bare numeric building name is invalid.
 
 Floors are not an authored layer. The build derives `仙林/<building>/<n>` for
 `1..levels` from each building and reuses its footprint; a floor's parent is
-implied by its id. Single-kind layers omit `kind`, and the build restores that
+implied by its id. `levels` counts above-ground floors. An observed `basement_levels` also creates semantic floors `B1`, `B2`, … with level -1, -2, …, without a shape or depth. A building with the spatial declaration `storey_outline: footprint` gives its above-ground floor entities an `outline_hint` that references its authored exterior footprint. This is an approximate plan envelope, not a measured or walkable floor plate. An unlocated room stays in the private facts overlay; no route or window is assigned from a room number alone. Single-kind layers omit `kind`, and the build restores that
 layer kind for client outputs. `parent` is the only containment field.
 `walk=true`, `bike=true`, and `steps=false` are defaults and appear only for
 exceptions.
