@@ -1,0 +1,32 @@
+{
+  "files": {
+    "index.html": {
+      "bytes": 703,
+      "gzip": 509
+    },
+    "pack.mjs": {
+      "bytes": 5219,
+      "gzip": 2323
+    },
+    "viewer.mjs": {
+      "bytes": 11139,
+      "gzip": 4718
+    },
+    "filament.js": {
+      "bytes": 281505,
+      "gzip": 66930
+    },
+    "filament.wasm": {
+      "bytes": 4517168,
+      "gzip": 1852536
+    },
+    "surface-web.filamat": {
+      "bytes": 74709,
+      "gzip": 20927
+    }
+  },
+  "total": {
+    "bytes": 4890443,
+    "gzip": 1947943
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "renderer": "filament",
+  "backend": "webgl2",
+  "width": 960,
+  "height": 540,
+  "time": "2026-06-21T10:00:00+08:00",
+  "duration_ms": 30001.19999998808,
+  "frame_count": 7183,
+  "mean_frame_ms": 4.17650006960892,
+  "p95_frame_ms": 4.299999999999272,
+  "mean_draw_calls": 250.19058889043575,
+  "sections": [
+    {
+      "id": "eager",
+      "bytes": 892660,
+      "batches": 240
+    },
+    {
+      "id": "-1_-5",
+      "bytes": 181144,
+      "batches": 7
+    }
+  ],
+  "errors": [],
+  "first_frame_ms": 1462.6000000238419,
+  "adapter": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "first_frame_data_bytes": 892660,
+  "first_frame_download_bytes": 5801918,
+  "browser_version": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+}

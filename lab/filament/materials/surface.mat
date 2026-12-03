@@ -1,0 +1,56 @@
+material {
+    name: CampusSurface, shadingModel: lit, doubleSided: true, requires: [uv0, color],
+    parameters: [
+        {type:float3,name:base}, {type:float3,name:joint},
+        {type:float2,name:cell}, {type:float,name:jointWidth}, {type:float,name:variation},
+        {type:float,name:rough}, {type:float,name:metal}, {type:float,name:kind},
+        {type:float,name:glow}, {type:float,name:phase}
+    ]
+}
+fragment {
+    float hashCell(vec2 p) {
+        vec3 q = fract(vec3(p.xyx) * .1031);
+        q += dot(q, q.yzx + 33.33);
+        return fract((q.x + q.y) * q.z);
+    }
+    void material(inout MaterialInputs material) {
+        vec2 uv = getUV0(); float k = materialParams.kind;
+        vec3 color = materialParams.base;
+        float var = materialParams.variation;
+        vec2 pos = uv / max(materialParams.cell, vec2(.001));
+        float r = materialParams.rough;
+        if (k == 1.0 || k == 2.0 || k == 4.0) {
+            if (k == 2.0) pos.x += .5 * mod(floor(pos.y), 2.0);
+            vec2 grid = min(fract(pos), 1.0 - fract(pos));
+            vec2 aa = max(fwidth(pos), vec2(.0001));
+            vec2 grout = .5 * materialParams.jointWidth / materialParams.cell;
+            vec2 edge = smoothstep(grout - .5*aa, grout + .5*aa, grid);
+            float coverage = min(edge.x, edge.y);
+            // Fade unresolved joints to their mean coverage at long distances.
+            float fade = clamp(max(aa.x, aa.y), 0.0, 1.0);
+            coverage = mix(coverage, (1.0-2.0*grout.x)*(1.0-2.0*grout.y), fade);
+            color = mix(materialParams.joint, color * (1.0 + var*(hashCell(floor(pos))-.5)), coverage);
+        } else if (k == 3.0 || k == 5.0 || k == 6.0 || k == 10.0 || k == 11.0) {
+            vec2 rate = k==3.0 ? vec2(4.0) : k==5.0 ? vec2(22.0) : k==6.0 ? vec2(7.0,2.0) :
+                        k==10.0 ? vec2(5.0) : vec2(8.0,.9);
+            vec2 s=uv*rate; float h=hashCell(floor(s));
+            float resolved = 1.0-smoothstep(.3,1.5,max(fwidth(s.x),fwidth(s.y)));
+            color *= 1.0 + 2.0*var*(h-.5)*resolved;
+            r = clamp(r + .04*(h-.5)*resolved, .045, 1.0);
+        } else if (k == 7.0) {
+            r = max(.045,r); color *= .9+.1*clamp(uv.y,0.0,1.0);
+        } else if (k == 8.0) {
+            r += .012*sin(uv.y*18.0);
+        }
+        if (k == 9.0) {
+            float t=materialParams.phase;
+            vec2 w=vec2(cos(uv.x*.9+uv.y*.35+t),sin(uv.y*.72-uv.x*.3+t*.7));
+            material.normal=normalize(vec3(.10*w,1.0));
+        }
+        prepareMaterial(material);
+        material.baseColor=vec4(color,1.0); material.metallic=materialParams.metal;
+        material.roughness=clamp(r,.045,1.0);
+        material.ambientOcclusion=getColor().r;
+        material.emissive=vec4(vec3(1.0,.56,.23)*materialParams.glow,0.0);
+    }
+}

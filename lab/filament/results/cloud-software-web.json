@@ -1,0 +1,28 @@
+{
+  "renderer": "filament",
+  "backend": "webgl2",
+  "width": 960,
+  "height": 540,
+  "time": "2026-06-21T10:00:00+08:00",
+  "duration_ms": 30148.49999999963,
+  "frame_count": 110,
+  "mean_frame_ms": 274.079090909091,
+  "p95_frame_ms": 333.3000000000029,
+  "mean_draw_calls": 249.0818181818182,
+  "sections": [
+    {
+      "id": "eager",
+      "bytes": 892660,
+      "batches": 240
+    },
+    {
+      "id": "-1_-5",
+      "bytes": 181144,
+      "batches": 7
+    }
+  ],
+  "errors": [],
+  "first_frame_ms": 597.2999999988824,
+  "first_frame_data_bytes": 892660,
+  "first_frame_download_bytes": 5801353
+}

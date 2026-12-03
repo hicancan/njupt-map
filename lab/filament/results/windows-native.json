@@ -1,0 +1,18 @@
+{
+  "backend": "vulkan",
+  "draw_counter": "Vulkan loader layer: vkCmdDraw* commands, including shadow and post passes",
+  "duration_ms": 30000.26739999983,
+  "first_frame_data_bytes": 892660,
+  "first_frame_ms": 283.3864,
+  "frame_completion": "flushAndWait: completed GPU work; no frame pipelining",
+  "frame_count": 43676,
+  "height": 540,
+  "mean_draw_calls": 249.18742558842385,
+  "mean_frame_ms": 0.6868822099093285,
+  "mean_scene_batches": 245,
+  "p95_frame_ms": 0.7755,
+  "renderer": "filament",
+  "time": "2026-06-21T10:00:00+08:00",
+  "total_pack_bytes": 1073804,
+  "width": 960
+}
