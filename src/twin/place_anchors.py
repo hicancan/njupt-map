@@ -13,7 +13,9 @@ def located_places(layers, records, masses, grammars, local):
         if 'parent' not in p:
             continue
         floor = parents[p['id']]
-        bid, lev = floor.rsplit('/', 1)
+        bid, _, lev = floor.rpartition('/')
+        if not bid or bid not in records:
+            continue  # outdoor campus/area membership carries no building floor or altitude
         b = records[bid]['properties']
         n = floor_index(lev, b)
         if n is None or n < 1:  # a basement ID supplies no z or below-grade shell

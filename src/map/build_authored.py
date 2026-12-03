@@ -9,12 +9,12 @@ from shapely.validation import explain_validity
 from shapely.ops import unary_union, transform
 from shapely.strtree import STRtree
 try:
-    from .place_levels import contained, resolved_place_parents
+    from .place_levels import contained, resolved_place_parents, used_areas
     from .storey_levels import derive_floors
     from .tiles import write_pmtiles, render_preview, WGS_TO_M
     from .vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 except ImportError:
-    from place_levels import contained, resolved_place_parents
+    from place_levels import contained, resolved_place_parents, used_areas
     from storey_levels import derive_floors
     from tiles import write_pmtiles, render_preview, WGS_TO_M
     from vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
@@ -225,7 +225,7 @@ def build_network(ways,entrances,buildings,obstacles=(),entities=(),campus=None,
             target_nodes=all_entrance_nodes
         elif kind=='building':
             target_nodes=targets.get(entity_id,[])
-        elif kind=='place':
+        elif kind in {'place','area'}:
             target_nodes=[point_target(feature)]
         else:
             target_nodes=[]
@@ -378,6 +378,13 @@ def main():
             routed['properties']['kind']=LAYER_KINDS[layer]
             if layer=='places' and feature_id(feature) in place_parents: routed['properties']['parent']=place_parents[feature_id(feature)]
             entity_features.append(routed)
+    areas = []
+    for f in used_areas(layers).values():
+        f=copy.deepcopy(f)
+        f['properties']['kind']='area'
+        f['properties']['parent']=feature_id(layers['campuses'][0])
+        areas.append(f)
+    entity_features += areas
     routing_entities={feature_id(f):f for f in entity_features}
     network,nodes_m,route_nodes_m=build_network(
         layers['ways'],layers['entrances'],layers['buildings'],
@@ -415,6 +422,10 @@ def main():
                                   'geometry':None if kind=='floor' else f.get('geometry')}
         item['routing']={'type':'target','id':routing_target_id(feature_id(f),routing_entities)}
         places.append({k:v for k,v in item.items() if v is not None})
+    for f in areas:
+        p=f['properties']
+        places.append({'id':p['id'],'kind':'area','name':p['name'],'parent':p['parent'],
+                       'geometry':f['geometry'],'routing':{'type':'target','id':p['id']}})
     entities=sorted(places,key=lambda x:x['id'])
     # Authored basemap is a deterministic view of authored layers only.
     rendered_ways=[f for f in layers['ways'] if f['properties'].get('kind')!='crossing' and f['properties'].get('render',True)]
