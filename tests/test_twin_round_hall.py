@@ -97,6 +97,30 @@ def test_depth_stations_keep_the_east_portico_permeable():
         colonnade(Built('仙林/圆楼'), {**f, 'support_cross_stations_m': [-100, 100]}, forms.values())
 
 
+def test_east_portico_shafts_have_full_seating_on_masonry():
+    import math
+    from itertools import product
+    from shapely.geometry import Polygon
+
+    forms, _ = round_forms()
+    f = json.loads((ROOT/'twin/buildings/圆楼.json').read_bytes())['features'][2]
+    west, south, _, north = forms['81'][0].bounds
+    origin = (west, (south + north) / 2)
+    phi = math.radians(f['heading_deg'])
+    c, s = math.cos(phi), math.sin(phi)
+    def p(u, v):
+        return origin[0] + c*u-s*v, origin[1] + s*u+c*v
+    roof = forms['临湖敞廊板'][0].buffer(.015)
+    support = forms['湖侧台基'][0].buffer(.015)
+    assert len(f['support_stations_m']) * len(f['support_cross_stations_m']) == 12
+    for u, v in product(f['support_stations_m'], f['support_cross_stations_m']):
+        w, h = (q/2 for q in f['rectangular_post_m'])
+        shaft = Polygon([p(u-w,v-h),p(u+w,v-h),p(u+w,v+h),p(u-w,v+h)])
+        assert support.covers(shaft)
+        assert roof.covers(shaft)
+    assert f['support_base_m'] == forms['临湖悬挑平台'][2]
+
+
 def test_optional_id_pass_labels_exactly_the_separate_gate_and_apron():
     grammar = json.loads((ROOT/'twin/buildings/圆楼.json').read_bytes())
     assert grammar['features'][0]['observation_part'] == 'south-gate'
