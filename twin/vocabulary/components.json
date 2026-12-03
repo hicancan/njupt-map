@@ -43,6 +43,12 @@
                        "defaults": { "height_m": 9, "crown_m": 6, "form": "round" } },
   "tree-ginkgo":     { "generator": "tree", "materials": { "crown": "foliage", "trunk": "bark" },
                        "defaults": { "height_m": 10, "crown_m": 4, "form": "conical", "autumn": "#D9B23A" } },
+  "tree-ginkgo-autumn": { "generator": "tree", "materials": { "crown": "foliage-autumn-gold", "trunk": "bark" },
+                       "defaults": { "height_m": 10, "crown_m": 4, "form": "round" } },
+  "campus-letter-sign": { "generator": "campus_letter_sign", "materials": { "letters": "tile-white", "accent": "lacquer-vermilion" },
+                         "defaults": { "text": "I♥NJUPT", "height_m": 1.2, "gap_m": 0.1, "base_m": 0.1, "extrusion_m": 0.2, "plinth_depth_m": 0.35 } },
+  "parked-cycle": { "generator": "parked_cycle", "materials": { "frame": "tread-painted-cyan", "rubber": "paint-navy", "metal": "alu-grey" }, "defaults": {} },
+  "parked-cycle-muted": { "generator": "parked_cycle", "materials": { "frame": "stone-dark-grey", "rubber": "paint-navy", "metal": "alu-grey" }, "defaults": {} },
   "tree-willow":     { "generator": "tree", "materials": { "crown": "foliage", "trunk": "bark" },
                        "defaults": { "height_m": 8, "crown_m": 6, "form": "weeping" } }
 }

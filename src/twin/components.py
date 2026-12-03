@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 
 from .mesh import Part, box, cylinder
+from .site_furniture import campus_letter_sign, parked_cycle
 from .teaching_components import (classroom_doorlight, gallery, roof_pyramids, roof_riser,
                                   roof_service_frame, roof_unit_row, vent_grid)
 
@@ -140,6 +141,7 @@ def tree(p):
 
 
 GENERATORS = {
+    "campus_letter_sign": campus_letter_sign, "parked_cycle": parked_cycle,
     'roof_riser': roof_riser, 'roof_service_frame': roof_service_frame, 'roof_unit_row': roof_unit_row,
     'gallery': gallery, 'vent_grid': vent_grid, 'classroom_doorlight': classroom_doorlight, 'roof_pyramids': roof_pyramids,
     'window': window, 'curtain_wall': curtain_wall, 'pier': pier, 'band': band, 'canopy': canopy,

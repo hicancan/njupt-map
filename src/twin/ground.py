@@ -43,12 +43,12 @@ def surfaces(layers: dict, local, rules: dict, area: Polygon):
     return out
 
 
-def polygons(g):
+def polygons(g, small=.5):
     if g.is_empty:
         return []
     if g.geom_type == 'Polygon':
         return [g]
-    return [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon' and p.area > .5]
+    return [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon' and p.area > small]
 
 
 def lake_relief(layers, local, rules):
@@ -80,7 +80,7 @@ def _shore_mesh(part, lake, cell, bottom, top):
                 distance += edge.length
 
 
-def tiles(pieces, bounds, relief=()):
+def tiles(pieces, bounds, relief=(), linework=()):
     """{(i, j): {material: Part}}, each tile's pattern coordinates measured from its own corner."""
     minx, miny, maxx, maxy = bounds
     out = {}
@@ -89,14 +89,18 @@ def tiles(pieces, bounds, relief=()):
     groups = defaultdict(list)
     for material, polygon, z in pieces:
         groups[material, z].append(polygon)
+    # Keep narrow painted lines and clipped stripe ends. The 25 cm ground
+    # decimation applied to broad layers would erase 10 cm markings.
+    threshold = lambda material,z: .012 if (material,z) in linework else .5
     patches = [(material, z, p) for (material, z), group in sorted(groups.items())
-               for p in polygons(union_all(group).simplify(.25, preserve_topology=True))]
+               for p in polygons(union_all(group).simplify(
+                   .017 if (material,z) in linework else .25, preserve_topology=True), threshold(material,z))]
     if relief:
         basin = union_all([g for g,_ in relief])
         # All strata use the same final cut, after simplification, so none of
         # the underlying grass/roads can z-fight with or cover the lower water.
         patches = [(material,z,piece) for material,z,p in patches
-                   for piece in polygons(p.difference(basin))]
+                   for piece in polygons(p.difference(basin),threshold(material,z))]
         patches += [(spec['water_material'], spec['bank_z_m']-spec['drop_m'], p)
                     for g,spec in relief for p in polygons(g)]
     tree = STRtree([p for _, _, p in patches])
@@ -107,7 +111,7 @@ def tiles(pieces, bounds, relief=()):
             cell = rect(i * TILE_M, j * TILE_M, (i + 1) * TILE_M, (j + 1) * TILE_M)
             for index in sorted(tree.query(cell, predicate="intersects")):
                 material, z, polygon = patches[index]
-                for piece in polygons(polygon.intersection(cell)):
+                for piece in polygons(polygon.intersection(cell),threshold(material,z)):
                     flat(out.setdefault((i, j), {}).setdefault(material, Part(material)), piece, z)
             for lake,spec in relief:
                 if lake.boundary.intersects(cell):
