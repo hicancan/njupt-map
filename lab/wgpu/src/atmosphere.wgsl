@@ -21,9 +21,10 @@ fn sky_radiance(rd:vec3<f32>,sun:vec3<f32>,disk:f32)->vec3<f32>{
     let deep=smoothstep(-.34,-.10,h)*(1.-smoothstep(-.10,.14,h));
     let night=vec3<f32>(.0065,.0115,.029)*(1.+.42*horizon);
     let air=1.-exp(-.29/(z+.125));
-    let sky_blue=vec3<f32>(.22,.47,.94)*air*(.65+.20*mu*mu);
+    // Restrained daylight colour fit in display space; not a weather estimate.
+    let sky_blue=vec3<f32>(.228,.473,.926)*air*(.65+.20*mu*mu);
     let forward_haze=pow(max(mu,0.),16.);
-    let day_white=vec3<f32>(.65,.78,.94)*horizon*(.32+.17*forward_haze);
+    let day_white=vec3<f32>(.655,.772,.914)*horizon*(.32+.17*forward_haze);
     let twilight_blue=vec3<f32>(.050,.089,.221)*deep*(.69+.31*(1.-z));
     let warm_belt=vec3<f32>(.72,.184,.038)*civil*horizon*(.14+1.28*forward);
     let anti_solar=vec3<f32>(.145,.047,.082)*civil*exp(-abs(z-.16)*5.3)*pow(max(0.,-mu),1.75);
