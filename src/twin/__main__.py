@@ -59,6 +59,11 @@ def main():
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
     grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}
 
+    from .residence import resolve as resolve_residences
+    profiles = TWIN / 'buildings' / '_profiles' / 'residences.json'
+    if profiles.exists():
+        grammars = resolve_residences(grammars, load_json(profiles))
+
     grammars = resolve_wall_tones(vocabulary['materials'], grammars)
     masses, form_ids = {}, {}
     mass_labels = {}
@@ -111,6 +116,11 @@ def main():
     forecourt_path = landscape / 'forecourts.json'
     plaza_entries = load_json(forecourt_path) if forecourt_path.exists() else []
     forecourts, front_beds = forecourt_layout(layers, local, plaza_entries, rules)
+    residence_yards = landscape / 'residence-yards.json'
+    residence_beds = []
+    if residence_yards.exists():
+        from .residence import yards
+        residence_beds = yards(layers, local, load_json(residence_yards))
     woodlands = landscape / 'woodlands.json'
     site_path = landscape / 'site-furniture.json'
     landscape_parts, landscape_placements = furniture_layout(
@@ -120,7 +130,7 @@ def main():
     landscape_placements.extend(sports.items)
     inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
                            campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards,
-                           front_beds=front_beds, woodlands=load_json(woodlands) if woodlands.exists() else [])
+                           front_beds=front_beds, residence_beds=residence_beds, woodlands=load_json(woodlands) if woodlands.exists() else [])
     for pt, p in authored_trees + inferred_trees:
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
         component = f"tree-{p['species']}" + ('-autumn' if p.get('autumn') else '')

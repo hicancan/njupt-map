@@ -86,7 +86,7 @@ def court_polygons(geom, profile):
                     yield patch
 
 
-def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_beds=(), woodlands=()):
+def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_beds=(), woodlands=(), residence_beds=()):
     if not spec:
         return []
     allowed, spatial = planting_zones(layers, local, rules, spec, campus)
@@ -203,29 +203,32 @@ def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_bed
                         p = Point(seed.x+r*math.cos(a),seed.y+r*math.sin(a))
                     if patch.contains(p):
                         add(p, gen.choices(green["species"],weights=green["weights"])[0], "green", gen)
-    # Select only named forecourt beds. The open central lawn is intentionally
-    # absent. Add these last so older campus instances keep their positions.
-    for ident, planted, profile in sorted(front_beds, key=lambda item: item[0]):
-        if campus_allowed is None:
-            campus_allowed, _ = planting_zones(layers, local, rules,
-                {k:v for k,v in spec.items() if k != "bounds_m"}, campus)
-        zone = planted.intersection(campus_allowed).buffer(-profile["setback_m"])
-        if zone.is_empty:
-            continue
-        x0,y0,x1,y1=zone.bounds
-        species=profile["species"]
-        size=profile["size_factor"]
-        count=round(zone.area*profile["coverage"]/(math.pi*(TREE_SIZES[species][1]*size/2)**2))
-        gen=rng(ident+"/forecourt")
-        placed=0
-        for _ in range(35*count):
-            pt=Point(gen.uniform(x0,x1),gen.uniform(y0,y1))
-            if add(pt,species,"forecourt",gen,zone):
-                for prop in ("height_m","crown_m"):
-                    trees[-1][1][prop]=max(1,round(trees[-1][1][prop]*size))
-                placed+=1
-                if placed>=count:
-                    break
+    def plant_beds(entries):
+        nonlocal campus_allowed
+        for ident, planted, profile in sorted(entries, key=lambda item: item[0]):
+            if campus_allowed is None:
+                campus_allowed, _ = planting_zones(layers, local, rules,
+                    {k:v for k,v in spec.items() if k != "bounds_m"}, campus)
+            zone = planted.intersection(campus_allowed).buffer(-profile["setback_m"])
+            if zone.is_empty:
+                continue
+            x0,y0,x1,y1=zone.bounds
+            species=profile["species"]
+            size=profile["size_factor"]
+            count=round(zone.area*profile["coverage"]/(math.pi*(TREE_SIZES[species][1]*size/2)**2))
+            source=profile.get("source","forecourt")
+            gen=rng(ident+"/"+source)
+            placed=0
+            for _ in range(35*count):
+                pt=Point(gen.uniform(x0,x1),gen.uniform(y0,y1))
+                if add(pt,species,source,gen,zone):
+                    for prop in ("height_m","crown_m"):
+                        trees[-1][1][prop]=max(1,round(trees[-1][1][prop]*size))
+                    placed+=1
+                    if placed>=count:
+                        break
+    # Keep existing forecourts, woodland and all older placements unchanged.
+    plant_beds(front_beds)
     # Woodlands have their own close spacing, retain existing trees, and stop at
     # the named map green plus the author-selected extent. Distant grounds never
     # turn into woodland merely because an exterior observation exists.
@@ -247,6 +250,10 @@ def plant(layers, local, rules, spec, campus, fixed=(), courtyards=(), front_bed
         for p,_ in trees:
             spacing.add(p)
         _woodland(trees, zone, spacing, gen, profile)
+    if residence_beds:
+        for pt,_ in trees:
+            separation.add(pt)
+        plant_beds(residence_beds)
     return trees
 
 

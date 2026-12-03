@@ -1,4 +1,6 @@
 {
+  "residence-balcony": { "generator": "residence_balcony", "materials": { "shell": "@wall", "metal": "alu-grey", "glass": "glass-dark" },
+                         "defaults": { "w_m": 2.8, "depth_m": 0.85, "h_m": 2.85, "frame": false, "recessed": false, "drying": true } },
   "window-casement": { "generator": "window", "materials": { "frame": "alu-grey", "glass": "glass-dark" },
                        "defaults": { "w_m": 1.8, "h_m": 1.5, "frame_m": 0.06, "mullions": [2, 1], "reveal_m": 0.12 } },
   "window-ribbon":   { "generator": "window", "materials": { "frame": "alu-grey", "glass": "glass-dark" },

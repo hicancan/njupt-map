@@ -51,6 +51,12 @@ src/twin/                    编译器（Python 3.12，uv）：uv run python -m 
 
 ## 四、楼的语法
 
+宿舍只描写公共可见的建筑外观。单栋 `residence_profile` 指向
+`buildings/_profiles/residences.json` 的一组固定参数。楼体、屋面退台及层数读取地图；
+构件按长立面、背面、端墙分配；兰苑的内凹阳台在外墙开孔，背窗和横栏有实际进深。阳台、晾杆与空调按组团类型推定，不代表某个房间。
+`landscape/residence-yards.json` 列出有组团观测的宿舍，仅在指定楼附近的制图绿地中补树；
+沿用已绘步道、车道与铺地，不另造通行路线。
+
 ```json
 {
   "id": "仙林/教3",

@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 
 from .mesh import Part, box, cylinder
+from .residence import balcony as residence_balcony
 from .site_furniture import campus_letter_sign, parked_cycle
 from .teaching_components import (classroom_doorlight, gallery, roof_pyramids, roof_riser,
                                   roof_service_frame, roof_unit_row, vent_grid)
@@ -144,6 +145,7 @@ from .sports_components import football_goal, basket_goal, court_net, court_fenc
 
 GENERATORS = {
     'football_goal': football_goal, 'basket_goal': basket_goal, 'court_net': court_net, 'court_fence': court_fence, 'court_light': court_light, 'bleacher': bleacher, 'stand_canopy': stand_canopy,
+    "residence_balcony": residence_balcony,
     "campus_letter_sign": campus_letter_sign, "parked_cycle": parked_cycle,
     'roof_riser': roof_riser, 'roof_service_frame': roof_service_frame, 'roof_unit_row': roof_unit_row,
     'gallery': gallery, 'vent_grid': vent_grid, 'classroom_doorlight': classroom_doorlight, 'roof_pyramids': roof_pyramids,
