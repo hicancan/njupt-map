@@ -8,12 +8,12 @@
   "basis": {
     "observations": [
       "bilibili-BV1jD4y1z7Zu@2400",
-      "bilibili-BV15M411d7go@249",
-      "bilibili-BV15M411d7go@257"
+      "bilibili-BV15M411d7go@249.7",
+      "bilibili-BV1jD4y1z7Zu@2358"
     ],
     "scope": "partial",
-    "observed": "2023 导览字幕明确标为第6幢计算机学科楼；2022、2023 两处近景共同显示明色面砖、深灰基座及红褐色外框与内凹深色玻璃。",
-    "inferred": "2023 视频可见有顶廊道，但无法确认两栋间的通廊归属；本模型只表现可辨立面，细分格与方向属近似。"
+    "observed": "2400 秒的墙上明确写着“计算机学科楼”：红色回框、内部金属细格窗、灰色双水平带和暗灰下部可同帧互证。249.7 秒字幕定位第6幢，但画面是院间剪辑，不能用来给近处每扇窗归属。",
+    "inferred": "不再以 257 秒之后的电光楼主立面作本楼依据。窗洞进深、线脚和带宽仍是比例估计，不复刻铭牌。"
   },
   "plinth": {
     "height_m": 6.4,
@@ -25,7 +25,7 @@
         "ring": "outer",
         "min_length_m": 5
       },
-      "bay_m": 3.65,
+      "bay_m": 3.9,
       "margin_m": 0.75,
       "rhythm": "A",
       "floors": {
@@ -33,9 +33,14 @@
           "A": [
             {
               "c": "window-casement",
-              "w_m": 1.8,
-              "h_m": 2.0,
-              "sill_m": 0.72
+              "w_m": 2.18,
+              "h_m": 2.27,
+              "sill_m": 0.72,
+              "reveal_m": 0.3,
+              "mullions": [
+                2,
+                2
+              ]
             }
           ]
         }
@@ -45,7 +50,12 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "parapet_cap": {
+      "height_m": 0.12,
+      "lip_m": 0.07,
+      "material": "granite-grey"
+    }
   },
   "bands": [
     {
@@ -88,7 +98,7 @@
         ],
         "frame": "roof-terracotta",
         "back": "glass-dark",
-        "projection_m": 0.4,
+        "projection_m": 0.48,
         "subframe": {
           "material": "alu-grey",
           "mullion_m": 0.13,
@@ -96,6 +106,100 @@
           "columns": 5,
           "rows": 6
         }
+      }
+    ],
+    "wall_reliefs": [
+      {
+        "near_m": [
+          -5.0,
+          67.1
+        ],
+        "span": [
+          0.015,
+          0.985
+        ],
+        "z_m": [
+          7.2,
+          7.38
+        ],
+        "depth_m": [
+          0.12,
+          0.245
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          -5.0,
+          67.1
+        ],
+        "span": [
+          0.015,
+          0.985
+        ],
+        "z_m": [
+          7.65,
+          7.83
+        ],
+        "depth_m": [
+          0.12,
+          0.245
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          -5.0,
+          67.1
+        ],
+        "span": [
+          0.015,
+          0.985
+        ],
+        "z_m": [
+          13.7,
+          13.879999999999999
+        ],
+        "depth_m": [
+          0.12,
+          0.245
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          -5.0,
+          67.1
+        ],
+        "span": [
+          0.015,
+          0.985
+        ],
+        "z_m": [
+          14.2,
+          14.379999999999999
+        ],
+        "depth_m": [
+          0.12,
+          0.245
+        ],
+        "material": "stone-dark-grey"
+      }
+    ],
+    "blank_bays": [
+      {
+        "near_m": [
+          -5.0,
+          67.1
+        ],
+        "span": [
+          0.1,
+          0.62
+        ],
+        "z_m": [
+          0.4,
+          21.7
+        ]
       }
     ]
   }

@@ -8,11 +8,13 @@
   "basis": {
     "observations": [
       "bilibili-BV1jD4y1z7Zu@2478",
-      "bilibili-BV1S3411H7VX@128"
+      "bilibili-BV1jD4y1z7Zu@2484",
+      "bilibili-BV15M411d7go@251.8",
+      "bilibili-BV15M411d7go@254.5"
     ],
     "scope": "partial",
-    "observed": "BV1jD4y1z7Zu 2478秒近景可辨竖排“文科”字和两条横向深线脚、浅砖墙与窄窗；128秒远处浅色楼可以辨字，近处红墙和平台的归属未确认。",
-    "inferred": "不把128秒前景廊架归给本楼；端墙铭牌面方位与分格仅作局部近似。"
+    "observed": "2478、2484 秒可见“文科”竖字、深色双线脚和窄开窗；251.8 秒口述第7幢文科学科楼，254.5 秒的数块学院实牌分列入口两侧，橙色门框、薄玻璃雨篷与金属挑臂能直接分辨。",
+    "inferred": "只建入口外观，不复制门牌、横幅或商家。具体门号在镜头中不可读，玻璃雨篷暂以地图已有入口03示意。"
   },
   "plinth": {
     "material": "stone-dark-grey",
@@ -24,7 +26,7 @@
         "ring": "outer",
         "min_length_m": 5
       },
-      "bay_m": 3.65,
+      "bay_m": 3.82,
       "margin_m": 0.75,
       "rhythm": "A",
       "floors": {
@@ -32,9 +34,14 @@
           "A": [
             {
               "c": "window-casement",
-              "w_m": 1.8,
-              "h_m": 2.0,
-              "sill_m": 0.72
+              "w_m": 1.82,
+              "h_m": 2.24,
+              "sill_m": 0.72,
+              "reveal_m": 0.23,
+              "mullions": [
+                2,
+                2
+              ]
             }
           ]
         }
@@ -44,7 +51,12 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "parapet_cap": {
+      "height_m": 0.12,
+      "lip_m": 0.07,
+      "material": "granite-grey"
+    }
   },
   "bands": [
     {
@@ -92,6 +104,161 @@
           3.8,
           19.5
         ]
+      }
+    ],
+    "panels": [
+      {
+        "near_m": [
+          12.0,
+          -27.2
+        ],
+        "span": [
+          0.5149999999999999,
+          0.611
+        ],
+        "z_m": [
+          0.25,
+          4.2
+        ],
+        "grid": [
+          1,
+          3
+        ],
+        "ribs_m": [
+          0.11,
+          0.13
+        ],
+        "frame": "alu-grey",
+        "back": "glass-blue",
+        "projection_m": 0.27
+      }
+    ],
+    "entry_hoods": [
+      {
+        "near_m": [
+          12.0,
+          -27.2
+        ],
+        "along": 0.563,
+        "w_m": 6.2,
+        "depth_m": 2.55,
+        "soffit_m": 3.65
+      }
+    ],
+    "wall_reliefs": [
+      {
+        "near_m": [
+          12.0,
+          -27.2
+        ],
+        "span": [
+          0.49899999999999994,
+          0.5149999999999999
+        ],
+        "z_m": [
+          0.15,
+          5.15
+        ],
+        "depth_m": [
+          0.11,
+          0.39
+        ],
+        "material": "facade-oxide-orange"
+      },
+      {
+        "near_m": [
+          12.0,
+          -27.2
+        ],
+        "span": [
+          0.611,
+          0.627
+        ],
+        "z_m": [
+          0.15,
+          5.15
+        ],
+        "depth_m": [
+          0.11,
+          0.39
+        ],
+        "material": "facade-oxide-orange"
+      },
+      {
+        "near_m": [
+          32.4,
+          37
+        ],
+        "span": [
+          0.015,
+          0.99
+        ],
+        "z_m": [
+          11.25,
+          11.49
+        ],
+        "depth_m": [
+          0.11,
+          0.23
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          32.4,
+          37
+        ],
+        "span": [
+          0.015,
+          0.99
+        ],
+        "z_m": [
+          11.85,
+          12.09
+        ],
+        "depth_m": [
+          0.11,
+          0.23
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          32.4,
+          37
+        ],
+        "span": [
+          0.015,
+          0.99
+        ],
+        "z_m": [
+          17.8,
+          18.04
+        ],
+        "depth_m": [
+          0.11,
+          0.23
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          32.4,
+          37
+        ],
+        "span": [
+          0.015,
+          0.99
+        ],
+        "z_m": [
+          18.4,
+          18.639999999999997
+        ],
+        "depth_m": [
+          0.11,
+          0.23
+        ],
+        "material": "stone-dark-grey"
       }
     ]
   }

@@ -1,0 +1,10 @@
+{
+  "north": {
+    "place": "仙林/北门",
+    "references": ["bilibili-BV1jD4y1z7Zu@2330", "bilibili-BV1jD4y1z7Zu@2340", "bilibili-BV1jD4y1z7Zu@2352"],
+    "basis": "Two mirrored pavilions with the taller pale return on the outside, teal fascia and open transverse slats on the road side. The shorter end faces the central avenue. Trees, street furniture and temporary shade tents do not establish the permanent roof.",
+    "limits": "The access point is 16.5 m from the modelled road centreline. The pair brackets the perpendicular projection on 鼎峰路; dimensions, station and spacing are estimates. No separate surveyed gate-body corners support a footprint IoU."
+  },
+  "east": {"place": "仙林/东门", "scope": "inferred-body-only", "photo_status": "待补照片", "checked": ["BV1MpNBzSERZ", "BV15M411d7go", "BV1E24y1j7b7"], "note": "没有可归属的现行东门立面。两根中性素柱只示意通行开口；方向取附近路段，尺寸不作实测。"},
+  "west": {"place": "仙林/西门", "scope": "inferred-body-only", "photo_status": "待补照片", "checked": ["BV13eh86nENv"], "note": "该片仅记录旧街与老西门环境，不是现行校门照片。只生成两根中性素柱，与既有设施楼保持分离。"}
+}

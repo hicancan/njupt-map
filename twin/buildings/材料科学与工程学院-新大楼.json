@@ -13,8 +13,8 @@
       "bilibili-BV1934y1g7zT@150"
     ],
     "scope": "exterior",
-    "observed": "基建处竣工交付：地上四层、地下一层。2023年航拍与竣工俯视图一致：四面围合内院，两相邻翼设置成排银色通风设备，另两翼保留大片浅色屋面；面向入口的两个转折立面采用不同标高的赤陶色框架。",
-    "inferred": "屋面设备只表达可见干管、支管与竖向排气筒的关系，不是设备点位普查；格距、层高、局部退进采用模型估计。地下不建虚拟实体。"
+    "observed": "基建处竣工交付：地上四层、地下一层。2023年航拍与竣工俯视图一致：四面围合内院，两相邻翼设置成排银色通风设备，另两翼保留大片浅色屋面；面向入口的两个转折立面采用不同标高的赤陶色框架。 144、150 秒内院近檐为细密竖格，下部尚可区分独立开窗。",
+    "inferred": "屋面设备只表达可见干管、支管与竖向排气筒的关系，不是设备点位普查；格距、层高、局部退进采用模型估计。地下不建虚拟实体。 内院顶部格栅的节距、背侧延续与压顶厚度为比例估计。"
   },
   "plinth": {
     "material": "stone-dark-grey",
@@ -67,7 +67,12 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "parapet_cap": {
+      "height_m": 0.12,
+      "lip_m": 0.07,
+      "material": "granite-grey"
+    }
   },
   "bands": [
     {
@@ -227,6 +232,110 @@
           0.25
         ],
         "frame": "roof-terracotta"
+      },
+      {
+        "near_m": [
+          12.16,
+          -15.54
+        ],
+        "span": [
+          0.025,
+          0.975
+        ],
+        "z_m": [
+          18.8,
+          21.55
+        ],
+        "grid": [
+          1,
+          37
+        ],
+        "ribs_m": [
+          0.19,
+          0.23
+        ],
+        "frame": "concrete-light",
+        "back": "glass-dark",
+        "ring": "inner",
+        "projection_m": 0.36
+      },
+      {
+        "near_m": [
+          -11.49,
+          -9.73
+        ],
+        "span": [
+          0.025,
+          0.975
+        ],
+        "z_m": [
+          18.8,
+          21.55
+        ],
+        "grid": [
+          1,
+          31
+        ],
+        "ribs_m": [
+          0.19,
+          0.23
+        ],
+        "frame": "concrete-light",
+        "back": "glass-dark",
+        "ring": "inner",
+        "projection_m": 0.36
+      },
+      {
+        "near_m": [
+          -5.08,
+          13.93
+        ],
+        "span": [
+          0.025,
+          0.975
+        ],
+        "z_m": [
+          18.8,
+          21.55
+        ],
+        "grid": [
+          1,
+          37
+        ],
+        "ribs_m": [
+          0.19,
+          0.23
+        ],
+        "frame": "concrete-light",
+        "back": "glass-dark",
+        "ring": "inner",
+        "projection_m": 0.36
+      },
+      {
+        "near_m": [
+          18.57,
+          8.13
+        ],
+        "span": [
+          0.025,
+          0.975
+        ],
+        "z_m": [
+          18.8,
+          21.55
+        ],
+        "grid": [
+          1,
+          31
+        ],
+        "ribs_m": [
+          0.19,
+          0.23
+        ],
+        "frame": "concrete-light",
+        "back": "glass-dark",
+        "ring": "inner",
+        "projection_m": 0.36
       }
     ],
     "service_banks": [

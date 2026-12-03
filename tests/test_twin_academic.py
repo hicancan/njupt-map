@@ -5,13 +5,14 @@ from pathlib import Path
 import unittest
 
 import numpy as np
-from shapely.geometry import Polygon, box, shape
+from shapely import affinity
+from shapely.geometry import Point, Polygon, box, shape
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.academic import duct_bank, facade_panel, mapped_shells
+from src.twin.academic import duct_bank, facade_panel, glass_hood, mapped_shells, wall_relief
 from src.twin.building import Built
-from src.twin.compare import _project
+from src.twin.compare import _project, reference_masks
 from src.twin.gateways import layout, pavilion
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,21 +80,96 @@ class AcademicGeometry(unittest.TestCase):
         self.assertAlmostEqual(rms(all_err),observation['mapped_all_six_rms_px'],delta=.014)
         self.assertEqual(camera['residual_px'],observation['frozen_oblique_eight_outer_controls_rms_px'])
 
-    def test_gateway_keeps_unobserved_gates_as_points(self):
-        items=read('twin/landscape/gates.json');layers=load_layers(ROOT);o=origin_of(layers)
-        placements=layout(layers,lambda g:_local(g,o),items)
-        self.assertEqual(len(placements),1);p=placements[0]
-        f=next(f for f in layers['places'] if f['properties']['id']=='仙林/北门')
-        np.testing.assert_allclose([p.x,p.y],_local(shape(f['geometry']),o).coords[0])
-        self.assertEqual({e['place'] for e in items if e.get('model') is None},{'仙林/东门','仙林/西门'})
-        geom=pavilion(p.params)
-        vocab=read('twin/vocabulary/components.json')[p.component]['materials']
-        self.assertEqual(set(geom),set(vocab))
-        for part in geom.values():
-            verts=part.arrays()[0]
-            self.assertTrue(np.isfinite(verts).all())
-            self.assertTrue((verts[:,0]<0).any() and (verts[:,0]>0).any())
-        with self.assertRaises(ValueError):layout(layers,lambda g:g,items+items[:1])
+    def test_gateways_bracket_existing_approaches_not_the_offset_place(self):
+        items = read('twin/landscape/gates.json')
+        layers = load_layers(ROOT); origin = origin_of(layers)
+        local = lambda g: _local(g, origin)
+        places = {f['properties']['id']:local(shape(f['geometry'])) for f in layers['places']}
+        ways = {f['properties']['id']:local(shape(f['geometry'])) for f in layers['ways']}
+        footprints = [local(shape(f['geometry'])) for f in layers['buildings']]
+        evidence = read('bindings/campus-exterior/gate-exteriors.json')
+        for item in items:
+            with self.subTest(item['place']):
+                placements = layout(layers, local, [item])
+                route = ways[item['approach_way']]; place = places[item['place']]
+                centre = route.interpolate(route.project(place))
+                if item['place'] == '仙林/北门':
+                    self.assertEqual(len(placements), 1)
+                    p = placements[0]
+                    np.testing.assert_allclose([p.x, p.y], centre.coords[0])
+                    geometry = pavilion(p.params)
+                    self.assertEqual(set(geometry), set(read('twin/vocabulary/components.json')[p.component]['materials']))
+                    spacing = p.params['pair_spacing_m']
+                    for part in geometry.values():
+                        verts = part.arrays()[0]
+                        self.assertTrue(np.isfinite(verts).all())
+                        self.assertTrue((verts[:,0]<0).any() and (verts[:,0]>0).any())
+                        self.assertGreater(np.abs(verts[:,0]).min(), spacing/2-p.params['width_m']*.53)
+                    shell = geometry['wall'].arrays()[0]
+                    high = shell[shell[:,2] > p.params['height_m'],0]
+                    self.assertGreater(np.abs(high).min(), spacing/2)
+                else:
+                    self.assertEqual(len(placements), 2)
+                    self.assertEqual([p.component for p in placements], ['pier', 'pier'])
+                    self.assertIn('待补照片', next(v['photo_status'] for v in evidence.values()
+                                                if v['place']==item['place']))
+                    centers = []
+                    for p in placements:
+                        w, d = p.params['w_m'], p.params['depth_m']
+                        post = affinity.translate(affinity.rotate(box(-w/2,0,w/2,d), p.yaw,
+                                                                  origin=(0,0),use_radians=True),p.x,p.y)
+                        self.assertGreater(post.distance(route), 4.)
+                        self.assertFalse(any(post.intersects(fp) for fp in footprints))
+                        centers.append(post.centroid.coords[0])
+                    np.testing.assert_allclose(np.mean(centers,axis=0),centre.coords[0],atol=1.e-7)
+                    self.assertAlmostEqual(math.dist(*centers),item['post_spacing_m'])
+        with self.assertRaisesRegex(ValueError, 'repeated'):
+            layout(layers, local, items + items[:1])
+
+    def test_group_camera_uses_mapped_corners_and_entirely_separate_check_buildings(self):
+        cam = read('bindings/cameras/campus/BV1jD4y1z7Zu-2358.json')
+        layers = load_layers(ROOT); origin = origin_of(layers)
+        features = {f['properties']['id']: f for f in layers['buildings']}
+        left = {p['building'] for p in cam['controls']}
+        right = {p['building'] for p in cam['holdouts']}
+        self.assertEqual((len(left),len(right),len(cam['controls']),len(cam['holdouts'])),(3,2,12,7))
+        self.assertFalse(left & right)
+        for name, metric in [('controls','residual_px'),('holdouts','holdout_rms_px')]:
+            pts = cam[name]
+            for p in pts:
+                f = features[p['building']]
+                xy = _local(shape(f['geometry']), origin).exterior.coords[p['vertex_index']]
+                z = f['properties']['height_m'] if p['height'] == 'top' else 0.
+                np.testing.assert_allclose([*xy,z],p['world_m'],atol=1.e-5,rtol=0)
+            pixels, depths = _project(cam,[p['world_m'] for p in pts])
+            self.assertTrue((depths>0).all())
+            err = np.linalg.norm(pixels-np.array([p['pixel_xy'] for p in pts]),axis=1)
+            np.testing.assert_allclose(err,[p['error_px'] for p in pts],atol=.002,rtol=0)
+            self.assertAlmostEqual(float(np.sqrt(np.mean(err**2))),cam[metric],delta=.002)
+        masks = read('bindings/campus-exterior/college-group-regions.json')['regions']
+        all_buildings = set()
+        for region in [cam['silhouette'],*masks.values()]:
+            all_buildings.update(region['buildings'])
+            visible, valid = reference_masks({**cam,'silhouette':region})
+            self.assertTrue((visible & valid).any() and (~visible & valid).any())
+        self.assertEqual(all_buildings,left | right)
+
+    def test_local_cladding_and_glazed_hood_stay_on_the_selected_wall(self):
+        footprint = box(0,0,10,8)
+        out = Built('sample')
+        spec = {'near_m':[0,-4],'span':[.35,.6],'z_m':[1.5,6.],
+                'depth_m':[.12,.35],'material':'stone-dark-grey'}
+        wall_relief(out,footprint,spec)
+        xyz = out.unique['stone-dark-grey'].arrays()[0]
+        np.testing.assert_allclose(xyz.min(axis=0),[3.5,-.35,1.5])
+        np.testing.assert_allclose(xyz.max(axis=0),[6.,-.12,6.])
+        hood = {'near_m':[0,-4],'along':.5,'w_m':4.,'depth_m':1.9,'soffit_m':3.5}
+        glass_hood(out,footprint,hood)
+        pts = out.unique['glass-blue'].arrays()[0]
+        self.assertEqual(round(pts[:,2].min(),2),3.50)
+        self.assertLess(pts[:,1].max(),0)
+        with self.assertRaises(ValueError):wall_relief(out,footprint,{**spec,'span':[-.1,.5]})
+        with self.assertRaises(ValueError):glass_hood(out,footprint,{**hood,'w_m':20.})
 
     def test_facade_and_service_rules_reject_invalid_positions(self):
         p=box(-10.,-9.,10.,9.);out=Built('test')
