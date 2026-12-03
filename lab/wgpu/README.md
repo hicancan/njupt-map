@@ -45,7 +45,23 @@ The loader validates mesh ranges/indices, handles shared palette references and 
 
 The fragment shader implements GGX/Schlick microfacet lighting, 12 physical-scale procedural material patterns, roughness/metallicity, and baked vertex AO. Sun direction uses Nanjing latitude and longitude and the actual date/time. Two camera-following shadow projections cover a near and far radius; the opaque pass writes compressed radiance plus octahedral normal/log-depth. The full-screen resolve adds depth-neighborhood ambient occlusion, analytic sky, aerial haze, bloom and contrast-based edge smoothing, then applies a filmic curve. Water varies with elapsed time. Room windows emit after dusk only when their room is in the supplied set. The mark-up/pixel art of real buildings still comes from compiler output; shading cannot reconstruct an unmodeled building.
 
-## Measured evidence
+## Round two: lighting and window reflections
+
+Shadows use two 2048², texel-stabilized, overlapping PCF cascades. The full-screen pass uses both the authored vertex AO and nearby depth/normal samples. A common single-scattering approximation supplies sunlight, sky reflections, the horizon and distance haze; an analytic neutral ground plane fills missing outer basemap geometry without inventing mountains. Glass and water use Fresnel and bounded screen-space ray marching with reflected sky as fallback. Small and large water waves break up reflections. A solar-elevation exposure and a fitted ACES display transform preserve wall and roof tone in the midday scenes. Off-screen objects do not appear in screen-space reflections, and the water remains stylized.
+
+To reproduce the four native 1920×1080 views (two at noon, 17:30 and 20:00 Beijing), run:
+
+```sh
+python benchmarks/round2/capture.py --render target/release/render --data ../../build/twin --out results/round2
+```
+
+The two cameras are scene compositions informed by BV1934y1g7zT at 282 s (southern approach, gate slab and round hall) and BV1bN41177FV at 189 s (teaching courtyards); they are not solved poses. B/C/D share the same serialized camera. At night the script lights 314 of 629 manifest room IDs, chosen deterministically by their hashed names. No observation images are distributed.
+
+The expanded scene is byte-identical at `twin@2cc537f` and `twin@0e60ee0` (SHA-256 and all sample receipts in [benchmarks/round2/windows.json](benchmarks/round2/windows.json)). On RTX 5060 Laptop Vulkan the two cameras draw 660,759 and 625,187 triangles respectively. Midday, no pixel has all channels at or above 250/255, and the teaching shot's tenth and ninetieth luma percentiles are 51 and 179. An all-dark control changes 21,648 pixels against the 20:00 capture, with the same camera, light direction and pack. The two daytime, dusk and night frames were visually checked side by side. Distant structures still use the authored coarse representation.
+
+On the same Windows machine, Chrome produced 30-second orbit runs on WebGPU and WebGL 2 without errors. At 960×540, mean frame intervals were 4.32 and 4.44 ms respectively, first eager frame 256 and 679 ms. Both used four draws, requested the eager range plus 20 detail chunks and correctly picked 教3. These are offscreen/native and headless-browser measurements, not promises about phone/interactive frame rates.
+
+## First-round reference measurements
 
 One fixed 960×540 orbit, 50° vertical FOV, aimed at (-40,-545,8), eye offset (160 sin θ,-160 cos θ,105), θ covering 2π in 30 s. Time 2026-06-21 10:00 Beijing. Scene pack SHA-256 `37479bd6703849fad535cb28fddca26e1ab6b77ec17e530fba4b9d6b9aefb8b2`: 20,167-byte manifest, 892,660-byte eager, 181,144-byte detail block, **82,190 rendered triangles** with detail. This is the compressed 教3 test scene, not a claim for the final campus.
 

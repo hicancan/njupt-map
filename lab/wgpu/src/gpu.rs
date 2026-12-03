@@ -5,6 +5,7 @@ use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Quat, Vec3};
 use wgpu::{self as w, util::DeviceExt};
 const RG: w::TextureFormat = w::TextureFormat::Rgba8Unorm;
+const SHADOW_SIZE: u32 = 2048;
 const DEP: w::TextureFormat = w::TextureFormat::Depth24Plus;
 const ATTRS: [w::VertexAttribute; 6] =
     w::vertex_attr_array![0=>Float32x3,1=>Float32x3,2=>Float32x2,3=>Float32,4=>Uint32,5=>Float32];
@@ -18,6 +19,8 @@ struct Frame {
     eye: [f32; 4],
     sun: [f32; 4],
     screen: [f32; 4],
+    view: [f32; 4],
+    cascade: [f32; 4],
 }
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -280,7 +283,8 @@ impl Renderer {
         let palette = uniform(&d, "materials", bytemuck::cast_slice(&mats));
         let frame = uniform(&d, "frame", bytemuck::bytes_of(&Frame::zeroed()));
         let lights = [0, 1].map(|_| uniform(&d, "cascade", &[0u8; 64]));
-        let shadows = [0, 1].map(|_| texture(&d, "shadow atlas tile", 1024, 1024, DEP, true));
+        let shadows =
+            [0, 1].map(|_| texture(&d, "shadow atlas tile", SHADOW_SIZE, SHADOW_SIZE, DEP, true));
         let comp = d.create_sampler(&w::SamplerDescriptor {
             label: Some("shadow PCF"),
             compare: Some(w::CompareFunction::LessEqual),
@@ -352,7 +356,10 @@ impl Renderer {
         let shade = draw_pipe(
             &d,
             "materials",
-            include_str!("surface.wgsl"),
+            concat!(
+                include_str!("atmosphere.wgsl"),
+                include_str!("surface.wgsl")
+            ),
             &sf,
             &[RG, RG],
             true,
@@ -370,7 +377,7 @@ impl Renderer {
         let post = draw_pipe(
             &d,
             "resolve",
-            include_str!("post.wgsl"),
+            concat!(include_str!("atmosphere.wgsl"), include_str!("post.wgsl")),
             &pl,
             &[format],
             false,
@@ -447,18 +454,29 @@ impl Renderer {
         } else {
             Vec3::Z
         };
-        let shadow = [(80., 130.), (650., 850.)].map(|(dist, r)| {
-            let center = eye + dir * dist;
-            let rot = Mat4::look_at_rh(Vec3::ZERO, -light, up);
-            let ctr = rot.transform_point3(center);
-            let texel = 2. * r / 1024.;
+        let aspect = cam.width as f32 / cam.height as f32;
+        let tan_y = (cam.fov_v_deg.to_radians() * 0.5).tan();
+        let split = (100.0 + eye.z.max(0.0) * 0.95).clamp(100.0, 520.0);
+        let overlap = (split * 0.12).max(15.0);
+        let far = (eye.z.max(0.0) * 2.4 + 800.0).clamp(850.0, 2200.0);
+        let rot = Mat4::look_at_rh(Vec3::ZERO, -light, up);
+        let shadow = [(0.5, split + overlap), (split - overlap, far)].map(|(a, b)| {
+            // Fit a stabilized square over the 8 receiver-frustum corners.
+            let middle = (a + b) * 0.5;
+            let r = ((b * tan_y).powi(2) * (1.0 + aspect * aspect) + (b - middle).powi(2)).sqrt();
+            // Square fit remains stable during rotation; soften edges while allowing off-screen casters.
+            let r = (r * 1.06).ceil();
+            let ctr = rot.transform_point3(eye + dir * middle);
+            let texel = 2.0 * r / SHADOW_SIZE as f32;
             let snapped = rot.inverse().transform_point3(Vec3::new(
                 (ctr.x / texel).round() * texel,
                 (ctr.y / texel).round() * texel,
                 ctr.z,
             ));
-            Mat4::orthographic_rh(-r, r, -r, r, 0.1, 4500.)
-                * Mat4::look_at_rh(snapped + light * 2000., snapped, up)
+            // Depth runs upstream enough to retain e.g. a building just outside the framing.
+            let light_offset = r + 200.0;
+            Mat4::orthographic_rh(-r, r, -r, r, 0.1, 2.0 * light_offset)
+                * Mat4::look_at_rh(snapped + light * light_offset, snapped, up)
         });
         self.queue.write_buffer(
             &self.frame,
@@ -470,6 +488,8 @@ impl Renderer {
                 far: shadow[1].to_cols_array(),
                 eye: eye.extend(1.).to_array(),
                 sun: sun.extend(0.).to_array(),
+                view: dir.extend(0.).to_array(),
+                cascade: [split, overlap, 1.0 / SHADOW_SIZE as f32, far],
                 screen: [
                     self.width as f32,
                     self.height as f32,

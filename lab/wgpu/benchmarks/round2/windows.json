@@ -1,0 +1,23 @@
+{
+  "sample_date_beijing": "2026-09-21",
+  "scene": {"twin_revision":"0e60ee0","byte_identical_pack_at":"2cc537f","pack_sha256":"e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595","pack_bytes":2802268,"eager_bytes":1220700,"manifest_bytes":24518,"detail_chunks":20,"room_ids":629},
+  "native": {
+    "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU", "width":1920, "height":1080,
+    "luma_stat":"sRGB byte-domain percentiles 1,10,50,90,99, integer (54R+183G+19B)/256; clip counts for R,G,B all >=250",
+    "shots":[
+      {"id":"A","file":"A-南门广场与圆楼.png","time":"12:00","room_ids_on":0,"triangles":660759,"first_eager_ms":342.841,"scene_bytes_read":2824738,"bytes":2246164,"sha256":"087025d3227e1f1bae801c223cefd3e496c4ae718a49d0e952c54ff6558a971b","luma_quantiles":[38,54,126,184,191],"clipped_pixels":0},
+      {"id":"B","file":"B-教学组团俯瞰.png","time":"12:00","room_ids_on":0,"triangles":625187,"first_eager_ms":212.917,"scene_bytes_read":2812610,"bytes":2425887,"sha256":"40e11a374748493fb7750bf6066f74908be896b192ad3cf851027949fc73a509","luma_quantiles":[36,51,125,179,191],"clipped_pixels":0},
+      {"id":"C","file":"C-教学组团-1730.png","time":"17:30","room_ids_on":0,"triangles":625187,"first_eager_ms":239.352,"scene_bytes_read":2812610,"bytes":2265812,"sha256":"092559d0e635f921e226f3b80b9fe905eb3c337f25b823a2d7c06a6b9ac3c893","luma_quantiles":[35,52,99,180,209],"clipped_pixels":0},
+      {"id":"D","file":"D-教学组团-2000.png","time":"20:00","room_ids_on":314,"triangles":625187,"first_eager_ms":226.720,"scene_bytes_read":2812610,"bytes":1924720,"sha256":"79a8bcc24f564d7115aafadafaffd00415bee9bc8e7ca39cb8b5d5529ebf04a8","luma_quantiles":[3,7,26,52,60],"clipped_pixels":0}
+    ],
+    "night_control":{"description":"D with every room off, all other inputs held fixed","changed_pixels":21648,"pixels_differing_by_at_least_32_srgb_in_one_channel":21648,"total_pixels":2073600}
+  },
+  "chrome":{
+    "width":960,"height":540,"mode":"one isolated headless Chrome on Windows; RAF intervals, one 30-second orbit for each backend, sequential, uncapped vsync",
+    "tests":[
+      {"backend":"BrowserWebGpu (vendor hidden)","first_eager_ms":256.4,"mean_ms":4.3233,"p95_ms":4.30,"frames":6939,"seconds":30.0039},
+      {"backend":"WebGL2: ANGLE / NVIDIA GeForce RTX 5060 Laptop GPU / D3D11","first_eager_ms":679.4,"mean_ms":4.4375,"p95_ms":4.30,"frames":6760,"seconds":30.0018}
+    ],
+    "both":{"draws_per_frame":4,"pick_sample":"仙林/教3","ranges":21,"eager_scene_bytes":1245218,"total_scene_bytes":2826786,"first_frame_resource_body_bytes_including_js_and_wasm":5885052,"errors":[]}
+  }
+}
