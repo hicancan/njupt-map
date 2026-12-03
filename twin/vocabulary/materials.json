@@ -15,5 +15,6 @@
   "tile-warm-grey": { "base_color": "#CFCAC1", "roughness": 0.55, "metallic": 0,   "pattern": { "kind": "tile", "size_m": [0.24, 0.06], "joint_m": 0.006, "joint_color": "#A8A296", "variation": 0.05 }, "emission": null },
   "water":          { "base_color": "#3E5A5E", "roughness": 0.03, "metallic": 0,   "pattern": { "kind": "water" }, "emission": null },
   "foliage":        { "base_color": "#4C6B34", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "foliage", "variation": 0.2 }, "emission": null },
-  "bark":           { "base_color": "#5A4A3C", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "bark" }, "emission": null }
+  "bark":           { "base_color": "#5A4A3C", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "bark" }, "emission": null },
+  "shore-masonry":  { "base_color": "#929491", "roughness": 0.94, "metallic": 0, "pattern": { "kind": "brick", "size_m": [0.62, 0.18], "joint_m": 0.012, "joint_color": "#746F66", "variation": 0.09 }, "emission": null }
 }

@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import defaultdict
 from shapely import STRtree, union_all
 from shapely.geometry import LineString, Polygon, box as rect, shape
-from shapely.ops import transform
+from shapely.geometry.polygon import orient
 
 from .landmarks import surface_details
 from .mesh import Part, flat
@@ -16,6 +16,7 @@ STEP_M = .02          # each later layer lies this much higher, so nothing fight
 def surfaces(layers: dict, local, rules: dict, area: Polygon):
     """[(material, Polygon, z)] in drawing order, clipped to area."""
     out = []
+    depressed = set(rules.get('lake_relief', {}))
     for z_index, name in enumerate(rules['order']):
         z = z_index * STEP_M
         if name == 'ways':
@@ -33,6 +34,8 @@ def surfaces(layers: dict, local, rules: dict, area: Polygon):
             continue
         material = rules['layers'][name]
         for f in layers[name]:
+            if name == 'waters' and f['properties']['id'] in depressed:
+                continue
             g = local(shape(f['geometry']))
             if g.intersects(area):
                 out += [(material, piece, z) for piece in polygons(g.intersection(area))]
@@ -48,7 +51,36 @@ def polygons(g):
     return [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon' and p.area > .5]
 
 
-def tiles(pieces, bounds):
+def lake_relief(layers, local, rules):
+    specs = rules.get('lake_relief', {})
+    return [(local(shape(f['geometry'])).simplify(.25, preserve_topology=True),
+             specs[f['properties']['id']])
+            for f in layers['waters'] if f['properties']['id'] in specs]
+
+
+def _shore_mesh(part, lake, cell, bottom, top):
+    # Face the lake. The bank uses one continuous outline and distance axis;
+    # cutting the line into tiles must not restart the masonry pattern.
+    for p in polygons(lake):
+        oriented = orient(p, 1)
+        for ring in (oriented.exterior, *oriented.interiors):
+            distance = 0.
+            coords = list(ring.coords)
+            for a, b in zip(coords, coords[1:]):
+                edge = LineString([a,b])
+                segment = edge.intersection(cell)
+                if segment.geom_type == 'LineString' and segment.length:
+                    aa, bb = segment.coords[0], segment.coords[-1]
+                    from_a, from_b = edge.project(segment.interpolate(0)), edge.project(segment.interpolate(segment.length))
+                    if from_b < from_a:
+                        aa, bb, from_a, from_b = bb, aa, from_b, from_a
+                    u0,u1 = distance+from_a,distance+from_b
+                    part.quad((*bb,bottom),(*aa,bottom),(*aa,top),(*bb,top),
+                              (u1,bottom),(u0,bottom),(u0,top),(u1,top))
+                distance += edge.length
+
+
+def tiles(pieces, bounds, relief=()):
     """{(i, j): {material: Part}}, each tile's pattern coordinates measured from its own corner."""
     minx, miny, maxx, maxy = bounds
     out = {}
@@ -59,6 +91,14 @@ def tiles(pieces, bounds):
         groups[material, z].append(polygon)
     patches = [(material, z, p) for (material, z), group in sorted(groups.items())
                for p in polygons(union_all(group).simplify(.25, preserve_topology=True))]
+    if relief:
+        basin = union_all([g for g,_ in relief])
+        # All strata use the same final cut, after simplification, so none of
+        # the underlying grass/roads can z-fight with or cover the lower water.
+        patches = [(material,z,piece) for material,z,p in patches
+                   for piece in polygons(p.difference(basin))]
+        patches += [(spec['water_material'], spec['bank_z_m']-spec['drop_m'], p)
+                    for g,spec in relief for p in polygons(g)]
     tree = STRtree([p for _, _, p in patches])
     i0, j0 = int(minx // TILE_M), int(miny // TILE_M)
     i1, j1 = int(maxx // TILE_M), int(maxy // TILE_M)
@@ -69,4 +109,10 @@ def tiles(pieces, bounds):
                 material, z, polygon = patches[index]
                 for piece in polygons(polygon.intersection(cell)):
                     flat(out.setdefault((i, j), {}).setdefault(material, Part(material)), piece, z)
+            for lake,spec in relief:
+                if lake.boundary.intersects(cell):
+                    wall = out.setdefault((i, j), {}).setdefault(spec['wall_material'], Part(spec['wall_material']))
+                    _shore_mesh(wall, lake, cell, spec['bank_z_m']-spec['drop_m'], spec['bank_z_m'])
+                    if not len(wall):
+                        out[i,j].pop(spec['wall_material'])
     return out
