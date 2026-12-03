@@ -1,0 +1,133 @@
+{
+  "baseline_revision": "a978548",
+  "shared_component_revision": "ee59f4d",
+  "native_pixels": [
+    1920,
+    1080
+  ],
+  "scope": "Fixed source masks and poses; equal occlusion rules and per-building detailed pack sections in both runs. Scores from different objects are not pooled. The electronics, automation and circuits buildings contributed controls in the 2358 s pose; the geography and engineering buildings did not.",
+  "baseline": {
+    "materials_144": {
+      "iou": 0.9479812946255092,
+      "intersection_px": 717218,
+      "union_px": 756574,
+      "evaluated_px": 1213896,
+      "render_edge_px": 2926,
+      "reference_edge_px": 2829,
+      "boundary_mean_px": 13.551974981066257,
+      "boundary_p95_px": 31.827660925679098
+    },
+    "electronics_2358": {
+      "iou": 0.9257378900566707,
+      "intersection_px": 90988,
+      "union_px": 98287,
+      "evaluated_px": 178228,
+      "render_edge_px": 964,
+      "reference_edge_px": 1003,
+      "boundary_mean_px": 7.058066697450368,
+      "boundary_p95_px": 16
+    },
+    "automation_2358": {
+      "iou": 0.9145684798324775,
+      "intersection_px": 36687,
+      "union_px": 40114,
+      "evaluated_px": 67340,
+      "render_edge_px": 573,
+      "reference_edge_px": 603,
+      "boundary_mean_px": 5.40444383822794,
+      "boundary_p95_px": 15.05815877138507
+    },
+    "circuits_2358": {
+      "iou": 0.9084691594758709,
+      "intersection_px": 28426,
+      "union_px": 31290,
+      "evaluated_px": 52118,
+      "render_edge_px": 568,
+      "reference_edge_px": 581,
+      "boundary_mean_px": 4.648928376252069,
+      "boundary_p95_px": 12
+    },
+    "geography_2358": {
+      "iou": 0.7935574475555165,
+      "intersection_px": 18082,
+      "union_px": 22786,
+      "evaluated_px": 29837,
+      "render_edge_px": 375,
+      "reference_edge_px": 401,
+      "boundary_mean_px": 11.752317393076122,
+      "boundary_p95_px": 23.769728648009426
+    },
+    "engineering_2358": {
+      "iou": 0.7395687331536388,
+      "intersection_px": 13719,
+      "union_px": 18550,
+      "evaluated_px": 25012,
+      "render_edge_px": 308,
+      "reference_edge_px": 402,
+      "boundary_mean_px": 16.786854424927053,
+      "boundary_p95_px": 27.05800629397936
+    }
+  },
+  "refined": {
+    "materials_144": {
+      "iou": 0.9492554594791786,
+      "intersection_px": 718182,
+      "union_px": 756574,
+      "evaluated_px": 1213896,
+      "render_edge_px": 2923,
+      "reference_edge_px": 2829,
+      "boundary_mean_px": 13.229157949497843,
+      "boundary_p95_px": 31.32091952673165
+    },
+    "electronics_2358": {
+      "iou": 0.9257684129132032,
+      "intersection_px": 90991,
+      "union_px": 98287,
+      "evaluated_px": 178228,
+      "render_edge_px": 964,
+      "reference_edge_px": 1003,
+      "boundary_mean_px": 7.0550289483229705,
+      "boundary_p95_px": 16
+    },
+    "automation_2358": {
+      "iou": 0.9197933997169179,
+      "intersection_px": 37041,
+      "union_px": 40271,
+      "evaluated_px": 67340,
+      "render_edge_px": 581,
+      "reference_edge_px": 603,
+      "boundary_mean_px": 5.0580744988737205,
+      "boundary_p95_px": 9.486832980505138
+    },
+    "circuits_2358": {
+      "iou": 0.9162664970583558,
+      "intersection_px": 28812,
+      "union_px": 31445,
+      "evaluated_px": 52118,
+      "render_edge_px": 576,
+      "reference_edge_px": 581,
+      "boundary_mean_px": 4.2290583149701195,
+      "boundary_p95_px": 9.273002161935349
+    },
+    "geography_2358": {
+      "iou": 0.8070660522273425,
+      "intersection_px": 18389,
+      "union_px": 22785,
+      "evaluated_px": 29837,
+      "render_edge_px": 380,
+      "reference_edge_px": 401,
+      "boundary_mean_px": 10.934192990382165,
+      "boundary_p95_px": 19.4164878389476
+    },
+    "engineering_2358": {
+      "iou": 0.7583827493261456,
+      "intersection_px": 14068,
+      "union_px": 18550,
+      "evaluated_px": 25012,
+      "render_edge_px": 314,
+      "reference_edge_px": 402,
+      "boundary_mean_px": 15.76732039654107,
+      "boundary_p95_px": 25.380888146467914
+    }
+  }
+}

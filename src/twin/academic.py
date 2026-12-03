@@ -198,9 +198,45 @@ def duct_bank(out, polygon, elevation, spec):
             _world_box(foot,tuple(loc(s,v)),axis,-.27,.27,-.34,.34,z,z+1.15)
 
 
+def wall_relief(out, polygon, spec):
+    """Local, closed pieces of masonry; unlike a bay panel, no glass is implied."""
+    a, axis, length = _edge(polygon, spec['near_m'], spec.get('ring', 'outer'))
+    lo, hi = spec['span']
+    if not 0 <= lo < hi <= 1:
+        raise ValueError('wall relief must lie on its mapped edge')
+    back, front = spec['depth_m']
+    toe, top = spec['z_m']
+    _world_box(out.part(spec['material']), a, axis, lo*length, hi*length,
+               back, front, toe, top)
+
+
+def glass_hood(out, polygon, spec):
+    """A thin canopy on projecting metal brackets; the approach is left clear."""
+    a, axis, length = _edge(polygon, spec['near_m'], 'outer')
+    along = spec['along'] * length
+    w, d, z = spec['w_m'], spec['depth_m'], spec['soffit_m']
+    if min(w, d, z) <= 0 or not w/2 <= along <= length-w/2:
+        raise ValueError('entry hood does not fit its mapped wall')
+    def solid(mat, lo, hi, rear, front, toe, top):
+        _world_box(out.part(mat), a, axis, along+lo, along+hi, rear, front, toe, top)
+    solid('glass-blue', -w/2, w/2, .04, d, z, z+.075)
+    solid('alu-grey', -w/2, w/2, d-.055, d+.01, z-.025, z+.095)
+    for x in (-w*.43, 0., w*.43):
+        solid('alu-grey', x-.055, x+.055, .04, d, z-.11, z)
+        def point(depth, h):
+            u = along+x
+            return (a[0]+axis[0]*u+axis[1]*depth,
+                    a[1]+axis[1]*u-axis[0]*depth, h)
+        _tube(out.part('alu-grey'), point(.05, z+d*.34), point(d*.84, z+.1), .035, 6)
+
+
 def detail(out, polygon, elevation, config):
     for spec in config.get('panels',[]):
         facade_panel(out,polygon,spec)
+    for spec in config.get('wall_reliefs', []):
+        wall_relief(out, polygon, spec)
+    for spec in config.get('entry_hoods', []):
+        glass_hood(out, polygon, spec)
     for spec in config.get('titles',[]):
         facade_title(out,polygon,spec)
     for spec in config.get('service_banks',[]):

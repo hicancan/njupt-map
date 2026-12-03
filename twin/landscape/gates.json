@@ -1,7 +1,25 @@
 [
-  {"place":"仙林/北门","model":"campus-entrance-pavilions","yaw_deg":15,
-   "params":{"width_m":7.6,"depth_m":6.0,"height_m":4.7,"pair_spacing_m":22.5},
-   "basis":{"scope":"partial","source":"bilibili-BV1jD4y1z7Zu@2330","observed":"两侧浅灰矮体量、端部凸起、青绿色开敞格栅，前侧有深色窗带。","inferred":"尺度、两亭间距与方位为现有地图点附近的外观估计；非测绘数据，不描述通行管理。"}},
-  {"place":"仙林/东门","model":null,"basis":{"scope":"point-only","observed":"校门名称和点位来自地图；向东门方向拍摄不能确认门面。","checked":["BV1MpNBzSERZ","BV15M411d7go","BV1E24y1j7b7"]}},
-  {"place":"仙林/西门","model":null,"basis":{"scope":"point-only","observed":"BV13eh86nENv 记录老西门一带历史街景，不能用来复原现行西门立面。","checked":["BV13eh86nENv"]}}
+  {
+    "place": "仙林/北门",
+    "model": "campus-entrance-pavilions",
+    "approach_way": "仙林/way/0896",
+    "params": {"width_m": 7.6, "depth_m": 6.0, "height_m": 5.4, "pair_spacing_m": 22.5},
+    "basis": {"scope": "partial", "source": "bilibili-BV1jD4y1z7Zu@2352", "observed": "两侧亭体外高内低；浅墙压顶围住深色屋面，青绿框带包住朝路一侧的窄窗和数道开敞顶格。", "inferred": "体量对称置于鼎峰路横向，宽高、进深与间距按可见比例估计，非放样测量。"}
+  },
+  {
+    "place": "仙林/东门",
+    "model": "pier",
+    "approach_way": "仙林/way/0940",
+    "post_spacing_m": 13.0,
+    "params": {"w_m": 1.15, "depth_m": 0.85, "h_m": 2.6},
+    "basis": {"scope": "inferred", "status": "待补照片", "note": "只有地点与路网，面貌未知；仅以一对素柱推定门体，不设门楼、题字、门房或栏杆。"}
+  },
+  {
+    "place": "仙林/西门",
+    "model": "pier",
+    "approach_way": "仙林/way/0789",
+    "post_spacing_m": 13.0,
+    "params": {"w_m": 1.15, "depth_m": 0.85, "h_m": 2.6},
+    "basis": {"scope": "inferred", "status": "待补照片", "note": "历史老西门街景不是现行西门。仅以一对素柱推定门体，不设门楼、题字、门房或栏杆。"}
+  }
 ]

@@ -7,15 +7,16 @@
   "wall": "tile-warm-grey",
   "basis": {
     "observations": [
-      "bilibili-BV1jD4y1z7Zu@2358"
+      "bilibili-BV1jD4y1z7Zu@2358",
+      "bilibili-BV1jD4y1z7Zu@2382"
     ],
-    "scope": "group-inferred",
-    "observed": "轮廓、转角与层数来自地图；航拍仅定位学院组团，不支持逐楼确认开窗、门牌或表面颜色。",
-    "inferred": "未取得完整竣工图；窗带、檐口及室外构件按组团尺度估算，不代表逐开间测量。"
+    "scope": "partial",
+    "observed": "地生楼后方短楼的退进端和独立长翼在 2358 秒与地图匹配。2382 秒可见西端浅色凸屋、深色平屋面与长墙上下不同窗格，不是左侧两栋带成排集热板的长楼。",
+    "inferred": "房屋用途沿地图，凸屋作设备外罩；高度、分格与开间估计。远侧折角有遮挡，外包络校核保留误差。"
   },
   "plinth": {
     "material": "stone-dark-grey",
-    "height_m": 0.78
+    "height_m": 5.8
   },
   "facades": [
     {
@@ -23,7 +24,7 @@
         "ring": "outer",
         "min_length_m": 5
       },
-      "bay_m": 3.65,
+      "bay_m": 3.82,
       "margin_m": 0.75,
       "rhythm": "A",
       "floors": {
@@ -31,9 +32,14 @@
           "A": [
             {
               "c": "window-casement",
-              "w_m": 1.8,
-              "h_m": 2.0,
-              "sill_m": 0.72
+              "w_m": 2.04,
+              "h_m": 2.1,
+              "sill_m": 0.72,
+              "reveal_m": 0.2,
+              "mullions": [
+                2,
+                2
+              ]
             }
           ]
         }
@@ -43,7 +49,25 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "parapet_cap": {
+      "height_m": 0.12,
+      "lip_m": 0.07,
+      "material": "granite-grey"
+    },
+    "equipment": [
+      {
+        "c": "roof-headhouse",
+        "offset_m": [
+          -14.26,
+          -4.6
+        ],
+        "yaw_deg": 30,
+        "w_m": 12.0,
+        "d_m": 5.2,
+        "h_m": 3.15
+      }
+    ]
   },
   "bands": [
     {
@@ -60,5 +84,34 @@
       "depth_m": 0.15,
       "material": "paint-grey"
     }
-  ]
+  ],
+  "academic_detail": {
+    "panels": [
+      {
+        "near_m": [
+          5.6,
+          -7.5
+        ],
+        "span": [
+          0.22,
+          0.62
+        ],
+        "z_m": [
+          0.9,
+          7.6
+        ],
+        "grid": [
+          2,
+          8
+        ],
+        "ribs_m": [
+          0.46,
+          0.45
+        ],
+        "frame": "stone-dark-grey",
+        "back": "glass-dark",
+        "projection_m": 0.37
+      }
+    ]
+  }
 }

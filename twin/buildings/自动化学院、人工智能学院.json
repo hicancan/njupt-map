@@ -7,15 +7,17 @@
   "wall": "tile-warm-grey",
   "basis": {
     "observations": [
-      "bilibili-BV1jD4y1z7Zu@2358"
+      "bilibili-BV1jD4y1z7Zu@2358",
+      "bilibili-BV1jD4y1z7Zu@2382",
+      "bilibili-BV15M411d7go@240.4"
     ],
-    "scope": "group-inferred",
-    "observed": "轮廓、转角与层数来自地图；航拍仅定位学院组团，不支持逐楼确认开窗、门牌或表面颜色。",
-    "inferred": "未取得完整竣工图；窗带、檐口及室外构件按组团尺度估算，不代表逐开间测量。"
+    "scope": "partial",
+    "observed": "组团斜视中，电光折翼之后的第一排长楼与地图独立轮廓及端墙对应；西南端有暖红立面嵌片、低凸屋，外墙宽窄窗间隔，下部色深；近景可分辨两排深色斜板。",
+    "inferred": "配准核对位置和组团相对关系。板组数、倾角、边框尺寸与浅砖色按可见比例估计，不是机电设备、门牌或窗位普查。"
   },
   "plinth": {
     "material": "stone-dark-grey",
-    "height_m": 0.78
+    "height_m": 6.85
   },
   "facades": [
     {
@@ -23,7 +25,7 @@
         "ring": "outer",
         "min_length_m": 5
       },
-      "bay_m": 3.65,
+      "bay_m": 3.85,
       "margin_m": 0.75,
       "rhythm": "A",
       "floors": {
@@ -31,9 +33,14 @@
           "A": [
             {
               "c": "window-casement",
-              "w_m": 1.8,
-              "h_m": 2.0,
-              "sill_m": 0.72
+              "w_m": 2.15,
+              "h_m": 2.1,
+              "sill_m": 0.72,
+              "reveal_m": 0.25,
+              "mullions": [
+                2,
+                2
+              ]
             }
           ]
         }
@@ -43,7 +50,103 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "parapet_cap": {
+      "height_m": 0.12,
+      "lip_m": 0.07,
+      "material": "granite-grey"
+    },
+    "equipment": [
+      {
+        "c": "roof-headhouse",
+        "offset_m": [
+          -17.82,
+          -6.13
+        ],
+        "yaw_deg": 30,
+        "w_m": 9.3,
+        "d_m": 4.6,
+        "h_m": 3.0
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          -4.66,
+          -5.92
+        ],
+        "yaw_deg": 210,
+        "w_m": 9.2,
+        "d_m": 2.8,
+        "foot_m": 0.32,
+        "rise_m": 0.86,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          -7.31,
+          -1.33
+        ],
+        "yaw_deg": 210,
+        "w_m": 9.2,
+        "d_m": 2.8,
+        "foot_m": 0.32,
+        "rise_m": 0.86,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          5.73,
+          0.08
+        ],
+        "yaw_deg": 210,
+        "w_m": 9.2,
+        "d_m": 2.8,
+        "foot_m": 0.32,
+        "rise_m": 0.86,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          3.08,
+          4.67
+        ],
+        "yaw_deg": 210,
+        "w_m": 9.2,
+        "d_m": 2.8,
+        "foot_m": 0.32,
+        "rise_m": 0.86,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          16.12,
+          6.08
+        ],
+        "yaw_deg": 210,
+        "w_m": 9.2,
+        "d_m": 2.8,
+        "foot_m": 0.32,
+        "rise_m": 0.86,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          13.47,
+          10.67
+        ],
+        "yaw_deg": 210,
+        "w_m": 9.2,
+        "d_m": 2.8,
+        "foot_m": 0.32,
+        "rise_m": 0.86,
+        "modules": 7
+      }
+    ]
   },
   "bands": [
     {
@@ -60,5 +163,50 @@
       "depth_m": 0.15,
       "material": "paint-grey"
     }
-  ]
+  ],
+  "academic_detail": {
+    "panels": [
+      {
+        "near_m": [
+          -31.7,
+          -18.7
+        ],
+        "span": [
+          0.13,
+          0.84
+        ],
+        "z_m": [
+          4.0,
+          17.5
+        ],
+        "grid": [
+          1,
+          1
+        ],
+        "ribs_m": [
+          0.65,
+          0.72
+        ],
+        "frame": "roof-terracotta",
+        "back": "roof-terracotta",
+        "projection_m": 0.34
+      }
+    ],
+    "blank_bays": [
+      {
+        "near_m": [
+          -31.7,
+          -18.7
+        ],
+        "span": [
+          0.13,
+          0.84
+        ],
+        "z_m": [
+          4.0,
+          17.5
+        ]
+      }
+    ]
+  }
 }

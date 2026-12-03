@@ -7,16 +7,17 @@
   "wall": "tile-warm-grey",
   "basis": {
     "observations": [
-      "bilibili-BV15M411d7go@244",
-      "bilibili-BV15M411d7go@246"
+      "bilibili-BV15M411d7go@244.9",
+      "bilibili-BV1jD4y1z7Zu@2358",
+      "bilibili-BV1jD4y1z7Zu@2382"
     ],
     "scope": "partial",
-    "observed": "244 秒标注“地理与生物信息学院”，246 秒字幕称第4幢地生学科楼。端部暖浅色外墙上留有窄窗带，下部为大面积灰色基座。",
-    "inferred": "暖黄上墙与两条窄带只还原外观关系；采用地图端部近似方位。照片中的其他楼与共享院落不移植为本栋构件。"
+    "observed": "244.9 秒实体字“地生学科楼”和题注都落在暖色端面。两段线脚、窄竖窗及半面高灰墙不贯穿全楼；2382 秒同一组团可辨面向西南的端墙、其上方凸屋和远侧一排重复窗。",
+    "inferred": "西南端定位由组团平面和两次相向取景比对；端框厚度、设备净高、灰墙分段与窗格仍为近似。"
   },
   "plinth": {
     "material": "stone-dark-grey",
-    "height_m": 4.0
+    "height_m": 0.76
   },
   "facades": [
     {
@@ -24,7 +25,7 @@
         "ring": "outer",
         "min_length_m": 5
       },
-      "bay_m": 3.65,
+      "bay_m": 3.9,
       "margin_m": 0.75,
       "rhythm": "A",
       "floors": {
@@ -32,9 +33,14 @@
           "A": [
             {
               "c": "window-casement",
-              "w_m": 1.8,
-              "h_m": 2.0,
-              "sill_m": 0.72
+              "w_m": 2.08,
+              "h_m": 2.14,
+              "sill_m": 0.72,
+              "reveal_m": 0.22,
+              "mullions": [
+                2,
+                2
+              ]
             }
           ]
         }
@@ -44,7 +50,25 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "equipment": [
+      {
+        "c": "roof-headhouse",
+        "offset_m": [
+          -13.46,
+          -4.88
+        ],
+        "yaw_deg": 30,
+        "w_m": 8.0,
+        "d_m": 7.3,
+        "h_m": 2.8
+      }
+    ],
+    "parapet_cap": {
+      "height_m": 0.12,
+      "lip_m": 0.07,
+      "material": "granite-grey"
+    }
   },
   "bands": [
     {
@@ -63,61 +87,188 @@
     }
   ],
   "academic_detail": {
-    "panels": [
-      {
-        "near_m": [
-          18,
-          10
-        ],
-        "span": [
-          0.34,
-          0.41
-        ],
-        "z_m": [
-          4.15,
-          18.2
-        ],
-        "grid": [
-          4,
-          1
-        ],
-        "ribs_m": [
-          0.11,
-          0.3
-        ],
-        "frame": "paint-grey",
-        "projection_m": 0.3,
-        "back": "glass-dark"
-      }
-    ],
     "blank_bays": [
       {
         "near_m": [
-          18,
-          10
+          -17.9,
+          -10.0
         ],
         "span": [
-          0.05,
-          0.337
+          0.015,
+          0.985
         ],
         "z_m": [
-          4.0,
-          19.8
+          0.1,
+          21.7
         ]
+      }
+    ],
+    "panels": [
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.386,
+          0.456
+        ],
+        "z_m": [
+          2.15,
+          19.0
+        ],
+        "grid": [
+          5,
+          1
+        ],
+        "ribs_m": [
+          0.12,
+          0.25
+        ],
+        "frame": "paint-grey",
+        "back": "glass-dark",
+        "projection_m": 0.32
       },
       {
         "near_m": [
-          18,
-          10
+          -17.9,
+          -10.0
         ],
         "span": [
-          0.413,
-          0.92
+          0.671,
+          0.8
         ],
         "z_m": [
-          4.0,
-          19.8
-        ]
+          9.8,
+          17.95
+        ],
+        "grid": [
+          2,
+          2
+        ],
+        "ribs_m": [
+          0.12,
+          0.28
+        ],
+        "frame": "paint-grey",
+        "back": "glass-dark",
+        "projection_m": 0.33
+      }
+    ],
+    "wall_reliefs": [
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.458,
+          0.985
+        ],
+        "z_m": [
+          0.18,
+          9.85
+        ],
+        "depth_m": [
+          0.14,
+          0.26
+        ],
+        "material": "stone-dark-grey"
+      },
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.38,
+          0.984
+        ],
+        "z_m": [
+          18.12,
+          20.5
+        ],
+        "depth_m": [
+          0.12,
+          0.53
+        ],
+        "material": "tile-warm-grey"
+      },
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.01,
+          0.385
+        ],
+        "z_m": [
+          5.65,
+          5.8500000000000005
+        ],
+        "depth_m": [
+          0.115,
+          0.285
+        ],
+        "material": "granite-grey"
+      },
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.01,
+          0.385
+        ],
+        "z_m": [
+          9.25,
+          9.45
+        ],
+        "depth_m": [
+          0.115,
+          0.285
+        ],
+        "material": "granite-grey"
+      },
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.01,
+          0.385
+        ],
+        "z_m": [
+          13.1,
+          13.299999999999999
+        ],
+        "depth_m": [
+          0.115,
+          0.285
+        ],
+        "material": "granite-grey"
+      },
+      {
+        "near_m": [
+          -17.9,
+          -10.0
+        ],
+        "span": [
+          0.01,
+          0.385
+        ],
+        "z_m": [
+          16.75,
+          16.95
+        ],
+        "depth_m": [
+          0.115,
+          0.285
+        ],
+        "material": "granite-grey"
       }
     ]
   },

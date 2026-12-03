@@ -8,12 +8,14 @@
   "basis": {
     "observations": [
       "bilibili-BV15M411d7go@232.4",
-      "bilibili-BV15M411d7go@236",
-      "bilibili-BV1jD4y1z7Zu@2358"
+      "bilibili-BV15M411d7go@257.6",
+      "bilibili-BV15M411d7go@262.1",
+      "bilibili-BV1jD4y1z7Zu@2358",
+      "bilibili-BV1jD4y1z7Zu@2382"
     ],
     "scope": "partial",
-    "observed": "导览称电光学科楼；此视向可辨暖浅墙、重复深窗及突出的红褐框。",
-    "inferred": "镜头在一组相邻楼间扫过，采用面向草坪的近似方位；不从该视角推断背立面分格或分别测定A、B楼。"
+    "observed": "257.6 秒口述电光楼主立面，262.1 秒同时有楼名和“主立面是南面”字幕。南面转折短翼上红框围深窗，入口上方窄雨篷，长翼东端为深色竖向玻璃端。成组航拍把折线轮廓与近端凸屋、长翼两排深色集热板相互定位。",
+    "inferred": "主体位置、开间、面板倾角及支架是图像比例估计；不把看似通透的下部暗带新建为可通行廊道。"
   },
   "plinth": {
     "material": "stone-dark-grey",
@@ -25,7 +27,7 @@
         "ring": "outer",
         "min_length_m": 5
       },
-      "bay_m": 3.65,
+      "bay_m": 3.9,
       "margin_m": 0.75,
       "rhythm": "A",
       "floors": {
@@ -33,9 +35,14 @@
           "A": [
             {
               "c": "window-casement",
-              "w_m": 1.8,
-              "h_m": 2.0,
-              "sill_m": 0.72
+              "w_m": 2.18,
+              "h_m": 2.22,
+              "sill_m": 0.72,
+              "reveal_m": 0.23,
+              "mullions": [
+                2,
+                2
+              ]
             }
           ]
         }
@@ -45,7 +52,98 @@
   "roof": {
     "kind": "flat",
     "parapet_m": 0.3,
-    "material": "roof-membrane"
+    "material": "roof-membrane",
+    "equipment": [
+      {
+        "c": "roof-headhouse",
+        "offset_m": [
+          -39.0,
+          -4.1
+        ],
+        "yaw_deg": 30,
+        "w_m": 8.0,
+        "d_m": 5.0,
+        "h_m": 3.0
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          -9.2,
+          1.0
+        ],
+        "yaw_deg": 180,
+        "w_m": 9.0,
+        "d_m": 2.55,
+        "foot_m": 0.32,
+        "rise_m": 0.95,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          -9.2,
+          6.1
+        ],
+        "yaw_deg": 180,
+        "w_m": 9.0,
+        "d_m": 2.55,
+        "foot_m": 0.32,
+        "rise_m": 0.95,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          3.3,
+          1.0
+        ],
+        "yaw_deg": 180,
+        "w_m": 9.0,
+        "d_m": 2.55,
+        "foot_m": 0.32,
+        "rise_m": 0.95,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          3.3,
+          6.1
+        ],
+        "yaw_deg": 180,
+        "w_m": 9.0,
+        "d_m": 2.55,
+        "foot_m": 0.32,
+        "rise_m": 0.95,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          15.8,
+          1.0
+        ],
+        "yaw_deg": 180,
+        "w_m": 9.0,
+        "d_m": 2.55,
+        "foot_m": 0.32,
+        "rise_m": 0.95,
+        "modules": 7
+      },
+      {
+        "c": "roof-solar-bank",
+        "offset_m": [
+          15.8,
+          6.1
+        ],
+        "yaw_deg": 180,
+        "w_m": 9.0,
+        "d_m": 2.55,
+        "foot_m": 0.32,
+        "rise_m": 0.95,
+        "modules": 7
+      }
+    ]
   },
   "bands": [
     {
@@ -68,33 +166,143 @@
     "panels": [
       {
         "near_m": [
-          15.5,
-          13.2
+          -36.6,
+          -16.5
         ],
         "span": [
-          0.66,
-          0.755
+          0.565,
+          0.815
         ],
         "z_m": [
-          5.0,
-          18.3
+          7.75,
+          17.1
         ],
         "grid": [
           1,
           1
         ],
         "ribs_m": [
-          0.9,
-          0.85
+          0.92,
+          1.05
         ],
-        "frame": "roof-terracotta",
+        "frame": "facade-oxide-orange",
         "back": "glass-dark",
+        "projection_m": 0.51,
         "subframe": {
           "material": "alu-grey",
-          "mullion_m": 0.12,
-          "sill_frac": 0.48,
-          "columns": 3
+          "mullion_m": 0.11,
+          "sill_frac": 0.46,
+          "columns": 5,
+          "rows": 6
         }
+      },
+      {
+        "near_m": [
+          -36.6,
+          -16.5
+        ],
+        "span": [
+          0.58,
+          0.8
+        ],
+        "z_m": [
+          0.45,
+          7.72
+        ],
+        "grid": [
+          1,
+          4
+        ],
+        "ribs_m": [
+          0.11,
+          0.13
+        ],
+        "frame": "alu-grey",
+        "back": "glass-blue",
+        "projection_m": 0.27
+      },
+      {
+        "near_m": [
+          18.7,
+          -7.6
+        ],
+        "span": [
+          0.028,
+          0.21
+        ],
+        "z_m": [
+          4.15,
+          7.25
+        ],
+        "grid": [
+          1,
+          8
+        ],
+        "ribs_m": [
+          0.11,
+          0.13
+        ],
+        "frame": "alu-grey",
+        "back": "glass-blue",
+        "projection_m": 0.27
+      },
+      {
+        "near_m": [
+          59.2,
+          3.0
+        ],
+        "span": [
+          0.055,
+          0.91
+        ],
+        "z_m": [
+          0.42,
+          20.95
+        ],
+        "grid": [
+          6,
+          3
+        ],
+        "ribs_m": [
+          0.14,
+          0.25
+        ],
+        "frame": "alu-grey",
+        "back": "glass-dark",
+        "projection_m": 0.36
+      }
+    ],
+    "entry_hoods": [
+      {
+        "near_m": [
+          -36.6,
+          -16.5
+        ],
+        "along": 0.722,
+        "w_m": 5.85,
+        "depth_m": 2.3,
+        "soffit_m": 3.67
+      }
+    ],
+    "wall_reliefs": [
+      {
+        "near_m": [
+          18.7,
+          -7.6
+        ],
+        "span": [
+          0.022,
+          0.215
+        ],
+        "z_m": [
+          7.32,
+          7.93
+        ],
+        "depth_m": [
+          0.085,
+          0.43
+        ],
+        "material": "stone-dark-grey"
       }
     ]
   }
