@@ -1,0 +1,276 @@
+{
+  "scope": "All campus place markers outside authored building footprints. Full outdoor and address-only floor relations are in place-levels.json; partial lists below separate documented precinct or address from an identified building and floor. Unresolved points retain their authored positions without a parent.",
+  "partial": [
+    {
+      "id": "仙林/中国联通营业厅",
+      "known_address": "梅苑01106-1",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/兰苑校之友超市",
+      "known_address": "兰苑02100至02102",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/兰苑"
+    },
+    {
+      "id": "仙林/动感数智服务厅",
+      "known_address": "兰苑02103",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm",
+        "https://jsggzy.jszwfw.gov.cn/jyxx/003006/003006001/20231114/N0117FCZZ231308.html"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "known_level": 1,
+      "precinct": "仙林/兰苑"
+    },
+    {
+      "id": "仙林/味来小店",
+      "known_address": "梅苑01109",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm",
+        "https://www.ejy365.com/info/ejy241653"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "known_level": 1,
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/堡中霸汉堡炸鸡",
+      "known_address": "兰苑02110（含12号楼北侧门面）",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm",
+        "https://zcgs.njupt.edu.cn/2025/0210/c16864a278316/page.htm",
+        "https://www.ejy365.com/info/ejy241655"
+      ],
+      "limit": "Lease states F1 and frontage north of block 12; whether the shop occupies the mapped dorm shell or a separate annex is not established.",
+      "known_level": 1,
+      "precinct": "仙林/兰苑"
+    },
+    {
+      "id": "仙林/学生事务服务中心",
+      "known_address": "学生事务中心",
+      "references": [
+        "https://jjc.njupt.edu.cn/2025/0403/c6584a280758/page.htm",
+        "https://zbb.njupt.edu.cn/zbggfwl/7996.chtml"
+      ],
+      "limit": "University distinguishes the affairs and activities buildings; not an address for the library service desk or a single-floor business."
+    },
+    {
+      "id": "仙林/宫楚月摄影",
+      "precinct": "仙林/桂苑",
+      "known_address": "桂苑",
+      "evidence": "Matched provider explicitly identifies the named precinct.",
+      "limit": "Address identifies the 桂苑 precinct, between two residential blocks; no specific building or floor."
+    },
+    {
+      "id": "仙林/山东杂粮煎饼",
+      "precinct": "仙林/樱苑",
+      "known_address": "樱苑",
+      "evidence": "Matched provider explicitly identifies the named precinct.",
+      "limit": "Address names the 樱苑 precinct but not a shop building or floor."
+    },
+    {
+      "id": "仙林/幻新图文广告",
+      "known_address": "梅苑01106",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/星巴克",
+      "known_address": "梅苑01107",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "University inventory confirms the unit; the provider address states F1. Precinct and unit number are not a mapped dorm block.",
+      "known_level": 1,
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/桂苑动感数智服务厅",
+      "known_address": "桂苑41-1",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm",
+        "https://zcgs.njupt.edu.cn/2026/0703/c16864a305917/page.htm"
+      ],
+      "limit": "The unit is documented. The hyphenated unit is not a floor measurement; no verified mapped storefront.",
+      "precinct": "仙林/桂苑"
+    },
+    {
+      "id": "仙林/桂苑菜鸟驿站",
+      "precinct": "仙林/桂苑",
+      "known_address": "桂苑",
+      "evidence": "Matched provider explicitly identifies the named precinct.",
+      "limit": "Address names the 桂苑 precinct; point is just outside block 41, without a verified building or floor."
+    },
+    {
+      "id": "仙林/爱尚摄影",
+      "known_address": "梅苑01104",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/艾伦造型",
+      "known_address": "梅苑01108",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/蜜雪冰城",
+      "known_address": "梅苑01105",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/邮苑书店",
+      "known_address": "梅苑01102",
+      "references": [
+        "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm"
+      ],
+      "limit": "Commercial unit identifies the site but not a single mapped building.",
+      "precinct": "仙林/梅苑"
+    },
+    {
+      "id": "仙林/门诊部",
+      "known_address": "学生事务中心一楼",
+      "references": [
+        "https://jjc.njupt.edu.cn/2025/0403/c6584a280758/page.htm",
+        "https://xsc.njupt.edu.cn/_upload/article/files/6e/0b/bbdb98674893b7f511e3becf5e3b/23c86798-90b5-4ad9-9d4c-e4ff073615ac.pdf"
+      ],
+      "limit": "The named student affairs building has no confirmed equivalent mapped shell. It is not the student activities building.",
+      "known_level": 1
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "仙林/Emma",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/一鸣真鲜奶吧",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/三汁焖锅",
+      "reason": "Point nearly touches the first canteen, but the address names only the campus."
+    },
+    {
+      "id": "仙林/中信银行ATM",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/中国邮政大学生邮局·南京邮电大学站",
+      "reason": "Street-intersection address and point north of a road do not establish a room in teaching block 3."
+    },
+    {
+      "id": "仙林/五谷渔粉",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/南京中医药大学仙林校区邮政",
+      "reason": "Name identifies a different university although the retained point lies within this boundary."
+    },
+    {
+      "id": "仙林/南京天研教育科技有限公司",
+      "reason": "Coordinate clusters with unrelated businesses in the named hill landscape. A campus address is insufficient to select a building or identify a specific tenant."
+    },
+    {
+      "id": "仙林/南京驿之邮科技有限公司",
+      "reason": "Coordinate clusters with unrelated businesses in the named hill landscape. A campus address is insufficient to select a building or identify a specific tenant."
+    },
+    {
+      "id": "仙林/卧具洗衣房",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/味来小店·南京邮电大学店",
+      "reason": "Coordinate clusters with unrelated businesses in the named hill landscape. A campus address is insufficient to select a building or identify a specific tenant."
+    },
+    {
+      "id": "仙林/图文中心",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/土耳其烤肉饭",
+      "reason": "Coordinate clusters with unrelated businesses in the named hill landscape. A campus address is insufficient to select a building or identify a specific tenant."
+    },
+    {
+      "id": "仙林/天天水果超市",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/天际网球",
+      "reason": "The tennis business marker falls on a basketball polygon; the nearby tennis court cannot be substituted."
+    },
+    {
+      "id": "仙林/教3瑞幸咖啡",
+      "reason": "Multiple markers use the same bus cafe name. A mobile operation is not a verified teaching-building room, and the two positions do not identify a single site."
+    },
+    {
+      "id": "仙林/校之友超市",
+      "reason": "Coordinate clusters with unrelated businesses in the named hill landscape. A campus address is insufficient to select a building or identify a specific tenant."
+    },
+    {
+      "id": "仙林/校园眼镜店",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/校园邮局",
+      "reason": "Coordinate clusters with unrelated businesses in the named hill landscape. A campus address is insufficient to select a building or identify a specific tenant."
+    },
+    {
+      "id": "仙林/波浪湾理发店",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/港味龙叉烧饭",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/瑞幸咖啡",
+      "reason": "Multiple markers use the same bus cafe name. A mobile operation is not a verified teaching-building room, and the two positions do not identify a single site."
+    },
+    {
+      "id": "仙林/科创基地",
+      "reason": "Nearby computing building and generic site address do not identify this base."
+    },
+    {
+      "id": "仙林/美家乐汉堡店",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/职工网球协会",
+      "reason": "Point falls on a tennis court, but the club is an organization. Its office or meeting site on that court is not supported."
+    },
+    {
+      "id": "仙林/茶心语",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/菜鸟驿站",
+      "reason": "No source identifies both a single mapped building and floor; street coordinates or proximity alone are insufficient."
+    },
+    {
+      "id": "仙林/通信与信息工程学院",
+      "reason": "Adjacent engineering shell names another school; neither adjacency nor a different-campus office verifies this marker."
+    }
+  ]
+}

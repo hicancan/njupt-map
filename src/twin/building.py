@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 from .facade_runs import paths
 from .landmarks import colonnade
 from .mesh import Part, box, flat, rings, walls
-from .room_windows import aperture_width
+from .room_windows import aperture_rooms
 
 FACINGS = (('N', 0.), ('E', 90.), ('S', 180.), ('W', 270.))
 CAP_M = .6          # forms thinner than this are caps on the mass below, drawn by the grammar's bands
@@ -28,6 +28,7 @@ class Placement:
     yaw: float                   # radians about +z; local +y turns to (-sin yaw, cos yaw)
     room: str | None = None
     observation_part: str | None = None
+    pane_rooms: tuple[str | None, ...] | None = None
 
 
 @dataclass
@@ -283,13 +284,14 @@ def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, ro
                             if regions and panel_replaces_bay(regions,cx,cy,z+c.get('sill_m',0.),
                                                             params.get('w_m',0.),params.get('h_m',0.)):
                                 continue
-                            room = None
-                            width = aperture_width(c['c'], params, vocabulary) if window_rooms is not None else None
-                            if width is not None:
-                                room = window_rooms.room(grammar['id'], level, cx, cy, nx, ny, width)
-                            elif window_rooms is None:
+                            room, panes = None, None
+                            if window_rooms is not None:
+                                room, panes = aperture_rooms(window_rooms, grammar['id'], level, cx, cy, nx, ny,
+                                                             c['c'], params, vocabulary, quantize)
+                            else:
                                 room = room_at(rooms, grammar['id'], level, cx - nx * 1.5, cy - ny * 1.5)
-                            out.placements.append(Placement(c['c'], params, cx, cy, z + c.get('sill_m', 0.), yaw, room))
+                            out.placements.append(Placement(c['c'], params, cx, cy, z + c.get('sill_m', 0.), yaw,
+                                                            room, pane_rooms=panes))
                         break
             if 'piers' in rule:
                 spec = rule['piers']

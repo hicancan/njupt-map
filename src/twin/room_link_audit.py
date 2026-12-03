@@ -8,7 +8,7 @@ from ..map.authored import ROOT
 from .pack import NONE, read_section
 
 
-def coverage(manifest, blob, parents):
+def coverage(manifest, blob, parents, *, lit_ids=None):
     """Check both shared palette and section-local geometry; never infer an interior from a light."""
     rooms, buildings, materials = (manifest[k] for k in ('rooms', 'buildings', 'materials'))
     if len(rooms) != len(set(rooms)) or set(rooms) != parents.keys():
@@ -38,6 +38,8 @@ def coverage(manifest, blob, parents):
             if materials[visible_meshes[mesh][5]].get('emission') == 'room':
                 linked[bid].add(rid)
                 lit_count += 1
+    if lit_ids is not None:
+        lit_ids.update(room for rooms_here in linked.values() for room in rooms_here)
     return {
         'room_table': len(rooms),
         'rooms_with_lightable_glass': sum(map(len, linked.values())),
@@ -51,14 +53,18 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--pack-dir', type=Path, required=True)
     p.add_argument('--layers', type=Path, default=ROOT / 'map' / 'layers')
+    p.add_argument('--lit-rooms', type=Path, help='optional JSON list of public room IDs with tagged emissive glass')
     a = p.parse_args()
     features = json.loads((a.layers / 'rooms.geojson').read_bytes())['features']
     parents = {f['properties']['id']: f['properties']['parent'] for f in features}
     if len(parents) != len(features):
         raise ValueError('duplicate authored room ID')
     manifest = json.loads((a.pack_dir / 'manifest.json').read_bytes())
-    print(json.dumps(coverage(manifest, (a.pack_dir / 'twin.pack').read_bytes(), parents),
-                     ensure_ascii=False, indent=2))
+    lit = set()
+    result = coverage(manifest, (a.pack_dir / 'twin.pack').read_bytes(), parents, lit_ids=lit)
+    if a.lit_rooms:
+        a.lit_rooms.write_text(json.dumps(sorted(lit), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

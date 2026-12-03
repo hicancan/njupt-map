@@ -5,6 +5,8 @@ from collections import defaultdict
 from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
+from .glazing import pane_spans
+
 # metres: allowance between shell and registered floor plan, then through
 # the exterior wall thickness / registration gap, never across circulation.
 _MAX_SHELL_GAP = 2.7
@@ -83,12 +85,33 @@ class WindowRooms:
         return f.room(x, y, nx, ny, width) if f is not None else None
 
 
-def aperture_width(component, params, vocabulary):
-    """Only window glass carrying the renderer's room emission, not decorations."""
+def aperture_rooms(windows, building, level, x, y, nx, ny, component, params, vocabulary, quantize):
+    """Return a whole-window room, or strictly checked owners for the existing panes."""
+    floor = windows.floors.get(f'{building}/{level}')
+    if floor is None:
+        return None, None
     spec = vocabulary['components'][component]
-    if spec['generator'] not in ('window', 'curtain_wall'):
-        return None
-    if not any(vocabulary['materials'].get(mat, {}).get('emission') == 'room'
-               for mat in spec['materials'].values()):
-        return None
-    return params.get('w_m', spec['defaults']['w_m'])
+    gen = spec['generator']
+    if (gen not in ('window', 'curtain_wall', 'classroom_doorlight') or
+            not any(vocabulary['materials'].get(m, {}).get('emission') == 'room' for m in spec['materials'].values())):
+        return None, None
+    dims = spec['defaults'] | params
+    if gen != 'classroom_doorlight':
+        whole = floor.room(x, y, nx, ny, dims['w_m'])
+        if whole is not None:
+            return whole, None
+    spans = pane_spans(gen, quantize(dims))
+    if len(spans) < 2:
+        return None, None
+    owners = []
+    for left, right, forward in spans:
+        # Use the same dimensions and normal as the actual packed surface.
+        side, width = (left+right)/2, right-left
+        px, py = x + ny*side + nx*forward, y - nx*side + ny*forward
+        samples = {floor.first(px + ny*t*width, py - nx*t*width, nx, ny) for t in (-.39, 0., .39)}
+        owners.append(samples.pop() if len(samples) == 1 else None)
+    if not any(owners):
+        return None, None
+    if len(set(owners)) == 1:
+        return owners[0], None
+    return None, tuple(owners)

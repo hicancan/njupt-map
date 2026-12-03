@@ -51,12 +51,13 @@ class PlaceLevelTests(unittest.TestCase):
             b=expected[c['place']].rsplit('/',1)[0];fid=expected[c['place']]
             lookup={k:feature(k,Point(0,0),kind=t,**({'parent':p} if p else {})) for k,t,p in [(c['place'],'place',fid),(fid,'floor',b),(b,'building',None)]}
             self.assertEqual(routing_target_id(c['place'],lookup),b)
-        self.assertNotIn('仙林/三食堂库迪咖啡',parents)
+        self.assertEqual(parents['仙林/三食堂库迪咖啡'], '仙林/三食堂/2')
         records={f['properties']['id']:f for f in layers['buildings']}
         origin=origin_of(layers);local=lambda g:_local(g,origin)
         yes=located_places(layers,records,{}, {},local)
         anchors={i['id']:i for i in yes}
         self.assertTrue(set(expected).issubset(anchors))
+        self.assertNotIn('仙林/三食堂库迪咖啡', anchors)
         self.assertEqual(anchors['仙林/罗森便利店'].get('floor_sector'),'north')
         self.assertFalse(any('door' in i or 'yaw' in i for i in yes))
 

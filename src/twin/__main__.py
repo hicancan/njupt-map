@@ -23,6 +23,7 @@ from .components import GENERATORS
 from .courtyard import courtyard_surfaces
 from .forecourt import layout as forecourt_layout
 from .gateways import layout as gateway_layout
+from .glazing import partition_glass
 from .ground import lake_relief, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
@@ -249,6 +250,18 @@ def main():
         room = room_index.get(pl.room, NONE) if pl.room else NONE
         local_meshes = ch.setdefault('mesh_refs', {})
         for s, (material, part) in enumerate(parts_of(k)):
+            if pl.pane_rooms and vocabulary['materials'][material].get('emission') == 'room':
+                # Only an already divided vertical opening can enter this branch.
+                # Store subpanes locally; eager geometry and palette ordering stay identical.
+                panes = partition_glass(k[1]['generator'], k[2], part)
+                for j, (pane, owner) in enumerate(zip(panes, pl.pane_rooms, strict=True)):
+                    ref = k[0], s, j
+                    if ref not in local_meshes:
+                        local_meshes[ref] = palette_count + len(ch['section'].meshes)
+                        ch['section'].meshes.append(mesh_from(pane, material_ids[material]))
+                    ch['section'].instances.append(Instance(local_meshes[ref], pl.x, pl.y, pl.z, pl.yaw,
+                                                             tag, room_index[owner] if owner else NONE))
+                continue
             if (k[0], s) in palette_ids:
                 mesh = palette_ids[(k[0], s)]
             elif (k[0], s) in local_meshes:

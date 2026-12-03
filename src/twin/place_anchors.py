@@ -10,7 +10,7 @@ def located_places(layers, records, masses, grammars, local):
     out = []
     for f in sorted(layers['places'], key=lambda f: f['properties']['id']):
         p = f['properties']
-        if 'parent' not in p:
+        if 'parent' not in p or p.get('position_scope') == 'address':
             continue
         floor = parents[p['id']]
         bid, _, lev = floor.rpartition('/')
