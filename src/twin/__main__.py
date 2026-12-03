@@ -1,0 +1,185 @@
+"""Compile map/layers and twin/ into build/twin/.
+
+    uv run python -m src.twin [--out build/twin]
+
+Every building gets a coarse mass in the eager section; buildings with a grammar in twin/buildings/ also get their
+detailed geometry in the 128 m chunk their centre falls in.
+"""
+from __future__ import annotations
+import argparse
+import json
+import math
+from pathlib import Path
+
+from shapely.geometry import Point, shape
+
+from ..map.authored import M_TO_WGS, ROOT, _local, load_layers
+from . import building as grammar_mod
+from .components import GENERATORS
+from .ground import surfaces, tiles
+from .mesh import Part, flat, walls
+from .pack import COARSE, NONE, Instance, Section, mesh_from, write
+
+TWIN = ROOT / 'twin'
+CHUNK_M = 128.
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def origin_of(layers):
+    c = _local(shape(layers['campuses'][0]['geometry']), [0, 0]).centroid.coords[0]
+    return [round(c[0], 3), round(c[1], 3)]
+
+
+def resolve(slots: dict, wall: str):
+    return {k: (wall if v == '@wall' else v) for k, v in slots.items()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--out', type=Path, default=ROOT / 'build' / 'twin')
+    args = parser.parse_args()
+
+    layers = load_layers(ROOT)
+    forms = load_json(ROOT / 'map' / 'layers' / 'building_forms.geojson')['features']
+    origin = origin_of(layers)
+    local = lambda g: _local(g, origin)
+    vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
+                  'components': load_json(TWIN / 'vocabulary' / 'components.json')}
+    material_ids = {name: i for i, name in enumerate(sorted(vocabulary['materials']))}
+    grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}
+
+    masses = {}
+    for f in forms:
+        p = f['properties']
+        g = local(shape(f['geometry']))
+        for polygon in getattr(g, 'geoms', [g]):
+            masses.setdefault(p['building'], []).append((polygon, float(p['base']), float(p['top'])))
+    records = {f['properties']['id']: f for f in layers['buildings']}
+    entrances = {f['properties']['id']: local(shape(f['geometry'])) for f in layers['entrances']}
+    rooms = [(f['properties']['id'], f['properties']['parent'], local(shape(f['geometry']))) for f in layers['rooms']]
+    building_ids = sorted(records)
+    building_index = {b: i for i, b in enumerate(building_ids)}
+    room_ids = sorted(r[0] for r in rooms)
+    room_index = {r: i for i, r in enumerate(room_ids)}
+
+    unknown = set(grammars) - set(records)
+    if unknown:
+        raise SystemExit(f'grammar for buildings the map does not have: {sorted(unknown)}')
+
+    # 1. build every building with a grammar
+    built = {}
+    for bid, g in grammars.items():
+        if bid not in masses:
+            raise SystemExit(f'{bid} has no building_forms masses')
+        built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary)
+
+    # 2. trees are placements too
+    tree_placements = []
+    for f in load_json(TWIN / 'landscape' / 'trees.geojson')['features']:
+        p = f['properties']; pt = local(shape(f['geometry']))
+        params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
+        tree_placements.append(grammar_mod.Placement(f"tree-{p['species']}", params, pt.x, pt.y, 0., 0.))
+
+    # 3. the palette: each distinct component, parameters and materials once
+    def key_of(pl, wall):
+        spec = vocabulary['components'][pl.component]
+        params = grammar_mod.quantize({**spec['defaults'], **pl.params})
+        slots = resolve(spec['materials'], wall)
+        return json.dumps([pl.component, params, slots], ensure_ascii=False, sort_keys=True), spec, params, slots
+    uses = {}
+    keyed = []                                   # (bid or None, placement, key)
+    for bid, b in built.items():
+        for pl in b.placements:
+            k = key_of(pl, grammars[bid].get('wall', 'tile-white'))
+            uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((bid, pl, k))
+    for pl in tree_placements:
+        k = key_of(pl, 'tile-white')
+        uses[k[0]] = uses.get(k[0], 0) + 1; keyed.append((None, pl, k))
+
+    generated = {}
+    def parts_of(k):
+        if k[0] not in generated:
+            _, spec, params, slots = k
+            generated[k[0]] = [(slots[slot], part) for slot, part in GENERATORS[spec['generator']](params).items() if len(part)]
+        return generated[k[0]]
+
+    eager = Section()
+    palette_ids = {}                             # (key, slot index) -> global mesh id
+    for k_text in sorted(t for t, n in uses.items() if n >= 2):
+        k = next(kk for _, _, kk in keyed if kk[0] == k_text)
+        for s, (material, part) in enumerate(parts_of(k)):
+            palette_ids[(k_text, s)] = len(eager.meshes)
+            eager.meshes.append(mesh_from(part, material_ids[material], palette=True))
+    palette_count = len(eager.meshes)
+
+    # 4. eager: ground tiles and every building's coarse mass
+    rules = load_json(TWIN / 'landscape' / 'ground.json')
+    campus = local(shape(layers['campuses'][0]['geometry']))
+    area = campus.buffer(250)
+    for (i, j), by_material in sorted(tiles(surfaces(layers, local, rules, area), area.bounds).items()):
+        corner = (i * 256., j * 256., 0.)
+        for material, part in sorted(by_material.items()):
+            eager.instances.append(Instance(len(eager.meshes), *corner))
+            eager.meshes.append(mesh_from(part, material_ids[material], corner))
+    for bid in building_ids:
+        if bid not in masses:
+            continue
+        if bid in built:
+            coarse = built[bid].coarse
+        else:
+            coarse = {}
+            for polygon, base, top in masses[bid]:
+                walls(coarse.setdefault('tile-white', Part('tile-white')), polygon, base, top)
+                flat(coarse.setdefault('roof-membrane', Part('roof-membrane')), polygon, top)
+        c = records[bid] and shape(records[bid]['geometry'])
+        cx, cy = local(c).centroid.coords[0]
+        for material, part in sorted(coarse.items()):
+            eager.instances.append(Instance(len(eager.meshes), cx, cy, 0., building=building_index[bid], flags=COARSE))
+            eager.meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.)))
+
+    # 5. chunks: detailed buildings and trees by where their centre falls
+    chunks = {}
+    def chunk_at(x, y):
+        key = (math.floor(x / CHUNK_M), math.floor(y / CHUNK_M))
+        return chunks.setdefault(key, {'section': Section(), 'buildings': set()})
+    for bid, b in built.items():
+        cx, cy = local(shape(records[bid]['geometry'])).centroid.coords[0]
+        ch = chunk_at(cx, cy); ch['buildings'].add(building_index[bid])
+        for material, part in sorted(b.unique.items()):
+            ch['section'].instances.append(Instance(palette_count + len(ch['section'].meshes), cx, cy, 0., building=building_index[bid]))
+            ch['section'].meshes.append(mesh_from(part, material_ids[material], (cx, cy, 0.)))
+    for bid, pl, k in keyed:
+        if bid is None:
+            ch = chunk_at(pl.x, pl.y); tag = NONE
+        else:
+            cx, cy = local(shape(records[bid]['geometry'])).centroid.coords[0]
+            ch = chunk_at(cx, cy); tag = building_index[bid]
+        room = room_index.get(pl.room, NONE) if pl.room else NONE
+        for s, (material, part) in enumerate(parts_of(k)):
+            if (k[0], s) in palette_ids:
+                mesh = palette_ids[(k[0], s)]
+            else:
+                mesh = palette_count + len(ch['section'].meshes)
+                ch['section'].meshes.append(mesh_from(part, material_ids[material]))
+            ch['section'].instances.append(Instance(mesh, pl.x, pl.y, pl.z, pl.yaw, tag, room))
+
+    manifest = {
+        'format': 'njupt-twin/1', 'crs': 'EPSG:32650',
+        'origin_easting_northing': origin, 'origin_lonlat': [round(v, 7) for v in M_TO_WGS(*origin)],
+        'pack': 'twin.pack', 'eager': {}, 'chunks': [],
+        'buildings': building_ids, 'rooms': room_ids,
+        'materials': [{'id': name, **vocabulary['materials'][name]} for name in sorted(vocabulary['materials'])],
+    }
+    ordered = [(f'{i}_{j}', (i * CHUNK_M, j * CHUNK_M, (i + 1) * CHUNK_M, (j + 1) * CHUNK_M), sorted(c['buildings']), c['section'])
+               for (i, j), c in sorted(chunks.items())]
+    size = write(args.out, manifest, eager, ordered, palette_count)
+    instances = sum(len(c[3].instances) for c in ordered)
+    print(f"twin: {len(built)} detailed buildings, {palette_count} palette meshes, {len(ordered)} chunks, "
+          f"{instances} chunk instances, eager {manifest['eager']['length'] / 1e6:.2f} MB, pack {size / 1e6:.2f} MB")
+
+
+if __name__ == '__main__':
+    main()

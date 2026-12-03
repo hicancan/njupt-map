@@ -1,0 +1,231 @@
+"""One building from its grammar: unique geometry (walls, roof, bands) plus placed components."""
+from __future__ import annotations
+from dataclasses import dataclass, field
+import hashlib
+import math
+
+from shapely.geometry import Point, Polygon
+
+from .mesh import Part, box, flat, rings, walls
+
+FACINGS = (('N', 0.), ('E', 90.), ('S', 180.), ('W', 270.))
+CAP_M = .6          # forms thinner than this are caps on the mass below, drawn by the grammar's bands
+QUANT = .05
+
+
+@dataclass
+class Placement:
+    component: str
+    params: dict
+    x: float
+    y: float
+    z: float
+    yaw: float                   # radians about +z; local +y turns to (-sin yaw, cos yaw)
+    room: str | None = None
+
+
+@dataclass
+class Built:
+    id: str
+    unique: dict = field(default_factory=dict)          # material -> Part, campus metres
+    placements: list = field(default_factory=list)
+    coarse: dict = field(default_factory=dict)          # material -> Part
+
+    def part(self, material, coarse=False):
+        bucket = self.coarse if coarse else self.unique
+        return bucket.setdefault(material, Part(material))
+
+
+def quantize(params: dict) -> dict:
+    return {k: (round(v / QUANT) * QUANT if isinstance(v, float) else v) for k, v in sorted(params.items())}
+
+
+def floor_selector(selector: str, level: int, levels: int) -> bool:
+    if selector == 'all':
+        return True
+    if selector == 'top':
+        return level == levels
+    if '-' in selector:
+        a, b = selector.split('-')
+        return int(a) <= level <= (int(b) if b else levels)
+    return level == int(selector)
+
+
+def facing(nx, ny):
+    bearing = math.degrees(math.atan2(nx, ny)) % 360
+    return min(FACINGS, key=lambda f: min(abs(bearing - f[1]), 360 - abs(bearing - f[1])))[0]
+
+
+def storeys(grammar, levels, top):
+    """Floor base heights, from the ground up; the floors share what the ground floor leaves."""
+    if 'levels_m' in grammar.get('storeys', {}):
+        heights = grammar['storeys']['levels_m']
+    else:
+        ground = grammar.get('storeys', {}).get('ground_m', top / levels)
+        rest = (top - ground) / max(1, levels - 1)
+        heights = [ground] + [rest] * (levels - 1)
+    bases, z = [], 0.
+    for h in heights:
+        bases.append((z, h)); z += h
+    return bases
+
+
+def seeded(text: str) -> float:
+    return int(hashlib.sha256(text.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+
+
+def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: list, vocabulary: dict) -> Built:
+    """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
+    out = Built(grammar['id'])
+    wall = grammar.get('wall', 'tile-white')
+    solids = [(g, b, t) for g, b, t in masses if t - b >= CAP_M]
+    top = max(t for _, _, t in solids)
+    levels = int(record.get('levels', 1))
+    floors = storeys(grammar, levels, top)
+    plinth = grammar.get('plinth')
+    roof = grammar.get('roof', {})
+    parapet = roof.get('parapet_m', 0.)
+
+    for polygon, base, height in solids:
+        # coarse stand-in: the same mass, plain
+        walls(out.part(wall, True), polygon, base, height); flat(out.part(roof.get('material', 'roof-membrane'), True), polygon, height)
+        walls(out.part(wall), polygon, base, height + parapet)
+        roof_part = out.part(roof.get('material', 'roof-membrane'))
+        flat(roof_part, polygon, height)
+        if parapet:
+            inner = polygon.buffer(-.25, join_style=2)
+            if not inner.is_empty and inner.geom_type == 'Polygon':
+                walls(out.part(wall), Polygon(inner.exterior.coords), height, height + parapet, occlude_foot=False, inward=True)
+                flat(out.part('paint-grey'), polygon.difference(inner), height + parapet)
+        if plinth and base <= .01:
+            band_around(out, polygon, 0., plinth['height_m'], .03, plinth['material'])
+        for b in grammar.get('bands', []):
+            material = b.get('material', vocabulary['components'][b['c']]['materials']['body'])
+            spec = {**vocabulary['components'][b['c']]['defaults'], **{k: v for k, v in b.items() if k.endswith('_m')}}
+            if b.get('at') == 'top':
+                band_around(out, polygon, height + parapet - spec['h_m'], height + parapet, spec['depth_m'], material)
+            elif 'floors' in b:
+                for level, (z, _) in enumerate(floors, 1):
+                    if base < z < height - 1 and floor_selector(b['floors'], level, levels):
+                        band_around(out, polygon, z - spec['h_m'] / 2, z + spec['h_m'] / 2, spec['depth_m'], material)
+        facades(out, grammar, polygon, base, height, floors, levels, wall, rooms)
+        if height >= top - .01:
+            roof_equipment(out, grammar, polygon, height)
+
+    for feature in grammar.get('features', []):
+        at = entrances.get(feature.get('entrance'))
+        if at is None:
+            continue
+        polygon = max((g for g, _, _ in solids), key=lambda g: -g.exterior.distance(at))
+        x, y, yaw = on_edge(polygon, at)
+        params = {k: v for k, v in feature.items() if k not in ('c', 'entrance')}
+        out.placements.append(Placement(feature['c'], params, x, y, 0., yaw))
+    return out
+
+
+def band_around(out: Built, polygon: Polygon, z0, z1, depth, material):
+    grown = polygon.buffer(depth, join_style=2)
+    if grown.geom_type != 'Polygon':
+        return
+    part = out.part(material)
+    walls(part, Polygon(grown.exterior.coords), z0, z1, occlude_foot=False)
+    lip = Polygon(grown.exterior.coords).difference(Polygon(polygon.exterior.coords))
+    for piece in getattr(lip, 'geoms', [lip]):
+        if piece.geom_type == 'Polygon' and not piece.is_empty:
+            flat(part, piece, z1)
+            flat(part, piece, z0, up=False)
+
+
+def facades(out: Built, grammar, polygon, base, height, floors, levels, wall, rooms):
+    rules = grammar.get('facades', [])
+    for ring_kind, ring in rings(polygon):
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
+            length = math.hypot(x1 - x0, y1 - y0)
+            if length < 1:
+                continue
+            dx, dy = (x1 - x0) / length, (y1 - y0) / length
+            nx, ny = dy, -dx
+            side = facing(nx, ny)
+            rule = next((r for r in rules if matches(r['where'], ring_kind, side, length)), None)
+            if rule is None:
+                continue
+            usable = length - 2 * rule.get('margin_m', 0.)
+            if usable < rule['bay_m'] * .6:
+                continue
+            n = max(1, round(usable / rule['bay_m'])); bay = usable / n
+            yaw = math.atan2(-nx, ny)
+            rhythm = rule.get('rhythm', 'A')
+            for i in range(n):
+                t = rule.get('margin_m', 0.) + (i + .5) * bay
+                cx, cy = x0 + dx * t, y0 + dy * t
+                letter = rhythm[i % len(rhythm)]
+                for level, (z, h) in enumerate(floors, 1):
+                    if z < base - .01 or z + h > height + .01:
+                        continue
+                    for selector, bays in rule['floors'].items():
+                        if not floor_selector(selector, level, levels):
+                            continue
+                        for c in bays.get(letter, []):
+                            params = {k: v for k, v in c.items() if k not in ('c', 'sill_m')}
+                            room = room_at(rooms, grammar['id'], level, cx - nx * 1.5, cy - ny * 1.5)
+                            out.placements.append(Placement(c['c'], params, cx, cy, z + c.get('sill_m', 0.), yaw, room))
+                        break
+            if 'piers' in rule:
+                spec = rule['piers']
+                for i in range(n + 1):
+                    t = rule.get('margin_m', 0.) + i * bay
+                    params = {k: v for k, v in spec.items() if k != 'c'}
+                    params['h_m'] = round(height - base, 2)
+                    out.placements.append(Placement(spec['c'], params, x0 + dx * t, y0 + dy * t, base, yaw))
+
+
+def matches(where, ring_kind, side, length):
+    return (where.get('ring', ring_kind) == ring_kind and side in where.get('facing', [side])
+            and length >= where.get('min_length_m', 0))
+
+
+def room_at(rooms, building, level, x, y):
+    floor = f'{building}/{level}'
+    for room_id, parent, polygon in rooms:
+        if parent == floor and polygon.contains(Point(x, y)):
+            return room_id
+    return None
+
+
+def on_edge(polygon: Polygon, point: Point):
+    """The nearest wall to a point: where on it, and the yaw that faces out of the building."""
+    best = None
+    for _, ring in rings(polygon):
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
+            length = math.hypot(x1 - x0, y1 - y0)
+            if length < 1e-6:
+                continue
+            dx, dy = (x1 - x0) / length, (y1 - y0) / length
+            t = max(0, min(length, (point.x - x0) * dx + (point.y - y0) * dy))
+            px, py = x0 + dx * t, y0 + dy * t
+            d = math.hypot(point.x - px, point.y - py)
+            if best is None or d < best[0]:
+                best = (d, px, py, math.atan2(-dy, -dx))
+    _, x, y, yaw = best
+    return x, y, yaw
+
+
+def roof_equipment(out: Built, grammar, polygon: Polygon, height):
+    inset = polygon.buffer(-3, join_style=2)
+    if inset.is_empty:
+        return
+    if inset.geom_type != 'Polygon':
+        inset = max(inset.geoms, key=lambda g: g.area)
+    minx, miny, maxx, maxy = inset.bounds
+    taken = []
+    for k, item in enumerate(grammar.get('roof', {}).get('equipment', [])):
+        params = {k2: v for k2, v in item.items() if k2 not in ('c', 'count')}
+        for i in range(int(item.get('count', 1))):
+            for attempt in range(40):
+                key = f"{grammar['id']}/{k}/{i}/{attempt}"
+                x = minx + (maxx - minx) * seeded(key + 'x'); y = miny + (maxy - miny) * seeded(key + 'y')
+                p = Point(x, y)
+                if inset.contains(p) and all(p.distance(q) > 4 for q in taken):
+                    taken.append(p)
+                    out.placements.append(Placement(item['c'], params, x, y, height, 0.))
+                    break
