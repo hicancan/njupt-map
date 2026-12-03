@@ -103,7 +103,22 @@ Ways with `kind: crossing` remain in
 the network for routing but are omitted from PMTiles and the preview so
 carriageway connectors do not render as ladder rungs.
 
-The first release is intentionally manual: from a checkout with `gh` release
-credentials, run `uv run python src/map/release.py` (defaults to
-`map-v0.2.0`). It formats, builds, verifies, writes the manifest and archive,
-then calls `gh release create`; this command is prepared but has not been run.
+The `map-vX.Y.Z` release workflow builds and verifies both the authored map
+and the twin. Its archive keeps the existing map, indoor and legacy model
+assets. The release manifest declares `formats.twin: "njupt-twin/2"` and
+`twin.base: "space/仙林/twin"`; that directory inside the archive holds the
+canonical `manifest.json` and `twin.pack` with exact byte sizes and SHA-256
+digests. Standalone downloads of the same two files are named
+`twin-manifest.json` and `twin.pack`, distinct from the root release manifest.
+`formats.wayfind` names the format written in `network.json`; the indoor
+graph requires a graph/2 router. Keep the release tag and downstream data
+promotion on hold until the clients and data publisher use that format.
+The engineering checks do not create a release.
+
+A host serving the twin should give the versioned pack
+`Content-Type: application/octet-stream` and
+`Cache-Control: public, max-age=31536000, immutable, no-transform`.
+Verify a single Range returns `206`, the exact `Content-Range` and
+`Content-Length`, and **no** HTTP `Content-Encoding` on the pack. The
+manifest can be compressed over HTTP independently. Do not substitute GitHub
+asset URLs for a Range-verified static data origin.
