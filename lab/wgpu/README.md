@@ -1,0 +1,62 @@
+# Campus renderer · wgpu
+
+A standalone Rust client for `njupt-twin/1`. Point it at a directory containing a compiled **manifest.json** and **twin.pack**. Camera and time are the only external view inputs; room lights are an optional set of manifest room indices. No map source, photographic observations, textures, or network service is required for native rendering.
+
+## Run
+
+From this directory, with Rust/Cargo installed:
+
+```sh
+cargo test --locked
+cargo run --locked --release --bin render -- --data ../../build/twin --view
+cargo run --locked --release --bin render -- --data ../../build/twin --camera benchmarks/camera.json --time 2026-06-21T10:00:00+08:00 --out day.png
+cargo run --locked --release --bin render -- --data ../../build/twin --camera benchmarks/camera.json --time 2026-06-21T21:00:00+08:00 --lights '[319,334,369]' --out night.png
+cargo run --locked --release --bin render -- --data ../../build/twin --bench
+```
+
+`--view`: drag to orbit, right-drag to pan, wheel to zoom, click a building to show its public ID in the title. Headless output uses the same pipeline as the window. Windows can select `WGPU_BACKEND=vulkan` or `dx12`. Camera coordinates are local meters east/north/up, quaternion **xyzw camera-to-world, -Z forward, +Y up**, FOV vertical in degrees. ISO times with offsets describe instants; unqualified times mean Beijing.
+
+### Browser and phone browser
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked wasm-bindgen-cli --version 0.2.130
+python build-web.py
+node serve.mjs ../../build/twin 8317
+```
+
+Open `http://127.0.0.1:8317/`. Use `?bench=1` for the paired 30-second route, `?backend=gl` to force WebGL 2, `?backend=webgpu` to force WebGPU, `?time=2026-06-21T21:00:00%2B08:00&lights=[319,334]` to view lights. Tap to select; two fingers pan/pinch. The benchmark writes JSON to the disclosure panel and `window.campusMetrics`. To serve a real device use HTTPS, or loopback via a user-approved USB reverse. Do not enable unsafe browser flags for production.
+
+WebGPU is tried first. If its adapter or context creation fails, a fresh canvas tries WebGL 2; both backends share scene, materials and camera code. The build script adapts the retired WebGPU component-limit key at the wasm import boundary for present-day browsers. No browser globals are changed. The static host streams a **single byte range** per fetch: manifest → eager → one request per first visible chunk. A server returning 200 or a mismatched Content-Range fails without accepting the full pack. Wheel/pinch navigation considers chunks not yet seen; ID picking tests bounding boxes then actual triangles.
+
+### Offline Android APK (WebView host)
+
+After building `web/pkg`, set `ANDROID_HOME` and `JAVA_HOME` to an Android SDK with build-tools / platform JAR and a JDK, then:
+
+```sh
+python android/build.py --data ../../build/twin --out results/campus-twin-debug.apk
+```
+
+This generates a signed test APK with the same Rust/WASM renderer, web page, manifest and pack. The WebView intercepts its own HTTPS origin and serves bounded pack ranges from APK assets. No INTERNET permission, emulator, Gradle download, or server is required at runtime. APK signing is intentionally per build, with a disposable debug identity; use your own stable release key for distribution. This is **not** an Android-native Vulkan implementation. Device frame times require a separate on-device run.
+
+## Rendering and cost
+
+The loader validates mesh ranges/indices, handles shared palette references and per-instance quantized transforms, and retires only the matching coarse building after successfully accepting detail. Current prototype bakes loaded world-space vertices into one indexed batch. This gives **4 draws/frame** independent of visible building count (two shadow cascades, opaque geometry, full-screen resolve); rebuilding a batch on every loaded tile or lighting change is a CPU/memory tradeoff. For many detailed blocks, use separate persistent tile/instance buffers and measure memory before expanding campus coverage.
+
+The fragment shader implements GGX/Schlick microfacet lighting, 12 physical-scale procedural material patterns, roughness/metallicity, and baked vertex AO. Sun direction uses Nanjing latitude and longitude and the actual date/time. Two camera-following shadow projections cover a near and far radius; the opaque pass writes compressed radiance plus octahedral normal/log-depth. The full-screen resolve adds depth-neighborhood ambient occlusion, analytic sky, aerial haze, bloom and contrast-based edge smoothing, then applies a filmic curve. Water varies with elapsed time. Room windows emit after dusk only when their room is in the supplied set. The mark-up/pixel art of real buildings still comes from compiler output; shading cannot reconstruct an unmodeled building.
+
+## Measured evidence
+
+One fixed 960×540 orbit, 50° vertical FOV, aimed at (-40,-545,8), eye offset (160 sin θ,-160 cos θ,105), θ covering 2π in 30 s. Time 2026-06-21 10:00 Beijing. Scene pack SHA-256 `37479bd6703849fad535cb28fddca26e1ab6b77ec17e530fba4b9d6b9aefb8b2`: 20,167-byte manifest, 892,660-byte eager, 181,144-byte detail block, **82,190 rendered triangles** with detail. This is the compressed 教3 test scene, not a claim for the final campus.
+
+See [benchmarks/windows.json](benchmarks/windows.json) for exact samples. Browser values measure RAF intervals of a dedicated headless Chrome window and initial eager presentation from JS entry; local Vulkan values measure blocking offscreen frame completion since native entry, not desktop presentation FPS. First-frame resource body bytes in the JSON include JS/WASM and are distinct from scene bytes; the test served uncompressed files on loopback rather than emulating CDN latency.
+
+| Windows test | First frame | Mean frame | P95 frame | Scene bytes before first frame / total |
+|---|---:|---:|---:|---:|
+| Native Vulkan, RTX 5060 Laptop | 207.47 ms | 0.3001 ms | 0.3527 ms | 912,827 / 1,093,971 read locally |
+| Chrome WebGPU | 229.60 ms | 4.204 ms | 4.30 ms | 912,827 / 1,093,971 fetched |
+| Chrome WebGL 2, ANGLE D3D11 / RTX 5060 Laptop | 388.10 ms | 4.169 ms | 4.30 ms | 912,827 / 1,093,971 fetched |
+
+Both Chrome runs returned building ID **仙林/教3** and displayed the campus in screenshots. Both recorded exactly two pack ranges: bytes 0–892659 and 892660–1073803. WebGPU did not disclose an adapter model. On Linux, the headless CLI rendered day and night using Vulkan SwiftShader. Switching all 58 room IDs present in the test chunk on at night changed 13,327 of 518,400 pixels (maximum channel difference 230). Room-selected tests verify the neighbor remains unlit. Four Rust regression tests cover validated detail replacement, palette reuse, exact ray hits, per-room lighting and UTC+8 solar timing.
+
+The minimal website (`index.html`, `app.js`, generated wasm and JS) is **1,127,679 bytes** summed after gzip level 9 per file; scene excluded. Source line counts (`splitlines`, including blank lines and comments, excluding generated files and locks): 1,589 Rust/WGSL/browser; 61 Android host/manifest; 168 test, build and server. An Android debug APK was packaged and verified with v2/v3 signing, **2,220,840 bytes**. Physical Android runtime was not measured; an in-use phone was left untouched. D3D12 is a supported native backend but was not benchmarked. Campus-wide recognition accuracy, matched-photo IoU, and comparison to the existing online map are separate evaluations.

@@ -1,0 +1,9 @@
+// Run with node >=22 and a Chrome --remote-debugging-port whose numeric port is argv[2].
+import fs from 'node:fs/promises';
+const [, , port, url, output]=process.argv;
+const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();const tab=tabs.find(x=>x.type==='page');const ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise((res,rej)=>{ws.onopen=res;ws.onerror=rej;});let seq=0;
+function command(method,params={}){return new Promise((res,rej)=>{let id=++seq;const h=m=>{const r=JSON.parse(m.data);if(r.id===id){ws.removeEventListener('message',h);r.error?rej(r.error):res(r.result);}};ws.addEventListener('message',h);ws.send(JSON.stringify({id,method,params}));});}
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.method==='Log.entryAdded')console.error(m.params.entry.text);if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')console.error(m.params.args.map(i=>i.description||i.value).join(' '));});
+await command('Runtime.enable');await command('Log.enable');await command('Page.navigate',{url});
+let st=null;for(let i=0;i<180;i++){await new Promise(r=>setTimeout(r,500));let s=await command('Runtime.evaluate',{expression:'JSON.stringify(window.campusMetrics||null)',returnByValue:true});st=JSON.parse(s.result.value);if(st?.done||st?.errors?.length>1)break;}
+if(st?.done){let click=await command('Runtime.evaluate',{expression:'window.campusPick(.5,.56)',returnByValue:true});st.pick_sample=click.result.value??null;const im=await command('Page.captureScreenshot',{format:'png'});await fs.writeFile(output+'.png',Buffer.from(im.data,'base64'));}await fs.writeFile(output+'.json',JSON.stringify(st,null,2));console.log(st);ws.close();if(!st?.done)process.exitCode=1;

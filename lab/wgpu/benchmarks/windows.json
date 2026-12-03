@@ -1,0 +1,80 @@
+{
+  "scene": {
+    "format": "njupt-twin/1",
+    "sha256": "37479bd6703849fad535cb28fddca26e1ab6b77ec17e530fba4b9d6b9aefb8b2",
+    "eager_bytes": 892660,
+    "manifest_bytes": 20167
+  },
+  "results": [
+    {
+      "average_frame_ms": 0.3001189121841459,
+      "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+      "draw_calls_per_frame": 4,
+      "duration_s": 30.0011968,
+      "first_frame_ms": 207.47129999999999,
+      "first_frame_scene_bytes": 912827,
+      "frames": 99925,
+      "height": 540,
+      "mode": "native offscreen; waits for GPU each frame",
+      "p95_frame_ms": 0.3527,
+      "scene_bytes": 1093971,
+      "width": 960
+    },
+    {
+      "average_frame_ms": 4.168816008893944,
+      "backend": "Gl: ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "done": true,
+      "draw_calls_per_frame": 4,
+      "duration_s": 30.003,
+      "errors": [],
+      "first_frame_ms": 388.10000002384186,
+      "first_frame_resource_body_bytes": 5533865,
+      "first_frame_scene_bytes": 912827,
+      "frames": 7196,
+      "height": 540,
+      "p95_frame_ms": 4.299999999999272,
+      "pick_sample": "仙林/教3",
+      "ranges": [
+        [
+          0,
+          892659
+        ],
+        [
+          892660,
+          1073803
+        ]
+      ],
+      "ready": true,
+      "scene_bytes": 1093971,
+      "width": 960
+    },
+    {
+      "average_frame_ms": 4.203713565020864,
+      "backend": "BrowserWebGpu: ",
+      "done": true,
+      "draw_calls_per_frame": 4,
+      "duration_s": 30.00189999998808,
+      "errors": [],
+      "first_frame_ms": 229.60000002384186,
+      "first_frame_resource_body_bytes": 5534337,
+      "first_frame_scene_bytes": 912827,
+      "frames": 7136,
+      "height": 540,
+      "p95_frame_ms": 4.299999999999272,
+      "pick_sample": "仙林/教3",
+      "ranges": [
+        [
+          0,
+          892659
+        ],
+        [
+          892660,
+          1073803
+        ]
+      ],
+      "ready": true,
+      "scene_bytes": 1093971,
+      "width": 960
+    }
+  ]
+}

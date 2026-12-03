@@ -1,0 +1,575 @@
+//! The native, WebGPU, and WebGL 2 paths share the same draw graph and WGSL.
+use crate::scene::*;
+use anyhow::{Context, Result};
+use bytemuck::{Pod, Zeroable};
+use glam::{Mat4, Quat, Vec3};
+use wgpu::{self as w, util::DeviceExt};
+const RG: w::TextureFormat = w::TextureFormat::Rgba8Unorm;
+const DEP: w::TextureFormat = w::TextureFormat::Depth24Plus;
+const ATTRS: [w::VertexAttribute; 6] =
+    w::vertex_attr_array![0=>Float32x3,1=>Float32x3,2=>Float32x2,3=>Float32,4=>Uint32,5=>Float32];
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct Frame {
+    vp: [f32; 16],
+    inv: [f32; 16],
+    near: [f32; 16],
+    far: [f32; 16],
+    eye: [f32; 4],
+    sun: [f32; 4],
+    screen: [f32; 4],
+}
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct Mat {
+    base: [f32; 4],
+    joint: [f32; 4],
+    size: [f32; 4],
+    extra: [f32; 4],
+}
+pub struct Renderer {
+    pub device: w::Device,
+    pub queue: w::Queue,
+    pub adapter_name: String,
+    pub format: w::TextureFormat,
+    pub geometry: Geometry,
+    vertex: w::Buffer,
+    index: w::Buffer,
+    index_count: u32,
+    frame: w::Buffer,
+    lights: [w::Buffer; 2],
+    shade: w::RenderPipeline,
+    shadow: w::RenderPipeline,
+    post: w::RenderPipeline,
+    sh_group: [w::BindGroup; 2],
+    surf_group: w::BindGroup,
+    post_layout: w::BindGroupLayout,
+    post_group: w::BindGroup,
+    shadows: [w::TextureView; 2],
+    hdr: w::TextureView,
+    nd: w::TextureView,
+    depth: w::TextureView,
+    point: w::Sampler,
+    width: u32,
+    height: u32,
+}
+fn texture(
+    d: &w::Device,
+    label: &str,
+    width: u32,
+    height: u32,
+    format: w::TextureFormat,
+    sample: bool,
+) -> w::TextureView {
+    d.create_texture(&w::TextureDescriptor {
+        label: Some(label),
+        size: w::Extent3d {
+            width,
+            height,
+            depth_or_array_layers: 1,
+        },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: w::TextureDimension::D2,
+        format,
+        usage: w::TextureUsages::RENDER_ATTACHMENT
+            | if sample {
+                w::TextureUsages::TEXTURE_BINDING
+            } else {
+                w::TextureUsages::empty()
+            },
+        view_formats: &[],
+    })
+    .create_view(&Default::default())
+}
+fn mesh_buffers(d: &w::Device, g: &Geometry) -> (w::Buffer, w::Buffer, u32) {
+    let buf = |name, bytes: &[u8], usage| {
+        d.create_buffer_init(&w::util::BufferInitDescriptor {
+            label: Some(name),
+            contents: if bytes.is_empty() { &[0u8; 4] } else { bytes },
+            usage,
+        })
+    };
+    (
+        buf(
+            "world vertices",
+            bytemuck::cast_slice(&g.v),
+            w::BufferUsages::VERTEX,
+        ),
+        buf(
+            "indices",
+            bytemuck::cast_slice(&g.i),
+            w::BufferUsages::INDEX,
+        ),
+        g.i.len() as u32,
+    )
+}
+fn uniform(d: &w::Device, label: &str, bytes: &[u8]) -> w::Buffer {
+    d.create_buffer_init(&w::util::BufferInitDescriptor {
+        label: Some(label),
+        contents: bytes,
+        usage: w::BufferUsages::UNIFORM | w::BufferUsages::COPY_DST,
+    })
+}
+fn group(d: &w::Device, l: &w::BindGroupLayout, entries: &[w::BindingResource]) -> w::BindGroup {
+    d.create_bind_group(&w::BindGroupDescriptor {
+        label: None,
+        layout: l,
+        entries: &entries
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(i, resource)| w::BindGroupEntry {
+                binding: i as u32,
+                resource,
+            })
+            .collect::<Vec<_>>(),
+    })
+}
+fn layout(d: &w::Device, items: &[(w::ShaderStages, w::BindingType)]) -> w::BindGroupLayout {
+    d.create_bind_group_layout(&w::BindGroupLayoutDescriptor {
+        label: None,
+        entries: &items
+            .iter()
+            .cloned()
+            .enumerate()
+            .map(|(i, (visibility, ty))| w::BindGroupLayoutEntry {
+                binding: i as u32,
+                visibility,
+                ty,
+                count: None,
+            })
+            .collect::<Vec<_>>(),
+    })
+}
+fn draw_pipe(
+    d: &w::Device,
+    name: &str,
+    src: &str,
+    bind: &w::BindGroupLayout,
+    formats: &[w::TextureFormat],
+    vb: bool,
+    depth: bool,
+) -> w::RenderPipeline {
+    let module = d.create_shader_module(w::ShaderModuleDescriptor {
+        label: Some(name),
+        source: w::ShaderSource::Wgsl(src.into()),
+    });
+    let pipe_layout = d.create_pipeline_layout(&w::PipelineLayoutDescriptor {
+        label: Some(name),
+        bind_group_layouts: &[bind],
+        push_constant_ranges: &[],
+    });
+    let targets = formats
+        .iter()
+        .map(|f| {
+            Some(w::ColorTargetState {
+                format: *f,
+                blend: None,
+                write_mask: w::ColorWrites::ALL,
+            })
+        })
+        .collect::<Vec<_>>();
+    let vertices = [w::VertexBufferLayout {
+        array_stride: std::mem::size_of::<Vertex>() as u64,
+        step_mode: w::VertexStepMode::Vertex,
+        attributes: if formats.is_empty() {
+            &ATTRS[..1]
+        } else {
+            &ATTRS
+        },
+    }];
+    d.create_render_pipeline(&w::RenderPipelineDescriptor {
+        label: Some(name),
+        layout: Some(&pipe_layout),
+        vertex: w::VertexState {
+            module: &module,
+            entry_point: "vs",
+            compilation_options: Default::default(),
+            buffers: if vb { &vertices } else { &[] },
+        },
+        fragment: (!formats.is_empty()).then_some(w::FragmentState {
+            module: &module,
+            entry_point: "fs",
+            compilation_options: Default::default(),
+            targets: &targets,
+        }),
+        primitive: w::PrimitiveState {
+            cull_mode: None,
+            ..Default::default()
+        },
+        depth_stencil: depth.then_some(w::DepthStencilState {
+            format: DEP,
+            depth_write_enabled: true,
+            depth_compare: w::CompareFunction::LessEqual,
+            stencil: Default::default(),
+            bias: if formats.is_empty() {
+                w::DepthBiasState {
+                    constant: 1,
+                    slope_scale: 1.2,
+                    clamp: 0.,
+                }
+            } else {
+                Default::default()
+            },
+        }),
+        multisample: Default::default(),
+        multiview: None,
+    })
+}
+impl Renderer {
+    pub async fn create(
+        instance: &w::Instance,
+        surface: Option<&w::Surface<'_>>,
+        scene: &Scene,
+        width: u32,
+        height: u32,
+    ) -> Result<(Self, Option<w::SurfaceConfiguration>)> {
+        let ad = instance
+            .request_adapter(&w::RequestAdapterOptions {
+                power_preference: w::PowerPreference::HighPerformance,
+                force_fallback_adapter: false,
+                compatible_surface: surface,
+            })
+            .await
+            .context("no compatible GPU adapter")?;
+        let info = ad.get_info();
+        let adapter_name = format!("{:?}: {}", info.backend, info.name);
+        let config = surface.and_then(|s| s.get_default_config(&ad, width, height));
+        let format = config
+            .as_ref()
+            .map_or(w::TextureFormat::Rgba8UnormSrgb, |c| c.format);
+        let (d, q) = ad
+            .request_device(
+                &w::DeviceDescriptor {
+                    label: Some("campus GPU"),
+                    required_features: w::Features::empty(),
+                    required_limits: w::Limits::downlevel_webgl2_defaults()
+                        .using_resolution(ad.limits()),
+                },
+                None,
+            )
+            .await?;
+        if let (Some(s), Some(c)) = (surface, config.as_ref()) {
+            s.configure(&d, c);
+        }
+        let mut mats = [Mat::zeroed(); 64];
+        for (j, m) in scene.manifest.materials.iter().enumerate() {
+            let b = rgb(&m.base_color)?;
+            let jc = rgb(m.pattern.joint_color.as_ref().unwrap_or(&m.base_color))?;
+            let sz = m.pattern.size_m.unwrap_or([1., 1.]);
+            let k = [
+                "plain", "tile", "brick", "stone", "paving", "asphalt", "grass", "glass", "metal",
+                "water", "foliage", "bark",
+            ]
+            .iter()
+            .position(|s| *s == m.pattern.kind)
+            .unwrap_or(0);
+            mats[j] = Mat {
+                base: [b[0], b[1], b[2], m.roughness],
+                joint: [jc[0], jc[1], jc[2], m.metallic],
+                size: [sz[0], sz[1], m.pattern.joint_m.unwrap_or(0.005), k as f32],
+                extra: [
+                    m.pattern.variation.unwrap_or(0.),
+                    (m.emission.as_deref() == Some("room")) as u8 as f32,
+                    0.,
+                    0.,
+                ],
+            };
+        }
+        let palette = uniform(&d, "materials", bytemuck::cast_slice(&mats));
+        let frame = uniform(&d, "frame", bytemuck::bytes_of(&Frame::zeroed()));
+        let lights = [0, 1].map(|_| uniform(&d, "cascade", &[0u8; 64]));
+        let shadows = [0, 1].map(|_| texture(&d, "shadow atlas tile", 1024, 1024, DEP, true));
+        let comp = d.create_sampler(&w::SamplerDescriptor {
+            label: Some("shadow PCF"),
+            compare: Some(w::CompareFunction::LessEqual),
+            mag_filter: w::FilterMode::Linear,
+            min_filter: w::FilterMode::Linear,
+            ..Default::default()
+        });
+        let uni = w::BindingType::Buffer {
+            ty: w::BufferBindingType::Uniform,
+            has_dynamic_offset: false,
+            min_binding_size: None,
+        };
+        let tex = |sample_type| w::BindingType::Texture {
+            sample_type,
+            view_dimension: w::TextureViewDimension::D2,
+            multisampled: false,
+        };
+        let fr = w::ShaderStages::FRAGMENT;
+        let vx = w::ShaderStages::VERTEX;
+        let sf = layout(
+            &d,
+            &[
+                (fr | vx, uni),
+                (fr, uni),
+                (fr, tex(w::TextureSampleType::Depth)),
+                (fr, tex(w::TextureSampleType::Depth)),
+                (
+                    fr,
+                    w::BindingType::Sampler(w::SamplerBindingType::Comparison),
+                ),
+            ],
+        );
+        let sl = layout(&d, &[(vx, uni)]);
+        let pl = layout(
+            &d,
+            &[
+                (fr, uni),
+                (fr, tex(w::TextureSampleType::Float { filterable: true })),
+                (fr, tex(w::TextureSampleType::Float { filterable: true })),
+                (
+                    fr,
+                    w::BindingType::Sampler(w::SamplerBindingType::Filtering),
+                ),
+            ],
+        );
+        let sh_group = [0, 1].map(|i| group(&d, &sl, &[lights[i].as_entire_binding()]));
+        let tv = w::BindingResource::TextureView;
+        let sp = w::BindingResource::Sampler;
+        let surf_group = group(
+            &d,
+            &sf,
+            &[
+                frame.as_entire_binding(),
+                palette.as_entire_binding(),
+                tv(&shadows[0]),
+                tv(&shadows[1]),
+                sp(&comp),
+            ],
+        );
+        let hdr = texture(&d, "linear compressed radiance", width, height, RG, true);
+        let nd = texture(&d, "normal and depth", width, height, RG, true);
+        let depth = texture(&d, "depth", width, height, DEP, false);
+        let point = d.create_sampler(&Default::default());
+        let post_group = group(
+            &d,
+            &pl,
+            &[frame.as_entire_binding(), tv(&hdr), tv(&nd), sp(&point)],
+        );
+        let shade = draw_pipe(
+            &d,
+            "materials",
+            include_str!("surface.wgsl"),
+            &sf,
+            &[RG, RG],
+            true,
+            true,
+        );
+        let shadow = draw_pipe(
+            &d,
+            "shadow",
+            include_str!("shadow.wgsl"),
+            &sl,
+            &[],
+            true,
+            true,
+        );
+        let post = draw_pipe(
+            &d,
+            "resolve",
+            include_str!("post.wgsl"),
+            &pl,
+            &[format],
+            false,
+            false,
+        );
+        let geometry = scene.bake();
+        let (vertex, index, index_count) = mesh_buffers(&d, &geometry);
+        Ok((
+            Self {
+                device: d,
+                queue: q,
+                adapter_name,
+                format,
+                geometry,
+                vertex,
+                index,
+                index_count,
+                frame,
+                lights,
+                shade,
+                shadow,
+                post,
+                sh_group,
+                surf_group,
+                post_layout: pl,
+                post_group,
+                shadows,
+                hdr,
+                nd,
+                depth,
+                point,
+                width,
+                height,
+            },
+            config,
+        ))
+    }
+    pub fn reload(&mut self, s: &Scene) {
+        self.geometry = s.bake();
+        (self.vertex, self.index, self.index_count) = mesh_buffers(&self.device, &self.geometry);
+    }
+    pub fn resize(&mut self, width: u32, height: u32) {
+        if self.width == width && self.height == height {
+            return;
+        }
+        self.width = width;
+        self.height = height;
+        let d = &self.device;
+        self.hdr = texture(d, "radiance", width, height, RG, true);
+        self.nd = texture(d, "normal depth", width, height, RG, true);
+        self.depth = texture(d, "depth", width, height, DEP, false);
+        self.post_group = group(
+            d,
+            &self.post_layout,
+            &[
+                self.frame.as_entire_binding(),
+                w::BindingResource::TextureView(&self.hdr),
+                w::BindingResource::TextureView(&self.nd),
+                w::BindingResource::Sampler(&self.point),
+            ],
+        );
+    }
+    pub fn draw(&self, target: &w::TextureView, cam: &Camera, sun: Vec3, anim: f32) -> u32 {
+        let vp = cam.vp();
+        let eye: Vec3 = cam.position.into();
+        let dir = Quat::from_array(cam.quaternion).normalize() * Vec3::NEG_Z;
+        let light = if sun.z < 0.025 {
+            Vec3::new(sun.x, sun.y, 0.025).normalize()
+        } else {
+            sun
+        };
+        let up = if light.z.abs() > 0.97 {
+            Vec3::Y
+        } else {
+            Vec3::Z
+        };
+        let shadow = [(80., 130.), (650., 850.)].map(|(dist, r)| {
+            let center = eye + dir * dist;
+            let rot = Mat4::look_at_rh(Vec3::ZERO, -light, up);
+            let ctr = rot.transform_point3(center);
+            let texel = 2. * r / 1024.;
+            let snapped = rot.inverse().transform_point3(Vec3::new(
+                (ctr.x / texel).round() * texel,
+                (ctr.y / texel).round() * texel,
+                ctr.z,
+            ));
+            Mat4::orthographic_rh(-r, r, -r, r, 0.1, 4500.)
+                * Mat4::look_at_rh(snapped + light * 2000., snapped, up)
+        });
+        self.queue.write_buffer(
+            &self.frame,
+            0,
+            bytemuck::bytes_of(&Frame {
+                vp: vp.to_cols_array(),
+                inv: vp.inverse().to_cols_array(),
+                near: shadow[0].to_cols_array(),
+                far: shadow[1].to_cols_array(),
+                eye: eye.extend(1.).to_array(),
+                sun: sun.extend(0.).to_array(),
+                screen: [
+                    self.width as f32,
+                    self.height as f32,
+                    anim,
+                    (!self.format.is_srgb()) as u8 as f32,
+                ],
+            }),
+        );
+        let mut e = self.device.create_command_encoder(&Default::default());
+        let op = |x| w::Operations {
+            load: w::LoadOp::Clear(x),
+            store: w::StoreOp::Store,
+        };
+        let depth = |view| w::RenderPassDepthStencilAttachment {
+            view,
+            depth_ops: Some(w::Operations {
+                load: w::LoadOp::Clear(1.),
+                store: w::StoreOp::Store,
+            }),
+            stencil_ops: None,
+        };
+        for j in 0..2 {
+            self.queue.write_buffer(
+                &self.lights[j],
+                0,
+                bytemuck::cast_slice(&shadow[j].to_cols_array()),
+            );
+            let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("cascade"),
+                color_attachments: &[],
+                depth_stencil_attachment: Some(depth(&self.shadows[j])),
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            p.set_pipeline(&self.shadow);
+            p.set_bind_group(0, &self.sh_group[j], &[]);
+            p.set_vertex_buffer(0, self.vertex.slice(..));
+            p.set_index_buffer(self.index.slice(..), w::IndexFormat::Uint32);
+            p.draw_indexed(0..self.index_count, 0, 0..1);
+        }
+        // WebGL 2 forbids drawBuffers([COLOR_ATTACHMENT1]) without a NONE slot 0.
+        // Clear the second MRT as attachment 0, then load it in the geometry pass.
+        {
+            let _clear = e.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("clear normal/depth"),
+                color_attachments: &[Some(w::RenderPassColorAttachment {
+                    view: &self.nd,
+                    resolve_target: None,
+                    ops: op(w::Color::WHITE),
+                })],
+                depth_stencil_attachment: None,
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+        }
+        {
+            let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("opaque geometry"),
+                color_attachments: &[
+                    Some(w::RenderPassColorAttachment {
+                        view: &self.hdr,
+                        resolve_target: None,
+                        ops: op(w::Color::TRANSPARENT),
+                    }),
+                    Some(w::RenderPassColorAttachment {
+                        view: &self.nd,
+                        resolve_target: None,
+                        ops: w::Operations {
+                            load: w::LoadOp::Load,
+                            store: w::StoreOp::Store,
+                        },
+                    }),
+                ],
+                depth_stencil_attachment: Some(depth(&self.depth)),
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            p.set_pipeline(&self.shade);
+            p.set_bind_group(0, &self.surf_group, &[]);
+            p.set_vertex_buffer(0, self.vertex.slice(..));
+            p.set_index_buffer(self.index.slice(..), w::IndexFormat::Uint32);
+            p.draw_indexed(0..self.index_count, 0, 0..1);
+        }
+        {
+            let mut p = e.begin_render_pass(&w::RenderPassDescriptor {
+                label: Some("SSAO + bloom + AA + filmic output"),
+                color_attachments: &[Some(w::RenderPassColorAttachment {
+                    view: target,
+                    resolve_target: None,
+                    ops: op(w::Color::BLACK),
+                })],
+                depth_stencil_attachment: None,
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            p.set_pipeline(&self.post);
+            p.set_bind_group(0, &self.post_group, &[]);
+            p.draw(0..3, 0..1);
+        }
+        self.queue.submit(Some(e.finish()));
+        4
+    }
+}
