@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from .camera_profile import excluded_material_ids, load as load_camera, target
 
 
 def _size(camera):
@@ -30,9 +31,9 @@ def _raster(size, polygons):
     return np.asarray(mask) > 0
 
 
-def reference_masks(camera, region=None):
+def reference_masks(camera, region=None, occlusion=None):
     size = _size(camera)
-    ref = (camera['silhouette'] if region is None
+    ref = (target(camera) if region is None
            else camera.get('additional_regions', {})[region])
     selected = _raster(size, ref['positive_polygons'])
     for poly in ref.get('holes', []):
@@ -41,6 +42,12 @@ def reference_masks(camera, region=None):
              else np.ones(selected.shape, dtype=bool))
     for poly in ref.get('ignore_polygons', []):
         valid &= ~_raster(size, [poly])
+    if occlusion is not None:
+        # White/true means unevaluable foreground; never recode it as background.
+        # A genuine non-target object (terrace, water reflection) stays valid.
+        if occlusion.shape != valid.shape:
+            raise ValueError('occlusion mask must use native camera size')
+        valid &= ~occlusion.astype(bool)
     return selected, valid
 
 
@@ -73,7 +80,8 @@ def packed_silhouette(camera, directory):
         return read_section(blob[i:i+r['length']])
     eager = section(manifest['eager'])
     palette_size = sum(bool(row[6] & PALETTE) for row in eager[0])
-    ids = {manifest['buildings'].index(b) for b in camera['silhouette']['buildings']}
+    ids = {manifest['buildings'].index(b) for b in target(camera)['buildings']}
+    excluded = excluded_material_ids(camera, manifest)
     detailed = {b for chunk in manifest['chunks'] for b in chunk['buildings']}
     chunks = [c for c in manifest['chunks'] if ids.intersection(c['buildings'])]
     img = Image.new('L', _size(camera), 0)
@@ -88,7 +96,9 @@ def packed_silhouette(camera, directory):
             else:
                 table, v, ix, _ = local
                 mesh -= palette_size if is_chunk else 0
-            off, nv, fi, ni, scale, _, _ = table[mesh]
+            off, nv, fi, ni, scale, material, _ = table[mesh]
+            if material in excluded:
+                continue
             rot = quaternion_matrix([qx, qy, qz, qw])
             vertices = (v['p'][off:off+nv] * scale) @ rot.T + [x, y, z]
             pixels, depth = _project(camera, vertices)
@@ -164,10 +174,12 @@ def main():
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument('--render', type=Path); group.add_argument('--pack-dir', type=Path)
     p.add_argument('--region', help='named extra region; omit for the primary per-frame benchmark')
+    p.add_argument('--score-set', type=Path, help='use a frozen external annotation set for either camera revision')
+    p.add_argument('--occlusion-mask', type=Path, help='native binary image: white = ignore in both masks')
     p.add_argument('--rgb', help='object RGB in semantic render (e.g. 255,0,0)')
     p.add_argument('--save-mask', type=Path)
     args = p.parse_args()
-    cam = json.loads(args.camera.read_bytes())
+    cam = load_camera(args.camera, args.score_set)
     if args.region and args.region not in cam.get('additional_regions', {}):
         p.error('no such extra region for this frame')
     rgb = list(map(int, args.rgb.split(','))) if args.rgb else None
@@ -175,9 +187,10 @@ def main():
         p.error('--rgb needs three 8-bit integers')
     mask = (read_mask(args.render, _size(cam), rgb) if args.render
             else packed_silhouette(cam, args.pack_dir))
+    ignore = read_mask(args.occlusion_mask, _size(cam)) if args.occlusion_mask else None
     if args.save_mask:
         Image.fromarray(mask.astype(np.uint8)*255).save(args.save_mask)
-    print(json.dumps(measure(mask, *reference_masks(cam, args.region)), indent=2, allow_nan=False))
+    print(json.dumps(measure(mask, *reference_masks(cam, args.region, ignore)), indent=2, allow_nan=False))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,1018 @@
+{
+  "control_source_pack": "f40de44893799c84a91f6ba806d46d0777c6d3b5",
+  "physical_anchor_groups": [
+    "mapped-fixed-roof-box",
+    "portal-near-0",
+    "portal-near-1",
+    "portal-near-2",
+    "portal-rear-1",
+    "portal-rear-2"
+  ],
+  "focal_px": 911.69362,
+  "focal_bounds_px": [
+    540.0,
+    4050.0
+  ],
+  "normalized_fit_cost": 22.17737603,
+  "world_span_east_north_up_m": [
+    80.711,
+    15.959,
+    23.5
+  ],
+  "world_centered_singular_values_m": [
+    83.51889,
+    23.48568,
+    10.25185
+  ],
+  "frames": {
+    "BV1S3411H7VX-197.5": {
+      "fit": {
+        "near-foot-n2": {
+          "predicted_xy": [
+            1246.35,
+            592.973
+          ],
+          "delta_xy": [
+            -13.65,
+            -6.027
+          ],
+          "error_px": 14.921,
+          "depth_m": 103.546
+        },
+        "near-cap-n2": {
+          "predicted_xy": [
+            1248.398,
+            478.072
+          ],
+          "delta_xy": [
+            -16.602,
+            -1.928
+          ],
+          "error_px": 16.714,
+          "depth_m": 101.313
+        },
+        "near-foot-n1": {
+          "predicted_xy": [
+            1410.07,
+            573.44
+          ],
+          "delta_xy": [
+            0.07,
+            -6.56
+          ],
+          "error_px": 6.56,
+          "depth_m": 110.256
+        },
+        "near-cap-n1": {
+          "predicted_xy": [
+            1415.375,
+            465.273
+          ],
+          "delta_xy": [
+            -2.625,
+            -3.727
+          ],
+          "error_px": 4.559,
+          "depth_m": 108.023
+        },
+        "near-foot-n0": {
+          "predicted_xy": [
+            1481.525,
+            564.915
+          ],
+          "delta_xy": [
+            3.525,
+            1.915
+          ],
+          "error_px": 4.011,
+          "depth_m": 113.466
+        },
+        "near-cap-n0": {
+          "predicted_xy": [
+            1488.112,
+            459.697
+          ],
+          "delta_xy": [
+            2.112,
+            -0.303
+          ],
+          "error_px": 2.133,
+          "depth_m": 111.233
+        },
+        "rear-foot-s2": {
+          "predicted_xy": [
+            1197.376,
+            576.019
+          ],
+          "delta_xy": [
+            -1.624,
+            10.019
+          ],
+          "error_px": 10.15,
+          "depth_m": 113.108
+        },
+        "rear-foot-s1": {
+          "predicted_xy": [
+            1350.773,
+            558.995
+          ],
+          "delta_xy": [
+            6.773,
+            5.995
+          ],
+          "error_px": 9.045,
+          "depth_m": 119.819
+        },
+        "cap-west-north": {
+          "predicted_xy": [
+            1017.723,
+            393.41
+          ],
+          "delta_xy": [
+            35.723,
+            2.41
+          ],
+          "error_px": 35.804,
+          "depth_m": 87.556
+        },
+        "cap-east-north": {
+          "predicted_xy": [
+            829.645,
+            401.253
+          ],
+          "delta_xy": [
+            -3.355,
+            -0.747
+          ],
+          "error_px": 3.437,
+          "depth_m": 82.131
+        }
+      },
+      "holdout": {
+        "cap-east-south": {
+          "predicted_xy": [
+            798.016,
+            399.594
+          ],
+          "delta_xy": [
+            -2.984,
+            14.594
+          ],
+          "error_px": 14.896,
+          "depth_m": 101.494
+        }
+      },
+      "excluded_diagnostic": {
+        "teach1-northeast": {
+          "predicted_xy": [
+            1712.272,
+            417.301
+          ],
+          "delta_xy": [
+            56.272,
+            -8.699
+          ],
+          "error_px": 56.94,
+          "depth_m": 90.799
+        },
+        "shore-west-turn": {
+          "predicted_xy": [
+            1127.022,
+            632.039
+          ],
+          "delta_xy": [
+            -124.978,
+            -79.961
+          ],
+          "error_px": 148.369,
+          "depth_m": 89.263
+        }
+      },
+      "fit_rms_px": 14.37,
+      "holdout_rms_px": 14.896,
+      "image_span_px": [
+        653.0,
+        208.0
+      ],
+      "control_depth_span_m": [
+        82.131,
+        119.819
+      ],
+      "leave_anchor_out": [
+        107.081,
+        105.789,
+        9.307,
+        8.147,
+        9.319,
+        7.883,
+        43.299,
+        43.97,
+        14.7,
+        16.925
+      ],
+      "leave_anchor_out_rms_px": 52.221
+    },
+    "BV1S3411H7VX-198": {
+      "fit": {
+        "near-foot-n2": {
+          "predicted_xy": [
+            1182.852,
+            580.374
+          ],
+          "delta_xy": [
+            -8.148,
+            -7.626
+          ],
+          "error_px": 11.16,
+          "depth_m": 107.91
+        },
+        "near-cap-n2": {
+          "predicted_xy": [
+            1183.602,
+            470.484
+          ],
+          "delta_xy": [
+            -13.398,
+            -5.516
+          ],
+          "error_px": 14.489,
+          "depth_m": 105.187
+        },
+        "near-foot-n1": {
+          "predicted_xy": [
+            1321.585,
+            553.114
+          ],
+          "delta_xy": [
+            -0.415,
+            -6.886
+          ],
+          "error_px": 6.899,
+          "depth_m": 118.011
+        },
+        "near-cap-n1": {
+          "predicted_xy": [
+            1325.546,
+            452.208
+          ],
+          "delta_xy": [
+            -4.454,
+            0.208
+          ],
+          "error_px": 4.459,
+          "depth_m": 115.288
+        },
+        "near-foot-n0": {
+          "predicted_xy": [
+            1379.87,
+            541.661
+          ],
+          "delta_xy": [
+            1.87,
+            1.661
+          ],
+          "error_px": 2.501,
+          "depth_m": 122.843
+        },
+        "near-cap-n0": {
+          "predicted_xy": [
+            1384.993,
+            444.555
+          ],
+          "delta_xy": [
+            -1.007,
+            2.555
+          ],
+          "error_px": 2.746,
+          "depth_m": 120.12
+        },
+        "rear-foot-s2": {
+          "predicted_xy": [
+            1129.627,
+            564.164
+          ],
+          "delta_xy": [
+            2.627,
+            12.164
+          ],
+          "error_px": 12.444,
+          "depth_m": 116.79
+        },
+        "rear-foot-s1": {
+          "predicted_xy": [
+            1262.889,
+            540.102
+          ],
+          "delta_xy": [
+            15.889,
+            1.102
+          ],
+          "error_px": 15.927,
+          "depth_m": 126.891
+        },
+        "cap-west-north": {
+          "predicted_xy": [
+            977.28,
+            396.506
+          ],
+          "delta_xy": [
+            39.28,
+            4.506
+          ],
+          "error_px": 39.537,
+          "depth_m": 87.076
+        },
+        "cap-east-north": {
+          "predicted_xy": [
+            793.235,
+            410.161
+          ],
+          "delta_xy": [
+            -4.765,
+            -1.839
+          ],
+          "error_px": 5.107,
+          "depth_m": 78.976
+        }
+      },
+      "holdout": {
+        "cap-east-south": {
+          "predicted_xy": [
+            735.013,
+            402.224
+          ],
+          "delta_xy": [
+            -16.987,
+            10.224
+          ],
+          "error_px": 19.826,
+          "depth_m": 96.947
+        }
+      },
+      "excluded_diagnostic": {
+        "teach1-northeast": {
+          "predicted_xy": [
+            1584.487,
+            406.578
+          ],
+          "delta_xy": [
+            37.487,
+            -0.422
+          ],
+          "error_px": 37.489,
+          "depth_m": 101.582
+        },
+        "shore-west-turn": {
+          "predicted_xy": [
+            1088.618,
+            628.378
+          ],
+          "delta_xy": [
+            -137.382,
+            -66.622
+          ],
+          "error_px": 152.684,
+          "depth_m": 91.305
+        }
+      },
+      "fit_rms_px": 15.536,
+      "holdout_rms_px": 19.826,
+      "image_span_px": [
+        588.0,
+        196.0
+      ],
+      "control_depth_span_m": [
+        78.976,
+        126.891
+      ],
+      "leave_anchor_out": [
+        114.81,
+        121.805,
+        6.034,
+        3.959,
+        9.44,
+        7.967,
+        39.505,
+        43.505,
+        20.522,
+        20.429
+      ],
+      "leave_anchor_out_rms_px": 57.021
+    },
+    "BV1S3411H7VX-199": {
+      "fit": {
+        "near-foot-n2": {
+          "predicted_xy": [
+            1047.82,
+            563.928
+          ],
+          "delta_xy": [
+            -9.18,
+            -1.072
+          ],
+          "error_px": 9.242,
+          "depth_m": 126.079
+        },
+        "near-cap-n2": {
+          "predicted_xy": [
+            1036.854,
+            470.192
+          ],
+          "delta_xy": [
+            -24.146,
+            -3.808
+          ],
+          "error_px": 24.445,
+          "depth_m": 123.828
+        },
+        "near-foot-n1": {
+          "predicted_xy": [
+            1141.403,
+            529.657
+          ],
+          "delta_xy": [
+            6.403,
+            -7.343
+          ],
+          "error_px": 9.742,
+          "depth_m": 141.78
+        },
+        "near-cap-n1": {
+          "predicted_xy": [
+            1133.18,
+            445.917
+          ],
+          "delta_xy": [
+            -6.82,
+            0.917
+          ],
+          "error_px": 6.881,
+          "depth_m": 139.529
+        },
+        "near-foot-n0": {
+          "predicted_xy": [
+            1179.202,
+            515.815
+          ],
+          "delta_xy": [
+            10.202,
+            -8.185
+          ],
+          "error_px": 13.079,
+          "depth_m": 149.289
+        },
+        "near-cap-n0": {
+          "predicted_xy": [
+            1171.978,
+            436.14
+          ],
+          "delta_xy": [
+            -3.022,
+            3.14
+          ],
+          "error_px": 4.358,
+          "depth_m": 147.038
+        },
+        "rear-foot-s2": {
+          "predicted_xy": [
+            994.169,
+            560.443
+          ],
+          "delta_xy": [
+            -13.831,
+            2.443
+          ],
+          "error_px": 14.045,
+          "depth_m": 133.296
+        },
+        "rear-foot-s1": {
+          "predicted_xy": [
+            1088.873,
+            528.2
+          ],
+          "delta_xy": [
+            7.873,
+            16.2
+          ],
+          "error_px": 18.012,
+          "depth_m": 148.996
+        },
+        "cap-west-north": {
+          "predicted_xy": [
+            884.841,
+            417.631
+          ],
+          "delta_xy": [
+            34.841,
+            4.631
+          ],
+          "error_px": 35.148,
+          "depth_m": 99.747
+        },
+        "cap-east-north": {
+          "predicted_xy": [
+            742.221,
+            440.77
+          ],
+          "delta_xy": [
+            -2.779,
+            -2.23
+          ],
+          "error_px": 3.563,
+          "depth_m": 87.24
+        }
+      },
+      "holdout": {
+        "cap-east-south": {
+          "predicted_xy": [
+            643.259,
+            449.297
+          ],
+          "delta_xy": [
+            -18.741,
+            23.297
+          ],
+          "error_px": 29.9,
+          "depth_m": 101.823
+        }
+      },
+      "excluded_diagnostic": {
+        "teach1-northeast": {
+          "predicted_xy": [
+            1315.024,
+            387.312
+          ],
+          "delta_xy": [
+            14.024,
+            5.312
+          ],
+          "error_px": 14.996,
+          "depth_m": 133.335
+        },
+        "shore-west-turn": {
+          "predicted_xy": [
+            999.702,
+            606.624
+          ],
+          "delta_xy": [
+            -148.298,
+            -65.376
+          ],
+          "error_px": 162.069,
+          "depth_m": 106.125
+        }
+      },
+      "fit_rms_px": 16.688,
+      "holdout_rms_px": 29.9,
+      "image_span_px": [
+        430.0,
+        152.0
+      ],
+      "control_depth_span_m": [
+        87.24,
+        149.289
+      ],
+      "leave_anchor_out": [
+        133.129,
+        159.177,
+        19.405,
+        0.449,
+        13.163,
+        9.748,
+        35.749,
+        49.515,
+        26.125,
+        23.08
+      ],
+      "leave_anchor_out_rms_px": 69.75
+    }
+  },
+  "grouped_leave_anchor_out": {
+    "mapped-fixed-roof-box": {
+      "focal_px": 2376.283967,
+      "observations": {
+        "BV1S3411H7VX-197.5": {
+          "cap-west-north": {
+            "predicted_xy": [
+              1086.824,
+              412.867
+            ],
+            "delta_xy": [
+              104.824,
+              21.867
+            ],
+            "error_px": 107.081,
+            "depth_m": 238.735
+          },
+          "cap-east-north": {
+            "predicted_xy": [
+              936.22,
+              425.169
+            ],
+            "delta_xy": [
+              103.22,
+              23.169
+            ],
+            "error_px": 105.789,
+            "depth_m": 228.638
+          }
+        },
+        "BV1S3411H7VX-198": {
+          "cap-west-north": {
+            "predicted_xy": [
+              1049.488,
+              419.418
+            ],
+            "delta_xy": [
+              111.488,
+              27.418
+            ],
+            "error_px": 114.81,
+            "depth_m": 242.761
+          },
+          "cap-east-north": {
+            "predicted_xy": [
+              916.628,
+              439.637
+            ],
+            "delta_xy": [
+              118.628,
+              27.637
+            ],
+            "error_px": 121.805,
+            "depth_m": 230.683
+          }
+        },
+        "BV1S3411H7VX-199": {
+          "cap-west-north": {
+            "predicted_xy": [
+              979.692,
+              443.054
+            ],
+            "delta_xy": [
+              129.692,
+              30.054
+            ],
+            "error_px": 133.129,
+            "depth_m": 310.367
+          },
+          "cap-east-north": {
+            "predicted_xy": [
+              902.181,
+              468.126
+            ],
+            "delta_xy": [
+              157.181,
+              25.126
+            ],
+            "error_px": 159.177,
+            "depth_m": 295.479
+          }
+        }
+      }
+    },
+    "portal-near-0": {
+      "focal_px": 978.924331,
+      "observations": {
+        "BV1S3411H7VX-197.5": {
+          "near-foot-n0": {
+            "predicted_xy": [
+              1486.205,
+              567.393
+            ],
+            "delta_xy": [
+              8.205,
+              4.393
+            ],
+            "error_px": 9.307,
+            "depth_m": 120.665
+          },
+          "near-cap-n0": {
+            "predicted_xy": [
+              1494.027,
+              461.392
+            ],
+            "delta_xy": [
+              8.027,
+              1.392
+            ],
+            "error_px": 8.147,
+            "depth_m": 118.272
+          }
+        },
+        "BV1S3411H7VX-198": {
+          "near-foot-n0": {
+            "predicted_xy": [
+              1382.701,
+              543.782
+            ],
+            "delta_xy": [
+              4.701,
+              3.782
+            ],
+            "error_px": 6.034,
+            "depth_m": 130.169
+          },
+          "near-cap-n0": {
+            "predicted_xy": [
+              1387.838,
+              445.507
+            ],
+            "delta_xy": [
+              1.838,
+              3.507
+            ],
+            "error_px": 3.959,
+            "depth_m": 127.465
+          }
+        },
+        "BV1S3411H7VX-199": {
+          "near-foot-n0": {
+            "predicted_xy": [
+              1185.293,
+              513.461
+            ],
+            "delta_xy": [
+              16.293,
+              -10.539
+            ],
+            "error_px": 19.405,
+            "depth_m": 158.573
+          },
+          "near-cap-n0": {
+            "predicted_xy": [
+              1174.626,
+              433.249
+            ],
+            "delta_xy": [
+              -0.374,
+              0.249
+            ],
+            "error_px": 0.449,
+            "depth_m": 156.732
+          }
+        }
+      }
+    },
+    "portal-near-1": {
+      "focal_px": 904.184535,
+      "observations": {
+        "BV1S3411H7VX-197.5": {
+          "near-foot-n1": {
+            "predicted_xy": [
+              1409.812,
+              570.683
+            ],
+            "delta_xy": [
+              -0.188,
+              -9.317
+            ],
+            "error_px": 9.319,
+            "depth_m": 109.909
+          },
+          "near-cap-n1": {
+            "predicted_xy": [
+              1412.997,
+              462.908
+            ],
+            "delta_xy": [
+              -5.003,
+              -6.092
+            ],
+            "error_px": 7.883,
+            "depth_m": 107.905
+          }
+        },
+        "BV1S3411H7VX-198": {
+          "near-foot-n1": {
+            "predicted_xy": [
+              1320.566,
+              550.669
+            ],
+            "delta_xy": [
+              -1.434,
+              -9.331
+            ],
+            "error_px": 9.44,
+            "depth_m": 118.468
+          },
+          "near-cap-n1": {
+            "predicted_xy": [
+              1322.125,
+              450.798
+            ],
+            "delta_xy": [
+              -7.875,
+              -1.202
+            ],
+            "error_px": 7.967,
+            "depth_m": 116.016
+          }
+        },
+        "BV1S3411H7VX-199": {
+          "near-foot-n1": {
+            "predicted_xy": [
+              1142.751,
+              526.362
+            ],
+            "delta_xy": [
+              7.751,
+              -10.638
+            ],
+            "error_px": 13.163,
+            "depth_m": 142.367
+          },
+          "near-cap-n1": {
+            "predicted_xy": [
+              1130.299,
+              444.043
+            ],
+            "delta_xy": [
+              -9.701,
+              -0.957
+            ],
+            "error_px": 9.748,
+            "depth_m": 140.585
+          }
+        }
+      }
+    },
+    "portal-near-2": {
+      "focal_px": 1655.477981,
+      "observations": {
+        "BV1S3411H7VX-197.5": {
+          "near-foot-n2": {
+            "predicted_xy": [
+              1220.746,
+              580.726
+            ],
+            "delta_xy": [
+              -39.254,
+              -18.274
+            ],
+            "error_px": 43.299,
+            "depth_m": 198.525
+          },
+          "near-cap-n2": {
+            "predicted_xy": [
+              1221.713,
+              472.28
+            ],
+            "delta_xy": [
+              -43.287,
+              -7.72
+            ],
+            "error_px": 43.97,
+            "depth_m": 196.353
+          }
+        },
+        "BV1S3411H7VX-198": {
+          "near-foot-n2": {
+            "predicted_xy": [
+              1156.762,
+              568.291
+            ],
+            "delta_xy": [
+              -34.238,
+              -19.709
+            ],
+            "error_px": 39.505,
+            "depth_m": 207.027
+          },
+          "near-cap-n2": {
+            "predicted_xy": [
+              1155.087,
+              464.341
+            ],
+            "delta_xy": [
+              -41.913,
+              -11.659
+            ],
+            "error_px": 43.505,
+            "depth_m": 204.783
+          }
+        },
+        "BV1S3411H7VX-199": {
+          "near-foot-n2": {
+            "predicted_xy": [
+              1022.245,
+              556.627
+            ],
+            "delta_xy": [
+              -34.755,
+              -8.373
+            ],
+            "error_px": 35.749,
+            "depth_m": 240.427
+          },
+          "near-cap-n2": {
+            "predicted_xy": [
+              1011.938,
+              467.313
+            ],
+            "delta_xy": [
+              -49.062,
+              -6.687
+            ],
+            "error_px": 49.515,
+            "depth_m": 238.735
+          }
+        }
+      }
+    },
+    "portal-rear-1": {
+      "focal_px": 964.34324,
+      "observations": {
+        "BV1S3411H7VX-197.5": {
+          "rear-foot-s1": {
+            "predicted_xy": [
+              1354.77,
+              563.006
+            ],
+            "delta_xy": [
+              10.77,
+              10.006
+            ],
+            "error_px": 14.7,
+            "depth_m": 126.03
+          }
+        },
+        "BV1S3411H7VX-198": {
+          "rear-foot-s1": {
+            "predicted_xy": [
+              1267.252,
+              542.318
+            ],
+            "delta_xy": [
+              20.252,
+              3.318
+            ],
+            "error_px": 20.522,
+            "depth_m": 133.959
+          }
+        },
+        "BV1S3411H7VX-199": {
+          "rear-foot-s1": {
+            "predicted_xy": [
+              1094.979,
+              534.071
+            ],
+            "delta_xy": [
+              13.979,
+              22.071
+            ],
+            "error_px": 26.125,
+            "depth_m": 158.514
+          }
+        }
+      }
+    },
+    "portal-rear-2": {
+      "focal_px": 1057.223471,
+      "observations": {
+        "BV1S3411H7VX-197.5": {
+          "rear-foot-s2": {
+            "predicted_xy": [
+              1196.021,
+              582.661
+            ],
+            "delta_xy": [
+              -2.979,
+              16.661
+            ],
+            "error_px": 16.925,
+            "depth_m": 125.977
+          }
+        },
+        "BV1S3411H7VX-198": {
+          "rear-foot-s2": {
+            "predicted_xy": [
+              1126.375,
+              572.419
+            ],
+            "delta_xy": [
+              -0.625,
+              20.419
+            ],
+            "error_px": 20.429,
+            "depth_m": 128.477
+          }
+        },
+        "BV1S3411H7VX-199": {
+          "rear-foot-s2": {
+            "predicted_xy": [
+              985.215,
+              561.674
+            ],
+            "delta_xy": [
+              -22.785,
+              3.674
+            ],
+            "error_px": 23.08,
+            "depth_m": 148.083
+          }
+        }
+      }
+    }
+  }
+}

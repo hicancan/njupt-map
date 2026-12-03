@@ -1,0 +1,25 @@
+{
+  "source": {
+    "id": "bilibili-BV1S3411H7VX",
+    "sha256": "a4f3cd0f20a3b6e5a6ee484d012565f2de54db417688802320837f64060b1241",
+    "seconds": 197.5
+  },
+  "source_frame_sha256": "256e969a9c82dfaede1f4c29f6e8f5f302081220d916117eb27c3ef094cbbb69",
+  "position": [
+    124.35681064,
+    -626.14174166,
+    24.8132622
+  ],
+  "quaternion": [
+    0.076336698474,
+    0.639481831534,
+    0.755762343204,
+    0.118570553679
+  ],
+  "fov_v_deg": 61.276878144,
+  "width": 1920,
+  "height": 1080,
+  "method": "local-registered-controls-shared-focal-soft-l1",
+  "residual_px": 14.37,
+  "controls_manifest": "controls.json"
+}

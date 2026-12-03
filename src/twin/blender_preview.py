@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.twin.pack import COARSE, PALETTE, read_section
+from src.twin.camera_profile import excluded_material_ids, load as load_camera, target
 
 
 def read_args():
@@ -33,6 +34,7 @@ def read_args():
     p.add_argument('--size', nargs=2, type=int, metavar=('WIDTH', 'HEIGHT'))
     p.add_argument('--camera', type=Path, help='registered ENU camera JSON')
     p.add_argument('--silhouette', action='store_true', help='isolated building mask (requires --camera)')
+    p.add_argument('--score-set', type=Path, help='external annotation and semantic ID rules')
     p.add_argument('--samples', type=int, default=32)
     p.add_argument('--eager-only', action='store_true')
     return p.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
@@ -59,7 +61,9 @@ def make_material(entry):
 
 
 def render(args):
-    observation = json.loads(args.camera.read_bytes()) if args.camera else None
+    if args.score_set and not args.silhouette:
+        raise ValueError('--score-set only applies to semantic silhouettes')
+    observation = load_camera(args.camera, args.score_set) if args.camera else None
     if args.silhouette and not observation:
         raise ValueError('--silhouette requires --camera')
     native_size = (observation['width'], observation['height']) if observation else None
@@ -73,8 +77,9 @@ def render(args):
     section = lambda r: read_section(blob[r['offset']:r['offset']+r['length']])
     eager = section(manifest['eager'])
     p_count = sum(bool(r[6] & PALETTE) for r in eager[0])
-    targets = ({manifest['buildings'].index(name) for name in observation['silhouette']['buildings']}
+    targets = ({manifest['buildings'].index(name) for name in target(observation)['buildings']}
                if args.silhouette else None)
+    excluded = excluded_material_ids(observation, manifest) if targets else set()
     bid = min(targets) if targets else manifest['buildings'].index(args.building)
     here = next(r for r in eager[3] if r[8] == bid and r[10] & COARSE)
     origin = np.array(here[:2])
@@ -101,6 +106,8 @@ def render(args):
             if si == 0 and flags & COARSE and building in detailed:
                 continue
             key = (si, ref - p_count) if si and ref >= p_count else (0, ref)
+            if sections[key[0]][0][key[1]][5] in excluded:
+                continue
             if key not in bounds:
                 coords = buffers(*key)[0]
                 bounds[key] = float(np.linalg.norm(coords[:, :2], axis=1).max())
