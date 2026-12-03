@@ -125,7 +125,8 @@
       ],
       "square_post_m": 1.2,
       "support_inset_m": 1.42,
-      "anchor_mass_top_m": 20.4
+      "anchor_mass_top_m": 20.4,
+      "observation_part": "south-gate"
     },
     {
       "kind": "colonnade",
@@ -258,5 +259,14 @@
       "wall": "concrete-light",
       "top": "roof-membrane"
     }
-  ]
+  ],
+  "observation_parts": {
+    "external-apron": [
+      "form/仙林/圆楼/78",
+      "form/仙林/圆楼/79",
+      "form/仙林/圆楼/83",
+      "form/仙林/圆楼/84",
+      "form/仙林/圆楼/湖侧台基"
+    ]
+  }
 }
