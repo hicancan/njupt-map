@@ -1104,32 +1104,29 @@
       "campus": "xianlin",
       "status": "excluded",
       "eligibility": "excluded_historical",
-      "place_label": "仙林旧体育馆",
+      "place_label": "仙林南一食堂（画面题注）",
       "place_ids": [
         "observed.BV1TL4y1a7nJ.s019"
       ],
       "asset_ids": [
-        "osm_way_223944208"
+        "仙林/一食堂"
       ],
-      "map_feature_ids": [],
+      "map_feature_ids": [
+        "仙林/一食堂"
+      ],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
-        "蓝色屋顶",
-        "体育馆立面",
-        "五环"
+        "画内字幕：南一食堂 The First Canteen",
+        "浅色有柱外廊、前景树木遮挡建筑下部"
       ],
-      "basis": "旧馆外形明确，不能作为新体育馆样式。",
-      "confidence": 0.96,
+      "basis": "98.85、99.12、100、100.9秒逐帧复核。画面文字明确为南一食堂，非旧体育馆；2021年发布的历史外观不能独自证明现状。",
+      "confidence": 0.99,
       "exclusion_reason": "2021–2023发表的历史素材按本阶段要求排除，不能据此声称当前2026外观或室内状态。",
-      "uncertainties": [],
-      "unresolved_map_bindings": [
-        {
-          "source_object_id": "osm_way_223944208",
-          "display_name": "体育馆（旧馆）",
-          "reason": "canonical map record currently has no map_feature_id; no replacement ID invented"
-        }
+      "uncertainties": [
+        "摄影日期不详，不能据此证明当前外观。"
       ],
+      "unresolved_map_bindings": [],
       "current_state_status": "historical_excluded",
       "id": "bilibili-BV1TL4y1a7nJ-s019",
       "reference_frame_pts_seconds": [
@@ -1149,7 +1146,7 @@
         101.04
       ],
       "map_object_ids": [
-        "osm_way_223944208"
+        "仙林/一食堂"
       ]
     },
     {

@@ -27,7 +27,8 @@
         "map-2017"
       ],
       "clips": {
-        "BV1PqDQB2Epk@76.433": "context"
+        "BV1PqDQB2Epk@76.433": "context",
+        "BV1TL4y1a7nJ@98.84": "exterior"
       }
     },
     "仙林/三食堂": {
@@ -82,11 +83,10 @@
         "map-2017"
       ],
       "clips": {
-        "BV1TL4y1a7nJ@98.84": "exterior",
         "BV1jD4y1z7Zu@2136.0": "prior_segment_link",
-        "BV1jD4y1z7Zu@2178.0": "prior_segment_link",
-        "BV1jD4y1z7Zu@2207.167": "prior_segment_link",
-        "BV1wh411z7pw@21.333": "prior_segment_link"
+        "BV1jD4y1z7Zu@2178.0": "exterior",
+        "BV1jD4y1z7Zu@2207.167": "exterior",
+        "BV1wh411z7pw@21.333": "exterior"
       }
     },
     "仙林/兰苑10栋": {
@@ -962,7 +962,7 @@
       ],
       "clips": {
         "BV1934y1g7zT@117.0": "prior_segment_link",
-        "BV1S3411H7VX@117.167": "partial",
+        "BV1S3411H7VX@117.167": "context",
         "BV1jD4y1z7Zu@2358.0": "prior_segment_link",
         "BV1jD4y1z7Zu@2470.0": "partial"
       }
@@ -2890,7 +2890,7 @@
       "checked_frames": [
         {
           "seconds": 128,
-          "role": "partial",
+          "role": "context",
           "labels": [
             "文科楼"
           ]
@@ -3084,20 +3084,20 @@
         98.84,
         101.08
       ],
-      "location": "仙林旧体育馆",
+      "location": "仙林南一食堂（画面题注）",
       "eligibility": "excluded_historical",
-      "annotation_confidence": 0.96,
+      "annotation_confidence": 0.99,
       "published": "2021-09-08T21:44:40+08:00",
       "filming_date": null,
       "prior_asset_links": [
-        "仙林/体育馆(旧馆)"
+        "仙林/一食堂"
       ],
       "checked_frames": [
         {
           "seconds": 100,
           "role": "exterior",
           "labels": [
-            "体育馆(旧馆)"
+            "一食堂"
           ]
         }
       ]
@@ -3821,6 +3821,15 @@
       "filming_date": null,
       "prior_asset_links": [
         "仙林/体育馆(旧馆)"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 2190,
+          "role": "exterior",
+          "labels": [
+            "体育馆(旧馆)"
+          ]
+        }
       ]
     },
     "BV1jD4y1z7Zu@2207.167": {
@@ -3838,6 +3847,15 @@
       "filming_date": null,
       "prior_asset_links": [
         "仙林/体育馆(旧馆)"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 2211,
+          "role": "exterior",
+          "labels": [
+            "体育馆(旧馆)"
+          ]
+        }
       ]
     },
     "BV1jD4y1z7Zu@2242.0": {
@@ -4245,6 +4263,15 @@
       "filming_date": null,
       "prior_asset_links": [
         "仙林/体育馆(旧馆)"
+      ],
+      "checked_frames": [
+        {
+          "seconds": 22,
+          "role": "exterior",
+          "labels": [
+            "体育馆(旧馆)"
+          ]
+        }
       ]
     }
   }
