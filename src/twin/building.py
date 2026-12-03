@@ -96,7 +96,9 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         walls(out.part(wall), polygon, base, height + parapet)
         roof_part = out.part(roof.get('material', 'roof-membrane'))
         flat(roof_part, polygon, height)
-        if parapet:
+        if parapet and 'parapet_cap' in roof:
+            fit_parapet_cap(out, polygon, height, parapet, wall, roof['parapet_cap'])
+        elif parapet:
             inner = polygon.buffer(-.25, join_style=2)
             if not inner.is_empty and inner.geom_type == 'Polygon':
                 walls(out.part(wall), Polygon(inner.exterior.coords), height, height + parapet, occlude_foot=False, inward=True)
@@ -135,6 +137,25 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
         params = {k: v for k, v in feature.items() if k not in ('c', 'entrance')}
         out.placements.append(Placement(feature['c'], params, x, y, 0., yaw))
     return out
+
+
+def fit_parapet_cap(out, polygon, height, parapet, wall, cap):
+    """Follow both the roof edge and its inner courtyard edges without filling the roofs."""
+    thickness, lip = cap['height_m'], cap['lip_m']
+    if not .02 <= thickness <= .5 or not 0. <= lip <= .18:
+        raise ValueError(f'{out.id}: parapet cap thickness/lip out of range')
+    inner = polygon.buffer(-.25, join_style=2)
+    for face in getattr(inner, 'geoms', [inner]):
+        if not face.is_empty:
+            walls(out.part(wall), face, height, height + parapet, occlude_foot=False, inward=True)
+    cap_plan = polygon.buffer(lip, join_style=2).difference(polygon.buffer(-(.25 + lip), join_style=2))
+    part = out.part(cap['material'])
+    z = height + parapet
+    for lip_strip in getattr(cap_plan, 'geoms', [cap_plan]):
+        if lip_strip.geom_type == 'Polygon' and not lip_strip.is_empty:
+            walls(part, lip_strip, z, z + thickness, occlude_foot=False)
+            flat(part, lip_strip, z, up=False)
+            flat(part, lip_strip, z + thickness)
 
 
 def band_around(out: Built, polygon: Polygon, z0, z1, depth, material):

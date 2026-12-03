@@ -4,6 +4,7 @@
   "concrete-light": { "base_color": "#C9C6BF", "roughness": 0.85, "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.05 }, "emission": null },
   "glass-dark":     { "base_color": "#2E3A44", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
   "glass-blue":     { "base_color": "#3F5E78", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
+  "stone-dark-grey": { "base_color": "#565452", "roughness": 0.72, "metallic": 0, "pattern": { "kind": "stone", "variation": 0.08 }, "emission": null },
   "granite-grey":   { "base_color": "#8A8986", "roughness": 0.6,  "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.12 }, "emission": null },
   "grass":          { "base_color": "#5E7F3E", "roughness": 0.95, "metallic": 0,   "pattern": { "kind": "grass", "variation": 0.15 }, "emission": null },
   "paint-navy":     { "base_color": "#34404B", "roughness": 0.72, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },

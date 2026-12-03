@@ -1,7 +1,7 @@
 {
   "id": "仙林/教5",
   "storeys": {"levels_m": [3.85, 3.6, 3.6, 3.6, 3.6, 3.65]},
-  "plinth": {"height_m": 0.4, "material": "granite-grey"},
+  "plinth": {"height_m": 0.65, "material": "stone-dark-grey"},
   "wall": "tile-warm-grey",
   "facades": [
     {
@@ -46,21 +46,29 @@
     }
   ],
   "bands": [
-    {"c": "floor-band", "floors": "2-", "material": "paint-grey", "h_m": 0.25, "depth_m": 0.21},
-    {"c": "cornice", "at": "top", "h_m": 0.38, "depth_m": 0.55}
+    {"c": "floor-band", "floors": "2-", "material": "granite-grey", "h_m": 0.31, "depth_m": 0.21},
+    {"c": "cornice", "at": "top", "h_m": 0.42, "depth_m": 0.62, "material": "granite-grey"}
   ],
   "roof": {
     "kind": "flat",
     "parapet_m": 0.65,
     "material": "roof-membrane",
-    "equipment": [{"c": "roof-stair-box", "offset_m": [26, 3], "w_m": 4.2, "d_m": 6.1, "h_m": 2.1}]
+    "equipment": [
+      {"c": "roof-headhouse", "offset_m": [8, 5], "w_m": 6.2, "d_m": 5.8, "h_m": 3.85},
+      {"c": "roof-headhouse", "offset_m": [-43, 23], "w_m": 5.5, "d_m": 5.0, "h_m": 3.65},
+      {"c": "roof-unit-row", "offset_m": [42, -1], "w_m": 9.2, "d_m": 1.6, "units": 7, "yaw_deg": 0},
+      {"c": "roof-unit-row", "offset_m": [-13, 24], "w_m": 7.5, "d_m": 1.5, "units": 5, "yaw_deg": 0}
+    ],
+    "parapet_cap": {"height_m": 0.13, "lip_m": 0.045, "material": "stone-dark-grey"}
   },
   "features": [
     {"c": "entrance-canopy", "entrance": "仙林/教5/entrance/03", "w_m": 6.0, "d_m": 2.6, "h_m": 3.4, "columns": 2}
   ],
   "basis": {
-    "observations": ["bilibili-BV1PqDQB2Epk@37", "bilibili-BV1bN41177FV@28"],
+    "observations": ["bilibili-BV1PqDQB2Epk@37", "bilibili-BV1bN41177FV@28", "bilibili-BV1bN41177FV@37", "bilibili-BV1bN41177FV@189"],
     "observed": "字幕把教5定位在组团北端。图上单个内院向东接长翼，六层体量直接继承地图；顶沿连续，屋面机房突出。",
-    "inferred": "远景主要用于位置和体量。外窗分格、内院走廊与机房尺寸沿用相邻组团尺度，未能数清屋面采光格，未照搬教2–4矩阵。"
-  }
+    "inferred": "远景主要用于位置和体量。外窗分格、内院走廊与机房尺寸沿用相邻组团尺度，未能数清屋面采光格，未照搬教2–4矩阵。 暖灰明暗档用于区分受光外观；非测色值。内院硬质环道和低覆盖树群继承地图院洞及统一景观规则；未逐株标定。 屋顶高低构造和设备排参照可见轮廓；组团远端无法逐个确认功能、设备数量或测高。"
+  },
+  "wall_tone": 0,
+  "courtyard_planting": {"coverage": 0.16, "min_area_m2": 50, "inset_m": 2.75, "species": "camphor"}
 }

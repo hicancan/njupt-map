@@ -1,7 +1,7 @@
 {
   "id": "仙林/教2",
   "storeys": {"levels_m": [3.8, 3.6, 3.6, 3.6, 3.6, 3.7]},
-  "plinth": {"height_m": 0.4, "material": "granite-grey"},
+  "plinth": {"height_m": 0.8, "material": "stone-dark-grey"},
   "wall": "tile-warm-grey",
   "facades": [
     {
@@ -53,8 +53,8 @@
     }
   ],
   "bands": [
-    {"c": "floor-band", "floors": "2-", "material": "paint-grey", "h_m": 0.25, "depth_m": 0.21},
-    {"c": "cornice", "at": "top", "h_m": 0.38, "depth_m": 0.55}
+    {"c": "floor-band", "floors": "2-", "material": "granite-grey", "h_m": 0.31, "depth_m": 0.21},
+    {"c": "cornice", "at": "top", "h_m": 0.42, "depth_m": 0.62, "material": "granite-grey"}
   ],
   "roof": {
     "kind": "flat",
@@ -62,17 +62,23 @@
     "material": "roof-membrane",
     "equipment": [
       {"c": "roof-pyramids", "w_m": 7.1, "d_m": 12.7, "h_m": 1.4, "cols": 3, "rows": 5, "offset_m": [78, 0]},
-      {"c": "roof-stair-box", "offset_m": [0, 9], "w_m": 5.5, "d_m": 5.2, "h_m": 2.4},
-      {"c": "ac-condenser", "offset_m": [4.9, 9], "w_m": 1.15, "d_m": 0.7, "h_m": 0.9},
-      {"c": "ac-condenser", "offset_m": [6.55, 9], "w_m": 1.15, "d_m": 0.7, "h_m": 0.9}
-    ]
+      {"c": "roof-headhouse", "offset_m": [-17, 17], "w_m": 5.6, "d_m": 5.0, "h_m": 4.0},
+      {"c": "roof-headhouse", "offset_m": [20, 14], "w_m": 6.2, "d_m": 5.5, "h_m": 4.2},
+      {"c": "roof-headhouse", "offset_m": [32, -23], "w_m": 5.3, "d_m": 5.1, "h_m": 3.55},
+      {"c": "roof-unit-row", "offset_m": [1, 14], "w_m": 8.5, "d_m": 1.55, "units": 6, "yaw_deg": 0},
+      {"c": "roof-unit-row", "offset_m": [60, -25], "w_m": 8.2, "d_m": 1.55, "units": 6, "yaw_deg": 0},
+      {"c": "roof-service-frame", "offset_m": [32, 15], "w_m": 3.0, "d_m": 2.9, "h_m": 3.25}
+    ],
+    "parapet_cap": {"height_m": 0.13, "lip_m": 0.045, "material": "stone-dark-grey"}
   },
   "features": [
     {"c": "entrance-canopy", "entrance": "仙林/教2/entrance/04", "w_m": 6.0, "d_m": 2.6, "h_m": 3.4, "columns": 2}
   ],
   "basis": {
-    "observations": ["bilibili-BV1PqDQB2Epk@37", "bilibili-BV1PqDQB2Epk@42", "bilibili-BV1bN41177FV@196"],
-    "observed": "字幕明确近侧为教2。朝鼎新大道的东翼端部有窄窗孔，中段大格窗间有凸出的浅色竖线。东翼屋面可辨整片重复的玻璃采光单元。 东翼端墙近景每层是一组3列×3排深色小方孔；孔洞用途未辨，不作为发光窗处理。",
-    "inferred": "中庭高窗与门的比例借组团地面影像；屋面窗格、门廊深度、各开间实际宽度为估计值。 短东向端墙以成组小孔与主窗区分，孔组落在哪一段细分墙面及背面分格为推定。 东翼采光区按近景约3列、5排棱锥估计；中部机房及设备只表达可见类别，不逐台复原。"
-  }
+    "observations": ["bilibili-BV1PqDQB2Epk@37", "bilibili-BV1PqDQB2Epk@42", "bilibili-BV1bN41177FV@196", "bilibili-BV1bN41177FV@37", "bilibili-BV1bN41177FV@189"],
+    "observed": "字幕明确近侧为教2。朝鼎新大道的东翼端部有窄窗孔，中段大格窗间有凸出的浅色竖线。东翼屋面可辨整片重复的玻璃采光单元。 东翼端墙近景每层是一组3列×3排深色小方孔；孔洞用途未辨，不作为发光窗处理。 37秒及189秒两帧的低翼屋面与较高连接体交接处可见凸起方形屋面间；189秒同时可辨开敞金属构架、设备排和内外沿深色压顶。",
+    "inferred": "中庭高窗与门的比例借组团地面影像；屋面窗格、门廊深度、各开间实际宽度为估计值。 短东向端墙以成组小孔与主窗区分，孔组落在哪一段细分墙面及背面分格为推定。 东翼采光区按近景约3列、5排棱锥估计；中部机房及设备只表达可见类别，不逐台复原。 暖灰明暗档用于区分受光外观；非测色值。内院硬质环道和低覆盖树群继承地图院洞及统一景观规则；未逐株标定。 屋面间约3.55–4.35米为体量估计，轴位在转角和连接体交接附近，设备排不逐台复刻。"
+  },
+  "wall_tone": -1,
+  "courtyard_planting": {"coverage": 0.18, "min_area_m2": 50, "inset_m": 2.75, "species": "camphor"}
 }

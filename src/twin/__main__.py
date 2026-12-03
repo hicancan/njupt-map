@@ -17,7 +17,9 @@ from ..map.authored import M_TO_WGS, ROOT, _local, load_layers
 from . import building as grammar_mod
 from .coarse import coarse_parts
 from .components import GENERATORS
+from .courtyard import courtyard_surfaces
 from .ground import lake_relief, surfaces, tiles
+from .materials import resolve_wall_tones
 from .planting import plant
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
@@ -49,8 +51,10 @@ def main():
     local = lambda g: _local(g, origin)
     vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
-    material_ids = {name: i for i, name in enumerate(sorted(vocabulary['materials']))}
     grammars = {g['id']: g for g in (load_json(p) for p in sorted((TWIN / 'buildings').glob('*.json')))}
+
+    grammars = resolve_wall_tones(vocabulary['materials'], grammars)
+    material_ids = {name: i for i, name in enumerate(sorted(vocabulary['materials']))}
 
     masses = {}
     for f in forms:
@@ -85,10 +89,10 @@ def main():
     authored_trees = [(local(shape(f['geometry'])), f['properties'])
                       for f in load_json(landscape / 'trees.geojson')['features']]
     planting = landscape / 'planting.json'
+    courtyards = [(bid, local(shape(records[bid]['geometry'])), g['courtyard_planting'])
+                  for bid, g in grammars.items() if 'courtyard_planting' in g]
     inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
-                           campus, fixed=[pt for pt, _ in authored_trees],
-                           courtyards=[(bid, local(shape(records[bid]['geometry'])), g['courtyard_planting'])
-                                       for bid, g in grammars.items() if 'courtyard_planting' in g])
+                           campus, fixed=[pt for pt, _ in authored_trees], courtyards=courtyards)
     tree_placements = []
     for pt, p in authored_trees + inferred_trees:
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
@@ -131,7 +135,8 @@ def main():
 
     # 4. eager: ground tiles and every building's coarse mass
     area = campus.buffer(250)
-    for (i, j), by_material in sorted(tiles(surfaces(layers, local, rules, area), area.bounds, relief=lake_relief(layers, local, rules)).items()):
+    ground = surfaces(layers, local, rules, area) + list(courtyard_surfaces(courtyards, rules))
+    for (i, j), by_material in sorted(tiles(ground, area.bounds, relief=lake_relief(layers, local, rules)).items()):
         corner = (i * 256., j * 256., 0.)
         for material, part in sorted(by_material.items()):
             eager.instances.append(Instance(len(eager.meshes), *corner))

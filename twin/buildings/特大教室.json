@@ -1,8 +1,8 @@
 {
   "id": "仙林/特大教室",
   "storeys": {"levels_m": [4.0, 3.3]},
-  "plinth": {"height_m": 0.35, "material": "granite-grey"},
-  "wall": "tile-white",
+  "plinth": {"height_m": 0.55, "material": "stone-dark-grey"},
+  "wall": "tile-warm-grey",
   "facades": [
     {
       "where": {"ring": "outer", "min_length_m": 8, "facing": ["N", "S"]},
@@ -23,16 +23,23 @@
     }
   ],
   "bands": [
-    {"c": "floor-band", "floors": "2-", "material": "paint-grey", "h_m": 0.18, "depth_m": 0.12},
-    {"c": "cornice", "at": "top", "h_m": 0.25, "depth_m": 0.28}
+    {"c": "floor-band", "floors": "2-", "material": "granite-grey", "h_m": 0.31, "depth_m": 0.12},
+    {"c": "cornice", "at": "top", "h_m": 0.42, "depth_m": 0.62, "material": "granite-grey"}
   ],
-  "roof": {"kind": "flat", "parapet_m": 0.5, "material": "roof-membrane", "equipment": []},
+  "roof": {
+    "kind": "flat",
+    "parapet_m": 0.5,
+    "material": "roof-membrane",
+    "equipment": [],
+    "parapet_cap": {"height_m": 0.13, "lip_m": 0.045, "material": "stone-dark-grey"}
+  },
   "features": [
     {"c": "entrance-canopy", "entrance": "仙林/特大教室/entrance/02", "w_m": 4.6, "d_m": 2.6, "h_m": 3.4, "columns": 2}
   ],
   "basis": {
     "observations": ["bilibili-BV1PqDQB2Epk@37", "bilibili-BV1bN41177FV@189"],
     "observed": "地图将该低层独立体量定位于教2、教3东翼之间；航拍提供相邻高楼的位置与遮挡关系。",
-    "inferred": "未见带名称且可数窗的正立面，保留地图二层轮廓；宽窗与首层入口覆盖尺度为低置信建模假设，未复制高层教学楼的内院、机房或玻璃顶。"
-  }
+    "inferred": "未见带名称且可数窗的正立面，保留地图二层轮廓；宽窗与首层入口覆盖尺度为低置信建模假设，未复制高层教学楼的内院、机房或玻璃顶。 压顶及深基座用于与相邻建筑统一材质族，不作细部实测说明。"
+  },
+  "wall_tone": 1
 }
