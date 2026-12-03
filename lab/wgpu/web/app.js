@@ -1,5 +1,5 @@
 // A 206 with the exact Content-Range is required. A 200 is never consumed.
-import init, {Viewer,orbit_camera} from './pkg/campus_render.js';
+import init, {Viewer,orbit_camera,supports_webgl} from './pkg/campus_render.js';
 const query=new URLSearchParams(location.search), status=document.querySelector('#status'), stats=document.querySelector('#stats');
 const state={scene_bytes:0,ranges:[],errors:[]};window.campusMetrics=state;
 const fail=e=>{state.errors.push(String(e));status.textContent=String(e);stats.textContent=JSON.stringify(state,null,2);};
@@ -19,8 +19,12 @@ async function main(){
   const wasm=init();const r=await fetch(url);if(!r.ok)throw Error('Manifest '+r.status);const raw=await r.text(),m=JSON.parse(raw);state.scene_bytes=new TextEncoder().encode(raw).length;
   const pack=new URL(m.pack,url);const eager=await segment(pack,m.eager);await wasm;
   function fit(){const d=Math.min(devicePixelRatio,1.5);canvas.width=bench?960:Math.max(1,Math.round(innerWidth*d));canvas.height=bench?540:Math.max(1,Math.round(innerHeight*d));}fit();
-  let v=null;for(const gl of (query.get('backend')==='gl'?[true]:query.get('backend')==='webgpu'?[false]:[false,true])){
-    try{v=await Viewer.create(canvas,raw,eager,gl);break;}catch(e){state.errors.push((gl?'WebGL2: ':'WebGPU: ')+String(e));const next=canvas.cloneNode(false);canvas.replaceWith(next);canvas=next;fit();}
+  const selected=query.get('backend'), fallback=supports_webgl();
+  state.variant=fallback?'dual':'webgpu-only';
+  if(selected==='gl'&&!fallback)throw Error('This WebGPU-only build has no WebGL 2 fallback.');
+  const adapters=selected==='gl'?[true]:selected==='webgpu'||!fallback?[false]:[false,true];
+  let v=null;for(const gl of adapters){
+    try{if(!gl&&!window.isSecureContext)throw Error('WebGPU requires HTTPS or loopback.');v=await Viewer.create(canvas,raw,eager,gl);break;}catch(e){state.errors.push((gl?'WebGL2: ':'WebGPU: ')+String(e));const next=canvas.cloneNode(false);canvas.replaceWith(next);canvas=next;fit();}
   }if(!v)throw Error(state.errors.join('; '));
   state.backend=v.adapter();state.width=canvas.width;state.height=canvas.height;
   const target=[-40,-545,8],fixedRad=Math.hypot(160,105),fixedEl=Math.atan2(105,160);let elev=fixedEl,az=0,radius=fixedRad;

@@ -1,0 +1,854 @@
+{
+  "pack": {
+    "sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+    "bytes": 2802268,
+    "eager_bytes": 1220700,
+    "eager_gzip": 392331,
+    "manifest_gzip": 3791
+  },
+  "web": {
+    "status": "Verified on Windows Chrome; default dual kept",
+    "wasm_budget_bytes": 350000,
+    "wasm_opt_version": 125,
+    "baseline": {
+      "wasm_gzip": 1111233,
+      "static_gzip": 1130768
+    },
+    "variants": [
+      {
+        "variant": "dual",
+        "wasm_candidates": {
+          "wasm_bindgen": {
+            "bytes": 4378733,
+            "gzip": 955505
+          },
+          "stripped": {
+            "bytes": 2179983,
+            "gzip": 715163
+          },
+          "oz": {
+            "bytes": 1878069,
+            "gzip": 738016
+          }
+        },
+        "selected": "stripped",
+        "files": {
+          "app.js": {
+            "bytes": 6121,
+            "gzip": 2759
+          },
+          "index.html": {
+            "bytes": 1046,
+            "gzip": 724
+          },
+          "pkg/campus_render.js": {
+            "bytes": 103901,
+            "gzip": 16135
+          },
+          "pkg/campus_render_bg.wasm": {
+            "bytes": 2179983,
+            "gzip": 715163
+          }
+        },
+        "static_total": {
+          "bytes": 2291051,
+          "gzip": 734781
+        },
+        "gzip_method": "each file independently, level 9, no scene or manifest",
+        "with_eager_prefix_gzip": 1127112,
+        "with_eager_prefix_and_manifest_gzip": 1130903
+      },
+      {
+        "variant": "webgpu-only",
+        "wasm_candidates": {
+          "wasm_bindgen": {
+            "bytes": 816625,
+            "gzip": 211729
+          },
+          "stripped": {
+            "bytes": 428696,
+            "gzip": 159764
+          },
+          "oz": {
+            "bytes": 378647,
+            "gzip": 159103
+          }
+        },
+        "selected": "oz",
+        "files": {
+          "app.js": {
+            "bytes": 6121,
+            "gzip": 2759
+          },
+          "index.html": {
+            "bytes": 1046,
+            "gzip": 724
+          },
+          "pkg/campus_render.js": {
+            "bytes": 55370,
+            "gzip": 10289
+          },
+          "pkg/campus_render_bg.wasm": {
+            "bytes": 378647,
+            "gzip": 159103
+          }
+        },
+        "static_total": {
+          "bytes": 441184,
+          "gzip": 172875
+        },
+        "gzip_method": "each file independently, level 9, no scene or manifest",
+        "with_eager_prefix_gzip": 565206,
+        "with_eager_prefix_and_manifest_gzip": 568997
+      }
+    ],
+    "browser": {
+      "chrome": "158.0.8127.89",
+      "tests": [
+        {
+          "backend": "BrowserWebGpu: ",
+          "done": true,
+          "errors": [],
+          "first_frame_ms": 215.39999997615814,
+          "first_frame_resource_body_bytes": 3535223,
+          "first_frame_scene_bytes": 1245218,
+          "height": 445,
+          "pick_sample": "仙林/教3",
+          "ranges": [
+            [
+              0,
+              1220699
+            ],
+            [
+              1221052,
+              1222747
+            ],
+            [
+              1222748,
+              1223995
+            ],
+            [
+              1223996,
+              1225179
+            ],
+            [
+              1225180,
+              1225467
+            ],
+            [
+              1368372,
+              1652347
+            ],
+            [
+              1652348,
+              1964611
+            ],
+            [
+              1964612,
+              2245307
+            ],
+            [
+              2245308,
+              2383331
+            ],
+            [
+              2385476,
+              2772571
+            ],
+            [
+              2772572,
+              2778299
+            ],
+            [
+              2778300,
+              2784283
+            ],
+            [
+              2784284,
+              2787643
+            ],
+            [
+              2792188,
+              2798555
+            ],
+            [
+              2798556,
+              2801531
+            ],
+            [
+              2801532,
+              2802267
+            ]
+          ],
+          "ready": true,
+          "scene_bytes": 2676842,
+          "variant": "dual",
+          "width": 944
+        },
+        {
+          "backend": "Gl: ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "done": true,
+          "errors": [],
+          "first_frame_ms": 695.8999999761581,
+          "first_frame_resource_body_bytes": 3535223,
+          "first_frame_scene_bytes": 1245218,
+          "height": 445,
+          "pick_sample": "仙林/教3",
+          "ranges": [
+            [
+              0,
+              1220699
+            ],
+            [
+              1221052,
+              1222747
+            ],
+            [
+              1222748,
+              1223995
+            ],
+            [
+              1223996,
+              1225179
+            ],
+            [
+              1225180,
+              1225467
+            ],
+            [
+              1368372,
+              1652347
+            ],
+            [
+              1652348,
+              1964611
+            ],
+            [
+              1964612,
+              2245307
+            ],
+            [
+              2245308,
+              2383331
+            ],
+            [
+              2385476,
+              2772571
+            ],
+            [
+              2772572,
+              2778299
+            ],
+            [
+              2778300,
+              2784283
+            ],
+            [
+              2784284,
+              2787643
+            ],
+            [
+              2792188,
+              2798555
+            ],
+            [
+              2798556,
+              2801531
+            ],
+            [
+              2801532,
+              2802267
+            ]
+          ],
+          "ready": true,
+          "scene_bytes": 2676842,
+          "variant": "dual",
+          "width": 944
+        },
+        {
+          "backend": "BrowserWebGpu: ",
+          "done": true,
+          "errors": [],
+          "first_frame_ms": 198.79999995231628,
+          "first_frame_resource_body_bytes": 1685356,
+          "first_frame_scene_bytes": 1245218,
+          "height": 445,
+          "pick_sample": "仙林/教3",
+          "ranges": [
+            [
+              0,
+              1220699
+            ],
+            [
+              1221052,
+              1222747
+            ],
+            [
+              1222748,
+              1223995
+            ],
+            [
+              1223996,
+              1225179
+            ],
+            [
+              1225180,
+              1225467
+            ],
+            [
+              1368372,
+              1652347
+            ],
+            [
+              1652348,
+              1964611
+            ],
+            [
+              1964612,
+              2245307
+            ],
+            [
+              2245308,
+              2383331
+            ],
+            [
+              2385476,
+              2772571
+            ],
+            [
+              2772572,
+              2778299
+            ],
+            [
+              2778300,
+              2784283
+            ],
+            [
+              2784284,
+              2787643
+            ],
+            [
+              2792188,
+              2798555
+            ],
+            [
+              2798556,
+              2801531
+            ],
+            [
+              2801532,
+              2802267
+            ]
+          ],
+          "ready": true,
+          "scene_bytes": 2676842,
+          "variant": "webgpu-only",
+          "width": 944
+        }
+      ],
+      "unsafe_webgpu_flag": false
+    }
+  },
+  "desktop_startup": {
+    "status": "experiment_not_merged",
+    "reason": "The candidate clears the absolute first-frame target on its app-cache miss runs, but its median is slower than the same-session original median. Native wgpu 0.20 remains the default. OS and NVIDIA driver caches were not reset.",
+    "first_frame_target_ms": 250,
+    "historical_single_sample_ms": 385.3455,
+    "order": "Each of three pairs: original 0.20 eager probe, 22.1 fresh cache miss (30 s), 22.1 loading that cache (30 s), then 22.1 serial eager probe, all as independent processes.",
+    "measured": {
+      "baseline_before": [
+        {
+          "adapter": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "first_eager_ms": 343.0206,
+          "scene_bytes": 2676842,
+          "triangles": 620540
+        },
+        {
+          "adapter": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "first_eager_ms": 194.7352,
+          "scene_bytes": 2676842,
+          "triangles": 620540
+        },
+        {
+          "adapter": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "first_eager_ms": 201.6448,
+          "scene_bytes": 2676842,
+          "triangles": 620540
+        }
+      ],
+      "baseline_renderer": "lab-wgpu d4e16c5 / 946f079, wgpu 0.20; same first frame via render --out",
+      "driver_cache_scope": "Fresh render process and private TEMP per sample. Fresh never-existing app pipeline cache directory for each cold case. Warm loads that same case output. System and NVIDIA driver caches were not changed.",
+      "fresh_cache_miss": [
+        {
+          "average_frame_ms": 1.1082037641756861,
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "draw_calls_per_frame": 4,
+          "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+          "duration_ms": 30000.1841,
+          "duration_s": 30.0001841,
+          "first_frame_data_bytes": 1220700,
+          "first_frame_ms": 212.674,
+          "first_frame_scene_bytes": 1245218,
+          "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+          "frame_count": 27071,
+          "frames": 27071,
+          "height": 540,
+          "manifest_bytes": 24518,
+          "mean_draw_calls": 4,
+          "mean_frame_ms": 1.1082037641756861,
+          "mode": "native offscreen",
+          "p95_frame_ms": 1.1707,
+          "renderer": "wgpu",
+          "scene_bytes": 2826786,
+          "startup": {
+            "instance_ms": 142.1317,
+            "pack_read_decode_ms": 2.1809,
+            "renderer": {
+              "adapter_ms": 3.2766,
+              "cache": {
+                "input": "miss",
+                "input_bytes": 0,
+                "output_bytes": 96378
+              },
+              "device_ms": 45.8199,
+              "pipeline_setup_ms": 19.2605,
+              "shading_parallel": true
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "total_pack_bytes": 2802268,
+          "width": 960
+        },
+        {
+          "average_frame_ms": 1.106147149915198,
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "draw_calls_per_frame": 4,
+          "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+          "duration_ms": 30000.923,
+          "duration_s": 30.000923,
+          "first_frame_data_bytes": 1220700,
+          "first_frame_ms": 239.04039999999998,
+          "first_frame_scene_bytes": 1245218,
+          "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+          "frame_count": 27122,
+          "frames": 27122,
+          "height": 540,
+          "manifest_bytes": 24518,
+          "mean_draw_calls": 4,
+          "mean_frame_ms": 1.106147149915198,
+          "mode": "native offscreen",
+          "p95_frame_ms": 1.1838,
+          "renderer": "wgpu",
+          "scene_bytes": 2826786,
+          "startup": {
+            "instance_ms": 149.2127,
+            "pack_read_decode_ms": 2.4451,
+            "renderer": {
+              "adapter_ms": 3.163,
+              "cache": {
+                "input": "miss",
+                "input_bytes": 0,
+                "output_bytes": 96378
+              },
+              "device_ms": 53.4369,
+              "pipeline_setup_ms": 31.263399999999997,
+              "shading_parallel": true
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "total_pack_bytes": 2802268,
+          "width": 960
+        },
+        {
+          "average_frame_ms": 1.1020205671674688,
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "draw_calls_per_frame": 4,
+          "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+          "duration_ms": 30000.3059,
+          "duration_s": 30.0003059,
+          "first_frame_data_bytes": 1220700,
+          "first_frame_ms": 217.80679999999998,
+          "first_frame_scene_bytes": 1245218,
+          "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+          "frame_count": 27223,
+          "frames": 27223,
+          "height": 540,
+          "manifest_bytes": 24518,
+          "mean_draw_calls": 4,
+          "mean_frame_ms": 1.1020205671674688,
+          "mode": "native offscreen",
+          "p95_frame_ms": 1.1747,
+          "renderer": "wgpu",
+          "scene_bytes": 2826786,
+          "startup": {
+            "instance_ms": 152.4256,
+            "pack_read_decode_ms": 2.0915,
+            "renderer": {
+              "adapter_ms": 3.2271,
+              "cache": {
+                "input": "miss",
+                "input_bytes": 0,
+                "output_bytes": 96378
+              },
+              "device_ms": 45.0565,
+              "pipeline_setup_ms": 15.2173,
+              "shading_parallel": true
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "total_pack_bytes": 2802268,
+          "width": 960
+        }
+      ],
+      "height": 540,
+      "pack_bytes": 2802268,
+      "pack_sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+      "serial_startup_diagnostic": [
+        {
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "eager_pack_bytes": 1220700,
+          "first_frame_ms": 211.98239999999998,
+          "height": 540,
+          "startup": {
+            "instance_ms": 141.337,
+            "pack_read_decode_ms": 2.1055,
+            "renderer": {
+              "adapter_ms": 2.2535,
+              "cache": {
+                "input": "miss",
+                "input_bytes": 0,
+                "output_bytes": 96378
+              },
+              "device_ms": 45.6975,
+              "pipeline_setup_ms": 19.3218,
+              "shading_parallel": false
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "width": 960
+        },
+        {
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "eager_pack_bytes": 1220700,
+          "first_frame_ms": 213.673,
+          "height": 540,
+          "startup": {
+            "instance_ms": 146.7802,
+            "pack_read_decode_ms": 1.8478999999999999,
+            "renderer": {
+              "adapter_ms": 3.2257000000000002,
+              "cache": {
+                "input": "miss",
+                "input_bytes": 0,
+                "output_bytes": 96378
+              },
+              "device_ms": 42.8326,
+              "pipeline_setup_ms": 17.659299999999998,
+              "shading_parallel": false
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "width": 960
+        },
+        {
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "eager_pack_bytes": 1220700,
+          "first_frame_ms": 230.9118,
+          "height": 540,
+          "startup": {
+            "instance_ms": 160.4776,
+            "pack_read_decode_ms": 1.8527,
+            "renderer": {
+              "adapter_ms": 2.7168,
+              "cache": {
+                "input": "miss",
+                "input_bytes": 0,
+                "output_bytes": 96378
+              },
+              "device_ms": 45.2033,
+              "pipeline_setup_ms": 19.3642,
+              "shading_parallel": false
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "width": 960
+        }
+      ],
+      "time": "2026-06-21T10:00:00+08:00",
+      "validated_cache_load": [
+        {
+          "average_frame_ms": 1.111497940054092,
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "draw_calls_per_frame": 4,
+          "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+          "duration_ms": 30000.4409,
+          "duration_s": 30.0004409,
+          "first_frame_data_bytes": 1220700,
+          "first_frame_ms": 213.008,
+          "first_frame_scene_bytes": 1245218,
+          "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+          "frame_count": 26991,
+          "frames": 26991,
+          "height": 540,
+          "manifest_bytes": 24518,
+          "mean_draw_calls": 4,
+          "mean_frame_ms": 1.111497940054092,
+          "mode": "native offscreen",
+          "p95_frame_ms": 1.1766999999999999,
+          "renderer": "wgpu",
+          "scene_bytes": 2826786,
+          "startup": {
+            "instance_ms": 150.6436,
+            "pack_read_decode_ms": 2.1168,
+            "renderer": {
+              "adapter_ms": 3.3787000000000003,
+              "cache": {
+                "input": "loaded",
+                "input_bytes": 96378,
+                "output_bytes": 96378
+              },
+              "device_ms": 46.0772,
+              "pipeline_setup_ms": 10.768099999999999,
+              "shading_parallel": true
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "total_pack_bytes": 2802268,
+          "width": 960
+        },
+        {
+          "average_frame_ms": 1.1016230272096355,
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "draw_calls_per_frame": 4,
+          "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+          "duration_ms": 30000.499900000003,
+          "duration_s": 30.0004999,
+          "first_frame_data_bytes": 1220700,
+          "first_frame_ms": 206.5862,
+          "first_frame_scene_bytes": 1245218,
+          "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+          "frame_count": 27233,
+          "frames": 27233,
+          "height": 540,
+          "manifest_bytes": 24518,
+          "mean_draw_calls": 4,
+          "mean_frame_ms": 1.1016230272096355,
+          "mode": "native offscreen",
+          "p95_frame_ms": 1.1755,
+          "renderer": "wgpu",
+          "scene_bytes": 2826786,
+          "startup": {
+            "instance_ms": 146.2249,
+            "pack_read_decode_ms": 2.0523,
+            "renderer": {
+              "adapter_ms": 3.8822,
+              "cache": {
+                "input": "loaded",
+                "input_bytes": 96378,
+                "output_bytes": 96378
+              },
+              "device_ms": 42.9063,
+              "pipeline_setup_ms": 11.8428,
+              "shading_parallel": true
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "total_pack_bytes": 2802268,
+          "width": 960
+        },
+        {
+          "average_frame_ms": 1.1034716077537057,
+          "backend": "Vulkan: NVIDIA GeForce RTX 5060 Laptop GPU",
+          "draw_calls_per_frame": 4,
+          "draw_counter": "wgpu RenderPass draw/draw_indexed calls",
+          "duration_ms": 30000.082599999998,
+          "duration_s": 30.0000826,
+          "first_frame_data_bytes": 1220700,
+          "first_frame_ms": 204.2544,
+          "first_frame_scene_bytes": 1245218,
+          "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+          "frame_count": 27187,
+          "frames": 27187,
+          "height": 540,
+          "manifest_bytes": 24518,
+          "mean_draw_calls": 4,
+          "mean_frame_ms": 1.1034716077537057,
+          "mode": "native offscreen",
+          "p95_frame_ms": 1.1846999999999999,
+          "renderer": "wgpu",
+          "scene_bytes": 2826786,
+          "startup": {
+            "instance_ms": 142.8687,
+            "pack_read_decode_ms": 2.0235000000000003,
+            "renderer": {
+              "adapter_ms": 3.8887,
+              "cache": {
+                "input": "loaded",
+                "input_bytes": 96378,
+                "output_bytes": 96378
+              },
+              "device_ms": 45.3144,
+              "pipeline_setup_ms": 10.163699999999999,
+              "shading_parallel": true
+            }
+          },
+          "time": "2026-06-20T19:00:00-07:00",
+          "total_pack_bytes": 2802268,
+          "width": 960
+        }
+      ],
+      "width": 960
+    },
+    "first_frame_summary": {
+      "baseline_0_20": {
+        "median": 201.6448,
+        "min": 194.7352,
+        "max": 343.0206
+      },
+      "candidate_miss": {
+        "median": 217.80679999999998,
+        "min": 212.674,
+        "max": 239.04039999999998
+      },
+      "candidate_reload": {
+        "median": 206.5862,
+        "min": 204.2544,
+        "max": 213.008
+      },
+      "candidate_serial": {
+        "median": 213.673,
+        "min": 211.98239999999998,
+        "max": 230.9118
+      }
+    },
+    "cold_phase_medians_ms": {
+      "instance": 149.2127,
+      "eager_read_decode": 2.1809,
+      "adapter": 3.2271,
+      "device": 45.8199,
+      "pipeline_setup_including_upload": 19.2605,
+      "remaining_submit_and_overhead": 1.9644
+    },
+    "warm_phase_medians_ms": {
+      "instance": 146.2249,
+      "eager_read_decode": 2.0523,
+      "adapter": 3.8822,
+      "device": 45.3144,
+      "pipeline_setup_including_upload": 10.7681,
+      "remaining_submit_and_overhead": 2.0189
+    },
+    "timing_boundary": "Clock starts before args, eager I/O and Vulkan instance creation; stops at first eager GPU fence. Cache reading is included; cache persistence occurs afterward. Eager preparation overlaps instance initialization; residual includes any unisolated work, not an isolated GPU timing.",
+    "visuals": [
+      {
+        "candidate": "A.png",
+        "candidate_sha256": "087025d3227e1f1bae801c223cefd3e496c4ae718a49d0e952c54ff6558a971b",
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "pixels_over_32": 0,
+        "reference": "A-南门广场与圆楼.png",
+        "reference_sha256": "087025d3227e1f1bae801c223cefd3e496c4ae718a49d0e952c54ff6558a971b",
+        "rgb_rmse": 0
+      },
+      {
+        "candidate": "B.png",
+        "candidate_sha256": "40e11a374748493fb7750bf6066f74908be896b192ad3cf851027949fc73a509",
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "pixels_over_32": 0,
+        "reference": "B-教学组团俯瞰.png",
+        "reference_sha256": "40e11a374748493fb7750bf6066f74908be896b192ad3cf851027949fc73a509",
+        "rgb_rmse": 0
+      },
+      {
+        "candidate": "C.png",
+        "candidate_sha256": "092559d0e635f921e226f3b80b9fe905eb3c337f25b823a2d7c06a6b9ac3c893",
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "pixels_over_32": 0,
+        "reference": "C-教学组团-1730.png",
+        "reference_sha256": "092559d0e635f921e226f3b80b9fe905eb3c337f25b823a2d7c06a6b9ac3c893",
+        "rgb_rmse": 0
+      },
+      {
+        "candidate": "D.png",
+        "candidate_sha256": "79a8bcc24f564d7115aafadafaffd00415bee9bc8e7ca39cb8b5d5529ebf04a8",
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "pixels_over_32": 0,
+        "reference": "D-教学组团-2000.png",
+        "reference_sha256": "79a8bcc24f564d7115aafadafaffd00415bee9bc8e7ca39cb8b5d5529ebf04a8",
+        "rgb_rmse": 0
+      }
+    ]
+  },
+  "android": {
+    "baseline_dual_debug_bytes": 15671997,
+    "arm64": {
+      "abis": {
+        "arm64-v8a": {
+          "library_bytes": 3988424,
+          "sha256": "5178f871bf9583024909e273f0ac445c4e5a6a1cc5cda2a2df3d85eb51c4dba0"
+        }
+      },
+      "bytes": 6816369,
+      "elf_and_zip_alignment_bytes": 16384,
+      "has_code_dex": false,
+      "internet_permission": false,
+      "pack_sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+      "required_api": 26,
+      "rust_profile": "mobile",
+      "sha256": "c388366e0fdd73c2cd5f819d7e555ea6dcb5411328c5891239ec911d4a16c644",
+      "signing_identity": "ephemeral local test key"
+    },
+    "emulator": {
+      "abis": {
+        "x86_64": {
+          "library_bytes": 4442008,
+          "sha256": "2e101e8618b8454c4ed122c44b740e4ad60eddfafb4f9b14e994d09f05f8624b"
+        }
+      },
+      "bytes": 7266926,
+      "elf_and_zip_alignment_bytes": 16384,
+      "has_code_dex": false,
+      "internet_permission": false,
+      "pack_sha256": "e3043752e84d050ec9eae2233b3d9a5717e0eb9cbd3cd3d74d60f840ddd96595",
+      "required_api": 26,
+      "rust_profile": "mobile",
+      "sha256": "e8cc0c5f80c9790c143d08ba0951ec0e2d40175514b40940a2c642dd6783e753",
+      "signing_identity": "ephemeral local test key"
+    },
+    "emulator_checks": {
+      "app": "edu.njupt.twin.wgpu",
+      "day": {
+        "colors": 43,
+        "height": 480,
+        "median_luma": 104,
+        "nonblack": 2432,
+        "sample_pixels": 2432,
+        "width": 640
+      },
+      "day_sha256": "c20fe7aeee96c95a63412b53ae94623d1c33b585ad0cb541e93e03172c3fe454",
+      "device": "isolated emulator, Android 36 x86_64, swangle",
+      "network_disabled": true,
+      "night": {
+        "colors": 32,
+        "height": 480,
+        "median_luma": 42,
+        "nonblack": 2006,
+        "sample_pixels": 2432,
+        "width": 640
+      },
+      "night_log": "12-03 12:54:26.362  2085  2162 I XianlinWgpu: time=2026-09-21T20:00:00+08:00 rooms=314",
+      "night_sha256": "5915b9296d4796f710dcf22e85ba6079ec5b2c4ec8f60e7166ed2efe407218ab",
+      "picked": [
+        "仙林/教4"
+      ],
+      "resumed_scene_ready": "12-03 12:54:38.935  2085  2162 I XianlinWgpu: scene-ready: Vulkan: SwiftShader Device (LLVM 10.0.0) ranges=14 triangles=534056 draws=4",
+      "scene_ready": "12-03 12:54:16.849  2085  2162 I XianlinWgpu: scene-ready: Vulkan: SwiftShader Device (LLVM 10.0.0) ranges=14 triangles=534056 draws=4",
+      "visual_check": "Personally viewed both PNGs; day and night hashes match the prior native emulation."
+    },
+    "arm64_real_hardware_tested": false,
+    "decrease_percent": 56.50605982122126,
+    "apk_signatures": "Independent verification passed v2/v3 and 16 KiB APK/ELF alignment on both"
+  }
+}

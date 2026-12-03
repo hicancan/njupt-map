@@ -16,18 +16,31 @@ cargo run --locked --release --bin render -- --data ../../build/twin --bench
 
 `--view`: drag to orbit, right-drag to pan, wheel to zoom, click a building to show its public ID in the title. Headless output uses the same pipeline as the window. Windows can select `WGPU_BACKEND=vulkan` or `dx12`. Camera coordinates are local meters east/north/up, quaternion **xyzw camera-to-world, -Z forward, +Y up**, FOV vertical in degrees. ISO times with offsets describe instants; unqualified times mean Beijing.
 
-### Browser and phone browser
+### Browser distribution
+
+Use Rust with wasm32 support, wasm-bindgen-cli 0.2.130 and Binaryen wasm-opt (measured with version 125):
 
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo install --locked wasm-bindgen-cli --version 0.2.130
-python build-web.py
-node serve.mjs ../../build/twin 8317
+python build-web.py                                  # default: dual, emitted to web/
+python build-web.py --variant webgpu-only --out results/webgpu-only
+node serve.mjs ../../build/twin 8317 127.0.0.1 results/webgpu-only
 ```
 
-Open `http://127.0.0.1:8317/`. Use `?bench=1` for the paired 30-second route, `?backend=gl` to force WebGL 2, `?backend=webgpu` to force WebGPU, `?time=2026-06-21T21:00:00%2B08:00&lights=[319,334]` to view lights. Tap to select; two fingers pan/pinch. The benchmark writes JSON to the disclosure panel and `window.campusMetrics`. To serve a real device use HTTPS, or loopback via a user-approved USB reverse. Do not enable unsafe browser flags for production.
+The optional last server argument chooses a distribution. Omit it to serve the default dual build. Use `?bench=1` for a 30-second browser orbit and `?backend=webgpu` or `?backend=gl` to force a backend. Tap to select; two fingers pan/pinch. This server verifies a one-range HTTP 206 for chunks; HTTP 200 or a mismatched range fails rather than falling back to the whole pack.
 
-WebGPU is tried first. If its adapter or context creation fails, a fresh canvas tries WebGL 2; both backends share scene, materials and camera code. The build script adapts the retired WebGPU component-limit key at the wasm import boundary for present-day browsers. No browser globals are changed. The static host streams a **single byte range** per fetch: manifest → eager → one request per first visible chunk. A server returning 200 or a mismatched Content-Range fails without accepting the full pack. Wheel/pinch navigation considers chunks not yet seen; ID picking tests bounding boxes then actual triangles.
+| Web build | WASM gzip | Static renderer gzip | With eager pack prefix only | With eager and manifest |
+|---|---:|---:|---:|---:|
+| Round-two reference | 1,111,233 B | 1,130,768 B | 1,523,099 B | 1,526,890 B |
+| Round-three default dual | 715,163 B | 734,781 B | 1,127,112 B | 1,130,903 B |
+| Round-three WebGPU-only | **159,103 B** | **172,875 B** | 565,206 B | 568,997 B |
+
+The 350 KB target applies to **WASM**, so the WebGPU-only build clears it. The table sums separately gzipped static files, the 392,331-byte compressed eager section and the 3,791-byte compressed manifest of the pinned e304 package. It is a transfer budget, not the actual HTTP 206 traffic of the included test server, which currently serves ranges uncompressed. The rest of the map is streamed later.
+
+Both builds use size optimization, fat LTO, one codegen unit and abort-on-panic. Binaryen strips nonessential sections and measures an `-Oz` candidate. For dual, `-Oz` reduces raw WASM but raises gzip from 715,163 to 738,016 bytes, so the smaller on-wire candidate wins. WebGPU-only selects `-Oz`; its wasm32 Cargo tree contains no Naga, wgpu-core, wgpu-hal or glow. Dual needs the WGSL-to-WebGL toolchain and still exceeds the target.
+
+Dual tries WebGPU first and uses a fresh canvas for WebGL 2 on adapter/context initialization failure. The small build only contains the browser WebGPU path; it will not silently switch renderers. Use HTTPS or loopback, and check the actual device rather than browser names alone: secure context, `navigator.gpu`, a non-null adapter and a working device/driver are separate gates. [Chrome's overview](https://developer.chrome.com/docs/web-platform/webgpu/overview) distinguishes platforms and devices; [Safari 26 adds WebGPU](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/); [Firefox's platform notes](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Experimental_features#webgpu_api) distinguish Windows, Apple Silicon and other platforms. These are compatibility pointers, not claims that this app was exercised on every browser. We retain the dual default. A small WebGPU first load with a separately fetched fallback is a future deployment option, not a change in these builds.
 
 ### Native offline Android APK
 
@@ -67,6 +80,19 @@ See [benchmarks/round2/matched-native-windows.json](benchmarks/round2/matched-na
 Both runs used 4 render-pass draws per frame and read 1,220,700 pack bytes for the eager frame and 2,802,268 in total (manifest 24,518 bytes separately). The first-frame numbers are single observations, sensitive to driver/pipeline cache and process startup. `python tools/footprint.py` counts first-party physical lines using the same split as Filament and gzips each actual web resource separately at level 9.
 
 The current browser distribution totals **4,640,880 B raw / 1,130,768 B gzip**, with the scene excluded. First-party physical source: **2,293 runtime lines** (1,833 desktop/shared/Web; 460 Android host) and **487 tooling/test lines**. Full per-file accounting in [benchmarks/round2/footprint.json](benchmarks/round2/footprint.json). Adding the Android target did not change the Web WASM or JavaScript bytes. The verified dual-ABI native APK is **15,671,997 B**, including the scene; its 640×480 emulator test is functional coverage, not phone performance.
+
+### Round-three startup experiment: not adopted
+
+Windows RTX Vulkan, the same 960×540 orbit and pack. Each pair executes the original first-frame probe, a new 22.1 process with a never-used app cache and a 30-second orbit, another 22.1 process loading that cache and running the same orbit, then a serial 22.1 first-frame probe. The candidate's three miss trials all completed below 250 ms, but their median is slower than the same-session original median. The native path stays on verified 0.20 without the experimental split or cache.
+
+| First complete eager GPU frame | Samples (ms, run order) | Median | Min – Max |
+|---|---:|---:|---:|
+| Original 0.20, same session | 343.021 / 194.735 / 201.645 | 201.645 | 194.735 – 343.021 |
+| 22.1, empty app cache | 212.674 / 239.040 / 217.807 | 217.807 | 212.674 – 239.040 |
+| 22.1, validated cache reload | 213.008 / 206.586 / 204.254 | 206.586 | 204.254 – 213.008 |
+| 22.1, empty cache, serial diagnostic | 211.982 / 213.673 / 230.912 | 213.673 | 211.982 – 230.912 |
+
+Each reload consumed the previous trial's 96,378-byte Vulkan cache. Median pipeline setup went from 19.26 to 10.77 ms; Vulkan instance initialization still took around 147–149 ms and device creation 45–46 ms. Cache lookup and compilation count before the GPU-completed frame; cache persistence is afterward. These fresh processes miss the explicit application cache, without resetting OS or NVIDIA driver caches. The four matched 1080p images have the same PNG hashes and every pixel is identical. See [round-three evidence](benchmarks/round3/evidence.json) for phase breakdown and Web/Android receipts.
 
 ## First-round reference measurements
 

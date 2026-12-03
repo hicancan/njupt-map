@@ -38,7 +38,7 @@ def require(ok, message):
         raise SystemExit(message)
 
 
-def build_so(abi, target, llvm, tmp, target_dir):
+def build_so(abi, target, llvm, tmp, target_dir, profile):
     env = os.environ.copy()
     env["CARGO_TARGET_DIR"] = str(target_dir)
     env.setdefault("CARGO_BUILD_JOBS", "3")
@@ -46,10 +46,10 @@ def build_so(abi, target, llvm, tmp, target_dir):
     env[platform + "_LINKER"] = str(exe(llvm / "clang"))
     # Rust invokes clang directly, avoiding Android's Windows cmd shim.
     env[platform + "_RUSTFLAGS"] = f"-C link-arg=--target={target}{MIN_API}"
-    run("cargo", "build", "--release", "--locked", "--target", target, "--lib", cwd=ROOT, env=env)
+    run("cargo", "build", "--profile", profile, "--locked", "--target", target, "--lib", cwd=ROOT, env=env)
     so = tmp / abi / "libcampus_render.so"
     so.parent.mkdir()
-    shutil.copy2(target_dir / target / "release" / so.name, so)
+    shutil.copy2(target_dir / target / profile / so.name, so)
     run(exe(llvm / "llvm-strip"), "--strip-unneeded", so)
     load = [line for line in out(exe(llvm / "llvm-readelf"), "-lW", so).splitlines()
             if line.lstrip().startswith("LOAD ")]
@@ -67,6 +67,7 @@ def main():
     p.add_argument("--sdk", type=Path, default=os.getenv("ANDROID_HOME") or os.getenv("ANDROID_SDK_ROOT"))
     p.add_argument("--ndk", type=Path, default=os.getenv("ANDROID_NDK_HOME"))
     p.add_argument("--target-dir", type=Path, default=os.getenv("CARGO_TARGET_DIR") or ROOT / "target")
+    p.add_argument("--profile", choices=("release", "mobile"), default="release")
     p.add_argument("--abi", choices=ABIS, action="append", help="select ABI(s), default both")
     p.add_argument("--report", type=Path, help="write packaging verification JSON")
     v = p.parse_args()
@@ -96,7 +97,7 @@ def main():
         rooms = manifest["rooms"]
         ids = sorted(range(len(rooms)), key=lambda i: (hashlib.sha256(rooms[i].encode()).digest(), rooms[i]))
         (payload / "night.json").write_text(json.dumps(sorted(ids[:len(ids)//2])), encoding="utf-8")
-        libs = {abi: build_so(abi, ABIS[abi], llvm, t, target_dir) for abi in abis}
+        libs = {abi: build_so(abi, ABIS[abi], llvm, t, target_dir, v.profile) for abi in abis}
         raw = t / "base.apk"
         run(aapt, "link", "-o", raw, "--manifest", HERE / "AndroidManifest.xml", "-I", platform / "android.jar",
             "-A", payload.parent, "-0", "pack", "--version-code", "1", "--version-name", "0.2")
@@ -123,6 +124,7 @@ def main():
         shutil.copyfile(signed, outpath)
         result = {
             "path": str(outpath), "bytes": outpath.stat().st_size, "sha256": hashlib.sha256(outpath.read_bytes()).hexdigest(),
+            "rust_profile": v.profile, "signing_identity": "ephemeral local test key",
             "abis": {abi: {"library_bytes": so.stat().st_size, "sha256": hashlib.sha256(so.read_bytes()).hexdigest()}
                      for abi, so in libs.items()},
             "pack_sha256": hashlib.sha256((v.data / "twin.pack").read_bytes()).hexdigest(),

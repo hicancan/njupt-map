@@ -13,6 +13,15 @@ python android/build.py --data ../../build/twin --out results/campus-wgpu-native
 
 Both ABI libraries must expose the NativeActivity entry point and have 16 KiB-aligned ELF load segments and [APK ZIP entries](https://developer.android.com/guide/practices/page-sizes). The package includes the input scene verbatim and is verified after v2/v3 test signing. It requires a Vulkan-capable Android 8 (API 26) or later device. The per-build signing key is only for local testing; use a stable release key for upgrades.
 
+For the size-optimized device package, build **ARM64 only**. For a desktop Android emulator, build x86_64 separately:
+
+```sh
+python android/build.py --abi arm64-v8a --profile mobile --data ../../build/twin --out results/campus-wgpu-native-arm64-release.apk
+python android/build.py --abi x86_64 --profile mobile --data ../../build/twin --out results/campus-wgpu-native-x86_64-emulator.apk
+```
+
+The mobile Cargo profile is release-derived, size-optimized with thin LTO, abort-on-panic and stripped; the NDK still checks ELF load segments and strips unneeded symbols. The build uses a local test signing identity, which is distinct from the optimization profile. The measured ARM64 artifact is **6,816,369 B**, 56.5% smaller than the round-two dual-ABI package (15,671,997 B), including the identical scene. The separate x86_64 emulator APK is **7,266,926 B**. Both verify v2/v3 signatures, the sole ABI and 16 KiB ZIP/ELF alignment. The Android 36 emulator resumed the native Vulkan surface and reproduced byte-identical day and night screenshots. The ARM64 APK was inspected and signed, not run on a physical handset.
+
 ## Controls
 
 The viewer opens over the teaching courtyards. Drag to orbit, or use two fingers to pan and pinch. Tap a building to log its stable ID. Double-tap to cycle Beijing time **12:00 → 17:30 → 20:00** on 2026-09-21. The night scene enables the same deterministic half-room selection as the desktop captures. On a keyboard, **1/2/3** select the time directly, **G** selects the south gate and **T** the teaching view. Pause discards the swapchain; resume recreates it while retaining the camera, time and loaded chunks.

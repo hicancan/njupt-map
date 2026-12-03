@@ -4,6 +4,10 @@ use crate::{
     scene::{sun, Camera, Scene},
 };
 use wasm_bindgen::prelude::*;
+#[wasm_bindgen]
+pub fn supports_webgl() -> bool {
+    cfg!(feature = "webgl-fallback")
+}
 fn err(e: impl std::fmt::Display) -> JsValue {
     JsValue::from_str(&e.to_string())
 }
@@ -23,6 +27,9 @@ impl Viewer {
         eager: Vec<u8>,
         gl: bool,
     ) -> Result<Viewer, JsValue> {
+        if gl && !supports_webgl() {
+            return Err(err("This WebGPU-only build has no WebGL 2 fallback."));
+        }
         console_error_panic_hook::set_once();
         let scene = Scene::new(&manifest, &eager).map_err(err)?;
         let width = canvas.width().max(1);
