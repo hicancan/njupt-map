@@ -23,9 +23,13 @@
     "entrance":        null,
     "access_connector": null
   },
+  "lake_relief": {
+    "仙林/waters/001": {"drop_m": 0.5, "bank_z_m": 0.08, "water_material": "water", "wall_material": "shore-masonry"}
+  },
   "landmark_detail": {
     "plaza_anchor": "仙林/南门", "plaza_axis_deg": -1.8,
     "plaza_bounds_m": [-20, -62, 21, 69], "paving_pitch_m": 4.8, "paving_joint_m": 0.16,
+    "promenade": {"ring_way": "仙林/way/004", "north_m": [31, 445], "tread_pitch_m": 7.2},
     "basin_water": "仙林/waters/003", "basin_rim_m": 0.55,
     "shore_water": "仙林/waters/001", "shore_width_m": 0.85, "shore_clip_m": [24, 37, 93, 143],
     "basis": "铺地沿南门轴线，硬质驳岸仅取圆楼侧一段；真实边界按水面、草地、建筑和车道裁剪。南门步行及航拍图用于辨认形态，铺装尺度为估计。"

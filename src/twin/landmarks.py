@@ -1,7 +1,7 @@
 """Architectural runs and surface inlays attached to authoritative map geometry."""
 from math import cos, sin, radians
 from shapely import union_all
-from shapely.geometry import Point, Polygon, box as rect, shape
+from shapely.geometry import Polygon, box as rect, shape
 from shapely.affinity import rotate, translate
 from .mesh import cylinder, flat, walls
 
@@ -21,9 +21,13 @@ def colonnade(out, feature, solids):
     def world(u,v): return (ox+u*ca-v*sa,oy+u*sa+v*ca)
     def plan(u,v,uu,vv): return Polygon([world(u,v),world(uu,v),world(uu,vv),world(u,vv)])
     x0,x1=feature['span_m']; d=feature['width_m']/2
-    z=feature['soffit_m'];th=feature['slab_m'];post=out.part('alu-grey')
+    z=feature['soffit_m'];th=feature['slab_m']
     material=feature.get('material','concrete-light')
     slab(out.part(material),plan(x0,-d,x1,d),z,z+th)
+    if 'square_post_m' in feature:
+        colonnade_roof(out, feature, d, plan, z, th)
+        return
+    post=out.part('alu-grey')
     for x in feature['support_stations_m']:
         for y in (-d+.48,d-.48):
             cx,cy=world(x,y)
@@ -35,6 +39,35 @@ def colonnade(out, feature, solids):
     for x in feature.get('roof_ribs_m',[]):
         slab(out.part('alu-grey'),plan(x-.1,-d,x+.1,d),z+th,z+th+.20)
 
+
+
+def colonnade_roof(out, feature, half_depth, plan, soffit, thickness):
+    """A continuous slab with square shafts, fascia/eaves and open roof edging."""
+    d = half_depth
+    x0,x1 = feature['span_m']
+    z = soffit+thickness
+    radius = feature['square_post_m']/2
+    post = out.part('tile-warm-grey')
+    cap = out.part('paint-grey')
+    for x in feature['support_stations_m']:
+        for y in (-d+feature['support_inset_m'], d-feature['support_inset_m']):
+            slab(post, plan(x-radius,y-radius,x+radius,y+radius), 0, soffit)
+            slab(cap, plan(x-radius-.12,y-radius-.12,x+radius+.12,y+radius+.12), soffit-.22, soffit)
+    roof = out.part('roof-membrane')
+    slab(roof, plan(x0+.3,-d+.36,x1-.3,d-.36), z, z+.08)
+    # The pale lip projects beyond the wall plane. Above the slab the
+    # observation shows open uprights, not an enclosed glazed storey.
+    trim = out.part('tile-white')
+    for sign in (-1,1):
+        y = sign*d
+        slab(trim, plan(x0-.2,y-.26,x1+.2,y+.26), z-.39, z-.10)
+        rail = y-sign*.4
+        slab(cap, plan(x0,rail-.055,x1,rail+.055), z+.57, z+.68)
+        for i in range(14):
+            x = x0+.12 + (x1-x0-.24)*i/13
+            slab(cap, plan(x-.055,rail-.055,x+.055,rail+.055), z+.04, z+.57)
+    for x in feature.get('roof_ribs_m',()):
+        slab(trim, plan(x-.22,-d+.65,x+.22,d-.65), z+.08, z+.27)
 
 def surface_details(layers, local, spec, area):
     """Optional local markings; roads, buildings, greens and water retain their footprints."""
@@ -72,6 +105,23 @@ def surface_details(layers, local, spec, area):
     while v<=y1:
         joints.append(rect(x0,v-width/2,x1,v+width/2));v+=step
     add('granite-grey',plaza(union_all(joints)).intersection(open_area),.21)
+    walk = spec.get('promenade')
+    if walk:
+        route = next(f for f in layers['ways'] if f['properties']['id'] == walk['ring_way'])
+        rail = local(shape(route['geometry']))
+        # The surveyed way traces the two sides; close it across the short
+        # ends to represent the pedestrian deck visible behind the portal.
+        promenade = Polygon(rail.coords)
+        lo, hi = walk['north_m']
+        podium = promenade.intersection(translate(rect(-100,lo,100,hi),sx,sy)).intersection(area)
+        add('paving-grey',podium,.16)
+        treads = []
+        pitch = walk['tread_pitch_m']
+        for j in range(int((hi-lo)/pitch)):
+            v = lo+j*pitch
+            for left in (-7.1, 4.9):
+                treads.append(rect(left,v,left+2.2,v+.85))
+        add('granite-grey',plaza(union_all(treads)).intersection(podium),.19)
     # Only the hardscape shoreline visible beside the gate, not the vegetated
     # banks on the other sides of the lake. Use the actual waterline.
     shore=lake.buffer(spec['shore_width_m'],join_style=2).difference(lake)

@@ -35,7 +35,8 @@ twin/
 ├── buildings/<slug>.json    一栋楼一份，slug 为 id 去掉“仙林/”
 └── landscape/
     ├── ground.json          map 图层类别 → 材质
-    └── trees.geojson        树：Point，属性 species、height_m、crown_m
+    ├── planting.json       批量植栽规则
+    └── trees.geojson        固定树木例外：Point，属性 species、height_m、crown_m
 src/twin/                    编译器（Python 3.12，uv）：uv run python -m src.twin；预览 uv run python -m src.twin.preview
 ```
 
@@ -89,6 +90,13 @@ src/twin/                    编译器（Python 3.12，uv）：uv run python -m 
 - **按开间适配：** 立面构件可写 `"w_m": "bay"`、`"h_m": "storey"`，分别取均分后的实际开间宽、当前层高；写数值仍表示固定米数。院廊板与支柱可借此随边长、楼层变化接续。
 - **屋面定点：** `roof.equipment` 中的单个构件可写 `"offset_m": [dx, dy]`（相对有效体量平面并集的质心，东、北为正），可选 `yaw_deg` 绕 +Z 逆时针旋转。编译器根据旋转后的完整矩形底面选择最高可见承载屋面，悬空、跨洞或局部被更高体量遮挡会报错。不写该字段沿用确定性散布。
 - **`basis`：** 写这栋楼的依据（观测 id 加时间点、推定说明）。它是给人看的说明，编译器不读。
+
+### 地标与景观规则
+
+- 圆楼沿地图轮廓出墙；`facade_chord_m` 将相邻短边合成一段，开间和节奏沿弧长铺开。南门在地图为地点，架空门廊随圆楼西端定位。参考 BV1bN41177FV 196 秒、BV1934y1g7zT 282 秒，采用约 13 m 深平顶、1.2 m 方柱与高低屋顶关系，尺寸为观察估计。
+- `landscape/ground.json` 的 `lake_relief` 按地图水面 ID 开槽，水面相对岸缘下降 `drop_m`；中博湖 0.50 m，砌石岸壁与湖面共用水线。广场水池属于独立面要素，不跟随降标。
+- `landscape/planting.json` 是成批造景规则：双侧道路树列、绿地簇内最小间距采样、岸边柳树依次填入，避开建筑、车道、水域、运动场和硬质广场。固定 `seed` 得到可复现点位；省略 `bounds_m` 可扩到整个校区。约定人工例外仍写 `trees.geojson`，固定点先占位。
+- 单栋楼的 `courtyard_planting` 复用这套生成器。候选取建筑内环，`inset_m`、`min_area_m2` 筛掉贴墙和过小的庭院，`coverage` 控制按典型冠幅估算的上限，`species` 选已有树种。逐株位置、尺寸与树种不是普查结果。
 
 ## 五、词汇
 

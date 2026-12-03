@@ -17,7 +17,8 @@ from ..map.authored import M_TO_WGS, ROOT, _local, load_layers
 from . import building as grammar_mod
 from .coarse import coarse_parts
 from .components import GENERATORS
-from .ground import surfaces, tiles
+from .ground import lake_relief, surfaces, tiles
+from .planting import plant
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
 TWIN = ROOT / 'twin'
@@ -77,10 +78,19 @@ def main():
             raise SystemExit(f'{bid} has no building_forms masses')
         built[bid] = grammar_mod.build(g, records[bid]['properties'], masses[bid], entrances, rooms, vocabulary)
 
-    # 2. trees are placements too
+    # 2. authored exceptions reserve their placements before inferred planting
+    landscape = TWIN / 'landscape'
+    rules = load_json(landscape / 'ground.json')
+    campus = local(shape(layers['campuses'][0]['geometry']))
+    authored_trees = [(local(shape(f['geometry'])), f['properties'])
+                      for f in load_json(landscape / 'trees.geojson')['features']]
+    planting = landscape / 'planting.json'
+    inferred_trees = plant(layers, local, rules, load_json(planting) if planting.exists() else {},
+                           campus, fixed=[pt for pt, _ in authored_trees],
+                           courtyards=[(bid, local(shape(records[bid]['geometry'])), g['courtyard_planting'])
+                                       for bid, g in grammars.items() if 'courtyard_planting' in g])
     tree_placements = []
-    for f in load_json(TWIN / 'landscape' / 'trees.geojson')['features']:
-        p = f['properties']; pt = local(shape(f['geometry']))
+    for pt, p in authored_trees + inferred_trees:
         params = {'height_m': float(round(p['height_m'])), 'crown_m': float(round(p['crown_m'])), 'seed': int(p.get('seed', 0)) % 3}
         tree_placements.append(grammar_mod.Placement(f"tree-{p['species']}", params, pt.x, pt.y, 0., 0.))
 
@@ -120,10 +130,8 @@ def main():
     palette_count = len(eager.meshes)
 
     # 4. eager: ground tiles and every building's coarse mass
-    rules = load_json(TWIN / 'landscape' / 'ground.json')
-    campus = local(shape(layers['campuses'][0]['geometry']))
     area = campus.buffer(250)
-    for (i, j), by_material in sorted(tiles(surfaces(layers, local, rules, area), area.bounds).items()):
+    for (i, j), by_material in sorted(tiles(surfaces(layers, local, rules, area), area.bounds, relief=lake_relief(layers, local, rules)).items()):
         corner = (i * 256., j * 256., 0.)
         for material, part in sorted(by_material.items()):
             eager.instances.append(Instance(len(eager.meshes), *corner))
