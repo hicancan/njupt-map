@@ -19,7 +19,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.ground import grade_ties, level_waters
+from src.twin.ground import mapped_terrain
 from src.twin.compare import _project
 from src.twin.terrain import Terrain
 
@@ -58,13 +58,8 @@ def project_cases(first_path=None):
     origin = origin_of(layers)
     geom = lambda g:_local(g,origin)
     local = lambda f:geom(shape(f['geometry']))
-    terrain = Terrain.load(ROOT/'map'/'layers'/'terrain.geojson',geom)
-    landscape = ROOT/'twin'/'landscape'
-    rules = json.loads((landscape/'ground.json').read_bytes())
     area = local(layers['campuses'][0]).buffer(250.)
-    water = level_waters(layers,geom,rules,terrain,area)
-    terrain.set_water([w for w,_ in water])
-    grade_ties(terrain,water,layers,geom,json.loads((landscape/'terrain.json').read_bytes()))
+    terrain, _ = mapped_terrain(ROOT/'map',layers,geom,area)
     locks = json.loads((HERE/'frame-datum-lock.json').read_bytes())
     previous = published_first(first_path,geom,locks['first_terrain_sha256']) if first_path else None
     source = (HERE/'frame-edges.json').read_bytes()

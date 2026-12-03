@@ -15,7 +15,7 @@ from pathlib import Path
 
 from shapely.geometry import Point, shape
 
-from ..map.authored import M_TO_WGS, ROOT, _local, load_layers
+from ..map.authored import M_TO_WGS, ROOT, _local, load_layers, origin_of
 from . import building as grammar_mod
 from .academic import mapped_shells
 from .coarse import coarse_parts
@@ -24,14 +24,13 @@ from .courtyard import courtyard_surfaces
 from .forecourt import layout as forecourt_layout
 from .gateways import layout as gateway_layout
 from .glazing import partition_glass
-from .ground import grade_ties, lake_relief, level_waters, surfaces, tiles
+from .ground import lake_relief, mapped_terrain, surfaces, tiles
 from .materials import resolve_wall_tones
 from .planting import plant
 from .room_windows import WindowRooms
 from .place_anchors import located_places
 from .site_furniture import layout as furniture_layout
 from .sports import layout as sport_layout, tiled_faces
-from .terrain import Terrain
 from . import ground_life, world_context
 from .pack import COARSE, NONE, Instance, Section, mesh_from, write
 
@@ -41,11 +40,6 @@ CHUNK_M = 128.
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding='utf-8'))
-
-
-def origin_of(layers):
-    c = _local(shape(layers['campuses'][0]['geometry']), [0, 0]).centroid.coords[0]
-    return [round(c[0], 3), round(c[1], 3)]
 
 
 def resolve(slots: dict, wall: str):
@@ -69,12 +63,7 @@ def main():
     rules = load_json(landscape / 'ground.json')
     campus = local(shape(layers['campuses'][0]['geometry']))
     area = campus.buffer(250)
-    terrain = Terrain.load(ROOT / 'map' / 'layers' / 'terrain.geojson', local)
-    water_surfaces = level_waters(layers, local, rules, terrain, area) if terrain.active else []
-    terrain.set_water([w for w, _ in water_surfaces])
-    if terrain.active:
-        grade_path = landscape / 'terrain.json'
-        grade_ties(terrain, water_surfaces, layers, local, load_json(grade_path) if grade_path.is_file() else {})
+    terrain, water_surfaces = mapped_terrain(ROOT / 'map', layers, local, area, water_styles=rules['lake_relief'])
     vocabulary = {'materials': load_json(TWIN / 'vocabulary' / 'materials.json'),
                   'components': load_json(TWIN / 'vocabulary' / 'components.json')}
     from .lettering import load as load_signs

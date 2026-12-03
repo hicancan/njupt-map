@@ -22,7 +22,7 @@ def located_places(layers, records, masses, grammars, local, base_z=None):
             continue
         solid_tops = [t for _, base, t in masses.get(bid, []) if t-base >= CAP_M]
         top = max(solid_tops, default=float(b['height_m']))
-        z = storeys(grammars.get(bid, {}), int(b['levels']), top)[n - 1][0]
+        z = storeys(grammars.get(bid, {}), int(b['levels']), top, authored=b.get('storey_heights_m'))[n - 1][0]
         if base_z is not None:
             z += base_z[bid]
         x, y = local(shape(f['geometry'])).coords[0]

@@ -9,7 +9,7 @@ from shapely.geometry import LineString, Polygon, box, shape
 
 from src.map.authored import _local, load_layers
 from src.twin.__main__ import origin_of
-from src.twin.ground import grade_ties, level_waters, tiles
+from src.twin.ground import mapped_terrain, tiles
 from src.twin.mesh import Part
 from src.twin.terrain import GradeTie, Terrain, Water
 
@@ -123,13 +123,8 @@ class TerrainTests(unittest.TestCase):
         self.assertEqual(model.datum['origin_m'],33.5)
         self.assertEqual(Terrain.load(path.with_name('missing.geojson'),local).ground(0.,0.),0.)
         campus = local(shape(layers['campuses'][0]['geometry']))
-        landscape = ROOT/'twin/landscape'
-        rules = json.loads((landscape/'ground.json').read_bytes())
-        entries = level_waters(layers,local,rules,model,campus.buffer(250.))
+        model, entries = mapped_terrain(ROOT/'map',layers,local,campus.buffer(250.))
         self.assertEqual(set(model.water_m),{f['properties']['id'] for f in layers['waters']})
-        model.set_water([w for w,_ in entries])
-        settings = json.loads((landscape/'terrain.json').read_bytes())
-        grade_ties(model,entries,layers,local,settings)
         xy,expect = model.water_m['仙林/waters/001']
         self.assertAlmostEqual(model.height(xy.x,xy.y),expect)
         self.assertEqual(expect,-17.0)
