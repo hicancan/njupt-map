@@ -1,0 +1,31 @@
+{
+  "id": "仙林/行政楼",
+  "storeys": {"levels_m": [3.9, 3.6, 3.6, 3.6, 3.6, 3.6]},
+  "plinth": {"height_m": 0.35, "material": "granite-grey"},
+  "wall": "tile-white",
+  "facades": [
+    {
+      "where": {"ring": "outer", "min_length_m": 8},
+      "bay_m": 3.9,
+      "margin_m": 1.2,
+      "rhythm": "A",
+      "floors": {
+        "1": {"A": [{"c": "window-casement", "w_m": 2.5, "h_m": 2.1, "sill_m": 0.74}]},
+        "2-": {"A": [{"c": "window-casement", "w_m": 2.25, "h_m": 1.75, "sill_m": 0.88}]}
+      }
+    }
+  ],
+  "bands": [
+    {"c": "floor-band", "floors": "2-", "material": "paint-grey", "h_m": 0.18, "depth_m": 0.12},
+    {"c": "cornice", "at": "top", "h_m": 0.25, "depth_m": 0.28}
+  ],
+  "roof": {"kind": "flat", "parapet_m": 0.5, "material": "roof-membrane", "equipment": []},
+  "features": [
+    {"c": "entrance-canopy", "entrance": "仙林/行政楼/entrance-01", "w_m": 7.2, "d_m": 2.8, "h_m": 3.45, "columns": 2}
+  ],
+  "basis": {
+    "observations": ["bilibili-BV1PqDQB2Epk@25", "bilibili-BV1934y1g7zT@282", "bilibili-BV1PqDQB2Epk@37"],
+    "observed": "南区示意图和南门轴线确定位置；主体采用地图六层、非院落的折线平面，不把圆楼的弧面当作行政楼。",
+    "inferred": "示意图不提供逐窗证据。办公窗格、等距竖列、入口罩棚及平屋顶依据平面和同区尺度推定，不声称已辨清行政楼的实物窗数。 北面相近的两个地图入口只在一处设置雨棚；没有证据把每个入口都画成门廊。"
+  }
+}
