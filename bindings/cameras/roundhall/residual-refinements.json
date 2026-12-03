@@ -1,0 +1,120 @@
+{
+  "schema": "twin-roundhall-residual-refinements/1",
+  "fixed_score_set": "score-profile.json",
+  "baseline_git": "006b29b0c0d1331d9bba10c81a59c90b193f4941",
+  "protocol_sha256": {
+    "score-profile.json": "fa5112d2d7e95b9becd524e17b3a6b19caf52672b070576ba3809d263c66bd8d",
+    "roundhall-footage-masks.json": "5df7f9b3bfc7cebb8d769fcae8d7770f9b27f0d395cbc6614393a48df2c3fd69",
+    "BV1S3411H7VX-197.5.json": "32e24b7dbda577f31e4a7237d2b50d4febc3371de276576d1e0281dce9d26fe7",
+    "BV1S3411H7VX-198.json": "dcdb5137e22f17dac3027687dae53165f5f26cc64a4e28a8a5f871d96a425896",
+    "BV1S3411H7VX-199.json": "8ebd042401af6363aa5970ea982343a9fa59af08fa69c8490161e1a700f5f795"
+  },
+  "steps": [
+    {
+      "id": "low-portico-column-grid",
+      "scope": "Retain three span stations, four depth rows, section and head/seat elevations. Do not adjust either roof or stone footprint. Keep every shaft wholly on the stone-supported deck.",
+      "visual_sources": [
+        {
+          "id": "bilibili-BV15M411d7go",
+          "seconds": [
+            290.467,
+            295.967,
+            345.467,
+            350.967,
+            356.467
+          ],
+          "note": "Opposite pedestrian and lakeshore views separate the slender shafts from the air gaps, as well as from the separate connector. They constrain the class and spacing rhythm, not survey coordinates."
+        },
+        {
+          "id": "bilibili-BV1pRj3zAEXG",
+          "seconds": [
+            17,
+            18,
+            19
+          ],
+          "note": "Independent oblique view confirms posts supporting the low plate above the pale waterside ledge; published date does not prove capture date."
+        }
+      ],
+      "measured_approximation": "Fit coherent equal spacing in a tight pre-existing bay range with fixed shaft section, soffit and deck. The five same-shot controls are uncertainties, not independent precision measurements. The individual time-holdout sensitivity was checked as a debugging step, not an independent benchmark. Dimensions are rounded to 0.05 m.",
+      "before_u_m": [
+        47,
+        52.7,
+        58.4
+      ],
+      "before_cross_m": [
+        -6.9,
+        -2.4,
+        2.4,
+        6.9
+      ],
+      "after_u_m": [
+        46.7,
+        51.6,
+        56.5
+      ],
+      "after_cross_m": [
+        -8.1,
+        -3.0,
+        2.1,
+        7.25
+      ],
+      "pack_sha256": "e16bd0a1ff51e0fa2870bd912a5c775935940abe75e727b66266eca6ff5efa0b",
+      "scores": {
+        "197.5": {
+          "before": {
+            "iou": 0.7117017422520832,
+            "boundary_mean_px": 20.443845468970203,
+            "portico_column_roi_fn_fp_px": [
+              2394,
+              5101
+            ]
+          },
+          "after": {
+            "iou": 0.7332575630954371,
+            "boundary_mean_px": 19.517470775704044,
+            "portico_column_roi_fn_fp_px": [
+              1233,
+              3432
+            ]
+          }
+        },
+        "198": {
+          "before": {
+            "iou": 0.7462362657804013,
+            "boundary_mean_px": 22.673199502269846,
+            "portico_column_roi_fn_fp_px": [
+              3223,
+              6482
+            ]
+          },
+          "after": {
+            "iou": 0.7675229541919623,
+            "boundary_mean_px": 21.664656324657194,
+            "portico_column_roi_fn_fp_px": [
+              1927,
+              4972
+            ]
+          }
+        },
+        "199": {
+          "before": {
+            "iou": 0.7144254731261692,
+            "boundary_mean_px": 21.075390208240044,
+            "portico_column_roi_fn_fp_px": [
+              3574,
+              4986
+            ]
+          },
+          "after": {
+            "iou": 0.7152263155088767,
+            "boundary_mean_px": 19.00923638300172,
+            "portico_column_roi_fn_fp_px": [
+              4122,
+              3920
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
