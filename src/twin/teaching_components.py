@@ -77,3 +77,51 @@ def vent_grid(p):
             part.quad((x+a,.022,z-b),(x-a,.022,z-b),(x-a,.022,z+b),(x+a,.022,z+b),
                       (0,0),(1,0),(1,1),(0,1),(.7,.7,.85,.85))
     return {'recess':part}
+
+
+def roof_riser(p):
+    """Stair/lift headhouse with a shallow darker coping and capped ventilation."""
+    w, d, h = (p[k] for k in ('w_m', 'd_m', 'h_m'))
+    body, coping, vent = Part('body'), Part('coping'), Part('vent')
+    if min(w, d) <= .8 or h <= .7:
+        raise ValueError('roof riser dimensions have to support coping and vent')
+    box(body, -w/2, -d/2, 0., w/2, d/2, h-.26)
+    box(coping, -w/2-.10, -d/2-.10, h-.26, w/2+.10, d/2+.10, h, bottom=True)
+    for x in (-w*.21, 0., w*.21):
+        box(vent, x-.10, d/2, h-.84, x+.10, d/2+.028, h-.37)
+    return {'body': body, 'coping': coping, 'vent': vent}
+
+
+def roof_unit_row(p):
+    """Parallel fan units on a continuous steel base, one footprint for the authored row."""
+    w, d, h = (p[k] for k in ('w_m', 'd_m', 'h_m'))
+    n = p['units']
+    if type(n) is not int or not 1 <= n <= 20 or w/n <= .42 or d <= .35 or h <= .40:
+        raise ValueError('equipment row needs room for each unit and the support rails')
+    cabinets, metal, grilles = Part('cabinet'), Part('metal'), Part('grille')
+    for y in (-d*.34, d*.34):
+        box(metal, -w/2, y-.035, 0., w/2, y+.035, .15)
+    cell = w/n
+    for i in range(n):
+        x = (i+.5)*cell - w/2
+        box(cabinets, x-cell*.36, -d/2+.035, .15, x+cell*.36, d/2-.08, h)
+        box(grilles, x-cell*.26, d/2-.078, h*.45, x+cell*.26, d/2-.048, h*.80)
+    return {'cabinet': cabinets, 'metal': metal, 'grille': grilles}
+
+
+def roof_service_frame(p):
+    """Open metal superstructure whose silhouette reads independently of a solid headhouse."""
+    w, d, h = (p[k] for k in ('w_m', 'd_m', 'h_m'))
+    if min(w, d, h) <= .5:
+        raise ValueError('roof service frame dimensions must exceed the section')
+    frame = Part('frame')
+    t = .16
+    for x in (-w/2, w/2-t):
+        for y in (-d/2, d/2-t):
+            box(frame, x, y, 0., x+t, y+t, h, bottom=True)
+    for z in (h*.52, h-t):
+        for x in (-w/2, w/2-t):
+            box(frame, x, -d/2, z, x+t, d/2, z+t, bottom=True)
+        for y in (-d/2, d/2-t):
+            box(frame, -w/2, y, z, w/2, y+t, z+t, bottom=True)
+    return {'frame': frame}
