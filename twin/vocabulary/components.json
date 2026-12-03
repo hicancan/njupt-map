@@ -50,5 +50,12 @@
   "parked-cycle": { "generator": "parked_cycle", "materials": { "frame": "tread-painted-cyan", "rubber": "paint-navy", "metal": "alu-grey" }, "defaults": {} },
   "parked-cycle-muted": { "generator": "parked_cycle", "materials": { "frame": "stone-dark-grey", "rubber": "paint-navy", "metal": "alu-grey" }, "defaults": {} },
   "tree-willow":     { "generator": "tree", "materials": { "crown": "foliage", "trunk": "bark" },
-                       "defaults": { "height_m": 8, "crown_m": 6, "form": "weeping" } }
+                       "defaults": { "height_m": 8, "crown_m": 6, "form": "weeping" } },
+  "football-goal": {"generator": "football_goal", "materials": {"frame": "tile-white"}, "defaults": {"w_m": 7.32, "h_m": 2.44}},
+  "basket-goal": {"generator": "basket_goal", "materials": {"frame": "paint-navy", "backboard": "concrete-light", "rim": "lacquer-vermilion"}, "defaults": {}},
+  "court-net": {"delivery":"local", "generator": "court_net", "materials": {"frame": "alu-grey", "net": "paint-navy"}, "defaults": {"w_m": 10, "h_m": 1.0}},
+  "court-fence": {"delivery":"local", "generator": "court_fence", "materials": {"post": "sport-fence", "wire": "sport-fence"}, "defaults": {"w_m": 4, "h_m": 3}},
+  "court-light": {"generator": "court_light", "materials": {"pole": "alu-grey", "lamp": "concrete-light"}, "defaults": {}},
+  "bleacher-bay": {"delivery":"local", "generator": "bleacher", "materials": {"body": "concrete-light", "seat": "paint-navy", "stripe": "sport-track"}, "defaults": {"w_m": 8, "rows": 17, "tread_m": 0.75, "rise_m": 0.4}},
+  "stand-canopy": {"delivery":"local", "generator": "stand_canopy", "materials": {"skin": "sport-roof-alloy", "steel": "alu-grey"}, "defaults": {"w_m": 8, "d_m": 13, "rim0_m": 12, "rim1_m": 12}}
 }

@@ -1,0 +1,5 @@
+{
+  "id": "仙林/新体育馆", "wall": "tile-warm-grey", "roof":{"material":"sport-roof-alloy"},
+  "gym": {"kind":"paired-halls","axis_deg":30,"large_form":"form/仙林/新体育馆/234","small_form":"form/仙林/新体育馆/233"},
+  "basis":{"observations":["njupt-new-gym@03","bilibili-BV1PqDQB2Epk@02:34","bilibili-BV1934y1g7zT@04:12","bilibili-BV15M411d7go@11:24.8"],"note":"两片金属屋面和中间开敞庭院据施工期实拍及后期航拍；两翼尺度、设备与连廊依地图分段。北场侧大开口、连续横窗和较低的折面窗洞据2023年外装近完工实拍；其余立面细节参照设计图，未将效果图当作竣工实测。"}
+}

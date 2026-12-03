@@ -88,6 +88,12 @@ def build(grammar: dict, record: dict, masses: list, entrances: dict, rooms: lis
           form_ids: dict | None = None, observation_parts: dict | None = None) -> Built:
     """record: the map's building properties; masses: [(Polygon, base, top)] from building_forms in campus metres."""
     out = Built(grammar['id'])
+    if gym := grammar.get('gym'):
+        from .sports_halls import new_hall, old_hall
+        if gym['kind']=='paired-halls': new_hall(out,gym,masses,form_ids or {})
+        elif gym['kind']=='hall-and-annex': old_hall(out,gym,masses)
+        else: raise ValueError(f"unknown sports hall profile {gym['kind']}")
+        return out
     wall = grammar.get('wall', 'tile-white')
     def finish_for(base, height):
         return next((spec for spec in grammar.get('mass_finishes', ())

@@ -21,5 +21,17 @@
   "facade-oxide-orange": { "base_color": "#CC5630", "roughness": 0.71, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
   "lacquer-vermilion": { "base_color": "#C31C27", "roughness": 0.68, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
   "foliage-autumn-gold": { "base_color": "#B78A32", "roughness": 0.84, "metallic": 0, "pattern": { "kind": "foliage", "variation": 0.2 }, "emission": null },
-  "tread-painted-cyan": { "base_color": "#66AFBD", "roughness": 0.85, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null }
+  "tread-painted-cyan": { "base_color": "#66AFBD", "roughness": 0.85, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
+  "sport-turf": {"base_color": "#405239", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "grass"}, "emission": null},
+  "sport-turf-band": {"base_color": "#4A593D", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "grass"}, "emission": null},
+  "sport-turf-south": {"base_color": "#35562E", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "grass"}, "emission": null},
+  "sport-turf-south-band": {"base_color": "#709951", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "grass"}, "emission": null},
+  "sport-track": {"base_color": "#A35D53", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "plain"}, "emission": null},
+  "sport-apron": {"base_color": "#5C9E92", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "plain"}, "emission": null},
+  "sport-chalk": {"base_color": "#F0EFE5", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "plain"}, "emission": null},
+  "sport-lane": {"base_color": "#BB8A80", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "plain"}, "emission": null},
+  "sport-court-fill": {"base_color": "#4D7C74", "roughness": 0.88, "metallic": 0, "pattern": {"kind": "plain"}, "emission": null},
+  "sport-roof-blue": {"base_color": "#3190C2", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null},
+  "sport-roof-alloy": {"base_color": "#C0C8CB", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null},
+  "sport-fence": {"base_color": "#3F655C", "roughness": 0.65, "metallic": 0.22, "pattern": {"kind": "metal"}, "emission": null}
 }

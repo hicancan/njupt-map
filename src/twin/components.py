@@ -140,7 +140,10 @@ def tree(p):
     return {'trunk': trunk, 'crown': crown}
 
 
+from .sports_components import football_goal, basket_goal, court_net, court_fence, court_light, bleacher, stand_canopy
+
 GENERATORS = {
+    'football_goal': football_goal, 'basket_goal': basket_goal, 'court_net': court_net, 'court_fence': court_fence, 'court_light': court_light, 'bleacher': bleacher, 'stand_canopy': stand_canopy,
     "campus_letter_sign": campus_letter_sign, "parked_cycle": parked_cycle,
     'roof_riser': roof_riser, 'roof_service_frame': roof_service_frame, 'roof_unit_row': roof_unit_row,
     'gallery': gallery, 'vent_grid': vent_grid, 'classroom_doorlight': classroom_doorlight, 'roof_pyramids': roof_pyramids,
