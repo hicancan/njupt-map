@@ -9,12 +9,12 @@ from pathlib import Path
 from physical_variants import ident,mutate,synth
 
 def replay(driver,pack,site,test,out,trail=None):
- env={**os.environ,'AXIS_FRAME_TRACE':str(out.with_suffix('.trace').resolve())}
+ env={**os.environ,'AXIS_FRAME_TRACE':str(Path(str(out)+'.trace').resolve())}
  p=subprocess.run([str(driver.resolve()),str(pack.resolve()),str(site.resolve()),*test],env=env,capture_output=True,text=True)
- out.with_suffix('.stderr').write_text(p.stderr)
+ Path(str(out)+'.stderr').write_text(p.stderr)
  if p.returncode:raise RuntimeError(f'{pack.name}, {out}: {p.stderr.strip()}')
- j=json.loads(p.stdout);out.with_suffix('.json').write_text(json.dumps(j,ensure_ascii=False,indent=1))
- b=out.with_suffix('.trace').read_bytes(); same=b==trail if trail is not None else None
+ j=json.loads(p.stdout);Path(str(out)+'.json').write_text(json.dumps(j,ensure_ascii=False,indent=1))
+ b=Path(str(out)+'.trace').read_bytes(); same=b==trail if trail is not None else None
  return {'phase':j['phase']['phase'] if isinstance(j['phase'],dict) else j['phase'],'frames':j.get('frames',0),'max_frame_dz_m':j.get('max_frame_dz_m'),'terminal_xy_error_m':j.get('terminal_xy_error_m'),'trace_bytes':len(b),'trace_sha256':ident(b),'byte_identical':same},b
 
 def scan(driver,out,pack=None,site=None,full=None,short=None):
