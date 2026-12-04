@@ -1,73 +1,135 @@
-# Ground-cover and water evidence
+# Ground cover, planting and water evidence
 
-The authored footprint remains the only horizontal geometry. The optional
-`properties.cover` on **greens** is `grass`, `meadow`, `scrub` or
-`woodland`; on **waters** it is `pond`, `basin`, `lake` or the less
-specific `water`. Missing means unknown, not lawn or woodland. A named
-park is land use, not proof of a physical cover. Each water polygon still
-points by ID to exactly one existing terrain control (water level and bank
-reveal); a descriptive class neither sets a new water elevation nor implies a
-masonry bank. No profile-specific exceptions or new colors or textures.
+The authored polygon is the single horizontal outline, including its holes.
+The optional green `properties.cover` is `grass`, `meadow`, `scrub` or
+`woodland`. On water it is `pond`, `basin`, `lake` or generic `water`.
+An absent value is unknown: a park is land use, not proof of grass or trees.
+Each water polygon points by ID to one existing terrain water-level control.
+The classification does not add levels, retaining walls, colours or textures.
+No reference imagery is redistributed.
 
-## Comparison with the sources
+## Reconstructing cover
 
-The input is the two archived OSM extracts already in this checkout, not a new
-source of truth or a live build dependency. © [OpenStreetMap
+Inputs are two archived OSM extracts and [six narrowly scoped OSM
+ways](../../observations/providers/osm/仙林/regional-cover-20261204.geojson)
+used to cross-check overlapping water and the full park extent. The latter
+contains geometry, geographical tags, OSM ID/version, retrieval URL and
+response SHA-256. © [OpenStreetMap
 contributors](https://www.openstreetmap.org/copyright), [ODbL
-1.0](https://opendatacommons.org/licenses/odbl/1-0/); preserve attribution
-in produced works. [Exact input digests and per-match source, version and
-geometry comparisons](osm-matches.json). No reference imagery is distributed.
+1.0](https://opendatacommons.org/licenses/odbl/1-0/); preserve attribution.
+See [per-match sources, hashes, versions and residuals](osm-matches.json).
+The build neither needs a live service nor reads source imagery.
 
-`python bindings/land-cover/derive.py` reconstructs closed ways and complete
-multipolygon relations (all members present; holes subtracted). Both rings are
-compared in EPSG:32650; accept IoU ≥ 0.99 and symmetric boundary Hausdorff
-≤ 0.15 m. Conflicting physical labels or ambiguous geometry are not accepted.
-This is a **source-geometry agreement test**, not a claim of survey accuracy.
-The native source may be stale and does not independently measure the map.
-`--write` refreshes classifications and the separate bindings, never the
-coordinates. Runtime consumers do not load these bindings or observations.
+`derive.py` reconstructs closed ways and complete multipolygons (including
+embedded Overpass way geometry; holes subtracted). EPSG:32650, IoU ≥ 0.99
+and symmetric boundary Hausdorff ≤ 0.15 m. Conflicting physical labels or
+ambiguous matches are rejected. This is **agreement with a shared source**,
+not independent survey accuracy. `--write` refreshes properties and bindings,
+never authored coordinates. A later resurvey should explicitly revisit
+the footprint-hash fixture.
 
-| Layer | Classified | Smallest IoU | Largest boundary displacement |
-|---|---:|---:|---:|
-| Green | 219/272 (195 grass, 12 meadow, 7 woodland, 5 scrub) | 0.999222 | 0.103 m |
-| Water | 8/29 (5 pond, 1 water, 1 basin, 1 lake) | 0.996555 | 0.095 m |
+| Layer | Source-attributed | No physical class | Min IoU | Max boundary difference |
+|---|---:|---:|---:|---:|
+| Green | 228/272: 200 grass, 12 meadow, 11 woodland, 5 scrub | 44 | 0.999222 | 0.107 m |
+| Water | 14/29: 6 pond, 4 generic water, 3 lake, 1 basin | 15 | 0.996555 | 0.095 m |
 
-The other 53 green and 21 water footprints remain mapped; only their
-classification is unresolved. All 301 boundaries, holes and feature IDs are
-unchanged. Do not treat absence of a classification as absence of a feature.
-No water, road or building was horizontally moved. For independent optical
-shore checks and the physical datum see [terrain validation](../terrain/README.md).
+All 301 geometries/holes and identifiers are unchanged. The unclassified
+footprints are still present. The site's existing background/material is
+unchanged; it is not evidence that all unclassified land is a maintained lawn.
+See also the [physical datum and optical shore comparisons](../terrain/README.md).
 
-## What changes in the twin
+## Regional coverage and overlapping water levels
 
-The old planting recipe seeded tree groves inside every mapped green in its
-bounds, including explicit grass. `greens.tree_covers` now limits these
-**unobserved generic clusters** to an explicitly eligible cover. An independently
-authored tree/woodland, roadside row, bank row or courtyard can still exist on
-grass; the rule is not a blanket exclusion. A missing material observation is
-not used to invent a boundary color.
+[Reproducible comparison](regional_check.py);
+[source and compiler-contour measurements](validation/regional-evidence.json).
+Measurements below are **original author polygons** in local projected metres.
+The current OSM ways independently retrieved from the service still overlap
+at these locations; changing to the latest outline does not resolve which
+level applies. The levels are authored EGM2008 metres, not a new gauge survey.
 
-| Candidate vs old canopy recipe (same site/seed, frozen input) | Before | After |
+| Water IDs | Levels (m) | Area of overlap | Candidate treatment |
+|---|---:|---:|---|
+| 006 / 029 | 7.0 / 9.5 | 7,091.10 m² | Unknown wet |
+| 008 / 029 | 10.5 / 9.5 | 72.49 m² | Unknown wet |
+| 010 / 028 | 11.5 / 11.5 | 52.46 m² | Single level; dissolve |
+
+In the twinview regional partition, unknown wet means **no dry support and
+no horizontal water face**. There is a visible hole, not a silently assumed
+water level. Keep both original boundaries and controls. The uncertain area
+is 7,163.60 m² in the raw outlines and 7,165.63 m² after the existing compiler
+contour simplification. The regional integration must subtract *all* wet
+areas from terrain fill, not just the five bodies in the old campus clip.
+Region-wide packed geometry and navigation must be verified after integration;
+a partition test alone is not proof of either.
+
+The full Yangshan Park OSM outline (way 1390010005) extends 53.28 m farther
+east than the clipped author membership polygon; 14,849.33 m² of the source
+park is outside that polygon. Use the **full** OSM perimeter and the mapped
+Ding Hill footprint when testing actual terrain triangle coverage, not a grid
+metadata bounding box. This does not justify treating the entire park as grass.
+
+## Visible change and runtime cost
+
+The old rule seeded random groves on any mapped sufficiently large green.
+`greens.tree_covers` now restricts these unsupported plantings to explicitly
+eligible cover. Independent authored woods, roads, banks and courtyard
+plantings are retained, including where they coincide with a lawn.
+
+| Same site, seed and frozen inputs | Before | After |
 |---|---:|---:|
-| Generic grove trees on mapped grass | 189 | 0 |
-| Generic grove trees on unclassified green | 307 | 0 |
-| Generic grove trees on verified woodland | 29 | 29 |
+| Generic grove trees on explicit grass / unknown / woodland | 189 / 307 / 29 | 0 / 0 / 29 |
 | Road / shore trees | 174 / 86 | 174 / 86 |
-| Authored woodland / forecourt / courtyard / residence instances | 1190 / 44 / 23 / 411 | 1190 / 44 / 23 / 411 |
-| Total trees | 2,453 | 1,957 |
-| Eager compressed bytes / palette compressed bytes | 377,199 / 120,100 | 377,199 / 120,100 |
-| Manifest bytes / full pack bytes | 145,591 / 4,109,054 | 145,408 / 4,100,831 |
+| Authored woodland / courtyard / residence | 1,190 / 23 / 411 | 1,190 / 23 / 411 |
+| Forecourt / total trees | 44 / 2,453 | 44 / 1,957 |
+| Manifest / full pack (bytes) | 145,591 / 4,109,054 | 145,408 / 4,100,831 |
+| Eager compressed / palette compressed (bytes) | 377,199 / 120,100 | 377,199 / 120,100 |
 
-These are synthesized instance counts, not a campus tree census. The byte
-comparison is for the full site pack, compiled against the same code and
-inputs except for the planting rule and classifications (compiler baseline
-`c86ca37`). Other lanes' integrated pack sizes may differ. The new recipe
-needs the twinview planting compiler change on `twin-axis-green`; the site's
-general dependency pin is coordinated separately.
+These are modeled instances, not a tree census. Five non-grove groups (road,
+shore, woodland, courtyard, residence) have byte-identical coordinates and
+placement parameters. In forecourts 30 of 44 coordinates stay fixed; 14
+change when spacing no longer competes with the old groves. All 44 stay in
+the authored planting beds; max distance to the nearest former tree is
+15.885 m, not an inferred displacement of a particular physical tree.
+[Production planting audit](validation/grove-audit.json).
 
-Reproduce from this branch, with candidate twinview/compile installed:
-`python bindings/land-cover/derive.py`,
-`python bindings/land-cover/planting_gate.py`,
-`python -m pytest -q tests/test_ground_covers.py tests/test_twin_terrain.py`,
-`python -m src.twin --out build/twin`. See independent axis review for
-frozen-camera runtime frames and performance before accepting the final wave.
+[Four same-camera native screenshots](validation/same-camera.webp);
+[per-frame evidence](validation/screens.json); [costs and fixed-pose
+geometry](validation/cost.json). Gate, avenue, library and ridge are
+960×540, noon at UTC+08, normal grade. Each fixed pose loads fewer bytes
+(8,215 / 4,182 / 906 / 8,406 fewer respectively), triangles and draw calls.
+The baseline is the unmodified pre-wave site/compiler, not a comparison with
+the other branches integrated. Candidate and baseline screenshot source PNG
+digests and camera-file digests are recorded.
+
+A 30-second time-driven native orbit under the same software Vulkan renderer
+(llvmpipe LLVM 19.1.7, two software render threads) measured mean/P95 frame
+time 582.27/814.25 → 494.61/696.20 ms. **Peak process RSS increased**
+976,672 → 1,000,580 KiB (+2.45%). Time-driven orbit reads were 3,615,931 →
+3,617,836 bytes (+1,905); 191 → 190 chunks, not identical poses. Unlike
+the fixed-camera comparisons, this is one run per revision, not statistical
+proof or an actual GPU/phone budget. No release-performance gate is claimed.
+
+The [packed near-water check](validation/water-audit.json) reads the five
+bodies actually drawn in the old campus+250 m clip; min outline IoU 0.990476,
+max per-vertex level error 2.119 mm, no dry faces inside the 2 cm-safe
+wet region. One is a partially visible outer waterway (015). These are
+not 29-body or full-region acceptance results.
+
+## Replay
+
+Install the paired candidate `twinview/compile` (including regional_water)
+and the repository's ordinary Python dependencies. From the repository root:
+
+```sh
+python bindings/land-cover/derive.py
+python bindings/land-cover/regional_check.py
+python bindings/land-cover/planting_gate.py
+python -m pytest -q tests/test_ground_covers.py tests/test_twin_terrain.py
+python -m src.twin --out build/twin
+python bindings/land-cover/water_gate.py build/twin
+```
+
+For the four screenshots, use the frozen camera JSONs in the independent
+axis review and the native renderer. Run `screens.py BEFORE_PNG_DIRECTORY
+AFTER_PNG_DIRECTORY CAMERA_DIRECTORY OUTPUT_DIRECTORY` to regenerate the
+contact sheet and its hashes. Preserve original PNGs for pixel-exact checks.
