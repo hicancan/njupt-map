@@ -133,3 +133,62 @@ For the four screenshots, use the frozen camera JSONs in the independent
 axis review and the native renderer. Run `screens.py BEFORE_PNG_DIRECTORY
 AFTER_PNG_DIRECTORY CAMERA_DIRECTORY OUTPUT_DIRECTORY` to regenerate the
 contact sheet and its hashes. Preserve original PNGs for pixel-exact checks.
+
+## Expanded-terrain check (paired terrain candidate, not whole-wave signoff)
+
+The [emitted-pack audit](validation/regional-wet-pack.json) includes all 29
+registered water bodies in the expanded regional candidate, not merely the
+near five. At each level it compares actual eager triangles with the expected
+wet areas; a separate measurement uses the original, unsimplified source
+outlines. The two incompatible intersections remain explicitly without
+support and without any water face.
+
+- Each body's correct-level coverage is at least **99.9536%** of the known
+  physical footprint; at least **99.1385%** if compared with the unmodified
+  original author polygons. At every water vertex the maximum encoded Z
+  error was **8.002 mm**. All 115 formerly visible near-water triangles are
+  individually unchanged (vertices compared to 1 μm).
+- All 2,455 shore samples found a dry face. For the 24 additional water
+  bodies, the 2,204 sampled dry-bank points are within **8.01 mm** of the
+  existing water level plus its specified reveal. Sample at the middle of
+  each ≤12 m segment, 0.2 m landward, including the shores of islands; skip
+  wet/wet seams. In the original five, the visible authored granite trim at
+  001 and 003 remains up to 0.1813 and 0.2400 m above the corresponding
+  underlying grade, respectively, unchanged from the old result. Do not claim
+  every visible near-bank material is a bare, at-level earth bank.
+- A 5 cm boundary band is excluded from the *interior overlap* check only:
+  zero land inside the resulting wet interior; zero water/land inside the
+  unresolved interior; zero cross-level double cover there. The band is not
+  the source-geometry accuracy. Total duplicate XY of the water triangles
+  including quantized edges is 0.06034 m².
+- The [native walking control](validation/regional-walk.json) loaded all fine
+  chunks and paired release artifacts into the actual walking controller.
+  At the maximum-inscribed-circle centres of the two incompatible zones the
+  old, unmasked regional terrain incorrectly allowed a short walk; the
+  masked regional candidate returns `no_standable_start` at both. Both
+  nearby dry controls still reach the end of their short segment. This is a
+  focused non-support check, not a claim of a full campus walkthrough.
+
+There are two important negative controls. Rendering a level-water polygon
+without subtracting it from the regional dry fill gives a visible lake but
+lets the character walk through it. Taking a Boolean `wet_union - level`
+to find the other lakes can leave nearly zero-area residuals along the
+same lake's own edge: buffering those residuals can wrongly suppress a real
+dry-bank constraint. Derive other levels from their explicit positive
+geometries. Before the latter fix these tests exposed genuine regional dry
+bank differences, up to +6.902 / −4.938 m before shoreline tying; they
+are not evidence for changing the original water elevations.
+
+Replay on expanded terrain:
+
+```sh
+python bindings/land-cover/regional_pack_gate.py REGIONAL_PACK --near-baseline NEAR_PACK
+python bindings/land-cover/regional_walk_gate.py NATIVE_WALK_DRIVER PAIRED_RELEASE_DIR REGIONAL_PACK --unmasked-control UNMASKED_REGIONAL_PACK
+```
+
+The native driver is the independent terrain review's `walk-replay.rs` in
+`--line` mode. The receipt records binary, normalized artifact and pack
+digests. Remove the optional negative control if it is not being assessed.
+The four pictured camera views above still apply only to the isolated
+planting change; the combined candidate must use its own native screenshots,
+costs and independently signed QA.
