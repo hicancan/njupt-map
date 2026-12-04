@@ -7,21 +7,27 @@
     "waters": "water"
   },
   "ways": {
-    "secondary":       { "material": "asphalt",     "width_m": 14 },
-    "tertiary":        { "material": "asphalt",     "width_m": 10 },
-    "residential":     { "material": "asphalt",     "width_m": 7 },
-    "unclassified":    { "material": "asphalt",     "width_m": 6 },
-    "service":         { "material": "asphalt",     "width_m": 5 },
-    "living_street":   { "material": "asphalt",     "width_m": 6 },
-    "pedestrian":      { "material": "paving-grey", "width_m": 8 },
-    "footway":         { "material": "paving-grey", "width_m": 2.5 },
-    "path":            { "material": "paving-grey", "width_m": 2 },
-    "curated_path":    { "material": "paving-grey", "width_m": 2 },
-    "track":           { "material": "concrete-light", "width_m": 3 },
-    "steps":           { "material": "granite-grey", "width_m": 4 },
+    "secondary":       { "material": "asphalt",     "width_m": 14, "family": "carriageway", "priority": 80, "crossfall": 0.02 },
+    "tertiary":        { "material": "asphalt",     "width_m": 10, "family": "carriageway", "priority": 70, "crossfall": 0.02 },
+    "residential":     { "material": "asphalt",     "width_m": 7, "family": "carriageway", "priority": 50, "crossfall": 0.02 },
+    "unclassified":    { "material": "asphalt",     "width_m": 6, "family": "carriageway", "priority": 45, "crossfall": 0.02 },
+    "service":         { "material": "asphalt",     "width_m": 5, "family": "carriageway", "priority": 40, "crossfall": 0.02 },
+    "living_street":   { "material": "asphalt",     "width_m": 6, "family": "carriageway", "priority": 40, "crossfall": 0.015 },
+    "pedestrian":      { "material": "paving-grey", "width_m": 8, "family": "walkway", "priority": 35, "crossfall": 0.015 },
+    "footway":         { "material": "paving-grey", "width_m": 2.5, "family": "walkway", "priority": 30, "crossfall": 0.015 },
+    "path":            { "material": "paving-grey", "width_m": 2, "family": "walkway", "priority": 20, "crossfall": 0.01 },
+    "curated_path":    { "material": "paving-grey", "width_m": 2, "family": "walkway", "priority": 20, "crossfall": 0.01 },
+    "track":           { "material": "concrete-light", "width_m": 3, "family": "carriageway", "priority": 25, "crossfall": 0.015 },
+    "steps":           { "material": "granite-grey", "width_m": 4, "family": "walkway", "priority": 40, "crossfall": 0 },
     "crossing":        null,
     "entrance":        null,
     "access_connector": null
+  },
+  "paving_partition": {
+    "zone_priority": ["verge_trim", "entry_apron", "promenade", "forecourt"],
+    "field_material": "paving-grey", "inlay_material": "granite-grey",
+    "reserve_layers": ["buildings", "waters", "sports", "greens"],
+    "carriageway_materials": ["asphalt"]
   },
   "lake_relief": {
     "仙林/waters/001": {"water_material": "water", "wall_material": "shore-masonry"}

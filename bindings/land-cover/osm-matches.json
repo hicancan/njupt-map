@@ -1,0 +1,2059 @@
+{
+  "crs": "EPSG:32650",
+  "min_iou": 0.99,
+  "max_boundary_m": 0.15,
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "sources": {
+    "observations/providers/osm/仙林/raw.json": "546f5c271e1f303f794ec34f67c4035fe69cdb882f049c9620b7d5d50a86f82d",
+    "observations/spatial/osm_map_20260930.json": "fc9877fcace868c6a9665c600251b2535897ce1cdff8838f49f4847c6a711d95"
+  },
+  "matches": {
+    "greens": [
+      {
+        "map_id": "仙林/greens/001",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226454",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/002",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/003",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/004",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/005",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/006",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/007",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/008",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/009",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/010",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226455",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/011",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/7226456",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/012",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/9602135",
+        "version": 1,
+        "cover": "scrub",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/013",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224896150",
+        "version": 3,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/014",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224896261",
+        "version": 2,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/015",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224937739",
+        "version": 2,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/017",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224937955",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/018",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224938414",
+        "version": 9,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/019",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224938508",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/020",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939064",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/021",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939102",
+        "version": 4,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/022",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939105",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/023",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939149",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/024",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939486",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/026",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939766",
+        "version": 4,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/027",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939777",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/028",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224939838",
+        "version": 7,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/030",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224940526",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/031",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224940542",
+        "version": 2,
+        "cover": "scrub",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/032",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224940570",
+        "version": 2,
+        "cover": "scrub",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/033",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224940608",
+        "version": 2,
+        "cover": "scrub",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/034",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224941413",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/035",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224941417",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/036",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224990801",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/037",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224990802",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/038",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224990803",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/039",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224990804",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/040",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224990805",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/041",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224991425",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/042",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224991427",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/043",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224991429",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/044",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992394",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/045",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992395",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/046",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992396",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/047",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992397",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/048",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992509",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/049",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992510",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/050",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992782",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/051",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992783",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/052",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992784",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/053",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992785",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/054",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224992786",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/055",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224993034",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/056",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994117",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/057",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994118",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/058",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994119",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/059",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994120",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/060",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994121",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/061",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994122",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/062",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994870",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/063",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994871",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/064",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224994872",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/065",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224995376",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/066",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224995377",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/067",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224995378",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/068",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224995720",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/069",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224996124",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/070",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224996125",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/071",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997626",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/072",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997627",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/073",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997628",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/074",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997629",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/075",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997630",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/076",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997758",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/077",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997759",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/078",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997760",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/079",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224997761",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/080",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225001565",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/081",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225001566",
+        "version": 4,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/082",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225002056",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/083",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225002057",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/084",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225002058",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/085",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225002897",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/086",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225002899",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/087",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225002901",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/088",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225004378",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/089",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225004379",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/090",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225004380",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/091",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225004381",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/092",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225004382",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/093",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225004383",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/094",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225006155",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/095",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225006156",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/096",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225006466",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/097",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225006467",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/098",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225006468",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/099",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225006469",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/100",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225088249",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/101",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225090743",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/102",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225090744",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/103",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225092101",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/104",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225092102",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/105",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225092251",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/106",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225092397",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/107",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225094685",
+        "version": 4,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/108",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225100846",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/109",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225101766",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/110",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225102477",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/111",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225102825",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/112",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225102826",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/113",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225102827",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/114",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225102828",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/115",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225106064",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/116",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225106065",
+        "version": 4,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/117",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225106066",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/118",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225106603",
+        "version": 8,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/119",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225106950",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/120",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225107324",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/121",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225107427",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/122",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225109397",
+        "version": 3,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/123",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225109420",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/124",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111267",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/125",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111268",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/126",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111645",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/127",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111916",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/128",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111917",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/129",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111918",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/130",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111920",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/131",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111921",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/132",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225111922",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/133",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112714",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/134",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112715",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/135",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112717",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/136",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112718",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/137",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112719",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/138",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112720",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/139",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112721",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/140",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225112722",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/141",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225199798",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/142",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225200151",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/143",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225200152",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/144",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225200153",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/145",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225203918",
+        "version": 1,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/146",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225204141",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/147",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225204385",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/148",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225204386",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/149",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205344",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/150",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205346",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/151",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205347",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/152",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205349",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/153",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205351",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/154",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205900",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/155",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205901",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/156",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225205902",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/157",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225206687",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/158",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225206688",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/159",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225206689",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/160",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225206690",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/161",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249417",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/162",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249419",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/163",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249421",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/164",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249422",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/165",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249424",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/166",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249426",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/167",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249428",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/168",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225249429",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/169",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251641",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/170",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251642",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/171",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251643",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/172",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251644",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/173",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251645",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/174",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251646",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/175",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225251647",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/176",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225253708",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/177",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225253709",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/178",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225253710",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/179",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225253713",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/180",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225253714",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/181",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225253715",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/182",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255208",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/183",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255209",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/184",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255210",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/185",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255211",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/186",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255212",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/187",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255213",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/188",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255214",
+        "version": 2,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/189",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255215",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/190",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255216",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/191",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255217",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/192",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255218",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/193",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225255219",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/194",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225269029",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/195",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/225763938",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/196",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/544009962",
+        "version": 1,
+        "cover": "scrub",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/206",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155423421",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 0.999222372,
+        "boundary_hausdorff_m": 0.099741
+      },
+      {
+        "map_id": "仙林/greens/207",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155423424",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/208",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437118",
+        "version": 2,
+        "cover": "meadow",
+        "iou": 0.999713945,
+        "boundary_hausdorff_m": 0.077586
+      },
+      {
+        "map_id": "仙林/greens/209",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437535",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/210",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437537",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/211",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437538",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/212",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437540",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/213",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437541",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/214",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155437542",
+        "version": 1,
+        "cover": "meadow",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/219",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/278256724",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/221",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/278275517",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999895311,
+        "boundary_hausdorff_m": 0.08527
+      },
+      {
+        "map_id": "仙林/greens/222",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/278275518",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/223",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/278275519",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999222284,
+        "boundary_hausdorff_m": 0.102596
+      },
+      {
+        "map_id": "仙林/greens/225",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/280426658",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/226",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/280426659",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999929875,
+        "boundary_hausdorff_m": 0.058526
+      },
+      {
+        "map_id": "仙林/greens/227",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/280426660",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999706505,
+        "boundary_hausdorff_m": 0.098448
+      },
+      {
+        "map_id": "仙林/greens/228",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/280426754",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/229",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/316496466",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999880078,
+        "boundary_hausdorff_m": 0.059452
+      },
+      {
+        "map_id": "仙林/greens/230",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/316496467",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999991693,
+        "boundary_hausdorff_m": 0.004706
+      },
+      {
+        "map_id": "仙林/greens/248",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1051727043",
+        "version": 1,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/252",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1051727099",
+        "version": 1,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/255",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1052006698",
+        "version": 1,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/258",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1370671248",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/261",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1370671339",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/263",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1370671341",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/266",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1390009996",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      }
+    ],
+    "waters": [
+      {
+        "map_id": "仙林/waters/001",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/223859823",
+        "version": 12,
+        "cover": "pond",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/002",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/223859836",
+        "version": 1,
+        "cover": "water",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/003",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/224938954",
+        "version": 4,
+        "cover": "basin",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/004",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1173057057",
+        "version": 2,
+        "cover": "pond",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/014",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/278199965",
+        "version": 2,
+        "cover": "lake",
+        "iou": 0.999703519,
+        "boundary_hausdorff_m": 0.094814
+      },
+      {
+        "map_id": "仙林/waters/023",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1390009922",
+        "version": 1,
+        "cover": "pond",
+        "iou": 0.999883452,
+        "boundary_hausdorff_m": 0.03876
+      },
+      {
+        "map_id": "仙林/waters/024",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1390009971",
+        "version": 1,
+        "cover": "pond",
+        "iou": 0.996555042,
+        "boundary_hausdorff_m": 0.084783
+      },
+      {
+        "map_id": "仙林/waters/025",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1390009972",
+        "version": 1,
+        "cover": "pond",
+        "iou": 0.999770635,
+        "boundary_hausdorff_m": 0.039221
+      }
+    ]
+  }
+}
