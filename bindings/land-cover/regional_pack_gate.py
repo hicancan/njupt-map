@@ -266,7 +266,7 @@ def main(pack, old):
     mask_pass = (min(r["covered_by_correct_level"] for r in pos.values() if r["known_area_m2"]) >= .99
                  and max(core_dry,unknown_dry,unknown_wet,cross) < .001
                  and (near is None or near["same_physical_water_within_quantization"]))
-    return {"scope":"non-coarse eager physical triangles in twin.pack; not a native walking test", "pack_sha256":sha,
+    return {"scope":"decoded non-coarse visible eager water/land triangles in twin.pack, excluding flag-4 walk support; not a native walking test", "pack_sha256":sha,
             "bodies":pos,"at_levels":totals,"unchanged_near":near,"quant_max_m_per_unit":round(max_scale,9),
             "water_triangles":len(water_idx),"maximum_water_z_error_m":round(max(all_zerr,default=0),7),
             "duplicate_xy_wet_m2_including_quantization":round(dup_area,5),
