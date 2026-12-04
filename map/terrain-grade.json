@@ -17,5 +17,23 @@
       "blend_m": 38,
       "crest_apron_m": 2
     }
-  }
+  },
+  "entry_transitions": [
+    {
+      "id": "仙林/图书馆/西入口台阶",
+      "kind": "steps",
+      "building": "仙林/图书馆",
+      "facing": "W",
+      "width_form": "form/仙林/图书馆/44",
+      "threshold_form": "form/仙林/图书馆/59",
+      "replace_forms": ["form/仙林/图书馆/44", "form/仙林/图书馆/61"],
+      "material": "granite-grey",
+      "count": 36,
+      "run_m": 0.39,
+      "rise_m": 0.145,
+      "landing_m": 2.1,
+      "nosing_m": 0.025,
+      "approach_blend_m": 4.0
+    }
+  ]
 }
