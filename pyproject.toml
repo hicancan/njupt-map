@@ -26,4 +26,4 @@ package = false
 
 [tool.uv.sources]
 wayfind-graph-builder = { git = "https://github.com/hicancan/wayfind.git", tag = "v0.4.1", subdirectory = "python" }
-twinview-compile = { git = "https://github.com/hicancan/twinview.git", rev = "27e1429414c5a782511798ecd87af0388a09d30e", subdirectory = "compile" }
+twinview-compile = { git = "https://github.com/hicancan/twinview.git", rev = "5731ae170c8385b9aa132c791b4cb4dd1bad22d8", subdirectory = "compile" }

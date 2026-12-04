@@ -10,6 +10,7 @@ from shapely.ops import transform
 from wayfind_graph import IndoorPolicy, with_indoor
 
 from .authored import M_TO_WGS, WGS_TO_M, _local, origin_of
+from .openings import opening, room_access_points
 from .storey_levels import floor_index, storey_layout
 from ..twin.ground import mapped_terrain
 
@@ -35,14 +36,7 @@ def plan_inputs(layers, outdoor, map_dir):
     rooms = {f['properties']['id']: f for f in layers['rooms']}
     room_groups = _by_parent(layers['rooms'])
     core_groups = _by_parent(layers['cores'])
-    door_groups = defaultdict(list)
-    for d in layers['room_doors']:
-        p = d['properties']
-        room = p.get('parent')
-        if (room not in rooms or not p['id'].startswith(room + '/door/') or
-                not d.get('geometry') or d['geometry']['type'] != 'Point'):
-            raise ValueError(f"{p['id']}: a room door must be a point with a canonical room parent")
-        door_groups[room].append(d['geometry']['coordinates'])
+    door_groups = room_access_points(layers['room_doors'], rooms)
 
     origin = origin_of(layers)
     local = lambda geom: _local(geom, origin)
@@ -104,6 +98,10 @@ def plan_inputs(layers, outdoor, map_dir):
         if type(level) is not int or level == 0:
             raise ValueError(f'{eid}: an interior entrance level must be a nonzero integer')
         a = entry_audit[eid] = {'building': bid, 'level': level}
+        descriptor = opening(e)
+        if descriptor and descriptor.get('closed', False):
+            a['reason'] = 'registered_opening_closed'
+            continue
         floor = by_floor.get((bid, level))
         if floor is None:
             a['reason'] = 'no_ground_floor_plate_or_profile' if level == 1 else 'no_entrance_floor_plate_or_profile'

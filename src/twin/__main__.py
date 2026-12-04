@@ -6,6 +6,7 @@ from pathlib import Path
 
 from twinview_compile.compiler import compile_scene, load_json
 from ..map.authored import M_TO_WGS, ROOT, _local, load_layers, origin_of
+from ..map.openings import scene_openings
 from ..map.storey_levels import storey_layout
 from .ground import mapped_terrain
 from .place_anchors import located_places
@@ -26,6 +27,7 @@ def main():
                         help='write exterior-context and illustrative-prop counts separately')
     args = parser.parse_args()
     layers = load_layers(ROOT)
+    layers['doors'] = scene_openings(layers)
     forms = load_json(ROOT / 'map' / 'layers' / 'building_forms.geojson')['features']
     origin = origin_of(layers)
     local = lambda geometry: _local(geometry, origin)

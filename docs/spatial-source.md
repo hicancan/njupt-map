@@ -134,3 +134,16 @@ Verify a single Range returns `206`, the exact `Content-Range` and
 `Content-Length`, and **no** HTTP `Content-Encoding` on the pack. The
 manifest can be compressed over HTTP independently. Do not substitute GitHub
 asset URLs for a Range-verified static data origin.
+
+### Openings used by both the graph and 3D scene
+
+A room threshold in `room_doors.geojson` or a building threshold in
+`entrances.geojson` may carry an `opening` with `width_m` and `height_m`,
+plus optional `leaves` (1 or 2) and `closed` (boolean). Its existing point
+and owner ID are the sole authored location. The renderer receives a derived
+aperture descriptor, not a separate layer of relocated coordinates. Setting
+`closed` retains the modelled door but removes it from indoor routing; the
+exterior label remains a valid destination on the public path outside.
+A label or a schematic terminal with no dimensions does not cut a wall.
+Rendering an aperture never certifies a step-free entrance: original terrain,
+clearance, wall and landing checks still decide the virtual walk itself.
