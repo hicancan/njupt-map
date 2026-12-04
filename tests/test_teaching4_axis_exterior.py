@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -22,6 +23,14 @@ class Teaching4Review(unittest.TestCase):
         self.assertIn('inferred',b)
         self.assertEqual(len(cfg['features']),1)
         self.assertEqual(cfg['features'][0]['entrance'],'仙林/教4/entrance/03')
+
+    def test_four_reviewed_camera_records_keep_their_original_pixels(self):
+        review=json.loads((ROOT/'bindings/campus-exterior/teach4/review.json').read_bytes())
+        frames=review['body']['frames']
+        self.assertEqual([f['second'] for f in frames],[31,32,33,34])
+        for f in frames:
+            p=ROOT/'bindings/cameras'/f"BV1bN41177FV-{f['second']}.json"
+            self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),f['cam_sha256'])
 
     def test_trial_keeps_support_without_rewriting_rings_or_stairs(self):
         audit=module('check.py');hyp=module('hypotheses.py')
