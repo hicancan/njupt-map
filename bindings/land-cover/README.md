@@ -192,3 +192,27 @@ digests. Remove the optional negative control if it is not being assessed.
 The four pictured camera views above still apply only to the isolated
 planting change; the combined candidate must use its own native screenshots,
 costs and independently signed QA.
+
+The near test retains *two different* numbers when combining other terrain
+branches: triangle identity and the actual horizontal/vertical delta for each
+water body. A dry-ground packing lattice can change vertex integers even if
+the five authored shapes and levels remain untouched; never infer
+byte-identical faces from a good outline check. The physical check measures
+the surfaces actually visible inside the same old campus clip, including any
+sub-centimetre differences at the clipping edge of partially visible water
+015. It also reports exact-vertex identity separately, without weakening
+the formerly measured result for the **isolated** regional pair above.
+
+When the road/paving compiler branches are present, replay the cross-lane
+mask check using the exact source checkout and compiler that made the pack:
+
+```sh
+python bindings/land-cover/hardscape_mask_gate.py FULL_COMBINED_PACK --site FULL_COMBINED_SITE
+```
+
+This captures the real road and paving layout after entry cuts. It reads the
+*emitted* grass and water triangles and reports both full raw XY intersections
+(including encoded edge differences) and intersections >5 cm inside the
+planned hardscape. The raw author-green/road overlap is also reported:
+a road crossing a mapped green area does not entitle two rendered surfaces
+to occupy that same space. It does not infer a sidewalk from a grass tag.
