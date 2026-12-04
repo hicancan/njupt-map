@@ -86,3 +86,5 @@ python bindings/terrain/physical_source_oracle.py --read build/physical-source.j
 ```
 
 The second command must reject pre-contract/visual-only packs. It does not validate ramps, steps, bridges, indoor floors or complex multi-level operations; those require the related structural and navigation tests. The full forbidden wet area is not the area of the gap inside the east park alone.
+
+Distribution and display have distinct checks. See the [public ground release checklist](../../docs/ground-release-notices.md) to validate the actual emitted twin manifest and enclosing release, including the licence-required modified-data credit / liability wording and the direct ODbL URL.
