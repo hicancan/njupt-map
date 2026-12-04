@@ -1,0 +1,18 @@
+{
+  "schema": "campus-inferred-storeys/1",
+  "building": "仙林/计算机学院、软件学院、网络空间安全学院",
+  "classification": "inferred_from_existing_render_model",
+  "vertical_datum": "offsets relative to the model seat, not a survey datum",
+  "inputs": {
+    "reference_map": "3ebf49177b2c5e0a17085d439de33efe8cdf213b",
+    "levels": 6,
+    "solid_top_m": 21.9,
+    "bottom_storey_span_m": 4.0,
+    "remaining_storeys": "equal over solid_top_m minus the bottom storey",
+    "method": "src.map.storey_levels.storey_layout"
+  },
+  "notes": [
+    "Five photographed floors do not establish the total storey count. Keep the six existing storeys.",
+    "Shared authored spans preserve the old rendered storeys; the graph uses the same spans only where a walking plate is actually evidenced. No threshold, public access permission, accessibility grade, or walking surface is inferred from a span."
+  ]
+}
