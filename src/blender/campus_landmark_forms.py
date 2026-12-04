@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 import bpy
-from campus_geometry import Batch, material, text_object
+from campus_geometry import Batch, material
 from campus_landmarks import new_asset
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,7 +30,7 @@ def _palette(m):
         'hall_coral': material('Round hall | coral crown panels', (.58, .115, .055), .65, noise=.018),
         'column': material('Round hall | satin metal column cladding', (.53, .55, .54), .37, .62),
         'rain_blue': material('Library | stair riser cyan paint', (.024, .38, .58), .73),
-        'sign': material('Library | silver calligraphic lettering', (.76, .78, .74), .30, .62),
+        'sign': material('Library | silver lettering', (.76, .78, .74), .30, .62),
     }
 
 
@@ -48,30 +48,28 @@ def _flush_window(batch, centre, tangent, normal, z, width, height, glass, m, sp
     rect(0,.09,height*.18,width,.055,.035,m['mullion'])
 
 
-def _photo_sign(col,m):
-    """Build actual observed calligraphic outlines, rather than substituting a font."""
-    p=ROOT/'observations/spatial/derived/library_sign_contours.json'
-    data=json.loads(p.read_text(encoding='utf-8'))
-    for index,glyph in enumerate(data['glyphs']):
-        height=3.22
-        scale=height/glyph['source_pixel_height']
-        xs=[p[0] for poly in glyph['polygons'] for p in poly['outer']]
-        mid=(min(xs)+max(xs))/2
-        curve=bpy.data.curves.new('Library photographed '+glyph['character'],'CURVE')
-        curve.dimensions='2D';curve.fill_mode='BOTH';curve.resolution_u=1
-        curve.extrude=.047;curve.bevel_depth=.01;curve.bevel_resolution=1
-        for poly in glyph['polygons']:
-            for ring in [poly['outer']]+poly['holes']:
-                spl=curve.splines.new('POLY');spl.points.add(len(ring)-1)
-                for q,(x,y) in zip(spl.points,ring):q.co=((x-mid)*scale,y*scale,0,1)
-                spl.use_cyclic_u=True
-        curve.materials.append(m['sign'])
-        ob=bpy.data.objects.new('Library | photographed '+glyph['character']+' outline',curve)
+def _library_sign(col, materials, name, location):
+    """Use the same open-font geometry as the compiled scene, without a font or photo."""
+    sign = json.loads((ROOT/'twin'/'vocabulary'/'glyphs'/(name+'.json')).read_bytes())
+    xs = [x for glyph in sign['glyphs'] for p in glyph['polygons'] for x, _ in p['outer']]
+    centre = (min(xs)+max(xs))/2.
+    for glyph in sign['glyphs']:
+        curve = bpy.data.curves.new(name+' '+glyph['character'], 'CURVE')
+        curve.dimensions = '2D'
+        curve.fill_mode = 'BOTH'
+        curve.extrude = sign['depth_m']/2.
+        for p in glyph['polygons']:
+            for ring in [p['outer'], *p['holes']]:
+                spline = curve.splines.new('POLY')
+                spline.points.add(len(ring)-1)
+                for q, (x, y) in zip(spline.points, ring):
+                    q.co = ((x-centre)*sign['height_m'], y*sign['height_m'], 0, 1)
+                spline.use_cyclic_u = True
+        curve.materials.append(materials['sign'])
+        ob = bpy.data.objects.new('Library | '+name+' '+glyph['character'], curve)
         col.objects.link(ob)
-        ob.location=(-36.92,(1-index)*8.6,23.00)
-        ob.rotation_euler=(math.pi/2,0,-math.pi/2)
-        ob['source_reference']=data['source']
-        ob['reconstruction']='neutral-metal image silhouette; manually reviewed, perspective approximate'
+        ob.location = location
+        ob.rotation_euler = (math.pi/2, 0, -math.pi/2)
 
 
 def _riser_mural(batch,m):
@@ -174,7 +172,7 @@ def library(b,parent,m,font):
         trim.box((-36.66,0,z),(.15,26.3,.072),m['slat'])
     for u in [-12.9,-8.7,-4.35,0,4.35,8.7,12.9]:
         trim.box((-36.56,u,24.65),(.10,.048,3.6),m['mullion'])
-    _photo_sign(col,m)
+    _library_sign(col,m,'library-crown',(-36.92,0,23.00))
     # Lower outer fore-wings, tall inner strips, and setback upper facade have
     # distinct window rhythms. Upper wings terminate in long louver bands.
     win=0
@@ -248,17 +246,14 @@ def library(b,parent,m,font):
         for v in [-41.9,-39.55,-37.2]:glazing.box((v,u+1.03,10.14),(2.30,1.99,.045),m['glass3'])
         if j%2==0:trim.pipe((-37,u,11.0),(-41.9,u,10.03),.038,m['frame'],8)
     trim.box((-42.42,0,10.03),(.13,27.1,.20),m['frame'])
-    # The photographed LIBRARY letters are serif, distinct from the calligraphy.
-    serif_path=Path('C:/Windows/Fonts/times.ttf')
-    serif=bpy.data.fonts.load(str(serif_path)) if serif_path.exists() else font
-    text_object('Library | entrance serif lettering','LIBRARY',(-42.54,0,10.40),1.68,m['sign'],col,(math.pi/2,0,-math.pi/2),serif)
+    _library_sign(col,m,'library-entry',(-42.54,0,10.40))
     body.object('Library | stone wings and open crown',col,bevel=.018)
     trim.object('Library | continuous louvers frames and stone joints',col)
     glazing.object('Library | blue curtain wall and opening lights',col)
     stairs.object('Library | 36 granite steps with painted risers',col)
     stat.update(height=27.85,levels=5,window_count=win+126,objects=len(col.objects),
                 references=['observations/images/njupt/gallery-19.jpg','observations/images/njupt/guide-2020-13.png','observations/images/derived/rainbow_steps_2016.jpg'],
-                observed_features=['36 risers in official text','riser-only mural in official text','photographed calligraphic sign outline','open crown','continuous wing louver bands','lower outer fore-wings and setback upper wings'],
+                observed_features=['36 risers in official text','riser-only mural in official text','west crown and canopy sign placement','open crown','continuous wing louver bands','lower outer fore-wings and setback upper wings'],
                 inferred_features=['meter dimensions','roof service volume dimensions','rear elevation spacing','courtyard internal wall dimensions','simplified rainbow/cloud/dove artwork'],
                 visual_validation='pending full-scene rendered comparison; source correspondence is not survey validation')
     return col,stat
