@@ -1,0 +1,425 @@
+{
+  "scope": "Scoped paving, explicit support, water-edge residual, and public access replay on the sealed structural/shore candidate. Not three-client performance or a claim of submillimetre accuracy across campus.",
+  "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+  "manifest_sha256": "670a0fde04f070bc03e28452bc8d1a040fe5d88c5d7e2fa0c812f06feb4e3898",
+  "kernel_source_ref_for_native_probe": "1f572c213302416365f3bc12e3b989b3f06b84db",
+  "native_probe_sha256": "61e4c39f3085ae7a7a2bafba2adee4c3eb2bd72731e84266fdfcbe045592c2ea",
+  "origin_xy": [
+    681692.108,
+    3554893.117
+  ],
+  "station_file_sha256": "b324d6fc30f83f381faf16cd75b7da9a46c206495d9bda5c139df6f9866ab4d1",
+  "cross_sections": {
+    "physical": {
+      "groups": {
+        "drive-plaza": {
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "upper_surface_jump_over_0_1mm": 0,
+          "max_void_mm": 2.554004539017051,
+          "max_jump_mm": 3.552713678800501e-12
+        },
+        "walk-plaza": {
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 0,
+          "upper_surface_jump_over_0_1mm": 7,
+          "max_void_mm": 0.0,
+          "max_jump_mm": 148.4375
+        },
+        "field-inlay": {
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 0,
+          "upper_surface_jump_over_0_1mm": 6,
+          "max_void_mm": 0.0,
+          "max_jump_mm": 1492.1875
+        }
+      },
+      "west_library_flank_disc_radius_m": 0.03,
+      "west_library_flank_disc_missing_area_m2": 0.0,
+      "west_library_flank_disc_missing_pct": 0.0,
+      "measured_step_edges_local_m": [
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            56.03125,
+            -180.35770379774644
+          ],
+          "z_pair_m": [
+            -13.1640625,
+            -13.0234375
+          ]
+        },
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            56.03125,
+            -182.3155349167817
+          ],
+          "z_pair_m": [
+            -13.1640625,
+            -13.0234375
+          ]
+        },
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            56.03125,
+            -184.273366035817
+          ],
+          "z_pair_m": [
+            -13.1640625,
+            -13.0234375
+          ]
+        },
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            56.03125,
+            -186.23119715485228
+          ],
+          "z_pair_m": [
+            -13.1640625,
+            -13.0234375
+          ]
+        },
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            56.03125,
+            -188.18902827388754
+          ],
+          "z_pair_m": [
+            -13.1640625,
+            -13.0234375
+          ]
+        },
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            56.03125,
+            -189.92592084719954
+          ],
+          "z_pair_m": [
+            -13.1640625,
+            -13.0234375
+          ]
+        },
+        {
+          "group": "walk-plaza",
+          "xy_m": [
+            59.9296875,
+            -184.18398565334743
+          ],
+          "z_pair_m": [
+            -11.5703125,
+            -11.71875
+          ]
+        },
+        {
+          "group": "field-inlay",
+          "xy_m": [
+            53.601094874145424,
+            -207.6640625
+          ],
+          "z_pair_m": [
+            -15.154521897482908,
+            -14.0390625
+          ]
+        },
+        {
+          "group": "field-inlay",
+          "xy_m": [
+            55.0336764752702,
+            -179.28125000000003
+          ],
+          "z_pair_m": [
+            -14.9453125,
+            -13.453125
+          ]
+        },
+        {
+          "group": "field-inlay",
+          "xy_m": [
+            55.25,
+            -193.50985649822405
+          ],
+          "z_pair_m": [
+            -13.3125,
+            -13.453125
+          ]
+        },
+        {
+          "group": "field-inlay",
+          "xy_m": [
+            56.03125,
+            -179.57231985888134
+          ],
+          "z_pair_m": [
+            -13.0234375,
+            -13.1640625
+          ]
+        },
+        {
+          "group": "field-inlay",
+          "xy_m": [
+            56.03125,
+            -184.3111037259969
+          ],
+          "z_pair_m": [
+            -13.0234375,
+            -13.1640625
+          ]
+        },
+        {
+          "group": "field-inlay",
+          "xy_m": [
+            56.03125,
+            -189.05047513419342
+          ],
+          "z_pair_m": [
+            -13.0234375,
+            -13.1640625
+          ]
+        }
+      ]
+    },
+    "visual": {
+      "groups": {
+        "drive-plaza": {
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "upper_surface_jump_over_0_1mm": 0,
+          "max_void_mm": 4.550778363365996,
+          "max_jump_mm": 7.105427357601002e-12
+        },
+        "walk-plaza": {
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 0,
+          "upper_surface_jump_over_0_1mm": 7,
+          "max_void_mm": 0.0,
+          "max_jump_mm": 132.65132904052734
+        },
+        "field-inlay": {
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 1,
+          "upper_surface_jump_over_0_1mm": 6,
+          "max_void_mm": 1.593257429624531,
+          "max_jump_mm": 1490.0093078613281
+        }
+      },
+      "west_library_flank_disc_radius_m": 0.03,
+      "west_library_flank_disc_missing_area_m2": 2.0279173510463718e-05,
+      "west_library_flank_disc_missing_pct": 0.7172470483312307
+    }
+  },
+  "wet_and_bank_counterexamples": {
+    "deep_water_024m_disc": {
+      "surface": "physical",
+      "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+      "anchor": [
+        57.627923728232986,
+        -811.9429801458051
+      ],
+      "radius_m": 0.24,
+      "quadrant_segments": 128,
+      "represented_centre": false,
+      "centre_refs": [],
+      "gap_area_m2": 0.1809511949459092,
+      "disc_area_m2": 0.18095119494590906,
+      "missing_pct": 100.00000000000007
+    },
+    "original_shore": {
+      "source_pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+      "station_file_sha256": "b324d6fc30f83f381faf16cd75b7da9a46c206495d9bda5c139df6f9866ab4d1",
+      "water_id": "仙林/waters/003",
+      "waters_geojson_sha256": "20bd45f3e85723189db1b1f270312cbf3b08c91850a0c0960fb7e7db13e3347b",
+      "expected_dry_wkb_sha256": "8d07fd7ff27eec18d3a3507dfac1d83e31d93aafd39c3fb64b4ba89478945470",
+      "group": "drive-plaza",
+      "gaps": [
+        {
+          "edges_xy_m": [
+            [
+              65.44465124710754,
+              -802.0293410709088
+            ],
+            [
+              65.44720460242897,
+              -802.0292834880303
+            ]
+          ],
+          "raw_authored_wet": {
+            "length_mm": 2.55400453902226,
+            "covered_mm": 0.0,
+            "not_covered_mm": 2.55400453902226,
+            "edge_to_boundary_mm": [
+              0.3519802265685804,
+              2.905800584484503
+            ],
+            "edge_covered": [
+              false,
+              false
+            ]
+          },
+          "compiler_expected_dry": {
+            "length_mm": 2.55400453902226,
+            "covered_mm": 0.5410462467581334,
+            "not_covered_mm": 2.012958292264126,
+            "edge_to_boundary_mm": [
+              2.01286686538606,
+              0.5410216728951888
+            ],
+            "edge_covered": [
+              false,
+              true
+            ]
+          }
+        }
+      ]
+    },
+    "meaning": "One drive/plaza transect ends on a quantized dry lip within 3 mm of the original mapped bank; not a zero-everywhere claim. No interval of the measured void is inside that raw wet polygon."
+  },
+  "geometry_and_native_ablations": {
+    "strip": {
+      "modified_pack_sha256": "0fac28073022e4a5fd4bcb278242b17e6f1e52b07a2b6a779fd81056c8892111",
+      "actual_draw_records_changed": 17774,
+      "sections_changed": 401,
+      "eager_draw_semantic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "identical_physical_contract_geometry_grouping": true,
+      "all_frozen_physical_diagnostics_equal": true,
+      "native_byte_identical": {
+        "full": true,
+        "prefix": true
+      }
+    },
+    "repaint": {
+      "modified_pack_sha256": "39faf85c41f1d22c81780fe1f1f0f79bf591ece6415d6d2d97bf94c906929f66",
+      "actual_draw_records_changed": 3603,
+      "sections_changed": 402,
+      "eager_draw_semantic_sha256": "be7f3b53cf566bc01120c18fe8e1deab8a3f6206686622f18ddd03088f44d65b",
+      "identical_physical_contract_geometry_grouping": true,
+      "all_frozen_physical_diagnostics_equal": true,
+      "native_byte_identical": {
+        "full": true,
+        "prefix": true
+      }
+    },
+    "joints": {
+      "modified_pack_sha256": "a01bf8b3ab8da48c84b67fa984bfb7c6d182f4a7c50c4e435b26bacee585df97",
+      "actual_draw_records_changed": 4,
+      "sections_changed": 1,
+      "eager_draw_semantic_sha256": "e1a12eb734010a19359709bad1262851b515475137196f542c8dd3ab50694ad5",
+      "identical_physical_contract_geometry_grouping": true,
+      "all_frozen_physical_diagnostics_equal": true,
+      "native_byte_identical": {
+        "full": true,
+        "prefix": true
+      }
+    }
+  },
+  "physical_and_original_draw_identities": {
+    "physical_instance_count": 4352,
+    "physical_triangle_count": 105402,
+    "physical_triangles_sha256": "635a1b8578fe31df0a7ca9e15152123e5dcbf204ca7f1ddd32251ec853402150",
+    "physical_groups_sha256": "da323c9dd04404e9af820f579105028c6e462e5a6b13856b81b7c362a5ec5948",
+    "visual_eager_ground_instance_count": 540,
+    "visual_eager_ground_sha256": "80b55e332437276c024c43b0ba3da9b3ba54826b881895f574f206edce2b6206"
+  },
+  "native_walks_original": {
+    "full": {
+      "frames": 24723,
+      "route_nodes": 36,
+      "graph_distance_m": 617.1600000000001,
+      "max_frame_dz_m": 0.004333623257174679,
+      "terminal_xy_error_m": 0.2535576917576845,
+      "travelled_xy_m": 617.4046079867925,
+      "phase": {
+        "phase": "arrived"
+      },
+      "support": {
+        "kind": "outdoors"
+      },
+      "trace_bytes": 1912911,
+      "trace_sha256": "ef95a25c8d511cea27534769514db64a2b40119c92845318f6fb40733655b2c1",
+      "hz": 60
+    },
+    "prefix": {
+      "frames": 2633,
+      "route_nodes": 5,
+      "graph_distance_m": 65.423,
+      "max_frame_dz_m": 0.004333623257174679,
+      "terminal_xy_error_m": 0.02526827395279182,
+      "travelled_xy_m": 65.51215456310219,
+      "phase": {
+        "phase": "arrived"
+      },
+      "support": {
+        "kind": "outdoors"
+      },
+      "trace_bytes": 211981,
+      "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+      "hz": 60
+    }
+  },
+  "strict_optional_terminal_centre_within_020m": false,
+  "independent_native_steps_walls_water": {
+    "all_expected_match": true,
+    "positives": 6,
+    "negatives": 6,
+    "terminal_phases": {
+      "up-0": "arrived",
+      "down-0": "arrived",
+      "up-1": "arrived",
+      "down-1": "arrived",
+      "up-2": "arrived",
+      "down-2": "arrived",
+      "side-in-0": "blocked",
+      "side-out-0": "blocked",
+      "side-in-1": "blocked",
+      "side-out-1": "blocked",
+      "real-outer-wall": "blocked",
+      "south-pool-interior": "no_standable_start"
+    }
+  },
+  "bytes": {
+    "reference_same_display_before_physical_channel": {
+      "sha256": "d5b0fb122852506f4cf565f18a4d1cd586bcf415867c320276311b2a0b9cb302",
+      "manifest_wire_bytes": 150450,
+      "pack_wire_bytes": 5156401,
+      "eager_wire_bytes": 1366717,
+      "eager_raw_bytes": 3625252,
+      "palette_wire_bytes": 120100,
+      "chunk_wire_bytes": 3669584,
+      "physical_contract": null,
+      "physical_instances": 0,
+      "physical_meshes": 0,
+      "mesh_also_referenced_by_display": 0,
+      "physical_triangle_instances": 0,
+      "exclusive_raw_geometry_bytes": 0,
+      "exclusive_raw_table_and_instance_bytes": 0,
+      "note": "Exclusive physical bytes are uncompressed data; DEFLATE across the entire eager means there is no separately observable compressed physical section. GPU draws, heap/RSS and client timings require an actual renderer."
+    },
+    "candidate": {
+      "sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+      "manifest_wire_bytes": 214401,
+      "pack_wire_bytes": 5836809,
+      "eager_wire_bytes": 2047125,
+      "eager_raw_bytes": 6593180,
+      "palette_wire_bytes": 120100,
+      "chunk_wire_bytes": 3669584,
+      "physical_contract": "heightfield-walk/1",
+      "physical_instances": 4352,
+      "physical_meshes": 4352,
+      "mesh_also_referenced_by_display": 0,
+      "physical_triangle_instances": 105402,
+      "exclusive_raw_geometry_bytes": 2724216,
+      "exclusive_raw_table_and_instance_bytes": 243712,
+      "note": "Exclusive costs are uncompressed. The eager is deflated as a unit. Neither GPU draw time nor runtime heap is inferable from these bytes."
+    }
+  }
+}

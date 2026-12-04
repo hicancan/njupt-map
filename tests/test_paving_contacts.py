@@ -47,6 +47,18 @@ def test_visible_continuous_xy_does_not_hide_a_vertical_step():
     assert where['materials'] == ['field', 'joint']
 
 
+def test_shore_gap_reports_original_bank_separately_from_snapped_domain():
+    from shapely.geometry import box
+    from bindings.paving.locate_shore_gap import against
+    edges = [[.00035, 0.], [.0029, 0.]]
+    wet = against(edges, box(-1., -1., 0., 1.))
+    dry = against(edges, box(.00235, -1., 1., 1.))
+    assert wet['edge_covered'] == [False, False]
+    np.testing.assert_allclose([wet['covered_mm'], wet['not_covered_mm']], [0., 2.55])
+    assert dry['edge_covered'] == [False, True]
+    np.testing.assert_allclose([dry['covered_mm'], dry['not_covered_mm']], [.55, 2.])
+
+
 def _fixture(path, *, show=True, visual_lift=.03, physical_lift=0., declare=True, physical=True):
     from twinview_compile.mesh import Part, flat
     from twinview_compile.pack import Instance, Section, mesh_from, write
