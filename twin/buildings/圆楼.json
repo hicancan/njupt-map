@@ -102,19 +102,8 @@
     {
       "kind": "colonnade",
       "heading_deg": 1.5,
-      "span_m": [
-        -51,
-        12
-      ],
-      "width_m": 13.0,
-      "soffit_m": 13.1,
-      "slab_m": 0.93,
-      "support_stations_m": [
-        -45,
-        -34,
-        -11,
-        1
-      ],
+      "slab_interval_m": [13.1, 14.03],
+      "support_stations_m": [],
       "roof_ribs_m": [
         -43,
         -37,
@@ -125,7 +114,6 @@
       ],
       "square_post_m": 1.2,
       "roof_sign": {"sign": "university-name", "along": 0.5, "inset_m": 0.4, "rise_m": 0.08},
-      "support_inset_m": 1.42,
       "anchor_mass_top_m": 20.4,
       "observation_part": "south-gate"
     },
@@ -213,6 +201,9 @@
     "note": "临湖一侧有贴地砌石台基、沿弧伸出的小段浅色平台及其上的独立透空柱廊。台基承接平台，水沿原有岸线与石立面相接，悬出的平台不填为陆地。保留南门通廊与红围护定位。"
   },
   "mass_finishes": [
+    {"interval_m": [0, 12.88], "wall": "tile-warm-grey", "top": "tile-warm-grey"},
+    {"interval_m": [12.88, 13.1], "wall": "paint-grey", "top": "paint-grey"},
+    {"interval_m": [13.1, 14.03], "wall": "concrete-light", "top": "concrete-light"},
     {
       "interval_m": [
         -0.5,
@@ -271,6 +262,7 @@
     }
   ],
   "observation_parts": {
+    "south-gate": ["form/仙林/圆楼/南门门廊板", "form/仙林/圆楼/南门方柱", "form/仙林/圆楼/南门柱头"],
     "external-apron": [
       "form/仙林/圆楼/78",
       "form/仙林/圆楼/79",
