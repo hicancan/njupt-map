@@ -96,7 +96,7 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
     twin_manifest_asset, twin_pack_asset = output / 'twin-manifest.json', output / PACK_NAME
     twin_manifest_asset.write_bytes(twin_manifest)
     twin_pack_asset.write_bytes(twin_pack)
-    archive = output / f'njupt-map-{version.removeprefix("map-v")}.tar.gz'
+    archive = output / f'njupt-map-{version.removeprefix("map-")}.tar.gz'
     with tarfile.open(archive, 'w:gz') as tar:
         for name in MAP_SOURCE_FILES:
             tar.add(root / 'map' / name, arcname=f'map/{name}')
