@@ -1,0 +1,612 @@
+{
+  "schema": "exterior-profile-check/1",
+  "map_commit": "07c57a1f70089333b0dcf94271be8f9d7fb5b39a",
+  "compiler_commit": "cca0254bdae3202fef202ae57103f0be344b8e58",
+  "native_renderer_and_walker": "c86ca37d459a2284a80490164445e8faca81e0b4",
+  "older_map": "8b750586f836b19cb1b693770b3b9b294c3e9f6c",
+  "geometry_integrated": {
+    "eager_bytes": 602742,
+    "passed": true,
+    "profiles": {
+      "仙林/图书馆/西入口台阶": {
+        "basis": "projected metres, origin=manifest.origin_easting_northing",
+        "toe_center": [
+          50.95897203312722,
+          -193.47139718779363
+        ],
+        "threshold_center": [
+          67.09897203312721,
+          -193.47139718779363
+        ],
+        "lines": [
+          {
+            "v_m": -199.1479219035711,
+            "stations": 36,
+            "treads_with_another_dry_level": 0,
+            "within_2cm": 36,
+            "max_abs_tread_error_m": 0.0002538952636719216,
+            "approach_m": -15.048,
+            "first_m": -14.90552,
+            "last_m": -9.8305,
+            "landing_m": -9.8305,
+            "target_landing_m": -9.830273895263673,
+            "eager_support_matches": true,
+            "first_and_last_join_match": true
+          },
+          {
+            "v_m": -193.47139718779363,
+            "stations": 36,
+            "treads_with_another_dry_level": 0,
+            "within_2cm": 36,
+            "max_abs_tread_error_m": 0.0002538952636719216,
+            "approach_m": -15.048,
+            "first_m": -14.90552,
+            "last_m": -9.8305,
+            "landing_m": -9.8305,
+            "target_landing_m": -9.830273895263673,
+            "eager_support_matches": true,
+            "first_and_last_join_match": true
+          },
+          {
+            "v_m": -187.79487247201615,
+            "stations": 36,
+            "treads_with_another_dry_level": 0,
+            "within_2cm": 36,
+            "max_abs_tread_error_m": 0.0002538952636719216,
+            "approach_m": -15.048,
+            "first_m": -14.90552,
+            "last_m": -9.8305,
+            "landing_m": -9.8305,
+            "target_landing_m": -9.830273895263673,
+            "eager_support_matches": true,
+            "first_and_last_join_match": true
+          }
+        ]
+      }
+    }
+  },
+  "geometry_group": {
+    "map_paving_road": "2b5c6d62c63ef11677ed7d8c4e7bb5e92babc065",
+    "road_paving_compiler": "d12e5ecc8e21345d46ddfedf382ae6d59bc72402",
+    "joint_patch_sha256": "2f5d2196caa9ed1ed3093ef9a3a1327a26b430ca882e39416aa62a9151c32b54",
+    "pack_sha256": "4481eb0f122213bbb663fbfe295a19f978576f3e3f86d97a991f3c07e803a537"
+  },
+  "walk": {
+    "base": [
+      {
+        "case": "base-in--187.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          66.83400000015045,
+          -187.47139700268977,
+          -14.75698097183074
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.07782250663206369,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          66.85899999958929,
+          -187.47139700269327
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -15.048124161596938,
+          "offsetM": 0.0,
+          "position": [
+            118.92633587719223,
+            32.1140836780364
+          ],
+          "requested": [
+            118.92633587719223,
+            32.11408367803641
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.024999999438833242,
+        "travelled_xy_m": 16.873854166669048
+      },
+      {
+        "case": "base-in--193.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          54.10344383389118,
+          -193.4713970015244,
+          -15.023083073686454
+        ],
+        "frames": 223,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.0006315440633155589,
+        "next_route_index": null,
+        "phase": {
+          "phase": "blocked"
+        },
+        "requested_target_xy_m": [
+          66.85899999947287,
+          -193.4713970022276
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -15.127779029653013,
+          "offsetM": 0.0,
+          "position": [
+            118.92633474065934,
+            32.1140295788247
+          ],
+          "requested": [
+            118.92633474065934,
+            32.114029578824706
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 12.755556165581694,
+        "travelled_xy_m": 4.143298000759017
+      },
+      {
+        "case": "base-in--199.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          56.24460668948474,
+          -199.47139700124586,
+          -15.04864839411445
+        ],
+        "frames": 308,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.0006315440633617442,
+        "next_route_index": null,
+        "phase": {
+          "phase": "blocked"
+        },
+        "requested_target_xy_m": [
+          66.85899999982212,
+          -199.47139700036496
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -15.168355766562271,
+          "offsetM": 0.0,
+          "position": [
+            118.92633360412951,
+            32.11397547961249
+          ],
+          "requested": [
+            118.92633360412951,
+            32.11397547961251
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 10.614393310337377,
+        "travelled_xy_m": 6.28446085611975
+      },
+      {
+        "case": "base-out--187.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          49.983999999586935,
+          -187.47139700036846,
+          -15.047492617547821
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.0778205058952377,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          49.95900000014808,
+          -187.47139700036496
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -14.756350239087261,
+          "offsetM": 0.0,
+          "position": [
+            118.92651491828632,
+            32.11408095337937
+          ],
+          "requested": [
+            118.92651491828632,
+            32.11408095337939
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.02499999943885456,
+        "travelled_xy_m": 16.873854166669027
+      },
+      {
+        "case": "base-out--193.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          60.16550607586172,
+          -193.4713970018604,
+          -15.004680630709315
+        ],
+        "frames": 325,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.0006307327576706712,
+        "next_route_index": null,
+        "phase": {
+          "phase": "blocked"
+        },
+        "requested_target_xy_m": [
+          49.958999999798834,
+          -193.47139700129628
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -14.835808395473968,
+          "offsetM": 0.0,
+          "position": [
+            118.92651378164796,
+            32.11402685417336
+          ],
+          "requested": [
+            118.92651378164796,
+            32.11402685417339
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 10.206506076062887,
+        "travelled_xy_m": 6.692348090277825
+      },
+      {
+        "case": "base-out--199.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          60.24584902597227,
+          -199.4713970009082,
+          -15.082111789867282
+        ],
+        "frames": 321,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.0006307327577168564,
+        "next_route_index": null,
+        "phase": {
+          "phase": "blocked"
+        },
+        "requested_target_xy_m": [
+          49.959000000031665,
+          -199.47139700176194
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -14.91526655183042,
+          "offsetM": 0.0,
+          "position": [
+            118.92651264501265,
+            32.11397275496688
+          ],
+          "requested": [
+            118.92651264501265,
+            32.11397275496689
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 10.286849025940604,
+        "travelled_xy_m": 6.612005140516523
+      }
+    ],
+    "combined": [
+      {
+        "case": "combined-in--187.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          66.83400000015045,
+          -187.47139700268977,
+          -9.830496788024902
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.14362504769957596,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          66.85899999958929,
+          -187.47139700269327
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -15.056472024955085,
+          "offsetM": 0.0,
+          "position": [
+            118.92633587719223,
+            32.1140836780364
+          ],
+          "requested": [
+            118.92633587719223,
+            32.11408367803641
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.024999999438833242,
+        "travelled_xy_m": 16.873854166669048
+      },
+      {
+        "case": "combined-in--193.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          66.83399999980121,
+          -193.47139700222618,
+          -9.830496788024902
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.14362504752139493,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          66.85899999947287,
+          -193.4713970022276
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -15.056321457999779,
+          "offsetM": 0.0,
+          "position": [
+            118.92633474065934,
+            32.1140295788247
+          ],
+          "requested": [
+            118.92633474065934,
+            32.114029578824706
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.024999999671663886,
+        "travelled_xy_m": 16.873854166669048
+      },
+      {
+        "case": "combined-in--199.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          66.83400000003404,
+          -199.47139700036703,
+          -9.830496788024902
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.1436250476401817,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          66.85899999982212,
+          -199.47139700036496
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -15.058900133144029,
+          "offsetM": 0.0,
+          "position": [
+            118.92633360412951,
+            32.11397547961249
+          ],
+          "requested": [
+            118.92633360412951,
+            32.11397547961251
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.024999999788079208,
+        "travelled_xy_m": 16.873854166669048
+      },
+      {
+        "case": "combined-out--187.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          49.983999999586935,
+          -187.47139700036846,
+          -15.056045884752567
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.14453251883903384,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          49.95900000014808,
+          -187.47139700036496
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -9.830496788024902,
+          "offsetM": 0.0,
+          "position": [
+            118.92651491828632,
+            32.11408095337937
+          ],
+          "requested": [
+            118.92651491828632,
+            32.11408095337939
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.02499999943885456,
+        "travelled_xy_m": 16.873854166669027
+      },
+      {
+        "case": "combined-out--193.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          49.98399999947052,
+          -193.4713970012977,
+          -15.055937728856776
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.14453251877963957,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          49.958999999798834,
+          -193.47139700129628
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -9.830496788024902,
+          "offsetM": 0.0,
+          "position": [
+            118.92651378164796,
+            32.11402685417336
+          ],
+          "requested": [
+            118.92651378164796,
+            32.11402685417339
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.024999999671685202,
+        "travelled_xy_m": 16.873854166669027
+      },
+      {
+        "case": "combined-out--199.471397",
+        "dt_s": 0.016666666666666666,
+        "foot_m": [
+          49.983999999819765,
+          -199.47139700175987,
+          -15.058338924924472
+        ],
+        "frames": 683,
+        "graph_distance_m": null,
+        "max_frame_dz_m": 0.1445325189578206,
+        "next_route_index": null,
+        "phase": {
+          "phase": "arrived"
+        },
+        "requested_target_xy_m": [
+          49.959000000031665,
+          -199.47139700176194
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -9.830496788024902,
+          "offsetM": 0.0,
+          "position": [
+            118.92651264501265,
+            32.11397275496688
+          ],
+          "requested": [
+            118.92651264501265,
+            32.11397275496689
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.024999999788100524,
+        "travelled_xy_m": 16.873854166669027
+      }
+    ],
+    "normalized_inputs": {
+      "entities.json": "8035aebf808c16b9517b835dd6edfdcc15e5e3c6c3ebd81f2f5277e070de1e4d",
+      "network.json": "7be80c4a035a4d9e24dfe360575edb7a8ccc80520747666035ce2ed47a4bd525",
+      "model.json": "25f1e55deffd3942b7248ed7e3c1623d0bcc6ff7cdb298774a266eee39da097f"
+    }
+  },
+  "camera_sha256": "902fd9870b659ec0cb61e1e854fd1b3d6a6cfffd08134b30e067403479f7a024",
+  "before_image_sha256": "ab38aaa331b7b7d36e8c377357fa525d4f90b1c27e614fb2947d1fb13e769a61",
+  "after_image_sha256": "1cf3b763225ca7e0e9530df4648690d10e1c5e72e52818daf95477e2e7762aac",
+  "cost": {
+    "base": {
+      "pack_bytes": 4109054,
+      "pack_sha256": "07385b02cb22160682e8ea1bac097a5b22f68e2c3a2bf2b616e2ad1d456bac7f",
+      "manifest_bytes": 145591,
+      "eager_bytes": 377199,
+      "palette_bytes": 120100,
+      "decompressed_eager_bytes": 1003092,
+      "chunks": 417,
+      "mean_frame_ms": 582.2742679038462,
+      "p95_frame_ms": 814.253476,
+      "frame_count": 52,
+      "first_frame_ms": 427.77421999999996,
+      "process_peak_rss_kib": 976672
+    },
+    "entries_only": {
+      "pack_bytes": 4111561,
+      "pack_sha256": "8b85ec9e0f0c3766e03ce0f5fa26fbc423274b7f88d711e9f531425285eb8b18",
+      "manifest_bytes": 145593,
+      "eager_bytes": 384446,
+      "palette_bytes": 120100,
+      "decompressed_eager_bytes": 1025856,
+      "chunks": 417,
+      "mean_frame_ms": 546.2856190357144,
+      "p95_frame_ms": 856.209833,
+      "frame_count": 56,
+      "first_frame_ms": 389.247516,
+      "process_peak_rss_kib": 977860
+    },
+    "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+    "caveat": "one software Vulkan orbit per snapshot, shared cloud machine: descriptive, not a three-platform speed gate; pack sizes are local file sizes, not a browser trace"
+  }
+}
