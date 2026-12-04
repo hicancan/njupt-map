@@ -125,9 +125,13 @@ class Faces:
             if section_mesh < 0:
                 raise ValueError('non-building eager palette instance: extend the audit')
             start, size, first, count, step, material, _ = table[section_mesh]
-            mat = m['materials'][material]
-            if not physical and mat.get('pattern', {}).get('kind') == 'water':
-                continue
+            if physical:
+                role = 'physical-support'  # the walk query never classifies a display material
+            else:
+                mat = m['materials'][material]
+                if mat.get('pattern', {}).get('kind') == 'water':
+                    continue
+                role = mat['id']
             if (qx, qy, qz, qw) != (0, 0, 0, 32767):
                 raise ValueError('rotated eager support: extend the audited transform')
             # The renderer multiplies and adds in f32, then walking tests in f64.
@@ -144,7 +148,7 @@ class Faces:
                 if abs(det) < 1.e-8:
                     continue
                 self.tris.append((a, ab, ac, det))
-                self.refs.append({'material': mat['id'], 'eager_instance': i, 'mesh_ref': mesh,
+                self.refs.append({'material': role, 'eager_instance': i, 'mesh_ref': mesh,
                                   'section_mesh_index': section_mesh, 'triangle': int(t),
                                   'tile_256m': [math.floor(x/256), math.floor(y/256)]})
                 poly.append(Polygon(tri[:, :2]))

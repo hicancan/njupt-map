@@ -47,7 +47,7 @@ def test_visible_continuous_xy_does_not_hide_a_vertical_step():
     assert where['materials'] == ['field', 'joint']
 
 
-def _fixture(path, *, show=True, visual_lift=.03, physical_lift=0., declare=True):
+def _fixture(path, *, show=True, visual_lift=.03, physical_lift=0., declare=True, physical=True):
     from twinview_compile.mesh import Part, flat
     from twinview_compile.pack import Instance, Section, mesh_from, write
     from bindings.paving.survey_contacts import PHYSICAL_CONTRACT, PHYSICAL_SUPPORT_ONLY
@@ -57,7 +57,7 @@ def _fixture(path, *, show=True, visual_lift=.03, physical_lift=0., declare=True
                        {'id':'joint','pattern':{'kind':'stone'}}]}
     if declare:
         m['ground_support'] = {'format': PHYSICAL_CONTRACT}
-    groups = [(0,physical_lift,PHYSICAL_SUPPORT_ONLY)]
+    groups = [(0,physical_lift,PHYSICAL_SUPPORT_ONLY)] if physical else []
     if show:
         groups += [(1,visual_lift,0)]
     eager = Section()
@@ -80,10 +80,13 @@ def test_explicit_survey_does_not_switch_to_a_raised_visual_or_make_up_a_surface
                         if t[0]<=.08<=t[1])
     assert abs(column(visual)-.03)<.0001 and abs(column(physical))<1.e-6
     assert {r['material'] for r in visual.refs} == {'joint'}
-    assert {r['material'] for r in physical.refs} == {'field'}
+    assert {r['material'] for r in physical.refs} == {'physical-support'}
     old = _fixture(tmp_path/'old', declare=False)
     with pytest.raises(ValueError, match='cannot substitute display'):
         Faces(old,crop,'physical')
+    unbacked = _fixture(tmp_path/'declared-only', physical=False)
+    with pytest.raises(ValueError, match='zero support-only'):
+        Faces(unbacked,crop,'physical')
 
 
 def test_visual_ablation_preserves_real_support_and_mutated_physics_is_detected(tmp_path):
@@ -94,6 +97,13 @@ def test_visual_ablation_preserves_real_support_and_mutated_physics_is_detected(
     risen_ground=_fixture(tmp_path/'higher-ground',show=False,physical_lift=.015)
     assert compare(source,disappeared)['pass']
     assert compare(source,higher_paint)['pass']
+    import json
+    recoloured = _fixture(tmp_path/'recoloured')
+    material_file = recoloured/'manifest.json'
+    manifest = json.loads(material_file.read_bytes())
+    manifest['materials'][1]['base_color'] = '#e2d4c0'
+    material_file.write_text(json.dumps(manifest))
+    assert compare(source,recoloured)['pass']
     differs=compare(source,risen_ground)
     assert not differs['pass'] and not differs['checks']['same_physical_vertices_winding_and_triangles']
     assert not compare(source,source)['checks']['visible_ground_really_changed']
