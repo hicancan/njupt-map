@@ -1,0 +1,395 @@
+{
+  "scope": "Author geometry diagnostic only; all results use identical stations, not a hardware or independent walking sign-off.",
+  "station_lock_gzip_sha256": "b324d6fc30f83f381faf16cd75b7da9a46c206495d9bda5c139df6f9866ab4d1",
+  "station_lock_json_sha256": "fb7c74c5315ca7968ab40a1ebd3280a1ee6382b33573a3d85854ff20f53afdd8",
+  "station_generator_inputs": {
+    "base_map": "8b75058",
+    "author_ground_merge": [
+      "1e50689",
+      "5166013"
+    ],
+    "isolated_verifier_kernel": "a48632d",
+    "crs": "EPSG:32650",
+    "local_origin_m": [
+      681692.108,
+      3554893.117
+    ]
+  },
+  "results": {
+    "v2": {
+      "pack_sha256": "d63d84a03e3eedf37530c4d6076c377c39a3cbc842e524bf9c965897443735be",
+      "groups": {
+        "drive-plaza": {
+          "mapped_contact_length_m": 333.531256510299,
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.004550778363365996
+          },
+          "upper_surface_jump_over_0_1mm": 1,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 0.003842026501104101
+          }
+        },
+        "walk-plaza": {
+          "mapped_contact_length_m": 1248.6181988197195,
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 63,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 0.0020600276091105475,
+            "max": 0.005373269048725149
+          }
+        },
+        "field-inlay": {
+          "mapped_contact_length_m": 5061.781961584552,
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 5,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 0.0020066672422185405
+          }
+        }
+      }
+    },
+    "v3": {
+      "pack_sha256": "38ace3ae975be3df3ab266de15a1bcb0789dfe93b61d88c8bb2d9325e13eb8a9",
+      "groups": {
+        "drive-plaza": {
+          "mapped_contact_length_m": 333.531256510299,
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.004550778363365996
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 7.105427357601002e-15
+          }
+        },
+        "walk-plaza": {
+          "mapped_contact_length_m": 1248.6181988197195,
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 29,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0022895456754069704
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 3.87340232208544e-05
+          }
+        },
+        "field-inlay": {
+          "mapped_contact_length_m": 5061.781961584552,
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 1.9539925233402755e-14
+          }
+        }
+      }
+    },
+    "v4": {
+      "pack_sha256": "576e60d0eebe1ab9350bb3f55fc238e99c52c71afd68ccc7a5392c61d640cbb6",
+      "groups": {
+        "drive-plaza": {
+          "mapped_contact_length_m": 333.531256510299,
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.004550778363365993
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 0.0,
+            "p95": 3.552713678800501e-15,
+            "max": 7.105427357601002e-15
+          }
+        },
+        "walk-plaza": {
+          "mapped_contact_length_m": 1248.6181988197195,
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 13,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.00751195080293221
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 3.197442310920451e-14
+          }
+        },
+        "field-inlay": {
+          "mapped_contact_length_m": 5061.781961584552,
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 19,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.006403993240912814
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 4.263256414560601e-14
+          }
+        }
+      }
+    },
+    "v5": {
+      "pack_sha256": "73a09dabfdc8057f89f77d79e86ddfb1f35938308c7c721335e35d98bb773745",
+      "groups": {
+        "drive-plaza": {
+          "mapped_contact_length_m": 333.531256510299,
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.004550778363365996
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 7.105427357601002e-15
+          }
+        },
+        "walk-plaza": {
+          "mapped_contact_length_m": 1248.6181988197195,
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 0.0,
+            "p95": 3.552713678800501e-15,
+            "max": 1.7763568394002505e-14
+          }
+        },
+        "field-inlay": {
+          "mapped_contact_length_m": 5061.781961584552,
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 0.0,
+            "p95": 3.552713678800501e-15,
+            "max": 3.197442310920451e-14
+          }
+        }
+      }
+    },
+    "v6": {
+      "pack_sha256": "5f077036078ac6544365391ccb1b6da2e5e404a96b7e60a5add84b17461dacc3",
+      "groups": {
+        "drive-plaza": {
+          "mapped_contact_length_m": 333.531256510299,
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.004550778363365996
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 7.105427357601002e-15
+          }
+        },
+        "walk-plaza": {
+          "mapped_contact_length_m": 1248.6181988197195,
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 1.7763568394002505e-14
+          }
+        },
+        "field-inlay": {
+          "mapped_contact_length_m": 5061.781961584552,
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 0.0,
+            "p95": 3.552713678800501e-15,
+            "max": 3.197442310920451e-14
+          }
+        }
+      }
+    }
+  },
+  "v3_open_edges": "v3-gap-edges.json",
+  "v6_native_walk": "native-walk-v6.json",
+  "v5_gate_basin": {
+    "pack": "73a09dabfdc8057f89f77d79e86ddfb1f35938308c7c721335e35d98bb773745",
+    "centre": [
+      65.44692605789453,
+      -802.029289769724
+    ],
+    "direction": [
+      0.9997458040544958,
+      0.022546114419779606
+    ],
+    "wet_and_dry_columns": {
+      "-0.08": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "-0.04": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "-0.02": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "-0.01": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "-0.004": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "-0.002": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "0": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "0.002": [
+        [
+          -18.0,
+          "water"
+        ]
+      ],
+      "0.004": [
+        [
+          -18.0,
+          "paving-grey"
+        ]
+      ],
+      "0.01": [
+        [
+          -18.0,
+          "paving-grey"
+        ]
+      ],
+      "0.02": [
+        [
+          -18.0,
+          "paving-grey"
+        ]
+      ],
+      "0.04": [
+        [
+          -18.0,
+          "paving-grey"
+        ]
+      ],
+      "0.08": [
+        [
+          -17.99994908274444,
+          "asphalt"
+        ]
+      ]
+    },
+    "mapped_water": "仙林/waters/003",
+    "mapped_dry_edge_distance_m": 0.0026
+  }
+}
