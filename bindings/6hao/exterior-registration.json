@@ -1,0 +1,131 @@
+{
+  "schema": "campus-exterior-registration/1",
+  "building": "仙林/计算机学院、软件学院、网络空间安全学院",
+  "reference_map": "3ebf49177b2c5e0a17085d439de33efe8cdf213b",
+  "plan_floor": 1,
+  "frame_px": [
+    850,
+    637
+  ],
+  "original_size_px": [
+    4096,
+    3072
+  ],
+  "ring": "EPSG:32650; Shapely preserve-topology simplify, tolerance 0.6 m, original exterior order (omit closing duplicate); origin lower-left of unsimplified exterior bounds",
+  "classification": "drawing to mapped exterior, not a surveyed entrance registration",
+  "controls": {
+    "end_faces": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "additional_courtyard": [
+      7,
+      12
+    ],
+    "withheld_external": [
+      2,
+      3
+    ],
+    "withheld_courtyard": [
+      10
+    ]
+  },
+  "views": {
+    "IMG_20261204_110213.jpg": [
+      [
+        99,
+        479.2
+      ],
+      [
+        98,
+        616
+      ],
+      [
+        732.3,
+        18
+      ],
+      [
+        597.94,
+        19.52
+      ],
+      [
+        554.32,
+        380.53
+      ],
+      [
+        376,
+        480
+      ],
+      [
+        429.74,
+        617
+      ],
+      [
+        737.37,
+        356.79
+      ],
+      [
+        427.48,
+        455.08
+      ]
+    ],
+    "IMG_20261204_110335.jpg": [
+      [
+        104,
+        483.34
+      ],
+      [
+        105,
+        616.64
+      ],
+      [
+        731.95,
+        26
+      ],
+      [
+        598.79,
+        26
+      ],
+      [
+        554.37,
+        385.44
+      ],
+      [
+        379,
+        482
+      ],
+      [
+        431.15,
+        615
+      ],
+      [
+        733.07,
+        361.62
+      ],
+      [
+        429.46,
+        457.7
+      ]
+    ]
+  },
+  "observation_order": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    12,
+    2,
+    3,
+    10
+  ],
+  "method_notes": [
+    "The same first-storey diagram was photographed twice. These are two views, not two field surveys. No entry or room was a fit control.",
+    "XY is a raster pixel on the outside printed envelope. For long faces take the intersection of straight strokes: sample the exterior stroke normal 8–36 px from a turn; fit sides robustly and intersect. For the short vertical return at vertex 12 only sample the 3–11 px visible segment. No source pixels are distributed.",
+    "In a second test introduce two identifiable courtyard turns as additional controls. The two original street-side checks remain withheld; the central re-entrant turn is an additional holdout. The middle stepped outline has more breaks than the mapped polygon; those unmatched corners are not invented controls.",
+    "The existing adapter's 0.25 m edge tolerance is a model join criterion, not verified building accessibility or measured real-world accuracy. Distinguish a diagram mark, a mapped outdoor routing target, and an independently confirmed public threshold. Do not snap map entrances to this fit."
+  ],
+  "comparison_m": "Show RMS and maximum, never a training-only fit. Uncertified geometry must not introduce public routes."
+}
