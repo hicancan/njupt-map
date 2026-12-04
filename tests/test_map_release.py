@@ -41,7 +41,7 @@ class ReleaseAssetsTests(unittest.TestCase):
     def test_stages_exact_twin_pair_with_canonical_space_and_no_unlisted_files(self):
         assets = stage_release(self.root, self.output, 'map-v1.2.3')
         release = json.loads(assets.manifest.read_bytes())
-        self.assertEqual(assets.archive.name, 'njupt-map-1.2.3.tar.gz')
+        self.assertEqual(assets.archive.name, 'njupt-map-v1.2.3.tar.gz')
         self.assertEqual(release['formats'], {'twin': 'njupt-twin/2', 'wayfind': 'wayfind-graph/2'})
         self.assertEqual(release['twin']['base'], 'space/仙林/twin')
         with tarfile.open(assets.archive, 'r:gz') as tar:
