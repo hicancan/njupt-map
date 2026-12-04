@@ -101,7 +101,7 @@ def test_same_gate_and_observation_geometry_with_or_without_roof_sign(signs):
     assert set(after.unique) - set(before.unique) == {'lettering-brass@south-gate-lettering'}
     assert after.observation_part == 'south-gate'
     roof = after.unique['lettering-brass@south-gate-lettering']
-    assert min(p[2] for p in roof.positions) == pytest.approx(feature['soffit_m']+feature['slab_m']+.08)
+    assert min(p[2] for p in roof.positions) == pytest.approx(feature['slab_interval_m'][1]+feature['roof_sign']['rise_m'])
 
 
 def test_observed_vertical_signs_are_on_their_mapped_wall(signs):
