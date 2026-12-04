@@ -1,0 +1,98 @@
+{
+  "baseline": {
+    "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 960,
+    "height": 540,
+    "duration_ms": 30278.261931,
+    "frames": 52,
+    "mean_frame_ms": 582.2742679038462,
+    "p95_frame_ms": 814.253476,
+    "first_frame_scene_bytes": 522790,
+    "scene_bytes": 3615931,
+    "loaded_chunks": 191,
+    "geometry_budget": {
+      "crown_instance_bytes": 116688,
+      "crown_instances": 2431,
+      "legacy_foliage_bytes": 66688008,
+      "mesh_bytes": 219918408
+    },
+    "max_rss_kib": 976672
+  },
+  "candidate": {
+    "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+    "width": 960,
+    "height": 540,
+    "duration_ms": 30171.332126999998,
+    "frames": 61,
+    "mean_frame_ms": 494.6120020819672,
+    "p95_frame_ms": 696.1999490000001,
+    "first_frame_scene_bytes": 522607,
+    "scene_bytes": 3617836,
+    "loaded_chunks": 190,
+    "geometry_budget": {
+      "crown_instance_bytes": 92880,
+      "crown_instances": 1935,
+      "legacy_foliage_bytes": 52807056,
+      "mesh_bytes": 220122720
+    },
+    "max_rss_kib": 1000580
+  },
+  "fixed_camera": {
+    "avenue-eye": {
+      "baseline": {
+        "loaded_scene_bytes": 3660787,
+        "triangles": 2124479,
+        "draw_calls": 535,
+        "mesh_bytes": 203524380
+      },
+      "candidate": {
+        "loaded_scene_bytes": 3656605,
+        "triangles": 2117606,
+        "draw_calls": 528,
+        "mesh_bytes": 203156784
+      }
+    },
+    "campus-ridge": {
+      "baseline": {
+        "loaded_scene_bytes": 4170182,
+        "triangles": 2415848,
+        "draw_calls": 1256,
+        "mesh_bytes": 231551904
+      },
+      "candidate": {
+        "loaded_scene_bytes": 4161776,
+        "triangles": 2401893,
+        "draw_calls": 1242,
+        "mesh_bytes": 230796156
+      }
+    },
+    "gate-eye": {
+      "baseline": {
+        "loaded_scene_bytes": 4038561,
+        "triangles": 2401255,
+        "draw_calls": 861,
+        "mesh_bytes": 230162076
+      },
+      "candidate": {
+        "loaded_scene_bytes": 4030346,
+        "triangles": 2387580,
+        "draw_calls": 851,
+        "mesh_bytes": 229421448
+      }
+    },
+    "library-approach": {
+      "baseline": {
+        "loaded_scene_bytes": 2372086,
+        "triangles": 1210903,
+        "draw_calls": 332,
+        "mesh_bytes": 115661436
+      },
+      "candidate": {
+        "loaded_scene_bytes": 2371180,
+        "triangles": 1209643,
+        "draw_calls": 330,
+        "mesh_bytes": 115593396
+      }
+    }
+  }
+}

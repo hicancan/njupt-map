@@ -1,0 +1,39 @@
+{
+  "time": "2026-06-21T12:00:00+08:00",
+  "grade": "normal",
+  "resolution": [
+    960,
+    540
+  ],
+  "input": "native twinview Vulkan render only",
+  "views": [
+    {
+      "view": "gate-eye",
+      "camera_sha256": "f28433b83e7620fdabafc0f9ae2876716aac176a6ee0703221798a276b008a54",
+      "before_sha256": "75a79b25ab9c81429f2920f1a781bd8ce690f03b6f83d0ef4de4fa07dd3da710",
+      "after_sha256": "10c3e3bed7051983de567aed210db6a4a88a8f6d279f1b0a514880fe00b03b21",
+      "changed_pixels_luma_absolute_difference_ge4_fraction": 0.016954
+    },
+    {
+      "view": "avenue-eye",
+      "camera_sha256": "1f19fef1ce0e0c8bfe8a19662bea3cc456406dc9c28b400e66ab59e1de6d9055",
+      "before_sha256": "9a5bcd92c7dce5f49031b74e85b6c631affb95ff8688c5fe2195f947a695ee1a",
+      "after_sha256": "a6e7388b5212d5073284c8f5ead71864693d6a9a6847161adc6258dfc91b1b69",
+      "changed_pixels_luma_absolute_difference_ge4_fraction": 0.035226
+    },
+    {
+      "view": "library-approach",
+      "camera_sha256": "fcfe642f33e38b2c2e5de5f91aa62510789e9098fd912c109f55fa40f115df3a",
+      "before_sha256": "27bc299e1822d70c8e578ffb180b277910831eacb38d20a706d7ffdf04b721fe",
+      "after_sha256": "0c453cf9c7e9678c54165224aa3465a4522ace19b8e17957e4540f7d20f69540",
+      "changed_pixels_luma_absolute_difference_ge4_fraction": 0.001889
+    },
+    {
+      "view": "campus-ridge",
+      "camera_sha256": "ede8005e41282086b0011ac47985eac4ec972c66e616de842954e684ea9f8b2f",
+      "before_sha256": "f5cce0ef297bbef1812454f353dab73fbec991fae46e3394753eef7d40687f20",
+      "after_sha256": "eb1bfdd925e50ef9651dbcef28f0dde5255558741b2082c81ae98c9e91f985bd",
+      "changed_pixels_luma_absolute_difference_ge4_fraction": 0.002278
+    }
+  ]
+}
