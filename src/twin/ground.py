@@ -1,6 +1,9 @@
 """Load the site's authored grade; surface assembly lives in the compiler."""
 import json
 
+from shapely import union_all
+from shapely.geometry import shape
+
 from twinview_compile.ground import grade_ties, level_waters, prepare_terrain, tiles
 
 
@@ -14,6 +17,19 @@ def mapped_terrain(map_dir, layers, local, area, *, water_styles=None, datum_inf
     if region.is_file():
         from twinview_compile.regional_terrain import Field, extend
         from ..map.authored import origin_of
-        extend(model, Field.load(region, origin_m=origin_of(layers),
-                                 vertical_origin_m=model.origin_m, horizontal_crs='EPSG:32650'))
+        # The calibrated campus, registered building bases and existing
+        # hydraulic/apron ties are positive constraints. Unbuilt terrain outside
+        # them must not inherit a sparse control plane just because it lies in
+        # the layer bounding box.
+        footprint = union_all([local(shape(f['geometry'])) for key in ('campuses','buildings')
+                               for f in layers[key]] + [w.polygon.buffer(
+                                   (style['blend_m']+style.get('crest_apron_m',0.)) if style else
+                                   min(25.,max(4.,w.polygon.area**.5*.28))+.65,quad_segs=4)
+                                   for w,style in water])
+        region_model = extend(model, Field.load(region, origin_m=origin_of(layers),
+                                 vertical_origin_m=model.origin_m, horizontal_crs='EPSG:32650'), footprint=footprint)
+        from twinview_compile.regional_water import from_layers
+        region_model.water=from_layers(layers['waters'],local,model.water_m,
+                                       retaining_keys=(grade or {}).get('lake_relief',{}),
+                                       clip=region_model.core)
     return model, water

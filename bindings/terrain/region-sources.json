@@ -1,0 +1,31 @@
+{
+  "product": "Copernicus GLO-30 Public DSM",
+  "horizontal": "EPSG:4326",
+  "vertical": "EPSG:3855",
+  "sources": [
+    {
+      "file": "n31e118.tif",
+      "sha256": "1e2556f39f5c285b9b8dfe2dadb5431dea99698cc1f908992232089704957255",
+      "bytes": 48462449,
+      "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E118_00_DEM/Copernicus_DSM_COG_10_N31_00_E118_00_DEM.tif"
+    },
+    {
+      "file": "n31e119.tif",
+      "sha256": "7b0982cbf2bb80e48157ad8ea3b825a908d2a0e2ae6428d5f14f6d2387a9c5fb",
+      "bytes": 48619711,
+      "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E119_00_DEM/Copernicus_DSM_COG_10_N31_00_E119_00_DEM.tif"
+    },
+    {
+      "file": "n32e118.tif",
+      "sha256": "a630f65dd4c957f56ce2c6d1263156bb625dbf71949cd8f58f272ed43eae465b",
+      "bytes": 48784929,
+      "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E118_00_DEM/Copernicus_DSM_COG_10_N32_00_E118_00_DEM.tif"
+    },
+    {
+      "file": "n32e119.tif",
+      "sha256": "a1b2fa2ad9e76b74fc68b1d1427054202aa0c246cebb83404b09338afbbac294",
+      "bytes": 47818129,
+      "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E119_00_DEM/Copernicus_DSM_COG_10_N32_00_E119_00_DEM.tif"
+    }
+  ]
+}
