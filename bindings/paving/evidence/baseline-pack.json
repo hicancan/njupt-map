@@ -1,0 +1,35 @@
+{
+  "sha256": "07385b02cb22160682e8ea1bac097a5b22f68e2c3a2bf2b616e2ad1d456bac7f",
+  "wire_bytes": {
+    "manifest": 145591,
+    "eager": 377199,
+    "palette": 120100,
+    "pack": 4109054
+  },
+  "counts": {
+    "expected_material_missing": 121,
+    "sampled": 3940,
+    "top_material_match": 3810
+  },
+  "column_depth_counts": {
+    "1": 72,
+    "2": 2244,
+    "3": 1507,
+    "4": 112,
+    "5": 5
+  },
+  "top_grade_abs_m": {
+    "median": 0.15932641523576319,
+    "p95": 0.18071119884906003,
+    "max": 0.23999915644526482
+  },
+  "worst": {
+    "signed_m": 0.23999915644526482,
+    "xy_m": [
+      65.80410187497253,
+      -820.0227886698904
+    ],
+    "expected": "granite-grey",
+    "actual": "granite-grey"
+  }
+}
