@@ -1,0 +1,107 @@
+{
+  "grade": "normal",
+  "time": "2026-06-21T12:00:00+08:00",
+  "render": "twinview c86ca37, Vulkan llvmpipe LLVM 19.1.7, 2 LP_NUM_THREADS; headless cloud; one 30s blocking GPU orbit per candidate, not handset/desktop hardware or a confidence interval",
+  "versions": {
+    "baseline": {
+      "pack_sha256": "07385b02cb22160682e8ea1bac097a5b22f68e2c3a2bf2b616e2ad1d456bac7f",
+      "pack_bytes": 4109054,
+      "manifest_bytes": 145591,
+      "eager_wire_bytes": 377199,
+      "eager_raw_bytes": 1003092,
+      "palette_wire_bytes": 120100,
+      "chunks": 417,
+      "camera_metadata": {
+        "avenue-eye": {
+          "png_sha256": "9a5bcd92c7dce5f49031b74e85b6c631affb95ff8688c5fe2195f947a695ee1a",
+          "output_px": [
+            960,
+            540
+          ]
+        },
+        "campus-ridge": {
+          "png_sha256": "f5cce0ef297bbef1812454f353dab73fbec991fae46e3394753eef7d40687f20",
+          "output_px": [
+            960,
+            540
+          ]
+        },
+        "gate-eye": {
+          "png_sha256": "75a79b25ab9c81429f2920f1a781bd8ce690f03b6f83d0ef4de4fa07dd3da710",
+          "output_px": [
+            960,
+            540
+          ]
+        },
+        "library-approach": {
+          "png_sha256": "27bc299e1822d70c8e578ffb180b277910831eacb38d20a706d7ffdf04b721fe",
+          "output_px": [
+            960,
+            540
+          ]
+        }
+      },
+      "orbit": {
+        "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+        "duration_ms": 30278.261931,
+        "frames": 52,
+        "first_frame_ms": 427.77421999999996,
+        "average_frame_ms": 582.2742679038462,
+        "p95_frame_ms": 814.253476,
+        "scene_bytes": 3615931
+      },
+      "peak_rss_kib": 976672
+    },
+    "candidate": {
+      "pack_sha256": "08d27a863a7fc20c63e7c8780e7ed6a49cbf207b74d5859d026323b05f6515cd",
+      "pack_bytes": 4822970,
+      "manifest_bytes": 150633,
+      "eager_wire_bytes": 1019181,
+      "eager_raw_bytes": 2785368,
+      "palette_wire_bytes": 120100,
+      "chunks": 417,
+      "camera_metadata": {
+        "avenue-eye": {
+          "png_sha256": "fa27f93c8dccfdad36eca3e892dc3effd2fb11472cc97d902b38de94b50a7e18",
+          "output_px": [
+            960,
+            540
+          ]
+        },
+        "campus-ridge": {
+          "png_sha256": "0434ebb47cffccae1296ba2863f224c604681e27b65a5956f00041fbe8472230",
+          "output_px": [
+            960,
+            540
+          ]
+        },
+        "gate-eye": {
+          "png_sha256": "3ff2f8ae6cf42c793835b6540de8aba93836ebdfc216dd31ad00fe64c6681c4d",
+          "output_px": [
+            960,
+            540
+          ]
+        },
+        "library-approach": {
+          "png_sha256": "b84f5d63157c33ffb261a6a3ceea108970419324b126e9a42ba551a9087981ca",
+          "output_px": [
+            960,
+            540
+          ]
+        }
+      },
+      "orbit": {
+        "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+        "duration_ms": 30519.373839,
+        "frames": 45,
+        "first_frame_ms": 653.6914270000001,
+        "average_frame_ms": 678.2083075333334,
+        "p95_frame_ms": 1095.5723369999998,
+        "scene_bytes": 4564501
+      },
+      "peak_rss_kib": 1095064
+    }
+  },
+  "candidate_njupt_map": "4c86bab1d932b2791a04b2ff25a92e5cea840cb0",
+  "candidate_twinview": "9311bae24fd3a86d32f06d5b3d1edc033c9592a4"
+}

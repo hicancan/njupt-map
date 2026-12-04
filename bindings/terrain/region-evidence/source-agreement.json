@@ -1,0 +1,191 @@
+{
+  "scope": "source agreement, not an independent ground survey or end-user performance benchmark",
+  "visibility": {
+    "algorithm": "GDAL ViewshedGenerate GVM_Edge; azimuthal union, continuous radial fill and outward guard",
+    "gdal_version": "3.10.3",
+    "azimuth_sectors": 180,
+    "neighbor_sectors_each_side": 1,
+    "radial_guard_m": 256,
+    "tile_half_diagonal_m": 181.019,
+    "eye_m": 1.6,
+    "observer_spacing_m": 64,
+    "max_observer_horizontal_offset_m": 45.255,
+    "observer_sample_count": 334,
+    "observer_height_rule": "max 3x3 DSM samples across each observer cell plus walking eye height",
+    "vertical_fov_deg": 75.0,
+    "width_height_ratio_max": 2.3333333333333335,
+    "far_depth_m": 6000.0,
+    "frustum_corner_radius_m": 13137.711,
+    "curvature_coefficient": 0.0,
+    "observable_dsm_points": 32484,
+    "sample_m": 32,
+    "tile_count": 4352,
+    "coverage_area_km2": 285.21267,
+    "envelope_area_km2": 583.53254,
+    "minimum_sector_reach_m": 1824.281,
+    "maximum_sector_reach_m": 14191.919,
+    "targets": [
+      {
+        "osm": "relation/3694559",
+        "name": "丁山",
+        "version": 3,
+        "source_file": "osm_relation_3694559.json",
+        "snapshot_sha256": "b451d0d5ec30e76d06a8665056556ae0763836ee2b5e155ed94f6a9dcc84950d",
+        "area_m2": 291047.294,
+        "bounds_xy_m": [
+          -1420.583,
+          -428.993,
+          -438.429,
+          122.173
+        ]
+      },
+      {
+        "osm": "way/1390010005",
+        "name": "羊山公园",
+        "version": 1,
+        "source_file": "osm_map_20260930.json",
+        "snapshot_sha256": "fc9877fcace868c6a9665c600251b2535897ce1cdff8838f49f4847c6a711d95",
+        "area_m2": 1372357.478,
+        "bounds_xy_m": [
+          367.176,
+          -1139.693,
+          1744.341,
+          344.451
+        ]
+      },
+      {
+        "osm": "way/224938414",
+        "name": "鼎山",
+        "version": 9,
+        "source_file": "osm_map_20260930.json",
+        "snapshot_sha256": "fc9877fcace868c6a9665c600251b2535897ce1cdff8838f49f4847c6a711d95",
+        "area_m2": 175476.107,
+        "bounds_xy_m": [
+          -243.003,
+          -257.658,
+          217.716,
+          427.632
+        ]
+      }
+    ],
+    "limitation": "Sampled DSM visibility, not exhaustive continuous or atmospheric visibility; sub-grid sightlines, roofs/canopy and custom larger FOVs are not certified. Full OSM target faces are compulsory independent of occlusion.",
+    "osm_attribution": "© OpenStreetMap contributors; ODbL 1.0 https://www.openstreetmap.org/copyright"
+  },
+  "actual_projected_bounds_m": [
+    -13056,
+    -14592,
+    14080,
+    6912
+  ],
+  "protected_grade_m2": 1378304.0,
+  "local_z_zero_egm2008_m": 33.5,
+  "school_anchor_difference": {
+    "buildings": {
+      "n": 4640,
+      "rms_m": 0.0,
+      "p95_abs_m": 0.0,
+      "max_abs_m": 0.0,
+      "worst": {
+        "m": 0.0,
+        "id": "仙林/青教公寓",
+        "xy_m": [
+          -485.997,
+          383.272
+        ]
+      }
+    },
+    "campus_way": {
+      "n": 14077,
+      "rms_m": 0.0,
+      "p95_abs_m": 0.0,
+      "max_abs_m": 0.0,
+      "worst": {
+        "m": 0.0,
+        "id": "仙林/way/link/07",
+        "xy_m": [
+          365.686,
+          366.468
+        ]
+      }
+    },
+    "outside_way": {
+      "n": 16570,
+      "rms_m": 4.226204,
+      "p95_abs_m": 10.660152,
+      "max_abs_m": 37.574672,
+      "worst": {
+        "m": 37.574672,
+        "id": "仙林/way/0735",
+        "xy_m": [
+          1089.547,
+          -108.66
+        ]
+      }
+    }
+  },
+  "calibrated_seam_difference": {
+    "n": 1487,
+    "rms_m": 0.0,
+    "p95_abs_m": 0.0,
+    "max_abs_m": 0.0
+  },
+  "registered_water_levels": {
+    "n": 29,
+    "max_abs_delta_m": 0.0
+  },
+  "new_visible_domain_minus_outer_working_core_native_samples": {
+    "before": {
+      "n": 13587,
+      "rms_m": 53.449823,
+      "p95_abs_m": 121.802195,
+      "max_abs_m": 425.985138
+    },
+    "after": {
+      "n": 13587,
+      "rms_m": 7.767879,
+      "p95_abs_m": 17.096628,
+      "max_abs_m": 66.360458
+    },
+    "grid": {
+      "n": 13587,
+      "rms_m": 1.012381,
+      "p95_abs_m": 2.141817,
+      "max_abs_m": 8.118751
+    }
+  },
+  "native_samples_by_spatial_lod_m": {
+    "32": {
+      "n": 410,
+      "rms_m": 0.919976,
+      "p95_abs_m": 1.901604,
+      "max_abs_m": 4.205565
+    },
+    "64": {
+      "n": 997,
+      "rms_m": 2.131056,
+      "p95_abs_m": 4.372513,
+      "max_abs_m": 12.706085
+    },
+    "128": {
+      "n": 1773,
+      "rms_m": 3.155364,
+      "p95_abs_m": 6.60946,
+      "max_abs_m": 21.377709
+    },
+    "256": {
+      "n": 10407,
+      "rms_m": 8.752885,
+      "p95_abs_m": 19.635751,
+      "max_abs_m": 66.360458
+    }
+  },
+  "worst_native_sample": {
+    "absolute_error_m": 66.360458,
+    "xy_m": [
+      9050.545,
+      -4480.693
+    ],
+    "native_egm2008_m": 281.4408,
+    "triangle_egm2008_m": 215.0803
+  }
+}
