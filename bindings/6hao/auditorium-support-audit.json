@@ -1,0 +1,50 @@
+{
+  "schema": "public-venue-support-audit/1",
+  "venue": "仙林/中兴报告厅",
+  "level": 1,
+  "registered_entry": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/02",
+  "number_of_registry_entries": 8,
+  "footprint_seat_m": -18.518135,
+  "footprint_high_m": -17.014092,
+  "ground_at_registered_entry_m": -18.087303,
+  "ground_minus_indoor_m": 0.430833,
+  "model_grade_join_limit_m": 0.3,
+  "same_datum_at_grade": false,
+  "registered_point_to_shell_rim_m": 0.004367,
+  "measured_on_site": false,
+  "private_receipt": {
+    "filename": "6hao-public-hall-jambs-20261204.json",
+    "sha256": "25da00f464f171218f70710adac846fb3ebfb26e5aa7a9c833bb09cc23321e21"
+  },
+  "schematic_views": {
+    "IMG_20261204_110213.jpg": {
+      "nearest_registered_to_outer_threshold": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/02",
+      "outer_to_registered_m": 1.743,
+      "shell_margin_at_mark_m": {
+        "outer_vestibule_jamb_midpoint": -0.322,
+        "inboard_hall_jamb_midpoint": 5.614,
+        "end_hall_jamb_midpoint": -1.448,
+        "outer_parallel_lines_midpoint": -4.352
+      },
+      "outer_to_inboard_m": 8.375
+    },
+    "IMG_20261204_110335.jpg": {
+      "nearest_registered_to_outer_threshold": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/02",
+      "outer_to_registered_m": 1.423,
+      "shell_margin_at_mark_m": {
+        "outer_vestibule_jamb_midpoint": -0.167,
+        "inboard_hall_jamb_midpoint": 5.619,
+        "end_hall_jamb_midpoint": -1.235,
+        "outer_parallel_lines_midpoint": -4.119
+      },
+      "outer_to_inboard_m": 8.193
+    }
+  },
+  "separation_between_fitted_views_m": {
+    "outer_vestibule_jamb_midpoint": 0.336,
+    "inboard_hall_jamb_midpoint": 0.191,
+    "end_hall_jamb_midpoint": 0.268,
+    "outer_parallel_lines_midpoint": 0.321
+  },
+  "published_route": false
+}

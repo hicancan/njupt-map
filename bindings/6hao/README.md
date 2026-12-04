@@ -34,3 +34,29 @@ criterion for accepting a schematic floor layout. A second, explicitly named
 six-control fit and the older affine/projective comparisons remain reproducible
 for sensitivity analysis. No portal, room target or access right is created by
 fitting the shell.
+
+### Ground-floor public auditorium: model discontinuity, not a new link
+
+The two views show swing marks on the assembly hall's foyer and a band of
+parallel exterior lines. Fitting the *centres between jambs* in both views
+places the exterior foyer symbol 1.74 and 1.42 m from the same registered
+point. One inner hall threshold lies more than 5.6 m inside the mapped shell
+in both fits (the two projections differ by 0.19 m); another lands outside
+the mapped shell in both. The latter is not corrected by clamping to a wall.
+
+Both sides of the support calculation use the **same** authored terrain.
+The building floor uses the lowest terrain within its footprint, −18.518135 m;
+the terrain at the exterior registry point is −18.087303 m. The resulting
+0.430833 m difference exceeds both the 0.30 m graph join and one body step.
+The marks indicate an exterior change of level, not its surveyed rise, sign,
+landing elevation or a ramp at the registered point. Moving the registry,
+raising the physical limit, or interpreting the modeled difference as a field
+measurement would all create unwarranted reachability. No route has been
+published here. A direct height measurement or corroborating terrain/landing
+geometry can resolve the mismatch.
+
+Run `PYTHONPATH=. python bindings/6hao/auditorium_support.py` for the grade
+calculation. An owner with the optional receipt named and hashed in
+`auditorium-support-audit.json` can pass its path as the single argument to
+recompute the two-view comparison. Photo references remain filename/digest
+only; the click receipt and original images are not distributed.
