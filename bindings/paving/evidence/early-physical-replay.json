@@ -1,0 +1,680 @@
+{
+  "scope": "Early local integration measurement; not a final remote source pin, hardware timing, screenshot approval, or publication.",
+  "contract": "heightfield-walk/1, eager flag 0x0004",
+  "source_pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+  "runtime_reported_by_producer": "c281b627",
+  "actual_native_binary_sha256": "61e4c39f3085ae7a7a2bafba2adee4c3eb2bd72731e84266fdfcbe045592c2ea",
+  "station_file_sha256": "b324d6fc30f83f381faf16cd75b7da9a46c206495d9bda5c139df6f9866ab4d1",
+  "cross_sections": {
+    "visual": {
+      "drive-plaza": {
+        "fully_mapped_dry_sections": 192,
+        "excluded_partial_source_sections": 1,
+        "missing_strip_over_10um": 1,
+        "void_width_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.004550778363365996
+        },
+        "upper_surface_jump_over_0_1mm": 0,
+        "jump_m": {
+          "p50": 1.7763568394002505e-15,
+          "p95": 3.552713678800501e-15,
+          "max": 7.105427357601002e-15
+        }
+      },
+      "walk-plaza": {
+        "fully_mapped_dry_sections": 693,
+        "excluded_partial_source_sections": 0,
+        "missing_strip_over_10um": 0,
+        "void_width_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "upper_surface_jump_over_0_1mm": 7,
+        "jump_m": {
+          "p50": 1.7763568394002505e-15,
+          "p95": 3.552713678800501e-15,
+          "max": 0.13265132904052734
+        }
+      },
+      "field-inlay": {
+        "fully_mapped_dry_sections": 3329,
+        "excluded_partial_source_sections": 4,
+        "missing_strip_over_10um": 1,
+        "void_width_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.001593257429624531
+        },
+        "upper_surface_jump_over_0_1mm": 6,
+        "jump_m": {
+          "p50": 0.0,
+          "p95": 3.552713678800501e-15,
+          "max": 1.4900093078613281
+        }
+      },
+      "additional_west_stair_disk": {
+        "surface": "visual",
+        "pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+        "anchor": [
+          53.84066481943268,
+          -207.69248555714265
+        ],
+        "radius_m": 0.03,
+        "quadrant_segments": 128,
+        "represented_centre": true,
+        "centre_refs": [
+          {
+            "material": "granite-grey",
+            "eager_instance": 104,
+            "mesh_ref": 439,
+            "section_mesh_index": 104,
+            "triangle": 13,
+            "tile_256m": [
+              0,
+              -1
+            ]
+          }
+        ],
+        "gap_area_m2": 2.0279173510463718e-05,
+        "disc_area_m2": 0.0028273624210299474,
+        "missing_pct": 0.7172470483312307
+      }
+    },
+    "physical": {
+      "drive-plaza": {
+        "fully_mapped_dry_sections": 192,
+        "excluded_partial_source_sections": 1,
+        "missing_strip_over_10um": 1,
+        "void_width_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.002554004539017051
+        },
+        "upper_surface_jump_over_0_1mm": 0,
+        "jump_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 3.552713678800501e-15
+        }
+      },
+      "walk-plaza": {
+        "fully_mapped_dry_sections": 693,
+        "excluded_partial_source_sections": 0,
+        "missing_strip_over_10um": 0,
+        "void_width_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "upper_surface_jump_over_0_1mm": 7,
+        "jump_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.13281250000000178
+        }
+      },
+      "field-inlay": {
+        "fully_mapped_dry_sections": 3329,
+        "excluded_partial_source_sections": 4,
+        "missing_strip_over_10um": 0,
+        "void_width_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "upper_surface_jump_over_0_1mm": 6,
+        "jump_m": {
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 1.4921875
+        }
+      },
+      "additional_west_stair_disk": {
+        "surface": "physical",
+        "pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+        "anchor": [
+          53.84066481943268,
+          -207.69248555714265
+        ],
+        "radius_m": 0.03,
+        "quadrant_segments": 128,
+        "represented_centre": true,
+        "centre_refs": [
+          {
+            "material": "physical-support",
+            "eager_instance": 2901,
+            "mesh_ref": 3236,
+            "section_mesh_index": 2901,
+            "triangle": 261,
+            "tile_256m": [
+              0,
+              -1
+            ]
+          }
+        ],
+        "gap_area_m2": 0.0,
+        "disc_area_m2": 0.0028273624210299474,
+        "missing_pct": 0.0
+      }
+    }
+  },
+  "stairs_and_skirt": [
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        55.97705288902552,
+        -180.3584517330791
+      ],
+      "tangent_cross_norm": [
+        0.9999047897285557,
+        0.013798966551621834
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -180.35770379774644
+      ],
+      "heights": [
+        -13.1640625,
+        -13.03125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        56.004066362945686,
+        -182.31591005859752
+      ],
+      "tangent_cross_norm": [
+        0.9999047897285581,
+        0.013798966551444232
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -182.3155349167817
+      ],
+      "heights": [
+        -13.1640625,
+        -13.03125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        56.03107983686585,
+        -184.27336838411597
+      ],
+      "tangent_cross_norm": [
+        0.9999047897285555,
+        0.013798966551631636
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -184.273366035817
+      ],
+      "heights": [
+        -13.1640625,
+        -13.03125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        56.05809331078602,
+        -186.2308267096344
+      ],
+      "tangent_cross_norm": [
+        0.9999047897285555,
+        0.013798966551631636
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -186.23119715485228
+      ],
+      "heights": [
+        -13.1640625,
+        -13.03125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        56.085106784706184,
+        -188.18828503515286
+      ],
+      "tangent_cross_norm": [
+        0.9999047897285557,
+        0.013798966551621834
+      ],
+      "jump_m": 0.13281250000000178,
+      "at_xy_m": [
+        56.03125,
+        -188.18902827388754
+      ],
+      "heights": [
+        -13.1640625,
+        -13.031249999999998
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        56.11058752935302,
+        -189.9246669902932
+      ],
+      "tangent_cross_norm": [
+        0.999875138868136,
+        0.015802109777678004
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -189.92592084719954
+      ],
+      "heights": [
+        -13.1640625,
+        -13.03125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "walk-plaza",
+      "author_station_xy_m": [
+        59.91021948877867,
+        -184.18425431736267
+      ],
+      "tangent_cross_norm": [
+        -0.9999047897285581,
+        -0.013798966551454036
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        59.9296875,
+        -184.18398565334743
+      ],
+      "heights": [
+        -11.5859375,
+        -11.71875
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "field-inlay",
+      "author_station_xy_m": [
+        53.60275496873243,
+        -207.65408410460435
+      ],
+      "tangent_cross_norm": [
+        0.16411318206197048,
+        0.9864415154855835
+      ],
+      "jump_m": 1.115349093066925,
+      "at_xy_m": [
+        53.601094874145424,
+        -207.6640625
+      ],
+      "heights": [
+        -15.154411593066925,
+        -14.0390625
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "field-inlay",
+      "author_station_xy_m": [
+        55.04100907033688,
+        -179.24333097905816
+      ],
+      "tangent_cross_norm": [
+        -0.1898579269159519,
+        -0.9818115743803273
+      ],
+      "jump_m": 1.4921875,
+      "at_xy_m": [
+        55.0336764752702,
+        -179.28125000000003
+      ],
+      "heights": [
+        -14.9453125,
+        -13.453125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "field-inlay",
+      "author_station_xy_m": [
+        55.24979916061192,
+        -193.5109732163563
+      ],
+      "tangent_cross_norm": [
+        -0.17700797660111336,
+        -0.9842094168517084
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        55.25,
+        -193.50985649822405
+      ],
+      "heights": [
+        -13.3203125,
+        -13.453125
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "field-inlay",
+      "author_station_xy_m": [
+        55.95685218427114,
+        -179.55793317264755
+      ],
+      "tangent_cross_norm": [
+        -0.9818115743804076,
+        0.18985792691553757
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -179.57231985888134
+      ],
+      "heights": [
+        -13.03125,
+        -13.1640625
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "field-inlay",
+      "author_station_xy_m": [
+        56.02261480984116,
+        -184.30947248306677
+      ],
+      "tangent_cross_norm": [
+        -0.9826209582553218,
+        0.18562341554177136
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -184.3111037259969
+      ],
+      "heights": [
+        -13.03125,
+        -13.1640625
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    },
+    {
+      "group": "field-inlay",
+      "author_station_xy_m": [
+        56.08837838610087,
+        -189.06101111835017
+      ],
+      "tangent_cross_norm": [
+        -0.9834153391123733,
+        0.1813677777293851
+      ],
+      "jump_m": 0.1328125,
+      "at_xy_m": [
+        56.03125,
+        -189.05047513419342
+      ],
+      "heights": [
+        -13.03125,
+        -13.1640625
+      ],
+      "materials": [
+        "physical-support",
+        "physical-support"
+      ]
+    }
+  ],
+  "additional_negative_wet_disk": {
+    "surface": "physical",
+    "pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+    "anchor": [
+      57.627923728232986,
+      -811.9429801458051
+    ],
+    "radius_m": 0.24,
+    "quadrant_segments": 128,
+    "represented_centre": false,
+    "centre_refs": [],
+    "gap_area_m2": 0.1809511949459092,
+    "disc_area_m2": 0.18095119494590906,
+    "missing_pct": 100.00000000000007
+  },
+  "actual_geometry_before_and_after": {
+    "v7": {
+      "pack_sha256": "d5b0fb122852506f4cf565f18a4d1cd586bcf415867c320276311b2a0b9cb302",
+      "ordinary_and_coarse_instances": 774,
+      "sorted_display_instance_geometry_sha256": "7923b93af6d58f6d8af54d200a3ed9cc25e28921b78ca7300f753a484f34a735"
+    },
+    "first": {
+      "pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+      "ordinary_and_coarse_instances": 774,
+      "sorted_display_instance_geometry_sha256": "7923b93af6d58f6d8af54d200a3ed9cc25e28921b78ca7300f753a484f34a735"
+    }
+  },
+  "native_comparisons": {
+    "strip": {
+      "changed_drawing": {
+        "mode": "strip",
+        "support_instances": 4352,
+        "geometry_id": "30fa30dd758d41cd1352b240298ecd46c9d4bbe0442f70f732381cd4758b6792",
+        "draw_records_changed": 17774,
+        "sections_changed": 401,
+        "source_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+        "pack_sha256": "f2dbddc5eb3c20d03ed44614ce8389126eeeca09fb881b4cae5e0b7652d83964"
+      },
+      "physical_identity_checks": {
+        "same_coordinate_contract": true,
+        "same_physical_contract": true,
+        "same_physical_vertices_winding_and_triangles": true,
+        "same_support_group_membership": true,
+        "visible_ground_really_changed": true
+      },
+      "all_locked_gap_and_jump_stats_equal": true,
+      "semantic_support_triangles_sha256": "d2eff41b2f69b1c156ebbacb02c8baa9f833ebf623c6a0a52738509a6bef788d",
+      "semantic_support_groups_sha256": "29e65684fe77ded73fe850c5cf68f54e028652708c83bf82a02960926db5081b",
+      "replay": {
+        "prefix": {
+          "phase": "arrived",
+          "frames": 2633,
+          "max_frame_dz_m": 0.004333623257174679,
+          "terminal_xy_error_m": 0.02526827395279182,
+          "trace_bytes": 211981,
+          "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+          "byte_identical": true,
+          "compared_trace_bytes": 211981,
+          "all_native_frame_bytes_identical": true
+        },
+        "full": {
+          "phase": "arrived",
+          "frames": 24723,
+          "max_frame_dz_m": 0.004333623257174679,
+          "terminal_xy_error_m": 0.2535576917576845,
+          "trace_bytes": 1912911,
+          "trace_sha256": "7e59b279f0c2ab7e8b29e7dcf78a22174561f6af28e5d968d8eaff332f035be7",
+          "byte_identical": true,
+          "compared_trace_bytes": 1912911,
+          "all_native_frame_bytes_identical": true
+        }
+      }
+    },
+    "repaint": {
+      "changed_drawing": {
+        "mode": "repaint",
+        "support_instances": 4352,
+        "geometry_id": "30fa30dd758d41cd1352b240298ecd46c9d4bbe0442f70f732381cd4758b6792",
+        "draw_records_changed": 3603,
+        "sections_changed": 402,
+        "source_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+        "pack_sha256": "cbb8cdf90e85252558dcf31e4a4e9daa18c74fea4ee95460d7553c0c50069e83"
+      },
+      "physical_identity_checks": {
+        "same_coordinate_contract": true,
+        "same_physical_contract": true,
+        "same_physical_vertices_winding_and_triangles": true,
+        "same_support_group_membership": true,
+        "visible_ground_really_changed": true
+      },
+      "all_locked_gap_and_jump_stats_equal": true,
+      "semantic_support_triangles_sha256": "d2eff41b2f69b1c156ebbacb02c8baa9f833ebf623c6a0a52738509a6bef788d",
+      "semantic_support_groups_sha256": "29e65684fe77ded73fe850c5cf68f54e028652708c83bf82a02960926db5081b",
+      "replay": {
+        "prefix": {
+          "phase": "arrived",
+          "frames": 2633,
+          "max_frame_dz_m": 0.004333623257174679,
+          "terminal_xy_error_m": 0.02526827395279182,
+          "trace_bytes": 211981,
+          "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+          "byte_identical": true,
+          "compared_trace_bytes": 211981,
+          "all_native_frame_bytes_identical": true
+        },
+        "full": {
+          "phase": "arrived",
+          "frames": 24723,
+          "max_frame_dz_m": 0.004333623257174679,
+          "terminal_xy_error_m": 0.2535576917576845,
+          "trace_bytes": 1912911,
+          "trace_sha256": "7e59b279f0c2ab7e8b29e7dcf78a22174561f6af28e5d968d8eaff332f035be7",
+          "byte_identical": true,
+          "compared_trace_bytes": 1912911,
+          "all_native_frame_bytes_identical": true
+        }
+      }
+    },
+    "joints": {
+      "changed_drawing": {
+        "mode": "joints",
+        "support_instances": 4352,
+        "geometry_id": "30fa30dd758d41cd1352b240298ecd46c9d4bbe0442f70f732381cd4758b6792",
+        "draw_records_changed": 4,
+        "sections_changed": 1,
+        "source_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+        "pack_sha256": "6882f5977843edaed71c16a30d24ad5d7aec17845ae32b24c84a776e3b66b306"
+      },
+      "physical_identity_checks": {
+        "same_coordinate_contract": true,
+        "same_physical_contract": true,
+        "same_physical_vertices_winding_and_triangles": true,
+        "same_support_group_membership": true,
+        "visible_ground_really_changed": true
+      },
+      "all_locked_gap_and_jump_stats_equal": true,
+      "semantic_support_triangles_sha256": "d2eff41b2f69b1c156ebbacb02c8baa9f833ebf623c6a0a52738509a6bef788d",
+      "semantic_support_groups_sha256": "29e65684fe77ded73fe850c5cf68f54e028652708c83bf82a02960926db5081b",
+      "replay": {
+        "prefix": {
+          "phase": "arrived",
+          "frames": 2633,
+          "max_frame_dz_m": 0.004333623257174679,
+          "terminal_xy_error_m": 0.02526827395279182,
+          "trace_bytes": 211981,
+          "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+          "byte_identical": true,
+          "compared_trace_bytes": 211981,
+          "all_native_frame_bytes_identical": true
+        },
+        "full": {
+          "phase": "arrived",
+          "frames": 24723,
+          "max_frame_dz_m": 0.004333623257174679,
+          "terminal_xy_error_m": 0.2535576917576845,
+          "trace_bytes": 1912911,
+          "trace_sha256": "7e59b279f0c2ab7e8b29e7dcf78a22174561f6af28e5d968d8eaff332f035be7",
+          "byte_identical": true,
+          "compared_trace_bytes": 1912911,
+          "all_native_frame_bytes_identical": true
+        }
+      }
+    }
+  },
+  "budgets": {
+    "prior_v7": {
+      "sha256": "d5b0fb122852506f4cf565f18a4d1cd586bcf415867c320276311b2a0b9cb302",
+      "manifest_wire_bytes": 150450,
+      "pack_wire_bytes": 5156401,
+      "eager_wire_bytes": 1366717,
+      "eager_raw_bytes": 3625252,
+      "palette_wire_bytes": 120100,
+      "chunk_wire_bytes": 3669584,
+      "physical_contract": null,
+      "physical_instances": 0,
+      "physical_meshes": 0,
+      "mesh_also_referenced_by_display": 0,
+      "physical_triangle_instances": 0,
+      "exclusive_raw_geometry_bytes": 0,
+      "exclusive_raw_table_and_instance_bytes": 0,
+      "note": "Exclusive physical bytes are uncompressed data; DEFLATE across the entire eager means there is no separately observable compressed physical section. GPU draws, heap/RSS and client timings require an actual renderer."
+    },
+    "first": {
+      "sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+      "manifest_wire_bytes": 214401,
+      "pack_wire_bytes": 5854610,
+      "eager_wire_bytes": 2064926,
+      "eager_raw_bytes": 6646900,
+      "palette_wire_bytes": 120100,
+      "chunk_wire_bytes": 3669584,
+      "physical_contract": "heightfield-walk/1",
+      "physical_instances": 4352,
+      "physical_meshes": 4352,
+      "mesh_also_referenced_by_display": 0,
+      "physical_triangle_instances": 107336,
+      "exclusive_raw_geometry_bytes": 2777936,
+      "exclusive_raw_table_and_instance_bytes": 243712,
+      "note": "Exclusive physical bytes are uncompressed data; DEFLATE across the entire eager means there is no separately observable compressed physical section. GPU draws, heap/RSS and client timings require an actual renderer."
+    },
+    "unchanged_palette_and_detail_segments": 416,
+    "additional_manifest_note": "All 416 detail blocks and palette are byte-identical. Recent chunk metadata (bounds_m, content, optional errors) also adds to the manifest; do not attribute all manifest growth to the physics stamp."
+  }
+}
