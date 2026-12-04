@@ -137,4 +137,5 @@ def choose(root,files,origin,campus,core,tile,step,interpreter):
         'envelope_area_km2':round(domain.envelope.area/1e6,5),'minimum_sector_reach_m':round(float(reaches.min()),3),
         'maximum_sector_reach_m':round(float(reaches.max()),3),'targets': [m for _,m in targets],
         'limitation':'Sampled DSM visibility, not exhaustive continuous or atmospheric visibility; sub-grid sightlines, roofs/canopy and custom larger FOVs are not certified. Full OSM target faces are compulsory independent of occlusion.',
-        'osm_attribution':'© OpenStreetMap contributors; ODbL 1.0 https://www.openstreetmap.org/copyright'}
+        'osm_attribution':'© OpenStreetMap contributors; ODbL 1.0 https://www.openstreetmap.org/copyright',
+        'osm_copyright':'https://www.openstreetmap.org/copyright','osm_license':'https://opendatacommons.org/licenses/odbl/1-0/'}

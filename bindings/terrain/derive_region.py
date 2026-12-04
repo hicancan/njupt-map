@@ -59,7 +59,8 @@ def build(root, cache, gdal_python):
         'horizontal_crs':'EPSG:32650','vertical_crs':source['vertical_crs'],
         'projected_origin_m':origin,'vertical_origin_m':source['local_absolute_origin_m'],
         'source':{'tiles':records,'product':source['product'],'url':source['source_url'],'sha256':source['sha256'],
-                  'doi': source['doi'],'license':source['license'],'attribution':datum['attribution'],
+                  'doi':source['doi'],'collection':source['collection'],'license':source['license'],
+                  'attribution':datum['attribution'],
                   'notice':datum['notice']},
     }
     return spec,data

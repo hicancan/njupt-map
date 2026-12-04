@@ -10,6 +10,7 @@ import re
 import shutil
 import tarfile
 
+from .release_notices import release_notices
 from twinview_compile.pack import FORMAT, PACK_NAME, read_packed_section, validate_pack
 
 SPACE = Path('space', '仙林')
@@ -58,6 +59,7 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
         'coordinates': '7-decimal WGS84',
         'formats': {'twin': FORMAT, 'wayfind': graph_format},
         'twin': {'base': TWIN_BASE.as_posix()},
+        'source_notices': release_notices(root, layout),
         'layers': {},
         'artifacts': {},
     }
