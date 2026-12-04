@@ -295,6 +295,62 @@
           }
         }
       }
+    },
+    "v7": {
+      "pack_sha256": "4997a2384b839d767b97ba1f1f337f0d172498a2ada8e5fe03ee138b8341adb5",
+      "groups": {
+        "drive-plaza": {
+          "mapped_contact_length_m": 333.531256510299,
+          "fully_mapped_dry_sections": 192,
+          "excluded_partial_source_sections": 1,
+          "missing_strip_over_10um": 1,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.004550778363365996
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 7.105427357601002e-15
+          }
+        },
+        "walk-plaza": {
+          "mapped_contact_length_m": 1248.6181988197195,
+          "fully_mapped_dry_sections": 693,
+          "excluded_partial_source_sections": 0,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 1.7763568394002505e-15,
+            "p95": 3.552713678800501e-15,
+            "max": 1.7763568394002505e-14
+          }
+        },
+        "field-inlay": {
+          "mapped_contact_length_m": 5061.781961584552,
+          "fully_mapped_dry_sections": 3329,
+          "excluded_partial_source_sections": 4,
+          "missing_strip_over_10um": 0,
+          "void_width_m": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "upper_surface_jump_over_0_1mm": 0,
+          "jump_m": {
+            "p50": 0.0,
+            "p95": 3.552713678800501e-15,
+            "max": 3.197442310920451e-14
+          }
+        }
+      }
     }
   },
   "v3_open_edges": "v3-gap-edges.json",
@@ -391,5 +447,76 @@
     },
     "mapped_water": "仙林/waters/003",
     "mapped_dry_edge_distance_m": 0.0026
+  },
+  "v7_gate_basin": {
+    "pack_sha256": "4997a2384b839d767b97ba1f1f337f0d172498a2ada8e5fe03ee138b8341adb5",
+    "centre_xy_m": [
+      65.44692605789453,
+      -802.029289769724
+    ],
+    "direction": [
+      0.9997458040544958,
+      0.022546114419779606
+    ],
+    "signed_complete_intervals_m": [
+      [
+        -0.12,
+        -0.0023786690362697233,
+        [
+          "water"
+        ]
+      ],
+      [
+        -0.0023786690362697233,
+        0.0022753891816693905,
+        []
+      ],
+      [
+        0.0022753891816693905,
+        0.07810440457626536,
+        [
+          "paving-grey"
+        ]
+      ],
+      [
+        0.07810440457626536,
+        0.11999999999998656,
+        [
+          "asphalt"
+        ]
+      ]
+    ],
+    "v5_control_signed_intervals_m": [
+      [
+        -0.12,
+        0.0022753891816693905,
+        [
+          "water"
+        ]
+      ],
+      [
+        0.0022753891816693905,
+        0.0027459746926719875,
+        [
+          "paving-grey",
+          "water"
+        ]
+      ],
+      [
+        0.0027459746926719875,
+        0.07810440457626536,
+        [
+          "paving-grey"
+        ]
+      ],
+      [
+        0.07810440457626536,
+        0.11999999999998656,
+        [
+          "asphalt"
+        ]
+      ]
+    ],
+    "note": "Water and pavement are both absent in the second signed interval. This is not the v5 wet-endcase nor a dry-road seam."
   }
 }

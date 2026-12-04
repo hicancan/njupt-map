@@ -13,11 +13,12 @@ import sys
 import numpy as np
 from shapely import STRtree, union_all
 from shapely.geometry import Polygon, shape
+from surface_roles import surface_role
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.map.authored import _local, load_layers, origin_of
-from src.twin.pack import COARSE, load_pack, read_packed_section
+from src.twin.pack import load_pack, read_packed_section
 
 
 def audit(pack):
@@ -42,7 +43,7 @@ def audit(pack):
     z_errors = {k: [] for k in keys}
     dry = []
     for x, y, z, _, _, _, _, mesh, _, _, flags, _ in instances:
-        if flags & COARSE:
+        if surface_role(flags,m) != "visual":  # separate non-rendered ground support
             continue
         off, nv, fi, ni, scale, material, _ = meshes[mesh - m['palette']['count']]
         xyz = verts["p"][off:off + nv] * scale + [x, y, z]

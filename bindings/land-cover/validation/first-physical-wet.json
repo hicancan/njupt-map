@@ -1,0 +1,410 @@
+{
+  "scope": "decoded eager flag 4 support only, plus actual native outdoor walk controller, all detail loaded",
+  "pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+  "driver_sha256": "61e4c39f3085ae7a7a2bafba2adee4c3eb2bd72731e84266fdfcbe045592c2ea",
+  "driver_source_commit": "c281b627180f0a4108c0e19e7b04cd10adfcb2c8",
+  "paired_artifacts_sha256": {
+    "entities.json": "8035aebf808c16b9517b835dd6edfdcc15e5e3c6c3ebd81f2f5277e070de1e4d",
+    "model.json": "25f1e55deffd3942b7248ed7e3c1623d0bcc6ff7cdb298774a266eee39da097f",
+    "network.json": "ae6fdee57493785adc582f5c771f40274f346d9eeb87746d2e1ab38cfb32eeb2"
+  },
+  "visual_only_negative_pack_sha256": "d5b0fb122852506f4cf565f18a4d1cd586bcf415867c320276311b2a0b9cb302",
+  "old_pack_refused_for_missing_physical_support": true,
+  "flagged_positive_area_triangles": 107336,
+  "max_m_per_encoded_unit": 0.0078125,
+  "safe_inset_m": 0.05,
+  "flagged_face_area_inside_confirmed_wet_m2": 354.0660585,
+  "flagged_face_area_inside_unknown_wet_m2": 0.0,
+  "positive_control_definition": "two neighbouring real dry sites; NO dry brush, artificial road, or lowered grade supplied",
+  "above_water_deck": {
+    "registered_way": "仙林/way/1405",
+    "registered_water": "仙林/waters/001",
+    "known_wet_support_raw_m2": 354.0660585,
+    "raw_outside_deck_xy_m2": 0.1307367,
+    "one_vertex_xy_quantization_m": 0.00552427,
+    "unregistered_or_outside_quantized_deck_m2": 0.0,
+    "stacked_support_xy_m2": 0.0,
+    "support_pieces": 83,
+    "deck_slab_thickness_m": 0.32,
+    "lowest_top_clearance_m": 0.530581,
+    "highest_top_clearance_m": 1.21875,
+    "pass": true
+  },
+  "registered_deck_walk": {
+    "phase": "arrived",
+    "registered_wet_span_m": 55.4178,
+    "waypoints": 29,
+    "travelled_xy_m": 63.374952,
+    "endpoint_xy_error_m": 0.038417,
+    "pass": true
+  },
+  "cases": {
+    "006-029-unknown-wet": {
+      "role": "unknown-wet",
+      "start_xy_m": [
+        1303.9232542431762,
+        -443.07019375641426
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "006-029-nearby-dry": {
+      "role": "nearby-dry",
+      "start_xy_m": [
+        1271.9232542431762,
+        -427.07019375641426
+      ],
+      "flagged_faces_at_start": 1,
+      "phase": "arrived",
+      "expected": "arrived",
+      "pass": true,
+      "travelled_xy_m": 0.323854
+    },
+    "008-029-unknown-wet": {
+      "role": "unknown-wet",
+      "start_xy_m": [
+        1666.808703431478,
+        13.348628693414742
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "008-029-nearby-dry": {
+      "role": "nearby-dry",
+      "start_xy_m": [
+        1662.808703431478,
+        5.348628693414742
+      ],
+      "flagged_faces_at_start": 1,
+      "phase": "arrived",
+      "expected": "arrived",
+      "pass": true,
+      "travelled_xy_m": 0.323854
+    },
+    "仙林/waters/001": {
+      "role": "known-wet",
+      "start_xy_m": [
+        174.38150024593702,
+        -685.4291152674338
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/002": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -101.0535018993836,
+        -739.6234086179842
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/003": {
+      "role": "known-wet",
+      "start_xy_m": [
+        57.60550530271394,
+        -809.7894925650635
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/004": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -121.13264762096426,
+        110.42557094625093
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/005": {
+      "role": "known-wet",
+      "start_xy_m": [
+        896.3639912888812,
+        778.0764976393768
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/006": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1529.5915190948442,
+        -423.29346879975947
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/007": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1446.8825538090691,
+        104.94896225907455
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/008": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1437.3418850813755,
+        968.4088269056276
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/009": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1697.1601308187835,
+        -1144.5058449573855
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/010": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1627.1813166628563,
+        -799.6104390820217
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/011": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1136.6178882717409,
+        -1181.4275872606581
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/012": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -561.4915337791514,
+        -1356.820361733736
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/013": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -1409.1526852655013,
+        -1395.8274585830688
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/014": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -614.9437377265426,
+        -434.3053007478902
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/015": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -83.12638937027342,
+        -1341.0462384890163
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/016": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -1255.5260341069677,
+        -1340.256141331741
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/017": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -938.7249995435417,
+        -1213.9971508075798
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/018": {
+      "role": "known-wet",
+      "start_xy_m": [
+        979.7335650623457,
+        1535.9978353593474
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/019": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -1009.7058938074294,
+        1620.9089626493771
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/020": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -1048.1727299064835,
+        1575.6665886684884
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/021": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -1281.1986752781377,
+        1410.7100248317633
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/022": {
+      "role": "known-wet",
+      "start_xy_m": [
+        -1260.3692999778034,
+        1518.644054997011
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/023": {
+      "role": "known-wet",
+      "start_xy_m": [
+        453.94412713479136,
+        -1190.9222973289288
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/024": {
+      "role": "known-wet",
+      "start_xy_m": [
+        307.4462433335814,
+        -1334.6550385508738
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/025": {
+      "role": "known-wet",
+      "start_xy_m": [
+        302.7753667041254,
+        -1349.484799588198
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/026": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1563.3735835186149,
+        -1368.8596971389238
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/027": {
+      "role": "known-wet",
+      "start_xy_m": [
+        48.29629347981081,
+        -1531.2240449640021
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/028": {
+      "role": "known-wet",
+      "start_xy_m": [
+        336.09739545466715,
+        -1578.4271283392193
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    },
+    "仙林/waters/029": {
+      "role": "known-wet",
+      "start_xy_m": [
+        1477.215528596147,
+        -172.54222472236194
+      ],
+      "flagged_faces_at_start": 0,
+      "phase": "no_standable_start",
+      "expected": "no_standable_start",
+      "pass": true
+    }
+  },
+  "all_native_cases_pass": true,
+  "all_pass": true
+}

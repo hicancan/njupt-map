@@ -17,6 +17,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import shapely
 from shapely import union_all
+from surface_roles import surface_role
 from shapely.geometry import shape
 
 
@@ -63,7 +64,7 @@ def layouts(site):
 def run(site,pack):
     roads,paved = layouts(site)
     from src.map.authored import _local,load_layers,origin_of
-    from twinview_compile.pack import COARSE,load_pack,read_packed_section
+    from twinview_compile.pack import load_pack,read_packed_section
     layers = load_layers(site)
     origin = origin_of(layers)
     m,blob = load_pack(pack)
@@ -76,7 +77,7 @@ def run(site,pack):
     meshes,vs,ix,ins=read_packed_section(blob,m["eager"])
     max_scale = 0.
     for x,y,z,qx,qy,qz,qw,ref,_,_,flags,_ in ins:
-        if flags & COARSE:
+        if surface_role(flags,m) != "visual":  # separate non-rendered ground support
             continue
         if (qx,qy,qz,qw)!=(0,0,0,32767) or ref<m["palette"]["count"]:
             raise ValueError("unhandled transform or palette ground")

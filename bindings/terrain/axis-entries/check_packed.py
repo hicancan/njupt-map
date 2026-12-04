@@ -24,6 +24,10 @@ def main():
     meshes,verts,I,instances=read_packed_section(blob,m['eager'])
     soil=[]; bases={}
     for x,y,z,qx,qy,qz,qw,ref,bid,_,flags,_ in instances:
+        # Display check only. The separate authoritative walking-domain
+        # package check must never let hidden support fix a visible defect.
+        if flags & (1<<2):
+            continue
         if flags & COARSE:
             bases[m['buildings'][bid]]=z
             continue
