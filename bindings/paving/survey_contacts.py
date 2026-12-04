@@ -23,6 +23,8 @@ from twinview_compile.pack import COARSE, NONE, load_pack, read_packed_section
 # Diagnostic reporting resolutions, not coefficients in the walking engine.
 GAP_REPORT_M = 1.e-5
 STEP_REPORT_M = 1.e-4
+PHYSICAL_SUPPORT_ONLY = 0x0004
+PHYSICAL_CONTRACT = "heightfield-walk/1"
 
 
 def lines(geom):
@@ -96,23 +98,35 @@ def stations(root, spacing=2., half=.08):
 class Faces:
     """Quantized XY intersections and heights of dry eager ground, in one frame."""
 
-    def __init__(self, pack, extent):
+    def __init__(self, pack, extent, surface='visual'):
         m, data = load_pack(pack)
+        if surface not in ('visual', 'physical'):
+            raise ValueError('unknown surface probe mode')
+        contract = (m.get('ground_support') or {}).get('format')
+        if surface == 'physical' and contract != PHYSICAL_CONTRACT:
+            raise ValueError('explicit physical contract is missing; cannot substitute display geometry')
         self.sha = hashlib.sha256(data).hexdigest()
         if m.get('crs') != 'EPSG:32650' or m.get('origin_easting_northing') != [681692.108, 3554893.117]:
             raise ValueError('different metric coordinate frame from the frozen campus witnesses')
         table, vertices, indices, instances = read_packed_section(data, m['eager'])
         self.tris, self.refs, poly = [], [], []
+        present = 0
         x0, y0, x1, y1 = extent.bounds
         for i, (x, y, z, qx, qy, qz, qw, mesh, building, room, flags, _) in enumerate(instances):
+            physical = bool(flags & PHYSICAL_SUPPORT_ONLY)
+            if physical != (surface == 'physical'):
+                continue
+            if physical and (flags & COARSE or building != NONE or room != NONE):
+                raise ValueError('physical support must be a non-building, non-room eager instance')
             if flags & COARSE or building != NONE or room != NONE:
                 continue
+            present += int(physical)
             section_mesh = mesh - m['palette']['count']
             if section_mesh < 0:
                 raise ValueError('non-building eager palette instance: extend the audit')
             start, size, first, count, step, material, _ = table[section_mesh]
             mat = m['materials'][material]
-            if mat.get('pattern', {}).get('kind') == 'water':
+            if not physical and mat.get('pattern', {}).get('kind') == 'water':
                 continue
             if (qx, qy, qz, qw) != (0, 0, 0, 32767):
                 raise ValueError('rotated eager support: extend the audited transform')
@@ -134,6 +148,8 @@ class Faces:
                                   'section_mesh_index': section_mesh, 'triangle': int(t),
                                   'tile_256m': [math.floor(x/256), math.floor(y/256)]})
                 poly.append(Polygon(tri[:, :2]))
+        if surface == 'physical' and not present:
+            raise ValueError('physical contract declared but zero support-only instances')
         self.index = STRtree(poly)
 
     def spans(self, start, direction, length):
@@ -195,8 +211,8 @@ class Faces:
         return gap, step, sharp, largest, holes
 
 
-def check(pack, lock, lock_sha):
-    mesh = Faces(pack, box(*lock['extent']))
+def check(pack, lock, lock_sha, surface='visual'):
+    mesh = Faces(pack, box(*lock['extent']), surface)
     out, half = {}, lock['half_strip_m']
     stats = lambda a: {'p50': float(np.percentile(a, 50)), 'p95': float(np.percentile(a, 95)), 'max': max(a)}
     for name, group in lock['groups'].items():
@@ -222,22 +238,22 @@ def check(pack, lock, lock_sha):
             'five_largest_jumps': [{'at': r[3], 'jump_m': r[1], 'detail': r[4], 'near_road_rim': r[5]}
                                    for r in sorted(rows, key=lambda r: r[1], reverse=True)[:5]],
         }
-    return {'frozen_station_file_sha256': lock_sha, 'pack_sha256': mesh.sha,
+    return {'surface': surface, 'frozen_station_file_sha256': lock_sha, 'pack_sha256': mesh.sha,
             'spacing_m': lock['spacing_m'], 'half_strip_m': half, 'contacts': out}
 
 
-def circle(pack, xy, radius):
+def circle(pack, xy, radius, surface='visual'):
     # A measured approach sample, e.g. a few centimetres outside a stair flank.
     # It records even a tiny uncovered region, not just a point hitting a triangle.
     if not math.isfinite(radius) or radius <= 0:
         raise ValueError('positive finite sample radius required')
     point = Point(xy); domain = point.buffer(radius, quad_segs=128)
-    mesh = Faces(pack, domain.envelope.buffer(.001))
+    mesh = Faces(pack, domain.envelope.buffer(.001), surface)
     near = mesh.index.query(domain, predicate='intersects')
     covered = union_all([mesh.index.geometries[i].intersection(domain) for i in near])
     missing = domain.difference(covered)
     hit = mesh.index.query(point, predicate='covered_by')
-    return {'pack_sha256': mesh.sha, 'anchor': list(xy), 'radius_m': radius, 'quadrant_segments': 128,
+    return {'surface': surface, 'pack_sha256': mesh.sha, 'anchor': list(xy), 'radius_m': radius, 'quadrant_segments': 128,
             'represented_centre': bool(len(hit)), 'centre_refs': [mesh.refs[i] for i in hit],
             'gap_area_m2': missing.area, 'disc_area_m2': domain.area,
             'missing_pct': 100*missing.area/domain.area}
@@ -255,6 +271,8 @@ if __name__ == '__main__':
     disk.add_argument('pack', type=Path)
     for coordinate in ('x','y','radius'):
         disk.add_argument(coordinate, type=float)
+    for probe in (disk, run):
+        probe.add_argument('--surface', choices=['visual','physical'], default='visual')
     args = p.parse_args()
     if args.cmd == 'freeze':
         data = json.dumps(stations(args.map, args.every_m, args.half_m), ensure_ascii=False,
@@ -263,8 +281,8 @@ if __name__ == '__main__':
         args.lock.write_bytes(encoded)
         print(hashlib.sha256(encoded).hexdigest())
     elif args.cmd == 'circle':
-        print(json.dumps(circle(args.pack, (args.x,args.y), args.radius), indent=2, allow_nan=False))
+        print(json.dumps(circle(args.pack, (args.x,args.y), args.radius, args.surface), indent=2, allow_nan=False))
     else:
         encoded = args.lock.read_bytes()
-        result = check(args.pack, json.loads(gzip.decompress(encoded)), hashlib.sha256(encoded).hexdigest())
+        result = check(args.pack, json.loads(gzip.decompress(encoded)), hashlib.sha256(encoded).hexdigest(), args.surface)
         print(json.dumps(result, indent=2, allow_nan=False))

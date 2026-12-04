@@ -72,3 +72,17 @@ python bindings/paving/survey_contacts.py circle "$CANDIDATE_PACK" 53.8406648194
 ```
 
 本站点锁的原始 JSON SHA-256 `fb7c74c5315ca7968ab40a1ebd3280a1ee6382b33573a3d85854ff20f53afdd8`（Python 3.12 的 gzip 文件 `b324d6fc30f83f381faf16cd75b7da9a46c206495d9bda5c139df6f9866ab4d1`）。跨环境若 gzip 不同，先核对解压后的内容；不因某个候选失败调整站位。完整发布验收另验区域 DEM、大门到主路及图书馆的原生整线、视野与性能。
+
+### 饰面与物理通道单独量，不互相代验
+
+V7 隔离包 `4997a238` 的 4,022 条干—干线保持连续，但不能照抄 V5 对南门池边缘的结论。用同一坐标沿法线解析：V7 湿面在 −2.3787 mm 处结束，干面从 +2.2754 mm 开始，中间 **4.6541 mm 既无水亦无铺装几何**；V5 同位置实际有水，甚至有 0.4706 mm 水/干 XY 覆盖。两者均单独记录，不通过向水里添干地掩盖。原控制器整线能到不等于池岸没有显示裂缝。
+
+对显式物理新契约，`--surface visual` 不看仅供碰撞的面；`--surface physical` **只**读 `manifest.ground_support.format: heightfield-walk/1` 且 eager 匿名实例置 `0x0004` 的几何。缺通道、虚报有通道但无实体，均退错，不从草/石纹/渲染网格补算。“看不见缝”和“脚能走过去”是两件事。
+
+```sh
+python bindings/paving/survey_contacts.py check "$PACK" stations.json.gz --surface visual
+python bindings/paving/survey_contacts.py check "$PACK" stations.json.gz --surface physical
+python bindings/paving/check_physical_identity.py "$PACK" "$SAME_MAP_DIFFERENT_DISPLAY"
+```
+
+最后一条要求**实际可画的地面实例发生变化**，同时全部解码后的物理三角网、绕序、支撑分组、坐标/垂直参考与物理契约都相同。只比较同包两遍不是有效消融；两包三角相同也不能替代独立的真实控制器、门前、水边及楼梯检查。在旧包上该检查应返回不具备新协议，不能用于把 V5/V7 老包签成新物理面。合成夹具验证过：饰面抬高 3 cm 或删除不改物理数字；实际支撑改变 1.5 cm 会失败。
