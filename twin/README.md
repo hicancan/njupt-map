@@ -136,6 +136,7 @@ src/twin/                    校园作者数据适配层（Python 3.12，uv）�
 
 - 圆楼沿地图轮廓出墙；`facade_chord_m` 将相邻短边合成一段，开间和节奏沿弧长铺开。南门在地图为地点，架空门廊随圆楼西端定位。参考 BV1bN41177FV 196 秒、BV1934y1g7zT 282 秒，采用约 13 m 深平顶、1.2 m 方柱与高低屋顶关系，尺寸为观察估计。
 - 圆楼的入口层、标准层、上环廊、临水石台和高低两块敞廊板由地图分段体量确定。楼语法可用 `mass_finishes[].interval_m` 给分段指定外侧和顶面材质，架空时同时生成底面。在 `colonnade` 中，`anchor_mass_top_m` 用已有屋面定位，`slab_interval_m` 从已建板读取跨度、进深与标高，只生成该板的支柱及屋面细部。石台沿中博湖现有水线收口。
+- `map/terrain-region/index.json` 和相邻的 `heights.i16le` 是可由四块公开 Copernicus GLO-30 DSM 重建的区域作者高程。编译仅需要这两份作者资料，不读原始 TIFF、私有影像或 bindings。校内旧的控制范围、楼底和实证岸线优先；校外按校园观察点的视域生成多级网格。[范围、许可、重建命令与误差/性能](../bindings/terrain/REGIONAL-RELIEF.md)。
 - `map/terrain-grade.json` 按水面 ID 定义岸顶邻地宽度、混合距离，以及图书馆基座周边的地坪现有路段；渲染与导航采样同一地面。中博湖的水位与 0.50 m 岸高仍只在地形作者层记录；广场水池保持独立。`landscape/ground.json` 只为驳岸与水面选择材质。
 - 已有楼层轮廓的教学楼与图书馆以 `map/layers/buildings.geojson` 的 `storey_heights_m` 为共同楼层高程剖面；这些并非实测门槛尺寸。
 - `landscape/planting.json` 是成批造景规则：双侧道路树列、绿地簇内最小间距采样、岸边柳树依次填入，避开建筑、车道、水域、运动场和硬质广场。固定 `seed` 得到可复现点位；省略 `bounds_m` 可扩到整个校区。约定人工例外仍写 `trees.geojson`，固定点先占位。
