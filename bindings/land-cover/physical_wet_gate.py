@@ -15,7 +15,7 @@ import shapely
 from shapely import STRtree, union_all
 from shapely.geometry import Point, shape
 
-from regional_pack_gate import BAND,ROOT,_local,decode,load_layers,origin_of,partition,physical_refs
+from regional_pack_gate import BAND,Body,ROOT,_local,decode,load_layers,origin_of,partition,physical_refs
 from bridge_support_gate import registered_bridge,inspect_overwater
 from regional_walk_gate import fixtures,sha
 
@@ -88,6 +88,13 @@ def check(driver,source,site,pack,visual_only):
     sure=wet.wet.difference(wet.uncertain)
     a,b=clipped_area(sure.buffer(-BAND)),clipped_area(wet.uncertain.buffer(-BAND))
     attributed=inspect_overwater(polys,ts,tree,sure.buffer(-BAND),bridge,{v.key:v.polygon for v in bodies},grid_step_m=max_scale)
+    # Native points are far from the shores. Independently test the *whole*
+    # unsimplified source polygons as well: a generalized eye-pleasing shore
+    # is never evidence that a sliver of the actual water can support a foot.
+    raw=partition([Body(b.key,original[b.key],b.level_m) for b in bodies])
+    raw_known=raw.wet.difference(raw.uncertain).buffer(-BAND)
+    raw_unknown=clipped_area(raw.uncertain.buffer(-BAND))
+    raw_deck=inspect_overwater(polys,ts,tree,raw_known,bridge,original,grid_step_m=max_scale)
     return {"scope":"decoded eager flag 4 support only, plus actual native outdoor walk controller, all detail loaded",
             "pack_sha256":packsha,"driver_sha256":sha(driver),"driver_source_commit":source,
             "paired_artifacts_sha256":{name:sha(site/name) for name in ("entities.json","model.json","network.json")},
@@ -96,8 +103,10 @@ def check(driver,source,site,pack,visual_only):
             "flagged_face_area_inside_confirmed_wet_m2":round(a,7),"flagged_face_area_inside_unknown_wet_m2":round(b,7),
             "positive_control_definition":"two neighbouring real dry sites; NO dry brush, artificial road, or lowered grade supplied",
             "above_water_deck":attributed,"registered_deck_walk":deck_motion,
+            "source_shapes":{"geometry":"original unsimplified author rings, including holes",
+                "known_wet":raw_deck,"flagged_area_inside_unknown_wet_m2":round(raw_unknown,7)},
             "cases":results,"all_native_cases_pass":all(r["pass"] for r in results.values()),
-            "all_pass":bool(all(r["pass"] for r in results.values()) and refused and b<.001 and attributed["pass"] and (deck_motion is None or deck_motion["pass"]))}
+            "all_pass":bool(all(r["pass"] for r in results.values()) and refused and max(b,raw_unknown)<.001 and attributed["pass"] and raw_deck["pass"] and (deck_motion is None or deck_motion["pass"]))}
 
 
 if __name__=="__main__":

@@ -256,3 +256,17 @@ No known-water centre, unconfirmed overlap, or other lake gains walkability.
 The full-package pack, runtime and normalized file digests are in the receipt.
 All 861 encoded visual water faces in the frozen V7 pack had identical decoded world-triangle positions to 1 µm across packages
 (not a claim about compressed bytes).
+
+A visual shoreline can be generalized while a raw author ring contains an
+indentation. The walking test now also repeats the entire spatial audit on
+**all original author rings, including holes**, as well as the generalized
+mesh contours. End-to-end booleans in the *first* diagnostic receipt above
+cover the generalized masks and native points only: with the original rings,
+an earlier package (`b07ecb85…`) had 122.3622212 m² of unregistered support
+inside the same 5 cm inset, even though the 31 wet starts were all refused.
+This is why a few negative sample points cannot substitute for a whole-shape
+spatial audit. `validation/actual-physical-wet.json` records the post-fix
+native run and both spatial checks: 0 m² unregistered support, both unresolved
+interiors unsupported, the registered deck still traversable, and the visual
+water positions preserved. Compare original/derived visual boundaries without
+turning a visualization gap into a route or changing a lake elevation.
