@@ -49,7 +49,6 @@ def test_evidence_only_fifth_storey_keeps_existing_outdoor_targets_and_emits_no_
                 assert feature["properties"]["coverage"] == "partial"
                 continue
             if layer == "cores" and owner in {f"{bid}/{i}" for i in range(1, 6)}:
-                assert feature["properties"]["shaft"] == "共用楼梯"
-                assert feature["properties"]["kind"] == "stairs"
+                assert (feature["properties"]["shaft"], feature["properties"]["kind"]) in {("共用楼梯","stairs"),("客梯","lift")}
                 continue
             assert owner != bid and not owner.startswith(bid + "/"), layer

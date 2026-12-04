@@ -207,3 +207,49 @@ however, **none** survive the independent exterior-connection checks. The
 eight original door coordinates, the release graph and ordinary outdoor
 destinations are unaltered. The preceding 74.14/56.57 m² figures describe
 the original traced venue portions, not the area of these larger patches.
+
+### One pictured passenger lift, not an inferred second bank
+
+The university's [three-campus passenger-lift maintenance tender, equipment
+table 26–27](https://zbb.njupt.edu.cn/cms/contentwh/download.htm?attachmentid=e00747a165454d5abf31210af38f11f7#page=4)
+lists east and west passenger lifts for this named building, each with six
+reported stops. That is corroboration of **use**, not the geometry or live
+service state. Ten pictured first–fifth-storey plans independently show the
+marked cabin and a door opening to the common landing beside the ordinary
+stair traced above. Only that one evidenced lift over these five pictured
+levels is represented. Neither the blank neighbour bay, a sixth landing nor
+accessibility from the street is inferred.
+
+The repeated bounds give 1.48 m² of all-five overlap. Each marked opening
+is 0.99–1.05 m wide on the schematic (not a field-verified clearance); every
+Wayfind candidate lies within 3 mm of the corresponding jointly digitized
+threshold segment. This last number measures serialization and contact
+choice, not survey accuracy. The five waiting strips each share a body-clear
+component with their staircase, with no walk through the shaft. The author
+graph constructs 10 possible passenger-lift floor pairs and the same 4
+adjacent stair spans; the formal campus release still has no building
+interior node, so none is reported as exterior-to-door success.
+
+Run `PYTHONPATH=. python bindings/6hao/shared_lift_replay.py <upper-shells> <lift-marks>`.
+Private image-free marks: `6hao-common-passenger-lift-20261204.json`,
+SHA-256 `7892f8f076372d64d29f0a0815274452b5bae4bc10fbc4748abd66d06f9e9319`.
+`shared-lift-audit.json` reports per-storey opening widths, source uncertainty,
+shared-patch connectivity and the measured solver-to-landing residual.
+
+### What this feature branch does and does not deliver
+
+| Level | Pictured plans | Named ordinary venues with matched door/standing pairs | Stair/lift on common frontage | Formal outside-to-door routes |
+|---|---:|---:|---|---:|
+| 1 | 2 | 1 venue, 1 pair | 1 / 1 | 0 |
+| 2 | 2 | 2 venues, 4 pairs | 1 / 1 | 0 |
+| 3 | 1 | 0 | 1 / 1 | 0 |
+| 4 | 2 | 0 | 1 / 1 | 0 |
+| 5 | 3 | 0 | 1 / 1 | 0 |
+
+Lower-storey diagrams do not give a complete official room-number
+correspondence. The numbered fifth-storey drawing does show each of the
+22 labels in the owner's 522–543 interval; labels are not necessarily 22
+distinct enclosed rooms, and no per-door destinations for that slice are
+included. Building arrivals, tests started inside an isolated working
+component, and out-of-scope destinations are never counted in the last
+column. The branch includes neither private-source images nor room interiors.

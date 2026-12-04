@@ -19,7 +19,7 @@ def test_only_one_observed_common_stair_per_floor_and_the_five_overlap():
     bid = json.loads((BIND/'exterior-registration.json').read_bytes())['building']
     layers = load_layers(ROOT)
     floor = lambda p: p['parent'].startswith(bid+'/')
-    records = [f for f in layers['cores'] if floor(f['properties'])]
+    records = [f for f in layers['cores'] if floor(f['properties']) and f['properties']['kind'] == 'stairs']
     assert len(records) == 5
     assert {f['properties']['kind'] for f in records} == {'stairs'}
     assert {f['properties']['shaft'] for f in records} == {'共用楼梯'}
@@ -27,6 +27,7 @@ def test_only_one_observed_common_stair_per_floor_and_the_five_overlap():
         return {int(f['properties']['parent'].rsplit('/',1)[1]):transform(WGS_TO_M,shape(f['geometry']))
                 for f in items if floor(f['properties'])}
     stairs, plates = by_floor(records), by_floor(layers['floor_plates'])
+    lifts = by_floor([f for f in layers['cores'] if f['properties']['kind'] == 'lift'])
     assert set(stairs) == set(plates) == {1,2,3,4,5}
     common = reduce(lambda g,h:g.intersection(h),stairs.values())
     assert abs(common.area-raw['five_way_stair_overlap_m2']) < .01 and common.area>8
@@ -40,7 +41,7 @@ def test_only_one_observed_common_stair_per_floor_and_the_five_overlap():
         assert abs(c.area-info['core_area_m2'])<.02
         assert info['shared_open_side_width_m']>2*CORRIDOR_CLEARANCE_M
         assert info['candidate_spread_outside_observed_contact_m']==0
-        w=p.difference(c);body=w.buffer(-CORRIDOR_CLEARANCE_M)
+        w=p.difference(c).difference(lifts[n]);body=w.buffer(-CORRIDOR_CLEARANCE_M)
         sites=boundary_sites(c,w,IndoorPolicy())
         # A long but hairline-wide polygon caused by rounding the same edge in
         # isolation is not a landing. Every potential solver contact must have

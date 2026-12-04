@@ -66,10 +66,12 @@ def audit(upper_receipt, stair_receipt, root=HERE.parents[1]):
         group['lobby'].append(project(lobby, src))
         if file in src['connections']['views']:
             group['hall'].append(project(src['connections']['views'][file], src['connections']))
-    def floors(layer):
+    def floors(layer, kind=None):
         return {f['properties']['parent']: metric(shape(f['geometry'])) for f in layers[layer]
-                if f['properties']['parent'].startswith(k+'/')}
-    cores, plates = floors('cores'), floors('floor_plates')
+                if f['properties']['parent'].startswith(k+'/')
+                and (kind is None or f['properties'].get('kind') == kind)}
+    cores, plates = floors('cores', 'stairs'), floors('floor_plates')
+    lifts = floors('cores', 'lift')
     common = reduce(lambda a, b: a.intersection(b), cores.values())
     if common.area < 7.5:
         raise ValueError('stair banks no longer vertically aligned')
@@ -83,6 +85,8 @@ def audit(upper_receipt, stair_receipt, root=HERE.parents[1]):
         if not (shell.covers(core) and plate.covers(core) and delta <= XY_ROUNDING_M):
             raise ValueError(f'{level}: shaft outside its shared level or wrong registered shape')
         walkable = plate.difference(core)
+        if floor in lifts:
+            walkable = walkable.difference(lifts[floor])
         # A millimetre sliver from separately rounding the same edge can put
         # the first solver contact on the blind back of the stair. Require the
         # actual boundary candidate(s) to be on the photographed open side.

@@ -4,7 +4,7 @@
       "source_views": 2,
       "independent_view_max_center_separation_m": 0.236,
       "core_area_m2": 14.021,
-      "authored_partial_plate_m2": 99.546,
+      "authored_partial_plate_m2": 105.808,
       "max_wire_geometry_error_m": 0.0061,
       "shared_open_side_width_m": 1.952,
       "candidate_spread_outside_observed_contact_m": 0.0
@@ -13,7 +13,7 @@
       "source_views": 2,
       "independent_view_max_center_separation_m": 0.992,
       "core_area_m2": 17.304,
-      "authored_partial_plate_m2": 142.693,
+      "authored_partial_plate_m2": 149.308,
       "max_wire_geometry_error_m": 0.0053,
       "shared_open_side_width_m": 1.405,
       "candidate_spread_outside_observed_contact_m": 0.0,
@@ -23,7 +23,7 @@
       "source_views": 1,
       "independent_view_max_center_separation_m": null,
       "core_area_m2": 16.338,
-      "authored_partial_plate_m2": 29.499,
+      "authored_partial_plate_m2": 36.085,
       "max_wire_geometry_error_m": 0.0042,
       "shared_open_side_width_m": 1.437,
       "candidate_spread_outside_observed_contact_m": 0.0
@@ -32,7 +32,7 @@
       "source_views": 2,
       "independent_view_max_center_separation_m": 1.529,
       "core_area_m2": 16.695,
-      "authored_partial_plate_m2": 29.825,
+      "authored_partial_plate_m2": 36.185,
       "max_wire_geometry_error_m": 0.0068,
       "shared_open_side_width_m": 1.594,
       "candidate_spread_outside_observed_contact_m": 0.0
@@ -41,7 +41,7 @@
       "source_views": 3,
       "independent_view_max_center_separation_m": 1.253,
       "core_area_m2": 18.271,
-      "authored_partial_plate_m2": 32.67,
+      "authored_partial_plate_m2": 39.196,
       "max_wire_geometry_error_m": 0.0048,
       "shared_open_side_width_m": 1.783,
       "candidate_spread_outside_observed_contact_m": 0.0
