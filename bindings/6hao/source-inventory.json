@@ -1,0 +1,59 @@
+{
+  "schema": "indoor-photo-source-inventory/1",
+  "building": "仙林/计算机学院、软件学院、网络空间安全学院",
+  "evidence": "Private user photographs; filenames and SHA-256 refer to original bytes. Floor numbers were read from the plans. No source pixels, EXIF, registration control points, or private destination locations included.",
+  "source": [
+    {
+      "file": "IMG_20261204_105515.jpg",
+      "sha256": "2436b7480fcb9ded3d65e7a1a2cb763a8317b23b66c3525c8a63d78af3a2e24f",
+      "floor": 5
+    },
+    {
+      "file": "IMG_20261204_105755.jpg",
+      "sha256": "b57109b8273733692cd2128e75bb406b5bdb4e9bd47f1d522a8e94a8fa207899",
+      "floor": 4
+    },
+    {
+      "file": "IMG_20261204_105840.jpg",
+      "sha256": "c61678bf932710e9bc78eb337b83eb831801c725dad51d56e5f06408eef373b5",
+      "floor": 3
+    },
+    {
+      "file": "IMG_20261204_110049.jpg",
+      "sha256": "93c569b67a7b011f265455b45a843f1716f5cbbdfb7407836fdd2a3cbb94f3cb",
+      "floor": 2
+    },
+    {
+      "file": "IMG_20261204_110213.jpg",
+      "sha256": "b819e94a669484621e8707480f8db62c4fac89ae01e05aa16046634d8ae64a79",
+      "floor": 1
+    },
+    {
+      "file": "IMG_20261204_110335.jpg",
+      "sha256": "f5f8f4b160f97cc000886d9104331809a1c964c189bf422bc74cb44fc28d135d",
+      "floor": 1
+    },
+    {
+      "file": "IMG_20261204_110458.jpg",
+      "sha256": "4df10a9eb9b09b2854aa10daf86cdedcb4f9a5f34ed3ab952940f3d8016489c0",
+      "floor": 2
+    },
+    {
+      "file": "IMG_20261204_110850.jpg",
+      "sha256": "2770c7409e72e04dddf7d513d81fcd323d5c3aacdc5801ad51cf024060f8d039",
+      "floor": 4
+    },
+    {
+      "file": "IMG_20261204_110958.jpg",
+      "sha256": "9319f257ada87faf5a05c7987adad17584b87f18aa98b227d073e8aea89229ea",
+      "floor": 5
+    },
+    {
+      "file": "IMG_20261204_111040.jpg",
+      "sha256": "06b35d27770cfbe62a8388f6710be2e627452d5d238a1d471fbc07e5ac9d92bb",
+      "floor": 5
+    }
+  ],
+  "scope": "Five pictured floors are source coverage, not evidence that the building ends at five. Heights inferred from the existing dataset are relative to its seat and are not site measurements.",
+  "status": "Coverage of the supplied photos only; not a count of the building's storeys, validation of private destinations, or evidence of public route completeness."
+}
