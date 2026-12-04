@@ -26,6 +26,10 @@ def test_region_grid_and_extent():
     assert spec['source']['sha256']==json.loads((ROOT/'bindings/terrain/source.json').read_bytes())['sha256']
     assert spec['source']['attribution'] and spec['source']['notice']
     assert heights.max()-heights.min()>200
-    diameter=spec['step_m']*(spec['size'][0]-1)
-    assert diameter==12288
+    limits=spec['visibility']
+    assert len(spec['source']['tiles'])==4
+    assert limits['observer_sample_count']>300 and limits['sample_m']==32
+    assert {m['osm'] for m in limits['targets']}=={'relation/3694559','way/1390010005','way/224938414'}
+    assert len(spec['tile_rows'])>1 and limits['tile_count']==sum(k-i+1 for j,i,k in spec['tile_rows'])
+    assert limits['coverage_area_km2']<limits['envelope_area_km2']*.9
     assert len(set(d['step_m'] for d in spec['lod']))>=3
