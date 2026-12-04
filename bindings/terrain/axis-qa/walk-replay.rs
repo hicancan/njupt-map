@@ -107,9 +107,39 @@ fn main() -> Result<()> {
         if matches!(f.progress, WalkProgress::Arrived | WalkProgress::Blocked) || i == 49999 {
             let delta = (foot[0] - end[0]).hypot(foot[1] - end[1]);
             let target = c.guide(&world).map(|g| g.next_index).or(requested_index);
+            // Observe two idle seconds after the arrival event: the event does not
+            // prove a stable wall-side stance or continued dry support.
+            let mut idle = Value::Null;
+            if matches!(f.progress, WalkProgress::Arrived) {
+                let mut qpose = f.pose;
+                let mut final_xyz = foot;
+                let mut largest_drift: f64 = 0.;
+                let mut phases = std::collections::BTreeSet::new();
+                let mut supports = std::collections::BTreeSet::new();
+                for _ in 0..120 {
+                    let q = c.input(
+                        &world,
+                        &model,
+                        qpose,
+                        vp,
+                        CameraLimits::default(),
+                        &InputFrame::default(),
+                        1. / 60.,
+                    )?;
+                    qpose = q.pose;
+                    final_xyz = q
+                        .foot_m
+                        .ok_or_else(|| anyhow!("lost contact after arrival"))?;
+                    largest_drift =
+                        largest_drift.max((final_xyz[0] - foot[0]).hypot(final_xyz[1] - foot[1]));
+                    phases.insert(serde_json::to_string(&q.progress)?);
+                    supports.insert(serde_json::to_string(&q.support)?);
+                }
+                idle = json!({"seconds":2,"final_foot_m":final_xyz,"max_xy_drift_m":largest_drift,"phases_json":phases,"supports_json":supports});
+            }
             println!(
                 "{}",
-                json!({"phase":f.progress,"frames":i+1,"dt_s":1./60.,"requested_target_xy_m":end,"foot_m":foot,"support":f.support,"route_nodes":n,"start":start,"graph_distance_m":dist,"travelled_xy_m":travelled,"max_frame_dz_m":max_dz,"terminal_xy_error_m":delta,"next_route_index":target})
+                json!({"phase":f.progress,"frames":i+1,"dt_s":1./60.,"requested_target_xy_m":end,"foot_m":foot,"support":f.support,"route_nodes":n,"start":start,"graph_distance_m":dist,"travelled_xy_m":travelled,"max_frame_dz_m":max_dz,"terminal_xy_error_m":delta,"next_route_index":target,"stationary_after_arrival":idle})
             );
             break;
         }
