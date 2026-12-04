@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict, deque
 from hashlib import sha256
 import json
+from math import isfinite
 
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import transform
@@ -30,11 +31,45 @@ def _by_parent(features):
     return groups
 
 
+def place_arrivals(places, buildings):
+    """Explicit corridor-side points for existing place IDs, not room interiors.
+
+    A point is eligible only on its stated floor and inside its building. A
+    floor without a walking plate (or not connected to the campus component)
+    cannot turn these observations into a published route.
+    """
+    groups = defaultdict(list)
+    for f in places:
+        p = f['properties']
+        if 'corridor_arrivals' not in p:
+            continue
+        floor = p.get('parent', '')
+        if not isinstance(floor, str):
+            raise ValueError(f"{p['id']}: expected a building floor ID")
+        bid, _, label = floor.rpartition('/')
+        b = buildings.get(bid)
+        if b is None or floor_index(label,b['properties']) is None:
+            raise ValueError(f"{p['id']}: corridor arrivals require an explicit building floor")
+        points = p['corridor_arrivals']
+        if (not isinstance(points,list) or not points or any(not isinstance(x,list) or len(x)!=2
+                or any(type(v) not in (int,float) or not isfinite(v) for v in x)
+                or not (-180<=x[0]<=180 and -90<=x[1]<=90) for x in points)):
+            raise ValueError(f"{p['id']}: invalid corridor arrival coordinates")
+        if len(set(tuple(x) for x in points))!=len(points):
+            raise ValueError(f"{p['id']}: duplicate corridor arrival")
+        shell = shape(b['geometry'])
+        if any(not shell.covers(Point(x)) for x in points):
+            raise ValueError(f"{p['id']}: a corridor arrival is outside its building")
+        groups[floor].append({'id':p['id'], 'doors':points})
+    return groups
+
+
 def plan_inputs(layers, outdoor, map_dir):
     """Provide only located floors, authored thresholds and observed geometry."""
     buildings = {f['properties']['id']: f for f in layers['buildings']}
     rooms = {f['properties']['id']: f for f in layers['rooms']}
     room_groups = _by_parent(layers['rooms'])
+    place_groups = place_arrivals(layers.get('places', ()), buildings)
     core_groups = _by_parent(layers['cores'])
     door_groups = room_access_points(layers['room_doors'], rooms)
 
@@ -78,6 +113,8 @@ def plan_inputs(layers, outdoor, map_dir):
                 # Where a threshold is authored, do not add unverified alternatives.
                 r['doors'] = door_groups[rid]
             floor_rooms.append(r)
+        # Location is separate from reachability; never invent room footprints.
+        floor_rooms.extend(place_groups.get(floor, ()))
         cores = [{'id': f['properties']['id'], 'kind': f['properties']['kind'], 'geometry': f['geometry'],
                   **({'shaft': f['properties']['shaft']} if 'shaft' in f['properties'] else {})}
                  for f in core_groups[floor]]
@@ -129,6 +166,23 @@ def plan_inputs(layers, outdoor, map_dir):
             entries.append({'id': eid, 'building': bid, 'level': level, 'position': pos, 'outdoor_node': road})
 
     return floors, entries, grade, entry_audit, omitted
+
+
+def separate_place_targets(graph, qa, named_places, outdoor):
+    """Keep graph/2 room_targets for rooms, and general targets for public POIs.
+
+    The upstream geometry solver uses one explicit terminal primitive. Its
+    reachability result applies to either entity kind, but a shared meeting
+    facility must never be recast as a second, fictitious room in wire data.
+    """
+    qa['places'] = {k: qa['rooms'].pop(k) for k in sorted(named_places) if k in qa['rooms']}
+    live = named_places.intersection(graph['room_targets'])
+    if live.intersection(outdoor['targets']):
+        raise ValueError('an indoor place arrival would overwrite an existing outdoor target')
+    if live:
+        graph['room_targets'] = [k for k in graph['room_targets'] if k not in live]
+        graph['stats']['indoor_rooms'] = len(graph['room_targets'])
+    return live
 
 
 def _canonical_bytes(value):
@@ -255,11 +309,14 @@ def validate_indoor(outdoor, graph, floors, qa, grade):
                 pending.append(node)
                 reach.add(node)
     targets = graph['room_targets']
-    for room in targets:
+    actual_places = qa.get('places', {})
+    place_targets = set(actual_places).intersection(graph['targets'])
+    terminals = {**qa['rooms'], **actual_places}
+    for room in (*targets, *sorted(place_targets)):
         candidates = graph['targets'][room]
         if not candidates or any(n < road_nodes or n not in reach for n in candidates):
             raise ValueError(f'{room}: every published room threshold must reach the campus component')
-        building, level = qa['rooms'][room]['building'], qa['rooms'][room]['level']
+        building, level = terminals[room]['building'], terminals[room]['level']
         if any(nodes[n][2] != level or nodes[n][4] != building for n in candidates):
             raise ValueError(f'{room}: a room door is not on the authored floor')
     return {
@@ -268,6 +325,7 @@ def validate_indoor(outdoor, graph, floors, qa, grade):
         'modeled_rooms': len(qa['rooms']),
         'reachable_rooms': len(targets),
         'room_door_nodes': sum(len(graph['targets'][rid]) for rid in targets),
+        'reachable_named_places': len(place_targets),
         'room_exclusions': dict(Counter(q['reason'] for rid, q in qa['rooms'].items()
                                         if rid not in targets)),
         'indoor_edges': dict(reviewed),
@@ -284,6 +342,8 @@ def compile_indoor(outdoor, layers, map_dir):
                                                 max_road_link_m=MAX_OUTDOOR_JOIN_M,
                                                 corridor_simplify_m=CORRIDOR_SIMPLIFY_M,
                                                 corridor_clearance_m=CORRIDOR_CLEARANCE_M))
+    named = {f['properties']['id'] for f in layers.get('places', ()) if 'corridor_arrivals' in f['properties']}
+    separate_place_targets(graph, qa, named, outdoor)
     for item in qa['entrances']:
         entry_audit[item['id']].update(item)
     qa['entrances'] = entry_audit

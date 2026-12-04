@@ -186,7 +186,13 @@ def main():
     outdoor,_,route_nodes_m=build_network(
         layers['ways'],layers['entrances'],layers['buildings'],
         [f['geometry'] for f in layers['buildings']+layers['waters']],
-        entities=entity_features,
+        # A floor-specific interior meeting point is not a street landmark.
+        # Keep the address marker for a street-level venue. Interior delivery
+        # still sees the full entity list and the original parent chain.
+        entities=[f for f in entity_features if not (
+            f['properties'].get('kind') == 'place'
+            and 'corridor_arrivals' in f['properties']
+            and f['properties']['parent'].rsplit('/',1)[-1] != '1')],
         campus=shape(layers['campuses'][0]['geometry']),
         gates=[f['geometry']['coordinates'] for f in layers['places'] if f['properties'].get('name') in ('东门','西门','南门','北门')],
     )
@@ -224,7 +230,8 @@ def main():
                                   'group':group(category) if category else None,'tier':tier(category) if category else None,'aliases':p.get('aliases'),
                                   'geometry':None if kind=='floor' else f.get('geometry')}
         target=feature_id(f)
-        if target not in reachable_rooms:
+        is_indoor_place = kind == 'place' and 'corridor_arrivals' in p and target in network['targets']
+        if target not in reachable_rooms and not is_indoor_place:
             target=routing_target_id(target,routing_entities)
         item['routing']={'type':'target','id':target}
         places.append({k:v for k,v in item.items() if v is not None})
@@ -238,6 +245,8 @@ def main():
     def materialize(layer, feature):
         out=copy.deepcopy(feature); p=out['properties']; kind=LAYER_KINDS.get(layer)
         if kind and 'kind' not in p: p['kind']=kind
+        if layer=='places':
+            p.pop('corridor_arrivals',None)  # only validated targets, not author inputs, go to clients
         if layer=='buildings':
             p.pop('storey_heights_m',None)  # vertical author input, not a tile property
         if layer=='buildings' and 'style_hint' not in p:

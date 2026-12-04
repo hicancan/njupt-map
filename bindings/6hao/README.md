@@ -83,3 +83,35 @@ scheme. The numbered F5 drawing has all 22 distinct labels in the requested
 different openings on the same enclosed room. Counting labels is not a count
 of distinct rooms or a successful route. The lower four storeys are not
 relabeled by extrapolation from F5. See `door-label-coverage.json`.
+
+### Ordinary public-side venue positions (1F–2F)
+
+The existing 中兴报告厅 keeps its original label position. Its two-view,
+in-shell **inner** foyer threshold is a separate schematic arrival input. The
+out-of-shell alternative is absent. Both second-storey sources independently
+name 中会议室 and 大会议室 and draw two openings at each on the shared corridor.
+They are distinct places, not aliases for the first-storey auditorium. The
+two estimates for the four threshold centres differ by 0.47, 0.52, 0.60 and
+0.87 m. Each map point is the mean of those two independent metric projections
+from the four-end-face similarities. These are venue POI/threshold points, not
+drawn room interiors; no room numbers or directions are invented.
+
+The existing authored places layer owns each venue identity, label location,
+parent floor and optional `corridor_arrivals`. The builder accepts only
+distinct finite in-shell points on a declared floor. It submits them as
+explicit destinations (no fabricated room polygons) **only when that floor
+has an authored walking surface**. Wayfind's campus-component test must still
+succeed before the client sees the venue as a routing target. Until that
+happens, ordinary clients retain their building target: a building arrival is
+not a doorway arrival. No global collision, slope or join tolerances change.
+The two second-storey sources are bound by their existing filename/digest in
+`source-inventory.json`; the owner's private arithmetic receipt
+`6hao-meeting-marks-20261204.json` has SHA-256
+`4304f76fdc898a8a39c46afd806679fe061f7f42d469345d6b7111547cc8a901`.
+
+An owner can reproduce every ordinary stop and the two new label positions
+with `PYTHONPATH=. python bindings/6hao/venue_stop_replay.py <hall> <upper-shells> <meetings>`
+using those three checksum-verified, image-free receipts. It reports
+between-view disagreement and compares the metric mean with the **seven
+decimal** WGS84 author encoding; centimetric encoding agreement is not
+centimetric field accuracy.
