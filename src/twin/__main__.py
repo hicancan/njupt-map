@@ -41,7 +41,8 @@ def main():
                   crs='EPSG:32650', local=local, to_wgs=M_TO_WGS,
                   terrain_builder=terrain_builder, indoor_anchors=located_places,
                   storey_resolver=_storey_resolver,
-                  label_parts=args.label_parts, world_report=args.world_report)
+                  label_parts=args.label_parts, world_report=args.world_report,
+                  baked_ground_light=True)
 
 
 if __name__ == '__main__':
