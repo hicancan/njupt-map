@@ -216,3 +216,43 @@ This captures the real road and paving layout after entry cuts. It reads the
 planned hardscape. The raw author-green/road overlap is also reported:
 a road crossing a mapped green area does not entitle two rendered surfaces
 to occupy that same space. It does not infer a sidewalk from a grass tag.
+
+### Authoritative walking versus visible terrain
+
+A pack declaring `ground_support.format = heightfield-walk/1` encodes
+non-rendered support instances using mask 4. The visual audits above **skip**
+those instances. `physical_wet_gate.py` does the converse: it decodes only
+the flagged support, measures its overlap with the known and unresolved wet
+interiors, and runs the actual native controller with all detail loaded.
+Its 33 fixtures comprise a maximum-inscribed-circle centre for each of the
+29 registered known wet regions, both unresolved intersections, and the two
+local dry controls. A reference-only visual pack at a legitimate dry point
+must be refused for lack of authoritative support. Do not substitute old
+walking binaries or material-based classifications.
+
+```sh
+python bindings/land-cover/physical_wet_gate.py REBUILT_DRIVER PAIRED_SITE PHYSICAL_PACK --driver-commit FULL_NATIVE_REV --visual-only-control VISUAL_ONLY_PACK
+```
+
+Projection into wet XY is deliberately **not** enough to classify a surface:
+`validation/first-physical-wet.json` retains the raw projected positive area,
+its underwater ID, actual encoded Z, and the full native bridge crossing.
+The generic audit independently sweeps the mapped bridge alignment by its
+registered deck width and permits a physical overlap only for that named
+water, above at least the full slab thickness. It rejects any unsupported
+lateral spill beyond the actual half-diagonal of one encoded XY position,
+additional stacked surfaces, submerged decks, and all support on unresolved
+water. It does not discard a crossing simply because its endpoints are dry.
+Unexpected wet-centre stands are never moved, and no water level is changed.
+
+In the **first integrated physical candidate** (not final platform signoff),
+all 31 wet starts were refused and both dry checks arrived. The actual
+registered lake crossing added a further 63.375 m native walk to the other
+abutment. Its 354.066 m² projection onto water 001 is 0.531–1.219 m above
+that water, not flat land; after the encoded half-step bound (5.524 mm) no
+support protrudes beyond the registered deck. The unbuffered footprint
+comparison, 0.131 m² difference on the outer side, is retained explicitly.
+No known-water centre, unconfirmed overlap, or other lake gains walkability.
+The full-package pack, runtime and normalized file digests are in the receipt.
+All 861 encoded visual water faces in the frozen V7 pack had identical decoded world-triangle positions to 1 µm across packages
+(not a claim about compressed bytes).

@@ -1,0 +1,18 @@
+{
+  "schema": "axis-independent-physical-gate/1",
+  "native_baseline": "26cc913756a8403de5d73d379416b2372636c76e",
+  "native_candidate": "pin and rebuild the exact integrated commit descended from native_baseline; no mutable working-tree or old binary acceptance",
+  "map_candidate": "clean build of the submitted source and the locked compiler; published entities, model and graph from the same source",
+  "pack_contract": {"manifest_ground_support_format": "heightfield-walk/1", "physical_eager_only_flag": 4, "missing_explicit_support": "reject for walking"},
+  "draw_mutants": ["remove all unowned visual ground/decor instances in eager and streamed sections, retain real world data and coarse buildings", "replace all visual mesh materials with unrelated materials", "add a 0.03m visual lip with a 0.03m centre seam over the public test path and a tall false visual bridge over a synthetic true void"],
+  "equality": "identical decoded physical 3D facets; same Wayfind path; byte-for-byte equal native 60 Hz frame stream [foot coordinates as IEEE-754 bits, support, phase, route cursor] through the terminal state and 120 idle frames",
+  "real_walks": {"gate_to_avenue_nodes": 5, "distance_m": 65.423, "gate_to_library_nodes": 36, "graph_distance_m": 617.16, "endpoint": "registered library exterior entrance 02, no claim of entering the building", "terminal_center_under_0_20m_separate_diagnostic": true, "threshold_metres": 0.18, "body_radius_m": 0.24, "rerouting_or_teleport": false},
+  "survey_contacts": {"uncompressed_lock_sha256": "fb7c74c5315ca7968ab40a1ebd3280a1ee6382b33573a3d85854ff20f53afdd8", "walk_plaza":693, "field_inlay":3329, "ground_truth": "source-approved dry segments only, not watering boundaries"},
+  "independent_witnesses": ["south gate inlay", "old 80mm road surface", "60.946m joint", "our legs 5/6,22/23", "164.478m overlay", "580.795m display joint"],
+  "source_steps": {"library_west": "three transverse offsets, uphill and downhill on registered public 36x145mm structural stair", "negative_controls": "upper lateral side approached from below and above; do not open the registered glass wall"},
+  "controlled_physical_variants": {"continuous": "arrived", "declared_0_145m_step": "arrived", "real_0_35m_vertical_change": "blocked", "true_0_65m_missing_support_over_water_or_void": "blocked even with misleading visible bridge", "old_packs_without_new_contract": "walk unavailable"},
+  "wet_exception": "7107 square metres of disputed eastern park hydrology intentionally have neither a rendered surface nor standable support; not full park coverage",
+  "external_cases_note": "No original package/coordinates for #465 / #88 / 540f were provided. Our fixtures cover the reported mechanisms, not exact replays of those external cases.",
+  "separate_evidence": ["raw physical faces/native walk", "render-only geometry/coverage", "same-camera PNGs", "diagnostic software-renderer timing", "unmeasured device hardware"],
+  "rejection": "Do not combine successes measured on separate input hashes or mask a real obstacle to make a route pass."
+}

@@ -55,3 +55,44 @@ def test_observation_receipts_and_classifications_are_complete():
             assert classes[m["map_id"]] == m["cover"] and m["version"] >= 1
             assert m["source"] in evidence["sources"]
             assert m["iou"] >= evidence["min_iou"] and m["boundary_hausdorff_m"] <= evidence["max_boundary_m"]
+
+
+def test_ground_audits_do_not_count_hidden_support_as_visible_grass():
+    import importlib.util
+    import pytest
+    spec = importlib.util.spec_from_file_location("surface_roles", ROOT / "bindings/land-cover/surface_roles.py")
+    roles = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(roles)
+    manifest = {"ground_support": {"format": "heightfield-walk/1"}}
+    assert roles.surface_role(4, manifest) == "physical"
+    assert roles.surface_role(0, manifest) == roles.surface_role(0, {}) == "visual"
+    assert roles.surface_role(1, manifest) == "coarse"
+    for flags, m in ((4,{}), (5,manifest), (6,manifest), (4,{"ground_support":{"format":"unrecognized"}})):
+        with pytest.raises(ValueError):
+            roles.surface_role(flags,m)
+
+
+def test_support_above_water_requires_a_registered_nonoverlapping_elevated_deck():
+    import importlib.util
+    import numpy as np
+    from shapely import STRtree
+    from shapely.geometry import LineString, Polygon, box
+    spec=importlib.util.spec_from_file_location('bridge_support_gate',ROOT/'bindings/land-cover/bridge_support_gate.py')
+    audit=importlib.util.module_from_spec(spec); spec.loader.exec_module(audit)
+    water=box(0,0,10,10)
+    line=LineString([(-5,5),(15,5)])
+    plan=audit.registered_bridge(line,line,water,{'extension_m':2.,'deck_m':2.})
+    plan.update(water='lake',way='crossing',thickness_m=.32,local_wl_m=0.)
+    assert plan['crossing_m']==10. and plan['footprint'].area==28.
+    def inspect(offset=0.,z=1.,registered=True,stack=False):
+        vertices=np.asarray([[2,4.2+offset,z],[7,4.2+offset,z],[5,5.8+offset,z]])
+        faces=[vertices]* (2 if stack else 1)
+        px=[Polygon(p[:,:2]) for p in faces]
+        return audit.inspect_overwater(px,faces,STRtree(px),water.buffer(-.05),
+                    plan if registered else None,{'lake':water},grid_step_m=1/128.)
+    assert inspect()['pass']
+    assert not inspect(z=.01)['pass']   # paint/ordinary wet ground cannot pose as a bridge
+    assert not inspect(registered=False)['pass']
+    assert inspect(offset=1.)['unregistered_or_outside_quantized_deck_m2']>0.
+    assert not inspect(offset=1.)['pass']
+    assert not inspect(stack=True)['pass']
