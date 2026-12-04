@@ -16,6 +16,7 @@ def mapped_terrain(map_dir, layers, local, area, *, water_styles=None, datum_inf
     if grade and (rows := grade.get('entry_transitions')):
         from twinview_compile.entry_transitions import resolve, tie_to_grade
         requested = {r[k] for r in rows for k in ('width_form', 'threshold_form')}
+        requested.update(fid for row in rows for fid in row.get('replace_forms', ()))
         forms = {p['id']: (p['building'], local(shape(f['geometry'])))
                  for f in json.loads((map_dir / 'layers' / 'building_forms.geojson').read_bytes())['features']
                  if (p := f['properties'])['id'] in requested}
