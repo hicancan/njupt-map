@@ -1,6 +1,6 @@
 use anyhow::{anyhow, ensure, Result};
 use serde_json::{json, Value};
-use std::{env, fs, fs::File, path::Path};
+use std::{env, fs, fs::File, io::{BufWriter, Write}, path::Path};
 use twinview::{
     camera::{CameraLimits, CameraModel, CameraPadding, CameraPose, Viewport},
     input::InputFrame,
@@ -8,6 +8,22 @@ use twinview::{
     scene::{Manifest, Scene},
     walk::{WalkController, WalkProgress, WalkSettings, WalkWorld},
 };
+// Capture literal per-frame bits, not just the final distance or a checksum.
+fn trace_frame(
+    out: &mut Option<BufWriter<File>>,
+    foot: [f64; 3],
+    frame: &twinview::walk::WalkFrame,
+    next: Option<usize>,
+) -> Result<()> {
+    if let Some(w) = out {
+        for v in foot { w.write_all(&v.to_bits().to_le_bytes())?; }
+        w.write_all(&(next.map(|v| v as u64).unwrap_or(u64::MAX)).to_le_bytes())?;
+        let semantics = serde_json::to_vec(&(&frame.support,frame.progress))?;
+        w.write_all(&(semantics.len() as u32).to_le_bytes())?;
+        w.write_all(&semantics)?;
+    }
+    Ok(())
+}
 fn main() -> Result<()> {
     let args: Vec<_> = env::args().collect();
     let dir = Path::new(&args[1]);
@@ -47,6 +63,7 @@ fn main() -> Result<()> {
         )
     };
     let n = path.len();
+    let mut trace = env::var_os("AXIS_FRAME_TRACE").map(File::create).transpose()?.map(BufWriter::new);
     let end = match path.last().ok_or_else(|| anyhow!("empty route"))? {
         RoutePoint::Level { position, .. } | RoutePoint::Ground(position) => model
             .local_xy(*position)
@@ -98,6 +115,7 @@ fn main() -> Result<()> {
         let foot = f
             .foot_m
             .ok_or_else(|| anyhow!("lost support at frame {i}"))?;
+        trace_frame(&mut trace, foot, &f, c.guide(&world).map(|g| g.next_index))?;
         if let Some(p) = prev {
             travelled += (foot[0] - p[0]).hypot(foot[1] - p[1]);
             max_dz = max_dz.max((foot[2] - p[2]).abs());
@@ -130,6 +148,7 @@ fn main() -> Result<()> {
                     final_xyz = q
                         .foot_m
                         .ok_or_else(|| anyhow!("lost contact after arrival"))?;
+                    trace_frame(&mut trace, final_xyz, &q, c.guide(&world).map(|g| g.next_index))?;
                     largest_drift =
                         largest_drift.max((final_xyz[0] - foot[0]).hypot(final_xyz[1] - foot[1]));
                     phases.insert(serde_json::to_string(&q.progress)?);
@@ -144,5 +163,6 @@ fn main() -> Result<()> {
             break;
         }
     }
+    if let Some(w) = &mut trace { w.flush()?; }
     Ok(())
 }
