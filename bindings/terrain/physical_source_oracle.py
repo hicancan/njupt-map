@@ -25,7 +25,18 @@ def make(root):
     campus=local(shape(layers['campuses'][0]['geometry']));area=campus.buffer(250)
     rule=json.loads((root/'twin/landscape/ground.json').read_bytes())
     t,near=mapped_terrain(root/'map',layers,local,area,water_styles=rule['lake_relief'])
-    dom,records,wet=terrain_support(t,area,near)
+    raw_water=[(f['properties']['id'],local(shape(f['geometry']))) for f in layers['waters']]
+    dom,records,wet=terrain_support(t,area,near,authored_water=(p for _,p in raw_water))
+    # This is an author-source coverage test, not a visual material or a
+    # whole-body crossing test. Opaque bridge/deck overrides are checked by QA.
+    narrowest_inset=.05
+    def raw_wet_rows():
+        for key,poly in raw_water:
+            interior=poly.buffer(-narrowest_inset).intersection(dom)
+            yield [key, round(interior.area,6), round(interior.difference(wet).area,9)]
+    water_audit=list(raw_wet_rows())
+    if any(failed for _,_,failed in water_audit):
+        raise ValueError('physical wet exclusion omits positive original water evidence')
     solids=tuple(records); polys=[p for p,_ in solids];tree=STRtree(polys)
     # Canonical checksum of every input face's coordinates and heights (local
     # micrometres). No IDs, order, private frames or encoded draw material.
@@ -88,6 +99,9 @@ def make(root):
             'local_zero_egm2008_m':t.origin_m,'input_heightfile_sha256':t.region.field.spec['sha256'],
             'author_terrain_facets':len(solids),'normalized_xyz_um_sha256':source_sha,
             'sparse_domain_m2':round(dom.area,4),'wet_mask_m2':round(wet.area,4),'unknown_wet_m2':round(t.region.water.uncertain.area,4),
+            'original_water_coverage':{'body_count':len(raw_water),'inset_m':narrowest_inset,
+                                  'columns':['water_id','original_inset_area_m2','source_unexcluded_m2'],
+                                  'bodies':water_audit},
             'contract':'Ordinary grade only. No labelled road/entry/bridge override is inferred from appearance. A positive point must lie on exactly one physical grade; unsurveyed and wet ordinary ground must be absent. Per-point metric below uses absolute local Z metres, not absolute DSM elevation.',
             'probes':selected}
 
