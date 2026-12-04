@@ -838,7 +838,51 @@
   "unchanged_near": {
     "baseline_pack": "9b407cf475b77aa2e0f51148e40f2f31138019dfa077da2ca67a281b8c959b23",
     "old_triangles": 115,
-    "unchanged_triangles": 115
+    "unchanged_triangles": 115,
+    "same_facet_identity": true,
+    "near_water_surface_delta": {
+      "仙林/waters/001": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/002": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/003": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/004": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/015": {
+        "covered_in_both": true,
+        "iou": 0.99972854,
+        "symmetric_difference_m2": 0.0192402,
+        "xy_hausdorff_m": 0.0039121,
+        "z_envelope_delta_m": 0.0058819,
+        "within_quantization_band": true
+      }
+    },
+    "same_physical_water_within_quantization": true
   },
   "quant_max_m_per_unit": 0.016000001,
   "water_triangles": 861,

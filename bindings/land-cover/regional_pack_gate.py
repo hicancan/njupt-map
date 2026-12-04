@@ -121,6 +121,52 @@ def signature(t):
     return tuple(sorted(tuple(p) for p in np.round(t,6).tolist()))
 
 
+def near_water_delta(old_scene, new_scene, bodies):
+    """Compare wet outline and physical elevation independently of facet identities.
+
+    Assign every non-zero water face clipped to the *same old campus+250m*
+    area to its nearest mapped wet footprint. No snap, geometry reconstruction
+    or tolerance operation is used when calculating the actual overlap areas.
+    This is meaningful even when the dry mesh adopts a new int16 encoding.
+    """
+    layers=load_layers(ROOT)
+    origin=origin_of(layers)
+    clip=_local(shape(layers["campuses"][0]["geometry"]),origin).buffer(250)
+    keys, refs = [], []
+    for b in bodies:
+        g=b.polygon.intersection(clip)
+        if g.area>1e-6:
+            keys.append(b.key); refs.append(g)
+    index=STRtree(refs)
+    packed=[]
+    for ts,gs,ms in (old_scene,new_scene):
+        cut=defaultdict(list); zs=defaultdict(list)
+        for tri,g,mat in zip(ts,gs,ms):
+            if mat!="water" or not g.intersects(clip):
+                continue
+            for piece in polygon_parts(g.intersection(clip)):
+                if piece.area<=1e-7:continue
+                key=keys[int(index.nearest(piece.representative_point()))]
+                cut[key].append(piece)
+                zs[key].extend(float(z) for z in tri[:,2])
+        packed.append(({k:union_all(v) for k,v in cut.items()},zs))
+    out={}
+    for key in keys:
+        a,b=[groups.get(key, Polygon()) for groups,zs in packed]
+        if a.is_empty or b.is_empty:
+            out[key]={"covered_in_both":False}
+            continue
+        r0,r1=[(min(zs[key]),max(zs[key])) for groups,zs in packed]
+        out[key]={"covered_in_both":True,
+                  "iou":round(a.intersection(b).area/a.union(b).area,8),
+                  "symmetric_difference_m2":round(a.symmetric_difference(b).area,7),
+                  "xy_hausdorff_m":round(a.hausdorff_distance(b),7),
+                  "z_envelope_delta_m":round(max(abs(x-y) for x,y in zip(r0,r1)),7),
+                  "within_quantization_band":bool(a.difference(b.buffer(BAND)).area<1e-6
+                      and b.difference(a.buffer(BAND)).area<1e-6)}
+    return out
+
+
 def stats(s):
     if not s:
         return {"n": 0}
@@ -151,10 +197,15 @@ def main(pack, old):
     merged = {z:union_all(gs) for z,gs in by_level.items()}
     water_union = union_all(list(merged.values()))
     if old:
-        ts,_,ms,oldhash,_ = decode(old)
+        ts,old_geoms,ms,oldhash,_ = decode(old)
         old_sigs = Counter(signature(t) for t, mat in zip(ts,ms) if mat == "water")
         near = {"baseline_pack":oldhash, "old_triangles":sum(old_sigs.values()),
-                "unchanged_triangles":sum((old_sigs & packed_signatures).values())}
+                "unchanged_triangles":sum((old_sigs & packed_signatures).values()),
+                "same_facet_identity":old_sigs <= packed_signatures,
+                "near_water_surface_delta":near_water_delta((ts,old_geoms,ms),(triangles,geoms,mats),bodies)}
+        near["same_physical_water_within_quantization"] = all(v.get("covered_in_both") and
+            v["within_quantization_band"] and v["z_envelope_delta_m"]<.02 and v["iou"]>=.99
+            for v in near["near_water_surface_delta"].values())
     else:
         near = None
     def dry_overlap(zone):
@@ -210,7 +261,7 @@ def main(pack, old):
     core_dry, unknown_dry, unknown_wet = dry_overlap(wet_core), dry_overlap(uncertain_core), uncertain_core.intersection(water_union).area
     mask_pass = (min(r["covered_by_correct_level"] for r in pos.values() if r["known_area_m2"]) >= .99
                  and max(core_dry,unknown_dry,unknown_wet,cross) < .001
-                 and (near is None or near["old_triangles"]==near["unchanged_triangles"]))
+                 and (near is None or near["same_physical_water_within_quantization"]))
     return {"scope":"non-coarse eager physical triangles in twin.pack; not a native walking test", "pack_sha256":sha,
             "bodies":pos,"at_levels":totals,"unchanged_near":near,"quant_max_m_per_unit":round(max_scale,9),
             "water_triangles":len(water_idx),"maximum_water_z_error_m":round(max(all_zerr,default=0),7),
