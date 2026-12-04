@@ -5,7 +5,8 @@
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "sources": {
     "observations/providers/osm/仙林/raw.json": "546f5c271e1f303f794ec34f67c4035fe69cdb882f049c9620b7d5d50a86f82d",
-    "observations/spatial/osm_map_20260930.json": "fc9877fcace868c6a9665c600251b2535897ce1cdff8838f49f4847c6a711d95"
+    "observations/spatial/osm_map_20260930.json": "fc9877fcace868c6a9665c600251b2535897ce1cdff8838f49f4847c6a711d95",
+    "observations/providers/osm/仙林/regional-cover-20261204.geojson": "8f6a53910e8c896ed5e408579a5bb58cca454f32d0434ea4c77cd22e239aa067"
   },
   "matches": {
     "greens": [
@@ -1747,6 +1748,24 @@
         "boundary_hausdorff_m": 0.0
       },
       {
+        "map_id": "仙林/greens/197",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/2547932",
+        "version": 1,
+        "cover": "woodland",
+        "iou": 0.999994516,
+        "boundary_hausdorff_m": 0.106795
+      },
+      {
+        "map_id": "仙林/greens/205",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/118942464",
+        "version": 4,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
         "map_id": "仙林/greens/206",
         "source": "observations/providers/osm/仙林/raw.json",
         "osm": "way/155423421",
@@ -1828,6 +1847,15 @@
         "boundary_hausdorff_m": 0.0
       },
       {
+        "map_id": "仙林/greens/216",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155440213",
+        "version": 2,
+        "cover": "woodland",
+        "iou": 0.999580747,
+        "boundary_hausdorff_m": 0.098847
+      },
+      {
         "map_id": "仙林/greens/219",
         "source": "observations/providers/osm/仙林/raw.json",
         "osm": "way/278256724",
@@ -1835,6 +1863,15 @@
         "cover": "grass",
         "iou": 1.0,
         "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/220",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/278265998",
+        "version": 1,
+        "cover": "grass",
+        "iou": 0.999982518,
+        "boundary_hausdorff_m": 0.003616
       },
       {
         "map_id": "仙林/greens/221",
@@ -1918,6 +1955,33 @@
         "boundary_hausdorff_m": 0.004706
       },
       {
+        "map_id": "仙林/greens/231",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/316496468",
+        "version": 2,
+        "cover": "grass",
+        "iou": 0.999918509,
+        "boundary_hausdorff_m": 0.030788
+      },
+      {
+        "map_id": "仙林/greens/232",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/316496469",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/247",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1051727042",
+        "version": 1,
+        "cover": "woodland",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
         "map_id": "仙林/greens/248",
         "source": "observations/providers/osm/仙林/raw.json",
         "osm": "way/1051727043",
@@ -1925,6 +1989,15 @@
         "cover": "woodland",
         "iou": 1.0,
         "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/251",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1051727098",
+        "version": 2,
+        "cover": "woodland",
+        "iou": 0.999991331,
+        "boundary_hausdorff_m": 0.002483
       },
       {
         "map_id": "仙林/greens/252",
@@ -1948,6 +2021,15 @@
         "map_id": "仙林/greens/258",
         "source": "observations/providers/osm/仙林/raw.json",
         "osm": "way/1370671248",
+        "version": 1,
+        "cover": "grass",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/greens/259",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/1370671337",
         "version": 1,
         "cover": "grass",
         "iou": 1.0,
@@ -2019,6 +2101,33 @@
         "boundary_hausdorff_m": 0.0
       },
       {
+        "map_id": "仙林/waters/005",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "relation/18084223",
+        "version": 1,
+        "cover": "lake",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/006",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/89911722",
+        "version": 6,
+        "cover": "water",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/012",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/155408664",
+        "version": 4,
+        "cover": "water",
+        "iou": 0.999999483,
+        "boundary_hausdorff_m": 0.00333
+      },
+      {
         "map_id": "仙林/waters/014",
         "source": "observations/providers/osm/仙林/raw.json",
         "osm": "way/278199965",
@@ -2026,6 +2135,24 @@
         "cover": "lake",
         "iou": 0.999703519,
         "boundary_hausdorff_m": 0.094814
+      },
+      {
+        "map_id": "仙林/waters/015",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/316493069",
+        "version": 1,
+        "cover": "water",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
+      },
+      {
+        "map_id": "仙林/waters/017",
+        "source": "observations/providers/osm/仙林/raw.json",
+        "osm": "way/503323148",
+        "version": 2,
+        "cover": "pond",
+        "iou": 1.0,
+        "boundary_hausdorff_m": 0.0
       },
       {
         "map_id": "仙林/waters/023",
@@ -2053,6 +2180,15 @@
         "cover": "pond",
         "iou": 0.999770635,
         "boundary_hausdorff_m": 0.039221
+      },
+      {
+        "map_id": "仙林/waters/029",
+        "source": "observations/providers/osm/仙林/regional-cover-20261204.geojson",
+        "osm": "way/1525414405",
+        "version": 1,
+        "cover": "lake",
+        "iou": 0.999980004,
+        "boundary_hausdorff_m": 0.004122
       }
     ]
   }

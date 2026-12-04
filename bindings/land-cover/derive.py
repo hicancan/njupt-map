@@ -1,4 +1,4 @@
-"""Compare authored polygons with the two licensed, archived OSM observations.
+"""Compare authored polygons with the licensed, archived OSM observations.
 
 This is a maintainer check, NOT a build input. Import only a physical cover
 label, never the reference geometry or the provider ID into the authored map.
@@ -19,6 +19,7 @@ from shapely.ops import polygonize_full, transform
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ("observations/providers/osm/仙林/raw.json", "observations/spatial/osm_map_20260930.json")
 PROJECT = Transformer.from_crs("EPSG:4326", "EPSG:32650", always_xy=True).transform
+REGIONAL_SOURCE = "observations/providers/osm/仙林/regional-cover-20261204.geojson"
 MIN_IOU = .99
 MAX_BOUNDARY_M = .15
 GREEN = {("landuse", "grass"): "grass", ("landuse", "meadow"): "meadow",
@@ -37,12 +38,24 @@ def classification(tags):
     return None
 
 
+def embedded_line(rec):
+    coords = rec.get("geometry", [])
+    if len(coords) < 2 or not all(isinstance(p, dict) and {"lon", "lat"} <= p.keys() for p in coords):
+        return None
+    return LineString([(p["lon"], p["lat"]) for p in coords])
+
+
 def relation_geometry(relation, lines):
     groups = {"outer": [], "inner": []}
     for m in relation["members"]:
-        if m["type"] != "way" or m["role"] not in groups or m["ref"] not in lines:
+        if m["type"] != "way" or m["role"] not in groups:
             return
-        groups[m["role"]].append(lines[m["ref"]])
+        line = lines.get(m["ref"])
+        if line is None:
+            line = embedded_line(m)
+        if line is None:
+            return
+        groups[m["role"]].append(line)
 
     def rings(parts):
         geoms, cuts, dangles, invalid = polygonize_full(parts)
@@ -66,8 +79,14 @@ def source_features(root):
         nodes = {n["id"]: (n["lon"], n["lat"]) for n in records if n["type"] == "node"}
         lines = {}
         for w in records:
-            if w["type"] == "way" and len(w["nodes"]) >= 2 and all(v in nodes for v in w["nodes"]):
+            if w["type"] != "way" or len(w.get("nodes", ())) < 2:
+                continue
+            if all(v in nodes for v in w["nodes"]):
                 lines[w["id"]] = LineString(nodes[v] for v in w["nodes"])
+            elif len(w.get("geometry", ())) == len(w["nodes"]):
+                line = embedded_line(w)
+                if line is not None:
+                    lines[w["id"]] = line
         for f in records:
             tags = f.get("tags", {})
             selected = classification(tags)
@@ -86,6 +105,18 @@ def source_features(root):
                     ref = {"source": filename, "osm": f'{f["type"]}/{f["id"]}',
                            "version": f["version"], "cover": selected[1]}
                     refs[selected[0]].append((ref, transform(PROJECT, piece)))
+    # A few complete ways were retrieved to check a regional water conflict;
+    # they are slimmed to geometry + geographical tags and source receipts.
+    # The strict same-polygon test, including edge displacement, still applies.
+    regional = (root / REGIONAL_SOURCE).read_bytes()
+    digests[REGIONAL_SOURCE] = hashlib.sha256(regional).hexdigest()
+    for f in json.loads(regional)["features"]:
+        props = f["properties"]
+        selected = classification(props["tags"])
+        if selected:
+            ref = {"source": REGIONAL_SOURCE, "osm": f'way/{props["way"]}',
+                   "version": props["version"], "cover": selected[1]}
+            refs[selected[0]].append((ref, transform(PROJECT, shape(f["geometry"]))))
     return refs, digests
 
 

@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "total": 2453,
+    "rules": {
+      "courtyard": 23,
+      "forecourt": 44,
+      "green": 525,
+      "residence-yard": 411,
+      "road": 174,
+      "shore": 86,
+      "woodland": 1190
+    },
+    "grove_trunks_by_cover": {
+      "grass": 189,
+      "unknown": 307,
+      "woodland": 29
+    }
+  },
+  "candidate": {
+    "total": 1957,
+    "rules": {
+      "courtyard": 23,
+      "forecourt": 44,
+      "green": 29,
+      "residence-yard": 411,
+      "road": 174,
+      "shore": 86,
+      "woodland": 1190
+    },
+    "grove_trunks_by_cover": {
+      "woodland": 29
+    }
+  },
+  "independent_rules_identical": {
+    "courtyard": true,
+    "forecourt": false,
+    "residence-yard": true,
+    "road": true,
+    "shore": true,
+    "woodland": true
+  },
+  "forecourt_positions": {
+    "unchanged_xy": 30,
+    "changed_xy": 14,
+    "max_distance_to_nearest_old_m": 15.8848,
+    "outside_authored_bed": 0
+  }
+}
