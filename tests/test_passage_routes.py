@@ -1,3 +1,5 @@
+import pytest
+
 from math import isclose
 
 from shapely.geometry import LineString, Point, box
@@ -23,7 +25,7 @@ def route(outdoor, *structures, support=None):
     return reconcile(outdoor, structures, project=identity, unproject=identity, support_at=support)
 
 
-def test_passes_nearest_opening_and_keeps_original_graph_identity():
+def test_passes_shortest_supported_opening_and_keeps_original_graph_identity():
     outline = box(0., 0., 4., 8.)
     near = Opening('near', box(-.1, 2., 4.1, 3.5), 2.)
     far = Opening('far', box(-.1, 6., 4.1, 7.5), 2.)
@@ -119,7 +121,6 @@ def test_authorized_passage_works_for_rotated_rounded_model_coordinates():
 
 def test_registry_references_canonical_structure_without_copying_envelope(tmp_path):
     import json
-    import pytest
     from shapely.geometry import mapping
 
     from src.map.passage_routes import load_structures
@@ -149,3 +150,97 @@ def test_entrance_role_cannot_offer_a_second_mouth_as_a_shortcut():
     r, audit = route(old, Structure('hall', p, (Opening('entry', box(-1, 1, 5, 3), 0., 0., 'entrance'),)))
     assert len(r['edges']) == 2
     assert not audit['diverted']
+
+
+def test_compare_whole_route_lengths_not_distance_to_opening():
+    outline = box(0, 0, 6, 10)
+    near = Opening('near', box(-.1, 3.95, 6.1, 5.05), 0.)
+    far = Opening('far', box(-.1, 1.45, 6.1, 2.55), 0.)
+    # Asymmetric road arms make the closer centre more expensive to reach.
+    old = graph([(-1., 1.), (10., 9.)], [(0, 1)])
+    dry = box(-20, -20, 20, 20)
+    centreline = LineString(old['shapes'][0])
+    assert centreline.distance(near.polygon.centroid) < centreline.distance(far.polygon.centroid)
+    candidates = []
+    for op in (near, far):
+        r, audit = reconcile(old, (Structure('gate', outline, (op,)),),
+                             project=identity, unproject=identity, support_area=dry)
+        assert audit['diverted'][0]['openings'] == [op.id]
+        candidates.append(LineString(r['shapes'][0]).length)
+    assert candidates[1] < candidates[0]
+    r, audit = reconcile(old, (Structure('gate', outline, (near, far)),),
+                         project=identity, unproject=identity, support_area=dry)
+    assert audit['diverted'][0]['openings'] == ['far']
+    assert LineString(r['shapes'][0]).length == candidates[1]
+
+
+@pytest.mark.parametrize('angle', [0, 17, 79, 163])
+def test_rc_missing_0942_m_on_the_near_openings_outside_approach(angle):
+    """Recreate the 7c8a RC failure: dry input line, dry mouths, wet detour."""
+    from shapely.affinity import rotate
+    from shapely.ops import unary_union
+
+    def at(g):
+        return rotate(g, angle, origin=(0, 0))
+
+    near = Opening('near', at(box(-.1, 1.25, 4.1, 2.75)), 0.)
+    far = Opening('far', at(box(-.1, 5.25, 4.1, 6.75)), 0.)
+    outline = at(box(0, 0, 4, 9))
+    gap = at(box(4.2, 1.30, 4.2 + .942 / (1 + .2 ** 2) ** .5, 1.65))
+    dry = at(box(-10, -10, 15, 15)).difference(gap)
+    points = [at(Point(xy)).coords[0] for xy in [(-3., 1.), (7., 1.)]]
+    old = graph(points, [(0, 1)])
+    # Replicate the old footprint-only test: all the probes inside the roof
+    # would pass, as would the original straight centreline outside the roof.
+    result, _ = route(old, Structure('portico', outline, (near,)), support=lambda *_: 0.)
+    broken = LineString(result['shapes'][0])
+    assert dry.covers(LineString(points))
+    assert dry.covers(broken.intersection(outline))
+    assert broken.difference(dry).length == pytest.approx(.942, abs=1.e-6)
+
+    def dry_height(x, y):
+        return 0. if dry.covers(Point(x, y)) else None
+
+    def build(g, *openings):
+        return reconcile(g, (Structure('portico', outline, openings),),
+                         project=identity, unproject=identity, support_at=dry_height, support_area=dry)
+
+    result, audit = build(old, near, far)
+    assert audit['diverted'][0]['openings'] == ['far']
+    assert result['nodes'] == old['nodes']
+    assert dry.buffer(-BODY_RADIUS_M).covers(LineString(result['shapes'][0]))
+    assert LineString(result['shapes'][0]).length > broken.length
+
+    cut, audit = build(old, near)
+    assert audit['blocked'] == [
+        {'edge': 0, 'structures': ['portico'], 'reason': 'no_continuously_supported_passage'},
+    ]
+    assert [e[0] for e in cut['edges']] == [0, 1]
+    assert cut['edges'][0][1] != cut['edges'][1][1]
+    tails = [LineString(trace) for trace in cut['shapes']]
+    assert dry.covers(unary_union(tails))
+    assert all(not t.intersects(outline) for t in tails)
+
+    # Wayfind can split that very same input line at an internal node.
+    middle = at(Point(2, 1)).coords[0]
+    noded = graph([*points, middle], [(0, 2), (2, 1)])
+    result, audit = build(noded, near, far)
+    assert [d['openings'] for d in audit['diverted']] == [['far'], ['far']]
+    assert [e[:2] for e in result['edges']] == [[0, 2], [2, 1]]
+    assert dry.covers(LineString(result['shapes'][0] + result['shapes'][1][1:]))
+    cut, audit = build(noded, near)
+    assert [b['edge'] for b in audit['blocked']] == [0, 1]
+    assert all(2 not in e[:2] for e in cut['edges'])
+    assert all(not LineString(t).intersects(outline) for t in cut['shapes'])
+
+
+def test_encoded_route_may_not_bridge_a_gap_narrower_than_the_sample_interval():
+    outline = box(0, 0, 4, 8)
+    opening = Opening('open', box(-.1, 2, 4.1, 4), 0.)
+    old = graph([(-3., 3.), (7., 3.)], [(0, 1)])
+    dry = box(-10, -10, 10, 10).difference(box(4.50, 2.5, 4.51, 3.5))
+    result, audit = reconcile(old, (Structure('portico', outline, (opening,)),),
+                              project=identity, unproject=identity, support_area=dry)
+    assert not audit['diverted']
+    assert audit['blocked'][0]['reason'] == 'no_continuously_supported_passage'
+    assert all(dry.covers(LineString(tail)) for tail in result['shapes'])

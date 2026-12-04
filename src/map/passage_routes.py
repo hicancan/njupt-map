@@ -4,7 +4,6 @@ All geometry below is metric. Inputs are the semantic envelopes and clear apertu
 polygons, not visual paving, a building name, an OSM tag, or inferred air under
 a roof. Nothing here moves the authored linework or relaxes runtime collision.
 """
-from collections import Counter
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from itertools import product
@@ -13,6 +12,7 @@ import json
 
 from shapely.geometry import LineString, Point, shape
 from shapely.ops import transform, unary_union
+from shapely.prepared import prep
 from shapely.strtree import STRtree
 
 # Twinview's default pedestrian radius plus allowance for 7-decimal WGS84 and
@@ -128,28 +128,46 @@ class _Site:
                 # The declared elevation references the aperture centre. An
                 # approach can be sloped; its actual support must exist but
                 # need not equal this one elevation at every mouth.
-                if support_at:
-                    if not op.supports(support_at(centre.x, centre.y)):
-                        continue
-                    probes = [m.interpolate(.5, normalized=True) for m in mouths]
-                    if any((h := support_at(p.x, p.y)) is None or not isfinite(h) for p in probes):
-                        continue
+                if support_at and not op.supports(support_at(centre.x, centre.y)):
+                    continue
                 self.openings.append((op.id, free, centre, mouths, solid, op))
         self.blocked = self.footprint.buffer(clearance, join_style=2)
 
-    def choices(self, line, through):
-        return sorted((o for o in self.openings if not through or (len(o[3]) >= 2 and o[5].role != "entrance")),
-                      key=lambda o: (o[2].distance(line), o[0], o[2].x, o[2].y))
+    def choices(self, through):
+        return [o for o in self.openings if not through or (len(o[3]) >= 2 and o[5].role != "entrance")]
 
 
-def reconcile(outdoor, structures, *, project, unproject, support_at=None, clearance=CLEARANCE_M):
+def _samples(line):
+    n = max(1, ceil(line.length / .10))
+    return (_xy(line.interpolate(k/n, normalized=True)) for k in range(n + 1))
+
+
+def reconcile(outdoor, structures, *, project, unproject, support_at=None, support_area=None,
+              clearance=CLEARANCE_M):
     """Return the same graph with adjusted edge traces and an audit.
 
     Run after Wayfind's intersection/snap stage. Shared interior junctions move
     once, to an opening; originally unrelated paths must not become junctions
     just because the detours share an opening. A segment with no valid passage
-    loses its through connection. Targets never point at abandoned nodes.
+    loses its through connection. Targets may rebind only to a unique
+    retained approach on an original arm.
+    The authored support_area is a metric Polygon/MultiPolygon; support_at
+    supplies the height in the same datum as the registered openings.
     """
+    # Stay a full pedestrian radius inside the terrain's support boundary.
+    # A centreline on the edge of a hole does not sustain the walking body.
+    walkable_area = support_area.buffer(-BODY_RADIUS_M) if support_area is not None else None
+    dry = prep(walkable_area) if walkable_area is not None else None
+
+    def supported(line):
+        # For authored terrain a polygon covers test is exact: sampling alone
+        # could miss a short unsupported interval between adjacent probes.
+        if dry is not None:
+            return dry.covers(line)
+        return support_at is None or all(
+            (z := support_at(*p)) is not None and isfinite(z) for p in _samples(line)
+        )
+
     sites = [_Site(s, support_at, clearance) for s in sorted(structures, key=lambda s: s.id)]
     if len({s.id for s in sites}) != len(sites):
         raise ValueError('duplicate structure routing id')
@@ -159,32 +177,26 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
     original = [tuple(project(*c[:2])) for c in outdoor['nodes']]
     xy = original.copy()
     choices = {}
-    degrees = Counter(n for edge in outdoor['edges'] for n in edge[:2])
-    for i, c in enumerate(original):
-        p = Point(c)
-        # Safe junctions outside the envelopes retain their exact coordinates.
-        contained = [int(j) for j in tree.query(p) if sites[int(j)].footprint.contains(p)]
-        if not contained:
-            continue
-        candidates = []
-        for j in contained:
-            for option in sites[j].choices(p, False):
-                if degrees[i] < 2 and not option[1].covers(p):
-                    continue  # keep the terminal; a cut approach must be audited
-                anchor = p if option[1].covers(p) else option[2]
-                if all(any(o[1].covers(anchor) for o in sites[k].openings) for k in contained):
-                    candidates.append((p.distance(anchor), option[0], _xy(anchor), j, option))
-        if candidates:
-            _, _, xy[i], j, option = min(candidates, key=lambda c: c[:4])
-            choices[i] = {k: next(o for o in sites[k].choices(Point(xy[i]), False)
-                                  if o[1].covers(Point(xy[i]))) for k in contained}
-            choices[i][j] = option
+    incident = {}
+    for a, b, *_ in outdoor['edges']:
+        incident.setdefault(a, []).append((a, b))
+        incident.setdefault(b, []).append((a, b))
 
     def encode(c):
         return [round(v, 7) for v in unproject(*c)]
 
-    nodes = [encode(c) if c != old else original_node
-             for c, old, original_node in zip(xy, original, outdoor['nodes'], strict=True)]
+    def node_coord(n):
+        return encode(xy[n]) if xy[n] != original[n] else outdoor['nodes'][n]
+
+    def crossing(a, b):
+        old = LineString((original[a], original[b]))
+        current = LineString((xy[a], xy[b]))
+        # Query the swept envelope as a vertex may have moved away from its old edge.
+        near = sorted(map(int, tree.query(old.union(current).envelope)))
+        crossed = [j for j in near if (_contains_line_interior(old, sites[j].footprint)
+                                       or _contains_line_interior(current, sites[j].footprint))]
+        return old, current, near, crossed
+
     edges, shapes = [], []
     audit = {'diverted': [], 'blocked': [], 'target_approaches': []}
     tail_for = {}
@@ -196,7 +208,10 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
             start = Point(xy[endpoint])
             if mask.covers(start):
                 continue
-            for part in _parts(current.difference(mask), "LineString"):
+            approaches = current.difference(mask)
+            if walkable_area is not None:
+                approaches = approaches.intersection(walkable_area)
+            for part in _parts(approaches, "LineString"):
                 if part.distance(start) > 1.e-7:
                     continue
                 cs = list(part.coords)
@@ -209,37 +224,33 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
                 tail = LineString(cs)
                 end = _xy(tail.interpolate(tail.length - .02))
                 coord = encode(end)
+                tip = tuple(project(*coord))
+                tail = LineString((tuple(project(*nodes[endpoint])), tip))
+                if _contains_line_interior(tail, mask.buffer(-.015)) or not supported(tail):
+                    break
                 n = len(nodes)
                 nodes.append(coord)
-                xy.append(tuple(project(*coord)))
-                edges.append([endpoint, n, round(start.distance(Point(xy[n])), 3), *metadata])
+                xy.append(tip)
+                edges.append([endpoint, n, round(tail.length, 3), *metadata])
                 shapes.append([nodes[endpoint], nodes[n]])
                 tail_for.setdefault(other, set()).add(n)
                 break
-    for index, (edge, trace) in enumerate(zip(outdoor['edges'], outdoor['shapes'], strict=True)):
-        a, b, _, *metadata = edge
-        if len(trace) != 2 or any(list(p) != list(outdoor['nodes'][n]) for p, n in zip(trace, (a, b))):
-            raise ValueError('structure reconciliation must receive Wayfind’s noded two-point outdoor edges')
-        old = LineString((original[a], original[b]))
-        current = LineString((xy[a], xy[b]))
-        # Query the swept envelope as a vertex may have moved away from its old edge.
-        near = sorted(map(int, tree.query(old.union(current).envelope)))
-        crossed = [j for j in near if (_contains_line_interior(old, sites[j].footprint)
-                                       or _contains_line_interior(current, sites[j].footprint))]
-        if not crossed:
-            edges.append(edge)
-            shapes.append(trace)
-            continue
+    def best_route(a, b, old, near, crossed):
         available = []
         for j in crossed:
             site = sites[j]
+            if any(n in choices and j not in choices[n] and site.footprint.contains(Point(xy[n]))
+                   for n in (a, b)):
+                available.append(())  # unpinned internal vertex stays cut
+                continue
             pinned = [choices[n][j] for n in (a, b) if j in choices.get(n, {})]
             if pinned and any(o != pinned[0] for o in pinned[1:]):
                 available.append(())
                 continue
             through = all(not site.footprint.covers(Point(p)) for p in (original[a], original[b]))
-            available.append((pinned[0],) if pinned else site.choices(old, through))
+            available.append((pinned[0],) if pinned else site.choices(through))
         chosen = None
+        rejected_support = False
         for selection in product(*available):
             marks = [(old.project(o[2]), sites[j].id, _xy(o[2]))
                      for j, o in zip(crossed, selection, strict=True)
@@ -259,9 +270,12 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
             path = tuple(p for i, p in enumerate(path) if not i or p != path[i-1])
             if len(path) < 2:
                 continue
-            geo = [nodes[a], *(encode(c) for c in path[1:-1]), nodes[b]]
+            geo = [node_coord(a), *(encode(c) for c in path[1:-1]), node_coord(b)]
             packed = LineString(tuple(project(*p)) for p in geo)
             if packed.length <= 0:
+                continue
+            if not supported(packed):
+                rejected_support = True
                 continue
             compatible = True
             for j in map(int, tree.query(packed)):
@@ -273,11 +287,12 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
                     # Check the actual encoded track, not merely the reference
                     # elevation. It may be a ramp, but cannot span absent support.
                     for part in _parts(packed.intersection(sites[j].footprint), "LineString"):
-                        n = max(1, ceil(part.length / .10))
-                        if any(not selected[j][5].supports(support_at(*_xy(part.interpolate(k/n, normalized=True))))
-                               for k in range(n + 1)):
+                        if any(not selected[j][5].supports(support_at(*p)) for p in _samples(part)):
                             compatible = False
+                            rejected_support = True
                             break
+                if not compatible:
+                    break
             if not compatible:
                 continue
             # If routing skirted the narrow strip to reach the centre, both
@@ -293,10 +308,109 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
                     break
             if not valid:
                 continue
-            chosen = (geo, round(packed.length, 3), [o[0] for o in selection])
-            break  # deterministic nearest admissible opening, not farthest shortcut
+            score = (packed.length, tuple(o[0] for o in selection), geo)
+            if chosen is None or score < chosen:
+                chosen = score
+        return chosen, rejected_support
+
+    # An OSM vertex can be inside an envelope, splitting a crossing into two
+    # or more arms. Pick one common anchor based on supported *complete arms*,
+    # not the vertex's closest opening (which would pin every arm to it).
+    movable = {}
+    for n, coord in enumerate(original):
+        point = Point(coord)
+        contained = [int(j) for j in tree.query(point) if sites[int(j)].footprint.contains(point)]
+        if not contained:
+            continue
+        proposals = []
+        for j in contained:
+            for option in sites[j].choices(False):
+                if len(incident.get(n, ())) < 2 and not option[1].covers(point):
+                    continue  # don't silently move a terminal target
+                anchor = point if option[1].covers(point) else option[2]
+                pins = {}
+                for k in contained:
+                    matches = [o for o in sites[k].choices(False) if o[1].covers(anchor)]
+                    if not matches:
+                        break
+                    pins[k] = option if j == k else matches[0]
+                else:
+                    proposals.append((_xy(anchor), pins))
+        if not proposals:
+            continue
+        unique = {(c, tuple((j, o[0]) for j, o in sorted(pins.items()))): (c, pins)
+                  for c, pins in proposals}
+        movable[n] = [unique[key] for key in sorted(unique)]
+        movable[n].insert(0, (coord, {}))  # can remain a cut, not a relocated target
+
+    pending = set(movable)
+    while pending:
+        component, stack = [], [min(pending)]
+        pending.remove(stack[0])
+        for n in stack:
+            component.append(n)
+            for edge in incident.get(n, ()):
+                for m in edge:
+                    if m in pending:
+                        stack.append(m)
+                        pending.remove(m)
+        component.sort()
+        arms = sorted({edge for n in component for edge in incident.get(n, ())})
+        best = None
+        # Only shared vertices in the same envelope neighbourhood can couple
+        # these choices; all nonincident road edges keep their original IDs.
+        for indices in product(*(range(len(movable[n])) for n in component)):
+            for n, i in zip(component, indices):
+                xy[n], choices[n] = movable[n][i]
+            disconnected, metres = 0, 0.
+            used_mouths = {}
+            for n in component:
+                for j, opening in choices[n].items():
+                    if len(opening[3]) >= 2 and opening[5].role != "entrance":
+                        used_mouths.setdefault((j, id(opening)), set())
+            for a, b in arms:
+                old, current, near, crossed = crossing(a, b)
+                if not crossed:
+                    metres += current.length
+                    continue
+                route, _ = best_route(a, b, old, near, crossed)
+                if route is None:
+                    disconnected += 1
+                else:
+                    metres += route[0]
+                    for n in (a, b):
+                        for j, opening in choices.get(n, {}).items():
+                            seen = used_mouths.get((j, id(opening)))
+                            if seen is not None and j in crossed:
+                                track = LineString(tuple(project(*p)) for p in route[2])
+                                seen.update(i for i, mouth in enumerate(opening[3])
+                                            if track.distance(mouth) <= WIRE_ALLOWANCE_M)
+            if any(len(mouths) < 2 for mouths in used_mouths.values()):
+                # Do not keep the first half of a failed through passage:
+                # both mouths must connect out to the supported road arms.
+                continue
+            score = (disconnected, metres, indices)
+            if best is None or score < best:
+                best = score
+        for n, i in zip(component, best[2]):
+            xy[n], choices[n] = movable[n][i]
+
+    nodes = [node_coord(n) for n in range(len(original))]
+    for index, (edge, trace) in enumerate(zip(outdoor['edges'], outdoor['shapes'], strict=True)):
+        a, b, _, *metadata = edge
+        if len(trace) != 2 or any(list(p) != list(outdoor['nodes'][n]) for p, n in zip(trace, (a, b))):
+            raise ValueError('structure reconciliation must receive Wayfind’s noded two-point outdoor edges')
+        old, current, near, crossed = crossing(a, b)
+        if not crossed:
+            edges.append(edge)
+            shapes.append(trace)
+            continue
+        chosen, rejected_support = best_route(a, b, old, near, crossed)
         if chosen is None:
-            audit['blocked'].append({'edge': index, 'structures': [sites[j].id for j in crossed]})
+            blocked = {'edge': index, 'structures': [sites[j].id for j in crossed]}
+            if rejected_support:
+                blocked['reason'] = 'no_continuously_supported_passage'
+            audit['blocked'].append(blocked)
             # Retain the attached side of the road as a dead-end up to the
             # clearance boundary. A junction already inside a certified
             # aperture can approach that aperture's solid rim, not cross it.
@@ -307,11 +421,12 @@ def reconcile(outdoor, structures, *, project, unproject, support_at=None, clear
                 for j in near
             ]), metadata)
             continue
-        geo, length, ids = chosen
+        length_m, ids, geo = chosen
+        length = round(length_m, 3)
         edges.append([a, b, length, *metadata])
         shapes.append(geo)
         audit['diverted'].append({'edge': index, 'structures': [sites[j].id for j in crossed],
-                                 'openings': ids, 'metres': length})
+                                 'openings': list(ids), 'metres': length})
 
     active = {n for a, b, *_ in edges for n in (a, b)}
     # An old endpoint inside a wall can only fall back along one of its
