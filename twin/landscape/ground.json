@@ -23,6 +23,12 @@
     "entrance":        null,
     "access_connector": null
   },
+  "paving_partition": {
+    "zone_priority": ["verge_trim", "entry_apron", "promenade", "forecourt"],
+    "field_material": "paving-grey", "inlay_material": "granite-grey",
+    "reserve_layers": ["buildings", "waters", "sports", "greens"],
+    "carriageway_materials": ["asphalt"]
+  },
   "lake_relief": {
     "仙林/waters/001": {"water_material": "water", "wall_material": "shore-masonry"}
   },

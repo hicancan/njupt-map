@@ -1,0 +1,89 @@
+{
+  "map": "5166013b854e6ab609387bd885e64217df8fe4fb",
+  "renderer": "c86ca37d459a2284a80490164445e8faca81e0b4",
+  "baseline_compiler": "5731ae170c8385b9aa132c791b4cb4dd1bad22d8",
+  "isolated_compiler": "018f01aee6539c91b0de8f217ae045e41c3e0023",
+  "isolated_wiring_patch_sha256": "c52d8c88646b86747a6c20738baa0068b2c23cb7296543acc1a127abb2f3e28c",
+  "qa_map_camera_commit": "91afa8dbb2f0061db77a783fd290c487c37e2267",
+  "protocol_sha256": "ce351cbe4fa6282ac458b3740284e61ce3261d682cb184295d73d6743f2a8430",
+  "time": "2026-06-21T12:00:00+08:00",
+  "grade": "normal",
+  "size_px": [
+    960,
+    540
+  ],
+  "camera_evidence": {
+    "gate-eye": {
+      "camera_sha256": "f28433b83e7620fdabafc0f9ae2876716aac176a6ee0703221798a276b008a54",
+      "baseline_png_sha256": "75a79b25ab9c81429f2920f1a781bd8ce690f03b6f83d0ef4de4fa07dd3da710",
+      "candidate_png_sha256": "885cd30d10fe7f4044cf911ed1ffb287d35d94eaafa921172da62df978cca5d3",
+      "changed_pixels_max_rgb_over_3": 29460,
+      "pixel_count": 518400,
+      "rgb_rms_0_255": 18.863496821789933
+    },
+    "avenue-eye": {
+      "camera_sha256": "1f19fef1ce0e0c8bfe8a19662bea3cc456406dc9c28b400e66ab59e1de6d9055",
+      "baseline_png_sha256": "9a5bcd92c7dce5f49031b74e85b6c631affb95ff8688c5fe2195f947a695ee1a",
+      "candidate_png_sha256": "20d90c7b937436b4dc4103ad6ac06d1ce6eceb65596da0b61d626c35dcca7759",
+      "changed_pixels_max_rgb_over_3": 60663,
+      "pixel_count": 518400,
+      "rgb_rms_0_255": 5.593149595913145
+    },
+    "library-approach": {
+      "camera_sha256": "fcfe642f33e38b2c2e5de5f91aa62510789e9098fd912c109f55fa40f115df3a",
+      "baseline_png_sha256": "27bc299e1822d70c8e578ffb180b277910831eacb38d20a706d7ffdf04b721fe",
+      "candidate_png_sha256": "7c178f50c2294c7ce54f49fd0d5f7ec0ec774e6b57ddea751e07432768ce13dc",
+      "changed_pixels_max_rgb_over_3": 18725,
+      "pixel_count": 518400,
+      "rgb_rms_0_255": 11.702774865715105
+    },
+    "campus-ridge": {
+      "camera_sha256": "ede8005e41282086b0011ac47985eac4ec972c66e616de842954e684ea9f8b2f",
+      "baseline_png_sha256": "f5cce0ef297bbef1812454f353dab73fbec991fae46e3394753eef7d40687f20",
+      "candidate_png_sha256": "e7389b9b23886fba8aaeaef1f97eaa024ec2057648dffa5d9bf669e60dd4ba3d",
+      "changed_pixels_max_rgb_over_3": 157,
+      "pixel_count": 518400,
+      "rgb_rms_0_255": 0.5197414480676966
+    }
+  },
+  "orbit": {
+    "baseline": {
+      "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+      "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+      "duration_ms": 30278.261931,
+      "mean_frame_ms": 582.2742679038462,
+      "p95_frame_ms": 814.253476,
+      "first_frame_ms": 427.77421999999996,
+      "frame_count": 52,
+      "loaded_chunks": 191,
+      "scene_bytes": 3615931,
+      "first_frame_scene_bytes": 522790,
+      "geometry_budget": {
+        "crown_instance_bytes": 116688,
+        "crown_instances": 2431,
+        "legacy_foliage_bytes": 66688008,
+        "mesh_bytes": 219918408
+      },
+      "peak_rss_kib": 976672
+    },
+    "isolated": {
+      "backend": "Vulkan: llvmpipe (LLVM 19.1.7, 256 bits)",
+      "frame_completion": "Device::poll(Maintain::Wait); completed GPU work; no frame pipelining",
+      "duration_ms": 30050.349151,
+      "mean_frame_ms": 566.9877198301887,
+      "p95_frame_ms": 948.645419,
+      "first_frame_ms": 637.483149,
+      "frame_count": 53,
+      "loaded_chunks": 191,
+      "scene_bytes": 3590571,
+      "first_frame_scene_bytes": 549643,
+      "geometry_budget": {
+        "crown_instance_bytes": 115728,
+        "crown_instances": 2411,
+        "legacy_foliage_bytes": 66178824,
+        "mesh_bytes": 212007948
+      },
+      "peak_rss_kib": 921168
+    }
+  }
+}
