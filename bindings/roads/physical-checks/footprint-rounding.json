@@ -1,0 +1,333 @@
+{
+  "missing": {
+    "polygon_count": 261,
+    "area_m2": 0.396034773045609,
+    "nearest_source_class_area_m2": {
+      "context_buildings": 0.22213563454611296,
+      "waters": 0.13603770555428008,
+      "other structural boundary": 0.014949534480175887,
+      "buildings": 0.022911898465039826
+    },
+    "hits_route_centerline_m": 0.0,
+    "nearest_route_distance_m": 19.253711126751273,
+    "intersect_route_body_r24cm_m2": 0.0,
+    "erosion_by_5mm_m2": 0.0,
+    "erosion_by_1cm_m2": 0.0,
+    "largest_components": [
+      {
+        "area_m2": 0.023130747278742092,
+        "x": -422.5465162472008,
+        "y": -1350.9607021194306,
+        "nearest_registered_boundary": [
+          "waters",
+          "仙林/waters/012",
+          0.005937029732183449
+        ],
+        "route_dist_m": 706.1594150731988
+      },
+      {
+        "area_m2": 0.022911898465039826,
+        "x": -193.27384724334394,
+        "y": 97.55025660408171,
+        "nearest_registered_boundary": [
+          "buildings",
+          "仙林/工程实验教学部",
+          0.005989103667348143
+        ],
+        "route_dist_m": 446.7519282896226
+      },
+      {
+        "area_m2": 0.018685527145990477,
+        "x": 1599.2827790518256,
+        "y": -42.86127556075403,
+        "nearest_registered_boundary": [
+          "waters",
+          "仙林/waters/029",
+          0.006022221082726063
+        ],
+        "route_dist_m": 1513.8779253787848
+      },
+      {
+        "area_m2": 0.01620611629091684,
+        "x": 1041.7388862612215,
+        "y": 1657.46875,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/139",
+          0.0061203518911231575
+        ],
+        "route_dist_m": 2124.65544790616
+      },
+      {
+        "area_m2": 0.012957106228201454,
+        "x": -665.6255965434543,
+        "y": 1162.0320871531424,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/345",
+          0.006381268209213026
+        ],
+        "route_dist_m": 1596.878982481342
+      },
+      {
+        "area_m2": 0.011285372843219843,
+        "x": 1419.1037390169447,
+        "y": -1424.2152113362936,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/570",
+          0.0060296735930265586
+        ],
+        "route_dist_m": 1472.7255698190897
+      }
+    ],
+    "overlap_with_deep_water": {
+      "inside_original_water_5cm_m2": 0.0,
+      "inside_compiled_water_5cm_m2": 0.0
+    }
+  },
+  "extra": {
+    "polygon_count": 221,
+    "area_m2": 0.42619929283225116,
+    "nearest_source_class_area_m2": {
+      "context_buildings": 0.3097506380928861,
+      "buildings": 0.0023043967334089484,
+      "waters": 0.11258300657278185,
+      "other structural boundary": 0.0015612514331742895
+    },
+    "hits_route_centerline_m": 0.0,
+    "nearest_route_distance_m": 33.47736062798109,
+    "intersect_route_body_r24cm_m2": 0.0,
+    "erosion_by_5mm_m2": 0.0,
+    "erosion_by_1cm_m2": 0.0,
+    "largest_components": [
+      {
+        "area_m2": 0.0505569591784405,
+        "x": 950.460808616453,
+        "y": 716.7129532560589,
+        "nearest_registered_boundary": [
+          "waters",
+          "仙林/waters/005",
+          0.0062339940894242055
+        ],
+        "route_dist_m": 1289.718922319473
+      },
+      {
+        "area_m2": 0.04056222414393673,
+        "x": -948.5125954740289,
+        "y": 727.8984375,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/378",
+          0.00629938037525353
+        ],
+        "route_dist_m": 1415.1926877755209
+      },
+      {
+        "area_m2": 0.019136162486081965,
+        "x": 1164.1455334776806,
+        "y": 792.1015625,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/234",
+          0.0058939128964116926
+        ],
+        "route_dist_m": 1485.8464261442705
+      },
+      {
+        "area_m2": 0.01886741321904406,
+        "x": 354.20022807994565,
+        "y": 1672.8505380091678,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/199",
+          0.00628738506892831
+        ],
+        "route_dist_m": 1933.8554106222018
+      },
+      {
+        "area_m2": 0.017660594013944042,
+        "x": 429.80482025684125,
+        "y": -1223.3430103467565,
+        "nearest_registered_boundary": [
+          "waters",
+          "仙林/waters/023",
+          0.005894712122493534
+        ],
+        "route_dist_m": 534.7314878321822
+      },
+      {
+        "area_m2": 0.014116263372163318,
+        "x": 275.8859696967837,
+        "y": -1380.58203125,
+        "nearest_registered_boundary": [
+          "context_buildings",
+          "仙林/context_buildings/467",
+          0.006155239684022643
+        ],
+        "route_dist_m": 585.4658038692919
+      }
+    ],
+    "overlap_with_deep_water": {
+      "inside_original_water_5cm_m2": 0.0,
+      "inside_compiled_water_5cm_m2": 0.0
+    }
+  },
+  "source_to_pack": [
+    {
+      "xy": [
+        1536.0,
+        480.0
+      ],
+      "distance_boundary_m": 50.08807484548272,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/008",
+        50.091348322321814
+      ],
+      "source_supported_local_25cm_disk_m2": 0.19603428065911477,
+      "packed_supported_local_25cm_disk_m2": 0.19603428065911477,
+      "symdiff_inside_25cm_disk_m2": 0.0
+    },
+    {
+      "xy": [
+        1600.0,
+        320.0
+      ],
+      "distance_boundary_m": 43.39501081821764,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/008",
+        43.39495113121455
+      ],
+      "source_supported_local_25cm_disk_m2": 0.19603428065911477,
+      "packed_supported_local_25cm_disk_m2": 0.19603428065911477,
+      "symdiff_inside_25cm_disk_m2": 0.0
+    },
+    {
+      "xy": [
+        1600.0,
+        320.0
+      ],
+      "distance_boundary_m": 43.39501081821764,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/008",
+        43.39495113121455
+      ],
+      "source_supported_local_25cm_disk_m2": 0.19603428065911477,
+      "packed_supported_local_25cm_disk_m2": 0.19603428065911477,
+      "symdiff_inside_25cm_disk_m2": 0.0
+    },
+    {
+      "xy": [
+        84.65246514390704,
+        -586.5666997260222
+      ],
+      "distance_boundary_m": 39.97068982982987,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/001",
+        39.97035207724029
+      ],
+      "source_supported_local_25cm_disk_m2": 0.19603428065912776,
+      "packed_supported_local_25cm_disk_m2": 0.1960342806591279,
+      "symdiff_inside_25cm_disk_m2": 0.0
+    },
+    {
+      "xy": [
+        86.22590783124545,
+        -586.2226034100386
+      ],
+      "distance_boundary_m": 39.68066966648078,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/001",
+        39.680282057741415
+      ],
+      "source_supported_local_25cm_disk_m2": 0.19603428065911402,
+      "packed_supported_local_25cm_disk_m2": 0.1960342806591279,
+      "symdiff_inside_25cm_disk_m2": 0.0
+    }
+  ],
+  "pack_to_source": [
+    {
+      "xy": [
+        -1203.8203125,
+        1516.1796875
+      ],
+      "distance_boundary_m": 0.00982125319615072,
+      "nearest_raw_feature": [
+        "context_buildings",
+        "仙林/context_buildings/293",
+        0.00982125319615072
+      ],
+      "source_supported_local_25cm_disk_m2": 0.09311201244457475,
+      "packed_supported_local_25cm_disk_m2": 0.0976107620091334,
+      "symdiff_inside_25cm_disk_m2": 0.004498749564558972
+    },
+    {
+      "xy": [
+        -775.1953125,
+        -656.2890625
+      ],
+      "distance_boundary_m": 0.009791054659842466,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/014",
+        0.009791054659842466
+      ],
+      "source_supported_local_25cm_disk_m2": 0.10290717496017546,
+      "packed_supported_local_25cm_disk_m2": 0.09933977054981821,
+      "symdiff_inside_25cm_disk_m2": 0.0035674044103570102
+    },
+    {
+      "xy": [
+        -775.1953125,
+        -656.2890625
+      ],
+      "distance_boundary_m": 0.009791054659842466,
+      "nearest_raw_feature": [
+        "waters",
+        "仙林/waters/014",
+        0.009791054659842466
+      ],
+      "source_supported_local_25cm_disk_m2": 0.10290717496017546,
+      "packed_supported_local_25cm_disk_m2": 0.09933977054981821,
+      "symdiff_inside_25cm_disk_m2": 0.0035674044103570102
+    },
+    {
+      "xy": [
+        -664.3046875,
+        1159.6953125
+      ],
+      "distance_boundary_m": 0.008949257652732736,
+      "nearest_raw_feature": [
+        "context_buildings",
+        "仙林/context_buildings/345",
+        0.008949257652732736
+      ],
+      "source_supported_local_25cm_disk_m2": 0.10248741003859949,
+      "packed_supported_local_25cm_disk_m2": 0.09808557635032539,
+      "symdiff_inside_25cm_disk_m2": 0.004401833688274109
+    },
+    {
+      "xy": [
+        1596.390625,
+        -1347.609375
+      ],
+      "distance_boundary_m": 0.008929482086208676,
+      "nearest_raw_feature": [
+        "context_buildings",
+        "仙林/context_buildings/593",
+        0.008929482086179663
+      ],
+      "source_supported_local_25cm_disk_m2": 0.09355746145226881,
+      "packed_supported_local_25cm_disk_m2": 0.09767378093848739,
+      "symdiff_inside_25cm_disk_m2": 0.0041163194862176705
+    }
+  ],
+  "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+  "source_domain_sha256": "8d07fd7ff27eec18d3a3507dfac1d83e31d93aafd39c3fb64b4ba89478945470",
+  "route_sha256": "fa78f13f5b2772da3d92579656865b926f613d26b11f619ef32ebba14c1a0303"
+}
