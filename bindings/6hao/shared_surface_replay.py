@@ -78,17 +78,21 @@ def run(shell_receipt, surface_receipt, stance_receipt, root=HERE.parents[1]):
         body = [Point(WGS_TO_M(*r['stand'])) for r in refs]
         calc = np.mean(stance_views, axis=0)
         residual = max(Point(p).distance(saved) for p, saved in zip(calc, body, strict=True))
-        polygon_residual = plate.hausdorff_distance(replay)
+        # The old public patch is now part of a larger, independently witnessed
+        # stair lobby/corridor. Check containment without requiring equal extents.
+        polygon_residual = max(Point(q).distance(plate) for q in replay.exterior.coords)
+        contained = plate.buffer(XY_ROUNDING_M).covers(replay)
         continuous = LineString(body).buffer(CORRIDOR_CLEARANCE_M) if len(body) > 1 else body[0].buffer(CORRIDOR_CLEARANCE_M)
         out[floor] = {
             'unserialized_shell_clipping_sqm': round(trace.area-replay.area, 3),
             'authored_surface_sqm': round(plate.area, 3),
-            'plate_hausdorff_after_wgs84_quantization_m': round(polygon_residual, 5),
+            'original_patch_contained_at_wire_precision': bool(contained),
+            'maximum_original_vertex_distance_from_current_plate_m': round(polygon_residual, 5),
             'stand_max_after_wgs84_quantization_m': round(residual, 5),
             'stand_clearance_m': [round(p.distance(plate.boundary), 3) for p in body],
             'continuous_body_path_inside_shared_surface': bool(plate.covers(continuous)),
         }
-        if not (residual <= XY_ROUNDING_M and polygon_residual <= XY_ROUNDING_M and plate.covers(continuous)):
+        if not (residual <= XY_ROUNDING_M and contained and polygon_residual <= XY_ROUNDING_M and plate.covers(continuous)):
             raise ValueError(f'authored shared geometry disagrees with confirmed ordinary stances on floor {floor}')
     return out
 

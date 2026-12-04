@@ -172,3 +172,38 @@ the two adjacent graph segments cross the drawn band. Dividing the model's
 0.431 m seat difference into treads at the entrance would put those steps in
 the wrong place; smoothing terrain through it would turn stairs into a ramp.
 No such geometry or route was generated.
+
+### One ordinary common stair and its landings
+
+The same stair and its adjacent shared entrance to the flight are actually
+drawn on all five levels in ten source images (2/2/1/2/3 views). Each level
+retains its own measured footprint, not a copied plan; their five-way
+intersection is 8.09 m². Paired-view centre differences are 0.24, 0.99, n/a,
+1.53 and 1.25 m. The level-3 photo has no independent second edition.
+Registration precision in centimetres is not claimed.
+
+Only the common strip beside the stair is represented upstairs, not whole
+room wings or room interiors. The second floor includes the visible shared
+meeting-room corridor up to this landing. All four meeting-room stops and
+the landing remain in one component after subtracting a 0.258 m standing
+body from the walking area. The 1F auditorium foyer and this common stair
+are separate patches (a MultiPolygon); they are **not** silently filled or
+joined. No lift, accessible ramp or measured street-level doorway follows
+from the presence of this stair. The stair-side exterior symbol in both 1F
+views is over 20 m from the closest registered entrance; it was not snapped.
+
+For independent source reconstruction run:
+`PYTHONPATH=. python bindings/6hao/shared_stair_replay.py <upper-shells> <stair-marks>`.
+The latter is the owner's `6hao-shared-stair-landing-20261204.json`, SHA-256
+`846922d9cd7103f278660bb9fcd2f8be9e3f29be5941d09f6ec10b1db7981a1d`.
+The source-measured common contacts are 1.95, 1.41, 1.44, 1.59 and 1.78 m
+wide. The audit rejects a solver contact on the blind back of the stair:
+the serialized core and plate share their actual vertices to prevent tiny
+off-side slivers. Measured predicates are in `shared-stair-audit.json`.
+
+The Wayfind author audit produces exactly the four *adjacent* stair spans
+1–2, 2–3, 3–4 and 4–5 for this one shaft. In the released campus component,
+however, **none** survive the independent exterior-connection checks. The
+eight original door coordinates, the release graph and ordinary outdoor
+destinations are unaltered. The preceding 74.14/56.57 m² figures describe
+the original traced venue portions, not the area of these larger patches.

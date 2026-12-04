@@ -1,4 +1,4 @@
-"""The fifth-storey source checkpoint does not imply a floor connector or a live route."""
+"""One observed common stair never implies an exterior or private-room route."""
 import json
 from pathlib import Path
 
@@ -24,9 +24,9 @@ def test_fifth_floor_depiction_only_binds_to_fifth_floor_sources():
     assert evidence["building"] == inventory["building"]
     assert evidence["sources"] == [item["file"] for item in inventory["source"] if item["floor"] == 5]
     assert evidence["depicted_shared_features"] == ["corridor", "stair_landing"]
-    assert evidence["registration"] == "not_established"
+    assert evidence["registration"] == "storey_local_similarity_checked_against_other_storeys"
     assert evidence["site_access"] == "not_verified"
-    assert evidence["published_geometry"] is False
+    assert evidence["published_geometry"] is True
     assert evidence["published_route"] is False
 
 
@@ -44,9 +44,12 @@ def test_evidence_only_fifth_storey_keeps_existing_outdoor_targets_and_emits_no_
     for layer in ("floor_plates", "cores", "rooms", "room_doors"):
         for feature in read(ROOT / "map/layers" / (layer + ".geojson"))["features"]:
             owner = feature["properties"]["parent"]
-            if layer == "floor_plates" and owner in (bid + "/1", bid + "/2"):
-                # Later ordinary assembly-foyer and meeting-corridor observations
-                # cover only these visible portions; neither proves a fifth-floor plate.
+            if layer == "floor_plates" and owner in {f"{bid}/{i}" for i in range(1, 6)}:
+                # Storey-specific common stair lobbies are not whole-storey plates.
                 assert feature["properties"]["coverage"] == "partial"
+                continue
+            if layer == "cores" and owner in {f"{bid}/{i}" for i in range(1, 6)}:
+                assert feature["properties"]["shaft"] == "共用楼梯"
+                assert feature["properties"]["kind"] == "stairs"
                 continue
             assert owner != bid and not owner.startswith(bid + "/"), layer

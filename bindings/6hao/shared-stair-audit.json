@@ -1,0 +1,53 @@
+{
+  "storeys": {
+    "1": {
+      "source_views": 2,
+      "independent_view_max_center_separation_m": 0.236,
+      "core_area_m2": 14.021,
+      "authored_partial_plate_m2": 99.546,
+      "max_wire_geometry_error_m": 0.0061,
+      "shared_open_side_width_m": 1.952,
+      "candidate_spread_outside_observed_contact_m": 0.0
+    },
+    "2": {
+      "source_views": 2,
+      "independent_view_max_center_separation_m": 0.992,
+      "core_area_m2": 17.304,
+      "authored_partial_plate_m2": 142.693,
+      "max_wire_geometry_error_m": 0.0053,
+      "shared_open_side_width_m": 1.405,
+      "candidate_spread_outside_observed_contact_m": 0.0,
+      "meeting_stances_in_same_body_clear_component": 4
+    },
+    "3": {
+      "source_views": 1,
+      "independent_view_max_center_separation_m": null,
+      "core_area_m2": 16.338,
+      "authored_partial_plate_m2": 29.499,
+      "max_wire_geometry_error_m": 0.0042,
+      "shared_open_side_width_m": 1.437,
+      "candidate_spread_outside_observed_contact_m": 0.0
+    },
+    "4": {
+      "source_views": 2,
+      "independent_view_max_center_separation_m": 1.529,
+      "core_area_m2": 16.695,
+      "authored_partial_plate_m2": 29.825,
+      "max_wire_geometry_error_m": 0.0068,
+      "shared_open_side_width_m": 1.594,
+      "candidate_spread_outside_observed_contact_m": 0.0
+    },
+    "5": {
+      "source_views": 3,
+      "independent_view_max_center_separation_m": 1.253,
+      "core_area_m2": 18.271,
+      "authored_partial_plate_m2": 32.67,
+      "max_wire_geometry_error_m": 0.0048,
+      "shared_open_side_width_m": 1.783,
+      "candidate_spread_outside_observed_contact_m": 0.0
+    }
+  },
+  "five_way_stair_overlap_m2": 8.086,
+  "external_route_accepted_here": false,
+  "additional_lifts_assumed": 0
+}
