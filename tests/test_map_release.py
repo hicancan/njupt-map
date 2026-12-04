@@ -41,7 +41,7 @@ class ReleaseAssetsTests(unittest.TestCase):
             file(name, (sources / name).read_bytes())
         region = json.loads((sources / 'map/terrain-region/index.json').read_bytes())
         datum = json.loads((sources / 'twin/landscape/vertical-datum.json').read_bytes())
-        write(self.twin, {'regional_terrain': region, 'vertical_datum': datum}, Section(), Section(), [('0_0', (0, 0, 128, 128), [], Section())])
+        write(self.twin, {'materials': [], 'regional_terrain': region, 'vertical_datum': datum}, Section(), Section(), [('0_0', (0, 0, 128, 128), [], Section(), [])])
 
     def test_stages_exact_twin_pair_with_canonical_space_and_no_unlisted_files(self):
         assets = stage_release(self.root, self.output, 'map-v1.2.3')

@@ -81,12 +81,19 @@ def test_explicit_survey_does_not_switch_to_a_raised_visual_or_make_up_a_surface
     assert abs(column(visual)-.03)<.0001 and abs(column(physical))<1.e-6
     assert {r['material'] for r in visual.refs} == {'joint'}
     assert {r['material'] for r in physical.refs} == {'physical-support'}
-    old = _fixture(tmp_path/'old', declare=False)
+    old = _fixture(tmp_path/'old', declare=False, physical=False)
     with pytest.raises(ValueError, match='cannot substitute display'):
         Faces(old,crop,'physical')
-    unbacked = _fixture(tmp_path/'declared-only', physical=False)
+    with pytest.raises(ValueError, match='requires eager faces'):
+        _fixture(tmp_path/'unbacked', physical=False)
+    # A corrupted/external declaration is still rejected by the reader.
+    import json
+    manifest_file = old/'manifest.json'
+    manifest = json.loads(manifest_file.read_bytes())
+    manifest['ground_support'] = {'format': 'heightfield-walk/1'}
+    manifest_file.write_text(json.dumps(manifest), encoding='utf-8')
     with pytest.raises(ValueError, match='zero support-only'):
-        Faces(unbacked,crop,'physical')
+        Faces(old,crop,'physical')
 
 
 def test_visual_ablation_preserves_real_support_and_mutated_physics_is_detected(tmp_path):
