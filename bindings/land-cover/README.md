@@ -216,3 +216,25 @@ This captures the real road and paving layout after entry cuts. It reads the
 planned hardscape. The raw author-green/road overlap is also reported:
 a road crossing a mapped green area does not entitle two rendered surfaces
 to occupy that same space. It does not infer a sidewalk from a grass tag.
+
+### Authoritative walking versus visible terrain
+
+A pack declaring `ground_support.format = heightfield-walk/1` encodes
+non-rendered support instances using mask 4. The visual audits above **skip**
+those instances. `physical_wet_gate.py` does the converse: it decodes only
+the flagged support, measures its overlap with the known and unresolved wet
+interiors, and runs the actual native controller with all detail loaded.
+Its 33 fixtures comprise a maximum-inscribed-circle centre for each of the
+29 registered known wet regions, both unresolved intersections, and the two
+local dry controls. A reference-only visual pack at a legitimate dry point
+must be refused for lack of authoritative support. Do not substitute old
+walking binaries or material-based classifications.
+
+```sh
+python bindings/land-cover/physical_wet_gate.py REBUILT_DRIVER PAIRED_SITE PHYSICAL_PACK --driver-commit FULL_NATIVE_REV --visual-only-control VISUAL_ONLY_PACK
+```
+
+An intentional, separately authored bridge crossing would require its own
+deck evidence rather than reclassifying the water underneath it. Any
+unexpected positive stand on one of the wet fixtures is kept for inspection
+rather than moving the point or changing a water height.
