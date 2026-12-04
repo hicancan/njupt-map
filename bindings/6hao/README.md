@@ -60,3 +60,26 @@ calculation. An owner with the optional receipt named and hashed in
 `auditorium-support-audit.json` can pass its path as the single argument to
 recompute the two-view comparison. Photo references remain filename/digest
 only; the click receipt and original images are not distributed.
+
+## Common shell checks across all five pictured storeys
+
+Ten photos were compared using the **same** four end-face landmarks for
+fitting and two independent street-side corners for checking. Only the
+exterior strokes are used. For the upper views the intersections are
+estimated on short parts of each face rather than on a drawn column itself.
+The normalized raster widths and comparable residuals are recorded per view in
+`storey-shell-audit.json`. The paired street-corner RMS in metres by level is
+**1.276 / 1.539 / 0.338 / 1.074 / 1.029** (2 / 2 / 1 / 2 / 3 views).
+These are against the mapped shell, not a field survey. The 1F statistic above
+with *three* held-outs also includes a re-entrant corner; it is different by
+design. Overlaying envelopes is not a way to connect different floor strips
+through a roof, void or unsupported level change. Recompute with
+`PYTHONPATH=. python bindings/6hao/storey_shells.py <private upper-storey receipt>`.
+
+The photographed plans are not equally informative about room numbers. F1–4
+give use labels and wall/door marks; they do not give a complete numbering
+scheme. The numbered F5 drawing has all 22 distinct labels in the requested
+522–543 interval **and other labels outside it**. Several numbers identify
+different openings on the same enclosed room. Counting labels is not a count
+of distinct rooms or a successful route. The lower four storeys are not
+relabeled by extrapolation from F5. See `door-label-coverage.json`.

@@ -1,0 +1,13 @@
+{
+  "schema": "storey-label-source-coverage/1",
+  "sources": "source-inventory.json",
+  "classification": "What is readable on photographs; not an access list, room inventory or route-completion claim.",
+  "storeys": {
+    "1": {"source_views": 2, "complete_numbering_visible": false, "ordinary_named_venue": ["中兴报告厅"], "numbered_threshold_coverage": null},
+    "2": {"source_views": 2, "complete_numbering_visible": false, "ordinary_named_venue": ["中会议室", "大会议室"], "numbered_threshold_coverage": null},
+    "3": {"source_views": 1, "complete_numbering_visible": false, "ordinary_named_venue": [], "numbered_threshold_coverage": null},
+    "4": {"source_views": 2, "complete_numbering_visible": false, "ordinary_named_venue": [], "numbered_threshold_coverage": null},
+    "5": {"source_views": 3, "numbered_drawing": "IMG_20261204_110958.jpg", "requested_label_interval_inclusive": [522, 543], "number_of_distinct_legible_labels_in_interval": 22, "number_of_independent_rooms_in_interval": null, "other_labels_outside_interval_are_present": true, "exterior_to_numbered_thresholds_accepted": 0}
+  },
+  "interpretation": "A visible jamb is not an official number. Numbers in the requested fifth-storey slice include different thresholds on the same enclosed volume. Named occurrences or departments mentioned by a directory are not identified with any unnamed wall opening by position alone. Never propagate the fifth-storey numbering pattern to lower storeys."
+}
