@@ -9,6 +9,8 @@
                        "defaults": { "w_m": 3.6, "h_m": 3.6, "grid_m": [1.2, 1.2], "frame_m": 0.05 } },
   "pier":            { "generator": "pier", "materials": { "body": "@wall" },
                        "defaults": { "w_m": 0.5, "depth_m": 0.15 } },
+  "pier-light":      { "generator": "pier", "materials": { "body": "concrete-light" },
+                       "defaults": { "w_m": 0.5, "depth_m": 0.15 } },
   "floor-band":      { "generator": "band", "materials": { "body": "paint-grey" },
                        "defaults": { "h_m": 0.3, "depth_m": 0.08 } },
   "cornice":         { "generator": "band", "materials": { "body": "paint-grey" },
