@@ -2,6 +2,7 @@
   "product": "Copernicus GLO-30 Public DSM",
   "release": "2021 public cloud-optimized GeoTIFF collection as distributed in the Registry of Open Data",
   "doi": "https://doi.org/10.5270/esa-c5d3d65",
+  "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
   "provider_description": "https://registry.opendata.aws/copernicus-dem/",
   "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
   "source_url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E118_00_DEM/Copernicus_DSM_COG_10_N32_00_E118_00_DEM.tif",
