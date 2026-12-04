@@ -121,7 +121,8 @@ class _Site:
             for free in _parts(self.footprint.intersection(aperture).difference(solid), "Polygon"):
                 contact = free.buffer(1.e-7).intersection(self.footprint.boundary)
                 mouths = tuple(p for p in _parts(contact, "LineString") if p.length > .001)
-                if len(mouths) < (2 if op.role == "through" else 1):
+                if (len(mouths) < (2 if op.role == "through" else 1)
+                        or (op.role == "entrance" and len(mouths) != 1)):
                     continue
                 centre = free.centroid if free.covers(free.centroid) else free.representative_point()
                 # The declared elevation references the aperture centre. An
