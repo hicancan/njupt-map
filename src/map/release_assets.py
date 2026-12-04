@@ -14,9 +14,8 @@ from twinview_compile.pack import FORMAT, PACK_NAME, read_packed_section, valida
 
 SPACE = Path('space', '仙林')
 TWIN_BASE = SPACE / 'twin'
-SPACE_FILES = ('entities.json', 'network.json', 'indoor.json', 'basemap.pmtiles')
+SPACE_FILES = ('entities.json', 'network.json', 'indoor.json')
 MAP_SOURCE_FILES = ('campus.qgs', 'terrain-grade.json')
-LEGACY_MODELS = (('campus.bin', 'models.bin'), ('campus.json', 'models.json'))
 QA_FILES = ('basemap.geojson', 'basemap-preview.png', 'checks.json')
 
 
@@ -42,7 +41,7 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
         raise ValueError('authored map checks failed')
     network = (authored / 'network.json').read_bytes()
     graph_format = json.loads(network).get('format')
-    if graph_format not in ('wayfind-graph/1', 'wayfind-graph/2'):
+    if graph_format != 'wayfind-graph/2':
         raise ValueError('unsupported authored routing graph format')
     twin = root / 'build' / 'twin'
     twin_manifest = (twin / 'manifest.json').read_bytes()
@@ -72,19 +71,17 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
     release_space = output / SPACE
     release_space.mkdir(parents=True, exist_ok=True)
 
-    def stage_artifact(path: Path, key: str, data: bytes):
+    def stage_artifact(path: Path, data: bytes):
         target = output / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        manifest['artifacts'][key] = _receipt(data)
+        manifest['artifacts'][path.as_posix()] = _receipt(data)
 
     for name in SPACE_FILES:
-        stage_artifact(SPACE / name, name, network if name == 'network.json' else (authored / name).read_bytes())
-    for source, name in LEGACY_MODELS:
-        stage_artifact(SPACE / name, name, (root / 'map' / 'models' / source).read_bytes())
+        stage_artifact(SPACE / name, network if name == 'network.json' else (authored / name).read_bytes())
     for name, data in (('manifest.json', twin_manifest), (PACK_NAME, twin_pack)):
         path = TWIN_BASE / name
-        stage_artifact(path, path.as_posix(), data)
+        stage_artifact(path, data)
 
     qa_space = root / 'build' / 'qa' / SPACE.name
     qa_space.mkdir(parents=True, exist_ok=True)
@@ -105,9 +102,7 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
             tar.add(root / 'map' / name, arcname=f'map/{name}')
         for name in manifest['layers']:
             tar.add(output / 'map' / 'layers' / name, arcname=f'map/layers/{name}')
-        for source, _ in LEGACY_MODELS:
-            tar.add(root / 'map' / 'models' / source, arcname=f'map/models/{source}')
-        for name in (*SPACE_FILES, *(name for _, name in LEGACY_MODELS)):
+        for name in SPACE_FILES:
             tar.add(release_space / name, arcname=(SPACE / name).as_posix())
         for name in ('manifest.json', PACK_NAME):
             path = TWIN_BASE / name

@@ -44,7 +44,7 @@
 
 ## 实时模型
 
-`uv run python -m src.runtime.forms <目录> --blender <blender.exe>` 从 Blender 提取外观三角形，并写出点选用的 `building_forms.geojson`；`uv run python -m src.runtime.models <目录>` 把它们放到作者轮廓上，烘焙成 `map/models/campus.bin` 和 `campus.json`。网页和安卓画同一份缓冲区，地图发布直接带上它。
+校园建筑、场地和楼层由 `map/layers` 与 `twin/` 描述。运行 `uv run python -m src.twin`，通过 Twinview 编译器生成三端共用的场景清单与 `twin.pack`。Blender 工程保留为独立的编辑和渲染资产。
 
 本机完整检查使用 Python 3.12、uv 与已安装的 Blender 5.2：
 
