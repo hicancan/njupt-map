@@ -23,7 +23,8 @@ from shapely.geometry.polygon import orient
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.map.authored import _local, load_layers, origin_of
-from src.twin.pack import COARSE, load_pack, read_packed_section
+from src.twin.pack import load_pack, read_packed_section
+from surface_roles import is_authoritative, surface_role
 from twinview_compile.regional_water import Body, partition, water_contour
 
 # Up to 16 mm/encoded position unit in the candidate's 1024 m terrain tiles.
@@ -61,13 +62,16 @@ def physical_refs():
     return bodies, crest, original
 
 
-def decode(pack):
+def decode(pack, *, physical=False):
     m, b = load_pack(pack)
+    declared = is_authoritative(m)
+    if physical and not declared:
+        raise ValueError("no authoritative heightfield-walk/1 ground in this pack")
     meshes, vertices, ix, instances = read_packed_section(b, m["eager"])
     tris, masks, mats = [], [], []
     max_scale = 0.
     for x, y, z, qx, qy, qz, qw, ref, _, _, flags, _ in instances:
-        if flags & COARSE:
+        if surface_role(flags,m) != ("physical" if physical else "visual"):
             continue
         if (qx, qy, qz, qw) != (0, 0, 0, 32767) or ref < m["palette"]["count"]:
             raise ValueError("this test needs a transform decoder for a new eager terrain format")
