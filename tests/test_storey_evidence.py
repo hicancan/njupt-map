@@ -64,10 +64,10 @@ class StoreyEvidenceTests(unittest.TestCase):
         def run(bid):
             inst=[Instance(0,0,0,0,building=0,room=0),Instance(1,0,0,0,building=bid,room=1),
                   Instance(1,1,0,0,building=0,room=NONE)]
-            mf=dict(buildings=['C/X','C/Y'],rooms=['C/R1','C/R2'],materials=[dict(emission='room')])
+            mf=dict(buildings=['C/X','C/Y'],rooms=['C/R1','C/R2'],materials=[dict(emission='room',pattern={'kind':'glass'})])
             with TemporaryDirectory() as directory:
                 path=Path(directory)
-                write(path,mf,Section([shared]),Section(),[('0_0',(0,0,128,128),[0,1],Section([local],inst))])
+                write(path,mf,Section([shared]),Section(),[('0_0',(0,0,128,128),[0,1],Section([local],inst),['building'])])
                 manifest,blob=load_pack(path)
             return coverage(manifest,blob,{'C/R1':'C/X/1','C/R2':'C/X/2'})
         self.assertEqual(run(0)['rooms_with_lightable_glass'],2)

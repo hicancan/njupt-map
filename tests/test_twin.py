@@ -110,9 +110,9 @@ class WireTests(unittest.TestCase):
     def test_writer_ranges_and_layout_rejection(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
-            manifest = {}
+            manifest = {"materials": []}
             raw = encode(Section())
-            size = write(path, manifest, Section(), Section(), [('0_0', [0, 0, 128, 128], [], Section())])
+            size = write(path, manifest, Section(), Section(), [('0_0', [0, 0, 128, 128], [], Section(), [])])
             loaded, wire = load_pack(path)
             self.assertEqual({p.name for p in path.iterdir()}, {'manifest.json', 'twin.pack'})
         self.assertEqual(loaded, manifest)

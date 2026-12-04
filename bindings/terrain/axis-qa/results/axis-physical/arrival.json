@@ -1,0 +1,32 @@
+{
+  "registered_entrances_to_target_m": {
+    "仙林/图书馆/entrance/01": 14.647450712369045,
+    "仙林/图书馆/entrance/02": 4.098607653039338e-05,
+    "仙林/图书馆/entrance/03": 64.44803334110252
+  },
+  "nearest_target": "仙林/图书馆/entrance/02",
+  "source_target_to_actual_shell_m": 0.005145897084707069,
+  "at_arrival_event": {
+    "centre_to_target_m": 0.2535576917576845,
+    "frozen_other_diagnostic_centre_below_0_20m_pass": false,
+    "centre_to_shell_m": 0.258583759041614,
+    "inside_building": false,
+    "tangential_wall_projection_delta_m": 0.00779443238450465,
+    "segment_length_inside_building_m": 0.0,
+    "body_edge_to_shell_m": 0.018583759041614023
+  },
+  "after_native_braking_2s": {
+    "centre_to_target_m": 0.23591177152757162,
+    "frozen_other_diagnostic_centre_below_0_20m_pass": false,
+    "centre_to_shell_m": 0.24095804362641865,
+    "inside_building": false,
+    "tangential_wall_projection_delta_m": 0.00685532556975781,
+    "segment_length_inside_building_m": 0.0,
+    "body_edge_to_shell_m": 0.0009580436264186587
+  },
+  "phase": {
+    "phase": "arrived"
+  },
+  "continues_into_building": false,
+  "scope": "Registration and reachable outdoor contact only; neither door opening nor a subsequent indoor route is established."
+}

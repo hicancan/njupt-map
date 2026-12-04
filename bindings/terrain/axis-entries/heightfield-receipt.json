@@ -1,0 +1,613 @@
+{
+  "protocol": "library-exterior-structural-field/1",
+  "scope": "Public outdoor west stair and ground beside it; no opening or indoor connection inferred.",
+  "pack": {
+    "sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+    "manifest_sha256": "670a0fde04f070bc03e28452bc8d1a040fe5d88c5d7e2fa0c812f06feb4e3898",
+    "bytes": 5836809,
+    "manifest_bytes": 214401,
+    "eager_range_bytes": 2047125
+  },
+  "source_inputs": {
+    "exterior_profile_source": "02671c314ee0a121c55bdc31c1d8d322e55f67d4",
+    "author_evidence": "twin/buildings/图书馆.json::terraced_atrium and basis.inferred; map/terrain-grade.json::entry_transitions",
+    "paired_site_sha256": {
+      "entities.json": "8035aebf808c16b9517b835dd6edfdcc15e5e3c6c3ebd81f2f5277e070de1e4d",
+      "model.json": "25f1e55deffd3942b7248ed7e3c1623d0bcc6ff7cdb298774a266eee39da097f",
+      "network.json": "ae6fdee57493785adc582f5c771f40274f346d9eeb87746d2e1ab38cfb32eeb2"
+    },
+    "native_runtime_source": "c281b627180f0a4108c0e19e7b04cd10adfcb2c8",
+    "native_walk_probe_sha256": "61e4c39f3085ae7a7a2bafba2adee4c3eb2bd72731e84266fdfcbe045592c2ea",
+    "native_render_sha256": "9d8006df7261ee3d92c18c6f322fe28698a278e63d334b7c608277a32fc4ac24"
+  },
+  "author_stations": {
+    "riser_count": 36,
+    "riser_height_m": 0.145,
+    "tread_depth_m": 0.39,
+    "landing_depth_m": 2.1,
+    "nosing_render_only_m": 0.025,
+    "physical_faces": 37,
+    "indoor_door_coincidence": false,
+    "nearest_registered_door_offset_m": 4.964
+  },
+  "physical_heights": {
+    "outside": {
+      "stations": 730,
+      "matched": 730,
+      "multi_level": 0,
+      "max_abs_error_m": 0.0039029816558073804,
+      "failures": []
+    },
+    "treads": {
+      "stations": 108,
+      "matched": 108,
+      "multi_level": 0,
+      "max_abs_error_m": 0.0037882967847657767,
+      "failures": []
+    },
+    "upper_landing": {
+      "stations": 3,
+      "matched": 3,
+      "multi_level": 0,
+      "max_abs_error_m": 0.0021492032152359286,
+      "failures": []
+    }
+  },
+  "unchanged_800_positions": {
+    "total": 800,
+    "dry_expected": 730,
+    "real_occupied_expected": 70,
+    "occupied_with_dry_support": [],
+    "front_u_m": 65.70140832453035,
+    "detailed_stone_wall": [
+      {
+        "y_m": -207.69248555714265,
+        "height_above_base_m": 0.07,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -207.69248555714265,
+        "height_above_base_m": 0.3,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -207.69248555714265,
+        "height_above_base_m": 1.2,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -207.69248555714265,
+        "height_above_base_m": 2.05,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -179.25029398387298,
+        "height_above_base_m": 0.07,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -179.25029398387298,
+        "height_above_base_m": 0.3,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -179.25029398387298,
+        "height_above_base_m": 1.2,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      },
+      {
+        "y_m": -179.25029398387298,
+        "height_above_base_m": 2.05,
+        "wall_present": true,
+        "min_abs_front_error_m": 0.0006656867917627096
+      }
+    ]
+  },
+  "native_test_defaults": {
+    "body_radius_m": 0.24,
+    "maximum_step_m": 0.18,
+    "maximum_slope": 0.78,
+    "dt_s": 0.016666666666666666
+  },
+  "native_results": [
+    {
+      "case": {
+        "kind": "ascend",
+        "y_m": -199.471397,
+        "pass": true
+      },
+      "phase": {
+        "phase": "arrived"
+      },
+      "start_offset_m": 0.0,
+      "frames": 683,
+      "travelled_xy_m": 16.873854166669048,
+      "target_xy_error_m": 0.024999999788079208,
+      "max_frame_dz_m": 0.1484375,
+      "foot_m": [
+        66.83400000003404,
+        -199.47139700036703,
+        -9.828125
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "descend",
+        "y_m": -199.471397,
+        "pass": true
+      },
+      "phase": {
+        "phase": "arrived"
+      },
+      "start_offset_m": 0.0,
+      "frames": 683,
+      "travelled_xy_m": 16.873854166669027,
+      "target_xy_error_m": 0.024999999788100524,
+      "max_frame_dz_m": 0.1484375,
+      "foot_m": [
+        49.983999999819765,
+        -199.47139700175987,
+        -15.054327148440317
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "ascend",
+        "y_m": -193.471397,
+        "pass": true
+      },
+      "phase": {
+        "phase": "arrived"
+      },
+      "start_offset_m": 0.0,
+      "frames": 683,
+      "travelled_xy_m": 16.873854166669048,
+      "target_xy_error_m": 0.024999999671663886,
+      "max_frame_dz_m": 0.1484375,
+      "foot_m": [
+        66.83399999980121,
+        -193.47139700222618,
+        -9.828125
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "descend",
+        "y_m": -193.471397,
+        "pass": true
+      },
+      "phase": {
+        "phase": "arrived"
+      },
+      "start_offset_m": 0.0,
+      "frames": 683,
+      "travelled_xy_m": 16.873854166669027,
+      "target_xy_error_m": 0.024999999671685202,
+      "max_frame_dz_m": 0.1484375,
+      "foot_m": [
+        49.98399999947052,
+        -193.4713970012977,
+        -15.054327148445774
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "ascend",
+        "y_m": -187.471397,
+        "pass": true
+      },
+      "phase": {
+        "phase": "arrived"
+      },
+      "start_offset_m": 0.0,
+      "frames": 683,
+      "travelled_xy_m": 16.873854166669048,
+      "target_xy_error_m": 0.024999999438833242,
+      "max_frame_dz_m": 0.1484375,
+      "foot_m": [
+        66.83400000015045,
+        -187.47139700268977,
+        -9.828125
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "descend",
+        "y_m": -187.471397,
+        "pass": true
+      },
+      "phase": {
+        "phase": "arrived"
+      },
+      "start_offset_m": 0.0,
+      "frames": 683,
+      "travelled_xy_m": 16.873854166669027,
+      "target_xy_error_m": 0.02499999943885456,
+      "max_frame_dz_m": 0.1484375,
+      "foot_m": [
+        49.983999999586935,
+        -187.47139700036846,
+        -15.054327148443955
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "blocked-side",
+        "from_y_m": -209.55,
+        "to_y_m": -205.5,
+        "pass": true
+      },
+      "phase": {
+        "phase": "blocked"
+      },
+      "start_offset_m": 0.0,
+      "frames": 124,
+      "travelled_xy_m": 1.6687915039109384,
+      "target_xy_error_m": 2.380062662569429,
+      "max_frame_dz_m": 0.00042462845010682315,
+      "foot_m": [
+        61.49999999962995,
+        -207.88006266443207,
+        -15.160393707398182
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "blocked-side",
+        "from_y_m": -205.5,
+        "to_y_m": -209.55,
+        "pass": true
+      },
+      "phase": {
+        "phase": "blocked"
+      },
+      "start_offset_m": 0.0,
+      "frames": 135,
+      "travelled_xy_m": 1.9469165039106997,
+      "target_xy_error_m": 2.101937662569668,
+      "max_frame_dz_m": 0.0,
+      "foot_m": [
+        61.499999999655586,
+        -207.4480623391067,
+        -10.9921875
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "blocked-side",
+        "from_y_m": -177.45,
+        "to_y_m": -181.5,
+        "pass": true
+      },
+      "phase": {
+        "phase": "blocked"
+      },
+      "start_offset_m": 0.0,
+      "frames": 122,
+      "travelled_xy_m": 1.6141035842942983,
+      "target_xy_error_m": 2.4347505821860693,
+      "max_frame_dz_m": 0.000525984682598235,
+      "foot_m": [
+        61.49999999948691,
+        -179.06524942014224,
+        -14.784205480162028
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "blocked-side",
+        "from_y_m": -181.5,
+        "to_y_m": -177.45,
+        "pass": true
+      },
+      "phase": {
+        "phase": "blocked"
+      },
+      "start_offset_m": 0.0,
+      "frames": 137,
+      "travelled_xy_m": 2.001603584293946,
+      "target_xy_error_m": 2.0472505821864218,
+      "max_frame_dz_m": 0.0,
+      "foot_m": [
+        61.49999999953716,
+        -179.497250584701,
+        -10.9921875
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "blocked-stone-wall",
+        "y_m": -208.5,
+        "pass": true
+      },
+      "phase": {
+        "phase": "blocked"
+      },
+      "start_offset_m": 0.0,
+      "frames": 94,
+      "travelled_xy_m": 0.9345704481324191,
+      "target_xy_error_m": 1.3142837185342557,
+      "max_frame_dz_m": 0.001000000000084711,
+      "foot_m": [
+        65.48712460608922,
+        -208.50000000120176,
+        -15.070136394119201
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    },
+    {
+      "case": {
+        "kind": "blocked-stone-wall",
+        "y_m": -178.45,
+        "pass": true
+      },
+      "phase": {
+        "phase": "blocked"
+      },
+      "start_offset_m": 0.0,
+      "frames": 94,
+      "travelled_xy_m": 0.9345704481324191,
+      "target_xy_error_m": 1.3142837184178404,
+      "max_frame_dz_m": 0.0007812500000632383,
+      "foot_m": [
+        65.48712460562356,
+        -178.450000002785,
+        -14.673678015952282
+      ],
+      "support": {
+        "kind": "outdoors"
+      }
+    }
+  ],
+  "visual": {
+    "packed_true_canopy_and_skirts": {
+      "caps": {
+        "retained_canopy": {
+          "yes_runtime_cap": 146,
+          "sample_count": 148,
+          "top_heights_m": {
+            "min": -4.8501,
+            "median": -4.8501,
+            "p95": -4.8501,
+            "max": -4.8501
+          }
+        },
+        "retired_step_mass": {
+          "yes_runtime_cap": 0,
+          "sample_count": 371,
+          "top_heights_m": null
+        }
+      },
+      "packed_flight_cheeks": [
+        {
+          "side_y_m": -207.66248555714265,
+          "outside_probe_m": 0.03,
+          "samples": 400,
+          "no_vertical_facet": 0,
+          "no_packed_dry_outside": 0,
+          "no_packed_dry_xy_m": [],
+          "signed_skirt_z_minus_outside_packed_ground_m": {
+            "min": -0.026026,
+            "median": 0.000188,
+            "p95": 0.00346,
+            "max": 0.003632
+          }
+        },
+        {
+          "side_y_m": -179.28029398387298,
+          "outside_probe_m": 0.03,
+          "samples": 400,
+          "no_vertical_facet": 0,
+          "no_packed_dry_outside": 0,
+          "no_packed_dry_xy_m": [],
+          "signed_skirt_z_minus_outside_packed_ground_m": {
+            "min": -0.409604,
+            "median": -0.206694,
+            "p95": -0.012805,
+            "max": -0.003399
+          }
+        }
+      ]
+    },
+    "screens": {
+      "library-west-heightfield.png": "c5d26b306dd7b95e5e7ffc70dc6a07b50f7daba168fe6aae486b34dbcdfa61a2",
+      "library-south-cheek-heightfield.png": "e79458eac3ecde8a5fd78bdab09065cc69ce43971c02ab0aaaa25c5061af7e02"
+    },
+    "time": "2026-06-21T12:00:00+08:00",
+    "grade": "normal",
+    "width": 960,
+    "height": 540,
+    "camera_sha256": {
+      "library-west.json": "902fd9870b659ec0cb61e1e854fd1b3d6a6cfffd08134b30e067403479f7a024",
+      "library-south-cheek.json": "5993a88fcedc4188c8856971873e6fde257b4af9fee9a33d4501ee3c5f64a469"
+    }
+  },
+  "previous_candidates": [
+    {
+      "pack_sha256": "858f501806ff6ea65672c73614811266c7754a634e582b086476e7e90f7882d9",
+      "phase": "physical-858f",
+      "true_positive_up_down": 0,
+      "true_negative_side": 4,
+      "positive_raw_outside_points_with_dry_field": 607,
+      "fixed_outside_grid_total": 800,
+      "physically_occupied_by_registered_stone_geometry": 70,
+      "true_dry_outside_stations": 730,
+      "unexplained_missing_dry_stations": 123
+    },
+    {
+      "pack_sha256": "b07ecb851f0cd324097f2d6bffc71212d95968a3fe2fb167c95f944db4be711c",
+      "phase": "physical-v2",
+      "true_positive_up_down": 6,
+      "true_negative_side": 4,
+      "positive_raw_outside_points_with_dry_field": 730,
+      "fixed_outside_grid_total": 800,
+      "physically_occupied_by_registered_stone_geometry": 70,
+      "true_dry_outside_stations": 730,
+      "unexplained_missing_dry_stations": 0
+    },
+    {
+      "pack_sha256": "bf5529f3f9d8e0f9abe61621b415978c906172301452b3407b563750c233f927",
+      "phase": "physical-bf55",
+      "true_positive_up_down": 6,
+      "true_negative_side": 4,
+      "positive_raw_outside_points_with_dry_field": 730,
+      "fixed_outside_grid_total": 800,
+      "physically_occupied_by_registered_stone_geometry": 70,
+      "true_dry_outside_stations": 730,
+      "unexplained_missing_dry_stations": 0
+    },
+    {
+      "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+      "phase": "physical-shore",
+      "true_positive_up_down": 6,
+      "true_negative_side": 4,
+      "positive_raw_outside_points_with_dry_field": 730,
+      "fixed_outside_grid_total": 800,
+      "physically_occupied_by_registered_stone_geometry": 70,
+      "true_dry_outside_stations": 730,
+      "unexplained_missing_dry_stations": 0
+    }
+  ],
+  "failure_diagnosis_for_858f": {
+    "preexisting_true_walls": {
+      "south_and_north_count": [
+        35,
+        35
+      ],
+      "x_starts_m": 65.70140832453035,
+      "false_exclusions_removed": 123
+    },
+    "fake_nosing_jumps_m": [
+      [
+        52.546875,
+        -0.0078125
+      ],
+      [
+        54.1015625,
+        0.0078125
+      ],
+      [
+        62.296875,
+        -0.0078125
+      ],
+      [
+        63.8515625,
+        0.0078125
+      ]
+    ],
+    "native_compared_no_physics_edits": [
+      {
+        "dir": 1.0,
+        "from_m": -14.6171875,
+        "normal_leg": true,
+        "short_step": [
+          52.1328125,
+          0.1328125
+        ],
+        "strip": true,
+        "wide_central_leg": true,
+        "wide_step": [
+          52.1328125,
+          0.1328125
+        ],
+        "x": 52.1328125,
+        "y": -193.471397
+      },
+      {
+        "dir": 1.0,
+        "from_m": -14.46875,
+        "normal_leg": true,
+        "short_step": [
+          52.515625,
+          0.1328125
+        ],
+        "strip": false,
+        "wide_central_leg": false,
+        "wide_step": null,
+        "x": 52.515625,
+        "y": -193.471397
+      },
+      {
+        "dir": 1.0,
+        "from_m": -14.3218125,
+        "normal_leg": true,
+        "short_step": [
+          52.546875,
+          -0.0078125
+        ],
+        "strip": false,
+        "wide_central_leg": false,
+        "wide_step": null,
+        "x": 52.546875,
+        "y": -193.471397
+      },
+      {
+        "dir": -1.0,
+        "from_m": -10.1171875,
+        "normal_leg": true,
+        "short_step": [
+          63.8515625,
+          -0.0078125
+        ],
+        "strip": false,
+        "wide_central_leg": false,
+        "wide_step": null,
+        "x": 63.8515625,
+        "y": -193.471397
+      },
+      {
+        "dir": -1.0,
+        "from_m": -10.1318125,
+        "normal_leg": true,
+        "short_step": [
+          63.828125,
+          -0.1328125
+        ],
+        "strip": false,
+        "wide_central_leg": false,
+        "wide_step": null,
+        "x": 63.828125,
+        "y": -193.471397
+      }
+    ]
+  }
+}

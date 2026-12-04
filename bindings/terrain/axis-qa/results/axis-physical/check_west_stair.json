@@ -1,0 +1,65 @@
+{
+  "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+  "detail_wall_material": "tile-white",
+  "independent_near_floor_wall_slices_relative_m": [
+    0.25,
+    1.5
+  ],
+  "original_frozen_800": [
+    {
+      "y": -207.69248555714265,
+      "actual_full_detail_wall_crossing_x_m": {
+        "-14.800273895263672": [
+          65.70207214355469,
+          84.08462524414062
+        ],
+        "-13.550273895263672": [
+          65.70207214355469,
+          84.08462524414062
+        ]
+      },
+      "frozen_samples": 400,
+      "ordinary_physical_floor": 365,
+      "no_ordinary_floor": 35,
+      "confirmed_original_solid": 35,
+      "no_floor_outside_confirmed_wall": 0,
+      "floor_inside_confirmed_wall": 0,
+      "source_vs_full_detail_disagreements": 0,
+      "physical_heights_multi": 0
+    },
+    {
+      "y": -179.25029398387298,
+      "actual_full_detail_wall_crossing_x_m": {
+        "-14.800273895263672": [
+          65.70207214355469,
+          84.08462524414062
+        ],
+        "-13.550273895263672": [
+          65.70207214355469,
+          84.08462524414062
+        ]
+      },
+      "frozen_samples": 400,
+      "ordinary_physical_floor": 365,
+      "no_ordinary_floor": 35,
+      "confirmed_original_solid": 35,
+      "no_floor_outside_confirmed_wall": 0,
+      "floor_inside_confirmed_wall": 0,
+      "source_vs_full_detail_disagreements": 0,
+      "physical_heights_multi": 0
+    }
+  ],
+  "strict_800_have_dry_floor": false,
+  "reconciled_800": true,
+  "treads": {
+    "n": 108,
+    "bad_geometry": [],
+    "have_expected_single_floor_and_within_2cm": true,
+    "height_error_m": {
+      "min": 3.9e-05,
+      "median": 0.001914,
+      "p95": 0.003762,
+      "max": 0.003789
+    }
+  }
+}

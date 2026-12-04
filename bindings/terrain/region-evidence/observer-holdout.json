@@ -1,0 +1,41 @@
+{
+  "spacing_m": 32,
+  "heldout_eyes": 861,
+  "heldout_union": {
+    "visible_sample_count": 31047,
+    "outside_issued_mesh_domain": 0,
+    "outside_fraction": 0.0
+  },
+  "fixed_cameras": {
+    "avenue-eye": {
+      "visible_sample_count": 75,
+      "outside_issued_mesh_domain": 0,
+      "outside_fraction": 0.0,
+      "eye_minus_dsm_m": 1.906
+    },
+    "campus-ridge": {
+      "visible_sample_count": 37631,
+      "outside_issued_mesh_domain": 3682,
+      "outside_fraction": 0.097844862,
+      "missing_xy_bounds_m": [
+        -7328,
+        -320,
+        4416,
+        5408
+      ],
+      "eye_minus_dsm_m": 944.9
+    },
+    "gate-eye": {
+      "visible_sample_count": 90,
+      "outside_issued_mesh_domain": 0,
+      "outside_fraction": 0.0,
+      "eye_minus_dsm_m": 2.15
+    },
+    "library-approach": {
+      "visible_sample_count": 14,
+      "outside_issued_mesh_domain": 0,
+      "outside_fraction": 0.0,
+      "eye_minus_dsm_m": 0.859
+    }
+  }
+}

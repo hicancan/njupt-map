@@ -36,7 +36,12 @@ class ReleaseAssetsTests(unittest.TestCase):
         file('observations/local/source.png', b'reference')
         file('map/layers/work-in-progress.png', b'not authored input')
         self.twin = self.root / 'build' / 'twin'
-        write(self.twin, {}, Section(), Section(), [('0_0', (0, 0, 128, 128), [], Section())])
+        sources = Path(__file__).resolve().parents[1]
+        for name in ('map/terrain-region/index.json', 'twin/landscape/vertical-datum.json'):
+            file(name, (sources / name).read_bytes())
+        region = json.loads((sources / 'map/terrain-region/index.json').read_bytes())
+        datum = json.loads((sources / 'twin/landscape/vertical-datum.json').read_bytes())
+        write(self.twin, {'materials': [], 'regional_terrain': region, 'vertical_datum': datum}, Section(), Section(), [('0_0', (0, 0, 128, 128), [], Section(), [])])
 
     def test_stages_exact_twin_pair_with_canonical_space_and_no_unlisted_files(self):
         assets = stage_release(self.root, self.output, 'map-v1.2.3')
@@ -44,6 +49,11 @@ class ReleaseAssetsTests(unittest.TestCase):
         self.assertEqual(assets.archive.name, 'njupt-map-v1.2.3.tar.gz')
         self.assertEqual(release['formats'], {'twin': 'njupt-twin/2', 'wayfind': 'wayfind-graph/2'})
         self.assertEqual(release['twin']['base'], 'space/仙林/twin')
+        expected = json.loads((self.root / 'twin/landscape/vertical-datum.json').read_bytes())
+        rights = release['source_notices']
+        self.assertEqual(rights['elevation']['attribution'], expected['attribution'])
+        self.assertEqual(rights['elevation']['notice'], expected['notice'])
+        self.assertIn('opendatacommons.org/licenses/odbl/1-0/', rights['osm_spatial_data']['license'])
         with tarfile.open(assets.archive, 'r:gz') as tar:
             names = set(tar.getnames())
             self.assertEqual(names, {
@@ -62,6 +72,18 @@ class ReleaseAssetsTests(unittest.TestCase):
             for name, receipt in release['artifacts'].items():
                 data = tar.extractfile(name).read()
                 self.assertEqual(receipt, {'bytes': len(data), 'sha256': sha256(data).hexdigest()})
+
+    def test_missing_or_altered_notices_are_not_staged(self):
+        from copy import deepcopy
+        file = self.twin / 'manifest.json'
+        original = json.loads(file.read_bytes())
+        for section, key in [('source','attribution'), ('source','notice'), ('visibility','osm_license')]:
+            damaged = deepcopy(original)
+            damaged['regional_terrain'][section][key] = 'truncated'
+            file.write_text(json.dumps(damaged), encoding='utf-8')
+            with self.subTest(field=key), self.assertRaisesRegex(ValueError, 'release notice'):
+                stage_release(self.root, self.output, 'map-v1.2.3')
+            self.assertFalse(self.output.exists())
 
     def test_malformed_twin_is_not_staged(self):
         pack = self.twin / 'twin.pack'

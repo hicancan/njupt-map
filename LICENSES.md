@@ -19,3 +19,5 @@ The public repository contains observation metadata and sources that have an ide
 Names, school marks and calligraphic shapes depicted as part of the modeled campus identify the real institution. They remain third-party material, are excluded from the original visual-asset license, and imply no endorsement by 南京邮电大学. This is an independent campus reconstruction project.
 
 See [observation sources](docs/observations.md) for the source and permissions workflow.
+
+For the machine-readable ground notices, the staged-package audit and the separate Web/Android/Windows display checks, see [ground data release checklist](docs/ground-release-notices.md). A manifest receipt alone does not verify that any of the three applications actually displays the credits.

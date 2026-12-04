@@ -1016,7 +1016,9 @@
       }
     ],
     "limitation": "Sampled DSM visibility, not exhaustive continuous or atmospheric visibility; sub-grid sightlines, roofs/canopy and custom larger FOVs are not certified. Full OSM target faces are compulsory independent of occlusion.",
-    "osm_attribution": "© OpenStreetMap contributors; ODbL 1.0 https://www.openstreetmap.org/copyright"
+    "osm_attribution": "© OpenStreetMap contributors; ODbL 1.0 https://www.openstreetmap.org/copyright",
+    "osm_copyright": "https://www.openstreetmap.org/copyright",
+    "osm_license": "https://opendatacommons.org/licenses/odbl/1-0/"
   },
   "step_m": 32,
   "unit_m": 0.1,
@@ -1085,8 +1087,9 @@
     "url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E118_00_DEM/Copernicus_DSM_COG_10_N32_00_E118_00_DEM.tif",
     "sha256": "a630f65dd4c957f56ce2c6d1263156bb625dbf71949cd8f58f272ed43eae465b",
     "doi": "https://doi.org/10.5270/esa-c5d3d65",
+    "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
     "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
-    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
-    "notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+    "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30."
   }
 }

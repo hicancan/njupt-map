@@ -1,0 +1,866 @@
+{
+  "cases": [
+    {
+      "control": "clear off-centre",
+      "rotation_deg": 0.0,
+      "reachable": true,
+      "reverse": true,
+      "expected_reachable": true,
+      "clearance_m": 0.32661474684656067,
+      "audit": {
+        "diverted": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ],
+            "openings": [
+              "real"
+            ],
+            "metres": 9.724
+          }
+        ],
+        "blocked": [],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "no opening declared",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "visual 3cm seam also too narrow if declared",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "0.46m aperture < body diameter",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "one mouth, blind recess",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "valid shape at wrong story datum",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "separate solid occupies the otherwise open offset aperture",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "terrain discontinuity along path, not at representative points",
+      "rotation_deg": 0.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "clear off-centre",
+      "rotation_deg": 17.0,
+      "reachable": true,
+      "reverse": true,
+      "expected_reachable": true,
+      "clearance_m": 0.3266147149256016,
+      "audit": {
+        "diverted": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ],
+            "openings": [
+              "real"
+            ],
+            "metres": 9.724
+          }
+        ],
+        "blocked": [],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "no opening declared",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "visual 3cm seam also too narrow if declared",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "0.46m aperture < body diameter",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "one mouth, blind recess",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "valid shape at wrong story datum",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "separate solid occupies the otherwise open offset aperture",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "terrain discontinuity along path, not at representative points",
+      "rotation_deg": 17.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "clear off-centre",
+      "rotation_deg": 79.0,
+      "reachable": true,
+      "reverse": true,
+      "expected_reachable": true,
+      "clearance_m": 0.3266147709700945,
+      "audit": {
+        "diverted": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ],
+            "openings": [
+              "real"
+            ],
+            "metres": 9.724
+          }
+        ],
+        "blocked": [],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "no opening declared",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "visual 3cm seam also too narrow if declared",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "0.46m aperture < body diameter",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "one mouth, blind recess",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "valid shape at wrong story datum",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "separate solid occupies the otherwise open offset aperture",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "terrain discontinuity along path, not at representative points",
+      "rotation_deg": 79.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "clear off-centre",
+      "rotation_deg": 159.0,
+      "reachable": true,
+      "reverse": true,
+      "expected_reachable": true,
+      "clearance_m": 0.32661470312319957,
+      "audit": {
+        "diverted": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ],
+            "openings": [
+              "real"
+            ],
+            "metres": 9.724
+          }
+        ],
+        "blocked": [],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "no opening declared",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "visual 3cm seam also too narrow if declared",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "0.46m aperture < body diameter",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "one mouth, blind recess",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "valid shape at wrong story datum",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "separate solid occupies the otherwise open offset aperture",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "terrain discontinuity along path, not at representative points",
+      "rotation_deg": 159.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "clear off-centre",
+      "rotation_deg": 272.0,
+      "reachable": true,
+      "reverse": true,
+      "expected_reachable": true,
+      "clearance_m": 0.3266147663084226,
+      "audit": {
+        "diverted": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ],
+            "openings": [
+              "real"
+            ],
+            "metres": 9.724
+          }
+        ],
+        "blocked": [],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "no opening declared",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "visual 3cm seam also too narrow if declared",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "0.46m aperture < body diameter",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "one mouth, blind recess",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "valid shape at wrong story datum",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "separate solid occupies the otherwise open offset aperture",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    },
+    {
+      "control": "terrain discontinuity along path, not at representative points",
+      "rotation_deg": 272.0,
+      "reachable": false,
+      "reverse": false,
+      "expected_reachable": false,
+      "clearance_m": null,
+      "audit": {
+        "diverted": [],
+        "blocked": [
+          {
+            "edge": 0,
+            "structures": [
+              "portico"
+            ]
+          }
+        ],
+        "target_approaches": []
+      },
+      "pass": true
+    }
+  ],
+  "passed": 40,
+  "all": 40
+}

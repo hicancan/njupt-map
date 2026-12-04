@@ -23,7 +23,8 @@ from shapely.geometry.polygon import orient
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.map.authored import _local, load_layers, origin_of
-from src.twin.pack import COARSE, load_pack, read_packed_section
+from src.twin.pack import load_pack, read_packed_section
+from surface_roles import is_authoritative, surface_role
 from twinview_compile.regional_water import Body, partition, water_contour
 
 # Up to 16 mm/encoded position unit in the candidate's 1024 m terrain tiles.
@@ -61,13 +62,16 @@ def physical_refs():
     return bodies, crest, original
 
 
-def decode(pack):
+def decode(pack, *, physical=False):
     m, b = load_pack(pack)
+    declared = is_authoritative(m)
+    if physical and not declared:
+        raise ValueError("no authoritative heightfield-walk/1 ground in this pack")
     meshes, vertices, ix, instances = read_packed_section(b, m["eager"])
     tris, masks, mats = [], [], []
     max_scale = 0.
     for x, y, z, qx, qy, qz, qw, ref, _, _, flags, _ in instances:
-        if flags & COARSE:
+        if surface_role(flags,m) != ("physical" if physical else "visual"):
             continue
         if (qx, qy, qz, qw) != (0, 0, 0, 32767) or ref < m["palette"]["count"]:
             raise ValueError("this test needs a transform decoder for a new eager terrain format")
@@ -262,7 +266,7 @@ def main(pack, old):
     mask_pass = (min(r["covered_by_correct_level"] for r in pos.values() if r["known_area_m2"]) >= .99
                  and max(core_dry,unknown_dry,unknown_wet,cross) < .001
                  and (near is None or near["same_physical_water_within_quantization"]))
-    return {"scope":"non-coarse eager physical triangles in twin.pack; not a native walking test", "pack_sha256":sha,
+    return {"scope":"decoded non-coarse visible eager water/land triangles in twin.pack, excluding flag-4 walk support; not a native walking test", "pack_sha256":sha,
             "bodies":pos,"at_levels":totals,"unchanged_near":near,"quant_max_m_per_unit":round(max_scale,9),
             "water_triangles":len(water_idx),"maximum_water_z_error_m":round(max(all_zerr,default=0),7),
             "duplicate_xy_wet_m2_including_quantization":round(dup_area,5),
