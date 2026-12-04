@@ -12,6 +12,7 @@
     "pedestrian": {"species": "ginkgo", "spacing_m": 7.2, "offset_m": 2.3, "min_length_m": 27}
   },
   "greens": {
+    "tree_covers": ["woodland"],
     "minimum_area_m2": 40,
     "area_per_cluster_m2": 550,
     "cluster_radius_m": 14,
