@@ -299,3 +299,6 @@ as `DEPLOYED/twin.pack` and `DEPLOYED/manifest.json`. Run
 `python bindings/land-cover/restore_east_avenue.py --legacy-map LEGACY_MAP --deployed DEPLOYED`
 and compare stdout byte-for-byte to `twin/landscape/trees.geojson`.
 The candidate needs neither the old pack nor this script at build or runtime.
+
+The remaining campus-wide diff is reconciled in the
+[full canopy audit](tree-canopy-audit.md), separate from the east-avenue fix.
