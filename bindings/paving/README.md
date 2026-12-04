@@ -21,3 +21,54 @@ python -m pytest -q tests/test_paving_policy.py ../twinview/compile/tests/test_p
 `measurements.json` 是针对原地图道路等级宽度的作者几何审计，不是实测标高或渲染端精度：旧硬质底面彼此重复 734.84 m²、重复覆盖已有车道 21.82 m²、重复覆盖普通步行带 5,817.56 m²；新区内两种石材与饰边分片的误差低于 10⁻⁶ m²。这并不意味着所有重叠道路都已验收。独立验收须按组合提交编译后量实际放行、打包三角形和固定机位；不得把图层单位精度当作现场测量。
 
 矢量来源为本项目发布的 OSM 派生数据库，© OpenStreetMap contributors，ODbL 1.0；原有模型及作者决策署名 hicancan / njupt-map，详见 [LICENSES.md](../../LICENSES.md)。形态依据索引见 [ground-detail.md](../campus-exterior/ground-detail.md) 及 forecourts.json；不拷贝照片、视频帧或影像纹理，不将私有参考加入模型打包。
+
+## 单变量实包复算（非整线签收）
+
+在 `8b75058` 的地图与 `c86ca37d` 的同一 native twinview 上对照，只打开本路分区；道路宽度、DEM、植被与相机不变。编译器候选 `018f01a`（`b4d8986` 的几何完全相同）加 [隔离接线差异](evidence/isolated-wiring.patch)。生产组合应接道路编译器返回的真实车行面，**不要**把隔离接线当成发布路径。基线 `5731ae17` 与用 `c86ca37d` 编译的基线包逐字节相同。
+
+| 实测 | 原包 | 仅切换铺装 |
+|---|---:|---:|
+| 3,940 个实包竖直切柱：顶部绝对离地高差 中位 / P95 / 最大 | 159.3 / 180.7 / 240.0 mm | 1.2 / 2.9 / 6.5 mm |
+| 具有一层顶面的切柱／重叠切柱 | 72 / 3,868 | 3,936 / 4（最后四处是原有自行车场标漆） |
+| 冻结影像中大道 10 个点：RMS / P95 | 4.598 / 8.340 px | 4.221 / 7.385 px |
+| eager / palette / manifest（字节） | 377,199 / 120,100 / 145,591 | 404,040 / 120,100 / 145,603 |
+| 全包压缩字节 | 4,109,054 | 4,135,296（+26,242；+0.64%） |
+| 30 秒轨道平均 / P95 / 首帧 | 582.27 / 814.25 / 427.77 ms | 566.99 / **948.65** / **637.48** ms |
+| 进程峰值 RSS | 976,672 KiB | 921,168 KiB |
+
+以上地形差相对同源高程面，不代表外业精度；10 个像素残差逐点列在 [frame-comparison.json](frame-comparison.json)，不是每个点都变好。四个机位均为 960×540、2026-06-21 12:00 UTC+08，场景除铺装不动。见 [PNG、相机 SHA-256 和轨道预算](evidence/render.json)。单次云端 Mesa llvmpipe 软件 Vulkan、2 线程，对照中 P95 和首帧**变差**，不代替手机、Windows、Web 性能。4 个冻结机位绘制调用数不变，每机位分别增加 2,129 个三角形；该信息不能解释为 200 ms 首帧差的已证原因。[旧包](evidence/baseline-pack.json)、[新包](evidence/isolated-pack.json) 含压缩段与整体 SHA-256。
+
+南门石材镶缝的真实控制器局部回放从 `blocked` 变为 `arrived`；普通行走没有改碰撞、路径点或阈值。**完整公共路线 617.16 m / 36 节点仍未签收**：基线在 2.185 m 处被约 30.2 mm 窄石条挡住；纯铺装包走到 9.307 m 被尚未替换的旧普通步道面挡住。`walk-baseline.json` / `walk-isolated.json` 是这些失败的原始记录，不用三个短线代替整线验收，最终以含道路、真实高程、入口等全部分支的独立回放为准。
+
+复现步骤（只有诊断隔离时才需补丁；worktree 自行选择，不污染正式 clone）：
+
+```sh
+# 在 twinview@018f01a 的单独 worktree 尝试 patch；相机和 native runner 来自 njupt-map 的独立 QA 提交 91afa8d。
+cd "$TEMP_VIEW" && git apply --unidiff-zero "$MAP/bindings/paving/evidence/isolated-wiring.patch"
+cd "$MAP" && PYTHONPATH="$TEMP_VIEW/compile/src" python -m src.twin --out "$OUT"
+PYTHONPATH="$TEMP_VIEW/compile/src" python bindings/paving/probe_pack.py "$OUT"
+PYTHONPATH="$TEMP_VIEW/compile/src" python bindings/paving/check_frame.py
+# runner 必须是使用原生 WalkController 的 axis_walk_check；SITE 与 ROUTE 与候选包同一套源图。
+python bindings/paving/replay_surfaces.py "$NATIVE_WALK" "$OUT" "$SITE" "$ROUTE"
+```
+
+最后一条总有真实整线回放，任何诊断段未到或整线未到都会退出非零；在本表两份隔离包上返回非零是预期的实测结果，不是放宽验收。固定截图原图可从记录的相机/时刻重渲染。工程证据不塞进发布 pack，亦不提交私人素材。
+
+### 组合包的实物接缝
+
+`survey_contacts.py` 在地图源边界约每 2 m 冻结一个法向截线（左右各 8 cm）；将每条线与传输的 int16 打包三角精确求交，沿截线量无干支持区间和最高可见干面的突变。不从“线段端点都有高度”推断中间连续。固定 693 条普通步道—广场、3,329 条石材边及另 192 条车道—广场。五条源边附近截线本身含有非所测面的区域，单独列数。两栋楼之间的直路、真正的水边或台阶不能按此量尺泛化为可行走。此处 10 µm / 0.1 mm 是诊断报告的分辨率，不是引擎阈值或现实测量精度。
+
+[全部版本分组对照及摘要](evidence/seam-checkpoints.json)，[初次重三角化出现的 29 处缝：两端坐标、两侧 mesh/triangle/tile](evidence/v3-gap-edges.json)。只改了统一格/三角排序，不保证原来薄片的**拓扑**还对：V3 的人行边有 29 处 XY 缺条，V4 仍有 13 处、镶条又有 19 处。V5/V6 将有依据的普通地面明确同组，在同一上传网格实现了 4,022 条内边无漏条、无大于 0.1 mm 的跳面。额外 192 条车行边仍有一条端部约 4.55 mm 没有干面；已解码确认该处有南门池 `仙林/waters/003` 的**水面**，量化后边线相对源轮廓偏约 2.6 mm。不把水面当成干路来“修”。
+
+V6 组合样品的[完整原生回放](evidence/native-walk-v6.json) 走过 617.405 m，三条短见证线亦全部 `arrived`；终点是建筑门口，足中心与路网点相差 0.25356 m，而本脚本原定额外的精确点距条件为 <0.20 m，所以仍记录 `pass: false`。不改量尺、不冒称最终验收；物理上是否在正确门槛前由独立复核结合门洞和身体半径判定。
+
+```sh
+# MAP 指向上述两个作者提交的组合；VIEW 指向道路与广场共用的内核。
+export PYTHONPATH="$MAP:$VIEW/compile/src"
+python bindings/paving/survey_contacts.py freeze "$MAP" stations.json.gz
+python bindings/paving/survey_contacts.py check "$CANDIDATE_PACK" stations.json.gz
+# 楼梯侧的独立附加圆样本，不加入先冻结的 4,022 条；三角求交而非单点，“点有面”不等于“圆连续”。
+python bindings/paving/survey_contacts.py circle "$CANDIDATE_PACK" 53.84066481943268 -207.69248555714265 .03
+```
+
+本站点锁的原始 JSON SHA-256 `fb7c74c5315ca7968ab40a1ebd3280a1ee6382b33573a3d85854ff20f53afdd8`（Python 3.12 的 gzip 文件 `b324d6fc30f83f381faf16cd75b7da9a46c206495d9bda5c139df6f9866ab4d1`）。跨环境若 gzip 不同，先核对解压后的内容；不因某个候选失败调整站位。完整发布验收另验区域 DEM、大门到主路及图书馆的原生整线、视野与性能。

@@ -11,35 +11,15 @@ from pathlib import Path
 import sys
 
 import numpy as np
-from PIL import Image
 from shapely import get_coordinates
 from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import WGS_TO_M, M_TO_WGS, _local, load_layers, origin_of
+from src.map.authored import _local, load_layers, origin_of
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def sample_at_points(im, lon, lat):
-    sx, sy, _ = im.tag_v2[33550]
-    px, py, _, x, y, _ = im.tag_v2[33922]
-    keys = {int(k):int(v) for k,t,n,v in np.asarray(im.tag_v2[34735][4:]).reshape(-1,4) if t == 0 and n == 1}
-    if keys.get(1025) != 2 or keys.get(2048) != 4326 or (px,py) != (0.,0.):
-        raise ValueError('need an unrotated, WGS84 pixel-is-point GeoTIFF')
-    col, row = (lon-x)/sx, (y-lat)/sy
-    i, j = np.floor(col).astype(int), np.floor(row).astype(int)
-    a,b,c,d = int(i.min()),int(j.min()),int(i.max()+2),int(j.max()+2)
-    if a<0 or b<0 or c>im.width or d>im.height:
-        raise ValueError('required extent is outside the documented source tile')
-    z = np.asarray(im.crop((a,b,c,d)), dtype=float)
-    if not np.isfinite(z).all() or np.any(z <= -32000):
-        raise ValueError('void in elevation source')
-    u, v = col-i, row-j
-    i,j = i-a,j-b
-    return (1-v)*((1-u)*z[j,i]+u*z[j,i+1]) + v*((1-u)*z[j+1,i]+u*z[j+1,i+1])
 
 
 def build(root, cache, gdal_python):

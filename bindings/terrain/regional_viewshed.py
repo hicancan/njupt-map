@@ -25,8 +25,9 @@ def mosaic(files,lon,lat):
     for p in files:
         im=Image.open(p); sx,sy,_=im.tag_v2[33550]; _,_,_,lo,la,_=im.tag_v2[33922]
         keys=im.tag_v2[34735]
+        crs_keys=set(zip(*[iter(keys[4:])]*4))
         if (im.size!=(3600,3600) or abs(sx-1/3600.)>1e-15 or abs(sy-sx)>1e-15
-                or (1025,0,1,2) not in list(zip(*[iter(keys[4:])]*4))):
+                or (1025,0,1,2) not in crs_keys or (2048,0,1,4326) not in crs_keys):
             raise ValueError('source must be EPSG:4326 pixel-is-point 1 arcsecond DSM')
         ox=round((lo-118)*3600); oy=round((33-la)*3600)
         relevant=(i+1>=ox)&(i<ox+3600)&(j+1>=oy)&(j<oy+3600)

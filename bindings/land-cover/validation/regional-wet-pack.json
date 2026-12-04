@@ -1,0 +1,900 @@
+{
+  "scope": "non-coarse eager physical triangles in twin.pack; not a native walking test",
+  "pack_sha256": "08d27a863a7fc20c63e7c8780e7ed6a49cbf207b74d5859d026323b05f6515cd",
+  "bodies": {
+    "仙林/waters/001": {
+      "local_level_m": -17.0,
+      "known_area_m2": 18219.9965,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999687,
+      "source_known_covered_by_correct_level": 0.9996346,
+      "original_vs_physical_contour_iou": 0.9992081,
+      "exposed_bank_samples": 103,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 103,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.18128,
+        "max": 0.18128
+      },
+      "worst_bank": {
+        "signed_m": 0.18128,
+        "xy": [
+          132.854,
+          -751.582
+        ],
+        "material": "granite-grey"
+      }
+    },
+    "仙林/waters/002": {
+      "local_level_m": -16.5,
+      "known_area_m2": 307.0695,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999094,
+      "source_known_covered_by_correct_level": 0.9930248,
+      "original_vs_physical_contour_iou": 0.9922811,
+      "exposed_bank_samples": 21,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 21,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          -90.147,
+          -729.637
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/003": {
+      "local_level_m": -18.0,
+      "known_area_m2": 339.8623,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9997459,
+      "source_known_covered_by_correct_level": 0.9998049,
+      "original_vs_physical_contour_iou": 0.9993937,
+      "exposed_bank_samples": 8,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 8,
+        "min": 0.24,
+        "median": 0.24,
+        "p95": 0.24,
+        "max": 0.24
+      },
+      "worst_bank": {
+        "signed_m": 0.24,
+        "xy": [
+          61.459,
+          -800.919
+        ],
+        "material": "granite-grey"
+      }
+    },
+    "仙林/waters/004": {
+      "local_level_m": -14.5,
+      "known_area_m2": 713.1911,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9998492,
+      "source_known_covered_by_correct_level": 0.9921527,
+      "original_vs_physical_contour_iou": 0.9906231,
+      "exposed_bank_samples": 21,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 21,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          -115.39,
+          100.37
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/005": {
+      "local_level_m": -25.0,
+      "known_area_m2": 46305.3806,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999585,
+      "source_known_covered_by_correct_level": 0.9999401,
+      "original_vs_physical_contour_iou": 0.9998524,
+      "exposed_bank_samples": 155,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 155,
+        "min": 0.008,
+        "median": 0.008,
+        "p95": 0.008,
+        "max": 0.008
+      },
+      "worst_bank": {
+        "signed_m": 0.008,
+        "xy": [
+          933.43,
+          839.883
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/006": {
+      "local_level_m": -26.5,
+      "known_area_m2": 261629.8652,
+      "cross_level_excluded_m2": 7095.4843,
+      "covered_by_correct_level": 0.9999748,
+      "source_known_covered_by_correct_level": 0.9999008,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 246,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 246,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          1598.15,
+          -138.69
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/007": {
+      "local_level_m": -23.5,
+      "known_area_m2": 35421.3173,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999501,
+      "source_known_covered_by_correct_level": 0.9997118,
+      "original_vs_physical_contour_iou": 0.9997588,
+      "exposed_bank_samples": 86,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 86,
+        "min": -0.004,
+        "median": -0.004,
+        "p95": -0.004,
+        "max": -0.004
+      },
+      "worst_bank": {
+        "signed_m": -0.004,
+        "xy": [
+          1486.57,
+          -73.389
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/008": {
+      "local_level_m": -23.0,
+      "known_area_m2": 57002.4119,
+      "cross_level_excluded_m2": 70.1434,
+      "covered_by_correct_level": 0.9999357,
+      "source_known_covered_by_correct_level": 0.9997501,
+      "original_vs_physical_contour_iou": 0.9992595,
+      "exposed_bank_samples": 315,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 315,
+        "min": -0.008,
+        "median": -0.008,
+        "p95": -0.008,
+        "max": -0.008
+      },
+      "worst_bank": {
+        "signed_m": -0.008,
+        "xy": [
+          1649.271,
+          46.316
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/009": {
+      "local_level_m": -22.0,
+      "known_area_m2": 146.5349,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9996321,
+      "source_known_covered_by_correct_level": 0.9996321,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 9,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 9,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          1696.542,
+          -1152.967
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/010": {
+      "local_level_m": -22.0,
+      "known_area_m2": 20676.9716,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.999973,
+      "source_known_covered_by_correct_level": 0.999973,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 55,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 55,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          1680.288,
+          -866.448
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/011": {
+      "local_level_m": -21.5,
+      "known_area_m2": 4569.0284,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9998813,
+      "source_known_covered_by_correct_level": 0.9998813,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 32,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 32,
+        "min": -0.004,
+        "median": -0.004,
+        "p95": -0.004,
+        "max": -0.004
+      },
+      "worst_bank": {
+        "signed_m": -0.004,
+        "xy": [
+          1104.934,
+          -1156.475
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/012": {
+      "local_level_m": -24.5,
+      "known_area_m2": 60338.4014,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999697,
+      "source_known_covered_by_correct_level": 0.9999138,
+      "original_vs_physical_contour_iou": 0.9998997,
+      "exposed_bank_samples": 113,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 113,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          -667.195,
+          -1247.826
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/013": {
+      "local_level_m": -16.5,
+      "known_area_m2": 2896.5373,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9998444,
+      "source_known_covered_by_correct_level": 0.9998444,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 23,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 23,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          -1415.099,
+          -1415.066
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/014": {
+      "local_level_m": -12.0,
+      "known_area_m2": 20443.3039,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.999888,
+      "source_known_covered_by_correct_level": 0.9994091,
+      "original_vs_physical_contour_iou": 0.999102,
+      "exposed_bank_samples": 216,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 216,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          -963.711,
+          -982.847
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/015": {
+      "local_level_m": -23.0,
+      "known_area_m2": 46429.2918,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.999965,
+      "source_known_covered_by_correct_level": 0.9999116,
+      "original_vs_physical_contour_iou": 0.9997103,
+      "exposed_bank_samples": 98,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 98,
+        "min": -0.008,
+        "median": -0.008,
+        "p95": -0.008,
+        "max": -0.008
+      },
+      "worst_bank": {
+        "signed_m": -0.008,
+        "xy": [
+          -122.139,
+          -1212.553
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/016": {
+      "local_level_m": -16.0,
+      "known_area_m2": 7501.3557,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999318,
+      "source_known_covered_by_correct_level": 0.9996856,
+      "original_vs_physical_contour_iou": 0.9984512,
+      "exposed_bank_samples": 74,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 74,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          -1296.879,
+          -1261.707
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/017": {
+      "local_level_m": -17.0,
+      "known_area_m2": 7655.8315,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.999908,
+      "source_known_covered_by_correct_level": 0.999908,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 60,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 60,
+        "min": 0.008,
+        "median": 0.008,
+        "p95": 0.008,
+        "max": 0.008
+      },
+      "worst_bank": {
+        "signed_m": 0.008,
+        "xy": [
+          -974.927,
+          -1246.647
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/018": {
+      "local_level_m": -24.5,
+      "known_area_m2": 12310.6529,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999027,
+      "source_known_covered_by_correct_level": 0.9999027,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 82,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 82,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          907.722,
+          1652.398
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/019": {
+      "local_level_m": -7.0,
+      "known_area_m2": 5973.5687,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999223,
+      "source_known_covered_by_correct_level": 0.9999223,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 29,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 29,
+        "min": -0.008,
+        "median": -0.008,
+        "p95": -0.008,
+        "max": -0.008
+      },
+      "worst_bank": {
+        "signed_m": -0.008,
+        "xy": [
+          -955.531,
+          1598.906
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/020": {
+      "local_level_m": -3.5,
+      "known_area_m2": 2511.6444,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9997699,
+      "source_known_covered_by_correct_level": 0.9997699,
+      "original_vs_physical_contour_iou": 1.0,
+      "exposed_bank_samples": 25,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 25,
+        "min": -0.004,
+        "median": -0.004,
+        "p95": -0.004,
+        "max": -0.004
+      },
+      "worst_bank": {
+        "signed_m": -0.004,
+        "xy": [
+          -1026.728,
+          1580.017
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/021": {
+      "local_level_m": -5.5,
+      "known_area_m2": 15494.6004,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999421,
+      "source_known_covered_by_correct_level": 0.999946,
+      "original_vs_physical_contour_iou": 0.999029,
+      "exposed_bank_samples": 56,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 56,
+        "min": -0.004,
+        "median": -0.004,
+        "p95": -0.004,
+        "max": -0.004
+      },
+      "worst_bank": {
+        "signed_m": -0.004,
+        "xy": [
+          -1310.764,
+          1456.348
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/022": {
+      "local_level_m": -2.0,
+      "known_area_m2": 3639.6299,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9998932,
+      "source_known_covered_by_correct_level": 0.9994093,
+      "original_vs_physical_contour_iou": 0.997905,
+      "exposed_bank_samples": 27,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 27,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          -1238.808,
+          1536.926
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/023": {
+      "local_level_m": -16.5,
+      "known_area_m2": 1957.0004,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9999476,
+      "source_known_covered_by_correct_level": 0.9980778,
+      "original_vs_physical_contour_iou": 0.9978125,
+      "exposed_bank_samples": 47,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 47,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          441.151,
+          -1203.659
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/024": {
+      "local_level_m": -18.5,
+      "known_area_m2": 145.8392,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9995361,
+      "source_known_covered_by_correct_level": 0.991385,
+      "original_vs_physical_contour_iou": 0.9893615,
+      "exposed_bank_samples": 18,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 18,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          303.694,
+          -1323.378
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/025": {
+      "local_level_m": -19.0,
+      "known_area_m2": 515.7753,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9996098,
+      "source_known_covered_by_correct_level": 0.9919109,
+      "original_vs_physical_contour_iou": 0.9913667,
+      "exposed_bank_samples": 25,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 25,
+        "min": -0.008,
+        "median": -0.008,
+        "p95": -0.008,
+        "max": -0.008
+      },
+      "worst_bank": {
+        "signed_m": -0.008,
+        "xy": [
+          294.048,
+          -1331.118
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/026": {
+      "local_level_m": -20.5,
+      "known_area_m2": 1304.882,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9997494,
+      "source_known_covered_by_correct_level": 0.9986954,
+      "original_vs_physical_contour_iou": 0.9989458,
+      "exposed_bank_samples": 29,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 29,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "worst_bank": {
+        "signed_m": 0.004,
+        "xy": [
+          1581.447,
+          -1356.062
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/027": {
+      "local_level_m": -22.0,
+      "known_area_m2": 9118.0905,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9997472,
+      "source_known_covered_by_correct_level": 0.9960707,
+      "original_vs_physical_contour_iou": 0.9930063,
+      "exposed_bank_samples": 135,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 135,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          -363.656,
+          -1581.123
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/028": {
+      "local_level_m": -22.0,
+      "known_area_m2": 26589.5799,
+      "cross_level_excluded_m2": 0.0,
+      "covered_by_correct_level": 0.9998062,
+      "source_known_covered_by_correct_level": 0.9972457,
+      "original_vs_physical_contour_iou": 0.997366,
+      "exposed_bank_samples": 255,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 255,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          532.587,
+          -1432.818
+        ],
+        "material": "grass"
+      }
+    },
+    "仙林/waters/029": {
+      "local_level_m": -24.0,
+      "known_area_m2": 5529.8505,
+      "cross_level_excluded_m2": 7165.6277,
+      "covered_by_correct_level": 0.9996744,
+      "source_known_covered_by_correct_level": 0.9946263,
+      "original_vs_physical_contour_iou": 0.993938,
+      "exposed_bank_samples": 92,
+      "no_land_face": 0,
+      "signed_bank_minus_crest_m": {
+        "n": 92,
+        "min": -0.0,
+        "median": -0.0,
+        "p95": -0.0,
+        "max": -0.0
+      },
+      "worst_bank": {
+        "signed_m": -0.0,
+        "xy": [
+          1662.903,
+          7.965
+        ],
+        "material": "grass"
+      }
+    }
+  },
+  "at_levels": {
+    "-26.5": {
+      "expected_m2": 261629.8652,
+      "packed_m2": 261627.5617,
+      "intersection_over_union": 0.9999583
+    },
+    "-25.0": {
+      "expected_m2": 46305.3806,
+      "packed_m2": 46306.8274,
+      "intersection_over_union": 0.9998857
+    },
+    "-24.5": {
+      "expected_m2": 72649.0543,
+      "packed_m2": 72649.9075,
+      "intersection_over_union": 0.9999049
+    },
+    "-24.0": {
+      "expected_m2": 5529.8505,
+      "packed_m2": 5529.4722,
+      "intersection_over_union": 0.9994173
+    },
+    "-23.5": {
+      "expected_m2": 35421.3173,
+      "packed_m2": 35420.1557,
+      "intersection_over_union": 0.999933
+    },
+    "-23.0": {
+      "expected_m2": 103431.7037,
+      "packed_m2": 103432.2741,
+      "intersection_over_union": 0.9998922
+    },
+    "-22.0": {
+      "expected_m2": 56478.7209,
+      "packed_m2": 56477.6407,
+      "intersection_over_union": 0.9997333
+    },
+    "-21.5": {
+      "expected_m2": 4569.0284,
+      "packed_m2": 4568.8802,
+      "intersection_over_union": 0.9997951
+    },
+    "-20.5": {
+      "expected_m2": 1304.882,
+      "packed_m2": 1304.6321,
+      "intersection_over_union": 0.9996904
+    },
+    "-19.0": {
+      "expected_m2": 515.7753,
+      "packed_m2": 515.7051,
+      "intersection_over_union": 0.9993558
+    },
+    "-18.5": {
+      "expected_m2": 145.8392,
+      "packed_m2": 145.886,
+      "intersection_over_union": 0.9987527
+    },
+    "-18.0": {
+      "expected_m2": 339.8623,
+      "packed_m2": 339.8072,
+      "intersection_over_union": 0.9996541
+    },
+    "-17.0": {
+      "expected_m2": 25875.828,
+      "packed_m2": 25875.6818,
+      "intersection_over_union": 0.9999071
+    },
+    "-16.5": {
+      "expected_m2": 5160.6072,
+      "packed_m2": 5161.4875,
+      "intersection_over_union": 0.9996044
+    },
+    "-16.0": {
+      "expected_m2": 7501.3557,
+      "packed_m2": 7502.4774,
+      "intersection_over_union": 0.9997141
+    },
+    "-14.5": {
+      "expected_m2": 713.1911,
+      "packed_m2": 713.0938,
+      "intersection_over_union": 0.9998349
+    },
+    "-12.0": {
+      "expected_m2": 20443.3039,
+      "packed_m2": 20444.2383,
+      "intersection_over_union": 0.9997303
+    },
+    "-7.0": {
+      "expected_m2": 5973.5687,
+      "packed_m2": 5973.611,
+      "intersection_over_union": 0.9998375
+    },
+    "-5.5": {
+      "expected_m2": 15494.6004,
+      "packed_m2": 15494.0467,
+      "intersection_over_union": 0.9999199
+    },
+    "-3.5": {
+      "expected_m2": 2511.6444,
+      "packed_m2": 2511.2763,
+      "intersection_over_union": 0.9996863
+    },
+    "-2.0": {
+      "expected_m2": 3639.6299,
+      "packed_m2": 3639.5818,
+      "intersection_over_union": 0.9997996
+    }
+  },
+  "unchanged_near": {
+    "baseline_pack": "9b407cf475b77aa2e0f51148e40f2f31138019dfa077da2ca67a281b8c959b23",
+    "old_triangles": 115,
+    "unchanged_triangles": 115,
+    "same_facet_identity": true,
+    "near_water_surface_delta": {
+      "仙林/waters/001": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/002": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/003": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/004": {
+        "covered_in_both": true,
+        "iou": 1.0,
+        "symmetric_difference_m2": 0.0,
+        "xy_hausdorff_m": 0.0,
+        "z_envelope_delta_m": 0.0,
+        "within_quantization_band": true
+      },
+      "仙林/waters/015": {
+        "covered_in_both": true,
+        "iou": 0.99972854,
+        "symmetric_difference_m2": 0.0192402,
+        "xy_hausdorff_m": 0.0039121,
+        "z_envelope_delta_m": 0.0058819,
+        "within_quantization_band": true
+      }
+    },
+    "same_physical_water_within_quantization": true
+  },
+  "quant_max_m_per_unit": 0.016000001,
+  "water_triangles": 861,
+  "maximum_water_z_error_m": 0.0080011,
+  "duplicate_xy_wet_m2_including_quantization": 0.06034,
+  "mask_pass_not_shore_pass": true,
+  "cross_level_safe_overlap_m2": 0.0,
+  "uncertain_physical_m2": 7165.62767,
+  "uncertain_safe_dry_m2": 0.0,
+  "uncertain_safe_wet_m2": 0.0,
+  "all_wet_safe_dry_m2": 0.0,
+  "shore_spacing_max_m": 12.0,
+  "shore_probe_landward_offset_m": 0.2,
+  "safe_inset_m": 0.05
+}
