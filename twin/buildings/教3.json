@@ -63,7 +63,8 @@
       {"c": "roof-pyramids", "w_m": 7.1, "d_m": 12.7, "h_m": 1.4, "cols": 3, "rows": 5, "offset_m": [77, 4]},
       {"c": "roof-headhouse", "offset_m": [-20, -16], "w_m": 8.4, "d_m": 6.2, "h_m": 4.35, "rim_m": 0.25},
       {"c": "roof-headhouse", "offset_m": [21, -14], "w_m": 10.4, "d_m": 7.2, "h_m": 4.45, "rim_m": 0.25},
-      {"c": "roof-headhouse", "offset_m": [36, 13], "w_m": 7.7, "d_m": 5.8, "h_m": 4.2, "rim_m": 0.25},
+      {"c": "roof-headhouse", "offset_m": [-27.73, 18.24], "w_m": 5.81, "d_m": 5.21, "yaw_deg": 1.9, "h_m": 3.7, "rim_m": 0.25},
+      {"c": "roof-headhouse", "offset_m": [28.58, 19.62], "w_m": 5.87, "d_m": 5.54, "yaw_deg": 1.9, "h_m": 3.7, "rim_m": 0.25},
       {"c": "roof-unit-row", "offset_m": [9, -15], "w_m": 7.5, "d_m": 1.5, "units": 5, "yaw_deg": 0},
       {"c": "roof-unit-row", "offset_m": [66, 26], "w_m": 8.9, "d_m": 1.5, "units": 7, "yaw_deg": 0},
       {"c": "roof-service-frame", "offset_m": [36, 24], "w_m": 3.0, "d_m": 3.0, "h_m": 3.35}
