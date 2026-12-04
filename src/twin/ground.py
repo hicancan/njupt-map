@@ -28,8 +28,10 @@ def mapped_terrain(map_dir, layers, local, area, *, water_styles=None, datum_inf
                                    for w,style in water])
         region_model = extend(model, Field.load(region, origin_m=origin_of(layers),
                                  vertical_origin_m=model.origin_m, horizontal_crs='EPSG:32650'), footprint=footprint)
+        from twinview_compile.regional_terrain import tie_regional_water
         from twinview_compile.regional_water import from_layers
         region_model.water=from_layers(layers['waters'],local,model.water_m,
                                        retaining_keys=(grade or {}).get('lake_relief',{}),
                                        clip=region_model.core)
+        tie_regional_water(model,region_model.water,protected=[footprint])
     return model, water
