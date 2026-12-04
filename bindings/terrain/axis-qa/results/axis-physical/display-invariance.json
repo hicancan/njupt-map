@@ -1,0 +1,50 @@
+{
+  "gate-eye.png": {
+    "display-only": {
+      "changed_pixels": 0,
+      "changed_share": 0.0,
+      "byte_identical": true
+    },
+    "strip": {
+      "changed_pixels": 246801,
+      "changed_share": 0.47608217592592594,
+      "byte_identical": false
+    }
+  },
+  "library-approach.png": {
+    "display-only": {
+      "changed_pixels": 0,
+      "changed_share": 0.0,
+      "byte_identical": true
+    },
+    "strip": {
+      "changed_pixels": 216203,
+      "changed_share": 0.4170582561728395,
+      "byte_identical": false
+    }
+  },
+  "avenue-eye.png": {
+    "display-only": {
+      "changed_pixels": 0,
+      "changed_share": 0.0,
+      "byte_identical": true
+    },
+    "strip": {
+      "changed_pixels": 338784,
+      "changed_share": 0.6535185185185185,
+      "byte_identical": false
+    }
+  },
+  "campus-ridge.png": {
+    "display-only": {
+      "changed_pixels": 0,
+      "changed_share": 0.0,
+      "byte_identical": true
+    },
+    "strip": {
+      "changed_pixels": 381593,
+      "changed_share": 0.7360976080246914,
+      "byte_identical": false
+    }
+  }
+}

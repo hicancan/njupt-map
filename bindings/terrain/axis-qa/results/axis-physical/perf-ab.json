@@ -1,0 +1,42 @@
+{
+  "perf-a": {
+    "first_frame_ms": 611.266888,
+    "first_frame_eager_wire_bytes": 377199,
+    "frame_count": 59,
+    "mean_frame_ms": 512.9923284237288,
+    "p95_frame_ms": 688.4636549999999,
+    "scene_bytes": 3625580,
+    "total_pack_bytes": 3479989,
+    "peak_rss_kib": 902356,
+    "load_before": [
+      "1.86",
+      "2.59",
+      "2.38"
+    ],
+    "load_after": [
+      "2.15",
+      "2.58",
+      "2.39"
+    ]
+  },
+  "perf-b": {
+    "first_frame_ms": 478.40541800000005,
+    "first_frame_eager_wire_bytes": 2047125,
+    "frame_count": 66,
+    "mean_frame_ms": 461.9054700909091,
+    "p95_frame_ms": 623.8342690000001,
+    "scene_bytes": 5332506,
+    "total_pack_bytes": 5118105,
+    "peak_rss_kib": 1035488,
+    "load_before": [
+      "2.15",
+      "2.58",
+      "2.39"
+    ],
+    "load_after": [
+      "1.96",
+      "2.49",
+      "2.36"
+    ]
+  }
+}

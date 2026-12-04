@@ -1,0 +1,29 @@
+{
+  "exitcode": 0,
+  "rss_kib": 902356,
+  "wall_s": 31.775241130999348,
+  "process_user_cpu_s": 56.010495,
+  "process_system_cpu_s": 2.724209,
+  "before": {
+    "loadavg": [
+      "1.86",
+      "2.59",
+      "2.38"
+    ],
+    "cpu_stats": "cpu  760223 0 60826 6505568 1814 0 1911 44141 0 0",
+    "cgroup": {}
+  },
+  "after": {
+    "loadavg": [
+      "2.15",
+      "2.58",
+      "2.39"
+    ],
+    "cpu_stats": "cpu  765913 0 61181 6527805 1829 0 1915 44443 0 0",
+    "cgroup": {}
+  },
+  "llvmpipe_threads": 2,
+  "gpu_kind": "software",
+  "width": 960,
+  "height": 540
+}

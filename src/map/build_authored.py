@@ -3,7 +3,7 @@ import argparse, copy, json, re, shutil, sys
 from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
-from shapely.geometry import shape
+from shapely.geometry import Point, shape
 from shapely.validation import explain_validity
 from shapely.ops import unary_union, transform
 # Keep the existing direct-file entry point as well as python -m.
@@ -13,8 +13,9 @@ if not __package__:
 
 from wayfind_graph import build_outdoor, nearest_node, routing_target_id, shortest_distances
 
-from .authored import WGS_TO_M
+from .authored import WGS_TO_M, M_TO_WGS, _local, origin_of
 from .indoor_nav import compile_indoor, route_labels
+from .passage_routes import load_structures, reconcile
 from .place_levels import contained, resolved_place_parents, used_areas
 from .storey_levels import derive_floors
 from .preview import render_preview
@@ -190,6 +191,35 @@ def main():
         campus=shape(layers['campuses'][0]['geometry']),
         gates=[f['geometry']['coordinates'] for f in layers['places'] if f['properties'].get('name') in ('东门','西门','南门','北门')],
     )
+    structures = load_structures(AUTHOR/'structure_openings.geojson',
+                                 layers['buildings'] + layers['building_forms'], WGS_TO_M)
+    passage_audit = None
+    if structures:
+        from shapely.prepared import prep
+        from twinview_compile.terrain_physics import terrain_support
+        from ..twin.ground import mapped_terrain
+        origin = origin_of(layers)
+        local = lambda geom: _local(geom, origin)
+        area = local(shape(layers['campuses'][0]['geometry'])).buffer(250.)
+        # The road world is reproducible from map/ alone, just like indoor
+        # grade. The physical compiler rechecks the actual assembled package.
+        terrain, waters = mapped_terrain(ROOT/'map', layers, local, area)
+        domain, _, wet = terrain_support(terrain, area, waters, authored_water=[
+            local(shape(f['geometry'])) for f in layers['waters']
+        ])
+        dry = prep(domain.difference(wet))
+
+        def support_at(x, y):
+            xy = (x - origin[0], y - origin[1])
+            return terrain.ground(*xy) if dry.covers(Point(xy)) else None
+
+        outdoor, passage_audit = reconcile(outdoor, structures, project=WGS_TO_M, unproject=M_TO_WGS,
+                                           support_at=support_at)
+        # Routing itself snaps to live edges. The observation comparator
+        # snaps to vertices, so exclude old isolated terminal coordinates
+        # rather than incorrectly measuring routes to a closed segment.
+        active = {n for a, b, _, flags, _ in outdoor['edges'] if flags & (WALK | BIKE) for n in (a, b)}
+        route_nodes_m = {i: WGS_TO_M(*outdoor['nodes'][i]) for i in sorted(active)}
     reachable={}
     for mode,name in ((WALK,'walking'),(BIKE,'bicycling')):
         seen=set(); q=deque([0])
@@ -306,6 +336,8 @@ def main():
             'artifacts':{'entities':str(out/'entities.json'),'network':str(out/'network.json'),
                          'basemap_geojson':str(out/'basemap.geojson'),
                          'basemap_preview':str(out/'basemap-preview.png')}}
+    if passage_audit is not None:
+        checks['structure_openings'] = passage_audit
     dump(out/'checks.json',checks)
     if not checks['passed']: raise SystemExit(1)
     print(json.dumps({'output':str(out),'counts':checks['counts'],'route_gate':gate['status']},ensure_ascii=False))
