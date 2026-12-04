@@ -1,0 +1,27 @@
+{
+  "same_scene_eager_no_regional_fill": {
+    "raw_bytes": 1141032,
+    "wire_bytes": 446397,
+    "triangles": 35664
+  },
+  "plus_inner_hills_and_known_water": {
+    "raw_bytes": 1941904,
+    "wire_bytes": 779814,
+    "triangles": 71892
+  },
+  "plus_outer_visible_lod": {
+    "raw_bytes": 2785368,
+    "wire_bytes": 1019181,
+    "triangles": 109920
+  },
+  "full_original_section": {
+    "raw_bytes": 2785368,
+    "wire_bytes": 1019181,
+    "triangles": 109920
+  },
+  "original_first_range": {
+    "offset": 0,
+    "length": 1019181,
+    "raw_length": 2785368
+  }
+}

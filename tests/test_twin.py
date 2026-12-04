@@ -167,6 +167,12 @@ class CampusTests(unittest.TestCase):
         for path in ('src', 'map/layers', 'twin/vocabulary', 'twin/buildings', 'twin/landscape'):
             shutil.copytree(ROOT / path, clean / path, ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copy2(ROOT / 'map/terrain-grade.json', clean / 'map/terrain-grade.json')
+        # The signed grid and descriptor are ordinary released author inputs,
+        # not raw observations or a reverse dependency on the source DSM.
+        for file in ('index.json','heights.i16le'):
+            target=clean/'map/terrain-region'/file
+            target.parent.mkdir(exist_ok=True)
+            shutil.copy2(ROOT/'map/terrain-region'/file,target)
         self.assertFalse((clean / 'observations').exists())
         self.assertFalse((clean / 'bindings').exists())
         dest = clean / 'out'
