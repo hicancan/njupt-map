@@ -1,0 +1,217 @@
+{
+  "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+  "physical_faces": 105402,
+  "station_lock_uncompressed_sha256": "fb7c74c5315ca7968ab40a1ebd3280a1ee6382b33573a3d85854ff20f53afdd8",
+  "hard_gate_excludes_drive_plaza": true,
+  "contact_results": {
+    "walk-plaza": {
+      "count": 693,
+      "largest_gap_m": 2.7478019859472624e-15,
+      "largest_contact_jump_m": 0.1484375,
+      "largest_stacked_height_span_m": 0.0,
+      "outside_tolerance": 7,
+      "first_10": [
+        {
+          "xy": [
+            55.97705288902552,
+            -180.3584517330791
+          ],
+          "gap": 0.0,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.004066362945686,
+            -182.31591005859752
+          ],
+          "gap": 5.551115123125783e-17,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.03107983686585,
+            -184.27336838411597
+          ],
+          "gap": 2.7755575615628914e-17,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.05809331078602,
+            -186.2308267096344
+          ],
+          "gap": 2.7755575615628914e-17,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.085106784706184,
+            -188.18828503515286
+          ],
+          "gap": 2.7755575615628914e-17,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.11058752935302,
+            -189.9246669902932
+          ],
+          "gap": 0.0,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0016245873353639695
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            59.91021948877867,
+            -184.18425431736267
+          ],
+          "gap": 0.0,
+          "jump": 0.1484375,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-24": 0.0
+          },
+          "structural_jump_only": true
+        }
+      ]
+    },
+    "field-inlay": {
+      "count": 3329,
+      "largest_gap_m": 1.4314938123760612e-14,
+      "largest_contact_jump_m": 1.4921875,
+      "largest_stacked_height_span_m": 0.0,
+      "outside_tolerance": 6,
+      "first_10": [
+        {
+          "xy": [
+            53.60275496873243,
+            -207.65408410460435
+          ],
+          "gap": 0.0,
+          "jump": 1.1154593974829083,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "south-side-steep": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            55.04100907033688,
+            -179.24333097905816
+          ],
+          "gap": 7.216449660063518e-16,
+          "jump": 1.4921875,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "north-side-steep": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            55.24979916061192,
+            -193.5109732163563
+          ],
+          "gap": 0.0,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-12": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            55.95685218427114,
+            -179.55793317264755
+          ],
+          "gap": 1.2441219929271163e-17,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.02261480984116,
+            -184.30947248306677
+          ],
+          "gap": 0.0,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        },
+        {
+          "xy": [
+            56.08837838610087,
+            -189.06101111835017
+          ],
+          "gap": 2.233456475320139e-17,
+          "jump": 0.140625,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {
+            "public-west-riser-14": 0.0
+          },
+          "structural_jump_only": true
+        }
+      ]
+    },
+    "drive-plaza": {
+      "count": 192,
+      "largest_gap_m": 0.0025540045390170757,
+      "largest_contact_jump_m": 3.552713678800501e-15,
+      "largest_stacked_height_span_m": 0.0,
+      "outside_tolerance": 1,
+      "first_10": [
+        {
+          "xy": [
+            65.5246309114319,
+            -802.0275373817549
+          ],
+          "gap": 0.0025540045390170757,
+          "jump": 0.0,
+          "stacked_z": 0.0,
+          "known_physical_transition_distance_m": {},
+          "structural_jump_only": false
+        }
+      ]
+    }
+  },
+  "pass_4022_strict_all_flat": false,
+  "pass_no_ordinary_failures_4022": true
+}

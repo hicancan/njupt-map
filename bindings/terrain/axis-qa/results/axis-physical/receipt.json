@@ -1,0 +1,199 @@
+{
+  "scope": "Independent outdoor terrain, physical and visual geometry QA. Not a deployment, mobile/GPU hardware or indoor pass.",
+  "source": {
+    "map_compiled": "5c1c714626f90733978d68de5b199c788a108a92",
+    "compiler_and_runtime_remote_twin_axis_ground": "eca4e3e3547d1f2a3e85d6b08b3cec310cd47b32",
+    "runtime_integration_baseline": "26cc913756a8403de5d73d379416b2372636c76e",
+    "map_A": "8b750586f836b19cb1b693770b3b9b294c3e9f6c",
+    "map_A_compiler": "5731ae170c8385b9aa132c791b4cb4dd1bad22d8",
+    "routing": "5f8c5319d02015d92f007a63f0270de8551027f2",
+    "site_contract": "1536fe89716f58c9621eecff2511ca42136d0d9b"
+  },
+  "rebuild": "Fresh detached map checkout, new venv, uv sync --frozen and uv run --frozen with PYTHONPATH and VIRTUAL_ENV unset; direct_url commit matched explicit HTTPS Git origin, not an edited working copy. No Windows or mobile benchmark was run.",
+  "release_site": {
+    "digest_ts_sha256": "36c2900829c19e66ede4e6bdf0b8900bdd2ef9765cd1694db099a702fbcdbe82",
+    "normalized_files": {
+      "entities.json": "8035aebf808c16b9517b835dd6edfdcc15e5e3c6c3ebd81f2f5277e070de1e4d",
+      "network.json": "ae6fdee57493785adc582f5c771f40274f346d9eeb87746d2e1ab38cfb32eeb2",
+      "model.json": "25f1e55deffd3942b7248ed7e3c1623d0bcc6ff7cdb298774a266eee39da097f"
+    }
+  },
+  "route": {
+    "full_sha256": "fa78f13f5b2772da3d92579656865b926f613d26b11f619ef32ebba14c1a0303",
+    "prefix_sha256": "c13f17385d8dc11b3c4b7babdc7b74fba5c3f16dc3aec4087603a06de7e28b29"
+  },
+  "native_test_binaries": {
+    "render": "9d8006df7261ee3d92c18c6f322fe28698a278e63d334b7c608277a32fc4ac24",
+    "axis_physical_probe": "61e4c39f3085ae7a7a2bafba2adee4c3eb2bd72731e84266fdfcbe045592c2ea"
+  },
+  "states": {
+    "map_A": {
+      "pack_sha256": "07385b02cb22160682e8ea1bac097a5b22f68e2c3a2bf2b616e2ad1d456bac7f",
+      "manifest_sha256": "8ecd65487080fbc45e43a4988545ff1e9b72a17824695b0fa842c13a0ef60e57",
+      "manifest_bytes": 145591,
+      "pack_bytes": 4109054,
+      "eager": 377199,
+      "decoded_eager": 1003092,
+      "palette": 120100,
+      "chunks": 417
+    },
+    "same_visual_without_physics": {
+      "pack_sha256": "d5b0fb122852506f4cf565f18a4d1cd586bcf415867c320276311b2a0b9cb302",
+      "manifest_sha256": "0b791ab83d9320d4bd948ab39421f0c49b0292fa431ea74c59aebd8ff370b1e8",
+      "manifest_bytes": 214343,
+      "pack_bytes": 5156401,
+      "eager": 1366717,
+      "decoded_eager": 3625252,
+      "palette": 120100,
+      "chunks": 416
+    },
+    "checked_physics_before_final_notice": {
+      "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+      "manifest_sha256": "670a0fde04f070bc03e28452bc8d1a040fe5d88c5d7e2fa0c812f06feb4e3898",
+      "manifest_bytes": 214401,
+      "pack_bytes": 5836809,
+      "eager": 2047125,
+      "decoded_eager": 6593180,
+      "palette": 120100,
+      "chunks": 416
+    },
+    "clean_final": {
+      "pack_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+      "manifest_sha256": "7cc413da0c06da233c14b15fa6872d1b18bd0c2fbaf81ea51ec6b51ced272d9e",
+      "manifest_bytes": 214683,
+      "pack_bytes": 5836809,
+      "eager": 2047125,
+      "decoded_eager": 6593180,
+      "palette": 120100,
+      "chunks": 416
+    }
+  },
+  "png_sha256": {
+    "old": {
+      "gate-eye.png": "75a79b25ab9c81429f2920f1a781bd8ce690f03b6f83d0ef4de4fa07dd3da710",
+      "library-approach.png": "27bc299e1822d70c8e578ffb180b277910831eacb38d20a706d7ffdf04b721fe",
+      "avenue-eye.png": "9a5bcd92c7dce5f49031b74e85b6c631affb95ff8688c5fe2195f947a695ee1a",
+      "campus-ridge.png": "f5cce0ef297bbef1812454f353dab73fbec991fae46e3394753eef7d40687f20"
+    },
+    "current": {
+      "gate-eye.png": "c9b40a8b6211a3f8f8da536247c050a63ba3ce4e0bf8ffa5b887cdd2aaabf1ba",
+      "library-approach.png": "105b6e6c088b1ae1c3feb7ba24a3408dd5506daa1efed6b24df5cd7cfd065752",
+      "avenue-eye.png": "608232a6f07aa5cc1f2bfea929844805ef4c1debd5cc2a1f0040b97a510f00d9",
+      "campus-ridge.png": "618acf844348f45ae42130f15aa3faa9156147ab1af5a8e6a2ae92afe72cd982"
+    }
+  },
+  "actual_inputs_compared": "Both PNG quartets were rendered by the same native engine; output bytes from licensed rebuild matched all four previously frozen images. Both stages had the same pack, masks and material bytes, manifest provenance differed by +282 B. Software orbit measured with the frozen manifest (214401 B), not with the updated copyright notices.",
+  "frozen_latency_limits": {
+    "old_separate_marker_under_point2_m": false,
+    "classification": "actual registered exterior threshold with body clearance; no crossing a wall or claiming entrance into the building."
+  },
+  "hills": {
+    "raw_tile_sha256": "a630f65dd4c957f56ce2c6d1263156bb625dbf71949cd8f58f272ed43eae465b",
+    "actual_eager": {
+      "west_dingshan": {
+        "surface_fraction": 0.9999944238099263,
+        "uncovered_m2": 1.6229350337501425,
+        "against_raw_dsm_rmse_m": 0.47455
+      },
+      "east_yangshan_park": {
+        "surface_fraction": 0.994818411891781,
+        "uncovered_m2": 7110.991186697101,
+        "against_raw_dsm_rmse_m": 0.70861
+      },
+      "campus_dingshan": {
+        "surface_fraction": 0.999999999999999,
+        "uncovered_m2": 1.753358530476289e-10,
+        "against_raw_dsm_rmse_m": 3.99882
+      }
+    },
+    "actually_visible_radial_samples": 8727,
+    "visible_without_surface": 0,
+    "lod": {
+      "0-1km": {
+        "faces": 15595,
+        "area_weighted_max_edge_p50_m": 45.255,
+        "area_weighted_max_edge_p95_m": 127.725
+      },
+      "1-2km": {
+        "faces": 27246,
+        "area_weighted_max_edge_p50_m": 45.255,
+        "area_weighted_max_edge_p95_m": 45.255
+      },
+      "2-5km": {
+        "faces": 31681,
+        "area_weighted_max_edge_p50_m": 90.51,
+        "area_weighted_max_edge_p95_m": 181.019
+      },
+      "over5km": {
+        "faces": 7606,
+        "area_weighted_max_edge_p50_m": 362.039,
+        "area_weighted_max_edge_p95_m": 362.039
+      }
+    }
+  },
+  "water_intersections": {
+    "compiled_contour_inset_0_05m": {
+      "known_wet_with_structural_support_m2": 354.0642885171076,
+      "any_wet_nonbridge_m2": 0.0,
+      "unknown_interior_support_m2": 0.0,
+      "different_level_overlap_area_m2": 7165.6276691711555,
+      "n": 29,
+      "pass": true
+    },
+    "raw_survey_inset_0_05m": {
+      "known_wet_with_structural_support_m2": 354.0642885171076,
+      "any_wet_nonbridge_m2": 0.0,
+      "unknown_interior_support_m2": 0.0,
+      "different_level_overlap_area_m2": 7163.596146387418,
+      "n": 29,
+      "pass": true
+    },
+    "raw_survey_inset_0_36m": {
+      "known_wet_with_structural_support_m2": 350.09536195635474,
+      "any_wet_nonbridge_m2": 0.0,
+      "unknown_interior_support_m2": 0.0,
+      "different_level_overlap_area_m2": 7163.596146387418,
+      "n": 29,
+      "pass": true
+    }
+  },
+  "draw_geometry": {
+    "named_road_cross_sections": 570,
+    "samples": 1710,
+    "without_drawn_floor": 0,
+    "unrecognized_paved_material": 4,
+    "pavement_buried_gt_2cm": 0,
+    "facades": {
+      "仙林/教1": {
+        "samples": 171,
+        "matched_facade_without_dry_rendered_surface": 0,
+        "max_positive_bottom_gap_m": 0.006
+      },
+      "仙林/教2": {
+        "samples": 418,
+        "matched_facade_without_dry_rendered_surface": 0,
+        "max_positive_bottom_gap_m": 0.016073
+      },
+      "仙林/教3": {
+        "samples": 413,
+        "matched_facade_without_dry_rendered_surface": 0,
+        "max_positive_bottom_gap_m": 0.0
+      },
+      "仙林/教4": {
+        "samples": 406,
+        "matched_facade_without_dry_rendered_surface": 0,
+        "max_positive_bottom_gap_m": 0.005236
+      },
+      "仙林/图书馆": {
+        "samples": 529,
+        "matched_facade_without_dry_rendered_surface": 8,
+        "max_positive_bottom_gap_m": 0.064758
+      }
+    }
+  },
+  "synthetic": {
+    "test_not_private_replay": "Independently synthesized 4 metre positive/negative mechanism controls; no external #465/#88/540f raw coordinates or pack were supplied.",
+    "case_count": 32,
+    "passed": true
+  }
+}

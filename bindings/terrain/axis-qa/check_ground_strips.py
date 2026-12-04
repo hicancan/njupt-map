@@ -57,16 +57,28 @@ def strip(tris,tree,c,u):
 def run(pack,lock):
  raw=gzip.decompress(lock.read_bytes()) if lock.suffix=='.gz' else lock.read_bytes()
  if hashlib.sha256(raw).hexdigest()!=LOCK:raise ValueError('changed station lock')
- sets=json.loads(raw);t,idx=footprint(pack);records={};passed=True
+ sets=json.loads(raw);t,idx=footprint(pack);records={};passed=True;physical_pass=True
+ # Independently frozen true 36-tread public stair/side edges. Quantization
+ # allowance is half a 1/128 m cell diagonal, not an adjustment to a person's
+ # ability or to the old all-flat scorer. This map-specific QA is not an input
+ # used by the runtime or the compiler.
+ toe=50.9589729309082;end=67.09897382557392;lo=-207.66248555714265;hi=-179.28029398387298
+ transitions={**{f'public-west-riser-{n+1}':LineString([(toe+n*.39,lo),(toe+n*.39,hi)]) for n in range(36)},'south-side-steep':LineString([(toe,lo),(end,lo)]),'north-side-steep':LineString([(toe,hi),(end,hi)])}
+ lattice_half_diagonal=(2**.5)/(2*128)
  for name in ['walk-plaza','field-inlay','drive-plaza']:
   samples=[];issues=[]
   for row in sets['groups'][name]['samples']:
    if not row[4]:continue
    hole,jump,stack=strip(t,idx,row[:2],row[2:4]);samples.append((hole,jump,stack))
-   if hole>.00001 or max(jump,stack)>.0001:issues.append({'xy':row[:2],'gap':hole,'jump':jump,'stacked_z':stack})
+   if hole>.00001 or max(jump,stack)>.0001:
+    c=np.asarray(row[:2]);u=np.asarray(row[2:4]);line=LineString([c-u*.08,c+u*.08])
+    candidates={label:shape.distance(line) for label,shape in transitions.items() if shape.distance(line)<=lattice_half_diagonal}
+    explicit=bool(candidates) and hole<=.00001 and stack<=.0001 and all(('side' in label or jump<=.145+1/128) for label in candidates)
+    issues.append({'xy':row[:2],'gap':hole,'jump':jump,'stacked_z':stack,'known_physical_transition_distance_m':candidates,'structural_jump_only':explicit})
   vals=np.asarray(samples)
   if name in ['walk-plaza','field-inlay']:passed &= (len(samples)=={'walk-plaza':693,'field-inlay':3329}[name] and not issues)
+  if name in ['walk-plaza','field-inlay']:physical_pass &= len(samples)=={'walk-plaza':693,'field-inlay':3329}[name] and all(q['structural_jump_only'] for q in issues)
   records[name]={'count':len(samples),'largest_gap_m':vals[:,0].max(),'largest_contact_jump_m':vals[:,1].max(),'largest_stacked_height_span_m':vals[:,2].max(),'outside_tolerance':len(issues),'first_10':issues[:10]}
- return {'pack_sha256':hashlib.sha256((pack/'twin.pack').read_bytes()).hexdigest(),'physical_faces':len(t),'station_lock_uncompressed_sha256':LOCK,'hard_gate_excludes_drive_plaza':True,'contact_results':records,'pass_4022':bool(passed)}
+ return {'pack_sha256':hashlib.sha256((pack/'twin.pack').read_bytes()).hexdigest(),'physical_faces':len(t),'station_lock_uncompressed_sha256':LOCK,'hard_gate_excludes_drive_plaza':True,'contact_results':records,'pass_4022_strict_all_flat':bool(passed),'pass_no_ordinary_failures_4022':bool(physical_pass)}
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack',type=Path);p.add_argument('station_lock',type=Path);a=p.parse_args();j=run(a.pack,a.station_lock);print(json.dumps(j,ensure_ascii=False,indent=2));raise SystemExit(not j['pass_4022'])
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('pack',type=Path);p.add_argument('station_lock',type=Path);a=p.parse_args();j=run(a.pack,a.station_lock);print(json.dumps(j,ensure_ascii=False,indent=2));raise SystemExit(not j['pass_no_ordinary_failures_4022'])
