@@ -1,0 +1,41 @@
+{
+  "projection": "EPSG:32650",
+  "local_origin_m": [
+    681692.108,
+    3554893.117
+  ],
+  "raw_snapshot_sha256": "546f5c271e1f303f794ec34f67c4035fe69cdb882f049c9620b7d5d50a86f82d",
+  "snapshot_timestamp": "2026-10-30T11:18:29Z",
+  "osm_highways": 539,
+  "osm_highways_with_width": 1,
+  "author_way_count": 4337,
+  "author_named_axis_count": 146,
+  "unique_named_axis_geometry_m": 1638.42,
+  "axis_to_nearest_same_name_osm": null,
+  "axis_to_nearest_any_osm_highway": {
+    "sample_points": 471,
+    "median_m": 0.002,
+    "p95_m": 9.008,
+    "max_m": 9.985,
+    "within_0_5_m": 311,
+    "within_5_m": 356
+  },
+  "author_classes": {
+    "access_connector": 7,
+    "crossing": 646,
+    "curated_path": 154,
+    "entrance": 253,
+    "footway": 336,
+    "living_street": 128,
+    "path": 769,
+    "pedestrian": 211,
+    "residential": 29,
+    "secondary": 836,
+    "service": 893,
+    "steps": 13,
+    "tertiary": 33,
+    "track": 28,
+    "unclassified": 1
+  },
+  "interpretation": "An independently surveyed roadbed or sidewalk width/grade is not available here. Coincidence with OSM can reflect shared source; distance to any nearby parallel road is not proof of identity."
+}
