@@ -38,7 +38,7 @@ requires-dist = [
     { name = "pymupdf", marker = "extra == 'observations'", specifier = "==1.28.2" },
     { name = "pyproj", specifier = "==3.8.0" },
     { name = "shapely", specifier = "==2.1.2" },
-    { name = "twinview-compile", git = "https://github.com/hicancan/twinview.git?subdirectory=compile&rev=7603abe1ac2760130545121e803a2bf8bb975490" },
+    { name = "twinview-compile", git = "https://github.com/hicancan/twinview.git?subdirectory=compile&rev=915fd70e716058056429dd7348426282936a44ab" },
     { name = "wayfind-graph-builder", git = "https://github.com/hicancan/wayfind.git?subdirectory=python&tag=v0.4.1" },
 ]
 provides-extras = ["observations"]
@@ -154,7 +154,7 @@ wheels = [
 [[package]]
 name = "twinview-compile"
 version = "0.1.0"
-source = { git = "https://github.com/hicancan/twinview.git?subdirectory=compile&rev=7603abe1ac2760130545121e803a2bf8bb975490#7603abe1ac2760130545121e803a2bf8bb975490" }
+source = { git = "https://github.com/hicancan/twinview.git?subdirectory=compile&rev=915fd70e716058056429dd7348426282936a44ab#915fd70e716058056429dd7348426282936a44ab" }
 dependencies = [
     { name = "numpy" },
     { name = "pyproj" },
