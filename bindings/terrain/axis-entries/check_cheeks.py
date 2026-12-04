@@ -13,7 +13,7 @@ def main():
  t,_=mapped_terrain(args.map/'map',l,loc,a,water_styles=json.loads((args.map/'twin/landscape/ground.json').read_bytes())['lake_relief'])
  e=t.entry_transitions[args.entry];m,b=load_pack(args.pack);M,V,I,A=read_packed_section(b,m['eager'])
  xy=e.frame.xy(e.toe,(e.left+e.right)/2)
- matches=[r for r in A if (r[0]-xy[0])**2+(r[1]-xy[1])**2<.00001]
+ matches=[r for r in A if not(r[10] & (1<<2)) and (r[0]-xy[0])**2+(r[1]-xy[1])**2<.00001]
  if len(matches)!=1: raise ValueError('cannot unambiguously identify the authored structural mesh')
  x,y,z,*_=matches[0];i=matches[0][7]-m['palette']['count'];v0,n,i0,c,q,mat,_=M[i]
  verts=V['p'][v0:v0+n].astype(float)*q+np.array([x,y,z]);tris=verts[I[i0:i0+c].reshape(-1,3)]

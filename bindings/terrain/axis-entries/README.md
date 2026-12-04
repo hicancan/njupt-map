@@ -41,3 +41,35 @@ PYTHONPATH=../twinview/compile/src:. python bindings/terrain/axis-entries/check_
 ```sh
 PYTHONPATH=../twinview/compile/src:. python bindings/terrain/axis-entries/check_cheeks.py . build/twin --require
 ```
+
+## 独立高度场：把“画得连续”和“走得连续”分开
+
+以上截图、旧包行走与显示面的逐点结果是各自版本的记录，不能代替新的
+`heightfield-walk/1` 实物理场验收。铺装接缝是外观，不是身体的碰撞边。
+在组合显示包 `466b6d99` 里，两侧各 400 个固定点均有干面；但在
+局部 (53.840665, −207.692486) 的 30 mm 半径圆内仍有 0.000020283 m²
+的**显示**缝，即使圆心命中石材。它位于两个独立显示量化网格的边线间，
+宽约 1.58 mm。没有用假地板、横向加宽、挪门或放松 0.18 m 的人体步高来掩盖。
+
+新物理包由单一地形和显式标高构件形成。对于真实外阶，物理编译器用
+`Transition.support_profile(base_z)` 将普通高度场的完整梯段区域替换为真实结构踏面；
+显示用的 5 cm 首唇背衬、侧裙、材料与漆线均不参与。验证分三层：
+
+1. `check_packed.py` 和 `check_cheeks.py` 只验显示，明确跳过隐藏物理面；
+   真实雨棚仍在，旧梯帽不应回来。
+2. `check_walk_field.py` 只读 eager 内声明的物理实例，并拒绝旧包。检验
+   108 个真实踏面、3 个上平台站，以及每侧固定 400 个外地面站；任一站
+   出现额外旧地板、丢失或相对作者站偏差超过 2 cm 均失败。2 cm 是
+   数字模型验收公差，不是照片或现场测量精度。只用外侧真实地形，
+   不因显示分缝把可站点删掉。
+3. 同一包、同一默认原生 WalkController、同一组 network/entities/model：
+   3 线双向共 6 遍必须到达真实外平台或外广场；另从原固定横线 x=61.5 m
+   在梯段两侧由里向外、由外向里各试一次，4 遍都必须被真正的米级
+   高差挡住。此检查不等价于通过玻璃门，未授权的门洞不在检验路线内。
+
+```sh
+# 在 njupt-map 根目录。NATIVE_CHECK 为 axis-qa/walk-replay.rs
+# 用与 pack 配套的 twinview 构建的可执行文件。
+python bindings/terrain/axis-entries/check_walk_field.py \
+  build/twin build/axis-stage "$NATIVE_CHECK" > build/library-entry-walk-field.json
+```
