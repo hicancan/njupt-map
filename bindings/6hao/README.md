@@ -17,3 +17,20 @@ A reviewer with access to the private originals can independently inspect the pr
 ## Reproduction
 
 From an installed checkout, run `PYTHONPATH=. python bindings/6hao/exterior_registration.py`. With the owner's private three-symbol observation receipt (no images), run `PYTHONPATH=. python bindings/6hao/entrance_candidates.py /path/to/exterior-apron-observations.json`. The committed report records the receipt SHA-256. The normalized photographs and the owner's observation file do not ship.
+
+
+## Floor-local schematic fit
+
+The same exterior comparison also runs a four-parameter similarity, not a free
+affine or perspective warp. Raster Y is flipped once; one positive scale and
+one rotation preserve relative distance ratios, turn order and handedness in
+floor coordinates. Four end-face controls determine the primary fit in each
+view. The three held-out corners are never fit controls. The fitted scales are
+0.16417 and 0.16582 metres per normalized pixel; the held-out corner RMS is
+2.166 and 1.989 m respectively. These are drawing-to-shell residuals, *not*
+room-level survey accuracy or evidence that a first-person body can cross an
+entrance. The old 0.25 m figure is a runtime geometry-join condition, not a
+criterion for accepting a schematic floor layout. A second, explicitly named
+six-control fit and the older affine/projective comparisons remain reproducible
+for sensitivity analysis. No portal, room target or access right is created by
+fitting the shell.
