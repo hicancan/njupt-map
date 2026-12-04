@@ -195,15 +195,25 @@ def main():
                                  layers['buildings'] + layers['building_forms'], WGS_TO_M)
     passage_audit = None
     if structures:
+        from shapely.prepared import prep
+        from twinview_compile.terrain_physics import terrain_support
         from ..twin.ground import mapped_terrain
         origin = origin_of(layers)
         local = lambda geom: _local(geom, origin)
-        terrain, _ = mapped_terrain(ROOT/'map', layers, local,
-                                    local(shape(layers['campuses'][0]['geometry'])).buffer(250.))
+        area = local(shape(layers['campuses'][0]['geometry'])).buffer(250.)
+        landscape = ROOT/'twin'/'landscape'
+        rules = json.loads((landscape/'ground.json').read_bytes())
+        datum = json.loads((landscape/'vertical-datum.json').read_bytes())
+        terrain, waters = mapped_terrain(ROOT/'map', layers, local, area,
+                                         water_styles=rules['lake_relief'], datum_info=datum)
+        domain, _, wet = terrain_support(terrain, area, waters, authored_water=[
+            local(shape(f['geometry'])) for f in layers['waters']
+        ])
+        dry = prep(domain.difference(wet))
 
         def support_at(x, y):
             xy = (x - origin[0], y - origin[1])
-            return terrain.ground(*xy) if terrain.active and terrain.domain.covers(Point(xy)) else None
+            return terrain.ground(*xy) if dry.covers(Point(xy)) else None
 
         outdoor, passage_audit = reconcile(outdoor, structures, project=WGS_TO_M, unproject=M_TO_WGS,
                                            support_at=support_at)

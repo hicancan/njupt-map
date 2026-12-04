@@ -141,3 +141,11 @@ def test_registry_references_canonical_structure_without_copying_envelope(tmp_pa
     write(item)
     with pytest.raises(ValueError, match='malformed'):
         load_structures(registry, source, identity)
+
+
+def test_entrance_role_cannot_offer_a_second_mouth_as_a_shortcut():
+    p = box(0, 0, 4, 8)
+    old = graph([(-3., 2.), (7., 2.)], [(0, 1)])
+    r, audit = route(old, Structure('hall', p, (Opening('entry', box(-1, 1, 5, 3), 0., 0., 'entrance'),)))
+    assert len(r['edges']) == 2
+    assert not audit['diverted']
