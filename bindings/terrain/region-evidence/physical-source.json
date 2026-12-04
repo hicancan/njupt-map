@@ -1,0 +1,1421 @@
+{
+  "format": "axis-physical-source-probes/1",
+  "crs": "EPSG:32650",
+  "origin_easting_northing": [
+    681692.108,
+    3554893.117
+  ],
+  "local_zero_egm2008_m": 33.5,
+  "input_heightfile_sha256": "628de6b181cda2b241055dbec3a56cb067f589b2217c2d9e37a1a46bc8492d84",
+  "author_terrain_facets": 68954,
+  "normalized_xyz_um_sha256": "5d0cf969c5469a27c44f83ab79537a0095912a4856698ab0abf245526e930e62",
+  "sparse_domain_m2": 285212672.0,
+  "wet_mask_m2": 682800.6366,
+  "unknown_wet_m2": 7165.6277,
+  "contract": "Ordinary grade only. No labelled road/entry/bridge override is inferred from appearance. A positive point must lie on exactly one physical grade; unsurveyed and wet ordinary ground must be absent. Per-point metric below uses absolute local Z metres, not absolute DSM elevation.",
+  "probes": [
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/047",
+      "xy_m": [
+        -430.001,
+        109.998
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.500009
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/048",
+      "xy_m": [
+        -430.002,
+        290.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -18.000003
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/060",
+      "xy_m": [
+        -249.997,
+        289.996
+      ],
+      "has_ordinary_support": true,
+      "z_m": -18.500002
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/062",
+      "xy_m": [
+        -249.997,
+        650.001
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.500001
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/065",
+      "xy_m": [
+        -194.998,
+        -154.004
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.499998
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/066",
+      "xy_m": [
+        -194.997,
+        -89.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.000001
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/067",
+      "xy_m": [
+        -130.0,
+        -284.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.000003
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/068",
+      "xy_m": [
+        -130.0,
+        -219.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.499997
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/069",
+      "xy_m": [
+        -130.0,
+        -153.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.000001
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/070",
+      "xy_m": [
+        -130.0,
+        -89.005
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.5
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/071",
+      "xy_m": [
+        -130.0,
+        -24.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.000004
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/072",
+      "xy_m": [
+        -130.0,
+        41.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -13.000003
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/073",
+      "xy_m": [
+        -130.0,
+        106.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.474853
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/074",
+      "xy_m": [
+        -130.001,
+        235.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.499995
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/075",
+      "xy_m": [
+        -130.001,
+        301.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.499999
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/080",
+      "xy_m": [
+        -70.004,
+        -609.996
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.499995
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/086",
+      "xy_m": [
+        -65.001,
+        -283.995
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.0
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/087",
+      "xy_m": [
+        -65.001,
+        -219.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.5
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/088",
+      "xy_m": [
+        -65.002,
+        -154.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.5
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/089",
+      "xy_m": [
+        -65.002,
+        -88.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.499924
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/090",
+      "xy_m": [
+        -65.003,
+        -23.995
+      ],
+      "has_ordinary_support": true,
+      "z_m": -12.500012
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/091",
+      "xy_m": [
+        -65.003,
+        40.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -4.499944
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/092",
+      "xy_m": [
+        -65.004,
+        106.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -8.000034
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/093",
+      "xy_m": [
+        -65.005,
+        171.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.499977
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/094",
+      "xy_m": [
+        -64.996,
+        236.005
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.999971
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/095",
+      "xy_m": [
+        -64.996,
+        300.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.999992
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/096",
+      "xy_m": [
+        -64.997,
+        366.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.999999
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/099",
+      "xy_m": [
+        -0.002,
+        -283.998
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.999995
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/100",
+      "xy_m": [
+        -0.003,
+        -218.995
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.499997
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/101",
+      "xy_m": [
+        -0.004,
+        -154.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.999997
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/102",
+      "xy_m": [
+        0.005,
+        -89.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -13.999967
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/103",
+      "xy_m": [
+        0.004,
+        -23.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -4.499914
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/104",
+      "xy_m": [
+        -0.001,
+        0.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": 0.000249
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/105",
+      "xy_m": [
+        0.003,
+        41.005
+      ],
+      "has_ordinary_support": true,
+      "z_m": 5.499938
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/106",
+      "xy_m": [
+        0.002,
+        105.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": 1.499992
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/107",
+      "xy_m": [
+        0.001,
+        171.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -9.500022
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/108",
+      "xy_m": [
+        -0.0,
+        236.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -18.499995
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/109",
+      "xy_m": [
+        -0.002,
+        301.005
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.000002
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/114",
+      "xy_m": [
+        65.002,
+        -89.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -13.500007
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/115",
+      "xy_m": [
+        65.001,
+        -24.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -3.500056
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/116",
+      "xy_m": [
+        64.999,
+        41.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": 3.500005
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/117",
+      "xy_m": [
+        64.998,
+        105.995
+      ],
+      "has_ordinary_support": true,
+      "z_m": -1.000044
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/118",
+      "xy_m": [
+        64.997,
+        170.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -9.500001
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/119",
+      "xy_m": [
+        65.004,
+        236.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -17.499951
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/121",
+      "xy_m": [
+        109.999,
+        -789.997
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.541676
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/122",
+      "xy_m": [
+        109.999,
+        -609.995
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.461549
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/125",
+      "xy_m": [
+        110.004,
+        469.999
+      ],
+      "has_ordinary_support": true,
+      "z_m": -18.999998
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/126",
+      "xy_m": [
+        110.002,
+        650.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.999999
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/127",
+      "xy_m": [
+        110.0,
+        830.005
+      ],
+      "has_ordinary_support": true,
+      "z_m": -20.0
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/129",
+      "xy_m": [
+        130.0,
+        -89.005
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.499988
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/130",
+      "xy_m": [
+        129.998,
+        -24.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -10.500005
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/131",
+      "xy_m": [
+        129.996,
+        41.001
+      ],
+      "has_ordinary_support": true,
+      "z_m": -7.0
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/132",
+      "xy_m": [
+        130.004,
+        106.004
+      ],
+      "has_ordinary_support": true,
+      "z_m": -9.500043
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/133",
+      "xy_m": [
+        130.002,
+        170.996
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.500018
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/134",
+      "xy_m": [
+        130.0,
+        235.999
+      ],
+      "has_ordinary_support": true,
+      "z_m": -17.500004
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/137",
+      "xy_m": [
+        195.004,
+        -24.003
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.602778
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/138",
+      "xy_m": [
+        195.002,
+        41.0
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.445427
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/139",
+      "xy_m": [
+        195.0,
+        106.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.211169
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/144",
+      "xy_m": [
+        290.003,
+        -610.002
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.500002
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/145",
+      "xy_m": [
+        289.999,
+        -429.999
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.000001
+    },
+    {
+      "role": "campus_grade",
+      "source": "仙林/terrain/147",
+      "xy_m": [
+        290.001,
+        -70.004
+      ],
+      "has_ordinary_support": true,
+      "z_m": -13.500002
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -12954.368,
+        699.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": 27.5281
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -8346.368,
+        699.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -18.5512
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -6298.368,
+        -11332.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -22.5916
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -5274.368,
+        4027.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -0.8996
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -3994.368,
+        -4676.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -1.2979
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -2458.368,
+        -12612.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -6.4261
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        -1178.368,
+        -13892.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 113.6847
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        101.632,
+        -11844.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 91.0466
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        1637.632,
+        -8004.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -5.4644
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        4453.632,
+        -7492.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 117.4155
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        5733.632,
+        1211.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -20.0737
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        7013.632,
+        3771.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -11.2811
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        8293.632,
+        -836.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -20.3521
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        9573.632,
+        -1348.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 39.4922
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        10853.632,
+        1723.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -5.488
+    },
+    {
+      "role": "regional_grade_256m",
+      "source": "physical-tin-256",
+      "xy_m": [
+        13925.632,
+        1723.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": 178.0251
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -4762.368,
+        -2372.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 15.7444
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -4250.368,
+        -2372.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 17.4694
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -3994.368,
+        2747.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -0.8004
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -3482.368,
+        -2628.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 3.77
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -3226.368,
+        3515.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -1.3642
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -2458.368,
+        -3140.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -3.776
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -1690.368,
+        -3396.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -0.1868
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        -922.368,
+        3515.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -8.3336
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        101.632,
+        -3396.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 4.3372
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        2149.632,
+        -3652.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -20.9648
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        2917.632,
+        -2884.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.0448
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        3429.632,
+        -1348.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 21.1636
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        3685.632,
+        -68.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -7.9208
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        3941.632,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -3.5866
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        4453.632,
+        -2116.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -17.3862
+    },
+    {
+      "role": "regional_grade_128m",
+      "source": "physical-tin-128",
+      "xy_m": [
+        4709.632,
+        2491.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": 7.787
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -3226.368,
+        -2116.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -5.928
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -2970.368,
+        -1092.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 20.09
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -2714.368,
+        -1092.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 35.4028
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -2458.368,
+        -1348.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 4.7312
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -2202.368,
+        -2372.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -11.194
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -1690.368,
+        2747.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -5.8708
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -922.368,
+        -2884.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -12.8368
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        -410.368,
+        2747.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -7.4364
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        357.632,
+        2747.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -14.0668
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        1125.632,
+        2747.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": 47.3588
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        1893.632,
+        2491.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -19.1372
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        2405.632,
+        -1348.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -20.9144
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        2661.632,
+        -2372.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -22.1868
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        2661.632,
+        2747.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -9.9204
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        2917.632,
+        1979.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -22.9592
+    },
+    {
+      "role": "regional_grade_64m",
+      "source": "physical-tin-64",
+      "xy_m": [
+        3173.632,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -12.3288
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -2202.368,
+        -1860.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -13.5552
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -2202.368,
+        187.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -1.5568
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -1946.368,
+        -2116.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.764
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -1946.368,
+        -68.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": 9.104
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -1946.368,
+        1979.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.9016
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -1434.368,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -15.2888
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -922.368,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": 9.2944
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        -410.368,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -12.2176
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        101.632,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": 9.0968
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        613.632,
+        2235.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -13.0568
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        1381.632,
+        -2116.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -4.3056
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        1893.632,
+        -2116.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -7.8536
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        1893.632,
+        -68.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -20.296
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        1893.632,
+        1979.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.2184
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        2149.632,
+        -324.864
+      ],
+      "has_ordinary_support": true,
+      "z_m": -21.716
+    },
+    {
+      "role": "regional_grade_32m",
+      "source": "physical-tin-32",
+      "xy_m": [
+        2149.632,
+        1979.136
+      ],
+      "has_ordinary_support": true,
+      "z_m": -16.4264
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/001",
+      "xy_m": [
+        174.369,
+        -685.39
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/002",
+      "xy_m": [
+        -101.046,
+        -739.616
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/003",
+      "xy_m": [
+        57.627,
+        -811.878
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/004",
+      "xy_m": [
+        -121.224,
+        110.436
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/006",
+      "xy_m": [
+        908.657,
+        -852.024
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/007",
+      "xy_m": [
+        1446.87,
+        104.961
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/008",
+      "xy_m": [
+        1437.342,
+        968.409
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/010",
+      "xy_m": [
+        1627.169,
+        -799.598
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/012",
+      "xy_m": [
+        -561.543,
+        -1356.728
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/015",
+      "xy_m": [
+        -83.142,
+        -1341.062
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/019",
+      "xy_m": [
+        -1009.706,
+        1620.909
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/020",
+      "xy_m": [
+        -1048.22,
+        1575.619
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/027",
+      "xy_m": [
+        47.973,
+        -1531.159
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "known_wet",
+      "source": "仙林/waters/029",
+      "xy_m": [
+        1477.234,
+        -172.514
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "unresolved_wet",
+      "source": "overlap-0",
+      "xy_m": [
+        1303.923,
+        -443.07
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "unresolved_wet",
+      "source": "overlap-1",
+      "xy_m": [
+        1666.747,
+        13.482
+      ],
+      "has_ordinary_support": false
+    },
+    {
+      "role": "outside_domain",
+      "source": "gap-in-source-envelope",
+      "xy_m": [
+        -9498.375,
+        -9027.375
+      ],
+      "has_ordinary_support": false
+    }
+  ]
+}

@@ -73,3 +73,16 @@ A plausible future *single negotiated format* would encode each regular tile by 
 ### Held-out range check
 
 `python bindings/terrain/audit_extent.py <verified-raw-tile-directory> --gdal-python /usr/bin/python3` tests 861 previously unused on-campus observers (32 m lattice, 1.60 m eye) and each frozen camera's actual view frustum against the issued tile rows. [Results](region-evidence/observer-holdout.json): all 31,047 ground-observer-visible samples are in-domain; the three ground cameras likewise have no outside cells. The 930 m local-Z aerial camera is **not** a ground eye: 3,682 of its 37,631 DSM-visible in-frustum samples (9.78%) fall beyond the issued domain. The screenshot shows the unfilled outer boundary. This does not invalidate the walking viewshed but prevents any claim of complete high-flight coverage. A separate, size-measured aerial envelope, not fog or UI, would be required.
+
+### Physical-page source contract
+
+`terrain_support(terrain, area, water_surfaces, *, authored_flat=None)` in the compiler supplies the positive sparse domain, the current corrected ordinary ground facets and the forbidden wet mask. A facet carries its polygon and `(ox, oy, oz, dz/dx, dz/dy)`; compute `oz + (x-ox)*dz/dx + (y-oy)*dz/dy`. The domain is **before** water subtraction. The mask includes known near/regional water and unresolved inter-level overlaps, preserves islands, and does not estimate a water-body geometry from its registration point. No-terrain input has no implicit supporting surface; a separately supplied authored planar polygon is required. Rendering/road paint, material names and loaded chunks are not source data. Legitimate road/entry structures may separately override the ordinary grade.
+
+For the current regional data, [142 realized source probes](region-evidence/physical-source.json) include campus control grades, all regional sampling tiers, known wet, unresolved wet and a point inside the grid rectangle but *outside* its sparse domain. Rebuild directly from the author TIN or check explicitly signed physical `0x4` instances:
+
+```sh
+python bindings/terrain/physical_source_oracle.py --write build/physical-source.json
+python bindings/terrain/physical_source_oracle.py --read build/physical-source.json --pack build/twin
+```
+
+The second command must reject pre-contract/visual-only packs. It does not validate ramps, steps, bridges, indoor floors or complex multi-level operations; those require the related structural and navigation tests. The full forbidden wet area is not the area of the gap inside the east park alone.
