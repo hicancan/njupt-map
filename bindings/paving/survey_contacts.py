@@ -238,6 +238,7 @@ def check(pack, lock, lock_sha, surface='visual'):
             'void_width_m': stats(gaps), 'dry_voids_over_10um': [h for r in rows for h in r[6]],
             'jumps_over_0_1mm_off_road_rim': sum(1 for r in rows if r[1] > STEP_REPORT_M and not r[5]),
             'upper_surface_jump_over_0_1mm': sum(1 for step in steps if step > STEP_REPORT_M),
+            'step_witnesses': [{'station': r[3], 'jump_m': r[1], **r[4]} for r in rows if r[1] > STEP_REPORT_M],
             'jump_m': stats(steps), 'projected_slope': stats(slopes),
             'five_largest_jumps': [{'at': r[3], 'jump_m': r[1], 'detail': r[4], 'near_road_rim': r[5]}
                                    for r in sorted(rows, key=lambda r: r[1], reverse=True)[:5]],
