@@ -1,0 +1,46 @@
+{
+  "space": "EPSG:32650 local metres",
+  "local_origin_m": [
+    681692.108,
+    3554893.117
+  ],
+  "reference": "Existing mapped entrance + ring/edge ways, reserve polygons and per-class road widths; not surveyed paving",
+  "baseline": {
+    "sum_zone_areas_m2": 16070.631128686646,
+    "zone_union_m2": 15335.790430121942,
+    "double_owned_base_m2": 734.8406985647034,
+    "inlays_over_field_m2": 500.3385747006525,
+    "over_drive_m2": 21.816048498098755,
+    "over_default_walkways_m2": 5817.558300459088,
+    "field_render_lifts_m": [
+      0.135,
+      0.16,
+      0.18
+    ]
+  },
+  "candidate_default_class_widths": {
+    "owner_area_m2": {
+      "仙林/图书馆/鼎新大道北段:edge:0": 0.49219985826337737,
+      "仙林/南门": 3185.193206486836,
+      "仙林/way/004": 7694.533172954373,
+      "仙林/图书馆/鼎新大道北段": 4721.766358947607
+    },
+    "material_area_m2": {
+      "granite-grey": 502.70846879849387,
+      "paving-grey": 15098.784269590305,
+      "stone-dark-grey": 0.49219985826337737
+    },
+    "footprint_m2": 15601.98493824708,
+    "field_inlay_overlap_m2": 0.0,
+    "hole_or_spill_m2": 0.0,
+    "reserve_overlap_m2": {
+      "buildings": 0.0,
+      "waters": 0.0,
+      "sports": 0.0,
+      "greens": 3.044306874393627e-14,
+      "carriageway": 0.0
+    },
+    "field_inlay_lift_m": 0.0,
+    "default_walkways_to_clip_m2": 5827.360796736498
+  }
+}
