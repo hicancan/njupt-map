@@ -1,0 +1,193 @@
+{
+  "schema": "campus-entrance-candidate-audit/1",
+  "stage": "unverified: do not snap, route or cut an opening",
+  "provenance": {
+    "observation_file": "exterior-apron-observations.json",
+    "sha256": "0fb782d24b8d95607e3de767d7e97bc2a455553dae673e53c1efa50e218e851e",
+    "model_fit": "four end-face controls; no entry used for fit",
+    "source_scope": "first-storey drawings; no survey"
+  },
+  "mapped_entrances": 8,
+  "comparable_drawn_symbols_per_view": 3,
+  "positively_identified_public_thresholds": 0,
+  "scope": "d1, d2 and their gap are for three visible external landing/parallel-line symbols. None is a positively identified visitor threshold. These are provisional association measurements, not absolute survey accuracy, doorway coordinates, permissions, or routing edges.",
+  "uncertainty": "Same-plan views can repeat a biased location. A nearest-vs-runner-up gap only establishes order if separate bounds on distance errors justify it; the three corner residuals do not establish such a bound.",
+  "entrances": {
+    "01": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/01",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P1",
+          "runner_up_printed_symbol": "P3",
+          "d1_m": 57.48,
+          "d2_m": 60.98,
+          "d2_minus_d1_m": 3.51
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P1",
+          "runner_up_printed_symbol": "P3",
+          "d1_m": 57.72,
+          "d2_m": 61.41,
+          "d2_minus_d1_m": 3.69
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "02": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/02",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P1",
+          "runner_up_printed_symbol": "P2",
+          "d1_m": 3.84,
+          "d2_m": 11.32,
+          "d2_minus_d1_m": 7.48
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P1",
+          "runner_up_printed_symbol": "P2",
+          "d1_m": 3.65,
+          "d2_m": 11.58,
+          "d2_minus_d1_m": 7.93
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "03": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/03",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P3",
+          "runner_up_printed_symbol": "P2",
+          "d1_m": 11.85,
+          "d2_m": 38.13,
+          "d2_minus_d1_m": 26.28
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P3",
+          "runner_up_printed_symbol": "P2",
+          "d1_m": 11.1,
+          "d2_m": 38.05,
+          "d2_minus_d1_m": 26.96
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "04": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/04",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P1",
+          "runner_up_printed_symbol": "P3",
+          "d1_m": 68.54,
+          "d2_m": 81.07,
+          "d2_minus_d1_m": 12.53
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P1",
+          "runner_up_printed_symbol": "P3",
+          "d1_m": 68.83,
+          "d2_m": 81.39,
+          "d2_minus_d1_m": 12.56
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "05": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/05",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P3",
+          "runner_up_printed_symbol": "P1",
+          "d1_m": 34.02,
+          "d2_m": 54.59,
+          "d2_minus_d1_m": 20.56
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P3",
+          "runner_up_printed_symbol": "P1",
+          "d1_m": 34.8,
+          "d2_m": 54.69,
+          "d2_minus_d1_m": 19.89
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "06": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/06",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P2",
+          "runner_up_printed_symbol": "P1",
+          "d1_m": 37.7,
+          "d2_m": 50.33,
+          "d2_minus_d1_m": 12.63
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P2",
+          "runner_up_printed_symbol": "P1",
+          "d1_m": 37.46,
+          "d2_m": 50.04,
+          "d2_minus_d1_m": 12.57
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "07": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/07",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P2",
+          "runner_up_printed_symbol": "P1",
+          "d1_m": 53.37,
+          "d2_m": 67.07,
+          "d2_minus_d1_m": 13.7
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P2",
+          "runner_up_printed_symbol": "P1",
+          "d1_m": 53.11,
+          "d2_m": 66.76,
+          "d2_minus_d1_m": 13.66
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    },
+    "08": {
+      "existing_id": "仙林/计算机学院、软件学院、网络空间安全学院/entrance/08",
+      "views": {
+        "IMG_20261204_110213.jpg": {
+          "nearest_printed_symbol": "P2",
+          "runner_up_printed_symbol": "P3",
+          "d1_m": 43.89,
+          "d2_m": 51.27,
+          "d2_minus_d1_m": 7.38
+        },
+        "IMG_20261204_110335.jpg": {
+          "nearest_printed_symbol": "P2",
+          "runner_up_printed_symbol": "P3",
+          "d1_m": 43.64,
+          "d2_m": 50.33,
+          "d2_minus_d1_m": 6.69
+        }
+      },
+      "verified_visitor_threshold": null,
+      "distance_to_verified_threshold_m": null,
+      "alternate_verified_threshold_margin_m": null
+    }
+  }
+}
