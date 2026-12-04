@@ -270,3 +270,32 @@ native run and both spatial checks: 0 m² unregistered support, both unresolved
 interiors unsupported, the registered deck still traversable, and the visual
 water positions preserved. Compare original/derived visual boundaries without
 turning a visualization gap into a route or changing a lake elevation.
+
+## East teaching avenue canopy continuity
+
+The rendering regression east of the teaching buildings was caused by the
+interaction of this branch's woodland-only procedural policy (`81532fc`)
+and the compiler gate (`fbc0f8a`). The existing east garden parcel
+`仙林/greens/016` has no explicit physical cover class. The previously
+released payload had 339 foliage anchors there; the original RC had 87
+before the renderer read a single byte. A park/surface polygon's use or
+missing land-cover tag is not an assertion that it contains no trees.
+
+The correction keeps 252 previously shipped anchors in the independent
+`twin/landscape/trees.geojson` layer. It neither edits the parcel nor
+reenables generic planting on arbitrary grass. The procedural grove in
+the previous release is a modeled authoring reference, **not** a survey of
+individual trees/species. The restored positions and proxy species come
+from the pinned shipped layout and are verified against its actual encoded
+foliage instances. A verified point inventory can supersede this continuity
+fallback without reclassifying the ground. No public or private image pixels
+are used, and these tree IDs are independent of any provider or ground tag.
+
+To reproduce, use map `8b750586f836b19cb1b693770b3b9b294c3e9f6c` with
+Twinview `26cc913756a8403de5d73d379416b2372636c76e`'s `compile/src` on
+`PYTHONPATH`. Download the [immutable published pack](https://github.com/hicancan/njupt-map/releases/download/map-v1.0.0/twin.pack)
+and [its manifest](https://github.com/hicancan/njupt-map/releases/download/map-v1.0.0/twin-manifest.json)
+as `DEPLOYED/twin.pack` and `DEPLOYED/manifest.json`. Run
+`python bindings/land-cover/restore_east_avenue.py --legacy-map LEGACY_MAP --deployed DEPLOYED`
+and compare stdout byte-for-byte to `twin/landscape/trees.geojson`.
+The candidate needs neither the old pack nor this script at build or runtime.
