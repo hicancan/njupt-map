@@ -31,7 +31,8 @@ def test_the_three_named_places_have_distinct_labels_and_five_schematic_stops():
         assert len(f['properties']['corridor_arrivals'])==n
         marker=transform(WGS_TO_M,shape(f['geometry']))
         shell=transform(WGS_TO_M,shape(buildings[bid]['geometry']))
-        for pos in f['properties']['corridor_arrivals']:
+        for pair in f['properties']['corridor_arrivals']:
+            pos=pair['threshold']
             at=Point(WGS_TO_M(*pos))
             assert shell.contains(at) and at.distance(marker)>1
             all_points.append(tuple(pos))
@@ -55,11 +56,15 @@ def test_place_stops_reject_unknown_storey_outside_duplicate_and_bad_coordinates
     b={'B':{'properties':{'id':'B','levels':2},'geometry':mapping(box(0,0,2,2))}}
     def places(parent='B/1',points=None):
         return [{'properties':{'id':'meeting','parent':parent,'corridor_arrivals':points},'geometry':mapping(Point(1,1))}]
-    assert place_arrivals(places(points=[[.3,.5]]),b)['B/1']==[{'id':'meeting','doors':[[.3,.5]]}]
-    for floor,points in [('B/3',[[.3,.5]]),('unlocated',[[1,1]]),('B/1',[[0,3]]),
-                         ('B/1',[[1,1],[1,1]]),('B/1',[]),('B/1',[[float('nan'),1]]),('B/1',[[True,1]])]:
+    record={'threshold':[.3,.5],'stand':[.31,.5]}
+    assert place_arrivals(places(points=[record]),b)['B/1']==[
+        {'id':'meeting','doors':[record['stand']],'thresholds':[record['threshold']]}]
+    for floor,points in [('B/3',[record]),('unlocated',[record]),('B/1',[{**record,'stand':[0,3]}]),
+                         ('B/1',[record,record]),('B/1',[]),('B/1',[{**record,'stand':[float('nan'),1]}]),
+                         ('B/1',[{**record,'stand':[True,1]}]),('B/1',[[1,1]])]:
         with pytest.raises(ValueError):
             place_arrivals(places(floor,points),b)
+
 
 
 def test_supported_place_has_a_general_target_but_does_not_become_a_fake_room():

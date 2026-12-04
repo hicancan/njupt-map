@@ -115,3 +115,60 @@ using those three checksum-verified, image-free receipts. It reports
 between-view disagreement and compares the metric mean with the **seven
 decimal** WGS84 author encoding; centimetric encoding agreement is not
 centimetric field accuracy.
+
+### Walking surfaces, stances and limits
+
+Two author floor polygons now contain **only** the photographed common foyer
+on 1F and the frontage of the two meeting rooms on 2F. Their
+`coverage: partial` does not say that an unobserved region is a room or an
+impassable wall. Both drawings contribute to each shape. The foyer is clipped
+to the existing shell rather than extending the building to suit a drawing:
+34.57 m² of the unquantized overlay fall outside. The serialized partial
+surfaces cover 74.14 m² and 56.57 m². No room interiors are included.
+
+Each source record now distinguishes its `threshold` (the diagram jamb
+centre) from the explicitly observed `stand` in the common area facing the
+door. The navigator only uses the latter. The five stand-to-edge clearances
+are 1.17, 1.15, 1.15, 1.18 and 0.89 m, each exceeding the 0.258 m body/rounding
+disk. The 21.57 m line connecting the four 2F stops in order also fits with
+the full disk. The adapter rejects an off-surface foot, a foot across a wall
+or an endpoint displaced by the solver: it cannot use a nearest-point fix as
+a claim of reachability. Two receipts held by the owner can independently
+reproduce these observations, `6hao-ordinary-shared-surfaces-20261204.json`
+(SHA-256 `e306772c598e90d6924d829c1be639149f80a59ed87ef7f787b01851409947db`)
+and `6hao-ordinary-side-stances-20261204.json`
+(`7af303d1713f5780f4b4e55bc1668b96e516e67509c73b08f9df9f43317c8e77`).
+
+Do not equate those horizontal measurements with an outside arrival. The
+existing 02 point is 0.0033 m from the registration-clipped foyer edge,
+but the support gap is 0.430833 m and the point has no registered physical
+aperture. The published graph thus has **zero** indoor nodes in these two
+parts: the graph compiler correctly prunes disconnected components. In the
+published v5 world twinview 044259a builds a native floor's Z only from
+released graph nodes. Testing 11,120 grid positions per floor yields zero
+native stances on both, despite the new partial model polygons. No manufactured
+graph nodes, globally relaxed steps or smoothed pretend ramps are supplied.
+A future runtime can take signed storey support from the authoritative model
+even if a walking component is isolated; an exterior-to-door route would
+*still* require its own corroborated threshold/landing and connected public
+circulation. A partial model is not an evacuation or accessibility guide.
+
+The genuine release adapter also rejects an on-floor follow on both test
+levels with `unknown walking route floor`; a projected map marker is not a
+route. To reproduce the horizontal evidence without reading photographs:
+`PYTHONPATH=. python bindings/6hao/shared_surface_replay.py <upper-shells> <surfaces> <stances>`.
+This rebuilds the two patches from their paired edges, clips the foyer at the
+shell, checks seven-decimal encoding, and traces the standing-body envelope
+between the four observed second-floor points. It does not emulate a graph
+arrival or first-person success.
+
+Two independent 1F editions also distinguish an exterior tread bank from
+the foyer doorway. At source column 1980 both have seven tread strokes (six
+graphic intervals) and a crossing arrow. That is evidence of stairs, not
+seven surveyed risers or a signed field elevation. In these registrations
+the near edge is 3.28/3.12 m away from the unchanged front entrance, the far
+edge 5.09/4.88 m. Neither the current last 2.85 m outside graph segment nor
+the two adjacent graph segments cross the drawn band. Dividing the model's
+0.431 m seat difference into treads at the entrance would put those steps in
+the wrong place; smoothing terrain through it would turn stairs into a ramp.
+No such geometry or route was generated.

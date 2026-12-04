@@ -50,18 +50,55 @@ def place_arrivals(places, buildings):
         b = buildings.get(bid)
         if b is None or floor_index(label,b['properties']) is None:
             raise ValueError(f"{p['id']}: corridor arrivals require an explicit building floor")
-        points = p['corridor_arrivals']
-        if (not isinstance(points,list) or not points or any(not isinstance(x,list) or len(x)!=2
-                or any(type(v) not in (int,float) or not isfinite(v) for v in x)
-                or not (-180<=x[0]<=180 and -90<=x[1]<=90) for x in points)):
-            raise ValueError(f"{p['id']}: invalid corridor arrival coordinates")
-        if len(set(tuple(x) for x in points))!=len(points):
+        pairs = p['corridor_arrivals']
+        def point(x):
+            return (isinstance(x,list) and len(x)==2 and
+                    all(type(v) in (int,float) and isfinite(v) for v in x) and
+                    -180<=x[0]<=180 and -90<=x[1]<=90)
+        if (not isinstance(pairs,list) or not pairs or any(
+                not isinstance(pair,dict) or pair.keys()!={'threshold','stand'} or
+                not point(pair['threshold']) or not point(pair['stand']) for pair in pairs)):
+            raise ValueError(f"{p['id']}: invalid corridor threshold and standing point")
+        thresholds=[pair['threshold'] for pair in pairs]
+        stands=[pair['stand'] for pair in pairs]
+        if any(len({tuple(x) for x in pts})!=len(pts) for pts in (thresholds,stands)):
             raise ValueError(f"{p['id']}: duplicate corridor arrival")
         shell = shape(b['geometry'])
-        if any(not shell.covers(Point(x)) for x in points):
+        if any(not shell.covers(Point(x)) for x in thresholds+stands):
             raise ValueError(f"{p['id']}: a corridor arrival is outside its building")
-        groups[floor].append({'id':p['id'], 'doors':points})
+        groups[floor].append({'id':p['id'], 'doors':stands, 'thresholds':thresholds})
     return groups
+
+
+def on_shared_surface(terminals, plate, excluded):
+    """Never use the solver's nearest-point repair as proof of a marked stance.
+
+    A door centre and a stop looking at that door are different facts. The
+    latter and the entire standing body must already fit; the hinge/threshold
+    is *not* submitted as a graph node. No projection, new opening or step.
+    """
+    if not terminals:
+        return []
+    from shapely.ops import unary_union
+    walkable=transform(WGS_TO_M,shape(plate)).difference(unary_union(
+        [transform(WGS_TO_M,shape(g)) for g in excluded]))
+    result=[]
+    for record in terminals:
+        for raw, stop in zip(record['thresholds'],record['doors'],strict=True):
+            jamb, foot=Point(WGS_TO_M(*raw)),Point(WGS_TO_M(*stop))
+            dist=jamb.distance(foot)
+            if (not walkable.covers(foot.buffer(CORRIDOR_CLEARANCE_M))
+                    or jamb.distance(walkable.boundary)>MAX_PERIMETER_GAP_M
+                    or not (CORRIDOR_CLEARANCE_M < dist <= 2.5)):
+                raise ValueError(f"{record['id']}: uncorroborated corridor-side stance")
+            sight=LineString((foot.coords[0],jamb.coords[0]))
+            # The walking endpoint is the actual stand. Its short view toward
+            # the jamb must stay in the same shared strip up to one body radius.
+            near=sight.interpolate(dist-CORRIDOR_CLEARANCE_M)
+            if not walkable.covers(LineString((foot.coords[0],near.coords[0]))):
+                raise ValueError(f"{record['id']}: stance is across a wall or cutout")
+        result.append({'id':record['id'], 'doors':record['doors']})
+    return result
 
 
 def plan_inputs(layers, outdoor, map_dir):
@@ -114,10 +151,11 @@ def plan_inputs(layers, outdoor, map_dir):
                 r['doors'] = door_groups[rid]
             floor_rooms.append(r)
         # Location is separate from reachability; never invent room footprints.
-        floor_rooms.extend(place_groups.get(floor, ()))
         cores = [{'id': f['properties']['id'], 'kind': f['properties']['kind'], 'geometry': f['geometry'],
                   **({'shaft': f['properties']['shaft']} if 'shaft' in f['properties'] else {})}
                  for f in core_groups[floor]]
+        cutouts = [r['geometry'] for r in floor_rooms] + [c['geometry'] for c in cores]
+        floor_rooms.extend(on_shared_surface(place_groups.get(floor, ()), plate['geometry'], cutouts))
         data = {'building': bid, 'level': level, 'height_m': base + offsets[level - 1][0],
                 'plate': plate['geometry'], 'rooms': floor_rooms, 'cores': cores}
         by_floor[bid, level] = data
@@ -342,8 +380,15 @@ def compile_indoor(outdoor, layers, map_dir):
                                                 max_road_link_m=MAX_OUTDOOR_JOIN_M,
                                                 corridor_simplify_m=CORRIDOR_SIMPLIFY_M,
                                                 corridor_clearance_m=CORRIDOR_CLEARANCE_M))
-    named = {f['properties']['id'] for f in layers.get('places', ()) if 'corridor_arrivals' in f['properties']}
-    separate_place_targets(graph, qa, named, outdoor)
+    named = {f['properties']['id']:f['properties']['corridor_arrivals'] for f in layers.get('places', ())
+             if 'corridor_arrivals' in f['properties']}
+    live_places=separate_place_targets(graph, qa, set(named), outdoor)
+    for pid in live_places:
+        stands=[Point(WGS_TO_M(*r['stand'])) for r in named[pid]]
+        for idx in graph['targets'][pid]:
+            published=Point(WGS_TO_M(*graph['nodes'][idx][:2]))
+            if min(x.distance(published) for x in stands)>XY_ROUNDING_M:
+                raise ValueError(f"{pid}: public place endpoint drifted from its authored stance")
     for item in qa['entrances']:
         entry_audit[item['id']].update(item)
     qa['entrances'] = entry_audit

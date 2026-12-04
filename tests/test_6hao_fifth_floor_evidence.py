@@ -1,4 +1,4 @@
-"""Building six's unregistered plan evidence does not publish a walkable floor."""
+"""The fifth-storey source checkpoint does not imply a floor connector or a live route."""
 import json
 from pathlib import Path
 
@@ -30,7 +30,7 @@ def test_fifth_floor_depiction_only_binds_to_fifth_floor_sources():
     assert evidence["published_route"] is False
 
 
-def test_evidence_only_stage_keeps_existing_outdoor_targets_and_emits_no_indoor_floor():
+def test_evidence_only_fifth_storey_keeps_existing_outdoor_targets_and_emits_no_indoor_route():
     report = read(BIND / "entrance-candidate-report.json")
     bid = read(BIND / "floor-5-circulation-evidence.json")["building"]
     expected = {row["existing_id"] for row in report["entrances"].values()}
@@ -44,4 +44,9 @@ def test_evidence_only_stage_keeps_existing_outdoor_targets_and_emits_no_indoor_
     for layer in ("floor_plates", "cores", "rooms", "room_doors"):
         for feature in read(ROOT / "map/layers" / (layer + ".geojson"))["features"]:
             owner = feature["properties"]["parent"]
+            if layer == "floor_plates" and owner in (bid + "/1", bid + "/2"):
+                # Later ordinary assembly-foyer and meeting-corridor observations
+                # cover only these visible portions; neither proves a fifth-floor plate.
+                assert feature["properties"]["coverage"] == "partial"
+                continue
             assert owner != bid and not owner.startswith(bid + "/"), layer

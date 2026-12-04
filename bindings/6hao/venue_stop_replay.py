@@ -41,7 +41,7 @@ def run(hall_path, shell_path, meeting_path, root=HERE.parents[1]):
     def compare(pid,view_xy,include_label):
         f=places[pid]
         pairs=np.asarray(view_xy)
-        points=([f["geometry"]["coordinates"]] if include_label else [])+f["properties"]["corridor_arrivals"]
+        points=([f["geometry"]["coordinates"]] if include_label else [])+[r["threshold"] for r in f["properties"]["corridor_arrivals"]]
         saved=np.asarray([WGS_TO_M(*pt) for pt in points])
         if pairs.shape!=(2,len(saved),2) or not all(geom.covers(Point(p)) for p in pairs.reshape((-1,2))):
             raise ValueError("wrong cardinality or a mark outside the body")
