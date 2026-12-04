@@ -1,0 +1,433 @@
+{
+  "reviewed_map_commit": "8b750586f836b19cb1b693770b3b9b294c3e9f6c",
+  "runtime_geometry_decision": "retain baseline; no new facade or stair is established by the four cuts",
+  "body": {
+    "wire_sha256": "07385b02cb22160682e8ea1bac097a5b22f68e2c3a2bf2b616e2ad1d456bac7f",
+    "total_pack_bytes": 4109054,
+    "manifest_bytes": 145591,
+    "vertical_origin_egm2008_m": 33.5,
+    "locked_camera_dz_m": -15.52717265787711,
+    "target_seat_m": -15.527173042297363,
+    "geom": [
+      {
+        "core": "6/楼梯1",
+        "form": "188",
+        "offset_m": [
+          -17,
+          17
+        ],
+        "size_m": [
+          8.4,
+          6.2,
+          4.35
+        ],
+        "centre_gap_m": 7.839,
+        "core_fraction": 0.0,
+        "roof_edge_clearance_m": 1.513
+      },
+      {
+        "core": "6/楼梯2",
+        "form": "188",
+        "offset_m": [
+          20,
+          14
+        ],
+        "size_m": [
+          10.4,
+          7.2,
+          4.45
+        ],
+        "centre_gap_m": 8.523,
+        "core_fraction": 0.02358,
+        "roof_edge_clearance_m": 3.87
+      },
+      {
+        "core": "5/楼梯8",
+        "form": "187",
+        "offset_m": [
+          34,
+          -22
+        ],
+        "size_m": [
+          7.7,
+          5.8,
+          4.2
+        ],
+        "centre_gap_m": 7.412,
+        "core_fraction": 0.0,
+        "roof_edge_clearance_m": 3.66
+      }
+    ],
+    "delivery": {
+      "coarse_instances": 2,
+      "detail_instances": 2904,
+      "touched_tiles": 1,
+      "touched_tile_bytes": 70801,
+      "touched_tile_raw_bytes": 296968,
+      "shared_palette_bytes": 120100
+    },
+    "frames": [
+      {
+        "second": 31,
+        "cam_sha256": "3fba17cb820c5a9b1ad44f1e6c2b13ac67b51cf8b28c02d48016c255faf23eab",
+        "annotation": "image_feature_transfer",
+        "horizontal_control_delta_max_m": 5.89e-06,
+        "legacy_flat_controls_px": {
+          "target_four_rms_px": 11.113,
+          "other_five_rms_px": 13.234,
+          "all_nine_rms_px": 12.336
+        },
+        "legacy_pose_terrain": {
+          "iou": 0.455228,
+          "edge_mean_px": 56.846,
+          "edge_p95_px": 84.214,
+          "evaluated_px": 70865,
+          "target_four_rms_px": 83.848,
+          "other_five_rms_px": 69.868,
+          "all_nine_rms_px": 76.398
+        },
+        "locked_pose_terrain": {
+          "iou": 0.900045,
+          "edge_mean_px": 9.704,
+          "edge_p95_px": 24.151,
+          "evaluated_px": 70865,
+          "target_four_rms_px": 11.113,
+          "other_five_rms_px": 13.914,
+          "all_nine_rms_px": 12.745
+        }
+      },
+      {
+        "second": 32,
+        "cam_sha256": "9660be0ad6f5cda92e632b84cb1e9787c24b85244eb76b298bd8fed3e0527e47",
+        "annotation": "manual",
+        "horizontal_control_delta_max_m": 5.89e-06,
+        "legacy_flat_controls_px": {
+          "target_four_rms_px": 12.068,
+          "other_five_rms_px": 13.436,
+          "all_nine_rms_px": 12.846
+        },
+        "legacy_pose_terrain": {
+          "iou": 0.463286,
+          "edge_mean_px": 60.816,
+          "edge_p95_px": 89.805,
+          "evaluated_px": 82325,
+          "target_four_rms_px": 89.916,
+          "other_five_rms_px": 73.029,
+          "all_nine_rms_px": 80.971
+        },
+        "locked_pose_terrain": {
+          "iou": 0.904085,
+          "edge_mean_px": 10.016,
+          "edge_p95_px": 25.009,
+          "evaluated_px": 82325,
+          "target_four_rms_px": 12.068,
+          "other_five_rms_px": 14.159,
+          "all_nine_rms_px": 13.27
+        }
+      },
+      {
+        "second": 33,
+        "cam_sha256": "f0f89f05201a018c558eff0e5ee86f7c1e9b762db792318dda2d75cf8782a04f",
+        "annotation": "image_feature_transfer",
+        "horizontal_control_delta_max_m": 5.89e-06,
+        "legacy_flat_controls_px": {
+          "target_four_rms_px": 12.896,
+          "other_five_rms_px": 13.807,
+          "all_nine_rms_px": 13.41
+        },
+        "legacy_pose_terrain": {
+          "iou": 0.474587,
+          "edge_mean_px": 65.102,
+          "edge_p95_px": 95.336,
+          "evaluated_px": 97028,
+          "target_four_rms_px": 97.068,
+          "other_five_rms_px": 76.767,
+          "all_nine_rms_px": 86.381
+        },
+        "locked_pose_terrain": {
+          "iou": 0.909276,
+          "edge_mean_px": 10.44,
+          "edge_p95_px": 26.0,
+          "evaluated_px": 97028,
+          "target_four_rms_px": 12.896,
+          "other_five_rms_px": 14.578,
+          "all_nine_rms_px": 13.855
+        }
+      },
+      {
+        "second": 34,
+        "cam_sha256": "5f0883b6faedb1f07412bed600f1ed87ccae3b89e66192281aca2d5892fa2c25",
+        "annotation": "image_feature_transfer",
+        "horizontal_control_delta_max_m": 5.89e-06,
+        "legacy_flat_controls_px": {
+          "target_four_rms_px": 13.903,
+          "other_five_rms_px": 14.889,
+          "all_nine_rms_px": 14.459
+        },
+        "legacy_pose_terrain": {
+          "iou": 0.484119,
+          "edge_mean_px": 70.939,
+          "edge_p95_px": 103.817,
+          "evaluated_px": 118265,
+          "target_four_rms_px": 105.646,
+          "other_five_rms_px": 81.363,
+          "all_nine_rms_px": 92.942
+        },
+        "locked_pose_terrain": {
+          "iou": 0.907306,
+          "edge_mean_px": 11.85,
+          "edge_p95_px": 30.182,
+          "evaluated_px": 118265,
+          "target_four_rms_px": 13.903,
+          "other_five_rms_px": 15.693,
+          "all_nine_rms_px": 14.924
+        }
+      }
+    ]
+  },
+  "offset_experiments": {
+    "east6": {
+      "pack_sha256": "56fc0dbc464a53b5a5860d423fd4d2c9cd1c8b8bf9cd3fddea91cae7a8f588c4",
+      "pack_bytes": 4109056,
+      "touched_tile_bytes": 70803,
+      "roof_projection": [
+        {
+          "core": "6/楼梯1",
+          "form": "188",
+          "offset_m": [
+            -17,
+            17
+          ],
+          "size_m": [
+            8.4,
+            6.2,
+            4.35
+          ],
+          "centre_gap_m": 7.839,
+          "core_fraction": 0.0,
+          "roof_edge_clearance_m": 1.513
+        },
+        {
+          "core": "6/楼梯2",
+          "form": "188",
+          "offset_m": [
+            23.5,
+            18.75
+          ],
+          "size_m": [
+            10.4,
+            7.2,
+            4.45
+          ],
+          "centre_gap_m": 3.653,
+          "core_fraction": 0.83524,
+          "roof_edge_clearance_m": 0.369
+        },
+        {
+          "core": "5/楼梯8",
+          "form": "187",
+          "offset_m": [
+            34,
+            -22
+          ],
+          "size_m": [
+            7.7,
+            5.8,
+            4.2
+          ],
+          "centre_gap_m": 7.412,
+          "core_fraction": 0.0,
+          "roof_edge_clearance_m": 3.66
+        }
+      ],
+      "frozen_northeast_crop": [
+        {
+          "seconds": 31,
+          "iou": 0.900045,
+          "mean_px": 9.704,
+          "p95_px": 24.151
+        },
+        {
+          "seconds": 32,
+          "iou": 0.904085,
+          "mean_px": 10.016,
+          "p95_px": 25.009
+        },
+        {
+          "seconds": 33,
+          "iou": 0.909276,
+          "mean_px": 10.44,
+          "p95_px": 26.0
+        },
+        {
+          "seconds": 34,
+          "iou": 0.907306,
+          "mean_px": 11.85,
+          "p95_px": 30.182
+        }
+      ]
+    },
+    "east5": {
+      "pack_sha256": "12a0a2a82688c4bdf6cdfa7da4e228eb798347ee34283662a137b1aa9cce2d4b",
+      "pack_bytes": 4109059,
+      "touched_tile_bytes": 70806,
+      "roof_projection": [
+        {
+          "core": "6/楼梯1",
+          "form": "188",
+          "offset_m": [
+            -17,
+            17
+          ],
+          "size_m": [
+            8.4,
+            6.2,
+            4.35
+          ],
+          "centre_gap_m": 7.839,
+          "core_fraction": 0.0,
+          "roof_edge_clearance_m": 1.513
+        },
+        {
+          "core": "6/楼梯2",
+          "form": "188",
+          "offset_m": [
+            20,
+            14
+          ],
+          "size_m": [
+            10.4,
+            7.2,
+            4.45
+          ],
+          "centre_gap_m": 8.523,
+          "core_fraction": 0.02358,
+          "roof_edge_clearance_m": 3.87
+        },
+        {
+          "core": "5/楼梯8",
+          "form": "187",
+          "offset_m": [
+            30.75,
+            -18.75
+          ],
+          "size_m": [
+            7.7,
+            5.8,
+            4.2
+          ],
+          "centre_gap_m": 3.367,
+          "core_fraction": 0.61047,
+          "roof_edge_clearance_m": 0.41
+        }
+      ],
+      "frozen_northeast_crop": [
+        {
+          "seconds": 31,
+          "iou": 0.896821,
+          "mean_px": 9.912,
+          "p95_px": 25.071
+        },
+        {
+          "seconds": 32,
+          "iou": 0.901802,
+          "mean_px": 10.252,
+          "p95_px": 26.62
+        },
+        {
+          "seconds": 33,
+          "iou": 0.90702,
+          "mean_px": 10.698,
+          "p95_px": 28.857
+        },
+        {
+          "seconds": 34,
+          "iou": 0.905408,
+          "mean_px": 12.128,
+          "p95_px": 31.956
+        }
+      ]
+    },
+    "new": {
+      "pack_sha256": "a3a059b92100c678a6ed7846eb1fcda2f0a67c18f8da24d302c5f502a94cd5d2",
+      "pack_bytes": 4109059,
+      "touched_tile_bytes": 70806,
+      "roof_projection": [
+        {
+          "core": "6/楼梯1",
+          "form": "188",
+          "offset_m": [
+            -17,
+            17
+          ],
+          "size_m": [
+            8.4,
+            6.2,
+            4.35
+          ],
+          "centre_gap_m": 7.839,
+          "core_fraction": 0.0,
+          "roof_edge_clearance_m": 1.513
+        },
+        {
+          "core": "6/楼梯2",
+          "form": "188",
+          "offset_m": [
+            23.5,
+            18.75
+          ],
+          "size_m": [
+            10.4,
+            7.2,
+            4.45
+          ],
+          "centre_gap_m": 3.653,
+          "core_fraction": 0.83524,
+          "roof_edge_clearance_m": 0.369
+        },
+        {
+          "core": "5/楼梯8",
+          "form": "187",
+          "offset_m": [
+            30.75,
+            -18.75
+          ],
+          "size_m": [
+            7.7,
+            5.8,
+            4.2
+          ],
+          "centre_gap_m": 3.367,
+          "core_fraction": 0.61047,
+          "roof_edge_clearance_m": 0.41
+        }
+      ],
+      "frozen_northeast_crop": [
+        {
+          "seconds": 31,
+          "iou": 0.896821,
+          "mean_px": 9.912,
+          "p95_px": 25.071
+        },
+        {
+          "seconds": 32,
+          "iou": 0.901802,
+          "mean_px": 10.252,
+          "p95_px": 26.62
+        },
+        {
+          "seconds": 33,
+          "iou": 0.90702,
+          "mean_px": 10.698,
+          "p95_px": 28.857
+        },
+        {
+          "seconds": 34,
+          "iou": 0.905408,
+          "mean_px": 12.128,
+          "p95_px": 31.956
+        }
+      ]
+    }
+  }
+}
