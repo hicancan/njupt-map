@@ -42,23 +42,27 @@ def sample_at_points(im, lon, lat):
     return (1-v)*((1-u)*z[j,i]+u*z[j,i+1]) + v*((1-u)*z[j+1,i]+u*z[j+1,i+1])
 
 
-def build(root, tiff):
+def build(root, cache, gdal_python):
     root = Path(root)
     source = json.loads((root/'bindings/terrain/source.json').read_bytes())
-    if (sha(tiff.read_bytes()) != source['sha256'] or tiff.stat().st_size != source['bytes']):
-        raise ValueError('unexpected Copernicus release, tile or bytes')
+    from regional_viewshed import choose
+    records=json.loads((root/'bindings/terrain/region-sources.json').read_bytes())['sources']
+    paths=[]
+    for row in records:
+        path=cache/row['file']
+        with path.open('rb') as handle:
+            check=hashlib.file_digest(handle,'sha256').hexdigest()
+        if check!=row['sha256'] or path.stat().st_size!=row['bytes']:
+            raise ValueError(f'unexpected source: {row["file"]}')
+        paths.append(path)
     layers = load_layers(root)
     origin = origin_of(layers)
     tile_m, step_m = 256, 32
-    horizon = math.ceil(6000/tile_m)*tile_m
     needed = ('campuses','buildings','context_buildings','ways','waters','greens','sports','surfaces')
     coords = [get_coordinates(_local(shape(f['geometry']),origin)) for k in needed for f in layers[k] if f.get('geometry')]
     core = math.ceil(np.max(np.abs(np.concatenate(coords)))/tile_m)*tile_m
-    axis = np.arange(-horizon,horizon+step_m,step_m)
-    ex,ny = np.meshgrid(axis+origin[0],axis+origin[1])
-    lon,lat = M_TO_WGS(ex,ny)
-    with Image.open(tiff) as im:
-        z = sample_at_points(im,lon,lat)
+    campus = _local(shape(layers['campuses'][0]['geometry']),origin)
+    z,start,rows,exposure=choose(root,paths,origin,campus,core,tile_m,step_m,gdal_python)
     quant_m=.1
     q = np.rint(z/quant_m)
     if q.min()<=-32768 or q.max()>32767:
@@ -67,14 +71,14 @@ def build(root, tiff):
     datum = json.loads((root/'twin/landscape/vertical-datum.json').read_bytes())
     spec = {
         'format':'regional-heightfield/1','grid_file':'heights.i16le',
-        'sha256':sha(data),'size':list(z.shape),'origin_xy_m':[-horizon,-horizon],
+        'sha256':sha(data),'size':list(z.shape),'origin_xy_m':start,'tile_rows':rows,'visibility':exposure,
         'step_m':step_m,'unit_m':quant_m,'tile_m':tile_m,'mesh_tile_m':1024,
         'core_xyxy_m':[-core,-core,core,core],'collar_m':256,
         'lod':[{'through_m':512,'step_m':32},{'through_m':1536,'step_m':64},
                {'through_m':3072,'step_m':128},{'through_m':None,'step_m':256}],
         'horizontal_crs':'EPSG:32650','vertical_crs':source['vertical_crs'],
         'projected_origin_m':origin,'vertical_origin_m':source['local_absolute_origin_m'],
-        'source':{'product':source['product'],'url':source['source_url'],'sha256':source['sha256'],
+        'source':{'tiles':records,'product':source['product'],'url':source['source_url'],'sha256':source['sha256'],
                   'doi': source['doi'],'license':source['license'],'attribution':datum['attribution'],
                   'notice':datum['notice']},
     }
@@ -83,11 +87,12 @@ def build(root, tiff):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('tiff',type=Path)
+    p.add_argument('raw_dem_dir',type=Path)
+    p.add_argument('--gdal-python',default='python3',help='interpreter with osgeo.gdal 3.10.3')
     p.add_argument('--root',type=Path,default=ROOT)
     p.add_argument('--write',type=Path,help='author directory (otherwise validate only)')
     args=p.parse_args()
-    spec,data=build(args.root,args.tiff)
+    spec,data=build(args.root,args.raw_dem_dir,args.gdal_python)
     if args.write:
         args.write.mkdir(parents=True,exist_ok=True)
         (args.write/spec['grid_file']).write_bytes(data)
