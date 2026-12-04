@@ -1,0 +1,47 @@
+{
+  "registered": 29,
+  "visible": 5,
+  "scope": "all source waters inside the standard campus+250 m clip",
+  "bodies": [
+    {
+      "id": "仙林/waters/001",
+      "triangles": 79,
+      "author_visible_m2": 18217.981,
+      "author_iou": 0.999168,
+      "max_level_error_m": 1e-06,
+      "dry_overlap_m2": 0
+    },
+    {
+      "id": "仙林/waters/002",
+      "triangles": 19,
+      "author_visible_m2": 309.007,
+      "author_iou": 0.992181,
+      "max_level_error_m": 0.000897,
+      "dry_overlap_m2": 0
+    },
+    {
+      "id": "仙林/waters/003",
+      "triangles": 2,
+      "author_visible_m2": 339.669,
+      "author_iou": 0.999203,
+      "max_level_error_m": 1e-06,
+      "dry_overlap_m2": 0
+    },
+    {
+      "id": "仙林/waters/004",
+      "triangles": 13,
+      "author_visible_m2": 717.51,
+      "author_iou": 0.990476,
+      "max_level_error_m": 0.001689,
+      "dry_overlap_m2": 0
+    },
+    {
+      "id": "仙林/waters/015",
+      "triangles": 2,
+      "author_visible_m2": 70.878,
+      "author_iou": 0.999499,
+      "max_level_error_m": 0.002119,
+      "dry_overlap_m2": 0
+    }
+  ]
+}
