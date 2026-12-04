@@ -1,0 +1,666 @@
+{
+  "probe_sha256": "b48a6cfc7818ffa1d11f342c96fe8235867f380a634617575c31602569d4c9d4",
+  "pack_sha256": "df6f1e04fc297437a6cf5fa354587cbdfbb7daaa6e574af499f2a7a3812a9ca2",
+  "all": 10,
+  "passed": 10,
+  "cases": [
+    {
+      "name": "true-open-1.20m",
+      "reverse": true,
+      "expected": "arrived",
+      "actually_crossed": true,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          -1.9750000003492094,
+          -1.862645149230957e-09,
+          0.0
+        ],
+        "frames": 167,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.025000000000000022,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "arrived"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          -1.9999999997671694,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92586329575533,
+            32.11578175143772
+          ],
+          "requested": [
+            118.92586329575533,
+            32.11578175143774
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": {
+          "final_foot_m": [
+            -2.0861111114603017,
+            -1.862645149230957e-09,
+            0.0
+          ],
+          "max_xy_drift_m": 0.11111111111109229,
+          "phases_json": [
+            "{\"phase\":\"arrived\"}"
+          ],
+          "seconds": 2,
+          "supports_json": [
+            "{\"kind\":\"outdoors\"}"
+          ]
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.02499999941795994,
+        "travelled_xy_m": 3.973854166666626
+      }
+    },
+    {
+      "name": "true-open-1.20m",
+      "reverse": false,
+      "expected": "arrived",
+      "actually_crossed": true,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          1.975000000232794,
+          -1.862645149230957e-09,
+          0.0
+        ],
+        "frames": 167,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.025000000000000022,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "arrived"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          1.999999999650754,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92582091836518,
+            32.11578239616206
+          ],
+          "requested": [
+            118.92582091836518,
+            32.115782396162075
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": {
+          "final_foot_m": [
+            2.0861111113438864,
+            -1.862645149230957e-09,
+            0.0
+          ],
+          "max_xy_drift_m": 0.11111111111109229,
+          "phases_json": [
+            "{\"phase\":\"arrived\"}"
+          ],
+          "seconds": 2,
+          "supports_json": [
+            "{\"kind\":\"outdoors\"}"
+          ]
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.02499999941795994,
+        "travelled_xy_m": 3.973854166666626
+      }
+    },
+    {
+      "name": "wall-adjacent-to-a-real-opening",
+      "reverse": true,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          0.5202383798853684,
+          1.149999996768372,
+          0.0
+        ],
+        "frames": 118,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.02499999999999991,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          -2.0000000002328306,
+          1.1499999961815774
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92586351355204,
+            32.11579212045333
+          ],
+          "requested": [
+            118.92586351355204,
+            32.11579212045336
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.520238380118199,
+        "travelled_xy_m": 1.478615786315637
+      }
+    },
+    {
+      "name": "wall-adjacent-to-a-real-opening",
+      "reverse": false,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          -0.5202338413398945,
+          1.1499999965261065,
+          0.0
+        ],
+        "frames": 118,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.02499999999999991,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          1.9999999995343387,
+          1.1499999971129
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.9258211361571,
+            32.115792765177915
+          ],
+          "requested": [
+            118.9258211361571,
+            32.11579276517794
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.520233840874233,
+        "travelled_xy_m": 1.478620325559603
+      }
+    },
+    {
+      "name": "closed-no-declared-void",
+      "reverse": true,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          0.520238381063234,
+          -1.862645149230957e-09,
+          0.0
+        ],
+        "frames": 118,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.02499999999999991,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          -1.9999999997671694,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92586329575533,
+            32.11578175143772
+          ],
+          "requested": [
+            118.92586329575533,
+            32.11578175143774
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.520238380830403,
+        "travelled_xy_m": 1.478615785254187
+      }
+    },
+    {
+      "name": "closed-no-declared-void",
+      "reverse": false,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          -0.5202338420298286,
+          -1.862645149230957e-09,
+          0.0
+        ],
+        "frames": 118,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.02499999999999991,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          1.999999999650754,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92582091836518,
+            32.11578239616206
+          ],
+          "requested": [
+            118.92582091836518,
+            32.115782396162075
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.5202338416805827,
+        "travelled_xy_m": 1.4786203244040075
+      }
+    },
+    {
+      "name": "true-opening-0.46m-smaller-than-body",
+      "reverse": true,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          0.34868705873141126,
+          7.334164996200944e-05,
+          0.0
+        ],
+        "frames": 125,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.025000000000000022,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          -1.9999999997671694,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92586329575533,
+            32.11578175143772
+          ],
+          "requested": [
+            118.92586329575533,
+            32.11578175143774
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.348687059643746,
+        "travelled_xy_m": 1.6501778473997037
+      }
+    },
+    {
+      "name": "true-opening-0.46m-smaller-than-body",
+      "reverse": false,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          -0.34868252144298906,
+          7.334165033633406e-05,
+          0.0
+        ],
+        "frames": 125,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.025000000000000022,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          1.999999999650754,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92582091836518,
+            32.11578239616206
+          ],
+          "requested": [
+            118.92582091836518,
+            32.115782396162075
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.3486825222389105,
+        "travelled_xy_m": 1.650182384804596
+      }
+    },
+    {
+      "name": "dead-end-alcove",
+      "reverse": true,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          0.5202383794916514,
+          -1.862645149230957e-09,
+          0.0
+        ],
+        "frames": 118,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.02499999999999991,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          -1.9999999997671694,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92586329575533,
+            32.11578175143772
+          ],
+          "requested": [
+            118.92586329575533,
+            32.11578175143774
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.5202383792588208,
+        "travelled_xy_m": 1.4786157868257694
+      }
+    },
+    {
+      "name": "dead-end-alcove",
+      "reverse": false,
+      "expected": "blocked",
+      "actually_crossed": false,
+      "pass": true,
+      "native_result": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          -0.14023384068641165,
+          -1.862645149230957e-09,
+          0.0
+        ],
+        "frames": 133,
+        "graph_distance_m": null,
+        "loaded_detail": true,
+        "max_frame_dz_m": 0.0,
+        "max_frame_xy_m": 0.025000000000000022,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000023841858,
+        "reported_eye_over_rendered_support_range_m": [
+          1.600000023841858,
+          1.600000023841858
+        ],
+        "requested_target_xy_m": [
+          1.999999999650754,
+          -1.862645149230957e-09
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": 0.0,
+          "offsetM": 0.0,
+          "position": [
+            118.92582091836518,
+            32.11578239616206
+          ],
+          "requested": [
+            118.92582091836518,
+            32.115782396162075
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.1402338403371655,
+        "travelled_xy_m": 1.8586203257474228
+      }
+    }
+  ]
+}
