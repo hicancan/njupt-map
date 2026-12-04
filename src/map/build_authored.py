@@ -215,7 +215,11 @@ def main():
 
         outdoor, passage_audit = reconcile(outdoor, structures, project=WGS_TO_M, unproject=M_TO_WGS,
                                            support_at=support_at)
-        route_nodes_m = {i: WGS_TO_M(*p) for i, p in enumerate(outdoor['nodes'])}
+        # Routing itself snaps to live edges. The observation comparator
+        # snaps to vertices, so exclude old isolated terminal coordinates
+        # rather than incorrectly measuring routes to a closed segment.
+        active = {n for a, b, _, flags, _ in outdoor['edges'] if flags & (WALK | BIKE) for n in (a, b)}
+        route_nodes_m = {i: WGS_TO_M(*outdoor['nodes'][i]) for i in sorted(active)}
     reachable={}
     for mode,name in ((WALK,'walking'),(BIKE,'bicycling')):
         seen=set(); q=deque([0])
