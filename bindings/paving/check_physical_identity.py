@@ -50,7 +50,6 @@ def inventory(pack):
         if ref < n_palette or (qx,qy,qz,qw) != (0,0,0,32767):
             raise ValueError('extend this audit for palette or rotated eager ground')
         start,n,first,count,step,mat_index,_ = table[ref-n_palette]
-        material = m['materials'][mat_index]
         xyz = (vertices['p'][start:start+n].astype(np.float32)*np.float32(step)
                + np.array([x,y,z],dtype=np.float32))
         faces = list(ordered_face_hashes(xyz[indices[first:first+count].reshape(-1,3)]))
@@ -62,7 +61,7 @@ def inventory(pack):
         else:
             # A recolour of a material used by an actual draw is also an A/B
             # change. Unused vocabulary entries are deliberately not counted.
-            material_token = json.dumps(material,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+            material_token = json.dumps(m['materials'][mat_index],sort_keys=True,separators=(',',':'),allow_nan=False).encode()
             visuals.append(hashlib.sha256(material_token+b'\0'+group_digest).digest())
     if not physical:
         raise ValueError('declared but missing physical triangle data')
