@@ -63,4 +63,5 @@ blender -b -t 3 -P src/twin/blender_preview.py -- --dir /tmp/library-pack --buil
 pack 从 4,109,054 B 到 4,088,173 B。首屏 eager 均为 377,199 B。实际范围由
 `check_view.py` 从清单读取，不需要下载整包来加载该馆。渲染耗时与内存依设备而异；
 `bench_web.py PACK SDK CHROME OUT` 可在 Linux 用已发布 SDK 和专用 Chrome 作软件后端实测，
-输出视口、适配器、稳态帧统计和浏览器进程树 RSS，不替代三端真机验收。
+图书馆与当前机位选择的细块到齐后，舍弃两段热身帧间隔，再记连续 15 段和浏览器进程树 RSS。
+全校 417 块不需要同时加载。该软件后端测试不替代三端真机验收。
