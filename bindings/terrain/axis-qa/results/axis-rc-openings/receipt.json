@@ -1,0 +1,1469 @@
+{
+  "format": "xianlin-axis-independent-openings-qa/1",
+  "status": "PASS: exact hash set, exterior axis only",
+  "map_revision_supplied": "7944455 model plus provisional southern registry; graph simultaneously rebuilt with 5f5b9bf without byte changes",
+  "engine_revision_supplied": "57a19f263871eb3279add424b6bcc4f14e6de6b3",
+  "sha256": {
+    "pack": "6e9230d51aa487bf6bc0cf45bbbbc679634a80d161accb6f1f09088b569eca74",
+    "manifest": "a19dd36ad3da079d20c19e25314c64f5bac3f99326a0b67fc345fa2f68e73459",
+    "probe": "b48a6cfc7818ffa1d11f342c96fe8235867f380a634617575c31602569d4c9d4",
+    "wayfind_runner": "fa531f79dc16323fc04a0f064ccf674766856cb1f229ea4343ae721ccbb8e4d8",
+    "frozen_route": "958bdc3fc666b7a07b7129603d7bc7cc81549f42fb23b904da92ea175ebbc3a8",
+    "paired": {
+      "model.json": "25f1e55deffd3942b7248ed7e3c1623d0bcc6ff7cdb298774a266eee39da097f",
+      "network.json": "32c38fe74400cac2f03e814ad441a629f4395c80e9070eb9b0c1bc2d8526ac27",
+      "entities.json": "8035aebf808c16b9517b835dd6edfdcc15e5e3c6c3ebd81f2f5277e070de1e4d"
+    }
+  },
+  "source_grade": {
+    "evidence_sha256": "f11a1d86673389ded6b52144bc86917fefcc7ae30d8d1486bb6ff308c4e4ee97",
+    "effective_opening_area_m2": 282.99700927159904,
+    "true_source_shaft_count": 8,
+    "opening_to_shafts_m": 0.016491969768699846,
+    "slight_shared_mouth_extension_beyond_roof_m2": 0.06474245427689679,
+    "source_lock": {
+      "map/layers/building_forms.geojson": {
+        "expected_sha256": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+        "actual_sha256": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+        "matches": true
+      },
+      "map/layers/terrain.geojson": {
+        "expected_sha256": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+        "actual_sha256": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+        "matches": true
+      },
+      "twin/landscape/vertical-datum.json": {
+        "expected_sha256": "4644e8998e9aa6c5f36c54da42f351da6f09edb6e59a47cfe163c5ea963994bf",
+        "actual_sha256": "ec063c4a25e397bcf3651af6521d63d7a061c0ba6f58e92a26e6a36865028119",
+        "matches": false
+      },
+      "twin/landscape/ground.json": {
+        "expected_sha256": "b7c684352634820e2ca5ef77b5666312ccb31aaa0478dad586182bf3b74f1b84",
+        "actual_sha256": "ea9ab89cfdb7556b41bdd104f069f7bb3035279d4142df83ad0d1fbf932e2f80",
+        "matches": false
+      },
+      "map/terrain-grade.json": {
+        "expected_sha256": "0d08816dcec53557930b3d82912c73ab6386e1e88f417f9ee0cb876607de1f50",
+        "actual_sha256": "b128d4ea79dedceaa4919a85de4d618e4c6fba6dd84a115d2d3de7395cd77ba3",
+        "matches": false
+      }
+    },
+    "actual_support": {
+      "intersecting_nonduplicate_area_m2": 282.99700927159853,
+      "uncovered_area_m2": 0.0,
+      "overlapping_area_m2": 1.1368683772161603e-13,
+      "boundary_witnesses": {
+        "south": {
+          "geometric_quarter_witness": {
+            "sample": [
+              49.29006372927688,
+              -727.0227967691608
+            ],
+            "ground_from_pack_m": [
+              -16.980922
+            ],
+            "ground_from_shared_witness_m": -16.981510851652157,
+            "different_from_witness_m": [
+              0.000588851652157274
+            ],
+            "distance_to_named_shaft_m": 5.510206957645305
+          },
+          "outside_ground_check_0_36_m": {
+            "sample": [
+              49.30584277806338,
+              -727.3774179089814
+            ],
+            "ground_from_pack_m": [
+              -16.983257
+            ],
+            "ground_from_shared_witness_m": -16.983536285379856,
+            "different_from_witness_m": [
+              0.0002792853798574413
+            ],
+            "distance_to_named_shaft_m": 5.5805237093156945
+          },
+          "inside_ground_check_0_36_m": {
+            "sample": [
+              49.28372133744415,
+              -726.6680069351569
+            ],
+            "ground_from_pack_m": [
+              -16.978862
+            ],
+            "ground_from_shared_witness_m": -16.979485417924455,
+            "different_from_witness_m": [
+              0.000623417924455083
+            ],
+            "distance_to_named_shaft_m": 5.471509207732062
+          },
+          "independent_west_existing_passage_intersection": {
+            "sample": [
+              46.05368663324043,
+              -727.1028327173553
+            ],
+            "ground_from_pack_m": [
+              -16.97202
+            ],
+            "ground_from_shared_witness_m": -16.97299322882842,
+            "different_from_witness_m": [
+              0.0009732288284212132
+            ],
+            "distance_to_named_shaft_m": 2.3572940162179052
+          }
+        },
+        "north": {
+          "geometric_quarter_witness": {
+            "sample": [
+              48.953970161033794,
+              -714.0304746259935
+            ],
+            "ground_from_pack_m": [
+              -16.901716
+            ],
+            "ground_from_shared_witness_m": -16.90269537891731,
+            "different_from_witness_m": [
+              0.0009793789173109246
+            ],
+            "distance_to_named_shaft_m": 5.512345627787795
+          },
+          "outside_ground_check_0_36_m": {
+            "sample": [
+              48.947429551859386,
+              -713.6645976025611
+            ],
+            "ground_from_pack_m": [
+              -16.898339
+            ],
+            "ground_from_shared_witness_m": -16.899421329838297,
+            "different_from_witness_m": [
+              0.001082329838297369
+            ],
+            "distance_to_named_shaft_m": 5.580749916290691
+          },
+          "inside_ground_check_0_36_m": {
+            "sample": [
+              48.9603125693975,
+              -714.3852644655854
+            ],
+            "ground_from_pack_m": [
+              -16.90499
+            ],
+            "ground_from_shared_witness_m": -16.905969427996325,
+            "different_from_witness_m": [
+              0.0009794279963237784
+            ],
+            "distance_to_named_shaft_m": 5.468628749765433
+          },
+          "independent_west_existing_passage_intersection": {
+            "sample": [
+              45.80252701451536,
+              -714.1089924331754
+            ],
+            "ground_from_pack_m": [
+              -16.899404
+            ],
+            "ground_from_shared_witness_m": -16.900097173258164,
+            "different_from_witness_m": [
+              0.0006931732581634265
+            ],
+            "distance_to_named_shaft_m": 2.439608146799254
+          }
+        }
+      }
+    },
+    "phase_limit": "Aperture model/height fit only. Walk and true coupled replay separate."
+  },
+  "graph_geometry": {
+    "old_sha256": "ae6fdee57493785adc582f5c771f40274f346d9eeb87746d2e1ab38cfb32eeb2",
+    "new_sha256": "32c38fe74400cac2f03e814ad441a629f4395c80e9070eb9b0c1bc2d8526ac27",
+    "ledger_sha256": "f11a1d86673389ded6b52144bc86917fefcc7ae30d8d1486bb6ff308c4e4ee97",
+    "edge_content_changed_removed_added": [
+      3,
+      3
+    ],
+    "all_edits_touch_gate_bounding_area": true,
+    "source_type": "public route positions and directly encoded graph/2 edge shapes, not author-routed snapshots",
+    "locked_old_script_sha256": "958bdc3fc666b7a07b7129603d7bc7cc81549f42fb23b904da92ea175ebbc3a8",
+    "old_column_ranges_in_fixed_route_m": [
+      [
+        104.43275212487444,
+        105.6385306215789
+      ],
+      [
+        114.59900718603839,
+        115.7966881703317
+      ]
+    ],
+    "paired_graph_edges": [
+      85,
+      86
+    ],
+    "shared_node": 91,
+    "edges": {
+      "old": [
+        {
+          "computed_length_m": 23.30899958146945,
+          "centre_clearance_to_shafts_m": 0.0,
+          "actor_edge_clearance_to_shafts_m": -0.24,
+          "inside_shaft_m": 1.2057784967044551,
+          "under_hard_roof_m": 6.497603231966106,
+          "inside_declared_opening_m": 0.0,
+          "line_under_roof_outside_declared_polygon_m": 6.497603231966106
+        },
+        {
+          "computed_length_m": 21.690014164502887,
+          "centre_clearance_to_shafts_m": 0.0,
+          "actor_edge_clearance_to_shafts_m": -0.24,
+          "inside_shaft_m": 1.1976809842933145,
+          "under_hard_roof_m": 6.506488976903566,
+          "inside_declared_opening_m": 0.0,
+          "line_under_roof_outside_declared_polygon_m": 6.506488976903566
+        }
+      ],
+      "new": [
+        {
+          "computed_length_m": 26.057011266266954,
+          "centre_clearance_to_shafts_m": 7.216195778634475,
+          "actor_edge_clearance_to_shafts_m": 6.976195778634475,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 7.261985404350436,
+          "inside_declared_opening_m": 7.26575037339919,
+          "line_under_roof_outside_declared_polygon_m": 0.0
+        },
+        {
+          "computed_length_m": 24.774139796907097,
+          "centre_clearance_to_shafts_m": 6.797373222257367,
+          "actor_edge_clearance_to_shafts_m": 6.557373222257366,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 7.431627928971482,
+          "inside_declared_opening_m": 7.4297953584239025,
+          "line_under_roof_outside_declared_polygon_m": 0.0018325705475794238
+        }
+      ]
+    },
+    "all_graph_walk_edges_under_southern_roof": {
+      "old": [
+        {
+          "edge": 85,
+          "computed_length_m": 23.30899958146945,
+          "centre_clearance_to_shafts_m": 0.0,
+          "actor_edge_clearance_to_shafts_m": -0.24,
+          "inside_shaft_m": 1.2057784967044551,
+          "under_hard_roof_m": 6.497603231966106,
+          "inside_declared_opening_m": 0.0,
+          "line_under_roof_outside_declared_polygon_m": 6.497603231966106
+        },
+        {
+          "edge": 86,
+          "computed_length_m": 21.690014164502887,
+          "centre_clearance_to_shafts_m": 0.0,
+          "actor_edge_clearance_to_shafts_m": -0.24,
+          "inside_shaft_m": 1.1976809842933145,
+          "under_hard_roof_m": 6.506488976903566,
+          "inside_declared_opening_m": 0.0,
+          "line_under_roof_outside_declared_polygon_m": 6.506488976903566
+        },
+        {
+          "edge": 169,
+          "computed_length_m": 22.98743227026574,
+          "centre_clearance_to_shafts_m": 2.2936914160418973,
+          "actor_edge_clearance_to_shafts_m": 2.0536914160418975,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 7.653243157912047,
+          "inside_declared_opening_m": 7.649050503621559,
+          "line_under_roof_outside_declared_polygon_m": 0.004192654290488334
+        },
+        {
+          "edge": 170,
+          "computed_length_m": 22.011590882375565,
+          "centre_clearance_to_shafts_m": 2.223814923543301,
+          "actor_edge_clearance_to_shafts_m": 1.983814923543301,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 5.347226432334408,
+          "inside_declared_opening_m": 5.349149726207346,
+          "line_under_roof_outside_declared_polygon_m": 0.0
+        },
+        {
+          "edge": 5410,
+          "computed_length_m": 11.87322593226504,
+          "centre_clearance_to_shafts_m": 4.395141971527123,
+          "actor_edge_clearance_to_shafts_m": 4.155141971527123,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 11.87322593226504,
+          "inside_declared_opening_m": 0.0,
+          "line_under_roof_outside_declared_polygon_m": 11.87322593226504
+        }
+      ],
+      "new": [
+        {
+          "edge": 85,
+          "computed_length_m": 26.057011266266954,
+          "centre_clearance_to_shafts_m": 7.216195778634475,
+          "actor_edge_clearance_to_shafts_m": 6.976195778634475,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 7.261985404350436,
+          "inside_declared_opening_m": 7.26575037339919,
+          "line_under_roof_outside_declared_polygon_m": 0.0
+        },
+        {
+          "edge": 86,
+          "computed_length_m": 24.774139796907097,
+          "centre_clearance_to_shafts_m": 6.797373222257367,
+          "actor_edge_clearance_to_shafts_m": 6.557373222257366,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 7.431627928971482,
+          "inside_declared_opening_m": 7.4297953584239025,
+          "line_under_roof_outside_declared_polygon_m": 0.0018325705475794238
+        },
+        {
+          "edge": 169,
+          "computed_length_m": 22.98743227026574,
+          "centre_clearance_to_shafts_m": 2.2936914160418973,
+          "actor_edge_clearance_to_shafts_m": 2.0536914160418975,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 7.653243157912047,
+          "inside_declared_opening_m": 7.649050503621559,
+          "line_under_roof_outside_declared_polygon_m": 0.004192654290488334
+        },
+        {
+          "edge": 170,
+          "computed_length_m": 22.011590882375565,
+          "centre_clearance_to_shafts_m": 2.223814923543301,
+          "actor_edge_clearance_to_shafts_m": 1.983814923543301,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 5.347226432334408,
+          "inside_declared_opening_m": 5.349149726207346,
+          "line_under_roof_outside_declared_polygon_m": 0.0
+        },
+        {
+          "edge": 5410,
+          "computed_length_m": 10.599198139367836,
+          "centre_clearance_to_shafts_m": 4.448576459325053,
+          "actor_edge_clearance_to_shafts_m": 4.2085764593250525,
+          "inside_shaft_m": 0.0,
+          "under_hard_roof_m": 10.599198139367836,
+          "inside_declared_opening_m": 10.599198139367836,
+          "line_under_roof_outside_declared_polygon_m": 0.0
+        }
+      ]
+    }
+  },
+  "native": {
+    "strict-old-full": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          66.49626844749976,
+          -725.9643887510495,
+          -16.896641321050286
+        ],
+        "frames": 4244,
+        "graph_distance_m": 608.5408070206139,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.003570376548562848,
+        "max_frame_xy_m": 0.025000000000038155,
+        "next_route_index": 5,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.5999990477458184,
+          1.6000009522908876
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.6000009195146738,
+        "reported_eye_over_rendered_support_range_m": [
+          1.5999990477458184,
+          1.6000009522908876
+        ],
+        "requested_target_xy_m": [
+          91.78818353731185,
+          -249.33927427371964
+        ],
+        "route_nodes": 30,
+        "start": {
+          "heightM": -17.742018212002378,
+          "offsetM": 0.0,
+          "position": [
+            118.92619343211852,
+            32.1084655314871
+          ],
+          "requested": [
+            118.92619343211852,
+            32.10846553148711
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 477.2956952659829,
+        "travelled_xy_m": 104.46692850182907
+      },
+      "route_sha256": "2301bb4feb4ad2f3b0d0efe9791ed5603bfe8283b89822c18df269ebc7c08052",
+      "identical_lod_trace_sha256": "4f843d9af49da0d334d1f55b01b5b7d09b62e1a14524a5cee859b3502c94aef8",
+      "trace_frames_including_postidle": 4244,
+      "minimum_centre_clearance_to_real_shaft_m": 0.2140518588268158,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": -0.025948141173184197,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {},
+      "render_plane_witness_at_negative_stop": {
+        "eager": [
+          {
+            "local_z_m": -16.646641321050286,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329169195887487,
+            "clearance_to_body_edge_m": -0.026708308041125117
+          },
+          {
+            "local_z_m": -16.096641321050285,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329169265390133,
+            "clearance_to_body_edge_m": -0.026708307346098664
+          },
+          {
+            "local_z_m": -15.646641321050286,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329169023538738,
+            "clearance_to_body_edge_m": -0.02670830976461261
+          },
+          {
+            "local_z_m": -15.296641321050286,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329169068019316,
+            "clearance_to_body_edge_m": -0.026708309319806833
+          }
+        ],
+        "detail": [
+          {
+            "local_z_m": -16.646641321050286,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2148329442329018,
+            "clearance_to_body_edge_m": -0.025167055767098184
+          },
+          {
+            "local_z_m": -16.096641321050285,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2148329439764067,
+            "clearance_to_body_edge_m": -0.025167056023593287
+          },
+          {
+            "local_z_m": -15.646641321050286,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21483294206468062,
+            "clearance_to_body_edge_m": -0.02516705793531937
+          },
+          {
+            "local_z_m": -15.296641321050286,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21483294463876562,
+            "clearance_to_body_edge_m": -0.02516705536123437
+          }
+        ]
+      }
+    },
+    "positive-full-south-north": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          91.80085145433289,
+          -249.6039176024866,
+          -14.625865726285259
+        ],
+        "frames": 24390,
+        "graph_distance_m": 608.6297571633562,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.003570376548562848,
+        "max_frame_xy_m": 0.02500000000010492,
+        "next_route_index": 35,
+        "phase": {
+          "phase": "arrived"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.5999990477458184,
+          1.6000009522908876
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.6000009195146738,
+        "reported_eye_over_rendered_support_range_m": [
+          1.5999990477458184,
+          1.6000009522908876
+        ],
+        "requested_target_xy_m": [
+          91.78818353731185,
+          -249.33927427371964
+        ],
+        "route_nodes": 36,
+        "start": {
+          "heightM": -17.742018212002378,
+          "offsetM": 0.0,
+          "position": [
+            118.92619343211852,
+            32.1084655314871
+          ],
+          "requested": [
+            118.92619343211852,
+            32.10846553148711
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": {
+          "final_foot_m": [
+            91.7990668866664,
+            -249.57493483023967,
+            -14.62609685919349
+          ],
+          "max_xy_drift_m": 0.02903766121563395,
+          "phases_json": [
+            "{\"phase\":\"arrived\"}"
+          ],
+          "seconds": 2,
+          "supports_json": [
+            "{\"kind\":\"outdoors\"}"
+          ]
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.26494634849816634,
+        "travelled_xy_m": 608.9783603270596
+      },
+      "route_sha256": "0c8802ba9c621213754eee2ae450d7e9fd4e9fee904cfbe11028405b867f6a14",
+      "identical_lod_trace_sha256": "11e30194ab91a5fc541a5d9adb0af61b897f27d9eace219e0ab5ade595532618",
+      "trace_frames_including_postidle": 24510,
+      "minimum_centre_clearance_to_real_shaft_m": 2.2238176496743414,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": 1.9838176496743414,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {
+        "仙林/圆楼/portal/南门中跨:south": [
+          {
+            "frame": 3348,
+            "local_cross_xyz_m": [
+              46.06064517642045,
+              -727.1069786459806,
+              -16.972065017786477
+            ],
+            "direction": "forward",
+            "finite_jamb_gap_m": 1.9566106125729388,
+            "mouth_line_offset_m": 5.372293933209237e-14,
+            "aperture_cross_section_gap_m": 1.9566106125729388,
+            "headroom_above_eye_m": 11.408868342719437,
+            "nearer_floor_bound_m": 0.044208922247936044,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ],
+        "仙林/圆楼/portal/南门中跨:north": [
+          {
+            "frame": 3868,
+            "local_cross_xyz_m": [
+              45.80887308962709,
+              -714.1112173071141,
+              -16.899433748952827
+            ],
+            "direction": "reverse",
+            "finite_jamb_gap_m": 2.0504242331232785,
+            "mouth_line_offset_m": 4.858106128489052e-14,
+            "aperture_cross_section_gap_m": 2.0504242331232785,
+            "headroom_above_eye_m": 11.336237073885787,
+            "nearer_floor_bound_m": 0.03253442103379456,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ]
+      },
+      "render_plane_witness_at_negative_stop": {}
+    },
+    "positive-local-south-north": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          65.95160834208652,
+          -698.4186758543716,
+          -16.679458209620527
+        ],
+        "frames": 2042,
+        "graph_distance_m": 50.831,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.000382499963215821,
+        "max_frame_xy_m": 0.025000000000048993,
+        "next_route_index": 2,
+        "phase": {
+          "phase": "arrived"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.5999995233047883,
+          1.600000475853669
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.6000003960813771,
+        "reported_eye_over_rendered_support_range_m": [
+          1.5999995233047883,
+          1.600000475853669
+        ],
+        "requested_target_xy_m": [
+          65.96776954235975,
+          -698.3877966068685
+        ],
+        "route_nodes": 3,
+        "start": {
+          "heightM": -17.120083236097145,
+          "offsetM": 0.0,
+          "position": [
+            118.9264093,
+            32.10906859999998
+          ],
+          "requested": [
+            118.9264093,
+            32.1090686
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": {
+          "final_foot_m": [
+            66.00313054034936,
+            -698.3202322558019,
+            -16.67908231182901
+          ],
+          "max_xy_drift_m": 0.11111111111490371,
+          "phases_json": [
+            "{\"phase\":\"arrived\"}"
+          ],
+          "seconds": 2,
+          "supports_json": [
+            "{\"kind\":\"outdoors\"}"
+          ]
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.03485272328855857,
+        "travelled_xy_m": 50.8199426455913
+      },
+      "route_sha256": "fae17f4dfd10cebdfea905b980d49df1e1da786854555448b71de8a64538262b",
+      "identical_lod_trace_sha256": "0cad6167004e56c26a7897b3e2767efbaa0367946e867d2cb2e213994e1c75ab",
+      "trace_frames_including_postidle": 2162,
+      "minimum_centre_clearance_to_real_shaft_m": 6.857423260439952,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": 6.617423260439952,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {
+        "仙林/圆楼/portal/南门中跨:south": [
+          {
+            "frame": 759,
+            "local_cross_xyz_m": [
+              57.988904548929575,
+              -726.7964526976447,
+              -16.95294130408325
+            ],
+            "direction": "forward",
+            "finite_jamb_gap_m": 7.396221208345414,
+            "mouth_line_offset_m": 4.080739789752554e-15,
+            "aperture_cross_section_gap_m": 7.396221208345415,
+            "headroom_above_eye_m": 11.38974462901621,
+            "nearer_floor_bound_m": 0.06333263595116279,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ],
+        "仙林/圆楼/portal/南门中跨:north": [
+          {
+            "frame": 1347,
+            "local_cross_xyz_m": [
+              57.90669709428991,
+              -713.7901087530346,
+              -16.83163101117965
+            ],
+            "direction": "reverse",
+            "finite_jamb_gap_m": 7.132688782617949,
+            "mouth_line_offset_m": 1.346640086015445e-14,
+            "aperture_cross_section_gap_m": 7.13268878261795,
+            "headroom_above_eye_m": 11.268434336112609,
+            "nearer_floor_bound_m": 0.09886546948004238,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ]
+      },
+      "render_plane_witness_at_negative_stop": {}
+    },
+    "negative-column-1-south-north": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          66.4962670244003,
+          -725.9643887991325,
+          -16.896641330720556
+        ],
+        "frames": 88,
+        "graph_distance_m": 3.205778496704454,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.000454079267058205,
+        "max_frame_xy_m": 0.02500000000002068,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.5999995376396186,
+          1.6000004496867497
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000117754277,
+        "reported_eye_over_rendered_support_range_m": [
+          1.5999995376396186,
+          1.6000004496867497
+        ],
+        "requested_target_xy_m": [
+          66.45007209200412,
+          -723.5449583879672
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -16.910915895846188,
+          "offsetM": 0.0,
+          "position": [
+            118.92640908594134,
+            32.10921858202413
+          ],
+          "requested": [
+            118.92640908594134,
+            32.109218582024134
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.4198713780386387,
+        "travelled_xy_m": 0.7847612847207687
+      },
+      "route_sha256": "e1e747b13beac376ef88085cfc8e3f62f669a7bc8884f92dd26234d91377c816",
+      "identical_lod_trace_sha256": "c4510b759b08548abd63e80da88e967335bd83441c8319594a5b24dd4b1c444b",
+      "trace_frames_including_postidle": 88,
+      "minimum_centre_clearance_to_real_shaft_m": 0.2140518814638701,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": -0.025948118536129883,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {},
+      "render_plane_witness_at_negative_stop": {
+        "eager": [
+          {
+            "local_z_m": -16.646641330720556,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2132917150107028,
+            "clearance_to_body_edge_m": -0.0267082849892972
+          },
+          {
+            "local_z_m": -16.096641330720555,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329171565674956,
+            "clearance_to_body_edge_m": -0.026708284343250427
+          },
+          {
+            "local_z_m": -15.646641330720556,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329171329148058,
+            "clearance_to_body_edge_m": -0.026708286708519408
+          },
+          {
+            "local_z_m": -15.296641330720556,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21329171368303268,
+            "clearance_to_body_edge_m": -0.02670828631696731
+          }
+        ],
+        "detail": [
+          {
+            "local_z_m": -16.646641330720556,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2148329659585417,
+            "clearance_to_body_edge_m": -0.025167034041458286
+          },
+          {
+            "local_z_m": -16.096641330720555,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21483296570204546,
+            "clearance_to_body_edge_m": -0.025167034297954527
+          },
+          {
+            "local_z_m": -15.646641330720556,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21483296379031097,
+            "clearance_to_body_edge_m": -0.02516703620968902
+          },
+          {
+            "local_z_m": -15.296641330720556,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21483296636440727,
+            "clearance_to_body_edge_m": -0.025167033635592723
+          }
+        ]
+      }
+    },
+    "negative-column-2-south-north": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          66.30181735554056,
+          -715.8005322332197,
+          -16.76311876190535
+        ],
+        "frames": 88,
+        "graph_distance_m": 3.1976809842933136,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.00023719905964370014,
+        "max_frame_xy_m": 0.02499999999992075,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.5999995448945938,
+          1.6000004610556253
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.5999995520503845,
+        "reported_eye_over_rendered_support_range_m": [
+          1.5999995448945938,
+          1.6000004610556253
+        ],
+        "requested_target_xy_m": [
+          66.25554780499078,
+          -713.3886635447852
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -16.76963390333046,
+          "offsetM": 0.0,
+          "position": [
+            118.92640895174542,
+            32.10931026106396
+          ],
+          "requested": [
+            118.92640895174542,
+            32.109310261063975
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.4123124676456134,
+        "travelled_xy_m": 0.7842226833781764
+      },
+      "route_sha256": "02e28b29a3bff066cd636273c7cad8fcfdb3d225479ee867a22d01f2199e4094",
+      "identical_lod_trace_sha256": "cc84bc9332cb06da836b13ebf2d422a98d72aa6861790a103b29c6a85fbf2990",
+      "trace_frames_including_postidle": 88,
+      "minimum_centre_clearance_to_real_shaft_m": 0.21458389381894946,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": -0.02541610618105053,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {},
+      "render_plane_witness_at_negative_stop": {
+        "eager": [
+          {
+            "local_z_m": -16.51311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21386774142429343,
+            "clearance_to_body_edge_m": -0.026132258575706557
+          },
+          {
+            "local_z_m": -15.96311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21386774100906594,
+            "clearance_to_body_edge_m": -0.02613225899093405
+          },
+          {
+            "local_z_m": -15.51311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2138677427983725,
+            "clearance_to_body_edge_m": -0.026132257201627485
+          },
+          {
+            "local_z_m": -15.16311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2138677421392383,
+            "clearance_to_body_edge_m": -0.026132257860761704
+          }
+        ],
+        "detail": [
+          {
+            "local_z_m": -16.51311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21524982836618417,
+            "clearance_to_body_edge_m": -0.02475017163381582
+          },
+          {
+            "local_z_m": -15.96311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21524982870805073,
+            "clearance_to_body_edge_m": -0.024750171291949258
+          },
+          {
+            "local_z_m": -15.51311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21524983027519645,
+            "clearance_to_body_edge_m": -0.02475016972480354
+          },
+          {
+            "local_z_m": -15.16311876190535,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21524982830287534,
+            "clearance_to_body_edge_m": -0.02475017169712465
+          }
+        ]
+      }
+    },
+    "positive-full-north-south": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          47.65147204910563,
+          -810.5803345291041,
+          -17.741668972650636
+        ],
+        "frames": 24390,
+        "graph_distance_m": 608.6297571633562,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.003570285062622247,
+        "max_frame_xy_m": 0.02500000000009994,
+        "next_route_index": 34,
+        "phase": {
+          "phase": "arrived"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.599999046347353,
+          1.6000009493588436
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.5999997124912806,
+        "reported_eye_over_rendered_support_range_m": [
+          1.599999046347353,
+          1.6000009493588436
+        ],
+        "requested_target_xy_m": [
+          47.653259582817554,
+          -810.6060430980287
+        ],
+        "route_nodes": 36,
+        "start": {
+          "heightM": -14.626129739328505,
+          "offsetM": 0.23484375000001406,
+          "position": [
+            118.92676733098997,
+            32.113516982349054
+          ],
+          "requested": [
+            118.9267673,
+            32.1135191
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": {
+          "final_foot_m": [
+            47.65357209539,
+            -810.6914257925642,
+            -17.742030900081236
+          ],
+          "max_xy_drift_m": 0.11111111110760492,
+          "phases_json": [
+            "{\"phase\":\"arrived\"}"
+          ],
+          "seconds": 2,
+          "supports_json": [
+            "{\"kind\":\"outdoors\"}"
+          ]
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.025770638193967174,
+        "travelled_xy_m": 608.9772519360203
+      },
+      "route_sha256": "8057080e1994d08317a81e57ce92c4f292896ef03397addd4e4a2c45653279bf",
+      "identical_lod_trace_sha256": "6da82bc5d037c7732ed84b3b6eb1d84254d239bd86f4e8f1d21bb9134ff33afe",
+      "trace_frames_including_postidle": 24510,
+      "minimum_centre_clearance_to_real_shaft_m": 2.2238045206407304,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": 1.9838045206407304,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {
+        "仙林/圆楼/portal/南门中跨:south": [
+          {
+            "frame": 21050,
+            "local_cross_xyz_m": [
+              46.0606327299914,
+              -727.106978969996,
+              -16.972064982892807
+            ],
+            "direction": "reverse",
+            "finite_jamb_gap_m": 1.956598161927084,
+            "mouth_line_offset_m": 3.765502640994169e-14,
+            "aperture_cross_section_gap_m": 1.956598161927084,
+            "headroom_above_eye_m": 11.408868307825767,
+            "nearer_floor_bound_m": 0.04420895714160622,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ],
+        "仙林/圆楼/portal/南门中跨:north": [
+          {
+            "frame": 20530,
+            "local_cross_xyz_m": [
+              45.808907467816624,
+              -714.1112163946251,
+              -16.89943383406176
+            ],
+            "direction": "forward",
+            "finite_jamb_gap_m": 2.050458623420627,
+            "mouth_line_offset_m": 1.3660235417990007e-14,
+            "aperture_cross_section_gap_m": 2.050458623420627,
+            "headroom_above_eye_m": 11.33623715899472,
+            "nearer_floor_bound_m": 0.032534335924861324,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ]
+      },
+      "render_plane_witness_at_negative_stop": {}
+    },
+    "positive-local-north-south": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          66.81322029667956,
+          -743.3496838104676,
+          -17.11988166750948
+        ],
+        "frames": 2042,
+        "graph_distance_m": 50.831,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.0003812461419627766,
+        "max_frame_xy_m": 0.025000000000099536,
+        "next_route_index": 2,
+        "phase": {
+          "phase": "arrived"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.599999523264394,
+          1.6000004766443041
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.600000381774361,
+        "reported_eye_over_rendered_support_range_m": [
+          1.599999523264394,
+          1.6000004766443041
+        ],
+        "requested_target_xy_m": [
+          66.8287614188157,
+          -743.378572629299
+        ],
+        "route_nodes": 3,
+        "start": {
+          "heightM": -16.67934030006512,
+          "offsetM": 0.0,
+          "position": [
+            118.9264087,
+            32.109474399999975
+          ],
+          "requested": [
+            118.9264087,
+            32.1094744
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": {
+          "final_foot_m": [
+            66.86586025049552,
+            -743.4475342794186,
+            -17.12056440850156
+          ],
+          "max_xy_drift_m": 0.11111111110813274,
+          "phases_json": [
+            "{\"phase\":\"arrived\"}"
+          ],
+          "seconds": 2,
+          "supports_json": [
+            "{\"kind\":\"outdoors\"}"
+          ]
+        },
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 0.03280381579520658,
+        "travelled_xy_m": 50.81996160008188
+      },
+      "route_sha256": "2db1ee5f52250d91527d02cce286455c96b8732f88f638dcb2a071755a7a6901",
+      "identical_lod_trace_sha256": "509286e393378ef9602fee6c2e26fe8c303220bea120efdcca3b5477889dd574",
+      "trace_frames_including_postidle": 2162,
+      "minimum_centre_clearance_to_real_shaft_m": 6.797390014760985,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": 6.557390014760985,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {
+        "仙林/圆楼/portal/南门中跨:south": [
+          {
+            "frame": 1290,
+            "local_cross_xyz_m": [
+              57.90930546834847,
+              -726.7985248843077,
+              -16.953370746386202
+            ],
+            "direction": "reverse",
+            "finite_jamb_gap_m": 7.475847256765032,
+            "mouth_line_offset_m": 2.3219409403692033e-14,
+            "aperture_cross_section_gap_m": 7.475847256765034,
+            "headroom_above_eye_m": 11.390174071319162,
+            "nearer_floor_bound_m": 0.06290319364821073,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ],
+        "仙林/圆楼/portal/南门中跨:north": [
+          {
+            "frame": 701,
+            "local_cross_xyz_m": [
+              57.988808786363954,
+              -713.7879292894629,
+              -16.830988451030386
+            ],
+            "direction": "forward",
+            "finite_jamb_gap_m": 7.050548171244994,
+            "mouth_line_offset_m": 5.713018546732191e-16,
+            "aperture_cross_section_gap_m": 7.050548171244994,
+            "headroom_above_eye_m": 11.267791775963346,
+            "nearer_floor_bound_m": 0.09822290933077937,
+            "genuine_crossing": true,
+            "supported": true,
+            "pass": true
+          }
+        ]
+      },
+      "render_plane_witness_at_negative_stop": {}
+    },
+    "negative-column-1-north-south": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          66.46508649107528,
+          -724.3313280574532,
+          -16.865522716462657
+        ],
+        "frames": 88,
+        "graph_distance_m": 3.205778496704454,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.00042887047647965915,
+        "max_frame_xy_m": 0.02500000000002068,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.599999543233146,
+          1.6000004655435518
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.6000004388255284,
+        "reported_eye_over_rendered_support_range_m": [
+          1.599999543233146,
+          1.6000004655435518
+        ],
+        "requested_target_xy_m": [
+          66.51126985740848,
+          -726.7501527033746
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -16.852030228367965,
+          "offsetM": 0.0,
+          "position": [
+            118.92640904468212,
+            32.10924749165757
+          ],
+          "requested": [
+            118.92640904468212,
+            32.109247491657584
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.4192655023875886,
+        "travelled_xy_m": 0.7853671603718184
+      },
+      "route_sha256": "b290e13a940b03e73559c482a27b8a5a06235591b7ac05f2e2f7bd8fbbbec67f",
+      "identical_lod_trace_sha256": "c742b3c4dcb4fee043cab3e78c7d713b77f04b0dd3ee09745a689a87986649ff",
+      "trace_frames_including_postidle": 88,
+      "minimum_centre_clearance_to_real_shaft_m": 0.21352092511097534,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": -0.02647907488902465,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {},
+      "render_plane_witness_at_negative_stop": {
+        "eager": [
+          {
+            "local_z_m": -16.615522716462657,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21347001807547508,
+            "clearance_to_body_edge_m": -0.02652998192452491
+          },
+          {
+            "local_z_m": -16.065522716462656,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21347002149828515,
+            "clearance_to_body_edge_m": -0.026529978501714846
+          },
+          {
+            "local_z_m": -15.615522716462657,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21347001858595863,
+            "clearance_to_body_edge_m": -0.026529981414041365
+          },
+          {
+            "local_z_m": -15.265522716462657,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2134700172188084,
+            "clearance_to_body_edge_m": -0.02652998278119159
+          }
+        ],
+        "detail": [
+          {
+            "local_z_m": -16.615522716462657,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21300305312063936,
+            "clearance_to_body_edge_m": -0.026996946879360634
+          },
+          {
+            "local_z_m": -16.065522716462656,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21300305462705568,
+            "clearance_to_body_edge_m": -0.02699694537294431
+          },
+          {
+            "local_z_m": -15.615522716462657,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21300305203636177,
+            "clearance_to_body_edge_m": -0.026996947963638218
+          },
+          {
+            "local_z_m": -15.265522716462657,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21300305374218453,
+            "clearance_to_body_edge_m": -0.026996946257815457
+          }
+        ]
+      }
+    },
+    "negative-column-2-north-south": {
+      "native": {
+        "dt_s": 0.016666666666666666,
+        "first_person_weight": [
+          1.0,
+          1.0
+        ],
+        "foot_m": [
+          66.27059878432937,
+          -714.1732180814864,
+          -16.75145459021175
+        ],
+        "frames": 88,
+        "graph_distance_m": 3.1976809842933136,
+        "loaded_detail": false,
+        "max_frame_dz_m": 0.0001961530462537553,
+        "max_frame_xy_m": 0.02499999999992075,
+        "next_route_index": 1,
+        "phase": {
+          "phase": "blocked"
+        },
+        "raw_eye_to_actual_foot_range_m": [
+          1.5999995432656533,
+          1.6000004548544418
+        ],
+        "raw_first_eye_to_actual_foot_m": 1.6000001502085688,
+        "reported_eye_over_rendered_support_range_m": [
+          1.5999995432656533,
+          1.6000004548544418
+        ],
+        "requested_target_xy_m": [
+          66.31688117864542,
+          -716.5857562702149
+        ],
+        "route_nodes": 2,
+        "start": {
+          "heightM": -16.745297747079846,
+          "offsetM": 0.0,
+          "position": [
+            118.92640890751667,
+            32.10933909767054
+          ],
+          "requested": [
+            118.92640890751667,
+            32.10933909767056
+          ],
+          "support": {
+            "kind": "outdoors"
+          }
+        },
+        "stationary_after_arrival": null,
+        "support": {
+          "kind": "outdoors"
+        },
+        "terminal_xy_error_m": 2.412982091126449,
+        "travelled_xy_m": 0.7835530598973407
+      },
+      "route_sha256": "8f7e846ed95cd9bd3ac5578c539e7be0474e4c9c9fa819cd78227f69434f3c53",
+      "identical_lod_trace_sha256": "c2f218120088f1d11ebbf41ef7d832976b41e88b88537f0cba7e140f0f545b35",
+      "trace_frames_including_postidle": 88,
+      "minimum_centre_clearance_to_real_shaft_m": 0.21533512534436847,
+      "minimum_full_0_24m_disc_clearance_to_real_shaft_m": -0.024664874655631525,
+      "real_shaft_centreline_intersection_m": 0.0,
+      "declared_thresholds_crossed": {},
+      "render_plane_witness_at_negative_stop": {
+        "eager": [
+          {
+            "local_z_m": -16.50145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21469210821400364,
+            "clearance_to_body_edge_m": -0.02530789178599635
+          },
+          {
+            "local_z_m": -15.95145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2146921034203364,
+            "clearance_to_body_edge_m": -0.02530789657966359
+          },
+          {
+            "local_z_m": -15.50145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21469210914586817,
+            "clearance_to_body_edge_m": -0.02530789085413182
+          },
+          {
+            "local_z_m": -15.15145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.214692107799771,
+            "clearance_to_body_edge_m": -0.025307892200229
+          }
+        ],
+        "detail": [
+          {
+            "local_z_m": -16.50145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21534451990592754,
+            "clearance_to_body_edge_m": -0.02465548009407245
+          },
+          {
+            "local_z_m": -15.95145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21534452405376722,
+            "clearance_to_body_edge_m": -0.02465547594623277
+          },
+          {
+            "local_z_m": -15.50145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.21534451895848009,
+            "clearance_to_body_edge_m": -0.024655481041519905
+          },
+          {
+            "local_z_m": -15.15145459021175,
+            "segments": 64,
+            "segments_in_focus": 64,
+            "signed_center_gap_m": 0.2153445218514436,
+            "clearance_to_body_edge_m": -0.024655478148556398
+          }
+        ]
+      }
+    }
+  },
+  "caveats": [
+    "True bounds and positive swept-disc clearance were checked separately from the phase label.",
+    "The centre stops outside the solid shafts. The 0.24 m full-disc diagnostic is slightly negative in direct contact due to pre-existing 0.9-radius physical support sampling; it is not an exact capsule proof at a blocked boundary.",
+    "The shared evidence is modeled space, not an as-built survey, proof of public access to a room, or an on-device test."
+  ]
+}
