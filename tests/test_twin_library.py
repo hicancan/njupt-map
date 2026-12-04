@@ -44,7 +44,11 @@ def test_true_treads_under_paint_and_visible_court(maps):
     assert len(mapped_shells(profile,index))==5
     out=Built(g['id'])
     signs = load_signs(ROOT/'twin/vocabulary/glyphs', read('twin/vocabulary/materials.json'))
-    assemble(out,profile,index,[],g['wall'],signs)
+    from twinview_compile.entry_transitions import resolve
+    registry=read('map/terrain-grade.json')['entry_transitions']
+    forms={k:(g['id'],unary_union([p for p,_,_ in vals])) for k,vals in index.items()}
+    entry=resolve(registry,forms)[profile['entry_transition']]
+    assemble(out,profile,index,[],g['wall'],signs,transition=entry)
     tread=out.unique[profile['riser_paint']]
     triangles=np.array(tread.positions).reshape(-1,3,3)
     normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
