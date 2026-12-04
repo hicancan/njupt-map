@@ -24,7 +24,7 @@ def mapped_terrain(map_dir, layers, local, area, *, water_styles=None, datum_inf
         tie_to_grade(terrain, resolve(rows, forms), owners, water)
     region = map_dir / 'terrain-region' / 'index.json'
     if region.is_file():
-        from twinview_compile.regional_terrain import Field, extend
+        from twinview_compile.regional_terrain import Field, extend, tie_regional_water
         from ..map.authored import origin_of
         # The calibrated campus, registered building bases and existing
         # hydraulic/apron ties are positive constraints. Unbuilt terrain outside
@@ -41,4 +41,5 @@ def mapped_terrain(map_dir, layers, local, area, *, water_styles=None, datum_inf
         region_model.water=from_layers(layers['waters'],local,terrain.water_m,
                                        retaining_keys=(grade or {}).get('lake_relief',{}),
                                        clip=region_model.core)
+        tie_regional_water(terrain,region_model.water,protected=[footprint])
     return terrain, water
