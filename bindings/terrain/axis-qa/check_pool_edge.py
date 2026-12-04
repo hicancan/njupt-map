@@ -11,7 +11,7 @@ P=np.array([65.44692605789453,-802.029289769724]); U=np.array([.9997458040544958
 def run(path):
  m,b=load_pack(path);ms,vertices,indices,inst=read_packed_section(b,m['eager']);L=LineString([A,B]);rows=[]
  for x,y,z,_,_,_,_,ref,_,_,flags,_ in inst:
-  if flags&COARSE or ref<m['palette']['count']:continue
+  if flags&(COARSE|4) or ref<m['palette']['count']:continue
   start,n,ib,ic,scale,mat,_=ms[ref-m['palette']['count']];v=vertices['p'][start:start+n].astype(float)*scale+[x,y,z]
   if np.any(v[:,:2].max(axis=0)<np.minimum(A,B)) or np.any(v[:,:2].min(axis=0)>np.maximum(A,B)):continue
   for t in v[indices[ib:ib+ic].reshape(-1,3)]:

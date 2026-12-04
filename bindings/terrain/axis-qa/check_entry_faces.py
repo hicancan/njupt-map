@@ -18,6 +18,7 @@ def inspect(root,pack):
   a,b=tr(x,y);return np.asarray(a)-shift[0],np.asarray(b)-shift[1]
  forms={int(f['properties']['id'].split('/')[-1]):transform(loc,shape(f['geometry'])) for f in json.loads((root/'map/layers/building_forms.geojson').read_bytes())['features'] if f['properties']['building']=='仙林/图书馆'}
  for x,y,z,_,_,_,_,ref,bid,_,flags,_ in ins:
+  if flags&4:continue
   if ref<m['palette']['count']:continue
   first,n,o,num,q,mi,_=meshes[ref-m['palette']['count']]; tri=(verts['p'][first:first+n].astype(float)*q+np.asarray([x,y,z]))[idx[o:o+num].reshape(-1,3)]
   if (flags&COARSE) and m['buildings'][bid]=='仙林/图书馆':
