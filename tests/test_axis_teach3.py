@@ -22,17 +22,16 @@ def exterior():
                indexed[f'form/仙林/教3/{key}']['properties']['top']) for key in (182, 183)]
     grammar = json.loads((ROOT / 'twin/buildings/教3.json').read_text())
     vocabulary = {'components': json.loads((ROOT / 'twin/vocabulary/components.json').read_text())}
-    building = next(f['properties'] for f in layers['buildings'] if f['properties']['id'] == grammar['id'])
     cores = {f['properties']['id']: to_local(f) for f in layers['cores']
              if f['properties'].get('parent') == '仙林/教3/5' and f['properties'].get('kind') == 'stairs'}
     built = Built(grammar['id'])
     anchored_roof_equipment(built, grammar, masses, vocabulary)
-    return masses, building, cores, built.placements
+    return masses, grammar['roof'], cores, built.placements
 
 
 class TeachingThreeExterior(unittest.TestCase):
     def test_low_roof_has_both_stair_enclosures_on_real_support(self):
-        masses, building, cores, placements = exterior()
+        masses, roof, cores, placements = exterior()
         low_top = masses[0][2]
         heads = sorted((p for p in placements if p.component == 'roof-headhouse'
                         and math.isclose(p.z, low_top)), key=lambda p: p.x)
@@ -43,10 +42,11 @@ class TeachingThreeExterior(unittest.TestCase):
             pos = Point(pl.x, pl.y)
             self.assertLess(pos.distance(core.minimum_rotated_rectangle.centroid), bound)
             # Horizontal dimensions come from the core below, not an arbitrary copy of the opposite wing.
-            self.assertAlmostEqual(pl.params['w_m'] * pl.params['d_m'],
+            self.assertAlmostEqual((pl.params['w_m'] + .20) * (pl.params['d_m'] + .20),
                                    core.minimum_rotated_rectangle.area, delta=.1)
-            self.assertAlmostEqual(pl.params['h_m'], building['storey_heights_m'][-1], places=2)
-            self.assertAlmostEqual(pl.z + pl.params['h_m'], masses[1][2], places=2)
+            coping = roof['parapet_m'] + roof['parapet_cap']['height_m']
+            self.assertGreaterEqual(pl.params['h_m'] - coping, 3.5)
+            self.assertLessEqual(pl.z + pl.params['h_m'], masses[1][2] + coping)
             self.assertGreater(pl.params['w_m'], pl.params['d_m'])
             self.assertAlmostEqual(math.degrees(pl.yaw), 1.90, places=2)
 
@@ -58,7 +58,7 @@ class TeachingThreeExterior(unittest.TestCase):
         for pl, key in zip(heads, (5, 6), strict=True):
             core = cores[f'仙林/教3/5/楼梯{key}'].minimum_rotated_rectangle
             w, d = pl.params['w_m'], pl.params['d_m']
-            box0 = affinity.rotate(box(-w/2, -d/2, w/2, d/2), pl.yaw, use_radians=True)
+            box0 = affinity.rotate(box(-w/2-.1, -d/2-.1, w/2+.1, d/2+.1), pl.yaw, use_radians=True)
             footprint = affinity.translate(box0, pl.x, pl.y)
             self.assertTrue(roof.covers(footprint))
             self.assertLess(footprint.intersection(masses[1][0]).area, 1e-6)

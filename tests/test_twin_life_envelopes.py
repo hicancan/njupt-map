@@ -120,9 +120,13 @@ def test_red_wall_follows_only_the_curve_and_reveals_a_lower_grey_half_roof(camp
         roof_arc(Built('misplaced'),{**s,'offset_m':[400,400]},form)
 
 
-def test_twelve_headhouses_stand_above_coping_and_fit_without_overhanging_or_colliding(campus):
-    forms,_,vocab=campus; count=0
-    for i in range(1,6):
+def test_teaching_headhouses_stand_above_coping_and_fit_without_overhanging_or_colliding(campus):
+    forms,_,vocab=campus
+    # Each building retains its own authored roof rhythm. Teaching 3 has two taller-block
+    # headhouses and the school diagram supports two low-wing stair enclosures.
+    counts = {1:1, 2:3, 3:4, 4:3, 5:2}
+    for i, expected_count in counts.items():
+        count=0
         g=load_json(ROOT/'twin/buildings'/f'教{i}.json'); out=Built(g['id'])
         masses=[r for rs in forms[g['id']].values() for r in rs if r[2]-r[1]>=.6]
         anchored_roof_equipment(out,g,masses,vocab)
@@ -145,4 +149,4 @@ def test_twelve_headhouses_stand_above_coping_and_fit_without_overhanging_or_col
             cap=np.array(parts['coping'].positions).reshape(-1,3,3)
             rings=unary_union([Polygon(t[:,:2]) for t in cap if np.all(np.isclose(t[:,2],h))])
             assert len(rings.interiors)==1 and rings.area<foot.area*.20
-    assert count==12
+        assert count == expected_count, g['id']
