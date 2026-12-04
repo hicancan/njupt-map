@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "checks": 8,
+  "type": "same-source campus route, original draw and three decisive render mutations",
+  "binary_sha256": "61e4c39f3085ae7a7a2bafba2adee4c3eb2bd72731e84266fdfcbe045592c2ea",
+  "cases": {
+    "campus": {
+      "original": {
+        "mutation": null,
+        "walks": {
+          "full": {
+            "phase": "arrived",
+            "frames": 24723,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.2535576917576845,
+            "trace_bytes": 1912911,
+            "trace_sha256": "ef95a25c8d511cea27534769514db64a2b40119c92845318f6fb40733655b2c1",
+            "byte_identical": null
+          },
+          "prefix": {
+            "phase": "arrived",
+            "frames": 2633,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.02526827395279182,
+            "trace_bytes": 211981,
+            "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+            "byte_identical": null
+          }
+        }
+      },
+      "strip": {
+        "mutation": {
+          "mode": "strip",
+          "support_instances": 4352,
+          "geometry_id": "3449600c7dd8497713ab20eadf49a5d7701d98a5be94274518f4590c75418324",
+          "draw_records_changed": 17774,
+          "sections_changed": 401,
+          "source_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+          "pack_sha256": "0fac28073022e4a5fd4bcb278242b17e6f1e52b07a2b6a779fd81056c8892111"
+        },
+        "walks": {
+          "full": {
+            "phase": "arrived",
+            "frames": 24723,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.2535576917576845,
+            "trace_bytes": 1912911,
+            "trace_sha256": "ef95a25c8d511cea27534769514db64a2b40119c92845318f6fb40733655b2c1",
+            "byte_identical": true
+          },
+          "prefix": {
+            "phase": "arrived",
+            "frames": 2633,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.02526827395279182,
+            "trace_bytes": 211981,
+            "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+            "byte_identical": true
+          }
+        }
+      },
+      "repaint": {
+        "mutation": {
+          "mode": "repaint",
+          "support_instances": 4352,
+          "geometry_id": "3449600c7dd8497713ab20eadf49a5d7701d98a5be94274518f4590c75418324",
+          "draw_records_changed": 3603,
+          "sections_changed": 402,
+          "source_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+          "pack_sha256": "39faf85c41f1d22c81780fe1f1f0f79bf591ece6415d6d2d97bf94c906929f66"
+        },
+        "walks": {
+          "full": {
+            "phase": "arrived",
+            "frames": 24723,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.2535576917576845,
+            "trace_bytes": 1912911,
+            "trace_sha256": "ef95a25c8d511cea27534769514db64a2b40119c92845318f6fb40733655b2c1",
+            "byte_identical": true
+          },
+          "prefix": {
+            "phase": "arrived",
+            "frames": 2633,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.02526827395279182,
+            "trace_bytes": 211981,
+            "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+            "byte_identical": true
+          }
+        }
+      },
+      "joints": {
+        "mutation": {
+          "mode": "joints",
+          "support_instances": 4352,
+          "geometry_id": "3449600c7dd8497713ab20eadf49a5d7701d98a5be94274518f4590c75418324",
+          "draw_records_changed": 4,
+          "sections_changed": 1,
+          "source_sha256": "dbb9f5dc0cb181ff6f27af433e2f9fddee13654d2504f0ecc1d92f75ffc3aa06",
+          "pack_sha256": "a01bf8b3ab8da48c84b67fa984bfb7c6d182f4a7c50c4e435b26bacee585df97"
+        },
+        "walks": {
+          "full": {
+            "phase": "arrived",
+            "frames": 24723,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.2535576917576845,
+            "trace_bytes": 1912911,
+            "trace_sha256": "ef95a25c8d511cea27534769514db64a2b40119c92845318f6fb40733655b2c1",
+            "byte_identical": true
+          },
+          "prefix": {
+            "phase": "arrived",
+            "frames": 2633,
+            "max_frame_dz_m": 0.004333623257174679,
+            "terminal_xy_error_m": 0.02526827395279182,
+            "trace_bytes": 211981,
+            "trace_sha256": "462213452e309d3084ed9c51f5506c417650417ed933b5ea55cfd4b84caeebbb",
+            "byte_identical": true
+          }
+        }
+      }
+    }
+  }
+}

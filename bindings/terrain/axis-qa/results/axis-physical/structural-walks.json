@@ -1,0 +1,159 @@
+{
+  "all_pass": true,
+  "expected_positives": 6,
+  "expected_negatives": 6,
+  "cases": {
+    "up-0": {
+      "expected": "arrived",
+      "phase": "arrived",
+      "frames": 683,
+      "foot_m": [
+        66.83400000003404,
+        -199.47139700036703,
+        -9.828125
+      ],
+      "max_frame_dz_m": 0.1484375,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "down-0": {
+      "expected": "arrived",
+      "phase": "arrived",
+      "frames": 683,
+      "foot_m": [
+        49.983999999819765,
+        -199.47139700175987,
+        -15.054327148440317
+      ],
+      "max_frame_dz_m": 0.1484375,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "up-1": {
+      "expected": "arrived",
+      "phase": "arrived",
+      "frames": 683,
+      "foot_m": [
+        66.83399999980121,
+        -193.47139700222618,
+        -9.828125
+      ],
+      "max_frame_dz_m": 0.1484375,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "down-1": {
+      "expected": "arrived",
+      "phase": "arrived",
+      "frames": 683,
+      "foot_m": [
+        49.98399999947052,
+        -193.4713970012977,
+        -15.054327148445774
+      ],
+      "max_frame_dz_m": 0.1484375,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "up-2": {
+      "expected": "arrived",
+      "phase": "arrived",
+      "frames": 683,
+      "foot_m": [
+        66.83400000015045,
+        -187.47139700268977,
+        -9.828125
+      ],
+      "max_frame_dz_m": 0.1484375,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "down-2": {
+      "expected": "arrived",
+      "phase": "arrived",
+      "frames": 683,
+      "foot_m": [
+        49.983999999586935,
+        -187.47139700036846,
+        -15.054327148443955
+      ],
+      "max_frame_dz_m": 0.1484375,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "side-in-0": {
+      "expected": "blocked",
+      "phase": "blocked",
+      "frames": 124,
+      "foot_m": [
+        61.49999999962995,
+        -207.88006266443207,
+        -15.160393707398182
+      ],
+      "max_frame_dz_m": 0.00042462845010682315,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "side-out-0": {
+      "expected": "blocked",
+      "phase": "blocked",
+      "frames": 135,
+      "foot_m": [
+        61.499999999655586,
+        -207.4480623391067,
+        -10.9921875
+      ],
+      "max_frame_dz_m": 0.0,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "side-in-1": {
+      "expected": "blocked",
+      "phase": "blocked",
+      "frames": 122,
+      "foot_m": [
+        61.49999999948691,
+        -179.06524942014224,
+        -14.784205480162028
+      ],
+      "max_frame_dz_m": 0.000525984682598235,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "side-out-1": {
+      "expected": "blocked",
+      "phase": "blocked",
+      "frames": 137,
+      "foot_m": [
+        61.49999999953716,
+        -179.497250584701,
+        -10.9921875
+      ],
+      "max_frame_dz_m": 0.0,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "real-outer-wall": {
+      "expected": "blocked",
+      "phase": "blocked",
+      "frames": 98,
+      "foot_m": [
+        66.8855623375643,
+        -193.47139700104148,
+        -9.828125
+      ],
+      "max_frame_dz_m": 0.0,
+      "start_relocation_m": 0.0,
+      "ok": true
+    },
+    "south-pool-interior": {
+      "expected": "no_standable_start",
+      "phase": "no_standable_start",
+      "frames": 0,
+      "foot_m": null,
+      "max_frame_dz_m": null,
+      "start_relocation_m": null,
+      "ok": true
+    }
+  }
+}
