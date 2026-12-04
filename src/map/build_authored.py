@@ -3,6 +3,7 @@ import argparse, copy, json, re, shutil, sys
 from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
+from shapely.affinity import translate
 from shapely.geometry import Point, shape
 from shapely.validation import explain_validity
 from shapely.ops import unary_union, transform
@@ -207,14 +208,16 @@ def main():
         domain, _, wet = terrain_support(terrain, area, waters, authored_water=[
             local(shape(f['geometry'])) for f in layers['waters']
         ])
-        dry = prep(domain.difference(wet))
+        dry_area = domain.difference(wet)
+        dry = prep(dry_area)
 
         def support_at(x, y):
             xy = (x - origin[0], y - origin[1])
             return terrain.ground(*xy) if dry.covers(Point(xy)) else None
 
         outdoor, passage_audit = reconcile(outdoor, structures, project=WGS_TO_M, unproject=M_TO_WGS,
-                                           support_at=support_at)
+                                           support_at=support_at,
+                                           support_area=translate(dry_area, xoff=origin[0], yoff=origin[1]))
         # Routing itself snaps to live edges. The observation comparator
         # snaps to vertices, so exclude old isolated terminal coordinates
         # rather than incorrectly measuring routes to a closed segment.
