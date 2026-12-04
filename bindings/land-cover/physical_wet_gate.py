@@ -13,9 +13,10 @@ import subprocess
 
 import shapely
 from shapely import STRtree, union_all
-from shapely.geometry import Point
+from shapely.geometry import Point, shape
 
-from regional_pack_gate import BAND,decode,partition,physical_refs
+from regional_pack_gate import BAND,ROOT,_local,decode,load_layers,origin_of,partition,physical_refs
+from bridge_support_gate import registered_bridge,inspect_overwater
 from regional_walk_gate import fixtures,sha
 
 
@@ -57,6 +58,26 @@ def check(driver,source,site,pack,visual_only):
                       "expected":expect,"pass":phase==expect and bool(len(hits))==(expect=="arrived")}
         if "travelled_xy_m" in answer:
             results[key]["travelled_xy_m"]=round(answer["travelled_xy_m"],6)
+    # An above-water structure needs three pieces of independent evidence:
+    # a mapped crossing, an actual deck above the named water and a positive
+    # native stance on that deck. Never discard all projected wet support.
+    bodies,_,original=physical_refs()
+    spec=json.loads((ROOT/'twin/landscape/world-context.json').read_bytes()).get('bridge')
+    bridge=None; deck_motion=None
+    if spec:
+        layers=load_layers(ROOT); origin=origin_of(layers)
+        ways={f['properties']['id']:_local(shape(f['geometry']),origin) for f in layers['ways']
+              if f['properties']['id'] in (spec['way'],spec['approach_check_way'])}
+        bridge=registered_bridge(ways[spec['way']],ways[spec['approach_check_way']],original[spec['water']],spec)
+        bridge.update(water=spec['water'],way=spec['way'],thickness_m=spec['deck_thickness_m'],
+                      local_wl_m=next(b.level_m for b in bodies if b.key==spec['water']))
+        run=subprocess.run([str(driver.resolve()),str(pack.resolve()),str(site.resolve()),
+            '--line',json.dumps(bridge['crossing_line'])],text=True,capture_output=True,timeout=60,check=True)
+        move=json.loads(run.stdout)
+        phase=move['phase'] if isinstance(move['phase'],str) else move['phase']['phase']
+        deck_motion={'phase':phase,'registered_wet_span_m':round(bridge['crossing_m'],4),
+                     'waypoints':len(bridge['crossing_line']),'travelled_xy_m':round(move.get('travelled_xy_m',0.),6),
+                     'endpoint_xy_error_m':round(move.get('terminal_xy_error_m',0.),6),'pass':phase=='arrived'}
     # Exercise fail-closed once on a source-identical dry point with a site that
     # parses, not on a deliberately malformed JSON file.
     dry=next(o for o in pts.values() if o["role"]=="nearby-dry")
@@ -66,6 +87,7 @@ def check(driver,source,site,pack,visual_only):
              "ground_support" not in json.loads((visual_only/"manifest.json").read_bytes()))
     sure=wet.wet.difference(wet.uncertain)
     a,b=clipped_area(sure.buffer(-BAND)),clipped_area(wet.uncertain.buffer(-BAND))
+    attributed=inspect_overwater(polys,ts,tree,sure.buffer(-BAND),bridge,{v.key:v.polygon for v in bodies},grid_step_m=max_scale)
     return {"scope":"decoded eager flag 4 support only, plus actual native outdoor walk controller, all detail loaded",
             "pack_sha256":packsha,"driver_sha256":sha(driver),"driver_source_commit":source,
             "paired_artifacts_sha256":{name:sha(site/name) for name in ("entities.json","model.json","network.json")},
@@ -73,8 +95,9 @@ def check(driver,source,site,pack,visual_only):
             "flagged_positive_area_triangles":len(polys),"max_m_per_encoded_unit":round(max_scale,8),"safe_inset_m":BAND,
             "flagged_face_area_inside_confirmed_wet_m2":round(a,7),"flagged_face_area_inside_unknown_wet_m2":round(b,7),
             "positive_control_definition":"two neighbouring real dry sites; NO dry brush, artificial road, or lowered grade supplied",
+            "above_water_deck":attributed,"registered_deck_walk":deck_motion,
             "cases":results,"all_native_cases_pass":all(r["pass"] for r in results.values()),
-            "all_pass":bool(all(r["pass"] for r in results.values()) and refused and max(a,b)<.001)}
+            "all_pass":bool(all(r["pass"] for r in results.values()) and refused and b<.001 and attributed["pass"] and (deck_motion is None or deck_motion["pass"]))}
 
 
 if __name__=="__main__":
