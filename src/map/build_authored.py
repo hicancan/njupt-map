@@ -201,11 +201,9 @@ def main():
         origin = origin_of(layers)
         local = lambda geom: _local(geom, origin)
         area = local(shape(layers['campuses'][0]['geometry'])).buffer(250.)
-        landscape = ROOT/'twin'/'landscape'
-        rules = json.loads((landscape/'ground.json').read_bytes())
-        datum = json.loads((landscape/'vertical-datum.json').read_bytes())
-        terrain, waters = mapped_terrain(ROOT/'map', layers, local, area,
-                                         water_styles=rules['lake_relief'], datum_info=datum)
+        # The road world is reproducible from map/ alone, just like indoor
+        # grade. The physical compiler rechecks the actual assembled package.
+        terrain, waters = mapped_terrain(ROOT/'map', layers, local, area)
         domain, _, wet = terrain_support(terrain, area, waters, authored_water=[
             local(shape(f['geometry'])) for f in layers['waters']
         ])
