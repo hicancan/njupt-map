@@ -1,0 +1,20 @@
+{
+  "schema": "indoor-public-circulation-evidence/1",
+  "building": "仙林/计算机学院、软件学院、网络空间安全学院",
+  "floor": 5,
+  "evidence_kind": "visual_corroboration_across_drawings_and_views",
+  "source_inventory": "source-inventory.json",
+  "sources": [
+    "IMG_20261204_105515.jpg",
+    "IMG_20261204_110958.jpg",
+    "IMG_20261204_111040.jpg"
+  ],
+  "depicted_shared_features": [
+    "corridor",
+    "stair_landing"
+  ],
+  "registration": "not_established",
+  "site_access": "not_verified",
+  "published_geometry": false,
+  "published_route": false
+}
