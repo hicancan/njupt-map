@@ -48,6 +48,10 @@ def test_true_treads_under_paint_and_visible_court(maps):
     registry=read('map/terrain-grade.json')['entry_transitions']
     forms={k:(g['id'],unary_union([p for p,_,_ in vals])) for k,vals in index.items()}
     entry=resolve(registry,forms)[profile['entry_transition']]
+    base_id=registry[0]['width_form']
+    assert all(forms[base_id][1].equals(forms[f][1]) for f in entry.replace_forms)
+    assert set(entry.replace_forms)=={base_id,'form/仙林/图书馆/61'}
+    assert profile['canopy'] not in entry.replace_forms
     assemble(out,profile,index,[],g['wall'],signs,transition=entry)
     tread=out.unique[profile['riser_paint']]
     triangles=np.array(tread.positions).reshape(-1,3,3)
