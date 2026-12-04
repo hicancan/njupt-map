@@ -2,8 +2,7 @@
 
 Each building's roofline becomes plates of equal height, each a body in its facade colour with a
 thin cap in its roof colour. A tap lands on these prisms, and they stand in where no model fits. Writes
-map/layers/building_forms.geojson, which then builds alone without Blender. Triangles it extracts feed
-src.runtime.models.
+map/layers/building_forms.geojson, which then builds alone without Blender.
 """
 from __future__ import annotations
 import argparse

@@ -17,7 +17,7 @@ from .authored import WGS_TO_M
 from .indoor_nav import compile_indoor, route_labels
 from .place_levels import contained, resolved_place_parents, used_areas
 from .storey_levels import derive_floors
-from .tiles import write_pmtiles, render_preview
+from .preview import render_preview
 from .vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -278,7 +278,7 @@ def main():
         for feature in features:
             if feature['properties'].get('label') and feature['properties']['id'] not in keep: feature['properties'].pop('label')
         return features
-    tile_layers={'campus':[materialize('campuses',f) for f in layers['campuses']],
+    preview_layers={'campus':[materialize('campuses',f) for f in layers['campuses']],
                  'buildings':[materialize('buildings',f) for f in layers['buildings']],
                  'ways':rendered_ways,
                  'greens':one_label([materialize('greens',f) for f in layers['greens']]),
@@ -288,10 +288,9 @@ def main():
                  'context_buildings':one_label([materialize('context_buildings',f) for f in layers['context_buildings']]),
                  'places':[materialize('places',f) for f in layers['places']],
                  'building_forms':layers['building_forms']}
-    tile_report=write_pmtiles(out/'basemap.pmtiles',tile_layers)
-    preview=render_preview(out/'basemap-preview.png',tile_layers)
+    preview=render_preview(out/'basemap-preview.png',preview_layers)
     campus_geom=shape(layers['campuses'][0]['geometry'])
-    context=unary_union([shape(f['geometry']) for fs in tile_layers.values() for f in fs if f.get('geometry')])
+    context=unary_union([shape(f['geometry']) for fs in preview_layers.values() for f in fs if f.get('geometry')])
     cb=transform(WGS_TO_M,campus_geom).bounds; xb=transform(WGS_TO_M,context).bounds
     margins=[cb[0]-xb[0],cb[1]-xb[1],xb[2]-cb[2],xb[3]-cb[3]]
     context_ok=min(margins)>=300
@@ -304,9 +303,9 @@ def main():
             'reachability':reachable,'route_gate':gate,'indoor_routing':indoor_qa['summary'],'counts':{k:len(v) for k,v in layers.items()},
             'basemap_context':{'passed':context_ok,'margins_m':[round(x,1) for x in margins],
                                'network_only_crossings':len(layers['ways'])-len(rendered_ways),'rendered_crossings':0,
-                               'preview':preview,'tiles':tile_report},
+                               'preview':preview},
             'artifacts':{'entities':str(out/'entities.json'),'network':str(out/'network.json'),
-                         'basemap_geojson':str(out/'basemap.geojson'),'basemap_pmtiles':str(out/'basemap.pmtiles'),
+                         'basemap_geojson':str(out/'basemap.geojson'),
                          'basemap_preview':str(out/'basemap-preview.png')}}
     dump(out/'checks.json',checks)
     if not checks['passed']: raise SystemExit(1)

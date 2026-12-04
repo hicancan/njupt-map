@@ -57,10 +57,8 @@ uv run python src/map/build_authored.py
 ```
 
 The build reads authored layers and grade settings under `map/` and emits `build/space/仙林/entities.json`,
-`network.json`, `indoor.json`, `basemap.pmtiles`,
-`basemap-preview.png`, `basemap.geojson` and `checks.json`. The PMTiles archive
-is a deterministic vector-tile rendering of authored campus/context geometry;
-no external tile package is copied or consulted. The preview and context-margin
+`network.json` and `indoor.json`, plus the authoring checks
+`basemap-preview.png`, `basemap.geojson` and `checks.json`. The preview and context-margin
 check prove that authored surrounding roads, buildings and water extend beyond
 the campus boundary at client zooms. Walking and cycling
 permissions, no-bike ways, entrances, dorm grouping, names and levels are
@@ -112,12 +110,12 @@ writes an optional detailed receipt outside the published space package.
 
 Provider names, branch qualifiers and ids never enter an authored id or name.
 Ways with `kind: crossing` remain in
-the network for routing but are omitted from PMTiles and the preview so
+the network for routing but are omitted from the visual preview so
 carriageway connectors do not render as ladder rungs.
 
 The `map-vX.Y.Z` release workflow builds and verifies both the authored map
-and the twin. Its archive keeps the existing map, indoor and legacy model
-assets. The release manifest declares `formats.twin: "njupt-twin/2"` and
+and the twin. The archive contains the authored layers, campus entities, indoor geometry,
+Graph/2 and the Twinview scene. Each artifact receipt is keyed by its exact archive-relative path. The release manifest declares `formats.twin: "njupt-twin/2"` and
 `twin.base: "space/仙林/twin"`; that directory inside the archive holds the
 canonical `manifest.json` and `twin.pack` with exact byte sizes and SHA-256
 digests. Standalone downloads of the same two files are named
