@@ -1,0 +1,28 @@
+{
+  "inputs": [
+    "map/layers/ways.geojson",
+    "observations/providers/osm/仙林/raw.json",
+    "twin/landscape/ground.json"
+  ],
+  "reference_centerlines": "Only the authored ways are compiled. The local OSM snapshot is a provenance/position cross-check, never a second network to overlay.",
+  "license": "OpenStreetMap data and derived spatial database: ODbL 1.0, © OpenStreetMap contributors; see LICENSES.md.",
+  "projection": "EPSG:32650 projected metres, subtract the campus origin returned by src.map.authored.origin_of. Input GeoJSON is lon,lat WGS84.",
+  "materials_and_widths": "Existing site vocabulary and full class widths were retained. Use an explicit per-way width_m in metres if documented; without one the road width is a class estimate, not a survey.",
+  "crossfall": "Dimensionless rise/run, applied as a symmetrical modelled crown on the shared local terrain. The estimate is not a measured transverse grade or a declaration of compliance with any accessibility or highway standard. Zero offset at an external cut edge; the same height function is used by consumers and the generated triangles. Steps use no crown.",
+  "walkways": "Map foot/pedestrian/path lines represent actual mapped walking alignments; missing sidewalk tags are not a reason to fabricate sidewalks along both shoulders of every road. An observed plaza/forecourt envelope supersedes each underlying individual walking ribbon.",
+  "reference_for_order_of_magnitude_only": "https://highways.dot.gov/safety/other/road-diets/road-diet-informational-guide/4-designing-road-diet",
+  "limits": "No independently surveyed campus widths, curb survey, camber direction or roadbed cut/fill surfaces are available in this source. It supplies footprint and modelled surface, not evidence that every OSM way is authoritative or traversable.",
+  "public_corridor_cross_checks": [
+    {
+      "url": "https://www.njupt.edu.cn/2024/0903/c72a269014/page.htm",
+      "publisher": "Nanjing University of Posts and Telecommunications, campus security office",
+      "date": "2024-09-03",
+      "scope": "The notice identifies walkways on both sides of Dingxin Avenue and the west library plaza. This establishes pedestrian function, not the coordinates, dimensions or traffic rules for a later year."
+    },
+    {
+      "url": "https://xqp.njupt.edu.cn/hdgk/list.htm",
+      "publisher": "Nanjing University of Posts and Telecommunications",
+      "scope": "The published campus running route connects the library, Dingxin Avenue and south gate; it is not a source of elevations or width."
+    }
+  ]
+}
