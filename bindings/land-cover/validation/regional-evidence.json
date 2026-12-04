@@ -1,0 +1,87 @@
+{
+  "registered_levels": 29,
+  "datum": 33.5,
+  "original_wet_area_m2": 682853.0443,
+  "original_uncertain_m2": 7163.59615,
+  "physical_wet_area_m2": 682800.63663,
+  "physical_uncertain_m2": 7165.62767,
+  "partition_unaccounted_wet_m2": 0.0,
+  "overlap_sources": [
+    {
+      "ids": [
+        "仙林/waters/006",
+        "仙林/waters/029"
+      ],
+      "source_ways": [
+        89911722,
+        1525414405
+      ],
+      "author_level_egm2008_m": [
+        7.0,
+        9.5
+      ],
+      "map_overlap_m2": 7091.10288,
+      "current_source_overlap_m2": 7091.10288,
+      "action": "unknown wet; no dry support or water plane"
+    },
+    {
+      "ids": [
+        "仙林/waters/008",
+        "仙林/waters/029"
+      ],
+      "source_ways": [
+        118862362,
+        1525414405
+      ],
+      "author_level_egm2008_m": [
+        10.5,
+        9.5
+      ],
+      "map_overlap_m2": 72.49326,
+      "current_source_overlap_m2": 72.49326,
+      "action": "unknown wet; no dry support or water plane"
+    },
+    {
+      "ids": [
+        "仙林/waters/010",
+        "仙林/waters/028"
+      ],
+      "source_ways": [
+        118932349,
+        1525414404
+      ],
+      "author_level_egm2008_m": [
+        11.5,
+        11.5
+      ],
+      "map_overlap_m2": 52.45599,
+      "current_source_overlap_m2": 52.45893,
+      "action": "one horizontal plane"
+    }
+  ],
+  "yangshan_park": {
+    "scope": "membership comparison only: land use park does not classify grass, woodland or slope.",
+    "way": 1390010005,
+    "source_area_m2": 1372357.4777,
+    "source_bounds_m": [
+      367.1757,
+      -1139.69295,
+      1744.34128,
+      344.45065
+    ],
+    "authored_bounds_m": [
+      367.1757,
+      -1139.63704,
+      1691.05838,
+      344.45065
+    ],
+    "outside_authored_area_m2": 14849.33022,
+    "inside_source_iou": 0.98918
+  },
+  "ding_hill_authored_bounds_m": [
+    -243.00253,
+    -257.65842,
+    217.71555,
+    427.63235
+  ]
+}

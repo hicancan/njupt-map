@@ -39,3 +39,19 @@ def test_water_classes_do_not_duplicate_the_single_physical_level():
     for ident, water in bodies.items():
         assert not {"height", "height_m", "water_level_m", "bank_height_m"} & water["properties"].keys()
         assert shape(water["geometry"]).covers(Point(levels[ident]["geometry"]["coordinates"]))
+
+
+def test_observation_receipts_and_classifications_are_complete():
+    evidence = json.loads((ROOT / "bindings/land-cover/osm-matches.json").read_bytes())
+    assert len(evidence["sources"]) == 3
+    for filename, sha in evidence["sources"].items():
+        assert hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() == sha
+    for layer in ("greens", "waters"):
+        classes = {f["properties"]["id"]: f["properties"]["cover"]
+                   for f in data(layer) if "cover" in f["properties"]}
+        matches = evidence["matches"][layer]
+        assert len({m["map_id"] for m in matches}) == len(matches) == len(classes)
+        for m in matches:
+            assert classes[m["map_id"]] == m["cover"] and m["version"] >= 1
+            assert m["source"] in evidence["sources"]
+            assert m["iou"] >= evidence["min_iou"] and m["boundary_hausdorff_m"] <= evidence["max_boundary_m"]

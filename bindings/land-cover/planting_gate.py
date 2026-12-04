@@ -11,7 +11,7 @@ import json
 import hashlib
 from pathlib import Path
 
-from shapely import STRtree
+from shapely import STRtree, union_all
 from shapely.geometry import shape
 import twinview_compile.compiler as compiler
 
@@ -51,6 +51,20 @@ def main():
         model["independent_rules_identical"] = {
             r: signature(before, r) == signature(after, r)
             for r in sorted(model["baseline"]["rules"]) if r != "green"
+        }
+        # These are deterministic illustrative plantings, not surveyed tree
+        # identities. Use the nearest displacement of each candidate position;
+        # do not assume the point with the same output index is the same tree.
+        beds = union_all([g for _, g, _ in kwargs["front_beds"]])
+        before_beds = [p for p, props in before if props["rule"] == "forecourt"]
+        after_beds = [p for p, props in after if props["rule"] == "forecourt"]
+        previous = STRtree(before_beds)
+        nearest = [p.distance(before_beds[previous.nearest(p)]) for p in after_beds]
+        model["forecourt_positions"] = {
+            "unchanged_xy": sum(d < 1e-8 for d in nearest),
+            "changed_xy": sum(d >= 1e-8 for d in nearest),
+            "max_distance_to_nearest_old_m": round(max(nearest, default=0.), 4),
+            "outside_authored_bed": sum(not beds.covers(p) for p in after_beds),
         }
         print(json.dumps(model, indent=2))
         raise Done
