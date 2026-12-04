@@ -40,10 +40,13 @@ def triangle_height(t,p):
     return float(a[2]+u*v[2]+b*w[2])
 
 class Eager:
-    def __init__(self,m,blob):
+    def __init__(self,m,blob,channel="visual"):
+        if channel not in ("visual","physical"):raise ValueError(channel)
+        if channel=="physical" and m.get("ground_support",{}).get("format")!="heightfield-walk/1":raise ValueError("no authoritative physical channel")
         meshes,verts,indices,instances=read_packed_section(blob,m['eager'])
         self.tris=[]; self.mats=[]; self.shell=defaultdict(list); self.cap=defaultdict(list); self.bases=defaultdict(set)
         for x,y,z,qx,qy,qz,qw,ref,bid,_,flag,_ in instances:
+            if bool(flag & 4)!=(channel=="physical"):continue
             assert (qx,qy,qz,qw)==(0,0,0,32767),'rotated eager mesh: extend audited transformation before reuse'
             o,n,start,count,scale,material,_=meshes[ref-m['palette']['count']]
             xyz=verts['p'][o:o+n].astype(float)*scale+np.array([x,y,z])
