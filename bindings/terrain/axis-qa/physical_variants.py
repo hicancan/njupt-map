@@ -85,6 +85,14 @@ def mutate(root,out,mode,center):
  final=support_fingerprint(section(outseg[0][0]),p)
  if final!=sf or not delta or not sections:raise ValueError('inconclusive mutant: no real render difference or changed physical bytes')
  return {'mode':mode,'support_instances':sf[0],'geometry_id':sf[1],'draw_records_changed':delta,'sections_changed':sections,'source_sha256':ident((root/m['pack']).read_bytes()),'pack_sha256':dump(m,outseg,out)}
+def omit_physics_for_render(path,out):
+ # A render-only comparator: remove the newly introduced support instances and
+ # opt out of their manifest declaration. This mutant MUST refuse to create a
+ # WalkWorld on the new engine, but a fixed camera should see identical pixels.
+ m,ss=load(path);raw,wire=ss[0];t,v,k,inst=section(raw);left=[i for i in inst if not i[10]&F]
+ if not m.pop('ground_support',None) or len(left)==len(inst):raise ValueError('no real support instances were removed')
+ raw=serial((t,v,k,left));ss[0]=(raw,None)
+ return {'removed_support_instances':len(inst)-len(left),'pack_sha256':dump(m,ss,out),'test_scope':'fixed render poses only; walking must be unavailable'}
 def synth(out):
  """No campus geometry or private tests; a toy 8x4m public engineering fixture."""
  out.mkdir(parents=True,exist_ok=False); sites=out/'site';sites.mkdir()
@@ -102,4 +110,5 @@ def synth(out):
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='command',required=True); a=s.add_parser('synthetic');a.add_argument('out',type=Path)
  a=s.add_parser('mutate');a.add_argument('src',type=Path);a.add_argument('out',type=Path);a.add_argument('mode',choices=['strip','repaint','joints']);a.add_argument('--center',type=float,nargs=3,default=(58.96714650068758,-827.0988242483203,-17.177))
- a=p.parse_args();r=synth(a.out) if a.command=='synthetic' else mutate(a.src,a.out,a.mode,a.center);print(json.dumps(r,indent=2))
+ a=s.add_parser('omit-physical-for-display');a.add_argument('src',type=Path);a.add_argument('out',type=Path)
+ a=p.parse_args();r=synth(a.out) if a.command=='synthetic' else (omit_physics_for_render(a.src,a.out) if a.command=='omit-physical-for-display' else mutate(a.src,a.out,a.mode,a.center));print(json.dumps(r,indent=2))
