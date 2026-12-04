@@ -1,0 +1,22 @@
+diff --git a/compile/src/twinview_compile/compiler.py b/compile/src/twinview_compile/compiler.py
+index aabece1..e093217 100644
+--- a/compile/src/twinview_compile/compiler.py
++++ b/compile/src/twinview_compile/compiler.py
+@@ -253 +253,3 @@ def compile_scene(*, source, out, layers, forms, origin, crs, local, to_wgs,
+-    ground = surfaces(layers, local, rules, area, terrain=terrain) + list(courtyard_surfaces(courtyards, rules)) + forecourts + landscape_parts
++    from .paving import build_paving
++    paving = build_paving(layers,local,rules,area,plaza_entries)
++    ground = surfaces(layers, local, rules, area, terrain=terrain, exclude_paving=True) + list(courtyard_surfaces(courtyards, rules)) + landscape_parts
+@@ -256 +258 @@ def compile_scene(*, source, out, layers, forms, origin, crs, local, to_wgs,
+-                 linework=linework, terrain=terrain if terrain.active else None, water=water_surfaces)
++                 linework=linework, terrain=terrain if terrain.active else None, water=water_surfaces, exact_paving=paving)
+diff --git a/compile/src/twinview_compile/ground.py b/compile/src/twinview_compile/ground.py
+index f28adb9..f2bd595 100644
+--- a/compile/src/twinview_compile/ground.py
++++ b/compile/src/twinview_compile/ground.py
+@@ -18 +18 @@ STEP_M = .02          # each later layer lies this much higher, so nothing fight
+-def surfaces(layers: dict, local, rules: dict, area: Polygon, *, terrain=None):
++def surfaces(layers: dict, local, rules: dict, area: Polygon, *, terrain=None, exclude_paving=False):
+@@ -46 +46 @@ def surfaces(layers: dict, local, rules: dict, area: Polygon, *, terrain=None):
+-    out.extend(surface_details(layers, local, rules.get('landmark_detail'), area))
++    out.extend(surface_details(layers, local, rules.get('landmark_detail'), area, exclude_paving=exclude_paving))
