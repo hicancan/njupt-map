@@ -1,0 +1,1349 @@
+{
+  "pack_sha256": "38ace3ae975be3df3ab266de15a1bcb0789dfe93b61d88c8bb2d9325e13eb8a9",
+  "missing_dry_xy": {
+    "drive-plaza": [
+      {
+        "interval_m": [
+          -0.08,
+          -0.075449221636634
+        ],
+        "width_mm": 4.550778363365996,
+        "centre_xy_m": [
+          65.44692605789452,
+          -802.029289769724
+        ],
+        "edges_xy_m": [
+          [
+            65.44465124710754,
+            -802.0293410709088
+          ],
+          [
+            65.4492008686815,
+            -802.0292384685391
+          ]
+        ],
+        "negative_normal_side": null,
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 84,
+          "mesh_ref": 419,
+          "section_mesh_index": 84,
+          "triangle": 318,
+          "tile_256m": [
+            0,
+            -4
+          ],
+          "edge_z_m": -18.0
+        }
+      }
+    ],
+    "walk-plaza": [
+      {
+        "interval_m": [
+          -0.001259140115818999,
+          -0.0008180853446229097
+        ],
+        "width_mm": 0.4410547711960894,
+        "centre_xy_m": [
+          38.623951507150046,
+          -339.86701405803694
+        ],
+        "edges_xy_m": [
+          [
+            38.624171992083895,
+            -339.8670097311737
+          ],
+          [
+            38.6237310222162,
+            -339.8670183849002
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 104,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.454565084652685
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 988,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.455143106174178
+        }
+      },
+      {
+        "interval_m": [
+          -0.0004013874353752528,
+          0.0018881582400317176
+        ],
+        "width_mm": 2.2895456754069703,
+        "centre_xy_m": [
+          38.58681447620715,
+          -338.0654372626206
+        ],
+        "edges_xy_m": [
+          [
+            38.58795902867489,
+            -338.0654148015757
+          ],
+          [
+            38.58566992373941,
+            -338.0654597236655
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 104,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.460600578554185
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 988,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.463601128057908
+        }
+      },
+      {
+        "interval_m": [
+          0.0004563652450695621,
+          0.0020693810147482256
+        ],
+        "width_mm": 1.6130157696786633,
+        "centre_xy_m": [
+          38.55093971263465,
+          -336.2638356960863
+        ],
+        "edges_xy_m": [
+          [
+            38.55174606526588,
+            -336.2638198719776
+          ],
+          [
+            38.55013336000342,
+            -336.26385152019503
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 104,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.466636072455685
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 713,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.46875
+        }
+      },
+      {
+        "interval_m": [
+          -0.0009686682289021947,
+          0.00010872481391042965
+        ],
+        "width_mm": 1.0773930428126244,
+        "centre_xy_m": [
+          38.51727685575081,
+          -334.46219072242394
+        ],
+        "edges_xy_m": [
+          [
+            38.51781544857258,
+            -334.462180152915
+          ],
+          [
+            38.516738262929046,
+            -334.4622012919329
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 107,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.479921137856856
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 840,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.480190434267739
+        }
+      },
+      {
+        "interval_m": [
+          0.00026642876755295086,
+          0.0002985547830612334
+        ],
+        "width_mm": 0.032126015508282535,
+        "centre_xy_m": [
+          59.61285238635043,
+          -366.4707818225263
+        ],
+        "edges_xy_m": [
+          [
+            59.61283632628064,
+            -366.47078212973366
+          ],
+          [
+            59.61286844642023,
+            -366.470781515319
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.175427159312356
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.175470195642596
+        }
+      },
+      {
+        "interval_m": [
+          0.0001045016682358485,
+          0.00020071355684876668
+        ],
+        "width_mm": 0.09621188861291818,
+        "centre_xy_m": [
+          59.65095836022466,
+          -368.46966289161634
+        ],
+        "edges_xy_m": [
+          [
+            59.65091026307904,
+            -368.46966381164947
+          ],
+          [
+            59.65100645737027,
+            -368.46966197158326
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.166928512705573
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.167057399109499
+        }
+      },
+      {
+        "interval_m": [
+          -5.742543108834541e-05,
+          0.00010287233062888923
+        ],
+        "width_mm": 0.16029776171723464,
+        "centre_xy_m": [
+          59.68906433409888,
+          -370.4685439607064
+        ],
+        "edges_xy_m": [
+          [
+            59.68898419987743,
+            -370.4685454935653
+          ],
+          [
+            59.68914446832032,
+            -370.4685424278475
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.158429866098787
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.158644602576398
+        }
+      },
+      {
+        "interval_m": [
+          -0.00021935253040542002,
+          5.031104416283738e-06
+        ],
+        "width_mm": 0.22438363482170376,
+        "centre_xy_m": [
+          59.727170307973104,
+          -372.46742502979646
+        ],
+        "edges_xy_m": [
+          [
+            59.72705813667583,
+            -372.46742717548113
+          ],
+          [
+            59.72728247927037,
+            -372.4674228841118
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.149931219492002
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.150231806043301
+        }
+      },
+      {
+        "interval_m": [
+          -0.00038127962972961393,
+          -9.281012180364923e-05
+        ],
+        "width_mm": 0.2884695079259647,
+        "centre_xy_m": [
+          59.76527628184732,
+          -374.4663060988865
+        ],
+        "edges_xy_m": [
+          [
+            59.76513207347423,
+            -374.46630885739694
+          ],
+          [
+            59.76542049022042,
+            -374.46630334037604
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.141432572885217
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.141819009510202
+        }
+      },
+      {
+        "interval_m": [
+          -0.0005432067290467163,
+          -0.0001906513480171429
+        ],
+        "width_mm": 0.3525553810295734,
+        "centre_xy_m": [
+          59.803382255721544,
+          -376.4651871679765
+        ],
+        "edges_xy_m": [
+          [
+            59.803206010272625,
+            -376.46519053931274
+          ],
+          [
+            59.803558501170464,
+            -376.4651837966403
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.132933926278433
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.133406212977103
+        }
+      },
+      {
+        "interval_m": [
+          -0.0007051338283719788,
+          -0.000288492574237742
+        ],
+        "width_mm": 0.4166412541342368,
+        "centre_xy_m": [
+          59.84148822959577,
+          -378.4640682370665
+        ],
+        "edges_xy_m": [
+          [
+            59.84127994707102,
+            -378.4640722212285
+          ],
+          [
+            59.841696512120514,
+            -378.4640642529045
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.124435279671648
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.124993416444005
+        }
+      },
+      {
+        "interval_m": [
+          -0.0008670609276879987,
+          -0.00038633380044969523
+        ],
+        "width_mm": 0.48072712723830346,
+        "centre_xy_m": [
+          59.87959420346999,
+          -380.4629493061566
+        ],
+        "edges_xy_m": [
+          [
+            59.87935388386942,
+            -380.4629539031444
+          ],
+          [
+            59.87983452307056,
+            -380.4629447091688
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.115936633064862
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.116580619910907
+        }
+      },
+      {
+        "interval_m": [
+          -0.0010289880270132473,
+          -0.0004841750266696143
+        ],
+        "width_mm": 0.544813000343633,
+        "centre_xy_m": [
+          59.91770017734421,
+          -382.4618303752466
+        ],
+        "edges_xy_m": [
+          [
+            59.91742782066781,
+            -382.46183558506016
+          ],
+          [
+            59.917972534020606,
+            -382.461825165433
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.107437986458077
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.108167823377807
+        }
+      },
+      {
+        "interval_m": [
+          -0.0011909151263292672,
+          -0.0005820162528815676
+        ],
+        "width_mm": 0.6088988734476997,
+        "centre_xy_m": [
+          59.95580615121843,
+          -384.4607114443367
+        ],
+        "edges_xy_m": [
+          [
+            59.95550175746621,
+            -384.460717266976
+          ],
+          [
+            59.956110544970656,
+            -384.46070562169734
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.098939339851293
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.09975502684471
+        }
+      },
+      {
+        "interval_m": [
+          -0.001352842225653475,
+          -0.0006798574791019446
+        ],
+        "width_mm": 0.6729847465515304,
+        "centre_xy_m": [
+          59.993912125092656,
+          -386.45959251342674
+        ],
+        "edges_xy_m": [
+          [
+            59.99357569426461,
+            -386.4595989488918
+          ],
+          [
+            59.994248555920706,
+            -386.45958607796166
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.090440693244506
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.091342230311609
+        }
+      },
+      {
+        "interval_m": [
+          -0.0015147693249705496,
+          -0.0007776987053147721
+        ],
+        "width_mm": 0.7370706196557775,
+        "centre_xy_m": [
+          60.03201809896688,
+          -388.4584735825168
+        ],
+        "edges_xy_m": [
+          [
+            60.031649631063004,
+            -388.4584806308077
+          ],
+          [
+            60.03238656687075,
+            -388.4584665342259
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.081942046637723
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.082929433778512
+        }
+      },
+      {
+        "interval_m": [
+          -0.001676696424294702,
+          -0.000875539931534261
+        ],
+        "width_mm": 0.8011564927604409,
+        "centre_xy_m": [
+          60.0701240728411,
+          -390.4573546516068
+        ],
+        "edges_xy_m": [
+          [
+            60.0697235678614,
+            -390.4573623127235
+          ],
+          [
+            60.0705245778208,
+            -390.4573469904902
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.073443400030937
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.074516637245413
+        }
+      },
+      {
+        "interval_m": [
+          -0.0018386235236118459,
+          -0.0009733811577466445
+        ],
+        "width_mm": 0.8652423658652014,
+        "centre_xy_m": [
+          60.10823004671532,
+          -392.45623572069684
+        ],
+        "edges_xy_m": [
+          [
+            60.10779750465979,
+            -392.4562439946393
+          ],
+          [
+            60.10866258877085,
+            -392.45622744675444
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.064944753424154
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 950,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.066103840712314
+        }
+      },
+      {
+        "interval_m": [
+          -0.002000550622936026,
+          -0.001164228581311877
+        ],
+        "width_mm": 0.836322041624149,
+        "centre_xy_m": [
+          60.146289525996394,
+          -394.45511767916537
+        ],
+        "edges_xy_m": [
+          [
+            60.14587144145819,
+            -394.4551256765551
+          ],
+          [
+            60.1467076105346,
+            -394.45510968177564
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.056446106817367
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.057566452151228
+        }
+      },
+      {
+        "interval_m": [
+          -0.0021624777222530728,
+          -0.0014247750274809096
+        ],
+        "width_mm": 0.7377026947721632,
+        "centre_xy_m": [
+          60.18431416214022,
+          -396.4540003041358
+        ],
+        "edges_xy_m": [
+          [
+            60.18394537825659,
+            -396.45400735847096
+          ],
+          [
+            60.18468294602385,
+            -396.45399324980065
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.047947460210583
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.04893569408549
+        }
+      },
+      {
+        "interval_m": [
+          -0.0023244048215784185,
+          -0.0016853214736581995
+        ],
+        "width_mm": 0.639083347920219,
+        "centre_xy_m": [
+          60.22233879828404,
+          -398.4528829291062
+        ],
+        "edges_xy_m": [
+          [
+            60.222019315054986,
+            -398.4528890403867
+          ],
+          [
+            60.2226582815131,
+            -398.4528768178256
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.0394488136038
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.040304936019751
+        }
+      },
+      {
+        "interval_m": [
+          -0.002486331920894397,
+          -0.0019458679198261775
+        ],
+        "width_mm": 0.5404640010682193,
+        "centre_xy_m": [
+          60.260363434427866,
+          -400.45176555407664
+        ],
+        "edges_xy_m": [
+          [
+            60.260093251853384,
+            -400.45177072230257
+          ],
+          [
+            60.26063361700235,
+            -400.4517603858507
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.030950166997012
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.031674177954013
+        }
+      },
+      {
+        "interval_m": [
+          -0.0026482590202196454,
+          -0.0022064143660034397
+        ],
+        "width_mm": 0.4418446542162058,
+        "centre_xy_m": [
+          60.29838807057168,
+          -402.450648179047
+        ],
+        "edges_xy_m": [
+          [
+            60.29816718865178,
+            -402.4506524042184
+          ],
+          [
+            60.29860895249159,
+            -402.45064395387567
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.022451520390229
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.023043419888275
+        }
+      },
+      {
+        "interval_m": [
+          -0.002810186119535707,
+          -0.0024669608121714592
+        ],
+        "width_mm": 0.3432253073642477,
+        "centre_xy_m": [
+          60.33641270671551,
+          -404.4495308040175
+        ],
+        "edges_xy_m": [
+          [
+            60.33624112545017,
+            -404.44953408613424
+          ],
+          [
+            60.33658428798084,
+            -404.4495275219008
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.013952873783444
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.014412661822536
+        }
+      },
+      {
+        "interval_m": [
+          -0.002972113218861039,
+          -0.0027275072583487214
+        ],
+        "width_mm": 0.24460596051231742,
+        "centre_xy_m": [
+          60.37443734285933,
+          -406.44841342898786
+        ],
+        "edges_xy_m": [
+          [
+            60.37431506224857,
+            -406.44841576805
+          ],
+          [
+            60.37455962347009,
+            -406.44841108992574
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.00545422717666
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -14.005781903756798
+        }
+      },
+      {
+        "interval_m": [
+          -0.003134040318176934,
+          -0.002988053704516727
+        ],
+        "width_mm": 0.1459866136602067,
+        "centre_xy_m": [
+          60.412461979003155,
+          -408.4472960539583
+        ],
+        "edges_xy_m": [
+          [
+            60.41238899904697,
+            -408.44729744996584
+          ],
+          [
+            60.41253495895934,
+            -408.44729465795086
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -13.996955580569873
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -13.99715114569106
+        }
+      },
+      {
+        "interval_m": [
+          -0.0032959674175022657,
+          -0.0032486001506939755
+        ],
+        "width_mm": 0.04736726680829029,
+        "centre_xy_m": [
+          60.45048661514698,
+          -410.44617867892873
+        ],
+        "edges_xy_m": [
+          [
+            60.450462935845366,
+            -410.44617913188165
+          ],
+          [
+            60.45051029444859,
+            -410.4461782259758
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 74,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -13.98845693396309
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 98,
+          "mesh_ref": 433,
+          "section_mesh_index": 98,
+          "triangle": 908,
+          "tile_256m": [
+            0,
+            -2
+          ],
+          "edge_z_m": -13.98852038762532
+        }
+      },
+      {
+        "interval_m": [
+          -0.014574347051756267,
+          -0.014509893298493157
+        ],
+        "width_mm": 0.06445375326311065,
+        "centre_xy_m": [
+          55.63601112221805,
+          -156.84311028651464
+        ],
+        "edges_xy_m": [
+          [
+            55.635978898539086,
+            -156.84311074048776
+          ],
+          [
+            55.63604334589701,
+            -156.84310983254153
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 105,
+          "mesh_ref": 440,
+          "section_mesh_index": 105,
+          "triangle": 105,
+          "tile_256m": [
+            0,
+            -1
+          ],
+          "edge_z_m": -14.63695816270669
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 105,
+          "mesh_ref": 440,
+          "section_mesh_index": 105,
+          "triangle": 1011,
+          "tile_256m": [
+            0,
+            -1
+          ],
+          "edge_z_m": -14.636999174661733
+        }
+      },
+      {
+        "interval_m": [
+          -0.005310915771671726,
+          -0.005119744233982218
+        ],
+        "width_mm": 0.1911715376895079,
+        "centre_xy_m": [
+          55.67301886159001,
+          -158.80787905384392
+        ],
+        "edges_xy_m": [
+          [
+            55.672923285305544,
+            -158.80788040034017
+          ],
+          [
+            55.67311443787448,
+            -158.80787770734764
+          ]
+        ],
+        "negative_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 105,
+          "mesh_ref": 440,
+          "section_mesh_index": 105,
+          "triangle": 105,
+          "tile_256m": [
+            0,
+            -1
+          ],
+          "edge_z_m": -14.660468227012617
+        },
+        "positive_normal_side": {
+          "material": "paving-grey",
+          "eager_instance": 105,
+          "mesh_ref": 440,
+          "section_mesh_index": 105,
+          "triangle": 1011,
+          "tile_256m": [
+            0,
+            -1
+          ],
+          "edge_z_m": -14.660589869556489
+        }
+      }
+    ],
+    "field-inlay": []
+  }
+}
