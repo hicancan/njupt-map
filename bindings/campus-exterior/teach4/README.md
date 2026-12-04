@@ -57,3 +57,15 @@ blender -b -t 2 --python-exit-code 1 -P src/twin/blender_preview.py -- \
 ```
 
 `PYTHONPATH=. uv run python bindings/campus-exterior/teach4/hypotheses.py` 只列平面推定的中心坐标。`--case east6`、`east5` 或 `both-east` 仅输出候选语法到标准输出。要复现各自成绩，在**临时工作树**里写入对应候选文件后，重新运行上述真包编译与原位姿检查；勿反过来用 IoU 搜索楼梯间的坐标。
+
+### 运行开销的测量范围
+
+[云端单块实测](software-render.json)：将正式包内全校首屏、共享调色板和教4所在的真实细节块 `-1_-4` 原字节拼成连续测试包，不重编几何。用 twinview `c86ca37`、Chrome 158.0.8127.107、WebGL2 / SwiftShader、960×540 运行；固定北京时间 2026-06-21 10:00。先确认目标块已安装，再转动相机 30 次，每帧等待 WebGL 完成。所得帧间隔均值 1050.23 ms、P95 1608.4 ms，Chrome 进程树 RSS 采样峰值 706,260,992 B（含共享页）；首帧 2221.5 ms、场景传输共 619,698 B（含诊断清单，不含 SDK）。不代表硬件 GPU、整校并发流入或三端性能。完整 417 块清单的另一次软件运行在 160 s 观测窗内未完成同样的 30 帧测量，不以早期帧率代替。真包重编和 1920×1080 同机位对照用的是上面的正式包，不是单块诊断包。
+
+```sh
+python bindings/campus-exterior/teach4/browser_smoke.py \
+  --webgl-fallback --isolated-tile --pack /tmp/teach4-pack \
+  --sdk /path/to/built/twinview --chrome /path/to/chrome-headless-shell --out /tmp/teach4-browser
+```
+
+不传 `--isolated-tile` 即为未经筛选的全校清单；不传 `--webgl-fallback` 走 WebGPU。该可选脚本使用支持 Playwright 与 psutil 的 Python 环境。
