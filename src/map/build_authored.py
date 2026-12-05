@@ -243,6 +243,7 @@ def main():
     network['labels'] = route_labels(network, routing_entities)
     if args.indoor_audit:
         dump(args.indoor_audit,indoor_qa)
+    reachable_rooms=set(network['room_targets'])
     # Derived places/entities: map only.
     places=[]; parents=place_parents
     entity_layers=(('campuses','campus'),('buildings','building'),('floors','floor'),('rooms','room'),('places','place'))
@@ -255,9 +256,9 @@ def main():
                                   'category':category,
                                   'group':group(category) if category else None,'tier':tier(category) if category else None,'aliases':p.get('aliases'),
                                   'geometry':None if kind=='floor' else f.get('geometry')}
-        # Public directions stop at the building. Indoor callers opt in to
-        # the separate room targets using the original place id.
-        target=routing_target_id(feature_id(f),routing_entities)
+        target=feature_id(f)
+        if target not in reachable_rooms:
+            target=routing_target_id(target,routing_entities)
         item['routing']={'type':'target','id':target}
         places.append({k:v for k,v in item.items() if v is not None})
     for f in areas:

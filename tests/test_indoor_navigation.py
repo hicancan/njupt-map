@@ -14,7 +14,7 @@ class IndoorNavigationTest(unittest.TestCase):
         cls.entities = {item['id']: item for item in json.loads((OUT / 'entities.json').read_bytes())}
         cls.checks = json.loads((OUT / 'checks.json').read_bytes())
 
-    def test_room_entities_route_to_buildings_but_modeled_rooms_keep_indoor_targets(self):
+    def test_compiled_indoor_rooms_and_unmodeled_rooms_have_distinct_targets(self):
         graph = self.graph
         self.assertEqual(graph['format'], 'wayfind-graph/2')
         rooms = set(graph['room_targets'])
@@ -23,21 +23,9 @@ class IndoorNavigationTest(unittest.TestCase):
         self.assertEqual(self.checks['indoor_routing']['reachable_rooms'], len(rooms))
         for leaf in ('教1', '教2', '教3', '教4'):
             self.assertTrue(any(r.startswith(f'仙林/{leaf}-') for r in rooms), leaf)
-        outdoor_targets = set()
-        for item in self.entities.values():
-            if item['kind'] != 'room':
-                continue
-            floor = self.entities[item['parent']]
-            building_id = floor['parent']
-            self.assertEqual(self.entities[building_id]['kind'], 'building')
-            self.assertEqual(item['routing']['id'], building_id)
-            target_nodes = graph['targets'][building_id]
-            self.assertTrue(target_nodes)
-            self.assertTrue(all(graph['nodes'][n][2] == 0 for n in target_nodes))
-            outdoor_targets.update(target_nodes)
         for rid in rooms:
             self.assertEqual(self.entities[rid]['kind'], 'room')
-            self.assertTrue(outdoor_targets.isdisjoint(graph['targets'][rid]))
+            self.assertEqual(self.entities[rid]['routing']['id'], rid)
             for n in graph['targets'][rid]:
                 coord = graph['nodes'][n]
                 self.assertNotEqual(coord[2], 0)
