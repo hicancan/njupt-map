@@ -88,11 +88,9 @@ with no verified plate or no modeled
 connection remain routable only to their outdoor access points.
 
 An entity's `id` is the requested place; `routing.id` is its usable network
-default target for campus directions. Rooms, floors, and places inside a
-building keep their identity but default to the building's outdoor access
-points. A modeled room's threshold is an indoor-only target: a client must
-explicitly use the room's canonical ID from `network.json`'s `room_targets`
-rather than the entity's default `routing.id`. The diagram-derived walkable network is schematic,
+target. Rooms with a connected threshold target their own room. Other rooms,
+floors and places inside a building keep their identity but route only to the
+building's outdoor entrance. The diagram-derived walkable network is schematic,
 not surveyed wayfinding, accessibility certification, or evacuation guidance.
 
 Optional `network.json` `labels` map existing target IDs to display text. Common
