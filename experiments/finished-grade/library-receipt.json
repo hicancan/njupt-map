@@ -1,0 +1,33 @@
+{
+  "format": "library-grade-replay/1",
+  "pack_sha256": "c80b30d7093ca8b07334763ca7f3729b83d6f8f1223b6012a7d509c420bd1d12",
+  "pack_bytes": 3226201,
+  "engine_sha256": "1d6267e5a42859da0bd7cf5d351d44fb1625d894acce84fede2be2951103e76f",
+  "browser": "151.0.7922.34",
+  "viewport": [
+    640,
+    360
+  ],
+  "approach_start": {
+    "x": 23,
+    "y": -15.5,
+    "z": -193.97099
+  },
+  "after_w": {
+    "x": 66.2,
+    "y": -10.28,
+    "z": -193.97099
+  },
+  "after_s": {
+    "x": 19.13,
+    "y": -15.5,
+    "z": -193.97099
+  },
+  "before_return_samples": 55,
+  "before_return_jump_inputs": 0,
+  "engine_errors": [],
+  "page_errors": [],
+  "case": "browser input in a fresh software-cloud game; not mobile performance",
+  "stair_recipe": "6572ee1214d4816921d9c131352284a8bb7b4f8c",
+  "source_before_evidence_note": "eab5e61"
+}
