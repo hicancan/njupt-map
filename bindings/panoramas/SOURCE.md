@@ -26,6 +26,18 @@ Git 树条目。内容只写小型 `source-index.json` 派生绑定：
 像素中心/尺寸与边缝，再更新控制面哈希和留出验证。同一原始瓦片在 JPG
 重编码后不会与 PNG 逐字节相同；不可混用旧版渲染签收。
 
+若要重跑已经签了 JPEG 哈希的旧用例而不是建立新的 PNG 基线，先用私库
+的 `tools/faces.py` 生成对应整面，再从本仓库运行：
+
+```sh
+uv run --locked python -m src.acquire.panorama_source --source ../njupt-panorama --check \
+  --legacy-review-out build/world/panorama-qa/pinned-source --scene xl_gro_nm
+```
+
+生成的 JPG 必须与历史审核的 **六面**文件完全同字节，否则拒绝写出。
+将这一路径传给同机位脚本的 `--sources` 即可重跑，无需请求线上瓦片。
+全新的 PNG 用例仍应另建原始面哈希与审核基线。
+
 `north` 是全景 yaw 中朝向地理真北的刻度，不是全景正向的地理方位。
 把地理真北投影到校园 UTM 网格后，减去该数值作为空拍后方交会的初始航向；
 它是人工指南针标定，不是要强制拟合的观测。私库 README 把空拍

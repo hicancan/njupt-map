@@ -4,11 +4,15 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from hashlib import sha256
+from io import BytesIO
 import json
 import math
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
+
+from PIL import Image
 
 from src.map.authored import ROOT
 
@@ -131,10 +135,54 @@ def generate(source, root=ROOT):
     }
 
 
+def legacy_face_bytes(png, width, expected):
+    """Re-encode on the same pixel grid, and require exact archival JPEG equality."""
+    with Image.open(png) as image:
+        if image.format != "PNG" or image.size != (width, width) or image.mode != "RGB":
+            raise ValueError(f"PNG differs from registered cube dimensions: {png.name}")
+        data = BytesIO()
+        image.save(data, format="JPEG", quality=92)
+    body = data.getvalue()
+    if sha256(body).hexdigest() != expected:
+        raise ValueError(f"canonical face cannot reproduce the reviewed JPEG: {png.parent.name}/{png.name}")
+    return body
+
+
+def stage_legacy_review(source, destination, wanted, root=ROOT):
+    """Stage previously reviewed view bytes from the lossless private source."""
+    archive = json.loads((root / ARCHIVE).read_bytes())
+    index = json.loads((root / INDEX).read_bytes())
+    names = index["source_name_case_aliases"]
+    views = json.loads((root / "bindings/panoramas/views.json").read_bytes())["views"]
+    rows = unique(archive["scenes"], "scene")
+    destination = destination.resolve()
+    if destination.exists():
+        raise FileExistsError(f"refusing to replace an existing review directory: {destination.name}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as stage:
+        out = Path(stage) / "review"
+        out.mkdir()
+        for name in sorted(wanted):
+            width = rows[name]["face"]
+            pinned = views[name]["faces_sha256"]
+            if set(pinned) != set("frblud"):
+                raise ValueError(f"incomplete reviewed face set: {name}")
+            original = source / "build" / "faces" / names.get(name, name)
+            target = out / name
+            target.mkdir()
+            for f in sorted(pinned):
+                body = legacy_face_bytes(original / f"{f}.png", width, pinned[f])
+                (target / f"{f}.jpg").write_bytes(body)
+        (out / "scenes.json").write_bytes((root / ARCHIVE).read_bytes())
+        out.rename(destination)
+    return 6 * len(wanted)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True, help="checkout of the pinned external repository")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--legacy-review-out", type=Path, help="stage exact reviewed JPEGs from the source PNG faces")
+    parser.add_argument("--scene", action="append", help="limit staged review views by scene name")
     args = parser.parse_args()
     data = generate(args.source)
     encoded = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
@@ -143,6 +191,12 @@ def main():
             parser.error("derived bindings differ from the pinned source")
     else:
         (ROOT / INDEX).write_text(encoded, encoding="utf-8", newline="\n")
+    if args.scene and not args.legacy_review_out:
+        parser.error("--scene requires --legacy-review-out")
+    if args.legacy_review_out:
+        views = json.loads((ROOT / "bindings/panoramas/views.json").read_bytes())["views"]
+        count = stage_legacy_review(args.source, args.legacy_review_out, set(args.scene or views))
+        data["counts"]["identical_review_face_files"] = count
     print(json.dumps(data["counts"], sort_keys=True))
 
 

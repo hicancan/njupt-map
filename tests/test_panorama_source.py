@@ -43,3 +43,20 @@ def test_authoritative_angle_change_invalidates_previous_bindings():
     changed[0]["hotspots"][0]["atv"] = 90
     with pytest.raises(ValueError, match="navigation angles differ"):
         check_projection(changed, archived, runtime)
+
+
+def test_legacy_review_requires_exact_jpeg_roundtrip(tmp_path):
+    from io import BytesIO
+    from PIL import Image
+    from src.acquire.panorama_source import legacy_face_bytes
+
+    path = tmp_path / "f.png"
+    image = Image.new("RGB", (16, 16), (66, 123, 155))
+    image.save(path)
+    jpeg = BytesIO()
+    image.save(jpeg, format="JPEG", quality=92)
+    expected = sha256(jpeg.getvalue()).hexdigest()
+    assert legacy_face_bytes(path, 16, expected) == jpeg.getvalue()
+    Image.new("RGB", (16, 16), (156, 123, 156)).save(path)
+    with pytest.raises(ValueError, match="cannot reproduce"):
+        legacy_face_bytes(path, 16, expected)
