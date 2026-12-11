@@ -7,7 +7,7 @@ from shapely import constrained_delaunay_triangles
 from shapely.affinity import affine_transform, scale, translate
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.geometry.polygon import orient
-from twinview_compile.mesh import Part, flat, walls
+from twinview_compile.mesh import Part, cylinder, flat, walls
 
 
 @dataclass(frozen=True)
@@ -20,11 +20,11 @@ class BasinWall:
     surfaces: dict
 
 
-def basin_frame(basin):
-    # One existing basin boundary fixes both the bearing and the extent.
+def plan_frame(basin, *, long_axis=False):
+    # One existing boundary fixes both the bearing and the extent.
     a = list(basin.minimum_rotated_rectangle.exterior.coords)[:4]
     edges = [(x1-x0, y1-y0) for (x0,y0),(x1,y1) in zip(a,a[1:]+a[:1])]
-    ux,uy = min(edges,key=lambda t:hypot(*t))
+    ux,uy = (max if long_axis else min)(edges,key=lambda t:hypot(*t))
     if ux < 0:
         ux,uy=-ux,-uy
     length = hypot(ux,uy)
@@ -78,7 +78,7 @@ def basin_walls(root, layers, local):
             if f['properties']['kind']=='datum')
     for spec in json.loads(src.read_bytes()):
         key=spec['basin']; basin=local(shape(places[key]['geometry']))
-        uv,transform=basin_frame(basin)
+        uv,transform=plan_frame(basin)
         lo,v0,hi,v1=uv.bounds
         front=v0+(v1-v0)*spec['front_from_south']; back=front+spec['depth_m']
         limits=[uv.intersection(LineString([(lo-1,v),(hi+1,v)])).bounds
@@ -101,3 +101,40 @@ def basin_walls(root, layers, local):
         glyph_relief(letters,glyph_data['glyphs'],front,left,right,height,sign,transform)
         yield BasinWall(spec['id'],basin,plan,height,levels[key]-datum,
                         {p.material:p.positions for p in (body,crest,letters)})
+
+
+def portal_specs(root):
+    src=root/'twin/landscape/portals.json'
+    records=json.loads(src.read_bytes()) if src.is_file() else []
+    out={(s['owner'],s['part']):s for s in records}
+    if len(out)!=len(records):
+        raise ValueError('duplicate portal appearance')
+    return out
+
+
+def portal_mesh(out, owner, spec, forms):
+    """Draw circular cladding on mapped centres; report existing shaft volumes."""
+    spans=forms[spec['shafts']]
+    (canopy,soffit,_),=forms[spec['canopy']]
+    if not spans or not all(low == 0 and low < high < soffit for _,low,high in spans):
+        raise ValueError(f'{owner}: portal shafts must support the mapped roof')
+    faces=spec['shaft_faces']
+    if not 12 <= faces <= 32:
+        raise ValueError('shaft mesh exceeds local detail budget')
+    metal=out.part(spec['shaft_material'])
+    for shaft,low,high in spans:
+        points=list(shaft.minimum_rotated_rectangle.exterior.coords)[:4]
+        radius=min(hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(points,points[1:]+points[:1]))/2
+        e,n=shaft.centroid.coords[0]
+        cylinder(metal,e,n,radius,low,high,faces,True)
+    strip_material=out.part(spec['reveal_material'])
+    uv,transform=plan_frame(canopy,long_axis=True)
+    lo,v0,hi,v1=uv.bounds
+    d=spec['reveal_projection_m']
+    # Narrow shadow reveal beneath the south fascia; roof/threshold authored
+    # geometry and the retained headroom are not rescaled for the picture.
+    strip=affine_transform(box(lo+.1,v0-d,hi-.1,v0+d/4),transform)
+    base=soffit-spec['reveal_height_m']
+    walls(strip_material,strip,base,soffit,occlude_foot=False)
+    flat(strip_material,strip,base,up=False)
+    return spans
