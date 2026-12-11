@@ -14,6 +14,7 @@ import zstandard
 
 from src.map.authored import ROOT
 from .columns import compile_columns
+from .interiors import build_interiors
 
 GAME = "luanti/games/njupt"
 WORLD = "luanti/worlds/njupt"
@@ -71,6 +72,7 @@ def build(root: Path, output: Path, mtg: Path | None):
         mod = stage / "campus"
         shutil.copytree(source / "mods/campus", mod)
         meta = compile_columns(root, mod)
+        build_interiors(root, mod)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
             files[f"{GAME}/minetest-game.rev"] = (revision + "\n").encode("ascii")

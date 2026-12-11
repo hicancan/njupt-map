@@ -20,7 +20,7 @@ luanti/
   games/njupt/game.conf
   games/njupt/minetest-game.rev
   games/njupt/mods/{default,...}/
-  games/njupt/mods/campus/{init.lua,materials.lua,mod.conf,campus.json,campus.bin,materials.json,textures/...}
+  games/njupt/mods/campus/{init.lua,materials.lua,interiors.lua,mod.conf,campus.json,campus.bin,materials.json,interiors.json,interiors.bin,textures/...}
   worlds/njupt/{world.mt,map_meta.txt}
 ```
 
@@ -66,3 +66,19 @@ MINETEST_GAME_PATH="$PWD/work/games" luantiserver --world "$PWD/work/worlds/njup
 ```
 
 探针等候地图实际生成，核对每种在用地表类、墙面及屋面的节点名和引擎登记纹理；全部通过时打印 `MATERIALS_VERIFIED <数量>` 并退出。
+
+
+## 室内数据 v1
+
+楼内只在有作者楼板的地上楼层生成，不自动补全缺失楼层、地库或电梯交通。读取同一套 buildings、building_forms、floor_plates、rooms、cores、room_doors；按建筑 storey_heights_m 折算整米层高，楼板残余公共空间作走廊，房间内侧边界作隔墙。房门的左右取向、位置、房间及来源保存在清单中。作者给出可通行门点时只在其 1.5 米容差内定位；声明关闭、只有导航标签或两侧没有落脚点，不硬打洞。没有作者门点时，按“同一房间内部、隔墙、公共空间”连续三格推断游戏通行门，优选相邻最大公共连通区，再以房间中心与整格坐标打破并列。这不是对现实房门位置或开放权限的声明。跳过的房间和原因见 skipped。
+
+interiors.bin 是独立的 Zstandard 帧，解压后是连续的单字节楼层切片。interiors.json 的 levels 给出坐标原点 x,z、尺寸 w,h、楼面 y、层高 height、按字节 offset；索引 offset+(z-z0)*w+(x-x0)，同列数组朝向。低七位依次为：0 不覆盖、1 公共空间、2 房内、3 隔墙、4/5 沿 x/z 通行的门、6 楼梯核心、7 卫生间、8 电梯核心；高位保护碰到楼顶的最后一格。不同楼层的楼梯只在两层楼梯核心重叠且两端有完整落脚与净空时生成，坡度为每水平一格两级半米踏步。卫生间、电梯核心有地面标记但不产生垂直通道。同楼体块的屋面帽若与下方实体连续接触，bases 记录闭区间 [z,x起,x止,base]，不跨越架空断层，不改列数据。此版本不证明从校门至每一间房都有无障碍路线。
+
+核验真实引擎节点：先解包至临时目录（下例 work 为 luanti/），不可在玩家存档运行。校验全部输出门和梯段的双侧落脚/两格净空，并采样指定楼层的北向俯视剖面，不是第一人称 GPU 截图：
+
+```sh
+uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt
+printf 'interior_slice_floor = 仙林/教2/1\n' > work/probe.conf
+MINETEST_GAME_PATH="$PWD/work/games" luantiserver --world "$PWD/work/worlds/njupt" --gameid njupt --config "$PWD/work/probe.conf"
+uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --render build/world/qa/teach2-floor1.png
+```
