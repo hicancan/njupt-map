@@ -59,6 +59,12 @@ local function consume(a, b)
             assert(y >= a.y and y < b.y and id ~= ignore, "unloaded/empty/truncated column at " .. xx .. "," .. zz)
             -- For a lake, test the actual water surface, not just the submerged dirt bed.
             local surface_y = math.max(ground, i16("water",i))
+            if campus_world.finished_top then
+                -- A supported fractional cap can be in the node above the
+                -- old seating datum. Read the physical top, not its backing
+                -- dirt. Subtracting .5 and then ceiling recovers its y.
+                surface_y = math.ceil(campus_world.finished_top(xx,zz)-.5)
+            end
             local soil = data[area:index(xx,surface_y,zz)]
             local lid = roof >= a.y and data[area:index(xx,roof,zz)] or air
             assert(soil ~= ignore and lid ~= ignore, "unloaded ground or roof")

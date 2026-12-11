@@ -98,8 +98,17 @@ def solve(pack, out, server, *, root=ROOT, window=None, timeout=900):
         expected_surface, expected_building = source_s[cut], source_b[cut]
         surfaces = {"grass":"default:dirt_with_grass", "water":"default:water_source",
                     **{k:"campus:"+k for k in SURF if k not in {"grass","water"}}}
-        surface_nodes = np.asarray([identity_to_name.get(surfaces[k],-1) for k in SURF])
-        wrong_ground = cube[...,2] != surface_nodes[expected_surface]
+        surface_classes = np.full(65536, -1, dtype=np.int16)
+        for i,k in enumerate(SURF):
+            if surfaces[k] in identity_to_name:
+                surface_classes[identity_to_name[surfaces[k]]] = i
+        for ident, node in names.items():
+            m = re.fullmatch(r"campus:fgr_([0-7])_[1-8]_[0-9a-f]{4}", node["node"])
+            if m:
+                # The fractional top must carry its exact original semantic
+                # material, not a generic "accepted finish" exception.
+                surface_classes[ident] = int(m[1])
+        wrong_ground = surface_classes[cube[...,2]] != expected_surface
         wrong_identity = cube[...,4] != expected_building
         # Verify the actual roof material at each authored building cell, without
         # inferring IDs from it (several buildings intentionally share a finish).
