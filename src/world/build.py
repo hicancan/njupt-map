@@ -15,6 +15,7 @@ import zstandard
 from src.map.authored import ROOT
 from .audit import require_massing
 from .columns import compile_columns
+from .facades import compile_plan
 from .interiors import build_interiors
 from .landmarks import build_landmarks
 
@@ -75,6 +76,7 @@ def build(root: Path, output: Path, mtg: Path | None):
         shutil.copytree(source / "mods/campus", mod)
         meta = compile_columns(root, mod)
         require_massing(root, mod)
+        compile_plan(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
         from .passage_grade import write_passages

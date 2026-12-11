@@ -100,3 +100,12 @@ uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --ren
 锚点在室内生成后选择：不占室内楼板、隔墙、门、楼梯或楼梯净空，也不占连到屋面的原体块。更换锚点只改变 OBJ 相对原点，不移动已放样的几何。Luanti 仍会拒绝用网格节点覆盖非空气。
 
 植栽的数据来源、树位区分和原生 Luanti 读回流程见 [植被契约](vegetation.md)。
+
+### 可选外立面饰面
+
+楼语法中的 `world_facade` 按顺序在现有外壳节点上选择饰面。可用既有体量 ID
+限定平面范围，`range_m: [low,high]` 按相对首层地坪标高限定垂直范围。用
+`bay_m`/ `pier_m` 控制整米的开间和竖墩，`glass`、`pier`、`band`、
+`rim` 只引用已有材质；也可用一个 `solid` 饰面代替开间。优先保留屋顶和
+地图门。未匹配处仍用旧版外墙规则。饰面不会新建墙或路线；`facades.json`
+只记录已经占有的列段，包的格网几何仍源自 map 的建筑体量。
