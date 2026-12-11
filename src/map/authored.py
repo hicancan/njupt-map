@@ -15,14 +15,18 @@ def source_digest(path:Path=SOURCE):
     path=Path(path); files=sorted(path.rglob('*.geojson')) if path.is_dir() else [path]; h=hashlib.sha256()
     for f in files: h.update((f.relative_to(path) if path.is_dir() else f.name).as_posix().encode()); h.update(f.read_bytes())
     return h.hexdigest()
-def load_layers(root=ROOT):
+def load_layers(root=ROOT, names=LAYER_NAMES):
     base=Path(root)/'map'/'layers'; out={}
-    for name in LAYER_NAMES:
+    for name in names:
         d=json.loads((base/f'{name}.geojson').read_text(encoding='utf-8'))
         if d.get('type')!='FeatureCollection': raise ValueError(f'{name} is not FeatureCollection')
         out[name]=sorted(d['features'],key=lambda f:f['properties']['id'])
     return out
-def _local(geom,origin): return transform(lambda x,y,z=None:(WGS_TO_M(x,y)[0]-origin[0],WGS_TO_M(x,y)[1]-origin[1]),geom)
+def project_local(geom,origin):
+    """Project authored lon/lat into local metres east and north of the UTM origin."""
+    return transform(lambda x,y,z=None:(WGS_TO_M(x,y)[0]-origin[0],WGS_TO_M(x,y)[1]-origin[1]),geom)
+_local = project_local
+
 def origin_of(layers):
     c = _local(shape(layers['campuses'][0]['geometry']), [0, 0]).centroid.coords[0]
     return [round(c[0], 3), round(c[1], 3)]

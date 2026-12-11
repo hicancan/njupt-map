@@ -1,0 +1,51 @@
+# 仙林方块世界
+
+`src/world/` 把同一份地图和 twin 创作数据编成 Luanti 可直接加载的游戏包。游戏使用 Minetest Game 基础节点与 campus 模组；校园贴图在构建时生成，不从第三方游戏或照片取材。上游 Minetest Game 的许可证随包保留。
+
+## 构建与启动
+
+```sh
+git clone https://github.com/luanti-org/minetest_game.git ../minetest_game
+git -C ../minetest_game checkout --detach "$(cat world/minetest-game.rev)"
+uv sync --locked
+uv run --locked python -m src.world --mtg ../minetest_game
+```
+
+也可以设置 `MTG` 为包含固定提交的本地 Git 克隆；生成器不联网，用 `git archive` 从固定提交读文件，不读工作区改动。只看生成数据时运行 `uv run --locked python -m src.world --columns-only`，无需 Minetest Game。
+
+默认输出 `build/world/`（不进 Git）。`world.pack` 是规范化的 tar.zst；目录顺序、权限、属主、时间戳固定。包只有一个顶层目录：
+
+```text
+luanti/
+  games/njupt/game.conf
+  games/njupt/minetest-game.rev
+  games/njupt/mods/{default,...}/
+  games/njupt/mods/campus/{init.lua,mod.conf,campus.json,campus.bin,textures/...}
+  worlds/njupt/{world.mt,map_meta.txt}
+```
+
+游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生于南门最近的干燥、无建筑节点。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
+
+## 列数据契约 v1
+
+`campus.json` 的 `format="njupt-campus-columns", version=1` 对应同目录的 `campus.bin`。后者是**单个 Zstandard 帧**，解压得连续的七个平面；不是每格交错的结构体。未知版本或布局须拒绝读取。兼容的可选元数据可增补；任何改变现有平面或枚举含义的变更必须升版，并同时更新 Lua 与检查器。
+
+- 坐标：复用 `src.map.authored.load_layers/origin_of/project_local`。GeoJSON 经 WGS84 → UTM 50N（EPSG:32650），再减 `origin_easting_northing`。Luanti 的 +x 朝东、+z 朝北、+y 向上。一节点等于一米。`x0,z0` 为西南角整米坐标，`w,h` 是东西、南北格数；栅格是校界包围盒外扩 40 米。
+- 数据按南至北、每行从西至东。整数节点 `(x,z)` 对应 `i=(z-z0)*w+(x-x0)`，源几何用中心 `(x+0.5,z+0.5)` 采样，**不**做四角相交扩张。北朝上的图像需颠倒行。竖向高度是相对 `datum_height_m` 的整米；地形在控制点凸包内线性插值，外侧用最近点。游戏超出栅格后延续最近边缘高度，仅绘普通草地。
+- 设 `N=w*h`。所有多字节值为**小端**；解压长度必须恰好 `12*N` 字节。
+
+| 顺序／数组 | 类型 | 字节偏移 | 含义 |
+|---|---|---:|---|
+| ground | i16 | 0 | 包含地表的 y，楼体所属范围整平，水域为底面 |
+| water | i16 | 2N | 包含水面的 y；−32768 表示无水 |
+| surf | u8 | 4N | 对应 surfaces 中的零基索引 |
+| building | u16 | 5N | 对应 building_ids、names 的零基索引；0 表示无楼 |
+| base | i16 | 7N | 获胜体块的起始 y，包含；无楼时忽略 |
+| top | i16 | 9N | 获胜体块的终止 y，不含；无楼为 −32768 |
+| colour | u8 | 11N | 外墙色，对应 palette 中的零基索引；无楼时忽略 |
+
+- `surfaces` 固定顺序：grass, green, paving, concrete, asphalt, path, steps, water。覆盖顺序从低至高为背景草地、绿地、铺装、场地、按道路类排序的道路、水域。河湖以 water 平面判定水位，不以水底材质猜测；绿地与背景草地即使同色，在游戏中的节点 ID 也不同。
+- `building_ids[0] = names[0] = ""`（此处为零基数组记法）；稳定身份取来自原图层的 building ID，不取可重复的显示名。编号是本包局部的，不跨版本缓存。多个体块在一列重叠时保留绝对顶面最高者，其 base/top/colour 一起生效；同高不覆盖先读记录。参见 `campus.json.arrays`、`building_ids`、`palette`。多个建筑使用同一屋顶节点，因此单凭屋顶颜色不能还原楼号。
+- `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
+
+`build/world/mods/campus/` 保留与包内一致的生成模组供逐格检查。俯视数据比对衡量列的地表类和建筑编号；它不能替代在 Luanti 中实际生成节点和进入游戏的验证。
