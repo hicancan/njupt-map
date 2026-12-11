@@ -15,6 +15,7 @@ from src.map.authored import load_layers, origin_of, project_local
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
 from .materials import way_surface, write_materials
+from .spawn import west_approach_indices
 from .vegetation import write_vegetation
 
 LAYERS = ("campuses", "terrain", "greens", "surfaces", "sports", "ways", "waters",
@@ -156,14 +157,9 @@ def compile_columns(root: Path, mod: Path):
                     out.append([round(pt.x, 1), round(pt.y, 1), f["properties"].get("name", "")])
                 else:
                     out.append([int(np.floor(pt.x)), int(np.floor(pt.y))])
-    gate = next(([x, z] for x, z, name in places if name == "南门"), None)
-    if gate is None:
+    if not any(name == "南门" for _, _, name in places):
         raise ValueError("the authored south gate is missing")
-    dry = (surf != SURFACES.index("water")) & (bld == 0)
-    if not dry.any():
-        raise ValueError("the south gate has no dry spawn column")
-    d2 = (grid.xs[None, :] - gate[0]) ** 2 + (grid.zs[:, None] - gate[1]) ** 2
-    j, i = np.unravel_index(np.argmin(np.where(dry, d2, np.inf)), grid.shape)
+    j, i = west_approach_indices(grid, surf, water, bld)
     planes = (np.rint(ground), water, surf, bld, base, top, colour)
     raw = b"".join(plane.astype(dtype, copy=False).tobytes(order="C")
                    for plane, (_, _, dtype) in zip(planes, ARRAYS, strict=True))

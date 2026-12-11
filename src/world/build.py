@@ -18,6 +18,7 @@ from .columns import compile_columns
 from .facades import compile_plan
 from .interiors import build_interiors
 from .landmarks import build_landmarks
+from .spawn import require_open_spawn
 
 GAME = "luanti/games/njupt"
 WORLD = "luanti/worlds/njupt"
@@ -81,6 +82,7 @@ def build(root: Path, output: Path, mtg: Path | None):
         build_landmarks(root, mod, meta, interiors)
         from .passage_grade import write_passages
         write_passages(root, mod, meta)
+        require_open_spawn(mod, meta)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
             files[f"{GAME}/minetest.conf"] = (source / "minetest.conf").read_bytes()

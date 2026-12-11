@@ -1,12 +1,12 @@
 {
   "fingerprint": {
-    "campus.json": "08649a0cc428b5a5fac6a6e12ef0e0aafb353e2b",
+    "campus.json": "f2cc75e9311843fbb1d795062e6052a5bcf4b5cd",
     "campus.bin": "7c14f469b40b7a45ca5c79290fce58842f9753d7",
     "finished.json": "b70f7174ca2b345a1ed71271a75d1e6a6cc826b6"
   },
   "spawn": [
-    49,
-    -811
+    48,
+    -829
   ],
   "target": [
     -66.852,
