@@ -1,0 +1,277 @@
+{
+  "scene": "xl_gro_nan2crossroad_day",
+  "status": "provisional_diagnostic",
+  "source_input_sha256": "e2c847d644d099fbf15ac74bc80ffd95d6968eec523f5a91a006ab5bf457c6c6",
+  "fit_objects": [
+    "north_arm_hump",
+    "south_arm_hump"
+  ],
+  "level_from": [
+    "library_stone_pier",
+    "LAN12_wing_end"
+  ],
+  "xy_m": [
+    170.57498,
+    -261.33366
+  ],
+  "z_m": -12.90923,
+  "grid_yaw_pitch_roll_deg": [
+    77.66677,
+    -0.04083,
+    1.21591
+  ],
+  "cube_rdf_to_enu": [
+    [
+      0.21355,
+      -0.00523,
+      0.97692
+    ],
+    [
+      -0.9767,
+      0.02058,
+      0.21361
+    ],
+    [
+      -0.02122,
+      -0.99977,
+      -0.00071
+    ]
+  ],
+  "local_terrain_m": -14.19495,
+  "eye_height_m": 1.28572,
+  "ramp_measurements": [
+    {
+      "id": "west_edge_of_north_hump",
+      "group": "north_arm",
+      "role": "fit",
+      "bearing_error_deg": 0.12223,
+      "inferred_eye_m": -12.7653,
+      "height_delta_m": 0.14393
+    },
+    {
+      "id": "northern_hump_at_centre_stripe",
+      "group": "north_arm",
+      "role": "fit",
+      "bearing_error_deg": 0.11852,
+      "inferred_eye_m": -12.81935,
+      "height_delta_m": 0.08988
+    },
+    {
+      "id": "west_edge_of_south_hump",
+      "group": "south_arm",
+      "role": "fit",
+      "bearing_error_deg": 0.10053,
+      "inferred_eye_m": -12.99772,
+      "height_delta_m": -0.0885
+    },
+    {
+      "id": "southern_hump_at_centre_stripe",
+      "group": "south_arm",
+      "role": "fit",
+      "bearing_error_deg": 0.09684,
+      "inferred_eye_m": -13.05455,
+      "height_delta_m": -0.14532
+    },
+    {
+      "id": "western_hump_at_centre_stripe",
+      "group": "west_arm",
+      "role": "holdout",
+      "bearing_error_deg": 0.27093,
+      "inferred_eye_m": -13.06039,
+      "height_delta_m": -0.15116
+    }
+  ],
+  "plumb_checks": [
+    {
+      "id": "library_dark_pier_3",
+      "plane_error_deg": 0.03917
+    },
+    {
+      "id": "library_vertical_panel_pier_4",
+      "plane_error_deg": 0.08513
+    },
+    {
+      "id": "library_wing_corner_above_trees",
+      "plane_error_deg": 0.55246
+    },
+    {
+      "id": "south_avenue_lamp",
+      "plane_error_deg": 0.89657
+    },
+    {
+      "id": "north_avenue_lamp",
+      "plane_error_deg": 1.54113
+    },
+    {
+      "id": "cctv_pole",
+      "plane_error_deg": 0.60118
+    }
+  ],
+  "independent_bearing_checks": [
+    {
+      "id": "NW_fixed_dark_LED_sign_SE_plinth_corner",
+      "deg": 0.45058,
+      "meaning": "stone plinth edge projected in orthophoto; not top of red sign"
+    },
+    {
+      "id": "NW_paired_litter_bins",
+      "deg": 1.22425,
+      "meaning": "supplementary only; bins may move and overhead top has height parallax"
+    },
+    {
+      "id": "SE_library_upper_corner_vs_authored_ground_footprint",
+      "deg": 4.78831,
+      "meaning": "non-equivalent-control warning: upper-storey corner is visibly set back under overhang; gives a baseline test of using an authored ground-ring corner. It may not be silently substituted for a measured top corner."
+    }
+  ],
+  "nw_curb_height_check": {
+    "samples": [
+      {
+        "face": "l",
+        "pixel": [
+          10,
+          468.5
+        ],
+        "eye_estimate_m": -12.71174,
+        "delta_to_frozen_eye_m": 0.19749
+      },
+      {
+        "face": "l",
+        "pixel": [
+          50,
+          467.5
+        ],
+        "eye_estimate_m": -12.69423,
+        "delta_to_frozen_eye_m": 0.215
+      },
+      {
+        "face": "l",
+        "pixel": [
+          100,
+          465.2
+        ],
+        "eye_estimate_m": -12.68494,
+        "delta_to_frozen_eye_m": 0.22429
+      },
+      {
+        "face": "l",
+        "pixel": [
+          150,
+          463.0
+        ],
+        "eye_estimate_m": -12.65192,
+        "delta_to_frozen_eye_m": 0.2573
+      },
+      {
+        "face": "l",
+        "pixel": [
+          200,
+          458.9
+        ],
+        "eye_estimate_m": -12.64775,
+        "delta_to_frozen_eye_m": 0.26147
+      },
+      {
+        "face": "b",
+        "pixel": [
+          610,
+          433.3
+        ],
+        "status": "outside finite aerial trace"
+      },
+      {
+        "face": "b",
+        "pixel": [
+          640,
+          438.6
+        ],
+        "eye_estimate_m": -12.88136,
+        "delta_to_frozen_eye_m": 0.02787
+      },
+      {
+        "face": "b",
+        "pixel": [
+          670,
+          443.6
+        ],
+        "eye_estimate_m": -12.90166,
+        "delta_to_frozen_eye_m": 0.00757
+      },
+      {
+        "face": "b",
+        "pixel": [
+          700,
+          449.0
+        ],
+        "eye_estimate_m": -12.87842,
+        "delta_to_frozen_eye_m": 0.03081
+      },
+      {
+        "face": "b",
+        "pixel": [
+          740,
+          455.0
+        ],
+        "eye_estimate_m": -12.86961,
+        "delta_to_frozen_eye_m": 0.03961
+      },
+      {
+        "face": "b",
+        "pixel": [
+          780,
+          462.0
+        ],
+        "eye_estimate_m": -12.82084,
+        "delta_to_frozen_eye_m": 0.08838
+      }
+    ],
+    "whole_object_median_abs_m": 0.14294,
+    "whole_object_max_abs_m": 0.26147
+  },
+  "leave_whole_ramp_out": {
+    "north_arm": {
+      "fit_xyz_m": [
+        171.25985,
+        -261.95894,
+        -13.03934
+      ],
+      "held_bearing_deg": [
+        2.55495,
+        3.04448
+      ],
+      "held_eye_differences_m": [
+        0.30946,
+        0.24952
+      ]
+    },
+    "south_arm": {
+      "fit_xyz_m": [
+        171.17767,
+        -260.47313,
+        -12.92936
+      ],
+      "held_bearing_deg": [
+        2.28969,
+        2.86598
+      ],
+      "held_eye_differences_m": [
+        -0.02324,
+        -0.08674
+      ]
+    },
+    "west_arm": {
+      "fit_xyz_m": [
+        170.57498,
+        -261.33366,
+        -12.90923
+      ],
+      "held_bearing_deg": [
+        0.27093
+      ],
+      "held_eye_differences_m": [
+        -0.15116
+      ]
+    }
+  },
+  "decision": "Physically identified south-east library junction. Road-only 6-DOF candidate can be replayed, but keep it out of supported_pose: an unfitted banner mast misses the 1-degree limit, and upper library corner vs 2D author footprint is a non-homologous height/setback check. Do not erase the failed mast by pruning it after the fit. Raw photograph vs game render and walking have not been reviewed here."
+}

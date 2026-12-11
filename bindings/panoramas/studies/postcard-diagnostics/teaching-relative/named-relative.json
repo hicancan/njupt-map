@@ -1,0 +1,535 @@
+{
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "scope": "Relative camera cross-check only; independently hand identified fixed Teaching 1 window, two blue lamps of distinct locations, blue event sign, and distant tower. Entire Teaching 2 withheld/excluded. Window and lamp endpoints not counted as independent objects; fit weight normalized per object. No car/tree as match. Fit no map anchors or lengths. Previous pose ONLY used to orient browse windows; picked pixels inverted to native raw cube before fit. Absolute yaw only re-expresses translation direction. Relative yaw/positive-depth signed spherical epipolar residuals do not certify absolute position/scale. Two photographed poses use independent gravity estimates from plumb lines.",
+  "convention": "x first camera gravity-aligned frame; each match satisfies (a cross b) dot t=0. Residual=asin(((a cross b) dot t)/(.5*(|a cross t|+|b cross t|))). Relative yaw B minus A (clockwise from north).",
+  "landmarks": [
+    {
+      "object": "board",
+      "mark": "visible blue freestanding sign at the little paved Y junction, top center",
+      "role": "check",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "f",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            4262.292,
+            2314.456
+          ],
+          "private_stitched_face_SHA256": "17e7cc7f88ee2ce10a790c1f9e08219637974fb59fb24fb99d7117665f4b622c"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "f",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2556.149,
+            2411.888
+          ],
+          "private_stitched_face_SHA256": "575ad0de5c5f71da21696ef941bf4e126aa7a0fa40a13fd17ddb5cce44b8a2aa"
+        }
+      ]
+    },
+    {
+      "object": "west_tower",
+      "mark": "far flared cornice, leftmost edge on its lower lip; white shaft and roof",
+      "role": "check",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "r",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2776.618,
+            1859.955
+          ],
+          "private_stitched_face_SHA256": "52cdc1cc5aacacee5954212b18fcf56dfafcbbc68e6ea065e56c7a4723644615"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "r",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            1023.288,
+            1880.209
+          ],
+          "private_stitched_face_SHA256": "de8ef09f7db3e34f3cefce6edfd4f8766a18e3ee91ec156b4f56460e070e54b0"
+        }
+      ]
+    },
+    {
+      "object": "teach1_window",
+      "mark": "last window adjoining signed blank tiled wall, upper right jamb",
+      "role": "fit",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "l",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2267.457,
+            2120.056
+          ],
+          "private_stitched_face_SHA256": "9675a861848263ac0ef82906e9c34900907b1b0379229e77a4323fd7f434407e"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "l",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            3498.557,
+            1973.189
+          ],
+          "private_stitched_face_SHA256": "6f3d55ceb85b548a0c633417b8e3edcb968e6fe7ecf5a49bed14b00c603407d0"
+        }
+      ]
+    },
+    {
+      "object": "teach1_window",
+      "mark": "same window lower right jamb",
+      "role": "fit",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "l",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2266.69,
+            2398.016
+          ],
+          "private_stitched_face_SHA256": "9675a861848263ac0ef82906e9c34900907b1b0379229e77a4323fd7f434407e"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "l",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            3489.951,
+            2479.534
+          ],
+          "private_stitched_face_SHA256": "6f3d55ceb85b548a0c633417b8e3edcb968e6fe7ecf5a49bed14b00c603407d0"
+        }
+      ]
+    },
+    {
+      "object": "near_lamp",
+      "mark": "blue lamp road-side of parked gray sedan, base on grass",
+      "role": "fit",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "r",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            600.495,
+            2795.907
+          ],
+          "private_stitched_face_SHA256": "52cdc1cc5aacacee5954212b18fcf56dfafcbbc68e6ea065e56c7a4723644615"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "f",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2978.99,
+            2567.533
+          ],
+          "private_stitched_face_SHA256": "575ad0de5c5f71da21696ef941bf4e126aa7a0fa40a13fd17ddb5cce44b8a2aa"
+        }
+      ]
+    },
+    {
+      "object": "far_lamp",
+      "mark": "across road on opposite grass, blue single-flare lamp foot",
+      "role": "fit",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "r",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2224.822,
+            2546.905
+          ],
+          "private_stitched_face_SHA256": "52cdc1cc5aacacee5954212b18fcf56dfafcbbc68e6ea065e56c7a4723644615"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "f",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            3789.238,
+            2550.54
+          ],
+          "private_stitched_face_SHA256": "575ad0de5c5f71da21696ef941bf4e126aa7a0fa40a13fd17ddb5cce44b8a2aa"
+        }
+      ]
+    },
+    {
+      "object": "far_lamp",
+      "mark": "same lamp outer top center, lower view partly branch-obscured",
+      "role": "fit",
+      "original_measurements": [
+        {
+          "scene": "xl_gro_jiao1",
+          "native_cube_face": "r",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            2223.042,
+            1960.041
+          ],
+          "private_stitched_face_SHA256": "52cdc1cc5aacacee5954212b18fcf56dfafcbbc68e6ea065e56c7a4723644615"
+        },
+        {
+          "scene": "xl_gro_jiao1a",
+          "native_cube_face": "f",
+          "dimensions": [
+            4736,
+            4736
+          ],
+          "native_xy_top_left_pixel_center": [
+            3785.066,
+            2201.04
+          ],
+          "private_stitched_face_SHA256": "575ad0de5c5f71da21696ef941bf4e126aa7a0fa40a13fd17ddb5cce44b8a2aa"
+        }
+      ]
+    }
+  ],
+  "results": {
+    "primary_free_yaw": {
+      "yaw_difference_deg": 36.71252,
+      "baseline_direction_global_display_only": [
+        0.383975,
+        0.923133,
+        0.019721
+      ],
+      "epipolar_signed_deg": [
+        0.265,
+        0.00617,
+        0.17965,
+        0.36819,
+        0.0441,
+        0.3824,
+        0.45596
+      ],
+      "positive_depth": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "fit_positive": 5,
+      "check_median_deg": 0.13559,
+      "check_max_deg": 0.265,
+      "fit_median_angular_deg": 0.36819,
+      "fit_max_deg": 0.45596,
+      "fit_object_ids": [
+        "teach1_window",
+        "near_lamp",
+        "far_lamp"
+      ]
+    },
+    "mortar_relative_yaw_locked": {
+      "yaw_difference_deg": 36.461,
+      "baseline_direction_global_display_only": [
+        0.377826,
+        0.925673,
+        0.019396
+      ],
+      "epipolar_signed_deg": [
+        0.29497,
+        0.04751,
+        0.13933,
+        0.40368,
+        0.04085,
+        0.366,
+        0.45713
+      ],
+      "positive_depth": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "fit_positive": 5,
+      "check_median_deg": 0.17124,
+      "check_max_deg": 0.29497,
+      "fit_median_angular_deg": 0.366,
+      "fit_max_deg": 0.45713,
+      "fit_object_ids": [
+        "teach1_window",
+        "near_lamp",
+        "far_lamp"
+      ]
+    },
+    "prior_separate_screenshot_yaw_locked": {
+      "yaw_difference_deg": 31.05316,
+      "baseline_direction_global_display_only": [
+        0.239605,
+        0.97077,
+        0.013963
+      ],
+      "epipolar_signed_deg": [
+        1.31083,
+        0.7422,
+        -0.74056,
+        1.00296,
+        -0.07105,
+        0.11317,
+        0.40561
+      ],
+      "positive_depth": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "fit_positive": 5,
+      "check_median_deg": 1.02652,
+      "check_max_deg": 1.31083,
+      "fit_median_angular_deg": 0.40561,
+      "fit_max_deg": 1.00296,
+      "fit_object_ids": [
+        "teach1_window",
+        "near_lamp",
+        "far_lamp"
+      ]
+    },
+    "leave_whole_object_out": {
+      "board": {
+        "yaw_difference_deg": 36.73315,
+        "baseline_direction_global_display_only": [
+          0.384477,
+          0.922924,
+          0.019747
+        ],
+        "epipolar_signed_deg": [
+          0.26258,
+          0.00273,
+          0.18304,
+          0.36536,
+          0.04441,
+          0.38371,
+          0.45575
+        ],
+        "positive_depth": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fit_positive": 6,
+        "check_median_deg": 0.26258,
+        "check_max_deg": 0.26258,
+        "fit_median_angular_deg": 0.2742,
+        "fit_max_deg": 0.45575,
+        "fit_object_ids": [
+          "west_tower",
+          "teach1_window",
+          "near_lamp",
+          "far_lamp"
+        ]
+      },
+      "far_lamp": {
+        "yaw_difference_deg": 37.29022,
+        "baseline_direction_global_display_only": [
+          0.399926,
+          0.916195,
+          0.0254
+        ],
+        "epipolar_signed_deg": [
+          0.12013,
+          -0.07856,
+          -0.02139,
+          -0.04425,
+          0.00311,
+          0.61179,
+          0.66729
+        ],
+        "positive_depth": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fit_positive": 5,
+        "check_median_deg": 0.63954,
+        "check_max_deg": 0.66729,
+        "fit_median_angular_deg": 0.04425,
+        "fit_max_deg": 0.12013,
+        "fit_object_ids": [
+          "board",
+          "west_tower",
+          "teach1_window",
+          "near_lamp"
+        ]
+      },
+      "near_lamp": {
+        "yaw_difference_deg": 37.359,
+        "baseline_direction_global_display_only": [
+          0.378362,
+          0.925428,
+          0.020629
+        ],
+        "epipolar_signed_deg": [
+          0.12994,
+          -0.11912,
+          0.02909,
+          0.3128,
+          1.2196,
+          0.53722,
+          0.19067
+        ],
+        "positive_depth": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fit_positive": 6,
+        "check_median_deg": 1.2196,
+        "check_max_deg": 1.2196,
+        "fit_median_angular_deg": 0.1603,
+        "fit_max_deg": 0.53722,
+        "fit_object_ids": [
+          "board",
+          "west_tower",
+          "teach1_window",
+          "far_lamp"
+        ]
+      },
+      "teach1_window": {
+        "yaw_difference_deg": 37.39618,
+        "baseline_direction_global_display_only": [
+          0.399365,
+          0.916697,
+          0.013209
+        ],
+        "epipolar_signed_deg": [
+          0.31286,
+          -0.1291,
+          0.75372,
+          0.76159,
+          0.01703,
+          0.13504,
+          0.14684
+        ],
+        "positive_depth": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fit_positive": 5,
+        "check_median_deg": 0.75765,
+        "check_max_deg": 0.76159,
+        "fit_median_angular_deg": 0.13504,
+        "fit_max_deg": 0.31286,
+        "fit_object_ids": [
+          "board",
+          "west_tower",
+          "near_lamp",
+          "far_lamp"
+        ]
+      },
+      "west_tower": {
+        "yaw_difference_deg": 37.53618,
+        "baseline_direction_global_display_only": [
+          0.403836,
+          0.914583,
+          0.021307
+        ],
+        "epipolar_signed_deg": [
+          0.16081,
+          -0.13457,
+          0.27928,
+          0.21536,
+          0.05938,
+          0.45863,
+          0.46617
+        ],
+        "positive_depth": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "fit_positive": 6,
+        "check_median_deg": 0.13457,
+        "check_max_deg": 0.13457,
+        "fit_median_angular_deg": 0.24732,
+        "fit_max_deg": 0.46617,
+        "fit_object_ids": [
+          "board",
+          "teach1_window",
+          "near_lamp",
+          "far_lamp"
+        ]
+      }
+    }
+  }
+}

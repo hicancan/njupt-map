@@ -1,0 +1,382 @@
+{
+  "scene": "xl_gro_nan2crossroad_day",
+  "frame": "UTM50N campus ENu as in project; photograph pixels on an 800x800 face, first pixel centre=0.",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "description": "The day scene looks east along a dormitory alley with low sun; turning left reveals the long light-tiled student-services/library wing and glazed entry, turning back a triangle-braced traffic-monitor mast over the opposite verge. The red signage plinth and the west/north/south speed humps survive across the aerial and ground. The zebra marking visible on the southern ground face is absent in the orthophoto; never use it as a matched point.",
+  "source_face_rgb_sha256": {
+    "xl_gro_nan2crossroad_day/f": "dc473dd8306d2e957a1f5ebf0c83c1fa7a74f9e76bd6beadf3c385be2f950278",
+    "xl_gro_nan2crossroad_day/r": "b4177c5ea9e573382718c10b5f6ebab7718d9710e72f290b77b480df62c2177e",
+    "xl_gro_nan2crossroad_day/b": "38daa737e5da236e63932c9dfa6df73b9a93da707faa1b67b52ef49a28462a31",
+    "xl_gro_nan2crossroad_day/l": "85fe4bdd33297d95bbc5d158140ca9fdb22ffa531929ad9905d388ae9630f77c",
+    "xl_air_xybq/d": "16e255e8ef2faff42623b0ce0ef2de11596af91706dce7ccc3c6272f932aff79",
+    "xl_air_xybq/r": "3d90f104fbed5f9e0a35f8ea1074f0ae8954849173a0084445c9ebf5717399b9",
+    "xl_air_xybq/b": "080b1d7ee9514f94f0519155ead63e9200cf057dcd5b57c7749bba77f7ac03d9",
+    "xl_gro_tsg_st/l": "c7c27c308137fa1f70a4b0578958801134b59c1d75b2c4c5e22f6571ca5f7959",
+    "xl_gro_tsg_st/r": "e68e692fd600bfccc76635c8d07e16d6faafb85c8a0a9b57daec0d90d429de7f"
+  },
+  "map_inputs_sha256": {
+    "bindings/panoramas/aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123"
+  },
+  "gravity": [
+    {
+      "face": "l",
+      "id": "library_dark_pier_2",
+      "role": "fit",
+      "pixels": [
+        [
+          79.95097,
+          300.98803
+        ],
+        [
+          78.48098,
+          391.01283
+        ]
+      ],
+      "native_trace_count": 336
+    },
+    {
+      "face": "l",
+      "id": "library_dark_pier_3",
+      "role": "holdout",
+      "pixels": [
+        [
+          102.03867,
+          305.99135
+        ],
+        [
+          100.75824,
+          385.99547
+        ]
+      ],
+      "native_trace_count": 302
+    },
+    {
+      "face": "f",
+      "id": "lan12_nearest_wing_outside",
+      "role": "fit",
+      "pixels": [
+        [
+          598.45724,
+          159.00473
+        ],
+        [
+          601.23161,
+          291.99464
+        ]
+      ],
+      "native_trace_count": 435
+    },
+    {
+      "face": "l",
+      "id": "library_vertical_panel_pier_4",
+      "role": "holdout",
+      "pixels": [
+        [
+          120.54266,
+          318.99034
+        ],
+        [
+          119.6672,
+          390.00353
+        ]
+      ],
+      "native_trace_count": 285
+    },
+    {
+      "face": "b",
+      "id": "library_wing_corner_above_trees",
+      "role": "holdout",
+      "pixels": [
+        [
+          746.29616,
+          150.0
+        ],
+        [
+          746.02834,
+          184.0
+        ]
+      ],
+      "native_trace_count": 103
+    },
+    {
+      "face": "r",
+      "id": "south_avenue_lamp",
+      "role": "holdout",
+      "pixels": [
+        [
+          303.3,
+          278.0
+        ],
+        [
+          305.7,
+          396.0
+        ]
+      ],
+      "native_trace_count": null
+    },
+    {
+      "face": "l",
+      "id": "north_avenue_lamp",
+      "role": "holdout",
+      "pixels": [
+        [
+          691.5,
+          204.0
+        ],
+        [
+          702.5,
+          422.0
+        ]
+      ],
+      "native_trace_count": null
+    },
+    {
+      "face": "b",
+      "id": "cctv_pole",
+      "role": "holdout",
+      "pixels": [
+        [
+          294.1,
+          234.0
+        ],
+        [
+          288.8,
+          398.0
+        ]
+      ],
+      "native_trace_count": null
+    }
+  ],
+  "gravity_note": "Two vertical architectural edges (library pier and separate dorm wing), four other architectural/physical objects and lamp directions all disclosed. Tapered metal poles are axially picked from high-resolution crops, not replaced by shorter more favourable segments.",
+  "ramp_ties": [
+    {
+      "id": "west_edge_of_north_hump",
+      "group": "north_arm",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        404.75,
+        426.8
+      ],
+      "xy_m": [
+        165.15,
+        -234.58
+      ]
+    },
+    {
+      "id": "northern_hump_at_centre_stripe",
+      "group": "north_arm",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        470.4,
+        426.1
+      ],
+      "xy_m": [
+        169.44,
+        -234.42
+      ]
+    },
+    {
+      "id": "west_edge_of_south_hump",
+      "group": "south_arm",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        569.0,
+        411.55
+      ],
+      "xy_m": [
+        165.51,
+        -288.53
+      ]
+    },
+    {
+      "id": "southern_hump_at_centre_stripe",
+      "group": "south_arm",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        481.8,
+        409.3
+      ],
+      "xy_m": [
+        170.86,
+        -288.52
+      ]
+    },
+    {
+      "id": "western_hump_at_centre_stripe",
+      "group": "west_arm",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        486.0,
+        421.1
+      ],
+      "xy_m": [
+        143.58,
+        -261.24
+      ]
+    }
+  ],
+  "unfitted_bearing_checks": [
+    {
+      "id": "NW_fixed_dark_LED_sign_SE_plinth_corner",
+      "group": "NW_corner",
+      "face": "l",
+      "pixel": [
+        10,
+        439.5
+      ],
+      "xy_m": [
+        154.45,
+        -250.85
+      ],
+      "kind": "stone plinth edge projected in orthophoto; not top of red sign"
+    },
+    {
+      "id": "NW_paired_litter_bins",
+      "group": "NW_corner",
+      "face": "l",
+      "pixel": [
+        94,
+        457
+      ],
+      "xy_m": [
+        159.6,
+        -252.4
+      ],
+      "kind": "supplementary only; bins may move and overhead top has height parallax"
+    },
+    {
+      "id": "SE_library_upper_corner_vs_authored_ground_footprint",
+      "group": "library",
+      "face": "b",
+      "pixel": [
+        746,
+        170
+      ],
+      "xy_m": [
+        140.2,
+        -248.2
+      ],
+      "kind": "non-equivalent-control warning: upper-storey corner is visibly set back under overhang; gives a baseline test of using an authored ground-ring corner. It may not be silently substituted for a measured top corner."
+    }
+  ],
+  "nw_verge_full_holdout": {
+    "ortho_xy_m": [
+      [
+        151,
+        -255.1
+      ],
+      [
+        153,
+        -255.1
+      ],
+      [
+        155,
+        -254.82
+      ],
+      [
+        156,
+        -254.58
+      ],
+      [
+        157,
+        -254.3
+      ],
+      [
+        158,
+        -253.86
+      ],
+      [
+        159,
+        -253.38
+      ],
+      [
+        160,
+        -252.76
+      ],
+      [
+        161,
+        -251.85
+      ],
+      [
+        162,
+        -250.45
+      ],
+      [
+        162.8,
+        -248.9
+      ],
+      [
+        163.35,
+        -247.2
+      ]
+    ],
+    "ground_face_u_v": [
+      [
+        "l",
+        10,
+        468.5
+      ],
+      [
+        "l",
+        50,
+        467.5
+      ],
+      [
+        "l",
+        100,
+        465.2
+      ],
+      [
+        "l",
+        150,
+        463.0
+      ],
+      [
+        "l",
+        200,
+        458.9
+      ],
+      [
+        "b",
+        610,
+        433.3
+      ],
+      [
+        "b",
+        640,
+        438.6
+      ],
+      [
+        "b",
+        670,
+        443.6
+      ],
+      [
+        "b",
+        700,
+        449.0
+      ],
+      [
+        "b",
+        740,
+        455.0
+      ],
+      [
+        "b",
+        780,
+        462.0
+      ]
+    ],
+    "scope": "treat arc as a single object; report all samples in registered span, not one independent point per pixel. The limited span omits the westward tree-covered tangent."
+  },
+  "scope": "No external picture is redistributed. Combined solve uses all observations on the north and south humps, by complete object. West hump, NW sign/plinth and NW curb are independently withheld. All absolute signs share the authored aerial registration and terrain datum. Inferred curb Z from horizontal-ray/polyline crossing checks elevation only; those crossings cannot count as independent horizontal checks.",
+  "orthoview": "Use nan2_ortho.py (or given frozen XY); ground DEM sampled against xl_air_xybq with the central camera projection from aerial.json; the south/north ramp west end and painted centre stripe are defined on the air-down or right face. The stripe is extrapolated over the thickness of each hump. Tree-covered endpoints excluded."
+}

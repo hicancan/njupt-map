@@ -1,0 +1,173 @@
+{
+  "method": "Independent spherical relative yaw and translation direction from shared Teaching1 window and two distinct lamps; all Teaching 2 endpoints withheld from all fits. Primary stddevs: 1 deg yaw; 2 deg baseline direction; 0.3m ground evidence. Old per-photo curbs/grade and wallfoot, mortar-bed term kept; dense samples on each single continuous curb get one aggregate information weight. Four weighting sensitivity fits, none selected on outcome. Raw old signed holdouts retained for all variants. No absolute elevation truth, visual likeness or gameplay sign-off.",
+  "old_separate_models": [
+    {
+      "teaching2_west_outer": -4.7176,
+      "teaching2_west_inside": 2.1642,
+      "teaching2_rear_west": -0.6861,
+      "teaching2_rear_east": 0.2517
+    },
+    {
+      "teaching2_west_outer": 1.9823,
+      "teaching2_rear_west": 4.7135
+    }
+  ],
+  "photo_only_certificate": "../named-relative.json",
+  "variants": {
+    "primary": {
+      "camera_params_xy_yaw_eye": [
+        [
+          -46.61093051,
+          -752.24233864,
+          151.15909592,
+          1.36926741
+        ],
+        [
+          -39.87113759,
+          -737.70453678,
+          186.56994594,
+          1.47611479
+        ]
+      ],
+      "bound": false,
+      "recovered_relative_yaw": 35.41085002168498,
+      "relative_baseline_direction_deviation_deg": 3.6145404553316247,
+      "held_out": [
+        {
+          "teaching2_west_outer": -3.2309,
+          "teaching2_west_inside": 3.5916,
+          "teaching2_rear_west": 0.6931,
+          "teaching2_rear_east": 1.4952
+        },
+        {
+          "teaching2_west_outer": -0.9869,
+          "teaching2_rear_west": 1.9545
+        }
+      ]
+    },
+    "original_multi_sample_weight": {
+      "camera_params_xy_yaw_eye": [
+        [
+          -46.62798779,
+          -751.93496817,
+          151.86943008,
+          1.37980665
+        ],
+        [
+          -39.7276272,
+          -738.07918296,
+          187.43259713,
+          1.49106449
+        ]
+      ],
+      "bound": false,
+      "recovered_relative_yaw": 35.563167049467154,
+      "relative_baseline_direction_deviation_deg": 4.498249513801195,
+      "held_out": [
+        {
+          "teaching2_west_outer": -4.049,
+          "teaching2_west_inside": 2.8106,
+          "teaching2_rear_west": -0.0606,
+          "teaching2_rear_east": 0.821
+        },
+        {
+          "teaching2_west_outer": -1.7313,
+          "teaching2_rear_west": 1.1087
+        }
+      ]
+    },
+    "double_sigmas": {
+      "camera_params_xy_yaw_eye": [
+        [
+          -46.63369511,
+          -752.13152519,
+          151.44945046,
+          1.37242134
+        ],
+        [
+          -39.4750988,
+          -737.63267753,
+          183.79166311,
+          1.51761691
+        ]
+      ],
+      "bound": false,
+      "recovered_relative_yaw": 32.34221264991777,
+      "relative_baseline_direction_deviation_deg": 4.712023628526814,
+      "held_out": [
+        {
+          "teaching2_west_outer": -3.5554,
+          "teaching2_west_inside": 3.2863,
+          "teaching2_rear_west": 0.3955,
+          "teaching2_rear_east": 1.2268
+        },
+        {
+          "teaching2_west_outer": 1.6691,
+          "teaching2_rear_west": 4.5038
+        }
+      ]
+    },
+    "half_sigmas": {
+      "camera_params_xy_yaw_eye": [
+        [
+          -46.56737524,
+          -752.29944454,
+          151.02794826,
+          1.3695753
+        ],
+        [
+          -40.46571919,
+          -737.4917854,
+          187.40784073,
+          1.42434709
+        ]
+      ],
+      "bound": false,
+      "recovered_relative_yaw": 36.37989246675252,
+      "relative_baseline_direction_deviation_deg": 1.383476523059243,
+      "held_out": [
+        {
+          "teaching2_west_outer": -3.0911,
+          "teaching2_west_inside": 3.7104,
+          "teaching2_rear_west": 0.812,
+          "teaching2_rear_east": 1.5978
+        },
+        {
+          "teaching2_west_outer": -1.7709,
+          "teaching2_rear_west": 1.3818
+        }
+      ]
+    },
+    "original_weight_double_sigmas": {
+      "camera_params_xy_yaw_eye": [
+        [
+          -46.63022481,
+          -751.83750203,
+          152.12389721,
+          1.38431876
+        ],
+        [
+          -39.36819796,
+          -738.0747999,
+          186.37075672,
+          1.52333999
+        ]
+      ],
+      "bound": false,
+      "recovered_relative_yaw": 34.24685950710676,
+      "relative_baseline_direction_deviation_deg": 5.5782932970722445,
+      "held_out": [
+        {
+          "teaching2_west_outer": -4.3386,
+          "teaching2_west_inside": 2.5316,
+          "teaching2_rear_west": -0.3305,
+          "teaching2_rear_east": 0.5763
+        },
+        {
+          "teaching2_west_outer": -0.7559,
+          "teaching2_rear_west": 1.9788
+        }
+      ]
+    }
+  }
+}
