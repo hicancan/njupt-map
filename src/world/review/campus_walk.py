@@ -99,7 +99,15 @@ def checkline(points, header, arrays, overrides):
             "body_intersections": [x[0] for x in ground if x[3]]}
 
 
-def survey(network, pack):
+def exterior_stop(network, adjacency, sid, node):
+    """Use only the outdoor end of an existing mapped entrance connector."""
+    return (node in adjacency and any(
+        dest in network["targets"][sid] and length <= 8
+        for dest, length, _ in adjacency[node]
+    ))
+
+
+def survey(network, pack, exterior_nodes=None):
     h, arrays = read_columns(pack, True)
     overrides = finished_heights(pack)
     easting, northing = h["origin_easting_northing"]
@@ -110,6 +118,11 @@ def survey(network, pack):
         return x-easting, z-northing
 
     adjacency = outdoor_walk(network)
+    exterior_nodes = exterior_nodes or {}
+    labels = dict(STOPS[1:])
+    for label, node in exterior_nodes.items():
+        if label not in labels or not exterior_stop(network, adjacency, labels[label], node):
+            raise ValueError(f"{label}: exterior stop is not connected to a mapped entrance")
     legs = []
     candidate = min(adjacency, key=lambda node: (math.dist(GATE_APPROACH_END, xy(network["nodes"][node])), node))
     link = xy(network["nodes"][candidate])
@@ -120,7 +133,8 @@ def survey(network, pack):
     stopped = None
     for ordinal, ((left, _), (right, sid)) in enumerate(zip(STOPS, STOPS[1:])):
         try:
-            distance, start, target, edges = nearest(adjacency, starts, set(network["targets"][sid]))
+            targets = {exterior_nodes[right]} if right in exterior_nodes else set(network["targets"][sid])
+            distance, start, target, edges = nearest(adjacency, starts, targets)
             points = [approach[0] if not ordinal else xy(network["nodes"][start])]
             samples = [points[0]]
             traversed = []
@@ -150,6 +164,7 @@ def survey(network, pack):
         "kind": "route plan and static screening only; never counts as walking",
         "pack_sha256": digest(pack), "spawn_xz": h["spawn"], "legs": legs, "stopped": stopped,
         "south_gate_approach": approach,
+        "exterior_stop_nodes": exterior_nodes,
         "runtime_pass": False, "possible_wet_cells_may_include_authored_bridges": True,
     }
 
@@ -158,8 +173,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ("pack", "network", "out"):
         p.add_argument("--" + flag, required=True, type=Path)
+    p.add_argument("--exterior-stop", action="append", default=[], metavar="NAME=NODE",
+                   help="use the existing outdoor end of a short target entrance edge")
     a = p.parse_args()
-    report = survey(read(a.network), a.pack)
+    overrides = {}
+    try:
+        for item in a.exterior_stop:
+            label, node = item.split("=", 1)
+            if label in overrides:
+                raise ValueError("duplicate exterior stop")
+            overrides[label] = int(node)
+        report = survey(read(a.network), a.pack, overrides)
+    except ValueError as error:
+        p.error(str(error))
     report["network_sha256"] = digest(a.network)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

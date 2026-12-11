@@ -1,4 +1,4 @@
-from src.world.review.campus_walk import nearest, outdoor_walk
+from src.world.review.campus_walk import exterior_stop, nearest, outdoor_walk
 from src.world.review.play_campus_walk import overlay, replay_inputs
 
 
@@ -11,6 +11,8 @@ def test_pick_walkable_ground_edges_and_preserve_goal_node():
     adjacency = outdoor_walk(graph)
     assert nearest(adjacency, {0}, {2}) == (13, 0, 2, [(0, 1, 0), (1, 2, 1)])
     assert nearest(adjacency, {2}, {1}) == (7, 2, 1, [(2, 1, 1)])
+    assert exterior_stop({"targets": {"hall": [2]}}, adjacency, "hall", 1)
+    assert not exterior_stop({"targets": {"hall": [2]}}, adjacency, "hall", 0)
 
 
 def test_held_w_replay_waypoints_keep_all_named_endpoints_without_duplicate_boundary():
