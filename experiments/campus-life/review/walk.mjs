@@ -6,7 +6,7 @@ const {chromium}=createRequire(join(app,'package.json'))('playwright-core');awai
 const s=await serveWorld(dir,join(app,'edgeone.json'));let b;const r={steps:[],errors:[],capture:[],source:'unmodified native engine, separate read-only observer; fresh memory volume'};
 const save=()=>writeFile(join(out,'walk.json'),JSON.stringify(r,null,2)+'\n');
 try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});r.browser=b.version();const sys=await b.newBrowserCDPSession();r.gpu=(await sys.send('SystemInfo.getInfo')).gpu.auxAttributes.glRenderer;await sys.detach();
- const c=await b.newContext({viewport:{width:800,height:480},locale:'zh-CN'}),p=await c.newPage(),cd=await c.newCDPSession(p);p.on('pageerror',e=>r.errors.push(String(e)));await p.goto(s.origin+'/world/',{waitUntil:'domcontentloaded'});
+ const c=await b.newContext({viewport:{width:800,height:480},locale:'zh-CN'}),p=await c.newPage(),cd=await c.newCDPSession(p);p.on('pageerror',e=>r.errors.push(String(e)));await p.goto(s.origin+'/world/'+(E.WORLD_STILLS==='1'?'?stills':''),{waitUntil:'domcontentloaded'});
  const rows=async()=>p.evaluate(()=>[...(window.output||'').matchAll(/\[life-review\] (\{[^\r\n]*\})/g)].flatMap(m=>{try{return[JSON.parse(m[1])]}catch{return[]}}));
  const latest=async()=>{const a=await rows();return a.at(-1)};const mark=async(label)=>{const a=await latest();r.steps.push({label,...a});await save();console.log(label,JSON.stringify([a?.player,a?.people?.length,a?.player_foot]));return a};
  const cap=async(label)=>{const frame=await cd.send('Page.captureScreenshot',{format:'jpeg',quality:89,fromSurface:true,captureBeyondViewport:false});await writeFile(join(out,label+'.jpg'),Buffer.from(frame.data,'base64'));r.capture.push(label);await save()};
@@ -31,6 +31,10 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
  try{
  await p.waitForFunction(()=>window.drawn&&/\[life-review\]/.test(window.output),null,{timeout:100000});
  await wait(3000);const first=await mark('spawn');assert.ok(first.player);await cap('at-gate');const player=p.locator('#canvas');await player.focus();
+ if(E.WORLD_STILLS==='1'){
+   r.photoOnly=true;r.stills=true;
+   for(const kind of ['walker','cycle']){await p.waitForFunction(kind=>(window.output||'').includes('[life-still] '+kind),kind,{timeout:70000});await cap('close-'+kind);await mark('photo-only native '+kind);}
+ }else{
  const retake=async(command,check)=>{await p.keyboard.press('KeyT');await wait(500);await p.keyboard.type('/'+command,{delay:75});await p.keyboard.press('Enter');await p.waitForFunction(q=>(window.output||'').includes('[life-retake] '+q),command,{timeout:15000});await wait(1500);const a=await latest();assert.ok(check(a),'restored wrong camera');return mark('restored former on-foot witness, not a new route');};
  if(E.WORLD_PHOTO_RETAKE==='1'){
     r.photoOnly=true;await retake('lifepathview',a=>a.player_foot==='campus:path'&&Math.abs(a.player.x-22.73)<.3);
@@ -55,7 +59,7 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
  r.walkerInFront=await aim('walker','walkway-neighbor');await mark('turn toward a nearby walker');
  if(r.photoOnly){await wait(4200);await cap('walker-after-yield');await mark('before moving photo camera back to road');const rider=(await scene()).seen.filter(o=>o.kind.endsWith('cycle'))[0],east=!rider||rider.pos.x>36;await retake(east?'liferoadview':'lifebendview',a=>a.player_foot==='campus:asphalt'&&Math.abs(a.player.x-(east?49:22.73))<.3);}
  r.cycleInFront=await aim('cycle','passing-bicycle');await mark('turn toward service-road rider');
- await wait(1600);await cap('road-after');r.rows=await rows();r.nativeErrors=await p.evaluate(()=>(window.output||'').split('\n').filter(x=>/(ERROR\[|ModError|ScriptError|invalid GL|gltf loader|has no texture)/i.test(x)).slice(-30));
+ await wait(1600);await cap('road-after');}r.rows=await rows();r.nativeErrors=await p.evaluate(()=>(window.output||'').split('\n').filter(x=>/(ERROR\[|ModError|ScriptError|invalid GL|gltf loader|has no texture)/i.test(x)).slice(-30));
  r.cold=s.transfers.filter(t=>t.status===200).reduce((v,t)=>v+t.bytes,0);r.drawnMs=await p.evaluate(()=>window.drawn);r.status='captured; inspect actual images';
  if(!r.photoOnly)assert.ok(r.walkMeters>1);assert.ok(r.rows.some(v=>Array.isArray(v.people)&&v.people.some(o=>o.kind==='campus_life:walker')));assert.ok(r.rows.some(v=>Array.isArray(v.people)&&v.people.some(o=>o.kind==='campus_life:cycle')));
  }catch(e){r.terminal=await p.evaluate(()=>String(window.output||'').slice(-9000));r.failure=String(e);await cap('failure').catch(()=>{});throw e}

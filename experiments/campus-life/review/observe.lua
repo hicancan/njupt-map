@@ -42,3 +42,36 @@ for _,p in ipairs({{'lifepathview',22.73,-792.033,'campus:path'},{'liferoadview'
         who:set_pos({x=x,y=-16.5,z=z});core.log('action','[life-retake] '..command);return true
     end})
 end
+-- Opt-in automatic stills. This driver restores documented former camera positions, never
+-- changes residents or the clock, and never contributes to the route-distance evidence.
+if core.settings:get_bool('campus_life_publicity_stills',false) then
+    local elapsed,stage,acc,hold,marked=0,'path',0,0,false
+    local function position(p,x,z,node)
+        local foot=core.get_node_or_nil({x=x,y=-16.625,z=z})
+        local air=core.get_node_or_nil({x=x,y=-15.5,z=z})
+        if not foot or not air or foot.name~=node or air.name~='air' then return false end
+        p:set_pos({x=x,y=-16.5,z=z});return true
+    end
+    core.register_globalstep(function(dt)
+        acc=acc+dt;elapsed=elapsed+dt;if acc<.24 or stage=='done' then return end;local step=acc;acc=0
+        local p=core.get_connected_players()[1];if not p then return end
+        if stage=='path' then
+            if elapsed>3 and position(p,22.73,-792.033,'campus:path') then stage='walker'; elapsed=0 end
+        elseif stage=='road' then
+            if position(p,22.73,-786.042,'campus:path') then stage='cycle';elapsed=0 end
+        else
+            local nearest,who;local here=p:get_pos()
+            for _,e in pairs(core.luaentities) do if e.name=='campus_life:'..stage then
+                local pos=e.object:get_pos();local d=pos and vector.distance(here,pos)
+                if d and (not nearest or d<nearest) then nearest,who=d,e end
+            end end
+            if who and nearest>2 and nearest<=(stage=='walker' and 6 or 19) then
+                compose(p,stage);hold=hold+step
+                if hold>1.8 and not marked then marked=true;core.log('action','[life-still] '..stage) end
+            elseif not marked then hold=0 end
+            if (marked and hold>=7.2) or elapsed>=32 then
+                if stage=='walker' then stage='road' else stage='done' end;elapsed,hold,marked=0,0,false
+            end
+        end
+    end)
+end
