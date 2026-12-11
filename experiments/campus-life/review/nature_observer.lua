@@ -26,9 +26,17 @@ core.add_particle=function(spec,...)
 end
 local last;local att=0
 core.register_globalstep(function(dt)
-    now=now+dt;att=att+dt;if att<.22 or phase=='done' then return end;local a=att;att=0
+    now=now+dt;att=att+dt;if att<.22 or phase=='exterior' then return end;local a=att;att=0
     local p=core.get_connected_players()[1];if not p then return end;local loc=p:get_pos()
-    if phase=='before' then
+    if phase=='done' and loc.x< -57.04 and loc.x>=-58.1 and math.abs(loc.z+809)<.52 then
+        -- Only face the authored entry after walking is over. No reposition.
+        local n=core.get_node_or_nil(vector.add(loc,{x=0,y=-.12,z=0}))
+        if n and n.name=='campus:path' then
+            local d={x=-66.85228-loc.x,y=0,z=-809.06549-loc.z}
+            p:set_look_horizontal(core.dir_to_yaw(d));p:set_look_vertical(0)
+            phase='exterior';log('exterior',{at=now,pos=loc,foot=n.name})
+        end
+    elseif phase=='before' then
         if loc.x> -12 and loc.x< -6 and math.abs(loc.z+783.35)<1.6 and last and vector.distance(last,loc)<.1 then held=held+a else held=0 end
         if held>=1.2 then phase='look';held=now;log('sit',{at=now,player=loc}) end
     elseif phase=='look' and (state.bird and state.leaf and now>restore+1 or now-held>32) then

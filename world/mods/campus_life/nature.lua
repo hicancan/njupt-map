@@ -1,7 +1,7 @@
 -- Short-lived, client-only life along the gate/administration forecourt.
 -- No map writes, spawners, Lua entities, physics, ABMs, or global node searches.
 return function(ctx)
-    -- Small read-only lookup derived from world-v1.1.0 vegetation anchors and crown spans.
+    -- Source crown faces are hints; acceptance always requires this world's loaded foliage.
     -- {face node x,y,z, exterior z direction}; only actual loaded foliage is eligible.
     local crowns = {
         {7,-11,-801,1}, {1,-10,-795,1}, {-11,-11,-800,1}, {-42,-11,-796,1},
@@ -64,7 +64,7 @@ return function(ctx)
         local form=(n%3==1) and 'bird_swallow' or 'bird_swift'
         if emit('bird',{pos=from,velocity=p((c-a)/life,1/life,(d-b)/life),
             expirationtime=life,size=6.6+(n%3)*.55,vertical=true,playername=who,
-            texture={name=key(form),alpha_tween={0,1,1,1,1,1,1,0}},
+            texture={name=key(form),alpha_tween={0,1,style="pulse"}},
             animation=animation((n%3==1) and .68 or .91)}) then
             state.n=n+1; state.flight=now+10+(state.n*7)%13
             -- One positional, nearby chirp from an actually emitted bird, never an ambient loop.
@@ -88,7 +88,7 @@ return function(ctx)
         local n=core.get_node_or_nil(p(x,y,z))
         if not n or not leaf[n.name] or not loaded_air(p(x,y,z+d)) then return end
         emit('leaf',{pos=p(x,y+.025,z+d*.515),expirationtime=2.35,size=8.0,vertical=true,
-            playername=who,texture={name=key(leaf[n.name]),alpha_tween={0,.85,1,1,1,.85,0}},
+            playername=who,texture={name=key(leaf[n.name]),alpha_tween={0,.92,style="pulse"}},
             animation=animation(1.9)})
     end
     core.register_on_joinplayer(function(player)
