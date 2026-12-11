@@ -1,6 +1,6 @@
 -- Optional sidecar. Bulk and final collision share one node-box; paint is texture,
 -- not a second gameplay node. Legacy packs do not need or load this sidecar.
-return function(path)
+return function(path, ground)
     local fd=io.open(path.."/finished.json","rb")
     if not fd then return function() return nil end end
     local h=assert(core.parse_json(fd:read("*a")));fd:close()
@@ -9,7 +9,9 @@ return function(path)
     for key, v in pairs(h.nodes) do
         assert(v[2]>=1 and v[2]<=8)
         local box={-.5,-.5,-.5,.5,v[2]/8-.5,.5}
+        local id = v[2] == 8 and v[3] == v[4] and ground[v[1]] or nil
         local name="campus:"..key
+        if not id then
         core.register_node(name,{
             description="Experimental dry finished surface",
             drawtype="nodebox", walkable=true, pointable=true, diggable=false,
@@ -18,7 +20,9 @@ return function(path)
             groups={not_in_creative_inventory=1}, is_ground_content=false,
             sounds=default.node_sound_stone_defaults(),
         })
-        ids[key]={core.get_content_id(name),v[2],v[1]}
+            id = core.get_content_id(name)
+        end
+        ids[key]={id,v[2],v[1]}
     end
     for _,row in ipairs(h.columns) do
         local line=tops[row[2]] or {}; tops[row[2]]=line

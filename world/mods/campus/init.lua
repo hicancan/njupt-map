@@ -54,13 +54,13 @@ end
 
 -- Bind appearance to stable building IDs without changing column geometry.
 local finishes = dofile(path .. "/materials.lua")(path, H)
-local finished = dofile(path .. "/finished.lua")(path)
 local C = {
     air = core.get_content_id("air"), stone = core.get_content_id("default:stone"),
     dirt = core.get_content_id("default:dirt"), grass = finishes.grass,
     water = finishes.water, glass = finishes.glass, slab = finishes.slab,
 }
 local SURF = finishes.ground
+local finished = dofile(path .. "/finished.lua")(path, SURF)
 
 local interiors, interior_base = dofile(path .. "/interiors.lua")(path, C.slab, H)
 

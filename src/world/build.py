@@ -78,9 +78,8 @@ def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None):
         require_massing(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
-        if finished_grade is not None:
-            from .finished_grade import plan
-            plan(root, mod, meta, finished_grade)
+        from .finished_grade import plan
+        plan(root, mod, meta, finished_grade)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
             files[f"{GAME}/minetest-game.rev"] = (revision + "\n").encode("ascii")

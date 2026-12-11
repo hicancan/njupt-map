@@ -1,4 +1,4 @@
-"""Opt-in eighth-metre finished top. No new source grades or topology."""
+"""Eighth-metre finished tops for declared passages and optional road grading."""
 import json
 from pathlib import Path
 
@@ -14,6 +14,7 @@ from .format import MISSING, SURFACES, read_planes
 from .grid import Grid
 
 from .grade_seams import DRY_FINISHES, solve_fields
+from .passage_grade import passage_columns
 UNITS = 8
 
 
@@ -40,15 +41,11 @@ def ink_texture(base, mask, rgb):
     return img
 
 
-def plan(root, mod, header, spec):
-    root,mod=Path(root),Path(mod)
+def experiment_cells(spec, root, header, grid, p, raw):
+    """Preserve the separately tested fractional road scope."""
     if (spec.get('version')!=1 or not 0<spec['blend_m']<spec['outer_half_width_m']
             or not set(spec['surfaces'])<=DRY_FINISHES):
         raise ValueError('invalid finished grade experiment scope')
-    layers=load_layers(root,names=('campuses','terrain'))
-    o=origin_of(layers)
-    grid=Grid(header['x0'],header['z0'],header['w'],header['h'])
-    p=read_planes(mod/'campus.bin',grid.width,grid.height)
     g=p['ground']
     route=LineString(spec['route_xz'])
     xmin,zmin,xmax,zmax=route.buffer(spec['outer_half_width_m']).bounds
@@ -59,7 +56,6 @@ def plan(root, mod, header, spec):
     w=np.clip((spec['outer_half_width_m']-dv)/spec['blend_m'],0,1)
     w=w*w*(3-2*w)
     if not w.any(): raise ValueError('empty finished grade domain')
-    raw,_,_=terrain(layers,grid,lambda f:project_local(shape(f['geometry']),o))
     elig=(p['building'][J,I]==0) & (p['water'][J,I]==MISSING) & np.isin(
         p['surf'][J,I],[SURFACES.index(t) for t in spec['surfaces']])
     mask = (w>0) & elig
@@ -72,6 +68,34 @@ def plan(root, mod, header, spec):
         if settled is None or set(settled)!=set(cells):
             raise ValueError("no feasible constrained finished grade: "+json.dumps(summary))
         for cell,top in settled.items(): cells[cell][0]=top
+
+    return cells
+
+
+def plan(root, mod, header, spec=None):
+    root,mod=Path(root),Path(mod)
+    layers=load_layers(root,names=('campuses','terrain','buildings','building_forms','sports'))
+    o=origin_of(layers)
+    grid=Grid(header['x0'],header['z0'],header['w'],header['h'])
+    p=read_planes(mod/'campus.bin',grid.width,grid.height)
+    g=p['ground']
+    landmark=json.loads((mod/'landmarks.json').read_bytes())
+    mounts = [a['pos'] for s in landmark['subjects'] for a in s['parts']]
+    reserved = landmark['solid'] + mounts
+    # Pre-hotfix source packs can carry interior base runs. Clearance uses
+    # the actual shell base, not just the outer column interval.
+    shell = p['base'].copy()
+    for z,x0,x1,y in json.loads((mod/'interiors.json').read_bytes())['bases']:
+        shell[z-grid.z0,x0-grid.x0:x1-grid.x0+1] = y
+    raw,_,_=terrain(layers,grid,lambda f:project_local(shape(f['geometry']),o))
+    passages=passage_columns(root,layers,o,grid,{**p,'base':shell,'ids':header['building_ids']},raw,
+                              landmark['solid'],mounts)
+    optional=experiment_cells(spec,root,header,grid,p,raw) if spec is not None else {}
+    if passages.keys() & optional.keys():
+        raise ValueError('experimental grade overlaps declared passage support')
+    cells={**passages,**optional}
+    if not cells:
+        return None
 
     # First iteration cannot fractional-anchor raised fixtures or spanning scenery.
     # Fail if any eligible scoped cell includes one; never move/drop a fixture.
@@ -88,14 +112,14 @@ def plan(root, mod, header, spec):
             if y!=g[z-grid.z0,x-grid.x0]+1: raise ValueError('non-ground paint')
             ink[x,z]=int(name[4:],16)
         facility['tiles'][tile]=keep
-    l=json.loads((mod/'landmarks.json').read_bytes())
-    other=[[r[0],r[2]] for r in l['solid']]
-    other += [[r['pos'][0],r['pos'][2]] for s in l['subjects'] for r in s['parts']]
     v=json.loads((mod/'vegetation.json').read_bytes())
-    other += [[a[0],a[2]] for a in v['anchors']]
-    if any(tuple(p) in cells for p in other): raise ValueError('unhandled landmark/tree support')
-    (mod/'facilities.json').write_text(json.dumps(facility,separators=(',',':'))+'\n',
-                                      encoding='utf-8', newline='\n')
+    if any((x,z) in optional for x,_,z,*_ in reserved + v['anchors']):
+        raise ValueError('unhandled fractional grade landmark/tree support')
+    if any((x,z) in passages for x,_,z,*_ in v['anchors']):
+        raise ValueError('declared passage overlaps a tree support')
+    if ink:
+        (mod/'facilities.json').write_text(json.dumps(facility,separators=(',',':'))+'\n',
+                                          encoding='utf-8', newline='\n')
     mats=json.loads((mod/'materials.json').read_bytes())
     rgb=paint_rgb(root)
     keys={}
