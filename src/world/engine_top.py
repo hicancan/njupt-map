@@ -96,7 +96,7 @@ def solve(pack, out, server, *, root=ROOT, window=None, timeout=900):
         if expected_ids != h["building_ids"]:
             raise ValueError("packed building ID codebook differs from authored layers")
         expected_surface, expected_building = source_s[cut], source_b[cut]
-        surfaces = {"grass":"default:dirt_with_grass", "water":"default:dirt",
+        surfaces = {"grass":"default:dirt_with_grass", "water":"default:water_source",
                     **{k:"campus:"+k for k in SURF if k not in {"grass","water"}}}
         surface_nodes = np.asarray([identity_to_name.get(surfaces[k],-1) for k in SURF])
         wrong_ground = cube[...,2] != surface_nodes[expected_surface]

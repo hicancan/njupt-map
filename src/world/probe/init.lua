@@ -57,7 +57,9 @@ local function consume(a, b)
                 if y >= a.y then id = data[area:index(xx,y,zz)] end
             end
             assert(y >= a.y and y < b.y and id ~= ignore, "unloaded/empty/truncated column at " .. xx .. "," .. zz)
-            local soil = data[area:index(xx,ground,zz)]
+            -- For a lake, test the actual water surface, not just the submerged dirt bed.
+            local surface_y = math.max(ground, i16("water",i))
+            local soil = data[area:index(xx,surface_y,zz)]
             local lid = roof >= a.y and data[area:index(xx,roof,zz)] or air
             assert(soil ~= ignore and lid ~= ignore, "unloaded ground or roof")
             names[id], names[soil], names[lid] = true, true, true
