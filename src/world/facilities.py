@@ -5,7 +5,7 @@ import json
 import math
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageColor
 from shapely import contains_xy, line_merge, union_all
 from shapely.geometry import LineString, Point
 from shapely.ops import substring
@@ -46,6 +46,35 @@ def paint_cells(poly, grid):
             masks |= hit[:, v, :, u].astype(np.uint16) << (4*v+u)
     for j, i in zip(*masks.nonzero()):
         yield x0+int(i), z0+int(j), int(masks[j, i])
+
+
+def fixture_models(root, mod, used):
+    """Compile only the shared templates actually instanced, not a mesh per bicycle."""
+    from .landmarks import write_obj
+    from twinview_compile.sports_components import basket_goal
+
+    vocab=root / "twin/vocabulary"
+    components=json.loads((vocab/"components.json").read_bytes())
+    materials=json.loads((vocab/"materials.json").read_bytes())
+    palette=sorted({mat for _, (key, _) in used.items()
+                    for mat in components[key]["materials"].values()})
+    if not palette:
+        return
+    atlas=Image.new("RGB",(16*len(palette),16))
+    for i,key in enumerate(palette):
+        atlas.paste(ImageColor.getrgb(materials[key]["base_color"]),(16*i,0,16*i+16,16))
+    atlas.save(mod/"textures/campus_fac_palette.png")
+    models=mod/"models";models.mkdir(exist_ok=True)
+    for name,(key,sector) in used.items():
+        template=components[key]
+        geometry={"parked_cycle":site_furniture.parked_cycle,
+                  "basket_goal":basket_goal}[template["generator"]](template["defaults"])
+        a=sector*math.pi/4
+        rot=np.array([[math.cos(a),math.sin(a),0],[-math.sin(a),math.cos(a),0],[0,0,1]])
+        rows={template["materials"][slot]:(np.asarray(p.positions)@rot).reshape(-1,3,3)
+              for slot,p in geometry.items()}
+        # Anchor is the node immediately above ground; its lower face is ground level.
+        write_obj(models/("campus_fac_"+name+".obj"),rows,(0,.5,0),palette)
 
 
 def build_facilities(root, mod, layers, origin, grid, ground, surf, bld):
@@ -106,13 +135,20 @@ def build_facilities(root, mod, layers, origin, grid, ground, surf, bld):
     for material, polygon, _ in sport.faces:
         if material in ("sport-chalk", "sport-lane"):
             stroke(polygon, {0,1,2,3}, "sports", .07)
+    used_models={}
+    def model(item, tag):
+        sector = round(item.yaw/(math.pi/4))%8
+        name = tag+"_"+str(sector)
+        if prop(item.x,item.y,name):
+            used_models[name]=(item.component,sector)
+
     for item in sport.items:
         name = item.component
         x,z = item.x,item.y
         if name == "court-light":
             prop(x,z,"post",1,7); prop(x,z,"light",8,8)
         elif name == "basket-goal":
-            prop(x,z,"post",1,3); prop(x,z,"basket",4,4)
+            model(item,"basket")
         elif name in ("football-goal", "court-net"):
             # Goals span local X; court nets span local Y.
             w = item.params.get("w_m",7.32); h = max(1, round(item.params.get("h_m",2.44)))
@@ -132,8 +168,7 @@ def build_facilities(root, mod, layers, origin, grid, ground, surf, bld):
         if material in ("tile-white","paint-grey"):
             stroke(polygon,{0,1,2,3,4,5},"parking",.07)
     for item in cycles:
-        orient = round(item.yaw/(math.pi/2))%2
-        prop(item.x,item.y,"cycle_"+str(orient))
+        model(item,"cycle_muted" if item.component.endswith("-muted") else "cycle_cyan")
 
     # If stage 4 is present, its retained trunks exclude lamp placements.
     tree_file = mod / "vegetation.json"
@@ -169,4 +204,5 @@ def build_facilities(root, mod, layers, origin, grid, ground, surf, bld):
     for key,rgb in {"ink":"#efeee3","metal":"#54636b","frame":"#d5dadd",
                     "glow":"#ffebbb","basket":"#d4884c","cycle":"#478388"}.items():
         Image.new("RGB",(8,8),rgb).save(textures/f"campus_fac_{key}.png")
+    fixture_models(root,mod,used_models)
     return result
