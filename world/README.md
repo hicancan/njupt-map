@@ -26,7 +26,7 @@ luanti/
 
 游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生于南门最近的干燥、无建筑节点。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
 
-校园世界包默认启用 Luanti 创造模式并禁用伤害。网页菜单和 HUD 由宿主提供，须与该世界包配套上线；生成器不修改宿主界面。
+校园世界包在 `world.mt` 声明创造模式和禁用伤害。Luanti 5.18 的网页快捷启动（`--go`）不会经过从该文件同步这两个值的本地菜单，宿主必须在启动前同时设置 `overrideConf("creative_mode", "true")` 与 `overrideConf("enable_damage", "false")`。联发验收要求运行中的引擎实际启用创造并禁用伤害；只藏血条不算通过。生成器不修改宿主菜单或 HUD。
 
 ## 列数据契约 v1
 
