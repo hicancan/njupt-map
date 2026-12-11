@@ -9,24 +9,24 @@
   "mass_finishes": [
     {
       "interval_m": [
-        3.5,
-        3.64
+        3.73,
+        3.87
       ],
       "wall": "granite-grey",
       "top": "granite-grey"
     },
     {
       "interval_m": [
-        3.31,
-        3.5
+        3.55,
+        3.73
       ],
       "wall": "paint-grey",
       "top": "paint-grey"
     },
     {
       "interval_m": [
-        3.15,
-        3.31
+        3.35,
+        3.55
       ],
       "wall": "concrete-light",
       "top": "concrete-light"
@@ -34,7 +34,7 @@
     {
       "interval_m": [
         0,
-        3.15
+        3.35
       ],
       "wall": "concrete-light",
       "top": "concrete-light"

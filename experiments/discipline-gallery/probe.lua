@@ -36,6 +36,8 @@ core.register_on_joinplayer(function(pl)
                     here:set_fov(c.fov,false,0)
                     core.after(1,function()
                         p=here
+                        here:set_look_horizontal(c.yaw)
+                        here:set_look_vertical(0)
                         receipt('GALLERY_READY')
                     end)
                 end)
