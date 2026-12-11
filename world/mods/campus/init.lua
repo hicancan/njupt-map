@@ -1,13 +1,31 @@
 -- NJUPT Xianlin campus, one node per metre, generated from njupt-map's authored layers.
--- campus.json is the header, campus.bin the zstd column arrays written by convert.py.
+-- campus.json is the header, campus.bin the zstd column arrays written by src/world/columns.py.
 local path = core.get_modpath("campus")
 local function slurp(name)
 	local f = assert(io.open(path .. "/" .. name, "rb")); local s = f:read("*a"); f:close(); return s
 end
 local H = core.parse_json(slurp("campus.json"))
-local B = core.decompress(slurp("campus.bin"), "zstd")
+assert(type(H) == "table" and H.format == "njupt-campus-columns" and H.version == 1, "unsupported campus column contract")
+local function exact(values, expected)
+	if type(values) ~= "table" or #values ~= #expected then return false end
+	for i, v in ipairs(expected) do if values[i] ~= v then return false end end
+	return true
+end
+local function integer(v) return type(v) == "number" and v == math.floor(v) end
+assert(integer(H.w) and H.w > 0 and integer(H.h) and H.h > 0 and integer(H.x0) and integer(H.z0),
+	"invalid campus grid")
+assert(exact(H.arrays, {"ground:i16", "water:i16", "surf:u8", "building:u16", "base:i16", "top:i16", "colour:u8"}),
+	"unexpected campus plane layout")
+assert(exact(H.surfaces, {"grass", "green", "paving", "concrete", "asphalt", "path", "steps", "water"}),
+	"unexpected campus surface codes")
+assert(H.crs == "EPSG:32650" and type(H.building_ids) == "table" and H.building_ids[1] == ""
+	and type(H.names) == "table" and H.names[1] == "" and #H.names == #H.building_ids
+	and #H.building_ids <= 65536 and type(H.palette) == "table" and #H.palette <= 256,
+	"invalid campus lookup tables")
+local B = assert(core.decompress(slurp("campus.bin"), "zstd"), "cannot decompress campus columns")
 local W, D, X0, Z0 = H.w, H.h, H.x0, H.z0
 local N = W * D
+assert(#B == N * 12, "unexpected campus column payload length")
 local byte = string.byte
 
 local OFF = { ground = 0, water = 2 * N, surf = 4 * N, bld = 5 * N, base = 7 * N, top = 9 * N, col = 11 * N }
@@ -27,6 +45,10 @@ local function reg(name, desc, extra)
 	for k, v in pairs(extra or {}) do def[k] = v end
 	core.register_node("campus:" .. name, def)
 end
+-- Preserve visually identical turf while retaining the authored green semantic in the map.
+local turf = assert(core.registered_nodes["default:dirt_with_grass"])
+core.register_node("campus:green", { description = "校园绿地", tiles = turf.tiles, groups = turf.groups,
+	drop = turf.drop, sounds = turf.sounds, is_ground_content = false })
 reg("paving", "铺地"); reg("concrete", "水泥地"); reg("asphalt", "沥青路"); reg("path", "步道")
 reg("steps", "台阶石"); reg("slab", "楼板")
 reg("glass", "窗玻璃", { drawtype = "glasslike", paramtype = "light", sunlight_propagates = true,
@@ -41,7 +63,7 @@ local C = {
 }
 local SURF = {}
 for k, n in ipairs(H.surfaces) do
-	SURF[k - 1] = ({ grass = C.grass, green = C.grass, water = C.dirt })[n] or core.get_content_id("campus:" .. n)
+	SURF[k - 1] = ({ grass = C.grass, green = core.get_content_id("campus:green"), water = C.dirt })[n] or core.get_content_id("campus:" .. n)
 end
 local WALL = {}
 for i = 0, #H.palette - 1 do WALL[i] = core.get_content_id("campus:wall_" .. i) end
