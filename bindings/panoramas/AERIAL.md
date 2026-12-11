@@ -18,8 +18,10 @@ from UTM **grid** north at pano `ath=0`. The unit vector for heading `H` and hot
 A pitch past 90° crosses the nadir; simply clipping it at 90° is incorrect.
 `wgs84_lonlat` is derived from the fitted pose, not a datum label for the original pin.
 
-**Pin frame.** The tour catalogue supplies raw longitude/latitude but no verified
-coordinate reference system. Compare WGS84, GCJ-02 and BD-09 under a fixed-pin fit
+**Pin frame.** The pinned source README declares that the raw geotags are WGS84.
+That declaration conflicts with the authored map control: using the numbers unchanged
+puts the south-gate pin over a kilometre away. Preserve the raw values and declaration,
+then perform a diagnostic frame comparison rather than silently relabel them. Compare WGS84, GCJ-02 and BD-09 under a fixed-pin fit
 by holding out each entire building label at each station. The approximate
 BD-09→GCJ-02→WGS84 conversion gives by far the smallest median; all three scores are
 retained. Even converted pins are approximate: scenes with large position shifts

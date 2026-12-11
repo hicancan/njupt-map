@@ -1,7 +1,7 @@
 {
   "format": "campus-aerial-oblique-holdout/1",
   "method": "All pixels are independent of the aerial pose solver. Nominal roof elevations or visible wall/grade corners. Report great-circle error in degrees; optional diagnostic refits remove all corners on one entire building at a time, and never change the binding.",
-  "aerial_binding_sha256": "5a01ac5dfd6f2a861828cf8ae856a1aff87ceef5dff22574e23db1bf12b34f9c",
+  "aerial_binding_sha256": "d0a8e65f3991b2cccd9889aebb18e8f45ad1ede8656677a6fd5c2bd6ec9a2cc4",
   "scenes": {
     "xl_air_dssd": {
       "n_features": 5,
@@ -20,7 +20,7 @@
         "max": 1.9461
       },
       "separate_refit_delta_xy_m": 1.0087,
-      "separate_refit_delta_z_m": 2.565,
+      "separate_refit_delta_z_m": 2.5651,
       "separate_refit_delta_yaw_deg": -1.3765,
       "observation_path": "bindings/panoramas/oblique/xl_air_dssd.json",
       "observation_sha256": "a3a576ee4ee38bda42ba668b81c7a14acabd0039204db54f85ed370804749b96",
@@ -35,7 +35,7 @@
           ],
           "binding_projected_px": [
             923.9797,
-            1653.3248
+            1653.3242
           ],
           "spherical_residual_deg": 1.1559
         },
@@ -49,7 +49,7 @@
           ],
           "binding_projected_px": [
             504.0965,
-            1652.1179
+            1652.1173
           ],
           "spherical_residual_deg": 1.2484
         },
@@ -63,9 +63,9 @@
           ],
           "binding_projected_px": [
             1001.2478,
-            1553.4547
+            1553.454
           ],
-          "spherical_residual_deg": 1.7729
+          "spherical_residual_deg": 1.773
         },
         {
           "face": "r",
@@ -77,7 +77,7 @@
           ],
           "binding_projected_px": [
             1095.7507,
-            1611.5818
+            1611.5809
           ],
           "spherical_residual_deg": 2.0154
         },
@@ -91,7 +91,7 @@
           ],
           "binding_projected_px": [
             1244.0904,
-            1596.6708
+            1596.67
           ],
           "spherical_residual_deg": 2.0719
         },
@@ -105,7 +105,7 @@
           ],
           "binding_projected_px": [
             871.8353,
-            1473.9002
+            1473.8998
           ],
           "spherical_residual_deg": 1.8273
         },
@@ -119,7 +119,7 @@
           ],
           "binding_projected_px": [
             957.0289,
-            1525.9911
+            1525.9905
           ],
           "spherical_residual_deg": 1.8404
         },
@@ -133,7 +133,7 @@
           ],
           "binding_projected_px": [
             1075.9518,
-            1518.119
+            1518.1184
           ],
           "spherical_residual_deg": 1.6565
         },
@@ -147,7 +147,7 @@
           ],
           "binding_projected_px": [
             1099.8034,
-            1455.1715
+            1455.1711
           ],
           "spherical_residual_deg": 2.2746
         },
@@ -161,7 +161,7 @@
           ],
           "binding_projected_px": [
             1238.2626,
-            1507.0333
+            1507.0328
           ],
           "spherical_residual_deg": 2.0335
         },
@@ -175,7 +175,7 @@
           ],
           "binding_projected_px": [
             1333.6089,
-            1500.7425
+            1500.742
           ],
           "spherical_residual_deg": 1.4832
         },
@@ -189,7 +189,7 @@
           ],
           "binding_projected_px": [
             1313.0208,
-            1527.6896
+            1527.689
           ],
           "spherical_residual_deg": 1.5926
         },
@@ -203,7 +203,7 @@
           ],
           "binding_projected_px": [
             1513.8075,
-            1589.8095
+            1589.8087
           ],
           "spherical_residual_deg": 0.656
         },
@@ -217,9 +217,9 @@
           ],
           "binding_projected_px": [
             1589.8378,
-            1581.4211
+            1581.4204
           ],
-          "spherical_residual_deg": 1.8986
+          "spherical_residual_deg": 1.8985
         }
       ]
     }
