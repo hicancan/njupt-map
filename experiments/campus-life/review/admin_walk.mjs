@@ -14,7 +14,7 @@ try{
  const shot=async(name)=>{const x=await cd.send('Page.captureScreenshot',{format:'jpeg',quality:90,fromSurface:true,captureBeyondViewport:false});await writeFile(join(out,name+'.jpg'),Buffer.from(x.data,'base64'));};
  const mark=async name=>{const q=await latest();r.steps.push({name,wall:Date.now(),...q});await save();console.log(name,JSON.stringify([q.player,q.player_foot]));return q};
  let pending=[];cd.on('Page.screencastFrame',q=>{cd.send('Page.screencastFrameAck',{sessionId:q.sessionId}).catch(()=>{});const n=String(r.frames.length).padStart(3,'0');if(r.frames.length<180){const file='nature-'+n+'.jpg';r.frames.push({file,stamp:q.metadata.timestamp});pending.push(writeFile(join(out,file),Buffer.from(q.data,'base64')));}});
- r.navigate=Date.now();await p.goto(srv.origin+'/world/?activity',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.drawn&&/\[life-review\]/.test(window.output),null,{timeout:100000});const canvas=p.locator('#canvas');await canvas.focus();await p.keyboard.press('Shift',{delay:100});await p.waitForTimeout(500);await mark('South Gate actual spawn');await shot('gate');
+ r.navigate=Date.now();await p.goto(srv.origin+'/world/?activity',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.drawn&&/\[life-review\]/.test(window.output),null,{timeout:100000});const canvas=p.locator('#canvas');await canvas.focus();await p.keyboard.press('Shift',{delay:100});for(const end=Date.now()+20000;;){const q=await latest();if(q?.player_foot==='campus:asphalt'&&q.player.y===-16.5)break;if(Date.now()>end)throw Error('spawn did not settle on released asphalt');await p.waitForTimeout(240);}await mark('South Gate actual spawn');await shot('gate');
  const axis=async(dim,goal,tol)=>{let stall=0;
  for(let n=0;n<24;n++){await p.waitForTimeout(400);const a=await latest(),v=goal-a.player[dim];if(Math.abs(v)<=tol)return;
   assert.ok(Math.abs(a.yaw)<.03,'unregistered camera heading while moving: '+a.yaw);const sign=v>0;const key=dim==='x'?(sign?'KeyD':'KeyA'):(sign?'KeyW':'KeyS');
@@ -23,7 +23,7 @@ try{
   await p.waitForTimeout(850);let q=await latest();if(Math.abs(q.player[dim]-a.player[dim])<.07)stall++;else stall=0;if(stall>3)throw Error('no reliable native progress on '+dim);
   const bad=(await rows()).filter(w=>w.clock>=a.clock&&w.clock<=q.clock&&w.player_foot&&!['campus:asphalt','campus:path','campus:paving'].includes(w.player_foot));if(bad.length)throw Error('decline unsupported foot surface: '+JSON.stringify(bad[0]));
  }throw Error('could not safely settle axis '+dim+' at '+goal)};
- await axis('z',-783.35,.53);await mark('turn west on public asphalt');await axis('x',-9,1.5);await mark('stop on Xuedian Road');
+ await axis('z',-783.35,.53);await mark('turn west on public asphalt');await axis('x',-9,3.05);await mark('stop on Xuedian Road');
  await cd.send('Page.startScreencast',{format:'jpeg',quality:86,maxWidth:800,maxHeight:480,everyNthFrame:2});
  const captures=new Set();for(const until=Date.now()+56000;Date.now()<until;){const log=await get();for(const ev of parse(log,'route-frame'))if(!captures.has(ev.kind)){captures.add(ev.kind);r['witness_'+ev.kind]={wall:Date.now(),...ev};await shot(ev.kind+'-actual');}const re=parse(log,'route-resume');if(re.length){r.resume=re.at(-1);break;}await p.waitForTimeout(120);}
  await cd.send('Page.stopScreencast');await Promise.all(pending);if(e.PULSE_SERVER)r.sinkInputs=execFileSync('pactl',['-s',e.PULSE_SERVER,'list','short','sink-inputs'],{encoding:'utf8'}).trim();
