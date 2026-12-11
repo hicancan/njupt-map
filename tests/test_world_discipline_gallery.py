@@ -44,6 +44,5 @@ def test_shared_gallery_spans_retained_path_without_sealing_it():
     twin = build(grammar, building["properties"], forms, {}, [],
                  {k: json.loads((ROOT / f"twin/vocabulary/{k}.json").read_bytes())
                   for k in ("components", "materials")})
-    assert {"wood-weathered-dark", "wood-weathered", "paint-colonnade-grey",
-            "concrete-light"} <= set(twin.unique)
-    assert all(twin.unique[key].positions for key in ("wood-weathered", "paint-colonnade-grey"))
+    assert {"granite-grey", "paint-grey", "concrete-light"} <= set(twin.unique)
+    assert all(twin.unique[key].positions for key in ("paint-grey", "concrete-light"))

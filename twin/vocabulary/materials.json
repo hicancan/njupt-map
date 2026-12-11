@@ -1,7 +1,4 @@
 {
-  "wood-weathered": { "base_color": "#896B50", "roughness": 0.88, "metallic": 0.0, "pattern": { "kind": "plain" }, "emission": null },
-  "wood-weathered-dark": { "base_color": "#624731", "roughness": 0.90, "metallic": 0.0, "pattern": { "kind": "plain" }, "emission": null },
-  "paint-colonnade-grey": { "base_color": "#6F7066", "roughness": 0.82, "metallic": 0.0, "pattern": { "kind": "plain" }, "emission": null },
   "alu-grey":       { "base_color": "#8E9399", "roughness": 0.35, "metallic": 0.9, "pattern": { "kind": "metal" }, "emission": null },
   "asphalt":        { "base_color": "#3A3C3F", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "asphalt", "variation": 0.08 }, "emission": null },
   "concrete-light": { "base_color": "#C9C6BF", "roughness": 0.85, "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.05 }, "emission": null },
