@@ -34,6 +34,7 @@ def layout():
     sign = json.loads((VOCAB/'glyphs/university-name.json').read_bytes())
     assert sign['text'] == '南京邮电大学' and len(sign['glyphs']) == 6
     paths = []
+    path_area = 0.
     for i, glyph in enumerate(sign['glyphs']):
         polygons = [Polygon(p['outer'], p['holes']) for p in glyph['polygons']]
         left = min(p.bounds[0] for p in polygons)
@@ -44,7 +45,15 @@ def layout():
                           centre-(left+right)*TEXT_HEIGHT/2, HEIGHT*.80)
             assert q.is_valid and 0 < q.bounds[0] < q.bounds[2] < WIDTH
             assert 0 < q.bounds[1] < q.bounds[3] < HEIGHT
-            paths.append(q)
+            path_area += q.area
+            lean = q.simplify(.005, preserve_topology=True)
+            # Keep an exceptional stroke exactly original rather than silently
+            # erase a corner or counter to satisfy the budget.
+            if (len(lean.interiors) != len(q.interiors)
+                    or q.boundary.hausdorff_distance(lean.boundary) > .0051):
+                lean = q
+            paths.append(lean)
+    assert abs(sum(p.area for p in paths)/path_area-1) < .02
     return materials, sign['material'], paths
 
 
