@@ -8,6 +8,7 @@ from shapely import distance, points
 from shapely.geometry import LineString, shape
 
 from src.map.authored import origin_of, load_layers, project_local
+from src.map.road_markings import paint_rgb
 from .columns import terrain
 from .format import MISSING, SURFACES, read_planes
 from .grid import Grid
@@ -26,7 +27,7 @@ def voxel(top_q):
     return (int(top_q)-5)//8+1, (int(top_q)-5)%8+1
 
 
-def ink_texture(base, mask):
+def ink_texture(base, mask, rgb):
     img=base.copy()
     n=img.width
     assert img.size==(n,n) and n%4==0
@@ -35,7 +36,7 @@ def ink_texture(base, mask):
         if mask & (1<<bit):
             v,u=divmod(bit,4)
             # Luanti's +Y face texture: U grows with +X, V grows with -Z.
-            img.paste((239,238,227),(u*p,(3-v)*p,(u+1)*p,(4-v)*p))
+            img.paste(rgb,(u*p,(3-v)*p,(u+1)*p,(4-v)*p))
     return img
 
 
@@ -96,6 +97,7 @@ def plan(root, mod, header, spec):
     (mod/'facilities.json').write_text(json.dumps(facility,separators=(',',':'))+'\n',
                                       encoding='utf-8', newline='\n')
     mats=json.loads((mod/'materials.json').read_bytes())
+    rgb=paint_rgb(root)
     keys={}
     out=[]
     for (x,z),(top,s) in sorted(cells.items()):
@@ -110,7 +112,7 @@ def plan(root, mod, header, spec):
             target=mod/'textures'/top_texture
             if paint and not target.exists():
                 with Image.open(mod/'textures'/texture) as source:
-                    ink_texture(source.convert('RGB'),paint).save(target)
+                    ink_texture(source.convert('RGB'),paint,rgb).save(target)
             keys[name]=[s,h,texture,top_texture]
         out.append([x,z,y,name])
     report={'schema':'finished-grade-feasibility/1','units_per_m':UNITS,'nodes':keys,'columns':out}

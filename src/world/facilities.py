@@ -13,6 +13,7 @@ from twinview_compile import forecourt, site_furniture, sports
 from twinview_compile.ground_life import at
 
 from src.map.authored import project_local
+from src.map.road_markings import paint_rgb
 
 
 def lines(geometry):
@@ -233,7 +234,7 @@ def build_facilities(root, mod, layers, origin, grid, ground, surf, bld):
                 "ink" if n.startswith("ink_") else n for n in rows.values()).items()))}
     (mod/"facilities.json").write_text(json.dumps(result,separators=(",",":"))+"\n",encoding="utf8")
     textures=mod/"textures"; textures.mkdir(exist_ok=True)
-    for key,rgb in {"ink":"#efeee3","metal":"#54636b","frame":"#d5dadd",
+    for key,rgb in {"ink":paint_rgb(root),"metal":"#54636b","frame":"#d5dadd",
                     "glow":"#ffebbb","basket":"#d4884c","cycle":"#478388"}.items():
         Image.new("RGB",(8,8),rgb).save(textures/f"campus_fac_{key}.png")
     fixture_models(root,mod,used_models)

@@ -28,6 +28,7 @@ def test_envelope_stops_at_other_material_and_reveals_conflicting_anchors():
 
 def test_paint_pattern_keeps_quarter_cell_coordinates():
     base = Image.new('RGB', (16, 16), (1, 2, 3))
-    paint = ink_texture(base, (1 << 0) | (1 << 15))
-    assert paint.getpixel((1, 13)) == paint.getpixel((13, 1)) == (239, 238, 227)
+    rgb = (220, 218, 211)
+    paint = ink_texture(base, (1 << 0) | (1 << 15), rgb)
+    assert paint.getpixel((1, 13)) == paint.getpixel((13, 1)) == rgb
     assert paint.getpixel((1, 1)) == paint.getpixel((13, 13)) == (1, 2, 3)
