@@ -41,7 +41,7 @@ class ReleaseMinetestGameTests(unittest.TestCase):
         fixture_env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1')
         git(['git', 'init', '--quiet', '--object-format=sha1', '--template=', str(checkout)],
             check=True, env=fixture_env)
-        (checkout / 'fixture.txt').write_text('exact pinned source\n', encoding='ascii')
+        (checkout / 'fixture.txt').write_bytes(b'exact pinned source\n')
         git(['git', 'add', 'fixture.txt'], cwd=checkout, check=True, env=fixture_env)
         git(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.org', 'commit',
              '--quiet', '-m', 'fixture source'], cwd=checkout, check=True, env=fixture_env)

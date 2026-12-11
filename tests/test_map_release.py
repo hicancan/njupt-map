@@ -192,20 +192,25 @@ class ReleaseAssetsTests(unittest.TestCase):
                 calls = [call.args[0] for call in commands.call_args_list]
                 modules = [argv[2] for argv in calls if argv[1] == '-m']
                 self.assertEqual(modules[-2:], ['src.world', 'src.world.audit'])
-                self.assertEqual(calls[modules.index('src.world')][3:], ['--mtg', str(self.root / 'offline-source')])
+                option, mtg = calls[modules.index('src.world')][3:]
+                self.assertEqual(option, '--mtg')
+                # Windows can spell the same temporary path with a short or long user name.
+                self.assertEqual(Path(mtg).resolve(), (self.root / 'offline-source').resolve())
                 self.assertIn('build/world/world.pack', calls[modules.index('src.world.audit')])
-                world_asset = str(self.output / 'world.pack')
-                places_asset = str(self.output / PLACES_FILENAME)
-                self.assertEqual(json.loads(stdout.getvalue())['world_pack'], world_asset)
-                self.assertEqual(json.loads(stdout.getvalue())['places'], places_asset)
+                world_asset = (self.output / 'world.pack').resolve()
+                places_asset = (self.output / PLACES_FILENAME).resolve()
+                payload = json.loads(stdout.getvalue())
+                self.assertEqual(Path(payload['world_pack']).resolve(), world_asset)
+                self.assertEqual(Path(payload['places']).resolve(), places_asset)
                 publish = [argv for argv in calls if argv[0] == 'gh']
                 if flags:
                     self.assertEqual(publish, [])
                 else:
                     self.assertEqual(len(publish), 1)
-                    self.assertIn(world_asset, publish[0])
-                    self.assertIn(places_asset, publish[0])
                     self.assertEqual(publish[0][:4], ['gh', 'release', 'create', 'map-v1.2.3'])
+                    attachments = [Path(value).resolve() for value in publish[0][4:publish[0].index('--title')]]
+                    self.assertIn(world_asset, attachments)
+                    self.assertIn(places_asset, attachments)
 
     def test_graph_format_is_not_assumed(self):
         graph = self.root / 'build' / SPACE / 'network.json'
