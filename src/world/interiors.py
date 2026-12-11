@@ -31,21 +31,6 @@ def neighbour(a, dz, dx):
     return out
 
 
-def connected_base(selected, owner, intervals):
-    """Only join touching intervals to the topmost selected solid (never bridge clear space)."""
-    base = selected.copy()
-    for _ in range(len(intervals)):
-        changed = False
-        for mask, bottom, top in intervals:
-            hit = mask & owner & (bottom < base) & (top >= base)
-            if hit.any():
-                base[hit] = bottom
-                changed = True
-        if not changed:
-            break
-    return base
-
-
 def room_layout(plate, room_masks, core_masks, points, grid):
     """Leave a passable corridor-side and room-side witness for every generated doorway."""
     deck = np.where(plate, COMMON, VOID).astype('u1')
@@ -160,7 +145,6 @@ def build_interiors(root: Path, mod: Path):
         p = f['properties']
         points[p['parent']].append((local(f),opening(f),p['id']))
     stats, levels, flights, doors, skipped = Counter(), [], [], [], {}
-    patches = []
     blob = bytearray()
     for bid, records in sorted(floors.items()):
         idx = header['building_ids'].index(bid)
@@ -176,18 +160,6 @@ def build_interiors(root: Path, mod: Path):
         base, top, ground = (planes[k][crop] for k in ('base','top','ground'))
         seats,counts = np.unique(ground[owner]+1,return_counts=True)
         seat = int(seats[np.argmax(counts)])
-        intervals = [(grid.mask(local(f)),seat+round(f['properties']['base']),seat+max(3,round(f['properties']['top'])))
-                     for f in forms[bid]]
-        new = connected_base(base,owner,intervals)
-        stats['joined_roof_cap_columns'] += int(np.count_nonzero(new!=base))
-        for j in range(grid.height):
-            changed = np.flatnonzero(base[j] != new[j])
-            if not len(changed):
-                continue
-            split = np.flatnonzero((np.diff(changed)!=1) | (np.diff(new[j,changed])!=0))+1
-            for run in np.split(changed,split):
-                patches.append([z0+j, x0+int(run[0]), x0+int(run[-1]), int(new[j,run[0]])])
-        base = new
         layout = storey_layout(p['levels'],p['height_m'],authored=p.get('storey_heights_m'))
         previous = None
         for level,fid in sorted(records):
@@ -235,7 +207,9 @@ def build_interiors(root: Path, mod: Path):
     stats.update(dict(buildings=len(floors),plates=len(levels),rooms=len(layers['rooms']),
                       doors=len(doors),rooms_with_door=len({d['room'] for d in doors}),stairs=len(flights),
                       room_door_points=len(layers['room_doors']),cores=len(layers['cores'])))
-    result = dict(version=1,levels=levels,bases=patches,doors=doors,flights=flights,skipped=skipped,bytes=len(blob),stats=dict(stats))
+    # Keep the legacy field readable by runtime v1. Columns already carry the
+    # connected exterior for every building, whether or not it has interior data.
+    result = dict(version=1,levels=levels,bases=[],doors=doors,flights=flights,skipped=skipped,bytes=len(blob),stats=dict(stats))
     (mod/'interiors.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     return result
 
