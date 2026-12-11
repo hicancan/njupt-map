@@ -1,12 +1,15 @@
 """The staged archive is readable without its checkout or observations."""
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from src.map.release_assets import MAP_SOURCE_FILES, QA_FILES, SPACE, SPACE_FILES, TWIN_BASE, stage_release
+from src.map.release_assets import (MAP_SOURCE_FILES, QA_FILES, SPACE, SPACE_FILES, TWIN_BASE,
+                                    WORLD_BASE, WORLD_PACK, stage_release)
 from twinview_compile.pack import Section, write
 
 
@@ -35,6 +38,13 @@ class ReleaseAssetsTests(unittest.TestCase):
         file(Path('build') / SPACE / 'basemap.pmtiles', b'obsolete')
         file('observations/local/source.png', b'reference')
         file('map/layers/work-in-progress.png', b'not authored input')
+        # stage_release consumes a read-only pack bound to its independent audit.
+        self.world = self.root / 'build' / 'world' / WORLD_PACK
+        file(f'build/world/{WORLD_PACK}', b'fixture world asset')
+        self.audit = self.root / 'build/world/audit/report.json'
+        file('build/world/audit/report.json', json.dumps({
+            'passed': True, 'pack_sha256': sha256(self.world.read_bytes()).hexdigest(),
+        }).encode())
         self.twin = self.root / 'build' / 'twin'
         sources = Path(__file__).resolve().parents[1]
         for name in ('map/terrain-region/index.json', 'twin/landscape/vertical-datum.json'):
@@ -47,8 +57,11 @@ class ReleaseAssetsTests(unittest.TestCase):
         assets = stage_release(self.root, self.output, 'map-v1.2.3')
         release = json.loads(assets.manifest.read_bytes())
         self.assertEqual(assets.archive.name, 'njupt-map-v1.2.3.tar.gz')
-        self.assertEqual(release['formats'], {'twin': 'njupt-twin/2', 'wayfind': 'wayfind-graph/2'})
+        self.assertEqual(release['formats'], {'twin': 'njupt-twin/2', 'wayfind': 'wayfind-graph/2',
+                                             'world': 'luanti-world-pack/1'})
         self.assertEqual(release['twin']['base'], 'space/仙林/twin')
+        self.assertEqual(release['world'], {'base': 'space/仙林/world', 'pack': 'world.pack'})
+        world_key = f"{release['world']['base']}/{release['world']['pack']}"
         expected = json.loads((self.root / 'twin/landscape/vertical-datum.json').read_bytes())
         rights = release['source_notices']
         self.assertEqual(rights['elevation']['attribution'], expected['attribution'])
@@ -60,7 +73,7 @@ class ReleaseAssetsTests(unittest.TestCase):
                 'manifest.json', 'map/layers/buildings.geojson',
                 *(f'map/{name}' for name in MAP_SOURCE_FILES),
                 *((SPACE / name).as_posix() for name in SPACE_FILES),
-                (TWIN_BASE / 'manifest.json').as_posix(), (TWIN_BASE / 'twin.pack').as_posix(),
+                (TWIN_BASE / 'manifest.json').as_posix(), (TWIN_BASE / 'twin.pack').as_posix(), world_key,
             })
             for name, attachment in (('manifest.json', assets.twin_manifest), ('twin.pack', assets.twin_pack)):
                 key = (TWIN_BASE / name).as_posix()
@@ -68,6 +81,10 @@ class ReleaseAssetsTests(unittest.TestCase):
                 self.assertEqual(attachment.read_bytes(), data)
                 self.assertEqual(tar.extractfile(key).read(), data)
                 self.assertEqual(release['artifacts'][key], {'bytes': len(data), 'sha256': sha256(data).hexdigest()})
+            self.assertEqual(assets.world_pack.name, 'world.pack')
+            self.assertEqual(assets.world_pack.read_bytes(), self.world.read_bytes())
+            self.assertEqual((self.output / world_key).read_bytes(), assets.world_pack.read_bytes())
+            self.assertEqual(tar.extractfile(world_key).read(), assets.world_pack.read_bytes())
             self.assertEqual(set(release['artifacts']), {name for name in names if name.startswith('space/')})
             for name, receipt in release['artifacts'].items():
                 data = tar.extractfile(name).read()
@@ -92,6 +109,44 @@ class ReleaseAssetsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'DEFLATE'):
             stage_release(self.root, self.output, 'map-v1.2.3')
         self.assertFalse(self.output.exists())
+
+    def test_world_pack_requires_a_passing_audit_of_the_pack_not_the_loose_columns(self):
+        original = json.loads(self.audit.read_bytes())
+        for update in ({'passed': False}, {'pack_sha256': None}, {'pack_sha256': '0' * 64}):
+            with self.subTest(update=update):
+                self.audit.write_text(json.dumps({**original, **update}), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'world pack'):
+                    stage_release(self.root, self.output, 'map-v1.2.3')
+                self.assertFalse(self.output.exists())
+        self.audit.write_text(json.dumps(original), encoding='utf-8')
+        self.world.write_bytes(self.world.read_bytes() + b'changed')
+        with self.assertRaisesRegex(ValueError, 'world pack'):
+            stage_release(self.root, self.output, 'map-v1.2.3')
+        self.assertFalse(self.output.exists())
+
+    def test_cli_audits_before_staging_and_publishes_the_checked_attachment(self):
+        from src.map import release
+        from contextlib import redirect_stdout
+        import io
+        for flags in (['--dry-run'], []):
+            with self.subTest(flags=flags), patch.object(release, 'ROOT', self.root), \
+                    patch.dict(os.environ, {'MTG': str(self.root / 'offline-source')}), \
+                    patch.object(release.subprocess, 'run') as commands, redirect_stdout(io.StringIO()) as stdout:
+                release.main(['map-v1.2.3', '--output', str(self.output), *flags])
+                calls = [call.args[0] for call in commands.call_args_list]
+                modules = [argv[2] for argv in calls if argv[1] == '-m']
+                self.assertEqual(modules[-2:], ['src.world', 'src.world.audit'])
+                self.assertEqual(calls[modules.index('src.world')][3:], ['--mtg', str(self.root / 'offline-source')])
+                self.assertIn('build/world/world.pack', calls[modules.index('src.world.audit')])
+                world_asset = str(self.output / 'world.pack')
+                self.assertEqual(json.loads(stdout.getvalue())['world_pack'], world_asset)
+                publish = [argv for argv in calls if argv[0] == 'gh']
+                if flags:
+                    self.assertEqual(publish, [])
+                else:
+                    self.assertEqual(len(publish), 1)
+                    self.assertIn(world_asset, publish[0])
+                    self.assertEqual(publish[0][:4], ['gh', 'release', 'create', 'map-v1.2.3'])
 
     def test_graph_format_is_not_assumed(self):
         graph = self.root / 'build' / SPACE / 'network.json'

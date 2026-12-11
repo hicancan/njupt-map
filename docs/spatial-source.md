@@ -113,9 +113,11 @@ Ways with `kind: crossing` remain in
 the network for routing but are omitted from the visual preview so
 carriageway connectors do not render as ladder rungs.
 
-The `map-vX.Y.Z` release workflow builds and verifies both the authored map
-and the twin. The archive contains the authored layers, campus entities, indoor geometry,
-Graph/2 and the Twinview scene. Each artifact receipt is keyed by its exact archive-relative path. The release manifest declares `formats.twin: "njupt-twin/2"` and
+The `map-vX.Y.Z` release workflow builds and verifies the authored map,
+its Twinview scene and its playable world. The archive contains the authored
+layers, campus entities, indoor geometry, Graph/2 and both scene packages.
+Each artifact receipt is keyed by its exact archive-relative path. The release
+manifest declares `formats.twin: "njupt-twin/2"` and
 `twin.base: "space/仙林/twin"`; that directory inside the archive holds the
 canonical `manifest.json` and `twin.pack` with exact byte sizes and SHA-256
 digests. Standalone downloads of the same two files are named
@@ -123,7 +125,20 @@ digests. Standalone downloads of the same two files are named
 `formats.wayfind` names the format written in `network.json`; the indoor
 graph requires a graph/2 router. Keep the release tag and downstream data
 promotion on hold until the clients and data publisher use that format.
-The engineering checks do not create a release.
+The Luanti world has an independent pointer: join `world.base` and
+`world.pack` to resolve `space/仙林/world/world.pack` in the archive.
+`formats.world` is `luanti-world-pack/1`: one Zstandard-compressed tar with
+top-level `luanti/`. The versioned Luanti column schema is documented in
+[the world contract](../world/README.md). The standalone release attachment
+`world.pack` contains the exact same bytes and can be checked against the
+canonical path's `artifacts` SHA-256 and length. A passing per-cell audit
+is required for those exact compressed bytes, not merely for the loose columns.
+For a local full rehearsal, run
+`uv run --locked python -m src.map.release map-v1.2.3 --dry-run`.
+The release command fetches the exact `world/minetest-game.rev` from public
+Minetest Game over HTTPS with no credentials or redirects. For an offline
+rehearsal, set `MTG` to a local Git checkout containing that commit.
+The engineering checks and the dry run do not create a release.
 
 A host serving the twin should give the versioned pack
 `Content-Type: application/octet-stream` and

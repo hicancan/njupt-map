@@ -15,6 +15,9 @@ from twinview_compile.pack import FORMAT, PACK_NAME, read_packed_section, valida
 
 SPACE = Path('space', '仙林')
 TWIN_BASE = SPACE / 'twin'
+WORLD_BASE = SPACE / 'world'
+WORLD_PACK = 'world.pack'
+WORLD_FORMAT = 'luanti-world-pack/1'
 SPACE_FILES = ('entities.json', 'network.json', 'indoor.json')
 MAP_SOURCE_FILES = ('campus.qgs', 'terrain-grade.json')
 QA_FILES = ('basemap.geojson', 'basemap-preview.png', 'checks.json')
@@ -26,6 +29,7 @@ class ReleaseAssets:
     manifest: Path
     twin_manifest: Path
     twin_pack: Path
+    world_pack: Path
 
 
 def _receipt(data: bytes):
@@ -52,13 +56,22 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
     for span in (layout['eager'], layout['palette'], *layout['chunks']):
         read_packed_section(twin_pack, span)
 
+    # The independent full-grid audit must cover the compressed bytes shipped here,
+    # not loose generator columns or a previous successful build.
+    world = root / 'build' / 'world'
+    world_pack = (world / WORLD_PACK).read_bytes()
+    audit = json.loads((world / 'audit' / 'report.json').read_bytes())
+    if audit.get('passed') is not True or audit.get('pack_sha256') != hashlib.sha256(world_pack).hexdigest():
+        raise ValueError('world pack has no passing audit for these bytes')
+
     manifest = {
         'map_version': version,
         'built_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'crs': 'EPSG:4326',
         'coordinates': '7-decimal WGS84',
-        'formats': {'twin': FORMAT, 'wayfind': graph_format},
+        'formats': {'twin': FORMAT, 'wayfind': graph_format, 'world': WORLD_FORMAT},
         'twin': {'base': TWIN_BASE.as_posix()},
+        'world': {'base': WORLD_BASE.as_posix(), 'pack': WORLD_PACK},
         'source_notices': release_notices(root, layout),
         'layers': {},
         'artifacts': {},
@@ -85,6 +98,8 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
         path = TWIN_BASE / name
         stage_artifact(path, data)
 
+    stage_artifact(WORLD_BASE / WORLD_PACK, world_pack)
+
     qa_space = root / 'build' / 'qa' / SPACE.name
     qa_space.mkdir(parents=True, exist_ok=True)
     for name in QA_FILES:
@@ -98,6 +113,8 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
     twin_manifest_asset, twin_pack_asset = output / 'twin-manifest.json', output / PACK_NAME
     twin_manifest_asset.write_bytes(twin_manifest)
     twin_pack_asset.write_bytes(twin_pack)
+    world_pack_asset = output / WORLD_PACK
+    world_pack_asset.write_bytes(world_pack)
     archive = output / f'njupt-map-{version.removeprefix("map-")}.tar.gz'
     with tarfile.open(archive, 'w:gz') as tar:
         for name in MAP_SOURCE_FILES:
@@ -109,5 +126,7 @@ def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
         for name in ('manifest.json', PACK_NAME):
             path = TWIN_BASE / name
             tar.add(output / path, arcname=path.as_posix())
+        path = WORLD_BASE / WORLD_PACK
+        tar.add(output / path, arcname=path.as_posix())
         tar.add(release_manifest, arcname='manifest.json')
-    return ReleaseAssets(archive, release_manifest, twin_manifest_asset, twin_pack_asset)
+    return ReleaseAssets(archive, release_manifest, twin_manifest_asset, twin_pack_asset, world_pack_asset)
