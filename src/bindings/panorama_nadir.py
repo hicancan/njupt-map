@@ -33,7 +33,7 @@ def photo_fit(uv,xyz,seed):
 
 def read_photo_controls(root,terrain,scenes):
     files=sorted((Path(root)/'bindings/panoramas/nadir').glob('*.json'))
-    features={f['properties']['id']:f for fs in load_layers(root,['buildings','ways']).values() for f in fs}
+    features={f['properties']['id']:f for fs in load_layers(root,['buildings','ways','greens']).values() for f in fs}
     controls={}
     for path in files:
         doc=json.loads(path.read_text()); sid=doc['source']; size=doc['size_px']
