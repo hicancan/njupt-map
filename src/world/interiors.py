@@ -13,7 +13,7 @@ import zstandard
 from src.map.authored import load_layers, origin_of, project_local
 from src.map.openings import opening
 from src.map.storey_levels import floor_index, storey_layout
-from .format import ARRAYS
+from .format import read_planes
 from .grid import Grid
 
 VOID, COMMON, ROOM, WALL, DOOR_X, DOOR_Z, STAIR, WC, LIFT = range(9)
@@ -140,12 +140,7 @@ def build_interiors(root: Path, mod: Path):
     root, mod = Path(root), Path(mod)
     header = json.loads((mod/'campus.json').read_bytes())
     H,W = header['h'],header['w']
-    raw = zstandard.ZstdDecompressor().decompress((mod/'campus.bin').read_bytes())
-    offset, planes = 0, {}
-    for key, _, dtype in ARRAYS:
-        a = np.frombuffer(raw,dtype=dtype,count=H*W,offset=offset).reshape(H,W)
-        planes[key] = a
-        offset += a.nbytes
+    planes = read_planes(mod/'campus.bin', W, H)
     layers = load_layers(root,names=LAYERS)
     origin = origin_of(layers)
     def local(f):
@@ -243,3 +238,38 @@ def build_interiors(root: Path, mod: Path):
     result = dict(version=1,levels=levels,bases=patches,doors=doors,flights=flights,skipped=skipped,bytes=len(blob),stats=dict(stats))
     (mod/'interiors.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     return result
+
+
+
+def reserve_hosts(mod, interior, grid, bases):
+    """Conservative forbidden hosts: any interior output or connected exterior shell.
+
+    Even if a floor cell currently emits air above it, keep it reserved: stairs,
+    doorway leaves or other later interior edits must never disappear on mesh insertion.
+    """
+    raw = zstandard.ZstdDecompressor().decompress((mod/'interiors.bin').read_bytes())
+    merged = bases.copy()
+    for z, first, last, base in interior['bases']:
+        merged[z-grid.z0, first-grid.x0:last-grid.x0+1] = base
+
+    stair_cells = set()
+    for flight in interior['flights']:
+        for step in range(flight['rise']):
+            x = flight['x'] + step*flight['dx']
+            z = flight['z'] + step*flight['dz']
+            y = flight['y'] + step + 1
+            stair_cells.update((x, y+offset, z) for offset in range(3))
+
+    def reserved(pos):
+        x, y, z = pos
+        if pos in stair_cells:
+            return True
+        for row in interior['levels']:
+            if (row['y'] <= y < row['y']+row['height'] and row['x'] <= x < row['x']+row['w']
+                    and row['z'] <= z < row['z']+row['h']):
+                i = row['offset'] + (z-row['z'])*row['w'] + (x-row['x'])
+                if raw[i] & 127:  # reserved authored plate cell; 128 is the roof-protection flag
+                    return True
+        return False
+
+    return merged, reserved

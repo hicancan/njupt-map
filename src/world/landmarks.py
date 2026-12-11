@@ -19,7 +19,10 @@ from twinview_compile.entry_transitions import resolve
 from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import flat, walls
 
-from src.map.authored import project_local
+from src.map.authored import load_layers, project_local
+from .format import read_planes
+from .grid import Grid
+from .interiors import reserve_hosts
 from src.map.storey_levels import storey_layout
 
 
@@ -180,7 +183,17 @@ def anchors(e, n, u):
         yield (x + dx, y + dy, z + dz)
 
 
-def write_landmarks(root, mod, layers, origin, grid, ground, water, building_ids, ids, base, top):
+def build_landmarks(root, mod, header, interior):
+    grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
+    planes = read_planes(mod/"campus.bin", grid.width, grid.height)
+    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens"))
+    bases, reserved = reserve_hosts(mod, interior, grid, planes["base"])
+    return write_landmarks(root, mod, layers, header, grid, planes, bases, reserved)
+
+
+def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserved):
+    origin, ids = header["origin_easting_northing"], header["building_ids"]
+    ground, water, building_ids, base, top = (planes[k] for k in ("ground","water","building","base","top"))
     local = lambda geom: project_local(geom, origin)
     vocab = {key: read(root / f"twin/vocabulary/{key}.json") for key in ("materials", "components")}
     subjects = [*building_subjects(root, layers, local, vocab), *landscape_subjects(root, layers, local, vocab)]
@@ -205,7 +218,8 @@ def write_landmarks(root, mod, layers, origin, grid, ground, water, building_ids
         x, y, z = pos
         j, i = ij(x, z)
         return (y > max(ground[j, i], water[j, i])
-                and not (building_ids[j, i] and base[j, i] <= y < top[j, i]))
+                and not (building_ids[j, i] and shell_bases[j, i] <= y < top[j, i])
+                and not reserved(pos))
 
     for subject in subjects:
         means = np.concatenate([a for _, a in subject.surfaces])
