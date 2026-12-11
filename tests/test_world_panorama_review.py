@@ -7,9 +7,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 import pytest
 
-from src.world.review.camera import basis, crop, FACE_BASIS, face_ray, recipe, rotation, world_angles
-from src.world.review.capture import check_pins, pin_points, COLORS, probe_pack
-from src.world.review.gate import compare, evaluate, REQUIRED
+from src.world.review.camera import basis, crop, FACE_BASIS, face_ray, recipe, rotation, sha, world_angles
+from src.world.review.capture import check_clean_game, check_pins, pin_points, COLORS, probe_pack
+from src.world.review.gate import compare, evaluate, load_frame, REQUIRED
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -76,6 +76,41 @@ def test_fiducials_fail_even_if_game_is_a_real_image():
         d.rectangle((x-4,y-4,x+4,y+4),fill=rgb)
     assert max(m['residual_px'] for m in check_pins(im,cfg))<1
     assert probe_pack(cfg)==probe_pack(cfg)
+
+
+def test_server_ack_and_matching_hash_cannot_hide_stale_calibration_frame(tmp_path):
+    cfg = recipe('test', binding(), 2, 1, width=480, height=270)
+    clean = Image.new('RGB', (cfg['width'], cfg['height']), 'grey')
+    cal = clean.copy()
+    targets = pin_points(cfg)[1]
+
+    def draw_pin(draw, index):
+        x,y = (round(p-.5) for p in targets[index])
+        draw.rectangle((x-4, y-4, x+4, y+4), fill=COLORS[index])
+
+    for i in range(3):
+        draw_pin(ImageDraw.Draw(cal), i)
+    game = clean.copy()
+    # Even one retained waypoint makes the frame ineligible.
+    draw_pin(ImageDraw.Draw(game), 1)
+    check_clean_game(clean, cfg)
+    with pytest.raises(ValueError, match='calibration marker remains'):
+        check_clean_game(game, cfg)
+    cal.save(tmp_path/'calibration.png')
+    clean.save(tmp_path/'reference.png')
+    game.save(tmp_path/'game.png')
+    data = {'format': 'world-panorama-frame-v1', 'camera': cfg,
+            'pins': check_pins(cal, cfg), 'faces_sha256': {f: f for f in 'frblud'}}
+    capture = tmp_path/'capture.json'
+    for frame in ('game', 'reference', 'calibration'):
+        data[frame+'_sha256'] = sha(tmp_path/f'{frame}.png')
+    capture.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match='calibration marker remains'):
+        load_frame(tmp_path)
+    clean.save(tmp_path/'game.png')
+    data['game_sha256'] = sha(tmp_path/'game.png')
+    capture.write_text(json.dumps(data))
+    assert load_frame(tmp_path) == data
 
 
 def test_photo_similarity_or_unlocated_place_cannot_pass(tmp_path):

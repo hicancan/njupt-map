@@ -53,18 +53,27 @@ def probe_pack(cfg):
     return zstd.ZstdCompressor().compress(buf.getvalue())
 
 
-def check_pins(image, cfg):
-    arr = np.asarray(image.convert('RGB')).astype(np.int16)
+def _rgb_frame(image, cfg):
     if image.size != (cfg['width'], cfg['height']):
         raise ValueError(f'wrong raster size {image.size}')
+    return np.asarray(image.convert('RGB')).astype(np.int16)
+
+
+def _pin_pixels(arr, target, rgb):
+    x, y = target
+    # Tight color signature + local ROI, masks daylight-sensitive incidental materials.
+    x0, y0 = max(0, math.floor(x)-32), max(0, math.floor(y)-32)
+    box = arr[y0:math.ceil(y)+33, x0:math.ceil(x)+33]
+    yy, xx = np.where(np.max(np.abs(box-np.array(rgb)), axis=2) <= 3)
+    return xx, yy, x0, y0
+
+
+def check_pins(image, cfg):
+    arr = _rgb_frame(image, cfg)
     _, targets = pin_points(cfg)
     result = []
     for target, rgb in zip(targets, COLORS):
-        x, y = target
-        # Tight color signature + local ROI, masks daylight-sensitive incidental materials.
-        x0, y0 = max(0,math.floor(x)-32), max(0,math.floor(y)-32)
-        box = arr[y0:math.ceil(y)+33,x0:math.ceil(x)+33]
-        yy,xx = np.where(np.max(np.abs(box-np.array(rgb)),axis=2)<=3)
+        xx, yy, x0, y0 = _pin_pixels(arr, target, rgb)
         if len(xx) < 9:
             raise ValueError(f'calibration marker missing at {target}: {len(xx)} pixels')
         cx, cy = float(np.median(xx))+.5+x0, float(np.median(yy))+.5+y0
@@ -73,6 +82,16 @@ def check_pins(image, cfg):
             raise ValueError(f'marker off by {err:.2f}px at {target}')
         result.append({'requested_px':target, 'readback_px':[cx,cy], 'residual_px':err, 'matched_pixels':len(xx)})
     return result
+
+
+def check_clean_game(image, cfg):
+    """Reject a stale compositor frame even when the server acknowledged clear."""
+    arr = _rgb_frame(image, cfg)
+    _, targets = pin_points(cfg)
+    for target, rgb in zip(targets, COLORS):
+        xx, _, _, _ = _pin_pixels(arr, target, rgb)
+        if len(xx) >= 9:
+            raise ValueError(f'calibration marker remains in the game frame at {target}')
 
 
 class Serve(http.server.SimpleHTTPRequestHandler):
@@ -143,9 +162,24 @@ async def shoot(url, cfg, out, chrome):
                 or abs(cfg['pitch_luanti_rad']-receipt['pitch'])>.003
                 or abs(cfg['fov_setting']-receipt['fov'])>.05):
                 raise ValueError(f'camera readback changed: {receipt}')
-            await asyncio.sleep(3)
-            await pg.screenshot(clip=box,path=out/'game.png',timeout=90000)
+            # The server log precedes receipt of the HUD removal on the client.
+            # Wait for new compositor work, then prove that the actual screenshot
+            # no longer contains the calibrated controls. Never save a stale try.
+            for attempt in range(6):
+                await asyncio.wait_for(pg.evaluate(
+                    "() => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)))"
+                ), timeout=30)
+                pixels = await pg.screenshot(clip=box, timeout=90000)
+                with Image.open(io.BytesIO(pixels)) as game:
+                    try:
+                        check_clean_game(game, cfg)
+                        break
+                    except ValueError:
+                        if attempt == 5:
+                            raise
+                await asyncio.sleep(1)
             if errors: raise RuntimeError(str(errors[0]))
+            (out/'game.png').write_bytes(pixels)
             return dict(engine=receipt,pins=pins,browser_version=b.version)
         finally:
             (out/'console.log').write_text('\n'.join(logs),encoding='utf-8')

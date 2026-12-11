@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 from .camera import sha, recipe, supported
-from .capture import check_pins
+from .capture import check_clean_game, check_pins
 
 REQUIRED = ('xl_gro_nm','xl_gro_nmgc','xl_gro_xzl','xl_gro_jiao1','xl_gro_tusuguan','xl_gro_n1st')
 
@@ -57,10 +57,11 @@ def load_frame(directory):
     if pins != data['pins']: raise ValueError('calibration readback differs')
     if set(data['faces_sha256'])!=set('frblud'):
         raise ValueError('incomplete raw cube fingerprint')
-    for n in ['game','reference']:
-        with Image.open(directory/f'{n}.png') as i:
-            if i.size != (cfg['width'],cfg['height']):
-                raise ValueError('png size differs from camera')
+    with Image.open(directory/'game.png') as im:
+        check_clean_game(im, cfg)
+    with Image.open(directory/'reference.png') as im:
+        if im.size != (cfg['width'], cfg['height']):
+            raise ValueError('png size differs from camera')
     return data
 
 
