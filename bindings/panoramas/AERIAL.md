@@ -42,7 +42,7 @@ Their displayed hotspot angles, too, are not survey observations.
 
 **Real photograph refinement.** Where identifiable at full D-face resolution,
 `nadir/*.json` ties specific image pixels to authored exterior-ring corners or
-path junctions. Each records the physical target, original pixel frame, feature ID
+path junctions or lawn borders. Each records the physical target, original pixel frame, feature ID
 and exact source vertex; changed vertex coordinates or roof heights require review.
 Triangulated authored grade (linear interpolation with nearest fallback, before
 game voxelisation) supplies target height, plus the authored nominal height for

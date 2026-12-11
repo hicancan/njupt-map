@@ -284,7 +284,7 @@ def solve(root=ROOT):
         res[sid]['peer_bearing_median_abs_deg']=rnd(np.median([abs(d[0]) for d in errs])) if errs else None
         res[sid]['peer_angular_error_deg']=stats([d[2] for d in errs])
     source_paths=['observations/panoramas/scenes.json','bindings/panoramas/aerial-controls.json',
-                  'map/layers/campuses.geojson','map/layers/buildings.geojson','map/layers/ways.geojson','map/layers/terrain.geojson']
+                  'map/layers/campuses.geojson','map/layers/buildings.geojson','map/layers/ways.geojson','map/layers/greens.geojson','map/layers/terrain.geojson']
     # Negative sign expresses panorama heading from geographic north, not north's
     # panorama azimuth. Compare both signs in the grid frame, never fit the compass.
     from pyproj import Proj

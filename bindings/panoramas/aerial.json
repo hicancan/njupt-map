@@ -12,8 +12,10 @@
     "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
     "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
     "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
     "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
     "bindings/panoramas/nadir/xl_air_jxlq.json": "b1c6802458141c42934d20dccd8c49ce563aa8133f81ce036cba41b92aedf9da",
+    "bindings/panoramas/nadir/xl_air_nanmen.json": "bc76ba11bfe243b8552c03e69c452d2b84d3a6becd04b2acad6d148f05b5ac74",
     "bindings/panoramas/nadir/xl_air_suseq.json": "c1e8acd18e310f240cb8a7e7d9ea06e53878aab52d6a8c7ac08ccfd39ed9821e",
     "bindings/panoramas/nadir/xl_air_xuekelou.json": "ff387571d0a83172097c1506e46487ddcd26edf313d17b1e1b77fd2a2827d8fb",
     "bindings/panoramas/nadir/xl_air_xybq.json": "31f6a854a580250d7136de8a162adf81341e9a1ccdc78321d165f4338b88ce2f"
@@ -23,15 +25,15 @@
       "n": 7,
       "median": 5.0643,
       "p90": 20.152,
-      "rmse": 15.0944,
+      "rmse": 15.046,
       "max": 37.8475
     },
     "plus": {
       "n": 7,
       "median": 96.0484,
-      "p90": 149.7252,
-      "rmse": 102.6083,
-      "max": 161.0843
+      "p90": 150.1975,
+      "rmse": 102.8737,
+      "max": 162.2651
     }
   },
   "geotag_frame": "BD-09",
@@ -75,52 +77,78 @@
   },
   "final_pose_caption_error_deg": {
     "n": 49,
-    "median": 3.5054,
-    "p90": 9.3919,
-    "rmse": 10.1859,
+    "median": 3.3862,
+    "p90": 11.9564,
+    "rmse": 10.2526,
     "max": 37.851
   },
   "nadir_fit_horizontal_miss_m": {
-    "n": 48,
-    "median": 1.4543,
-    "p90": 3.8764,
-    "rmse": 2.2758,
+    "n": 60,
+    "median": 1.2451,
+    "p90": 3.0339,
+    "rmse": 2.0817,
     "max": 5.7152
   },
   "nadir_whole_feature_holdout_m": {
-    "n": 48,
-    "median": 2.271,
-    "p90": 6.2499,
-    "rmse": 3.8469,
+    "n": 60,
+    "median": 2.0415,
+    "p90": 5.4529,
+    "rmse": 3.4919,
     "max": 11.2598
   },
   "unfitted_peer_abs_down_deg": {
     "n": 33,
     "median": 2.5691,
-    "p90": 6.2458,
-    "rmse": 4.1382,
-    "max": 13.3951
+    "p90": 6.4244,
+    "rmse": 4.3868,
+    "max": 14.739
   },
   "unfitted_peer_abs_yaw_deg": {
     "n": 33,
     "median": 3.3071,
     "p90": 7.0741,
-    "rmse": 5.2347,
+    "rmse": 5.1936,
     "max": 17.186
   },
   "unfitted_peer_error_deg": {
     "n": 33,
     "median": 5.0276,
     "p90": 9.5183,
-    "rmse": 6.6689,
+    "rmse": 6.7945,
     "max": 17.7981
   },
   "scenes": {
     "xl_air_nanmen": {
       "status": "estimated",
-      "method": "building-caption-proxies",
+      "method": "nadir-photo-control",
       "status_scope": "approximate registration; not a surveyed pose",
-      "photo_control": null,
+      "photo_control": {
+        "used_for_pose": true,
+        "source": "bindings/panoramas/nadir/xl_air_nanmen.json",
+        "n_authored_features": 3,
+        "caption_only_photo_miss_m": {
+          "n": 12,
+          "median": 16.1319,
+          "p90": 19.0002,
+          "rmse": 16.4155,
+          "max": 20.1472
+        },
+        "fit_horizontal_miss_m": {
+          "n": 12,
+          "median": 1.0192,
+          "p90": 1.3147,
+          "rmse": 0.9745,
+          "max": 1.4681
+        },
+        "withheld_feature_horizontal_miss_m": {
+          "n": 12,
+          "median": 1.2214,
+          "p90": 1.8333,
+          "rmse": 1.3317,
+          "max": 2.1193
+        },
+        "method": "Horizontal ray/grade-at-target reprojection residual (not geodetic camera position error). Leave one entire authored feature out; nearby features can share survey or image biases. Only replace caption pose if held median improves and P90 <20 m."
+      },
       "caption_only_pose": [
         72.3007,
         -805.2917,
@@ -136,17 +164,17 @@
         -810.9533
       ],
       "xy_m": [
-        72.3007,
-        -805.2917
+        58.7978,
+        -809.1762
       ],
       "wgs84_lonlat": [
-        118.92645554,
-        32.10850948
+        118.92631176,
+        32.10847663
       ],
-      "z_m": 77.4068,
-      "height_agl_m": 94.6747,
-      "heading_deg": 77.0601,
-      "geotag_shift_m": 8.7352,
+      "z_m": 84.7962,
+      "height_agl_m": 101.9942,
+      "heading_deg": 78.241,
+      "geotag_shift_m": 7.0776,
       "fixed_pin_control_error_deg": {
         "n": 8,
         "median": 4.7866,
@@ -170,14 +198,14 @@
       },
       "control_loo_rmse_deg": 10.9932,
       "loo_position_shift_m": {
-        "n": 8,
-        "median": 5.9483,
-        "p90": 27.5394,
-        "rmse": 17.613,
-        "max": 43.5283
+        "n": 3,
+        "median": 0.4303,
+        "p90": 0.7053,
+        "rmse": 0.5307,
+        "max": 0.7741
       },
-      "loo_heading_mad_deg": 0.8077,
-      "loo_height_mad_m": 1.0897,
+      "loo_heading_mad_deg": 0.1996,
+      "loo_height_mad_m": 0.9376,
       "control_proxies": [
         {
           "label": "行政楼",
@@ -194,7 +222,7 @@
           "yaw_residual_deg": -3.7036,
           "down_residual_deg": -2.1815,
           "loo_residual_deg": 11.7941,
-          "final_pose_caption_error_deg": 4.0698
+          "final_pose_caption_error_deg": 4.3645
         },
         {
           "label": "1号教学楼",
@@ -211,7 +239,7 @@
           "yaw_residual_deg": -7.5213,
           "down_residual_deg": -5.1535,
           "loo_residual_deg": 21.81,
-          "final_pose_caption_error_deg": 7.8837
+          "final_pose_caption_error_deg": 1.8064
         },
         {
           "label": "2号教学楼",
@@ -228,7 +256,7 @@
           "yaw_residual_deg": 9.135,
           "down_residual_deg": 2.8272,
           "loo_residual_deg": 11.185,
-          "final_pose_caption_error_deg": 9.1147
+          "final_pose_caption_error_deg": 12.0776
         },
         {
           "label": "3号教学楼",
@@ -245,7 +273,7 @@
           "yaw_residual_deg": 9.6966,
           "down_residual_deg": 2.9913,
           "loo_residual_deg": 11.3885,
-          "final_pose_caption_error_deg": 9.8902
+          "final_pose_caption_error_deg": 11.9261
         },
         {
           "label": "4号教学楼",
@@ -262,7 +290,7 @@
           "yaw_residual_deg": 6.4823,
           "down_residual_deg": 1.3706,
           "loo_residual_deg": 7.6904,
-          "final_pose_caption_error_deg": 6.5154
+          "final_pose_caption_error_deg": 7.7563
         },
         {
           "label": "材料学科楼",
@@ -279,7 +307,7 @@
           "yaw_residual_deg": -3.6306,
           "down_residual_deg": 0.629,
           "loo_residual_deg": 5.0831,
-          "final_pose_caption_error_deg": 3.6471
+          "final_pose_caption_error_deg": 3.4062
         },
         {
           "label": "图书馆",
@@ -296,7 +324,7 @@
           "yaw_residual_deg": -1.084,
           "down_residual_deg": -0.3405,
           "loo_residual_deg": 1.9573,
-          "final_pose_caption_error_deg": 1.1289
+          "final_pose_caption_error_deg": 1.0626
         },
         {
           "label": "南1食堂",
@@ -313,7 +341,7 @@
           "yaw_residual_deg": -1.2173,
           "down_residual_deg": 0.0855,
           "loo_residual_deg": 2.9015,
-          "final_pose_caption_error_deg": 1.1809
+          "final_pose_caption_error_deg": 1.2038
         }
       ],
       "excluded_caption_reasons": {
@@ -321,16 +349,16 @@
         "金鹰商圈": "Regional landmark, not a building.",
         "南京财经大学": "Regional landmark, not a building."
       },
-      "peer_bearing_median_abs_deg": 1.5972,
+      "peer_bearing_median_abs_deg": 1.0569,
       "peer_angular_error_deg": {
         "n": 3,
-        "median": 6.1876,
-        "p90": 6.9006,
-        "rmse": 5.4744,
-        "max": 7.0789
+        "median": 6.7206,
+        "p90": 7.9258,
+        "rmse": 6.1646,
+        "max": 8.2271
       },
       "viewer_north_hint_deg": -83,
-      "viewer_inverse_north_hint_abs_error_deg": 4.9157
+      "viewer_inverse_north_hint_abs_error_deg": 3.7349
     },
     "xl_air_jxlq": {
       "status": "estimated",
@@ -584,9 +612,9 @@
       "peer_angular_error_deg": {
         "n": 5,
         "median": 5.6035,
-        "p90": 11.7459,
-        "rmse": 8.0929,
-        "max": 13.5582
+        "p90": 12.4577,
+        "rmse": 8.4977,
+        "max": 14.7444
       },
       "viewer_north_hint_deg": 0,
       "viewer_inverse_north_hint_abs_error_deg": 2.311
@@ -758,12 +786,12 @@
         "金鹰商圈": "Regional landmark, not a building.",
         "南京财经大学": "Regional landmark, not a building."
       },
-      "peer_bearing_median_abs_deg": 2.4477,
+      "peer_bearing_median_abs_deg": 1.3217,
       "peer_angular_error_deg": {
         "n": 5,
-        "median": 3.6252,
+        "median": 3.6465,
         "p90": 7.9049,
-        "rmse": 5.4967,
+        "rmse": 5.4995,
         "max": 9.3915
       },
       "viewer_north_hint_deg": 180,
@@ -1629,7 +1657,7 @@
         "n": 5,
         "median": 5.1431,
         "p90": 7.4176,
-        "rmse": 5.5254,
+        "rmse": 5.4891,
         "max": 7.4957
       },
       "viewer_north_hint_deg": 180,
