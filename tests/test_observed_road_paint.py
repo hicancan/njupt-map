@@ -7,7 +7,7 @@ from shapely.geometry import Point
 
 from bindings.panoramas.register_gate_road import registration
 from src.map.authored import ROOT
-from src.world.facilities import observed_crossings
+from src.map.road_markings import observed_crossings
 
 def test_measured_stations_with_reversed_negative_world_coords():
     line={"anchor":"p","ends_m":[[0.,-1.],[-3.,-5.]],"fraction":[0.,.25,1.],"span_m":4., "paint_m":.45}

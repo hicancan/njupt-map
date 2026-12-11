@@ -13,7 +13,7 @@ from twinview_compile import forecourt, site_furniture, sports
 from twinview_compile.ground_life import at
 
 from src.map.authored import project_local
-from src.map.road_markings import paint_rgb
+from src.map.road_markings import observed_crossings, paint_rgb
 
 
 def lines(geometry):
@@ -47,29 +47,6 @@ def paint_cells(poly, grid):
             masks |= hit[:, v, :, u].astype(np.uint16) << (4*v+u)
     for j, i in zip(*masks.nonzero()):
         yield x0+int(i), z0+int(j), int(masks[j, i])
-
-
-def observed_crossings(spec, anchors):
-    """Original paint geometry; metre offsets are east/north from an authored place.
-
-    The first and last stations delimit stripe *centres*. An optional normalized
-    station series preserves observed phase without baking in a list of meshes.
-    Raster and Luanti still decide where ink can be drawn, never collision.
-    """
-    for entry in spec["crossings"]:
-        centre = anchors[entry["anchor"]]
-        start, end = (np.array([centre.x, centre.y]) + offset for offset in entry["ends_m"])
-        axis = end - start
-        stations = np.asarray(entry["fraction"], dtype=float)
-        width, depth = entry["span_m"], entry["paint_m"]
-        if (len(stations) < 2 or stations[0] != 0 or stations[-1] != 1
-                or not np.isfinite(stations).all() or not (np.diff(stations) > 0).all()
-                or not (0 < depth < width) or not np.linalg.norm(axis) > 0):
-            raise ValueError("invalid observed crossing dimensions or stations")
-        side = np.array([-axis[1], axis[0]]) / np.linalg.norm(axis) * width / 2
-        for t in stations:
-            point = start + t * axis
-            yield LineString([point - side, point + side]).buffer(depth / 2, cap_style="flat")
 
 
 def fixture_models(root, mod, used):

@@ -11,8 +11,7 @@ from shapely.geometry import Polygon, box, shape
 from twinview_compile.pack import COARSE, PHYSICAL_SUPPORT_ONLY, load_pack, read_packed_section
 
 from src.map.authored import ROOT, load_layers, origin_of, project_local
-from src.map.road_markings import ROAD_PAINT_MATERIAL
-from src.world.facilities import observed_crossings
+from src.map.road_markings import ROAD_PAINT_MATERIAL, observed_crossings
 
 
 def _projected_faces(pack, roi, requested):
