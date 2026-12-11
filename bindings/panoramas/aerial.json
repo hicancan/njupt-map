@@ -8,7 +8,7 @@
   "datum_height_m": 33.5,
   "source_sha256": {
     "observations/panoramas/scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
-    "bindings/panoramas/aerial-controls.json": "2e80881ff904ac837862d1a2dbcc74ffd4418cc3c1825368b5da7a8db340d7a5",
+    "bindings/panoramas/aerial-controls.json": "ac0c5352cf14c6d334240f040eac9d9b402648543ffedf8e87ccf54944534324",
     "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
     "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
     "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
@@ -25,7 +25,7 @@
       "n": 7,
       "median": 5.0643,
       "p90": 20.152,
-      "rmse": 15.046,
+      "rmse": 15.0459,
       "max": 37.8475
     },
     "plus": {
@@ -36,20 +36,28 @@
       "max": 162.2651
     }
   },
+  "north_initialization": {
+    "source_id": "njupt-panorama",
+    "revision": "85768499bc303656574d180da65413a133bb1f40",
+    "tour_xml_sha256": "e617be61925f3aab39628e010c7b016fc4a30fcee4d49ba35eb90efbd3d84ebf",
+    "method": "grid bearing of a projected 20 m true-north geodesic minus north (ath at geographic north), modulo 360 degrees. Initial heading only; no compass observation or penalty in any fit or held-out fold."
+  },
+  "source_declared_geotag_frame": "WGS84",
+  "geotag_frame_evidence": "WGS84 is declared in the pinned source README. Raw values are not modified; interpreting them as BD-09 aligns much better with independent building and image controls, so the computational frame is an empirical hypothesis, not vendor confirmation.",
   "geotag_frame": "BD-09",
   "fixed_pin_candidate_loo_error_deg": {
     "WGS84": {
       "n": 49,
       "median": 31.941,
       "p90": 97.0176,
-      "rmse": 58.8554,
+      "rmse": 59.175,
       "max": 142.0473
     },
     "GCJ-02": {
       "n": 49,
       "median": 30.9947,
       "p90": 89.7776,
-      "rmse": 56.619,
+      "rmse": 57.3261,
       "max": 135.5286
     },
     "BD-09": {
@@ -73,7 +81,7 @@
     "median": 4.4512,
     "p90": 16.7033,
     "rmse": 10.4516,
-    "max": 34.3617
+    "max": 34.3618
   },
   "final_pose_caption_error_deg": {
     "n": 49,
@@ -122,6 +130,8 @@
       "status": "estimated",
       "method": "nadir-photo-control",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": -83.0,
+      "initial_grid_heading_deg": 81.9758,
       "photo_control": {
         "used_for_pose": true,
         "source": "bindings/panoramas/nadir/xl_air_nanmen.json",
@@ -357,20 +367,22 @@
         "rmse": 6.1646,
         "max": 8.2271
       },
-      "viewer_north_hint_deg": -83,
+      "viewer_north_hint_deg": -83.0,
       "viewer_inverse_north_hint_abs_error_deg": 3.7349
     },
     "xl_air_jxlq": {
       "status": "estimated",
       "method": "nadir-photo-control",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": 0.0,
+      "initial_grid_heading_deg": 358.9764,
       "photo_control": {
         "used_for_pose": true,
         "source": "bindings/panoramas/nadir/xl_air_jxlq.json",
         "n_authored_features": 2,
         "caption_only_photo_miss_m": {
           "n": 8,
-          "median": 21.8394,
+          "median": 21.8395,
           "p90": 24.5585,
           "rmse": 21.4042,
           "max": 26.9057
@@ -512,7 +524,7 @@
           ],
           "centroid_ambiguity_m": 20.4333,
           "residual_deg": 12.5446,
-          "yaw_residual_deg": -13.8758,
+          "yaw_residual_deg": -13.8757,
           "down_residual_deg": 1.2846,
           "loo_residual_deg": 15.4634,
           "final_pose_caption_error_deg": 21.4182
@@ -529,7 +541,7 @@
           ],
           "centroid_ambiguity_m": 20.4774,
           "residual_deg": 21.2575,
-          "yaw_residual_deg": -31.3608,
+          "yaw_residual_deg": -31.3607,
           "down_residual_deg": 7.7511,
           "loo_residual_deg": 26.0483,
           "final_pose_caption_error_deg": 37.851
@@ -616,13 +628,15 @@
         "rmse": 8.4977,
         "max": 14.7444
       },
-      "viewer_north_hint_deg": 0,
+      "viewer_north_hint_deg": 0.0,
       "viewer_inverse_north_hint_abs_error_deg": 2.311
     },
     "xl_air_xybq": {
       "status": "estimated",
       "method": "nadir-photo-control",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": 180.0,
+      "initial_grid_heading_deg": 178.9745,
       "photo_control": {
         "used_for_pose": true,
         "source": "bindings/panoramas/nadir/xl_air_xybq.json",
@@ -653,7 +667,7 @@
       "caption_only_pose": [
         252.9199,
         -259.8504,
-        85.4896,
+        85.4897,
         171.9501
       ],
       "catalog_lonlat": [
@@ -794,13 +808,15 @@
         "rmse": 5.4995,
         "max": 9.3915
       },
-      "viewer_north_hint_deg": 180,
+      "viewer_north_hint_deg": 180.0,
       "viewer_inverse_north_hint_abs_error_deg": 8.3549
     },
     "xl_air_suseq": {
       "status": "estimated",
       "method": "nadir-photo-control",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": 90.0,
+      "initial_grid_heading_deg": 268.9741,
       "photo_control": {
         "used_for_pose": true,
         "source": "bindings/panoramas/nadir/xl_air_suseq.json",
@@ -975,13 +991,15 @@
         "rmse": 4.6292,
         "max": 6.9383
       },
-      "viewer_north_hint_deg": 90,
+      "viewer_north_hint_deg": 90.0,
       "viewer_inverse_north_hint_abs_error_deg": 37.8475
     },
     "xl_air_xuekelou": {
       "status": "estimated",
       "method": "nadir-photo-control",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": -115.0,
+      "initial_grid_heading_deg": 113.9778,
       "photo_control": {
         "used_for_pose": true,
         "source": "bindings/panoramas/nadir/xl_air_xuekelou.json",
@@ -1052,9 +1070,9 @@
       "control_loo_error_deg": {
         "n": 8,
         "median": 5.4221,
-        "p90": 16.134,
+        "p90": 16.1341,
         "rmse": 13.2005,
-        "max": 34.3617
+        "max": 34.3618
       },
       "control_loo_rmse_deg": 13.2005,
       "loo_position_shift_m": {
@@ -1200,7 +1218,7 @@
           "residual_deg": 27.5749,
           "yaw_residual_deg": -32.4657,
           "down_residual_deg": 4.614,
-          "loo_residual_deg": 34.3617,
+          "loo_residual_deg": 34.3618,
           "final_pose_caption_error_deg": 35.3515
         }
       ],
@@ -1220,18 +1238,20 @@
         "rmse": 6.1602,
         "max": 12.625
       },
-      "viewer_north_hint_deg": -115,
+      "viewer_north_hint_deg": -115.0,
       "viewer_inverse_north_hint_abs_error_deg": 5.0643
     },
     "xl_air_bmlk": {
       "status": "estimated",
       "method": "building-caption-proxies",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": -135.0,
+      "initial_grid_heading_deg": 133.9767,
       "photo_control": null,
       "caption_only_pose": [
         -180.8805,
         323.1403,
-        50.2501,
+        50.2502,
         127.9284
       ],
       "catalog_lonlat": [
@@ -1250,7 +1270,7 @@
         118.92398694,
         32.11872482
       ],
-      "z_m": 50.2501,
+      "z_m": 50.2502,
       "height_agl_m": 69.3261,
       "heading_deg": 127.9284,
       "geotag_shift_m": 18.4194,
@@ -1441,18 +1461,20 @@
         "rmse": 9.4832,
         "max": 17.7981
       },
-      "viewer_north_hint_deg": -135,
+      "viewer_north_hint_deg": -135.0,
       "viewer_inverse_north_hint_abs_error_deg": 6.0484
     },
     "xl_air_dssd": {
       "status": "estimated",
       "method": "building-caption-proxies",
       "status_scope": "approximate registration; not a surveyed pose",
+      "source_north_ath_deg": 180.0,
+      "initial_grid_heading_deg": 178.9758,
       "photo_control": null,
       "caption_only_pose": [
         2.9595,
         68.5319,
-        47.1309,
+        47.1308,
         178.0251
       ],
       "catalog_lonlat": [
@@ -1471,7 +1493,7 @@
         118.92588644,
         32.11639952
       ],
-      "z_m": 47.1309,
+      "z_m": 47.1308,
       "height_agl_m": 43.4388,
       "heading_deg": 178.0251,
       "geotag_shift_m": 137.453,
@@ -1487,7 +1509,7 @@
         "median": 1.9437,
         "p90": 4.9639,
         "rmse": 3.0587,
-        "max": 6.2177
+        "max": 6.2178
       },
       "control_loo_error_deg": {
         "n": 8,
@@ -1502,7 +1524,7 @@
         "median": 1.9658,
         "p90": 10.6065,
         "rmse": 5.8668,
-        "max": 12.6286
+        "max": 12.6285
       },
       "loo_heading_mad_deg": 0.355,
       "loo_height_mad_m": 0.4168,
@@ -1520,7 +1542,7 @@
           "centroid_ambiguity_m": 10.5965,
           "residual_deg": 2.4032,
           "yaw_residual_deg": 0.4359,
-          "down_residual_deg": 2.3644,
+          "down_residual_deg": 2.3643,
           "loo_residual_deg": 2.898,
           "final_pose_caption_error_deg": 2.4032
         },
@@ -1603,11 +1625,11 @@
             5.8985
           ],
           "centroid_ambiguity_m": 21.968,
-          "residual_deg": 6.2177,
+          "residual_deg": 6.2178,
           "yaw_residual_deg": -6.0987,
           "down_residual_deg": 1.457,
           "loo_residual_deg": 10.7419,
-          "final_pose_caption_error_deg": 6.2177
+          "final_pose_caption_error_deg": 6.2178
         },
         {
           "label": "地生学科楼",
@@ -1652,7 +1674,7 @@
         "金鹰商圈": "Regional landmark, not a building.",
         "南京财经大学": "Regional landmark, not a building."
       },
-      "peer_bearing_median_abs_deg": 4.2965,
+      "peer_bearing_median_abs_deg": 4.2966,
       "peer_angular_error_deg": {
         "n": 5,
         "median": 5.1431,
@@ -1660,7 +1682,7 @@
         "rmse": 5.4891,
         "max": 7.4957
       },
-      "viewer_north_hint_deg": 180,
+      "viewer_north_hint_deg": 180.0,
       "viewer_inverse_north_hint_abs_error_deg": 0.9508
     }
   }

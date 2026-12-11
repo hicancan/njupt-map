@@ -133,18 +133,5 @@
   },
   "excluded_prefixes": {
     "学生宿舍": "Dormitory neighbourhoods span multiple buildings."
-  },
-  "viewer_compass": {
-    "source": "https://campus.njupt.edu.cn/",
-    "source_field": "public tour runtime scene[...].north, 2026-12-11, 7 Xianlin aerial scenes only. Coarse author compass hints, NOT ground control.",
-    "north_deg": {
-      "xl_air_nanmen": -83,
-      "xl_air_jxlq": 0,
-      "xl_air_xybq": 180,
-      "xl_air_suseq": 90,
-      "xl_air_xuekelou": -115,
-      "xl_air_bmlk": -135,
-      "xl_air_dssd": 180
-    }
   }
 }
