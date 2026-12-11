@@ -1,0 +1,45 @@
+{
+  "source": "xl_gro_ylhj_day/85768499bc303656574d180da65413a133bb1f40",
+  "status": "independent_photo_falsification_only",
+  "what_the_photo_shows": "The right-hand building’s overhanging left and right cornices and even the rooftop mast are sharply repeated in the dark water. The tips lie well above the shoreline and their reflections well below it, so we do not confuse the steps in the bank with the roof. The camera is plainly above the water: stone seat and paving are visible in the foreground.",
+  "assumed_old_plumb_pitch_roll_deg": [
+    -2.7998562144233285,
+    -0.1234724688468832
+  ],
+  "paired_rays": [
+    {
+      "feature": "pictured_left_cornice",
+      "teach2_east_wing_hypothesis_vertex": 9,
+      "photo_f_original_px": [
+        2548,
+        1283
+      ],
+      "mirror_f_original_px": [
+        2528,
+        1764
+      ],
+      "horizontal_bearing_disagreement_deg": 0.17926786508092363,
+      "normalized_eye_minus_water_level_over_range": -0.03107741460440388,
+      "radius_from_apron_neighborhood_m": 196.11899999305334,
+      "implied_eye_minus_water_level_m": -6.0948714745852
+    },
+    {
+      "feature": "pictured_right_cornice",
+      "teach2_east_wing_hypothesis_vertex": 12,
+      "photo_f_original_px": [
+        3299,
+        1228
+      ],
+      "mirror_f_original_px": [
+        3254,
+        1803
+      ],
+      "horizontal_bearing_disagreement_deg": 0.29513814889857315,
+      "normalized_eye_minus_water_level_over_range": -0.028819589722924865,
+      "radius_from_apron_neighborhood_m": 202.51333437537758,
+      "implied_eye_minus_water_level_m": -5.8363512101198785
+    }
+  ],
+  "identity": "For real top elevation H above level water, camera height h above water and horizontal distance d: tan(e_photo)=(H-h)/d, tan(e_mirror)=(-H-h)/d. Hence h/d = -(tan(e_photo)+tan(e_mirror))/2. Its sign does not depend on surveyed building height, shoreline height, geographic coordinates or d.",
+  "finding": "Both measured pairs imply a negative h/d with this trial tilt. The photographer on the stone path cannot be below the water. Reject the old stone-plumb tilt as a metric level, even for a different positive building range. Approximate absolute metre values depend on the named roof vertex and provisional terrace location; roof, mirrored water or cube stitching can bias the horizon. Do not fit a replacement world tilt or camera pose to the reflection."
+}

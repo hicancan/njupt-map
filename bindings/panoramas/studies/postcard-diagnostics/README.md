@@ -41,5 +41,16 @@ measurements and conflicting controls remain in Git.
   with the held-out Teaching 2 wing by up to 3.59°. This is a relative tie,
   not two signed absolute cameras.
 
+- **Dorm garden.** The stepped roof and dark vertical wall are visible from two
+  aerial viewpoints. Their roof-corner rays pass within 0.10 m of one another
+  yet triangulate 58.76 m from the nearest authored footprint. A separate blue
+  rooftop fixture misses the third view by 5.02–10.01 m across pairs. Keep
+  these disagreements as a check against assuming close two-ray intersections
+  establish ground height.
+- **Round Hall water reflection.** The real roof tips and paired reflections
+  imply a below-water camera under the old plumb tilt, despite the photographed
+  path being above water. The negative normalized heights reject that tilt
+  without relying on the authored roof height. This is not a new pose.
+
 All photography stays in its authorized private observation store. These
 studies have not compared any game render, walked a route or judged graphics.

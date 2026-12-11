@@ -1,0 +1,343 @@
+{
+  "scope": "Photograph-only independent relative baseline and rotation projected using the joint groundfit first-camera yaw, position, and baseline length (scale and absolute orientation from weak ground model). Split by named objects and two new identifiable points on a single marked-name wall. Meant to check whether the old outer point sits on the correct physical object across photos; not an authority to move atlas geometry.",
+  "groundfit_baseline_m": 16.025255074969717,
+  "frozen_source": "85768499bc303656574d180da65413a133bb1f40",
+  "results": {
+    "primary": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 8.336512198303248,
+        "range_camera1_in_baselines": 6.764316112435936,
+        "range_camera2_in_baselines": 6.501352298347481,
+        "rays_closest_distance_m_scaled": 0.6182226569001013,
+        "position_at_groundfit_metric_scale": [
+          -127.447,
+          -682.546,
+          3.488
+        ],
+        "map_xy_mismatch_at_scaled_m": 18.836398635573442,
+        "baseline_length_required_for_map_m": 18.64198535963973
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 8.37348945867385,
+        "range_camera1_in_baselines": 6.754885991714259,
+        "range_camera2_in_baselines": 6.506731924336945,
+        "rays_closest_distance_m_scaled": 0.5870728159662559,
+        "position_at_groundfit_metric_scale": [
+          -128.349,
+          -683.897,
+          3.679
+        ],
+        "map_xy_mismatch_at_scaled_m": 18.476362310133183,
+        "baseline_length_required_for_map_m": 18.688935970295802
+      }
+    },
+    "mortar_locked": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 8.58349249581005,
+        "range_camera1_in_baselines": 6.569051750245778,
+        "range_camera2_in_baselines": 6.301858300930409,
+        "rays_closest_distance_m_scaled": 0.5692544019774706,
+        "position_at_groundfit_metric_scale": [
+          -125.117,
+          -684.557,
+          2.926
+        ],
+        "map_xy_mismatch_at_scaled_m": 21.71555862333185,
+        "baseline_length_required_for_map_m": 19.195642134142595
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 8.62045753214779,
+        "range_camera1_in_baselines": 6.560901116724304,
+        "range_camera2_in_baselines": 6.308504131789498,
+        "rays_closest_distance_m_scaled": 0.5401081162843597,
+        "position_at_groundfit_metric_scale": [
+          -126.004,
+          -685.859,
+          3.115
+        ],
+        "map_xy_mismatch_at_scaled_m": 21.424049563168357,
+        "baseline_length_required_for_map_m": 19.24103563055262
+      }
+    },
+    "board": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 8.316255964613726,
+        "range_camera1_in_baselines": 6.780839544762061,
+        "range_camera2_in_baselines": 6.518221062085492,
+        "rays_closest_distance_m_scaled": 0.622305135286555,
+        "position_at_groundfit_metric_scale": [
+          -127.644,
+          -682.375,
+          3.535
+        ],
+        "map_xy_mismatch_at_scaled_m": 18.595687034441884,
+        "baseline_length_required_for_map_m": 18.596595620897357
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 8.3532340306628,
+        "range_camera1_in_baselines": 6.7712995958845035,
+        "range_camera2_in_baselines": 6.523491933357988,
+        "rays_closest_distance_m_scaled": 0.5909849302524224,
+        "position_at_groundfit_metric_scale": [
+          -128.547,
+          -683.731,
+          3.727
+        ],
+        "map_xy_mismatch_at_scaled_m": 18.22860020210013,
+        "baseline_length_required_for_map_m": 18.643670640244483
+      }
+    },
+    "far_lamp": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.769368729212756,
+        "range_camera1_in_baselines": 7.259018777117045,
+        "range_camera2_in_baselines": 7.006950648013651,
+        "rays_closest_distance_m_scaled": 0.8221627990413491,
+        "position_at_groundfit_metric_scale": [
+          -133.344,
+          -677.451,
+          4.95
+        ],
+        "map_xy_mismatch_at_scaled_m": 12.001295511106985,
+        "baseline_length_required_for_map_m": 17.37352007582746
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.8063560529491145,
+        "range_camera1_in_baselines": 7.246130349905805,
+        "range_camera2_in_baselines": 7.008897989897936,
+        "rays_closest_distance_m_scaled": 0.7858735826085047,
+        "position_at_groundfit_metric_scale": [
+          -134.278,
+          -678.93,
+          5.146
+        ],
+        "map_xy_mismatch_at_scaled_m": 11.283306938757077,
+        "baseline_length_required_for_map_m": 17.423950768803646
+      }
+    },
+    "near_lamp": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.7018590429574925,
+        "range_camera1_in_baselines": 7.29094094557004,
+        "range_camera2_in_baselines": 7.0168046938233655,
+        "rays_closest_distance_m_scaled": 0.6839453879152179,
+        "position_at_groundfit_metric_scale": [
+          -133.738,
+          -677.119,
+          4.971
+        ],
+        "map_xy_mismatch_at_scaled_m": 11.587654701815806,
+        "baseline_length_required_for_map_m": 17.29567755327225
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.738845697110005,
+        "range_camera1_in_baselines": 7.280327341380315,
+        "range_camera2_in_baselines": 7.020950334088651,
+        "rays_closest_distance_m_scaled": 0.6468904998416348,
+        "position_at_groundfit_metric_scale": [
+          -134.704,
+          -678.58,
+          5.173
+        ],
+        "map_xy_mismatch_at_scaled_m": 10.79594783109191,
+        "baseline_length_required_for_map_m": 17.340274111428123
+      }
+    },
+    "teach1_window": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.665367031330125,
+        "range_camera1_in_baselines": 7.360415200934018,
+        "range_camera2_in_baselines": 7.1089039609559155,
+        "rays_closest_distance_m_scaled": 0.640955720528114,
+        "position_at_groundfit_metric_scale": [
+          -134.573,
+          -676.402,
+          5.141
+        ],
+        "map_xy_mismatch_at_scaled_m": 10.741658306564426,
+        "baseline_length_required_for_map_m": 17.13181710353567
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.702353143221218,
+        "range_camera1_in_baselines": 7.3467333613339605,
+        "range_camera2_in_baselines": 7.110077544574501,
+        "rays_closest_distance_m_scaled": 0.6036020936007301,
+        "position_at_groundfit_metric_scale": [
+          -135.513,
+          -677.907,
+          5.337
+        ],
+        "map_xy_mismatch_at_scaled_m": 9.890299995684687,
+        "baseline_length_required_for_map_m": 17.182917332087346
+      }
+    },
+    "west_tower": {
+      "wall_top": {
+        "raw_picks_800": [
+          [
+            251.8,
+            321.9
+          ],
+          [
+            579.8,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.527966100456432,
+        "range_camera1_in_baselines": 7.491877350419039,
+        "range_camera2_in_baselines": 7.24253763703894,
+        "rays_closest_distance_m_scaled": 0.8006114848287533,
+        "position_at_groundfit_metric_scale": [
+          -136.13,
+          -675.05,
+          5.581
+        ],
+        "map_xy_mismatch_at_scaled_m": 9.3092715168588,
+        "baseline_length_required_for_map_m": 16.832949796976177
+      },
+      "eave_tip": {
+        "raw_picks_800": [
+          [
+            244.9,
+            320.4
+          ],
+          [
+            572.2,
+            314.6
+          ]
+        ],
+        "eye_bearings_intersection_angle_deg": 7.564948997883658,
+        "range_camera1_in_baselines": 7.477392636671869,
+        "range_camera2_in_baselines": 7.242902820287603,
+        "rays_closest_distance_m_scaled": 0.7618476820096125,
+        "position_at_groundfit_metric_scale": [
+          -137.08,
+          -676.588,
+          5.779
+        ],
+        "map_xy_mismatch_at_scaled_m": 8.233319920460886,
+        "baseline_length_required_for_map_m": 16.884456103916758
+      }
+    }
+  }
+}

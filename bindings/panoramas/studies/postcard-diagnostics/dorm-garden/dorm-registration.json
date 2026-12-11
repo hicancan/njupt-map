@@ -1,0 +1,527 @@
+{
+  "scene": "xl_gro_huayuan",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "fit": "Plan view only. Conditional on same paver line at xl_air_suseq and station on it, orthophoto datum translated using island centroid. Not a 6DoF fix.",
+  "world_ties": {
+    "ortho_x0_y0_mpp": [
+      135,
+      213,
+      0.17748387096774193
+    ],
+    "island_centroid_ortho_px": [
+      462,
+      247
+    ],
+    "rim_aerial_px": [
+      [
+        405,
+        243
+      ],
+      [
+        462,
+        185
+      ],
+      [
+        519,
+        245
+      ],
+      [
+        462,
+        306
+      ]
+    ],
+    "paver_centerline_ortho_px": [
+      [
+        173,
+        90
+      ],
+      [
+        168,
+        122
+      ],
+      [
+        165,
+        151
+      ],
+      [
+        159,
+        192
+      ],
+      [
+        145,
+        236
+      ],
+      [
+        146,
+        264
+      ],
+      [
+        166,
+        292
+      ],
+      [
+        181,
+        321
+      ],
+      [
+        203,
+        348
+      ],
+      [
+        218,
+        376
+      ],
+      [
+        230,
+        405
+      ],
+      [
+        246,
+        435
+      ],
+      [
+        273,
+        457
+      ],
+      [
+        298,
+        482
+      ],
+      [
+        330,
+        503
+      ]
+    ]
+  },
+  "island_l_face_u_range": [
+    [
+      349,
+      368
+    ],
+    [
+      521,
+      531
+    ]
+  ],
+  "held_paving_signed_az_deg": [
+    0,
+    12
+  ],
+  "holdout": "Near f/b paths in ground image: approximate front-axis azimuth 0..12 degrees from centre seam, independent of ground island picks but same physical path as overhead trace; descriptive, not independent object.",
+  "l_face_avenue_corridor_u": [
+    470,
+    482,
+    494
+  ],
+  "avenue_note": "Left face: continuous bell-mouthed avenue behind island between receding residential facades; a finite-depth corridor, not a measured exact vanishing point. Compare direction vs last authored centreline vertex to expose depth coupling.",
+  "state": "ground-place-contact-found; planar hypothesis only; no visualPose, no projectable consumer output",
+  "what_is_visible_zh": "地面前后有连续两列交错踏石。左侧可见道路转盘、转盘后的直行车道和两侧楼房，右面是连续树坡。宿舍区固定空拍能在同一幅底片上认出转盘及其西南的弯曲步石线。路缘左端被人和树挡住；远路收束在楼间，无可辨识固定尽头。",
+  "uncertainty_zh": "道路有限点/消失方向是两种模型，不应择优。六组区间只计像素拾取和这两种模型，不计季节、地形、配准、地图边线的系统误差。岛心同时参与配准和交会，岛缘不是独立完整留出。云端未有可验证眼高、俯仰、横滚或独立走查；不要发布生产机位。",
+  "source_faces": {
+    "xl_gro_huayuan/f": {
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "c78eaa62098760620bdd8a7dc9cc8e3f2cbd97d9449d34ea5af025e8a9f466b8"
+    },
+    "xl_gro_huayuan/b": {
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "bf21109fd11edabf9aa47de2c4de91c808941f46b7a17b2a52f214724d40c64a"
+    },
+    "xl_gro_huayuan/l": {
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "fbafef7b594f68aa8f3ad6988dbfb5260c7117fd002427067504eb7cd19d7c98"
+    },
+    "xl_gro_huayuan/r": {
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "0273243a13da1cca38aad8e3c08c4e74e8e518e86921100335865ed58d628c29"
+    },
+    "xl_air_suseq/f": {
+      "size": [
+        2560,
+        2560
+      ],
+      "rgb_sha256": "1709ee7913302aae7aa9a3c9eeddbd93553b88ebea61f1105fbfde9c5d1e0cb6"
+    },
+    "xl_air_suseq/l": {
+      "size": [
+        2560,
+        2560
+      ],
+      "rgb_sha256": "668f368863fab6d46b72a7c297e7f4ed581053f264e3f57b393bf828562c2064"
+    },
+    "xl_air_suseq/d": {
+      "size": [
+        2560,
+        2560
+      ],
+      "rgb_sha256": "64c6e9da40c2348012293c2ba877d1968a86022a7e2e3d91ad63fe3d625b98da"
+    },
+    "xl_air_xybq/b": {
+      "size": [
+        2560,
+        2560
+      ],
+      "rgb_sha256": "080b1d7ee9514f94f0519155ead63e9200cf057dcd5b57c7749bba77f7ac03d9"
+    },
+    "xl_air_dssd/b": {
+      "size": [
+        2560,
+        2560
+      ],
+      "rgb_sha256": "3f258fd027b3b79335bbbae0406fb9fdec12ab486426f43523916269767030bc"
+    }
+  },
+  "results": {
+    "independent_roof_observations": {
+      "roof_front_dark_strip_upper_right": [
+        {
+          "stations": [
+            "xl_air_xybq",
+            "xl_air_dssd"
+          ],
+          "xyz_m": [
+            93.7285,
+            274.1653,
+            6.1988
+          ],
+          "pair_skew_m": 0.0996,
+          "nearest_authored_building": "仙林/大学生活动中心",
+          "distance_to_its_footprint_m": 58.7643,
+          "other_station_ray_miss_m": null
+        }
+      ],
+      "roof_blue_cuboid_top_inside_rgb_uncertainty": [
+        {
+          "stations": [
+            "xl_air_suseq",
+            "xl_air_dssd"
+          ],
+          "xyz_m": [
+            81.5788,
+            282.8904,
+            6.1957
+          ],
+          "pair_skew_m": 1.3812,
+          "nearest_authored_building": "仙林/大学生活动中心",
+          "distance_to_its_footprint_m": 45.0031,
+          "other_station_ray_miss_m": 7.6095
+        },
+        {
+          "stations": [
+            "xl_air_suseq",
+            "xl_air_xybq"
+          ],
+          "xyz_m": [
+            75.5147,
+            280.4434,
+            5.1467
+          ],
+          "pair_skew_m": 4.7824,
+          "nearest_authored_building": "仙林/大学生活动中心",
+          "distance_to_its_footprint_m": 44.5055,
+          "other_station_ray_miss_m": 5.0204
+        },
+        {
+          "stations": [
+            "xl_air_dssd",
+            "xl_air_xybq"
+          ],
+          "xyz_m": [
+            77.2478,
+            272.2402,
+            8.6194
+          ],
+          "pair_skew_m": 0.326,
+          "nearest_authored_building": "仙林/大学生活动中心",
+          "distance_to_its_footprint_m": 52.7776,
+          "other_station_ray_miss_m": 10.008
+        }
+      ]
+    },
+    "avenue_models": [
+      {
+        "road_model": "parallel_direction",
+        "pixel": 470,
+        "choices": [
+          {
+            "s_m": 60.84,
+            "xy_m": [
+              174.639,
+              145.597
+            ],
+            "heading_deg": 139.777,
+            "island_extreme_u_predicted": [
+              363.58,
+              522.27
+            ],
+            "island_midpick_u_residual": [
+              5.08,
+              -3.73
+            ],
+            "paver_vs_front_deg": 8.889
+          }
+        ]
+      },
+      {
+        "road_model": "parallel_direction",
+        "pixel": 482,
+        "choices": [
+          {
+            "s_m": 62.3,
+            "xy_m": [
+              175.324,
+              144.312
+            ],
+            "heading_deg": 138.119,
+            "island_extreme_u_predicted": [
+              363.67,
+              522.27
+            ],
+            "island_midpick_u_residual": [
+              5.17,
+              -3.73
+            ],
+            "paver_vs_front_deg": 8.571
+          }
+        ]
+      },
+      {
+        "road_model": "parallel_direction",
+        "pixel": 494,
+        "choices": [
+          {
+            "s_m": 63.75,
+            "xy_m": [
+              176.006,
+              143.033
+            ],
+            "heading_deg": 136.48,
+            "island_extreme_u_predicted": [
+              363.48,
+              522.13
+            ],
+            "island_midpick_u_residual": [
+              4.98,
+              -3.87
+            ],
+            "paver_vs_front_deg": 6.131
+          }
+        ]
+      },
+      {
+        "road_model": "last_authored_road_vertex",
+        "pixel": 470,
+        "choices": [
+          {
+            "s_m": 61.72,
+            "xy_m": [
+              175.055,
+              144.816
+            ],
+            "heading_deg": 138.768,
+            "island_extreme_u_predicted": [
+              363.79,
+              522.29
+            ],
+            "island_midpick_u_residual": [
+              5.29,
+              -3.71
+            ],
+            "paver_vs_front_deg": 9.403
+          }
+        ]
+      },
+      {
+        "road_model": "last_authored_road_vertex",
+        "pixel": 482,
+        "choices": [
+          {
+            "s_m": 63.51,
+            "xy_m": [
+              175.893,
+              143.245
+            ],
+            "heading_deg": 136.751,
+            "island_extreme_u_predicted": [
+              363.5,
+              522.16
+            ],
+            "island_midpick_u_residual": [
+              5.0,
+              -3.84
+            ],
+            "paver_vs_front_deg": 6.542
+          }
+        ]
+      },
+      {
+        "road_model": "last_authored_road_vertex",
+        "pixel": 494,
+        "choices": [
+          {
+            "s_m": 65.29,
+            "xy_m": [
+              176.733,
+              141.671
+            ],
+            "heading_deg": 134.754,
+            "island_extreme_u_predicted": [
+              363.43,
+              521.83
+            ],
+            "island_midpick_u_residual": [
+              4.93,
+              -4.17
+            ],
+            "paver_vs_front_deg": 3.459
+          }
+        ]
+      }
+    ],
+    "road_axis_grid_deg": 59.773,
+    "map_island_centroid_xy_m": [
+      215.766,
+      173.731
+    ],
+    "aerial_island_centroid_xy_m": [
+      216.998,
+      169.161
+    ],
+    "applied_local_registration_xy_m": [
+      -1.231,
+      4.569
+    ],
+    "aerial_registered_rim_radii_m": [
+      10.141,
+      11.004,
+      10.123,
+      10.472
+    ],
+    "mapped_rim_radii_range_m": [
+      9.778,
+      9.829
+    ],
+    "island_paver_solutions": [],
+    "pick_uncertainty": [
+      {
+        "ul": 349,
+        "ur": 521,
+        "solutions": []
+      },
+      {
+        "ul": 349,
+        "ur": 531,
+        "solutions": []
+      },
+      {
+        "ul": 368,
+        "ur": 521,
+        "solutions": [
+          {
+            "chainage_m": 40.111,
+            "xy_m": [
+              164.407,
+              163.471
+            ],
+            "heading_deg": 162.573,
+            "paving_tangent_grid_deg": 148.569,
+            "estimated_front_tangent_error_deg": -20.004
+          }
+        ]
+      },
+      {
+        "ul": 368,
+        "ur": 531,
+        "solutions": [
+          {
+            "chainage_m": 49.214,
+            "xy_m": [
+              169.599,
+              156.049
+            ],
+            "heading_deg": 152.126,
+            "paving_tangent_grid_deg": 145.977,
+            "estimated_front_tangent_error_deg": -12.149
+          },
+          {
+            "chainage_m": 52.114,
+            "xy_m": [
+              171.019,
+              153.526
+            ],
+            "heading_deg": 148.738,
+            "paving_tangent_grid_deg": 150.283,
+            "estimated_front_tangent_error_deg": -4.455
+          }
+        ]
+      }
+    ]
+  },
+  "static_roof_checks": {
+    "roof_front_dark_strip_upper_right": [
+      {
+        "scene": "xl_air_xybq",
+        "face": "b",
+        "pixel": [
+          346.1,
+          455.7
+        ]
+      },
+      {
+        "scene": "xl_air_dssd",
+        "face": "b",
+        "pixel": [
+          592.8,
+          480.5
+        ]
+      }
+    ],
+    "roof_blue_cuboid_top_inside_rgb_uncertainty": [
+      {
+        "scene": "xl_air_suseq",
+        "face": "f",
+        "pixel": [
+          521.4,
+          591.2
+        ]
+      },
+      {
+        "scene": "xl_air_dssd",
+        "face": "b",
+        "pixel": [
+          561.2,
+          475.8
+        ]
+      },
+      {
+        "scene": "xl_air_xybq",
+        "face": "b",
+        "pixel": [
+          334.0,
+          454.0
+        ]
+      }
+    ]
+  },
+  "ground_dark_strip_observation": {
+    "face": "b",
+    "pixel": [
+      505.0,
+      355.5
+    ],
+    "width": 800,
+    "description": "Right upper corner of dark vertical bay at high-left/low-right roof step. Same facade, structurally distinct feature from the pavers or road. Foreground blossom/tree conceals other roof ends."
+  },
+  "roof_check_readme": "The narrow dark strip is directly visible in two fixed aerials and the back ground face; the small cyan roof cuboid on that structure is separately visible in three aerials, not identified from ground. Pair skew is ray separation only. The island landmark holds ground XY approximately; these roof ray intersections may be consistent on a wrong map datum, calibration, or footprint/time. The dark strip being 58.8 m outside nearest authored footprint is a diagnostic, not grounds to move the building. Rounding/vertex choice at cube scale remains material for the small roof fixture. Neither cue establishes source truth in six degrees."
+}
