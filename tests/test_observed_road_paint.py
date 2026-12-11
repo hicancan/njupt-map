@@ -26,3 +26,14 @@ def test_outside_ground_control_groups():
     res=registration(ROOT,obs)
     assert res['fit']['count']==8 and res['holdout']['count']==8
     assert res['holdout']['max_m']<2.5 # map consistency, not geodetic or camera accuracy
+
+
+def test_report_keeps_measured_grade_and_integer_transport_separate():
+    from bindings.panoramas.profile_gate_grade import profile
+    report=profile()
+    assert report["outside_convex_hull"] == 0
+    assert report["distinct_cells"] > 80
+    lo,hi=report["continuous_range_m"]
+    assert lo < -16.5 < hi and hi-lo < .5
+    assert report["max_adjacent_continuous_delta_m"] < .02
+    assert any(j["delta_v1_m"]==1 and abs(j["delta_continuous_m"])<.02 for j in report["rounding_jumps"])
