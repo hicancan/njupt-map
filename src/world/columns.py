@@ -162,4 +162,7 @@ def compile_columns(root: Path, mod: Path):
                                     encoding="utf-8", newline="\n")
     write_materials(root, mod, ids)
     write_vegetation(root, mod, layers, header, planes)
+    write_textures(mod, palette)
+    from .facilities import build_facilities
+    build_facilities(root, mod, layers, origin, grid, ground, surf, bld)
     return header
