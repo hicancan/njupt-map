@@ -11,12 +11,13 @@ import math
 
 import numpy as np
 from PIL import Image, ImageColor
-from shapely.geometry import shape
+from shapely.geometry import Point, shape
 from twinview_compile import building, gateways, lettering, site_furniture
 from twinview_compile.academic import mapped_shells
 from twinview_compile.components import pier
 from twinview_compile.entry_transitions import resolve
 from twinview_compile.landmarks import colonnade
+from twinview_compile.mesh import flat, walls
 
 from src.map.authored import project_local
 from src.map.storey_levels import storey_layout
@@ -33,6 +34,7 @@ class Subject:
     surfaces: list
     owner: str = ""
     blocks: tuple = ()  # Collidable filled bodies, separate from decorative surfaces.
+    supports: tuple = ()
 
 
 def referenced(node, keys):
@@ -88,8 +90,26 @@ def building_subjects(root, layers, local, vocabulary):
             if feature.get("kind") == "colonnade" and feature.get("roof_sign"):
                 gate = building.Built(owner)
                 colonnade(gate, feature, building.occupied_volumes(g, shells, per_id[owner]), tagged)
+                # The column model holds only the highest footprint interval. Restore
+                # the supporting *mapped* bodies beneath the roof; these may be disjoint
+                # even when there are no parametric support stations in the grammar.
+                support = []
+                group = feature.get("observation_part")
+                soffit = feature.get("slab_interval_m", [feature.get("soffit_m", 0)])[0]
+                for fid in g.get("observation_parts", {}).get(group, []):
+                    for poly, low, high in per_id[owner][fid]:
+                        if high > soffit + .005:
+                            continue
+                        finish = building.volume_finish(g, low, high) or {}
+                        side = finish.get("wall", g.get("wall", "concrete-light"))
+                        walls(gate.part(side), poly, low, high)
+                        flat(gate.part(finish.get("top", side)), poly, high)
+                        if low > 0:
+                            flat(gate.part(side), poly, low, up=False)
+                        support.append((poly, low, high))
                 yield Subject(f"colonnade/{owner}/{n}", [(k, np.array(p.positions))
-                              for k, p in gate.unique.items() if p.positions and not k.startswith("glyph:")], owner)
+                              for k, p in gate.unique.items() if p.positions and not k.startswith("glyph:")],
+                              owner, supports=tuple(support))
 
 
 def landscape_subjects(root, layers, local, vocab):
@@ -258,6 +278,18 @@ def write_landmarks(root, mod, layers, origin, grid, ground, water, building_ids
             for x, z in cells or [(math.floor(ex), math.floor(no))]:
                 j, i = ij(x, z)
                 solid.update((x, y, z) for y in range(int(round(ground[j, i]))+1, level+1+round(h)))
+        for poly, low, high in subject.supports:
+            xmin, zmin, xmax, zmax = poly.bounds
+            cells = [(x, z) for x in range(math.floor(xmin), math.ceil(xmax))
+                     for z in range(math.floor(zmin), math.ceil(zmax)) if poly.covers(Point(x+.5,z+.5))]
+            if not cells:
+                rep = poly.representative_point()
+                cells = [(math.floor(rep.x), math.floor(rep.y))]
+            for x, z in cells:
+                for y in range(math.ceil(level+.5+low), math.ceil(level+.5+high)):
+                    pos = x, y, z
+                    if clear(pos):
+                        solid.add(pos)
         record = {"subject": subject.name, "parts": parts,
                   "face_offset_m": round(float(np.linalg.norm(offset)), 3)}
         if subject.name.startswith("glyph/"):
