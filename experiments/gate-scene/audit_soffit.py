@@ -4,7 +4,29 @@ import hashlib
 import json
 from pathlib import Path
 
+import numpy as np
+import zstandard
+from shapely import coverage_union_all
+from shapely.geometry import Polygon, box
+
+from src.world.format import ARRAYS
 from audit_basin import CAMPUS, unpack
+
+
+def packed_bearing(pack):
+    header = json.loads(pack[CAMPUS + "campus.json"])
+    data = zstandard.ZstdDecompressor().decompress(pack[CAMPUS + "campus.bin"])
+    x0, z0, w, h = [header[k] for k in ("x0", "z0", "w", "h")]
+    planes, offset = {}, 0
+    for name, _, dtype in ARRAYS:
+        a = np.frombuffer(data, dtype=dtype, count=w*h, offset=offset).reshape(h,w)
+        planes[name], offset = a, offset+a.nbytes
+    owner = header["building_ids"].index("仙林/圆楼")
+    lo, hi = -5, -4
+    mask = (planes["building"] == owner) & (planes["base"] <= lo) & (hi <= planes["top"])
+    z, x = np.nonzero(mask)
+    return coverage_union_all([box(i+x0-.5, j+z0-.5, i+x0+.5, j+z0+.5)
+                               for i,j in zip(x,z, strict=True)]).buffer(.0002)
 
 
 def audit(before, after):
@@ -22,11 +44,24 @@ def audit(before, after):
     assert b.keys()-a.keys() == added_models | {CAMPUS + "textures/" + appended["texture"]}
     prior_solids = {tuple(p) for p in (*old["solid"], *old["covered"], *(q[0] for q in old["shaped"]))}
     assert not prior_solids & {tuple(part["pos"]) for part in appended["parts"]}
-    points = [round(float(line.split()[2])+part["pos"][1], 4)
-              for part in appended["parts"]
-              for line in b[CAMPUS + "models/" + part["model"] + ".obj"].decode("ascii").splitlines()
-              if line.startswith("v ")]
-    assert min(points) == -5.72 and max(points) == -5.475
+    support = packed_bearing(b)
+    witness_y, triangles = [], 0
+    for part in appended["parts"]:
+        px,py,pz = part["pos"]
+        obj = b[CAMPUS + "models/" + part["model"] + ".obj"].decode("ascii").splitlines()
+        xyz = []
+        for line in obj:
+            if line.startswith("v "):
+                x,y,z = [float(v) for v in line.split()[1:]]
+                xyz.append((px-x, pz+z))
+                witness_y.append(round(py+y, 4))
+            if line.startswith("f "):
+                points = [xyz[int(point.split("/")[0])-1] for point in line.split()[1:]]
+                footprint = Polygon(points).convex_hull
+                assert support.covers(footprint), (part["model"], points)
+                triangles += 1
+    assert min(witness_y) == -5.72 and max(witness_y) == -5.475
+    assert triangles == sum(p["triangles"] for p in appended["parts"])
     return {
         "before_sha256": hashlib.sha256(before.read_bytes()).hexdigest(),
         "after_sha256": hashlib.sha256(after.read_bytes()).hexdigest(),
@@ -34,8 +69,9 @@ def audit(before, after):
         "delta_bytes": after.stat().st_size-before.stat().st_size,
         "original_attachments_byte_identical": len(original),
         "append_models": len(added_models),
-        "append_triangles": sum(p["triangles"] for p in appended["parts"]),
-        "append_vertices_local_y_m": [min(points), max(points)],
+        "append_triangles": triangles,
+        "triangles_with_actual_packed_roof_bearing": triangles,
+        "append_vertices_local_y_m": [min(witness_y), max(witness_y)],
         "raster_collisions_spawn_and_routes_unchanged": True,
     }
 
