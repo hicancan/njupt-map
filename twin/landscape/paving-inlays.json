@@ -1,0 +1,26 @@
+{
+  "format": "map-paving-inlay/1",
+  "panels": [
+    {
+      "id": "仙林/文苑路口/旗杆前石带",
+      "surface": "仙林/surfaces/036",
+      "anchor": "仙林/南门",
+      "offset_east_north_m": [4.15, -72.78],
+      "east_ccw_deg": 0.48,
+      "extent_m": [-3.65, -2.92, 3.65, 2.92],
+      "edge_reserve_m": 0.75,
+      "pitch_m": 1.46,
+      "band_m": 0.21,
+      "band_material": "paving-warm-stone",
+      "cross_material": "paving-blue-grey-stone",
+      "field_material": "paving-grey",
+      "source": {
+        "scene": "xl_gro_nm",
+        "face": "d",
+        "face_sha256": "52e1e21966181afa84aa90f8bf95abb1ba5a7c71c9b8fffd9b4eaa88177dd21e",
+        "ground_control_sha256": "142bff59bedb71412909f4bd198024e457c7b16fa4f3855e2100db969d1a48bd",
+        "status": "estimated-local-pattern-not-survey"
+      }
+    }
+  ]
+}
