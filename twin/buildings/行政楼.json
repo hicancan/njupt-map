@@ -2,7 +2,12 @@
   "id": "仙林/行政楼",
   "storeys": {"levels_m": [3.9, 3.6, 3.6, 3.6, 3.6, 3.6]},
   "plinth": {"height_m": 0.55, "material": "stone-dark-grey"},
-  "wall": "tile-warm-grey",
+  "wall": "tile-white",
+  "world_facade": [
+    {"forms": ["form/仙林/行政楼/连体门厅"], "bay_m": 6.0, "pier_m": 0.8, "glass": "glass-dark", "band": "concrete-light"},
+    {"forms": ["form/仙林/行政楼/圆角报告厅"], "bay_m": 8.0, "pier_m": 0.7, "glass": "glass-dark", "band": "tile-white", "rim": "tile-white"},
+    {"bay_m": 6.0, "pier_m": 1.1, "glass": "glass-dark", "pier": "tile-white", "band": "tile-white", "rim": "concrete-light"}
+  ],
   "facades": [
     {
       "where": {"ring": "outer", "min_length_m": 8},
@@ -30,9 +35,9 @@
     {"c": "entrance-canopy", "entrance": "仙林/行政楼/entrance-01", "w_m": 7.2, "d_m": 2.8, "h_m": 3.45, "columns": 2}
   ],
   "basis": {
-    "observations": ["bilibili-BV1PqDQB2Epk@25", "bilibili-BV1934y1g7zT@282", "bilibili-BV1PqDQB2Epk@37"],
-    "observed": "南区示意图和南门轴线确定位置；主体采用地图六层、非院落的折线平面，不把圆楼的弧面当作行政楼。",
-    "inferred": "示意图不提供逐窗证据。办公窗格、等距竖列、入口罩棚及平屋顶依据平面和同区尺度推定，不声称已辨清行政楼的实物窗数。 北面相近的两个地图入口只在一处设置雨棚；没有证据把每个入口都画成门廊。 压顶及深基座用于与相邻建筑统一材质族，不作细部实测说明。"
+    "observations": ["njupt-panorama/xl_gro_xzl", "njupt-panorama/xl_air_nanmen", "njupt-panorama/xl_air_jxlq", "bilibili-BV15M411d7go@443.5"],
+    "observed": "西侧开放院前向东，两条东西轴楼翼在东端附近经低门厅相连；长条深窗和浅色横带；主翼东头低圆角两层报告厅，空拍可分辨其低平屋面。门厅玻璃与屋顶敞框，楼翼平屋顶可见。",
+    "inferred": "楼翼分段锚定在既有两块地图轮廓；短连体、窗格尺寸和低体量高度是按尺度估测，未作测绘。门厅敞框、屋顶玻璃板的准确边界及机位未测，不用块面冒充实测构件。保留地图入口，不推断室内通道。"
   },
   "wall_tone": 1
 }
