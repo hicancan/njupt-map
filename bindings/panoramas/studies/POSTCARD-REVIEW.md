@@ -33,14 +33,17 @@ passes or as post-hoc substitutions.
 3. Record each reviewer's three most important observable issues, including
    area of the frame and what would improve it. Keep fixed-camera proof
    separate from the author's favorite hero composition.
-4. Reveal the mapping after the blind sheets are frozen. Use at least two
-   independent reviewers from different Dots for a release. Require that
-   likeness and recognition do not regress, plus navigation, geometry and
-   performance checks: desktop first frame ≤5 s, typical midrange mobile
-   ≥30 fps at default distance, first download ≤30 MB. Track the separate
-   goal of at least 16 of 20 postcard approvals; unresolved items are not
-   approvals. Walk/run/fly/turn in the playable candidate before recording
-   the human-scale continuity assessment.
+4. Reveal the mapping only after the blind sheets are frozen. Use at least two
+   independent reviewers from different Dots when reviewing a release. Scores,
+   optional review, and critique guide the next iteration; none is a release
+   gate. Missing review or incomplete postcards do not delay shipping.
+
+Ship when any part improves and there is no clear regression or hard-guard
+failure: no floating buildings, routes stay walkable, desktop first frame
+≤5 s, midrange mobile ≥30 fps at default distance, and first download ≤30 MB.
+Web can ship incrementally. Synchronize Web, Android and Windows at major
+stage boundaries. The 16-of-20 postcard goal measures progress, not permission
+to release. Prefer a small manual review queue to bespoke review infrastructure.
 
 No anonymous render package has been evaluated here. Anonymous PNGs and
 camera facts may be prepared by the capture owner; raw panoramas, video
