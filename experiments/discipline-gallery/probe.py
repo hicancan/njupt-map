@@ -1,0 +1,139 @@
+"""Run the same coordinate FRAMING with unchanged candidate/base game packs; optional physical walk."""
+import argparse
+import asyncio
+import functools
+from hashlib import sha256
+import http.server
+import io
+import json
+import math
+from pathlib import Path
+import tarfile
+import tempfile
+import threading
+from urllib.parse import urlsplit
+
+from playwright.async_api import async_playwright
+import zstandard as zstd
+from src.world.review.capture import Serve, sha
+
+# Authored way/2347, not a photo pose. World node centers are ENU minus a half-cell.
+E0,N0 = -161.66,15.78
+UE,UN = .45564,-.89016
+CFG = dict(start=[E0+3.5*UE-.5,-13.50,N0+3.5*UN-.5],
+           yaw=(-math.atan2(UE, UN))%(2*math.pi),fov=73.7)
+VIEW = dict(width=1050,height=660)
+
+
+def overlay():
+    lua = Path(__file__).with_suffix('.lua').read_text().replace('%%CONFIG%%',json.dumps(CFG))
+    out=io.BytesIO()
+    with tarfile.open(fileobj=out,mode='w',format=tarfile.USTAR_FORMAT) as tf:
+        for name, val in {
+            'init.lua':lua.encode(), 'mod.conf':b'name = gallery_probe\ndepends = campus\n'
+        }.items():
+            i=tarfile.TarInfo('luanti/worlds/njupt/worldmods/gallery_probe/'+name)
+            i.size=len(val); tf.addfile(i,io.BytesIO(val))
+    return zstd.ZstdCompressor().compress(out.getvalue())
+
+
+async def shot(url, out, chrome, walk):
+    async with async_playwright() as pw:
+        b=await pw.chromium.launch(executable_path=str(chrome),headless=True,
+              args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+        pg=await b.new_page(viewport=VIEW,device_scale_factor=1)
+        logs,errors=[],[]
+        pg.on('console',lambda m:logs.append(m.text))
+        pg.on('pageerror',lambda e:errors.append(str(e)))
+        def fatal():
+            if errors or any('ERROR[' in l or 'Luanti exited' in l for l in logs):
+                raise RuntimeError((errors,logs[-18:]))
+        def rows(token):
+            return [json.loads(l.split(token+' ',1)[1]) for l in logs if token+' ' in l]
+        async def local(route):
+            if urlsplit(route.request.url).netloc in ('',urlsplit(url).netloc):
+                await route.continue_()
+            else:
+                await route.abort()
+        await pg.route('**/*',local)
+        try:
+            await pg.goto(url,wait_until='domcontentloaded')
+            for _ in range(360):
+                ready=rows('GALLERY_READY')
+                fatal()
+                if ready: break
+                await asyncio.sleep(.35)
+            if not ready: raise RuntimeError('spawn probe never reached the surveyed walkway')
+            p=ready[-1]
+            if math.dist([p['x'],p['y'],p['z']],CFG['start'])>.10 or abs(math.remainder(p['yaw']-CFG['yaw'],2*math.pi))>.005:
+                raise ValueError(f'fixed view drift: {p}')
+            await pg.add_style_tag(content='#settings_button,#console_button,#coach_mark {visibility:hidden!important}')
+            await asyncio.sleep(3)
+            await pg.screenshot(path=out/'game.png',timeout=90000)
+            trace=[]
+            if walk:
+                cv=pg.locator('canvas#canvas')
+                await cv.click()
+                await pg.keyboard.down('w')
+                try:
+                    for _ in range(160):
+                        fatal()
+                        vals=[q for q in rows('GALLERY_STEP') if q.get('paced')]
+                        if vals and along(vals[-1])>=26.8:
+                            break
+                        await asyncio.sleep(.25)
+                finally:
+                    await pg.keyboard.up('w')
+                trace=[q for q in rows('GALLERY_STEP') if q.get('paced')]
+                await pg.screenshot(path=out/'walk-end.png',timeout=90000)
+                if not trace or along(trace[-1])<26.8:
+                    raise ValueError(f'walk did not reach the far posts: {trace[-5:]}')
+                if any(abs(lateral(q))>.75 or not q['walkable'] or not -13.56<q['y']<-13.38 for q in trace):
+                    raise ValueError('walk drift or no ground support')
+            return dict(browser=b.version,view=VIEW,request=CFG,ready=p,rows=trace,
+                        walked_m=(along(trace[-1])-3.5) if trace else None,
+                        max_lateral_deviation_m=max((abs(lateral(q)) for q in trace),default=None),
+                        page_errors=errors,frame_sha256=sha(out/'game.png'))
+        finally:
+            (out/'console.log').write_text('\n'.join(logs),encoding='utf-8')
+            await b.close()
+
+
+def along(q):
+    return (q['x']+.5-E0)*UE+(q['z']+.5-N0)*UN
+
+
+def lateral(q):
+    return (q['x']+.5-E0)*UN-(q['z']+.5-N0)*UE
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    for k in ('www','pack','out','chrome'): cli.add_argument('--'+k,required=True,type=Path)
+    cli.add_argument('--walk',action='store_true')
+    a=cli.parse_args(); a.out.mkdir(parents=True,exist_ok=False)
+    with tempfile.TemporaryDirectory() as t:
+        site=Path(t)
+        packs,=a.www.glob('*/packs')
+        v=packs.parent.name
+        sub=site/v; (sub/'packs').mkdir(parents=True)
+        for src in a.www.iterdir():
+            if src.name!=v:(site/src.name).symlink_to(src.resolve())
+        for src in packs.parent.iterdir():
+            if src.name!='packs':(sub/src.name).symlink_to(src.resolve())
+        for name in ('base','certs'):
+            (sub/'packs'/f'{name}.pack').symlink_to((packs/f'{name}.pack').resolve())
+        (sub/'packs/world.pack').symlink_to(a.pack.resolve())
+        (sub/'packs/gallery_probe.pack').write_bytes(overlay())
+        with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Serve,directory=site)) as s:
+            bg=threading.Thread(target=s.serve_forever,daemon=True);bg.start()
+            try:
+                report=asyncio.run(shot(f'http://127.0.0.1:{s.server_port}/?go&packs=world,gallery_probe&world=/luanti/worlds/njupt&name=reviewer&storage=memory&lang=en',a.out,a.chrome,a.walk))
+            finally: s.shutdown();bg.join()
+        report.update(world_pack_sha256=sha(a.pack),luanti_wasm_sha256=sha(sub/'luanti.wasm'),
+                      overlay_sha256=sha(sub/'packs/gallery_probe.pack'))
+    (a.out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
+    print({k:v for k,v in report.items() if k!='rows'})
+
+
+if __name__=='__main__': main()

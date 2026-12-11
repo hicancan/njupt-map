@@ -1,0 +1,51 @@
+-- Test-only overlay. Spawn once at the authored path, then leave movement to the engine.
+local c = assert(core.parse_json([==[%%CONFIG%%]==]))
+local start = vector.new(c.start[1], c.start[2], c.start[3])
+local p, elapsed, ledger = nil, 0, 0
+local function receipt(label)
+    local q = p:get_pos()
+    local t = vector.new(math.floor(q.x+.5), math.floor(q.y+.44), math.floor(q.z+.5))
+    local under = core.get_node(t).name
+    core.log('action',label .. ' ' .. core.write_json({
+        x=q.x,y=q.y,z=q.z,yaw=p:get_look_horizontal(),pitch=p:get_look_vertical(),
+        eye=p:get_properties().eye_height, support=under,
+        walkable=core.registered_nodes[under].walkable,paced=p:get_player_control().up,
+        t=elapsed
+    }))
+end
+core.register_on_joinplayer(function(pl)
+    local name=pl:get_player_name()
+    core.after(1,function()
+        local here=core.get_player_by_name(name)
+        local privileges=core.get_player_privs(name)
+        privileges.fly=nil; privileges.fast=nil; privileges.noclip=nil
+        core.set_player_privs(name,privileges)
+        core.set_timeofday(.47)
+        here:set_clouds({density=0,speed={x=0,z=0}})
+        here:hud_set_flags({hotbar=false,healthbar=false,crosshair=false,wielditem=false,
+                           breathbar=false,chat=false,minimap=false,basic_debug=false})
+        core.emerge_area(vector.offset(start,-28,-7,-31),vector.offset(start,28,10,10),
+            function(_,_,remaining)
+                if remaining ~= 0 then return end
+                core.after(.15,function()
+                    here:set_pos(start)
+                    here:set_look_horizontal(c.yaw)
+                    here:set_look_vertical(0)
+                    here:set_fov(c.fov,false,0)
+                    core.after(1,function()
+                        p=here
+                        receipt('GALLERY_READY')
+                    end)
+                end)
+            end)
+    end)
+end)
+core.register_globalstep(function(dt)
+    if not p then return end
+    elapsed = elapsed + dt
+    ledger = ledger + dt
+    if ledger >= .15 then
+        ledger=0
+        receipt('GALLERY_STEP')
+    end
+end)

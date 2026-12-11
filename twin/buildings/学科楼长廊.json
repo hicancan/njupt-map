@@ -1,0 +1,59 @@
+{
+  "id": "仙林/学科楼长廊",
+  "wall": "paint-colonnade-grey",
+  "roof": {
+    "kind": "flat",
+    "material": "wood-weathered-dark"
+  },
+  "facades": [],
+  "mass_finishes": [
+    {
+      "interval_m": [
+        3.5,
+        3.64
+      ],
+      "wall": "wood-weathered-dark",
+      "top": "wood-weathered-dark"
+    },
+    {
+      "interval_m": [
+        3.31,
+        3.5
+      ],
+      "wall": "wood-weathered",
+      "top": "wood-weathered"
+    },
+    {
+      "interval_m": [
+        3.15,
+        3.31
+      ],
+      "wall": "paint-colonnade-grey",
+      "top": "paint-colonnade-grey"
+    },
+    {
+      "interval_m": [
+        0,
+        3.15
+      ],
+      "wall": "paint-colonnade-grey",
+      "top": "paint-colonnade-grey"
+    },
+    {
+      "interval_m": [
+        0.45,
+        0.54
+      ],
+      "wall": "wood-weathered",
+      "top": "wood-weathered"
+    },
+    {
+      "interval_m": [
+        0,
+        0.45
+      ],
+      "wall": "concrete-light",
+      "top": "concrete-light"
+    }
+  ]
+}

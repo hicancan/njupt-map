@@ -48,6 +48,42 @@ def referenced(node, keys):
     return {node} if isinstance(node, str) and node in keys else set()
 
 
+def gallery_finish(spec, props):
+    """An open gallery uses finished forms for the roof and smaller physical parts."""
+    return (props.get("category") == "连廊" and props.get("min_height_m", 0) >= 2.5
+            and bool(spec.get("mass_finishes")) and not spec.get("facades"))
+
+
+def gallery_subject(spec, props, form_groups):
+    """Preserve sub-metre posts, slats and seats below the voxel roof.
+
+    Every part uses the exact footprint and finish consumed by the twin compiler.
+    Only the large top form is already represented adequately in the column layer.
+    """
+    owner = props["id"]
+    canopy = props["min_height_m"]
+    faces = building.Built(owner)
+    solids = []
+    for shape_, low, high in (m for meshes in form_groups.values() for m in meshes):
+        if low > canopy:
+            continue
+        finish = building.volume_finish(spec, low, high)
+        if finish is None:
+            raise ValueError(f"{owner}: uncovered gallery element [{low},{high}]")
+        side = faces.part(finish["wall"])
+        walls(side, shape_, low, high, occlude_foot=False)
+        if low > 0:
+            flat(side, shape_, low, up=False)
+        flat(faces.part(finish["top"]), shape_, high)
+        # The finished floor/seat and separate uprights are collideable; the
+        # overhead battens are visual subdivisions of the broad roof shell.
+        if low < 1:
+            solids.append((shape_, low, high))
+    return Subject(f"gallery/{owner}", [(k, np.array(part.positions))
+                                         for k, part in faces.unique.items() if part.positions],
+                   owner, supports=tuple(solids))
+
+
 def building_subjects(root, layers, local, vocabulary):
     signs = lettering.load(root / "twin/vocabulary/glyphs", vocabulary["materials"])
     # Role tags preserve separation even when a facade and a sign use the same paint.
@@ -55,9 +91,10 @@ def building_subjects(root, layers, local, vocabulary):
     vocab = {**vocabulary, "glyphs": tagged}
     specs = [(g, referenced(g, signs)) for p in sorted((root / "twin/buildings").glob("*.json"))
              if (g := read(p))]
-    specs = [(g, r) for g, r in specs if r]
-    requested = {g["id"] for g, _ in specs}
     props = {f["properties"]["id"]: f for f in layers["buildings"]}
+    specs = [(g, r) for g, r in specs if g["id"] in props and
+             (r or gallery_finish(g, props[g["id"]]["properties"]))]
+    requested = {g["id"] for g, _ in specs}
     transitions = read(root / "map/terrain-grade.json").get("entry_transitions", [])
     registry = {}
     per_id = defaultdict(lambda: defaultdict(list))
@@ -77,6 +114,10 @@ def building_subjects(root, layers, local, vocabulary):
     for g, refs in specs:
         owner = g["id"]
         f = props[owner]
+        if gallery_finish(g, f["properties"]):
+            yield gallery_subject(g, f["properties"], per_id[owner])
+            if not refs:
+                continue
         fp = local(shape(f["geometry"]))
         shells = [m for row in per_id[owner].values() for m in row]
         if g.get("shell_profile") == "mapped-footprint":
