@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 from PIL import Image, ImageColor
-from shapely.geometry import Point, shape
+from shapely.geometry import Point, box, shape
 from twinview_compile import building, gateways, lettering, site_furniture
 from twinview_compile.academic import mapped_shells
 from twinview_compile.components import pier
@@ -20,6 +20,7 @@ from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import flat, walls
 
 from src.map.authored import load_layers, project_local
+from src.map.gateway_scene import basin_walls
 from .format import read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
@@ -38,6 +39,7 @@ class Subject:
     owner: str = ""
     blocks: tuple = ()  # Collidable filled bodies, separate from decorative surfaces.
     supports: tuple = ()
+    wet_support: object | None = None
 
 
 def referenced(node, keys):
@@ -186,7 +188,7 @@ def anchors(e, n, u):
 def build_landmarks(root, mod, header, interior):
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     planes = read_planes(mod/"campus.bin", grid.width, grid.height)
-    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens"))
+    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens", "waters", "terrain"))
     bases, reserved = reserve_hosts(mod, interior, grid, planes["base"])
     return write_landmarks(root, mod, layers, header, grid, planes, bases, reserved)
 
@@ -197,16 +199,21 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     local = lambda geom: project_local(geom, origin)
     vocab = {key: read(root / f"twin/vocabulary/{key}.json") for key in ("materials", "components")}
     subjects = [*building_subjects(root, layers, local, vocab), *landscape_subjects(root, layers, local, vocab)]
-    palette = sorted({mat for s in subjects for mat, _ in s.surfaces})
+    subjects.extend(Subject(w.name, [(m,np.asarray(a)) for m,a in w.surfaces.items()],
+                            wet_support=w) for w in basin_walls(root,layers,local))
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
-    # Each colour gets 16 texels to survive filtering and mip selection.
-    atlas = Image.new("RGB", (16*len(palette), 16))
-    for i, mat in enumerate(palette):
-        atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
-    atlas.save(path)
+    def atlas_for(materials, path):
+        palette=sorted(materials)
+        # Each colour gets 16 texels to survive filtering and mip selection.
+        atlas = Image.new("RGB", (16*len(palette), 16))
+        for i, mat in enumerate(palette):
+            atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
+        atlas.save(path)
+        return palette
+    palette=atlas_for({mat for s in subjects if not s.wet_support for mat,_ in s.surfaces}, path)
     (mod / "models").mkdir(exist_ok=True)
-    records, occupied, solid = [], set(), set()
+    records, occupied, solid, shaped = [], set(), set(), []
 
     def ij(x, z):
         a, b = z-grid.z0, x-grid.x0
@@ -221,11 +228,23 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 and not (building_ids[j, i] and shell_bases[j, i] <= y < top[j, i])
                 and not reserved(pos))
 
-    for subject in subjects:
+    for number, subject in enumerate(subjects):
+        override=None
+        if subject.wet_support:
+            # Do not shift every existing sign's UVs when a local wall adds a
+            # material. Its atlas only contains the materials it actually uses.
+            override=f"campus_landmark_palette_{number+1}.png"
+            subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
+        else:
+            subject_palette=palette
         means = np.concatenate([a for _, a in subject.surfaces])
         x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
         j, i = ij(x, z)
-        if subject.owner:
+        if subject.wet_support:
+            level=int(round(subject.wet_support.water_level))
+            if water[j,i] != level:
+                raise ValueError(f"landmark is not on the packed basin datum: {subject.name}")
+        elif subject.owner:
             ground_sample = np.rint(ground[building_ids == ids.index(subject.owner)]).astype(int)
             elev, frequency = np.unique(ground_sample, return_counts=True)
             if not len(elev):
@@ -276,7 +295,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 raise ValueError("no empty anchor for " + subject.name)
             occupied.add(pos)
             model = f"campus_landmark_{len(occupied):03d}"
-            faces = write_obj(mod / "models" / (model+".obj"), rows, pos, palette)
+            faces = write_obj(mod / "models" / (model+".obj"), rows, pos, subject_palette)
             parts.append({"model": model, "pos": list(pos), "triangles": faces})
         for ex, no, angle, dx, dz, w, d, h in subject.blocks:
             c, s = math.cos(angle), math.sin(angle)
@@ -304,13 +323,35 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     pos = x, y, z
                     if clear(pos):
                         solid.add(pos)
+        if (wall := subject.wet_support) is not None:
+            xmin,zmin,xmax,zmax=wall.plan.bounds
+            for x in range(math.floor(xmin),math.ceil(xmax)):
+                for z in range(math.floor(zmin),math.ceil(zmax)):
+                    hit=wall.plan.intersection(box(x,z,x+1,z+1))
+                    if hit.area<.005:
+                        continue
+                    j,i=ij(x,z)
+                    # Never turn a dry footway into part of an estimated basin wall.
+                    if water[j,i] != level:
+                        continue
+                    left,front,right,back=hit.bounds
+                    for y in range(level+1,math.ceil(level+1+wall.height)):
+                        if not clear((x,y,z)):
+                            raise ValueError(f"basin relief intersects a packed structure: {subject.name}")
+                        hi=min(.5,level+.5+wall.height-y)
+                        bounds=[left-x-.5,-.5,front-z-.5,right-x-.5,hi,back-z-.5]
+                        shaped.append([[x,y,z],[round(t,4) for t in bounds]])
         record = {"subject": subject.name, "parts": parts,
                   "face_offset_m": round(float(np.linalg.norm(offset)), 3)}
+        if override:
+            record["texture"]=override
         if subject.name.startswith("glyph/"):
             record["front"] = normal[:2].tolist()
         records.append(record)
     # A visual anchor may itself be in the collision volume; retain both there.
     body = {"schema": 1, "subjects": records, "solid": sorted(solid)}
+    if shaped:
+        body["shaped"]=shaped
     (mod / "landmarks.json").write_text(json.dumps(body, separators=(",", ":"), ensure_ascii=False)+"\n",
                                         encoding="utf8")
     return body
