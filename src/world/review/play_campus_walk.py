@@ -41,7 +41,11 @@ core.register_globalstep(function(dt)
     next_point=next_point+1
     dx,dz=delta()
   end
-  if dx then p:set_look_horizontal(math.atan2(-dx,dz)) end
+  if dx then
+    local heading=math.atan2(-dx,dz)
+    local err=(heading-p:get_look_horizontal()+math.pi)%(2*math.pi)-math.pi
+    if math.abs(err)>.04 then p:set_look_horizontal(heading) end
+  end
   if tm<0.25 then return end
   tm=0
   local c=p:get_player_control()
@@ -118,12 +122,12 @@ async def play(url, a, stops):
                     if errors or traces[-1]["finished"]:
                         status = "engine_error" if errors else "goal"
                         break
-                    recent = [t for t in traces[-90:] if t["up"] and traces[-1]["time"] - t["time"] <= 7]
-                    if len(recent)>3 and recent[-1]["time"]-recent[0]["time"] >= 6:
-                        displacement = math.hypot(recent[-1]["p"]["x"]-recent[0]["p"]["x"],
-                                                  recent[-1]["p"]["z"]-recent[0]["p"]["z"])
-                        if displacement < .15:
-                            status = "blocked"
+                    recent = [t for t in traces[-110:] if t["up"] and traces[-1]["time"] - t["time"] <= 13]
+                    if len(recent)>3 and recent[-1]["time"]-recent[0]["time"] >= 12:
+                        envelope = max(math.hypot(row["p"]["x"]-recent[0]["p"]["x"],
+                                                  row["p"]["z"]-recent[0]["p"]["z"]) for row in recent)
+                        if envelope < .2:
+                            status = "no_progress"
                             break
                     await asyncio.sleep(.25)
                 await pg.keyboard.up("w")
