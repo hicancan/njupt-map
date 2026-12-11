@@ -86,3 +86,28 @@ class ObliqueHoldoutTest(unittest.TestCase):
         self.assertEqual(row['binding_external_error_deg']['n'],14)
         self.assertLess(row['binding_external_error_deg']['p90'],4.0)
         self.assertLess(row['separate_refit_whole_feature_holdout_deg']['median'],1.5)
+
+
+class SourceNorthTest(unittest.TestCase):
+    def test_declared_north_with_measured_projection_and_free_refit(self):
+        from src.bindings.panorama_air import check_source_index,heading_from_north,grid_bearing_of_true_north
+        # Origin close to Xianlin, east of UTM 50's central meridian.
+        origin=[681692.108,3554893.117]
+        north=grid_bearing_of_true_north([0,0],origin)
+        self.assertGreater(north,-1.1); self.assertLess(north,-1.)
+        # north is pano frame ath at true north, not heading-in-world. West/negative
+        # 83° therefore initialises the pano's forward direction near +82°.
+        self.assertAlmostEqual(heading_from_north(-83,[0,0],origin),83+north)
+        self.assertAlmostEqual(heading_from_north(360-83,[0,0],origin),83+north)
+        idx={'format':'njupt-panorama-source-index/1','source_id':'njupt-panorama',
+             'revision':'a'*40,'tour_xml_sha256':'b'*64,'north_deg':{'ok':-83}}
+        self.assertEqual(check_source_index(idx,['ok']),{'ok':-83})
+        for bad in [None,True,float('nan'),'90']:
+            with self.assertRaises(ValueError):
+                check_source_index({**idx,'north_deg':{'ok':bad}},['ok'])
+        true=np.array([0.,0.,80.,73.]); pts=[[10,120,3],[-130,0,20],[115,-35,15],[-50,-90,10],[100,45,15]]
+        cs=[Control(str(i),str(i),tuple(c),*project(true,c),8.) for i,c in enumerate(pts)]
+        for fixed in (True,False):
+            # A deliberately inaccurate compass seed must not force the orientation.
+            result=fit([0,0],cs,fixed=fixed,initial_grid_heading_deg=122.)
+            np.testing.assert_allclose(result,true,atol=1e-5)
