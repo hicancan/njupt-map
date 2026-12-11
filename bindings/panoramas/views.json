@@ -1,0 +1,108 @@
+{
+  "format": "world-panorama-views-v1",
+  "views": {
+    "xl_gro_nm": {
+      "title": "文苑路路口",
+      "view_status": "framed",
+      "ath": 122,
+      "atv": 5,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "街口斑马线外端",
+        "路缘石转折",
+        "信号灯柱根部"
+      ],
+      "repeatability_px": 2
+    },
+    "xl_gro_nmgc": {
+      "title": "南门广场",
+      "view_status": "framed",
+      "ath": 0,
+      "atv": -15,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "门廊题字顶缘",
+        "门廊柱基",
+        "广场铺装边线"
+      ],
+      "repeatability_px": 2
+    },
+    "xl_gro_xzl": {
+      "title": "行政楼",
+      "view_status": "framed",
+      "ath": -4,
+      "atv": -8,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "主入口顶梁",
+        "北翼檐角",
+        "入口台阶下缘"
+      ],
+      "repeatability_px": 2
+    },
+    "xl_gro_jiao1": {
+      "title": "教1前玉兰",
+      "view_status": "framed",
+      "ath": -66,
+      "atv": -10,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "求是楼外墙顶角",
+        "塔楼顶缘",
+        "玉兰主干根部"
+      ],
+      "repeatability_px": 2
+    },
+    "xl_gro_tusuguan": {
+      "title": "图书馆彩虹台阶",
+      "view_status": "framed",
+      "ath": -2,
+      "atv": -18,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "台阶下缘左角",
+        "中央顶冠右檐角",
+        "入口雨棚左檐角"
+      ],
+      "repeatability_px": 2
+    },
+    "xl_gro_n1st": {
+      "title": "南一食堂",
+      "view_status": "framed",
+      "ath": -3,
+      "atv": -8,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "入口玻璃雨棚前角",
+        "正门顶缘",
+        "入口步道铺装边线"
+      ],
+      "repeatability_px": 2
+    }
+  },
+  "framing_note": "这些裁切是基于原始立方体照片人工选定的视角；不表示已知地理相机姿态或游戏通过。"
+}
