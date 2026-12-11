@@ -19,7 +19,7 @@ def build(s):
     tracks=[]
     for kind,way,start,trim,offset,phase,speed in CHOICES:
         p,line=s.geo['ways']['仙林/way/'+way];assert p['kind'] in ({'path','pedestrian'} if kind=='walker' else {'service'})
-        samples=[];length=line.length-start-trim
+        samples=[];nodes=set();length=line.length-start-trim
         for n in range(math.ceil(length/.25)+1):
             d=start+min(length,n*.25)
             pt=line.interpolate(d);before=line.interpolate(d-.15);after=line.interpolate(d+.15)
@@ -35,13 +35,13 @@ def build(s):
                     y,cls,excluded=s.cell(ix,iz)
                     assert not excluded and cls in class_for[kind],(way,n,ix,iz,cls)
                     assert top is None or abs(y-top)<=.126,(way,n,'width elevation change')
-                    top=y
+                    nodes.add(s.finished_node.get((ix,iz),s.materials[cls]));top=y
             assert not samples or abs(top-samples[-1][2])<=.126,(way,n,'step')
             samples.append((x,z,top))
         # Preserve bends: simplify the already sampled centreline by at most 1 cm.
         from shapely.geometry import LineString
         pts=LineString([(x,z) for x,z,_ in samples]).simplify(.01)
-        tracks.append(dict(kind=kind,way=p['id'],search_y=[math.floor(min(y for _,_,y in samples)),math.ceil(max(y for _,_,y in samples))],xz=[[round(x,3),round(z,3)] for x,z in pts.coords],phase=phase,speed=speed))
+        tracks.append(dict(kind=kind,way=p['id'],nodes=sorted(nodes),search_y=[math.floor(min(y for _,_,y in samples)),math.ceil(max(y for _,_,y in samples))],xz=[[round(x,3),round(z,3)] for x,z in pts.coords],phase=phase,speed=speed))
         if way=='0536':
             # Only apply this building's class-change band on its local, separately verified path.
             d,ref=min((pts.distance(g),key) for key,(_,g) in s.geo['entrances'].items())
@@ -51,7 +51,7 @@ def build(s):
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('pack');p.add_argument('--check',action='store_true');a=p.parse_args()
  scene=Scene(a.pack)
- assert scene.sha=='e65e880e8f98e7d871cc618c8fe38bf86343c4c2f9004515404a133b4511938c','review another locked world before changing this gate'
+ assert scene.sha=='daf3c5494477fbb2194d32a276a5da5a85150b1b66d49c94c4603249374b703e','review another locked world before changing this gate'
  out=json.dumps(build(scene),ensure_ascii=False,indent=2)+'\n'
  if a.check: assert DATA.read_text()==out
  else: DATA.write_text(out)

@@ -11,6 +11,7 @@ return function(ctx)
     end
     local lanes={}
     for i,t in ipairs(ctx.tracks) do
+        t.allowed={};for _,name in ipairs(t.nodes) do t.allowed[name]=true end
         local l={spec=t,length=0,n=i,seg={},turns=0,cool=0}
         for j=2,#t.xz do local a,b=t.xz[j-1],t.xz[j];local dx,dz=b[1]-a[1],b[2]-a[2];local d=sqrt(dx*dx+dz*dz)
             assert(d>0);l.seg[#l.seg+1]={a=a,dx=dx/d,dz=dz/d,stop=l.length+d,start=l.length};l.length=l.length+d
@@ -33,13 +34,13 @@ return function(ctx)
             for y=t.search_y[2]+1,t.search_y[1]-1,-1 do
                 local pos={x=ix,y=y,z=iz};local n=C.get_node_or_nil(pos);if not n or n.name=='ignore' then return end
                 if n.name~='air' then
-                    if not (bike and n.name=='campus:asphalt' or not bike and (n.name=='campus:path' or n.name=='campus:paving')) then return end
+                    if not t.allowed[n.name] then return end
                     local boxes=C.get_node_boxes('collision_box',pos,n);local h
                     for _,b in ipairs(boxes) do
                         if px-ix>=b[1]-.0001 and px-ix<=b[4]+.0001 and pz-iz>=b[3]-.0001 and pz-iz<=b[6]+.0001 then h=mx(h or -math.huge,y+b[5]) end
                     end
                     if not h then return end
-                    for cy=floor(h+.51),floor(h+1.8+.5) do
+                    for cy=mx(y+1,floor(h+.51)),floor(h+1.8+.5) do
                         local head=C.get_node_or_nil({x=ix,y=cy,z=iz});if not head or head.name~='air' then return end
                     end
                     -- Current pinned terrain consists of full-width, single-height footing; cache only those exact shapes.

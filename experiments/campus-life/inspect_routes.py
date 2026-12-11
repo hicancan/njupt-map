@@ -24,6 +24,7 @@ class Scene:
         for name,code in (('ground','<i2'),('water','<i2'),('surf','u1'),('building','<u2'),('base','<i2'),('top','<i2'),('colour','u1')):
             d=np.frombuffer(raw,dtype=code,count=h['w']*h['h'],offset=i).reshape(h['h'],h['w']);i+=d.nbytes;self.planes[name]=d
         f=json.loads(files.get('finished.json', b'{"columns":[],"nodes":{}}')); self.finish={(x,z):(y-.5+f['nodes'][k][1]/8,f['nodes'][k][0]) for x,z,y,k in f['columns']}
+        self.finished_node={(x,z):'campus:'+k for x,z,y,k in f['columns']}
         L=load_layers(ROOT,names=['campuses','places','buildings','entrances','ways','waters','surfaces','greens'])
         o=origin_of(L);assert o==h['origin_easting_northing']
         self.geo={layer:{f['properties']['id']:(f['properties'],project_local(shape(f['geometry']),o)) for f in rows if f.get('geometry')} for layer,rows in L.items()}

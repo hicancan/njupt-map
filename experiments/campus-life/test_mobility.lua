@@ -25,8 +25,8 @@ local function run(building,band,low,breakage)
  local function active()local n=0;for _,v in ipairs(sim)do if not v.del then n=n+1 end end;return n end
  local function loop(n)for i=1,n do sim.step(.16) end end
  dofile(src..'/mobility.lua')({reduced=low,tracks={
- {kind='walker',building=building,search_y={0,1},xz={{0,0},{24,0}},phase=.35,speed=1.07},
- {kind='cycle',search_y={0,1},xz={{0,2},{24,2}},phase=.84,speed=2.75}},level=function()return band end})
+ {kind='walker',nodes={'campus:path'},building=building,search_y={0,1},xz={{0,0},{24,0}},phase=.35,speed=1.07},
+ {kind='cycle',nodes={'campus:asphalt'},search_y={0,1},xz={{0,2},{24,2}},phase=.84,speed=2.75}},level=function()return band end})
  loop(38);print('active',building,band,low,active())
  if building and band==0 then assert(active()==1) elseif building and band==3 and not low then assert(active()==3) else assert(active()==2) end
  local seen=false;for _,o in ipairs(sim) do if not o.del and o.p.x~=o.initial.x then seen=true end end;assert(seen)
