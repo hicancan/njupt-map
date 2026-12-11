@@ -1,0 +1,347 @@
+{
+  "scene": "xl_gro_jiao1a",
+  "method": "exploratory_straight_curb_camera_resection/1",
+  "width": 800,
+  "roles": {
+    "fit": "curb observations on entire polygons 025–027 only; no facades",
+    "independent_check": "same whole teaching-2 building held out from all line fits; corner of simplified building form is a proxy, not a surveyed corner"
+  },
+  "world_datum": "CampusTerrain resampled at each ray hit; camera height is unconstrained except broad numerical bounds [0.3,3.0] m",
+  "pose_output": "x_east_m, y_north_m, yaw_deg, eye_height_above_terrain_m",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "authored_inputs_sha256": {
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054"
+  },
+  "face_sha256": {
+    "f": "51d3812d6c2c1cd2fdb305a37e7a0e59380bf6009975af31079e4c03ada362f6",
+    "r": "11adb15aff1f794934854552582c037d9a8516de014374e37e3e02c31a1c1bb5",
+    "b": "0ec6cf8ad4fce04b52d233ed6115f604f08baf38a330dff2bc0ece577c702938",
+    "l": "eb8f9cc01b7c6d4792048b4473abb07955ad4726d68889b92092ed55e70fd4af"
+  },
+  "direction_convention": "panorama_visual.cube_ray; rows/columns measured at 800-wide pixel-centre equivalent",
+  "verticals": {
+    "scene": "xl_gro_jiao1a",
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "cube_face_sha256": {
+      "f": "51d3812d6c2c1cd2fdb305a37e7a0e59380bf6009975af31079e4c03ada362f6",
+      "r": "11adb15aff1f794934854552582c037d9a8516de014374e37e3e02c31a1c1bb5",
+      "b": "0ec6cf8ad4fce04b52d233ed6115f604f08baf38a330dff2bc0ece577c702938",
+      "l": "eb8f9cc01b7c6d4792048b4473abb07955ad4726d68889b92092ed55e70fd4af"
+    },
+    "verticals": [
+      {
+        "face": "r",
+        "pixels": [
+          [
+            869.36,
+            1971.36
+          ],
+          [
+            878.34,
+            2456.8
+          ]
+        ],
+        "role": "fit",
+        "note": "Blue lamp shaft by the western grass verge",
+        "edge_contrast": 10.211
+      },
+      {
+        "face": "l",
+        "pixels": [
+          [
+            3502.48,
+            1847.04
+          ],
+          [
+            3492.52,
+            2433.12
+          ]
+        ],
+        "role": "fit",
+        "note": "Wing right jamb, lower windows",
+        "edge_contrast": 19.986
+      },
+      {
+        "face": "b",
+        "pixels": [
+          [
+            425.91,
+            1622.08
+          ],
+          [
+            426.57,
+            1953.6
+          ]
+        ],
+        "role": "holdout",
+        "note": "Teaching-2 external white/dark wall return above trees",
+        "edge_contrast": 11.777
+      }
+    ],
+    "pitch_roll_deg": [
+      1.0106874017702165,
+      0.07798464128785257
+    ],
+    "withheld_vertical_deviation_deg": [
+      0.49196
+    ]
+  },
+  "fit_edge_points": {
+    "W:r": [
+      [
+        195,
+        434.551
+      ],
+      [
+        230,
+        432.693
+      ],
+      [
+        295,
+        429.483
+      ],
+      [
+        325,
+        428.132
+      ]
+    ],
+    "E:r": [
+      [
+        169,
+        460.226
+      ],
+      [
+        244,
+        455.159
+      ],
+      [
+        320,
+        451.274
+      ]
+    ],
+    "N:r": [
+      [
+        532,
+        472.389
+      ],
+      [
+        551,
+        476.274
+      ],
+      [
+        597,
+        492.997
+      ],
+      [
+        638,
+        507.861
+      ],
+      [
+        708,
+        533.537
+      ]
+    ],
+    "NE:b": [
+      [
+        70,
+        434.044
+      ],
+      [
+        135,
+        434.213
+      ],
+      [
+        211,
+        428.132
+      ],
+      [
+        301,
+        433.875
+      ]
+    ]
+  },
+  "edge_map": {
+    "W:r": {
+      "feature": "仙林/greens/025",
+      "vertex_indices": [
+        0,
+        6
+      ]
+    },
+    "E:r": {
+      "feature": "仙林/greens/027",
+      "vertex_indices": [
+        1,
+        2
+      ]
+    },
+    "N:r": {
+      "feature": "仙林/greens/027",
+      "vertex_indices": [
+        0,
+        1
+      ]
+    },
+    "NE:b": {
+      "feature": "仙林/greens/026",
+      "vertex_indices": [
+        2,
+        3
+      ]
+    }
+  },
+  "check_observations": [
+    {
+      "name": "teaching2_west_outer",
+      "feature": "form/仙林/教2/179",
+      "vertex": 34,
+      "face": "r",
+      "pixel": [
+        581,
+        342
+      ]
+    },
+    {
+      "name": "teaching2_rear_west",
+      "feature": "form/仙林/教2/181",
+      "vertex": 15,
+      "face": "b",
+      "pixel": [
+        133,
+        329
+      ]
+    }
+  ],
+  "fit": {
+    "params": [
+      -40.0358,
+      -738.8309,
+      196.7234,
+      1.4547
+    ],
+    "rms_by_edge": {
+      "W:r": 0.18,
+      "E:r": 0.298,
+      "N:r": 0.215,
+      "NE:b": 1.026
+    },
+    "check_angle_deg": {
+      "teaching2_west_outer": -10.645,
+      "teaching2_rear_west": -7.834
+    },
+    "ray_hits": {
+      "W:r": [
+        [
+          -59.08,
+          -742.34
+        ],
+        [
+          -59.23,
+          -740.95
+        ],
+        [
+          -59.37,
+          -738.15
+        ],
+        [
+          -59.36,
+          -736.76
+        ]
+      ],
+      "E:r": [
+        [
+          -51.16,
+          -741.47
+        ],
+        [
+          -51.25,
+          -739.74
+        ],
+        [
+          -51.08,
+          -737.8
+        ]
+      ],
+      "N:r": [
+        [
+          -46.34,
+          -734.44
+        ],
+        [
+          -45.92,
+          -734.35
+        ],
+        [
+          -44.7,
+          -734.51
+        ],
+        [
+          -43.93,
+          -734.61
+        ],
+        [
+          -42.99,
+          -734.74
+        ]
+      ],
+      "NE:b": [
+        [
+          -46.23,
+          -724.1
+        ],
+        [
+          -44.34,
+          -724.55
+        ],
+        [
+          -42.42,
+          -722.92
+        ],
+        [
+          -39.37,
+          -725.51
+        ]
+      ]
+    }
+  },
+  "withheld_facade_absolute_error_deg": {
+    "n": 2.0,
+    "median": 9.2395,
+    "rms": 9.3458,
+    "max": 10.645
+  },
+  "drop_one_image_edge": {
+    "N:r": {
+      "pose": [
+        -41.3326,
+        -736.7512,
+        192.8973,
+        1.3382
+      ],
+      "whole_building_residual_deg": {
+        "teaching2_west_outer": -7.358,
+        "teaching2_rear_west": -3.823
+      }
+    },
+    "NE:b": {
+      "pose": [
+        -41.0136,
+        -738.5886,
+        194.9696,
+        1.3645
+      ],
+      "whole_building_residual_deg": {
+        "teaching2_west_outer": -8.755,
+        "teaching2_rear_west": -5.618
+      }
+    }
+  },
+  "status": "diagnostic_not_a_supported_pose",
+  "limitations": [
+    "Ground-height and slope rely on authored DEM; no measured kerb uplift.",
+    "Finite straight-edge segments, foreground vehicles, an imperfect map outline and unknown curb top/foot can bias the result.",
+    "This experiment does not hand its fitted ray hits back to the canonical solver as point or height controls. Independent pointwise height checks are not supplied."
+  ]
+}

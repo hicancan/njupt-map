@@ -1,0 +1,239 @@
+{
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "scene": "xl_gro_tyg",
+  "faces_width": 1792,
+  "uv_transform": "900-width full square face pixel centres scaled by (p+0.5)*1792/900-0.5; y uses no crops.",
+  "map_geometry_sha256": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+  "plumbs": [
+    {
+      "face": "f",
+      "pixels": [
+        [
+          679.4644444444444,
+          90.09555555555555
+        ],
+        [
+          677.4733333333334,
+          448.49555555555554
+        ]
+      ],
+      "role": "fit"
+    },
+    {
+      "face": "f",
+      "pixels": [
+        [
+          1722.8066666666666,
+          368.8511111111111
+        ],
+        [
+          1696.9222222222222,
+          846.7177777777778
+        ]
+      ],
+      "role": "fit"
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          601.8111111111111,
+          149.82888888888888
+        ],
+        [
+          607.7844444444445,
+          567.9622222222222
+        ]
+      ],
+      "role": "holdout"
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          1073.7044444444443,
+          209.56222222222223
+        ],
+        [
+          1065.74,
+          567.9622222222222
+        ]
+      ],
+      "role": "holdout"
+    },
+    {
+      "face": "l",
+      "pixels": [
+        [
+          1274.8066666666666,
+          518.1844444444445
+        ],
+        [
+          1262.86,
+          757.1177777777777
+        ]
+      ],
+      "role": "holdout"
+    }
+  ],
+  "plumb_pitch_roll_deg": [
+    -2.4468331344831697,
+    -0.9199353119783388
+  ],
+  "holdout_plumb_deg": [
+    0.63918,
+    2.59435,
+    4.58073
+  ],
+  "controls": [
+    {
+      "building": "荷苑49栋",
+      "index": 0,
+      "ray_face": "b",
+      "ray_pixel": [
+        605.7933333333333,
+        448.49555555555554
+      ],
+      "role": "fit",
+      "world_xy_m": [
+        34.64798886922654,
+        554.8821055679582
+      ],
+      "error_deg": 0.525405918162619
+    },
+    {
+      "building": "荷苑49栋",
+      "index": 1,
+      "ray_face": "b",
+      "ray_pixel": [
+        1067.7311111111112,
+        448.49555555555554
+      ],
+      "role": "fit",
+      "world_xy_m": [
+        40.679205063031986,
+        544.8530214317143
+      ],
+      "error_deg": 0.6238656464971655
+    },
+    {
+      "building": "体育馆(旧馆)",
+      "index": 11,
+      "ray_face": "l",
+      "ray_pixel": [
+        1262.86,
+        757.1177777777777
+      ],
+      "role": "fit",
+      "world_xy_m": [
+        24.916906288824975,
+        487.32072219252586
+      ],
+      "error_deg": 0.27944008591884995
+    },
+    {
+      "building": "体育馆(旧馆)",
+      "index": 14,
+      "ray_face": "f",
+      "ray_pixel": [
+        1696.9222222222222,
+        846.7177777777778
+      ],
+      "role": "fit",
+      "world_xy_m": [
+        -8.099585861549713,
+        542.2506438414566
+      ],
+      "error_deg": 0.20938292270898273
+    },
+    {
+      "building": "荷苑48栋",
+      "index": 1,
+      "ray_face": "l",
+      "ray_pixel": [
+        297.1711111111111,
+        346.9488888888889
+      ],
+      "role": "holdout",
+      "world_xy_m": [
+        55.31005897151772,
+        519.9830504329875
+      ],
+      "error_deg": 2.5091495552458127
+    },
+    {
+      "building": "荷苑47栋",
+      "index": 2,
+      "ray_face": "l",
+      "ray_pixel": [
+        454.4688888888889,
+        522.1666666666666
+      ],
+      "role": "holdout",
+      "world_xy_m": [
+        86.11111206305213,
+        492.895822905004
+      ],
+      "error_deg": 1.3720055203142465
+    },
+    {
+      "building": "荷苑46栋",
+      "index": 1,
+      "ray_face": "l",
+      "ray_pixel": [
+        581.9,
+        701.3666666666667
+      ],
+      "role": "holdout",
+      "world_xy_m": [
+        96.07123981520999,
+        471.1253988966346
+      ],
+      "error_deg": 0.6199569336498598
+    }
+  ],
+  "xy_candidate_m": [
+    18.36272129920398,
+    537.0100149888552
+  ],
+  "front_grid_yaw_deg": 239.68964523513642,
+  "least_squares_rank": 3,
+  "fit_error_deg": {
+    "n": 4,
+    "median": 0.40242,
+    "rms": 0.44362,
+    "p90": 0.59433,
+    "max": 0.62387
+  },
+  "held_object_error_deg": {
+    "n": 3,
+    "median": 1.37201,
+    "rms": 1.68944,
+    "p90": 2.28172,
+    "max": 2.50915
+  },
+  "single_aerial_marker_disagreement_m": 12.53791548245815,
+  "height_diagnostic": [
+    {
+      "object": "main-block planting wall beside stairs (not a mapped point, approximate)",
+      "world_vertex": 12,
+      "sill_or_front_plinth_roi": [
+        [
+          340,
+          474
+        ],
+        [
+          340,
+          492
+        ]
+      ],
+      "implied_eye_m_if_both_are_floor": [
+        1.982107170818928,
+        2.7877929076484875
+      ]
+    }
+  ],
+  "number_independent_ground_height_ties": 0,
+  "runtime_pose": null,
+  "why": "49 is readable on the physically photographed west end. Gym and dorm 49 used for fit; separate dorms 48,47,46 left-face building corners held out entirely. Shared campus grandstand is not used as a control. Camera height not independently recovered: garden plinth/stair are raised and not assigned separately in the geometry; whole-object rooflines do not establish surface grade."
+}

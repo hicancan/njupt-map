@@ -1,0 +1,119 @@
+{
+  "format": "north-athletics-observability/1",
+  "status": "diagnostic-only; no pose write",
+  "private_source": "85768499bc303656574d180da65413a133bb1f40",
+  "aerial_pose_source_file_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+  "aerial_source": {
+    "id": "xl_air_suseq",
+    "width": 2560,
+    "face": "r",
+    "atlas_rows_512px": [
+      3,
+      4,
+      5
+    ],
+    "source_tiles": "panos/sushenan.tiles/r/l3/{row}/l3_r_{row}_{col}.jpg",
+    "detail_roi_in_full_face": [
+      310,
+      1472,
+      1730,
+      1874
+    ],
+    "purpose": "One new original aerial, not six independent observations. Image belongs only in private observation cache."
+  },
+  "visual_identifications": [
+    {
+      "object": "near football grandstand, narrow east/basketball side",
+      "aerial": "right-face full-source ROI [850,1545,1025,1655]; distinguish opposite larger shaded grandstand at [450,1505,700,1610]",
+      "gym": "R, full-cube 900-preview x≈0..285 y≈390..451 (base screened by hedge)",
+      "basketball": "B, reduced-face y starts at source row 1024, x≈460..775 y≈120..180 (basketball fence and baskets in front)",
+      "assessment": "Physical object seen in all three. End returns and roof tip not interchangeable with the foot of a specific post; ground-level identity unavailable."
+    },
+    {
+      "object": "basketball paint, netted blue tennis bank",
+      "aerial": "interleaved paint layout and facility boundaries visible",
+      "basketball": "near and far centre rings visible",
+      "gym": "screened by trees/housing; no individually matched centre mark",
+      "assessment": "2-view object group only; locally assumed ring radius cannot determine camera height of the gym."
+    },
+    {
+      "object": "old gym, dorm 49 and other dorms",
+      "aerial": "footprint and roofs distinguishable, individual points of front approach partly on far side of building",
+      "gym": "end-wall 49 identifiable; ground behind noticeboard, parked cars, trees; main door stair and planting plinth are raised surfaces",
+      "basketball": "roof silhouettes beyond fences/trees, no independently identified corresponding grade vertex",
+      "assessment": "No robust 3-view surveyed ground control."
+    }
+  ],
+  "gym_held_horizontal_rms_deg": 1.68944,
+  "near_stand_endpoint_condition": {
+    "candidate": "remote canopy end, station bracket only",
+    "source_face_r_pixel": [
+      1008,
+      1550
+    ],
+    "assumption_sweep": [
+      {
+        "height_hypothesis_above_terrain_m": 0,
+        "ray_intersection_xy_m": [
+          -151.58,
+          668.45
+        ],
+        "bearing_from_gym_deg": 307.719
+      },
+      {
+        "height_hypothesis_above_terrain_m": 6,
+        "ray_intersection_xy_m": [
+          -129.72,
+          650.65
+        ],
+        "bearing_from_gym_deg": 307.503
+      },
+      {
+        "height_hypothesis_above_terrain_m": 12,
+        "ray_intersection_xy_m": [
+          -107.5,
+          632.56
+        ],
+        "bearing_from_gym_deg": 307.204
+      }
+    ],
+    "total_abs_bearing_change_over_12m_deg": 0.515
+  },
+  "reference_opposite_side_condition": {
+    "candidate": "distal end of opposite wider stand as identity control, not used for resection",
+    "source_face_r_pixel": [
+      640,
+      1525
+    ],
+    "assumption_sweep": [
+      {
+        "height_hypothesis_above_terrain_m": 0,
+        "ray_intersection_xy_m": [
+          -310.03,
+          600.24
+        ],
+        "bearing_from_gym_deg": 280.898
+      },
+      {
+        "height_hypothesis_above_terrain_m": 6,
+        "ray_intersection_xy_m": [
+          -279.14,
+          586.11
+        ],
+        "bearing_from_gym_deg": 279.371
+      },
+      {
+        "height_hypothesis_above_terrain_m": 12,
+        "ray_intersection_xy_m": [
+          -248.22,
+          571.97
+        ],
+        "bearing_from_gym_deg": 277.47
+      }
+    ],
+    "total_abs_bearing_change_over_12m_deg": 3.428
+  },
+  "numerics_meaning": "H above sampled terrain is varied 0/6/12m, re-intersecting the same measured original aerial pixel. Bearings are predictions at the prior ground horizontal fit. This is observability along an aerial ray, not precision of surveyed roof height or posterior interval. Unknown capture dates, vegetation, and cropped facade do not permit identifying a common ground foot. Defensible height grade-ties fit/holdout: 0/0.",
+  "runtime_poses_added": 0,
+  "independently_checked_eye_height_m": null
+}

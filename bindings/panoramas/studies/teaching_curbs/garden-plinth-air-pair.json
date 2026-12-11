@@ -1,0 +1,133 @@
+{
+  "interpretation": "Both cameras independently observe the same garden stone paving footprint at ground level. A translation estimated from these same four corners is an internal-shape diagnostic only; all four corners belong to one object. No independent surveyed ID for the pedestal on the map. Neither image can transfer an absolute grade tie to the flower camera without another map anchor.",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "input_aerial_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+  "source_rays": {
+    "xl_air_jxlq": [
+      {
+        "id": "paving_north_shoulder",
+        "raw_face": "b",
+        "width": 2560,
+        "source_pixel": [
+          1238.814,
+          1794.918
+        ],
+        "dem_intersection_xy_m": [
+          -59.221,
+          -699.918
+        ]
+      },
+      {
+        "id": "mouth_northeast_curb",
+        "raw_face": "b",
+        "width": 2560,
+        "source_pixel": [
+          1210.495,
+          1784.149
+        ],
+        "dem_intersection_xy_m": [
+          -54.995,
+          -704.115
+        ]
+      },
+      {
+        "id": "mouth_southeast_curb",
+        "raw_face": "b",
+        "width": 2560,
+        "source_pixel": [
+          1210.213,
+          1771.158
+        ],
+        "dem_intersection_xy_m": [
+          -54.792,
+          -709.237
+        ]
+      },
+      {
+        "id": "paving_south_shoulder",
+        "raw_face": "b",
+        "width": 2560,
+        "source_pixel": [
+          1238.976,
+          1760.315
+        ],
+        "dem_intersection_xy_m": [
+          -59.119,
+          -713.557
+        ]
+      }
+    ],
+    "xl_air_nanmen": [
+      {
+        "id": "paving_north_shoulder",
+        "raw_face": "l",
+        "width": 2560,
+        "source_pixel": [
+          108.169,
+          2368.462
+        ],
+        "dem_intersection_xy_m": [
+          -71.949,
+          -714.95
+        ]
+      },
+      {
+        "id": "mouth_northeast_curb",
+        "raw_face": "l",
+        "width": 2560,
+        "source_pixel": [
+          100.524,
+          2428.683
+        ],
+        "dem_intersection_xy_m": [
+          -65.862,
+          -719.949
+        ]
+      },
+      {
+        "id": "mouth_southeast_curb",
+        "raw_face": "l",
+        "width": 2560,
+        "source_pixel": [
+          2.875,
+          2508.131
+        ],
+        "dem_intersection_xy_m": [
+          -65.755,
+          -727.309
+        ]
+      },
+      {
+        "id": "paving_south_shoulder",
+        "raw_face": "b",
+        "width": 2560,
+        "source_pixel": [
+          2446.657,
+          2439.459
+        ],
+        "dem_intersection_xy_m": [
+          -71.41,
+          -732.169
+        ]
+      }
+    ]
+  },
+  "disagreement_m": [
+    19.697,
+    19.204,
+    21.137,
+    22.304
+  ],
+  "median_m": 20.417027670068215,
+  "maximum_m": 22.304152640259584,
+  "source_centroid_displacement_east_north_m": [
+    11.712,
+    16.887
+  ],
+  "translated_within_object_error_m": [
+    2.115,
+    1.351,
+    1.402,
+    1.819
+  ]
+}

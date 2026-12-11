@@ -1,0 +1,159 @@
+{
+  "schema": "panorama-academic-garden-diagnostic-v1",
+  "scope": "diagnostic only; zero consumer poses; coordinates are not authoritative",
+  "private_ref": {
+    "repository": "hicancan/njupt-panorama",
+    "git_commit": "85768499bc303656574d180da65413a133bb1f40",
+    "scenes": {
+      "xl_gro_xkljsj": {
+        "b": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "efab5faa503324c8e33439d7161996d503ac22956768ce5a9ad47d1d4dc279b7"
+        },
+        "f": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "9f8336c85f6d3b4e58615e67322c531335663fc60f1f8609b4fedfc0fcdfba59"
+        },
+        "l": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "56be8d5581805a6377810b4ae9808c10c1670da25c586510ad3680c35a4e493d"
+        },
+        "r": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "9116ffa6118db7a1ea1dd37ddc82f0683ff0d63125352b5b217727c47be8c111"
+        }
+      },
+      "xl_gro_xklxc": {
+        "b": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "ac65ee679dd7f85fa7c327cc5eb5aaacafc53d7770f19bac15be653748d5f947"
+        },
+        "f": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "97ded4c02fe71755e33ae659bdb3a776fc80c8a4e1a02c261537ac5d233b171e"
+        },
+        "l": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "f768af83926e73715d4a862e422583b52eb03b87e403ea394bf3fb96cf77f433"
+        },
+        "r": {
+          "size": [
+            1792,
+            1792
+          ],
+          "rgb_sha256": "be8c399e2e09238ae8a30b9aab2561f5ff4d66ed938b2f2007483b4e9756b1f3"
+        }
+      }
+    },
+    "hash_definition": "sha256 of decoded native size RGB rows after cube tile reassembly; private images are not redistributed."
+  },
+  "units": "Fit is horizontal only, project ENU/grid bearing clockwise from north. Observations use coordinates on a 520px square cube-face, principal point 259.5, focal 260. Residual sign: predicted minus observed, wrapped to 180 degrees. Angular statistics measure only listed features, pixel picks are approximate (especially occluded bottoms).",
+  "xl_gro_xkljsj": {
+    "positive_identification": "Twin stepped roof wings and central elevated gallery appear in front of the station. Four outer/inner eave tips of the angled wings match the Computer/Software building footprint bearings. The visible letters 科楼 on another wing do not identify a surveyed corner. West station independently resolves 计算机学科楼 on the signed end; two fits reuse corners and hence are not independent.",
+    "fit": "Footprint perimeter vertices 1,2,3,4 of computer building. Front u=84,117,400,463; weights equal. Points span both wings, all are the same mapped object.",
+    "holdout": "Tentatively match long right-face humanities facade (far end and close signed corner, u=64,355) to perimeter v5,v6. Neither end enters fit. One aligns; the large near discrepancy could reflect historic versus authored footprint, incorrect homologous corner, camera shift or tilt. This rejects these correspondences as a publishable joint registration; it does not assign a single cause.",
+    "grade": "Two untrained eave elevations on opposite wings use authored 22.2m roof envelope and local terrain. Not surveyed marks; camera pitch and roll are not independently known. Nonagreement prevents certifying camera Z.",
+    "next": "Identify a ground-height or landing mark with an authored xy and z on each side; check historic footprint of signed corner before fitting a fresh whole-building holdout."
+  },
+  "xl_gro_xklxc": {
+    "positive_identification": "Left cube directly reads 计算机学科楼 on short end wall. Front straight roadway flanked by this signed wing and a red-trim academic facade; reverse shows curve away from that straight axis.",
+    "fit": "Computer short end and long facade rays: v0 left u448; v1 front u136; v2 front u218. Rectilinear road vanishing direction near front u254, mapped way/136 coordinates [5]→[6]. Independent comparison to centerline is only a plausibility note: a camera need not sit exactly on the road axis.",
+    "holdout": "Other building, IC, never fitted: main glazed door at end of lawn path (right u265) tested against entrance/01; backward near corner u37 and forward far portion u334 tested against v0/v3. The far end is a facade hypothesis, not a surveyed marker. Door and two corner checks all miss; do not snap.",
+    "grade": "Same signed gable's left and front eave point tips give two independent vertical pixel observations; building envelope height, map grade and level-cube assumption are shared. Negative conditional height is a warning, not a substitute for a surveyed elevation.",
+    "next": "Check campus road/old aerial orthophoto geometries against opposite-wing doors and accessible pavement control, and fit cube roll/pitch using multiple independent verticals and ground features before validating."
+  },
+  "preexisting_xml_inputs_not_fit": {
+    "xl_gro_xkljsj": "two independent source aerial rays; their ground intersection estimates differ by 16.79m",
+    "xl_gro_xklxc": "one aerial navigation ray; no independent aerial intersection"
+  },
+  "numerical_results": {
+    "xl_gro_xkljsj": {
+      "diagnostic_xy_grid_m": [
+        -166.43996594753648,
+        136.42150172621604
+      ],
+      "diagnostic_front_grid_yaw_deg": 280.336221522415,
+      "fit_residual_deg": [
+        0.017499077876550473,
+        -0.012549128348837257,
+        0.00943818505697891,
+        -0.014388134584635281
+      ],
+      "whole_second_building_bearing_residual_deg": {
+        "arts_far_end_v5": -0.83783091122001,
+        "arts_near_signed_corner_v6": 29.208182427438146
+      },
+      "held_abs_median_deg": 15.023006669329078,
+      "held_abs_max_deg": 29.208182427438146,
+      "two_eave_height_cross_checks_level_cube_only": {
+        "computer_south_inner_eave_v2": {
+          "range_m": 73.33506136162362,
+          "observed_elevation_if_cube_level_deg": 11.903660245079228,
+          "implied_camera_height_above_terrain_m": 5.499202316962528
+        },
+        "computer_north_inner_eave_v3": {
+          "range_m": 62.05276784321968,
+          "observed_elevation_if_cube_level_deg": 15.417373176835909,
+          "implied_camera_height_above_terrain_m": 3.0196637513371307
+        }
+      },
+      "eye_height_span_m": 2.479538565625397,
+      "distance_to_mapped_road_axis_m": 8.19025821859749
+    },
+    "xl_gro_xklxc": {
+      "diagnostic_xy_grid_m": [
+        -296.92936727576,
+        64.77390003294474
+      ],
+      "diagnostic_front_grid_yaw_deg": 60.61212370817306,
+      "fit_residual_deg": [
+        -0.021356991622155874,
+        0.03517268529239459,
+        -0.0726142852721523,
+        0.0587985904951438
+      ],
+      "whole_second_building_bearing_residual_deg": {
+        "ic_door01": -8.894866904678395,
+        "ic_near_northwest_corner_v0": -6.615574866450288,
+        "ic_northeast_corner_v3": 7.540103109280096
+      },
+      "held_abs_median_deg": 7.540103109280096,
+      "held_abs_max_deg": 8.894866904678395,
+      "two_eave_height_cross_checks_level_cube_only": {
+        "computer_signed_outer_eave_v0": {
+          "range_m": 39.34902291487947,
+          "observed_elevation_if_cube_level_deg": 29.02405514849327,
+          "implied_camera_height_above_terrain_m": -0.5640337604529044
+        },
+        "computer_signed_inner_eave_v1": {
+          "range_m": 25.644133202283502,
+          "observed_elevation_if_cube_level_deg": 38.11295328046328,
+          "implied_camera_height_above_terrain_m": 1.4121354092322207
+        }
+      },
+      "eye_height_span_m": 1.9761691696851251,
+      "distance_to_mapped_road_axis_m": 6.926165755116123
+    }
+  }
+}

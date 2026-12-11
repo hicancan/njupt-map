@@ -1,0 +1,214 @@
+{
+  "source_id": "xl_gro_bcc",
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "source_width": 3584,
+  "cube_crop_y": 1024,
+  "crop_rescale_width": 900,
+  "plumbs": [
+    {
+      "face": "f",
+      "pixels": [
+        [
+          570.9488888888889,
+          1073.2777777777778
+        ],
+        [
+          578.9133333333333,
+          1614.8600000000001
+        ]
+      ],
+      "role": "fit"
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          3134.3053333333337,
+          1471.5
+        ],
+        [
+          3143.4644444444443,
+          1702.4688888888888
+        ]
+      ],
+      "role": "fit"
+    },
+    {
+      "face": "l",
+      "pixels": [
+        [
+          2171.802222222222,
+          1559.108888888889
+        ],
+        [
+          2175.7844444444445,
+          1821.9355555555555
+        ]
+      ],
+      "role": "holdout"
+    },
+    {
+      "face": "r",
+      "pixels": [
+        [
+          132.90444444444444,
+          1487.4288888888889
+        ],
+        [
+          120.95777777777778,
+          1706.451111111111
+        ]
+      ],
+      "role": "holdout"
+    }
+  ],
+  "pitch_roll_deg": [
+    -2.174556044341651,
+    -0.6259418018349064
+  ],
+  "plumb_holdout_deg": [
+    1.14635,
+    0.26552
+  ],
+  "separate_field_line_pixels": [
+    [
+      "A",
+      "f",
+      [
+        710,
+        188
+      ],
+      [
+        804,
+        270
+      ]
+    ],
+    [
+      "A",
+      "b",
+      [
+        590,
+        258
+      ],
+      [
+        492,
+        348
+      ]
+    ],
+    [
+      "B",
+      "f",
+      [
+        2,
+        234
+      ],
+      [
+        844,
+        385
+      ]
+    ],
+    [
+      "B",
+      "r",
+      [
+        125,
+        356
+      ],
+      [
+        481,
+        243
+      ]
+    ]
+  ],
+  "line_axes_local_deg_mod180": [
+    [
+      "A",
+      "f",
+      28.949495197445565
+    ],
+    [
+      "A",
+      "b",
+      23.493792609121584
+    ],
+    [
+      "B",
+      "f",
+      118.6358767829074
+    ],
+    [
+      "B",
+      "r",
+      109.24256368652624
+    ]
+  ],
+  "map_basketball_long_axis_grid_deg_mod180": 59.5503633310781,
+  "implied_yaw_candidates_mod180": [
+    30.600868133632538,
+    36.05657072195652,
+    30.9144865481707,
+    40.307799644551864
+  ],
+  "working_yaw_assuming_distant_curved_stand_on_football_bearing": 33.48552863506361,
+  "rings": {
+    "rear_near": {
+      "assumed_interior_radius_m": 1.8,
+      "n_red_to_white_edge_picks": 218,
+      "radius_free_sensitivity": "all metric distances scale with the assumed actual paint radius",
+      "eye_height_above_local_paint_m": 0.876649917349797,
+      "centre_delta_EN_m": [
+        -2.2880449183866047,
+        -2.710907188894484
+      ],
+      "median_radial_misfit_m": 0.0796461470998579
+    },
+    "front_far": {
+      "assumed_interior_radius_m": 1.8,
+      "n_red_to_white_edge_picks": 102,
+      "radius_free_sensitivity": "all metric distances scale with the assumed actual paint radius",
+      "eye_height_above_local_paint_m": 0.8716632748505273,
+      "centre_delta_EN_m": [
+        10.926419439278229,
+        4.6697320028752065
+      ],
+      "median_radial_misfit_m": 0.16412833413685096
+    }
+  },
+  "hypothetical_fence_camera_xy": [
+    {
+      "preview_x_y": [
+        519,
+        180
+      ],
+      "implied_xy_if_court_and_fence_coincide": [
+        -13.016843984559614,
+        672.0710326981066
+      ],
+      "downward_ray_z": -0.008709147578577435
+    },
+    {
+      "preview_x_y": [
+        515,
+        178
+      ],
+      "implied_xy_if_court_and_fence_coincide": [
+        -77.33811065453924,
+        598.7225098399192
+      ],
+      "downward_ray_z": -0.004422943493852801
+    },
+    {
+      "preview_x_y": [
+        523,
+        182
+      ],
+      "implied_xy_if_court_and_fence_coincide": [
+        8.840366033490476,
+        696.99582276561
+      ],
+      "downward_ray_z": -0.01298407514769455
+    }
+  ],
+  "gate": "The authored map has the entire bank of basketball courts, not surveyed hoop/centre-circle locations. The near ring gives scale only if its actual radius is 1.8m. Far ground-hits are extremely sensitive to v/tilt and the near corner does not supply independent 3-D controls. Absolute pose remains unresolved.",
+  "runtime_pose": null
+}

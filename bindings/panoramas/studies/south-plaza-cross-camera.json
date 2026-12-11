@@ -1,0 +1,1478 @@
+{
+  "schema": "plaza-cross-camera-grade/1",
+  "scene": "xl_gro_nmgc",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "protocols": {
+    "cross": {
+      "text": "# South plaza cross-camera vertical diagnostic (frozen before measuring any new residual)\n\nDo not fit to the historical gate piers, colored bollards, or five front paving stripes. Keep the prior bollard XY and gravity-derived orientation, report original observations unchanged. Check if calibrated nmwai and nmgc frames agree on elevations of new, visibly identical **endpoints of rigid objects**, without assigning DEM grade to these objects. Do not assume equal eye heights. No DEM, geometry or interface edits.\n\nA: all three flagpole rigid finials, with plan positions from the existing registered nadir, use nmwai front and nmgc rear. Not edges of moving flags. This one whole object group looks south.\nB: front roof of south gateway (top leading edge, at the outer ends of the canopy or at other unique rigid landmarks on the same exterior surface) from nmwai rear and nmgc front. Use only endpoints whose exact correspondence is visible in both and whose horizontal intersection is well-conditioned (>5 degrees crossing acute). No correspondence may be chosen by fit; roof letters are an independent object group from piers. If cropped/occluded or poor intersections, retain that finding.\nC: existing four pier base observations, three flag-shaft azimuths, prior seven/nine horizontal tests, and all pavement stripes stay withheld and reported separately. Whole-object independence; no release if groups disagree or sensitivity exceeds 0.30m. Pole tips held from fit that already used their shafts only in azimuth, not in elevation.\nCheck fixed-plumb independently per group first. If consistent, groups separately can constrain relative camera height; if north and south groups disagree, evaluate a pitch sensitivity diagnostic (no new camera acceptance without independent gravity). Aerial reference and nmwai metadata are shared, not independent survey. The signed south-exterior relative frame is an anchor, not field truth. If nmwai and plaza pixels mismatch in epoch/feature identity, withhold rather than force.\n",
+      "sha256": "b7670ec8648abf35cf19996a1d5294ccc63f467b4dd3d8fb439e056fd61f657b"
+    },
+    "lateral": {
+      "text": "# Pre-analysis: lateral feet on camera-side apron\nUse diametrically opposed original ground faces L/R for controls not used in historical ball-line B-face and north stripes. Fit nothing; freeze old plaza XY and orientation. Three symmetric identifiable families in the same camera-side apron: (P) isolated potted cycads (toes of square pots; aerial palm crown has unknown overhang); (S) cyan marker posts (feet; small colored attachment in overhead, treat as less certain); (B) supplementary patterned balls on outer reach / outside historical rear-face central five, if identifiable in aerial. Estimate project z for each using DEM and compare with original frozen ball fit, four north column foot holdouts and stripes. Define lateral fit only afterward as a diagnostic family median, never replacing contradictory old control. Manual georegistered ortho picks expressed in metres from a 10 px/m plan whose projection is fully defined by gate-road-controls.json; preserve both original equivalent native pixel and ground pixel for repeatability. For any indicator with epoch/identity ambiguity or metric error greater than gate, keep it as diagnostic. Do not fit any threshold or pick by fit result.\n",
+      "sha256": "9e19c1b1e25c975b9ed5c8f867cba47702830d2c3881eb8b8b9ed3cedcc9185e"
+    }
+  },
+  "cross": {
+    "schema": "dual-view-grade-picks/1",
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "width": 1792,
+    "source": "Full native cube face, integer pixel center. No upscaled measurements used for geometry. Flag ball finials, blur approximately 1-2 native pixels in nmgc. Gate: top left corner of each permanent upright metal frame holding, from left, 南 京 邮 电 大 学. Same sign geometry appears, different cloth banner; do not assume captures simultaneous.",
+    "pole_tips_nmwai_f_nmgc_b": [
+      [
+        "east_mast",
+        [
+          867.8,
+          579.8
+        ],
+        [
+          870.9,
+          802.3
+        ]
+      ],
+      [
+        "centre_mast",
+        [
+          899.5,
+          568.4
+        ],
+        [
+          886.5,
+          799.9
+        ]
+      ],
+      [
+        "west_mast",
+        [
+          939.0,
+          582.8
+        ],
+        [
+          901.2,
+          802.5
+        ]
+      ]
+    ],
+    "sign_corners_nmwai_b_nmgc_f": [
+      [
+        "frame_1",
+        [
+          806.7,
+          718.1
+        ],
+        [
+          437.5,
+          57.7
+        ]
+      ],
+      [
+        "frame_2",
+        [
+          849.0,
+          718.4
+        ],
+        [
+          610.0,
+          59.9
+        ]
+      ],
+      [
+        "frame_3",
+        [
+          890.1,
+          718.9
+        ],
+        [
+          780.5,
+          61.8
+        ]
+      ],
+      [
+        "frame_4",
+        [
+          927.4,
+          719.4
+        ],
+        [
+          950.0,
+          62.5
+        ]
+      ],
+      [
+        "frame_5",
+        [
+          965.3,
+          718.7
+        ],
+        [
+          1108.1,
+          63.0
+        ]
+      ],
+      [
+        "frame_6",
+        [
+          1006.4,
+          718.4
+        ],
+        [
+          1277.3,
+          64.2
+        ]
+      ]
+    ]
+  },
+  "lateral": {
+    "schema": "plaza-lateral-apron-controls/1",
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "projection": "Nadir: existing 2560px down image, gate-road-controls registration, converted to x east/north metric using registered local plan crop southwest/east with (36,-756) at orthorectified pixel (0,0) exactly and 30 px per metre. Front-side ground controls on existing 800px L/R images, centre of foot at pavement. Nadir palm pick at trunk centre underneath canopy, approximate. In rear-face central old five globes cover x 52.55 to 60.77 and all excluded.",
+    "features": [
+      [
+        "west_palm",
+        "pots",
+        "l",
+        [
+          264,
+          435.5
+        ],
+        [
+          45.5,
+          -762.32
+        ]
+      ],
+      [
+        "east_palm",
+        "pots",
+        "r",
+        [
+          510.5,
+          436.5
+        ],
+        [
+          68.44,
+          -762.26
+        ]
+      ],
+      [
+        "west_spur_red",
+        "lateral_spur_globes",
+        "l",
+        [
+          337,
+          436.5
+        ],
+        [
+          45.24,
+          -760.51
+        ]
+      ],
+      [
+        "east_spur_pale",
+        "lateral_spur_globes",
+        "r",
+        [
+          447.5,
+          434.5
+        ],
+        [
+          68.02,
+          -760.62
+        ]
+      ],
+      [
+        "west_outer_striped",
+        "outer_main_globes",
+        "l",
+        [
+          140,
+          454.5
+        ],
+        [
+          47.96,
+          -764.83
+        ]
+      ],
+      [
+        "west_outer_blue",
+        "outer_main_globes",
+        "l",
+        [
+          63.5,
+          480.5
+        ],
+        [
+          50.28,
+          -764.72
+        ]
+      ],
+      [
+        "east_outer_blue",
+        "outer_main_globes",
+        "r",
+        [
+          755,
+          483
+        ],
+        [
+          63.18,
+          -764.96
+        ]
+      ],
+      [
+        "east_outer_dark",
+        "outer_main_globes",
+        "r",
+        [
+          653,
+          458
+        ],
+        [
+          65.39,
+          -765.0
+        ]
+      ],
+      [
+        "east_outer_mottled",
+        "outer_main_globes",
+        "r",
+        [
+          599,
+          441.5
+        ],
+        [
+          67.99,
+          -765.02
+        ]
+      ]
+    ],
+    "excluded": "Both cyan marker posts visibly contact pavement, but nadir depicts plumb shaft/parallax, with ambiguous choice of upper vs lower endpoint. Unlike the isolated planters and globes, not admitted as metrically independent control."
+  },
+  "third": {
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "scene": "xl_gro_qizi",
+    "face": "f",
+    "width": 3200,
+    "native_pixel": [
+      1782,
+      31
+    ],
+    "feature": "west_mast",
+    "source_rgb_sha256": "9a20de3577bd5e50b67302813480cadfc2515aeeec2c3b23a121e6a673922763",
+    "identity": "Western blue-flag external pole, at top right of the three in these southern views; small stationary metal finial, not moving fabric. Central/red and left/white tips extend beyond the front face and have not been inferred. In qizi and nmwai, evaluated separately, the target is approximately 13m and 43m away; in nmgc it is 113m away. Qizi had not passed the full camera gate; keep all three of its competing height observations. Does not share the north apron DEM of the plaza."
+  },
+  "upright_observations": {
+    "protocol": "Six newly identified vertical architectural/streetscape edges inspected on full native L/R cube, distinct from historical cyan signposts and front shafts. Freeze ray-plane fit per object to ask whether 1.669deg smaller elevation in rear is supported. Keep camera roll at old solution, additionally sweep +/-0.5 degrees; no observations of heights, slopes or points on the north plaza enter this test. Use first/last endpoints of a coherent line (no poles on foliage or trees). Images are visibly variable and not a local gravity survey; if rods and architecture give conflicting angles, withhold.",
+    "coordinates": "1792 native, integer-centre convention; visually selected distinct vertical line, extended using raw edge pixels. East/west labels describe which way camera is facing, not object orientation.",
+    "source": {
+      "l": "1be9bf912c971e16bb098b0ef7f9dc15ef840a2bb81ccffeafaf2cb839462cc2",
+      "r": "ea75771478d185fe9081cbc98c1c0594600437a0d5c227318d97fef3e55f5ef7"
+    },
+    "items": [
+      [
+        "left_near_light_pole",
+        "l",
+        [
+          [
+            560.2,
+            670
+          ],
+          [
+            564.0,
+            782
+          ]
+        ],
+        "centreline, near lamp, excluding luminaire arm"
+      ],
+      [
+        "left_distant_tower_wall",
+        "l",
+        [
+          [
+            515.0,
+            710
+          ],
+          [
+            517.1,
+            793
+          ]
+        ],
+        "right front/side arris on the distant cream tower, not roof edge"
+      ],
+      [
+        "left_near_facade_pilaster",
+        "l",
+        [
+          [
+            1428.0,
+            199
+          ],
+          [
+            1433.2,
+            326
+          ]
+        ],
+        "main teaching building near rectangular pilaster, light/shaded face arris"
+      ],
+      [
+        "right_near_cylindrical_support",
+        "r",
+        [
+          [
+            186.5,
+            182
+          ],
+          [
+            182.7,
+            268
+          ]
+        ],
+        "right silhouette of grey cylindrical roof support between ring seams"
+      ],
+      [
+        "right_road_lamp_1",
+        "r",
+        [
+          [
+            1646.2,
+            768
+          ],
+          [
+            1641.5,
+            873
+          ]
+        ],
+        "centreline, furthest-right road light below horizon"
+      ],
+      [
+        "right_road_lamp_2",
+        "r",
+        [
+          [
+            1331.9,
+            781
+          ],
+          [
+            1328.5,
+            878
+          ]
+        ],
+        "centreline, next road light at two banners"
+      ]
+    ],
+    "older_plaza_hashes_unknown_encoding": {
+      "l": "000bc53176cfe2716e55e2024ea3316c1f87515d7143622afed85f46dc375932",
+      "r": "2c71b38866d8d9800c09016d6b3af007b568c8d2ee3e4c99b0385d84154f4b7f"
+    }
+  },
+  "edge_tracks": [
+    {
+      "id": "left_near_light_pole",
+      "face": "l",
+      "feature": "centreline, near lamp, excluding luminaire arm",
+      "detector": "bright pole ridge centroid",
+      "points": [
+        [
+          560.283,
+          670
+        ],
+        [
+          560.7673,
+          674
+        ],
+        [
+          560.6347,
+          678
+        ],
+        [
+          561.0118,
+          682
+        ],
+        [
+          561.2925,
+          686
+        ],
+        [
+          561.1843,
+          690
+        ],
+        [
+          561.2483,
+          694
+        ],
+        [
+          561.6759,
+          698
+        ],
+        [
+          561.7592,
+          702
+        ],
+        [
+          561.9368,
+          706
+        ],
+        [
+          561.987,
+          710
+        ],
+        [
+          562.2327,
+          714
+        ],
+        [
+          562.291,
+          718
+        ],
+        [
+          562.4887,
+          722
+        ],
+        [
+          562.6713,
+          726
+        ],
+        [
+          562.705,
+          730
+        ],
+        [
+          562.9764,
+          734
+        ],
+        [
+          562.9975,
+          738
+        ],
+        [
+          563.2489,
+          742
+        ],
+        [
+          563.5786,
+          746
+        ],
+        [
+          563.7294,
+          750
+        ],
+        [
+          564.0844,
+          754
+        ],
+        [
+          564.1257,
+          758
+        ],
+        [
+          564.2398,
+          762
+        ],
+        [
+          564.2292,
+          766
+        ],
+        [
+          564.456,
+          770
+        ],
+        [
+          564.5488,
+          774
+        ],
+        [
+          564.6878,
+          778
+        ],
+        [
+          565.0786,
+          782
+        ]
+      ]
+    },
+    {
+      "id": "left_distant_tower_wall",
+      "face": "l",
+      "feature": "right front/side arris on the distant cream tower, not roof edge",
+      "detector": "negative gradient",
+      "points": [
+        [
+          513.051,
+          710
+        ],
+        [
+          513.1321,
+          714
+        ],
+        [
+          513.227,
+          718
+        ],
+        [
+          513.3128,
+          722
+        ],
+        [
+          513.5229,
+          726
+        ],
+        [
+          513.6106,
+          730
+        ],
+        [
+          513.9804,
+          734
+        ],
+        [
+          514.0381,
+          738
+        ],
+        [
+          514.036,
+          742
+        ],
+        [
+          514.2558,
+          746
+        ],
+        [
+          514.3287,
+          750
+        ],
+        [
+          514.351,
+          754
+        ],
+        [
+          514.5152,
+          758
+        ],
+        [
+          514.7418,
+          762
+        ],
+        [
+          514.7683,
+          766
+        ],
+        [
+          514.9303,
+          770
+        ],
+        [
+          514.9613,
+          774
+        ],
+        [
+          515.1224,
+          778
+        ],
+        [
+          515.2416,
+          782
+        ],
+        [
+          515.2812,
+          786
+        ],
+        [
+          515.4821,
+          790
+        ]
+      ]
+    },
+    {
+      "id": "left_near_facade_pilaster",
+      "face": "l",
+      "feature": "main teaching building near rectangular pilaster, light/shaded face arris",
+      "detector": "positive gradient",
+      "points": [
+        [
+          1427.8287,
+          199
+        ],
+        [
+          1428.1617,
+          203
+        ],
+        [
+          1428.2111,
+          207
+        ],
+        [
+          1428.4291,
+          211
+        ],
+        [
+          1428.8111,
+          215
+        ],
+        [
+          1428.9346,
+          219
+        ],
+        [
+          1428.9374,
+          223
+        ],
+        [
+          1429.1669,
+          227
+        ],
+        [
+          1429.2546,
+          231
+        ],
+        [
+          1429.955,
+          235
+        ],
+        [
+          1429.7406,
+          239
+        ],
+        [
+          1430.0288,
+          243
+        ],
+        [
+          1430.1565,
+          247
+        ],
+        [
+          1430.4126,
+          251
+        ],
+        [
+          1430.5167,
+          255
+        ],
+        [
+          1430.8056,
+          259
+        ],
+        [
+          1431.0435,
+          263
+        ],
+        [
+          1431.2386,
+          267
+        ],
+        [
+          1431.3363,
+          271
+        ],
+        [
+          1431.7622,
+          275
+        ],
+        [
+          1431.5154,
+          279
+        ],
+        [
+          1431.8432,
+          283
+        ],
+        [
+          1431.6423,
+          287
+        ],
+        [
+          1432.1446,
+          291
+        ],
+        [
+          1432.0982,
+          295
+        ],
+        [
+          1432.4421,
+          299
+        ],
+        [
+          1432.8338,
+          303
+        ],
+        [
+          1432.8793,
+          307
+        ],
+        [
+          1433.1521,
+          311
+        ],
+        [
+          1433.1214,
+          315
+        ],
+        [
+          1433.4085,
+          319
+        ],
+        [
+          1433.3337,
+          323
+        ]
+      ]
+    },
+    {
+      "id": "right_near_cylindrical_support",
+      "face": "r",
+      "feature": "right silhouette of grey cylindrical roof support between ring seams",
+      "detector": "negative gradient",
+      "points": [
+        [
+          186.2466,
+          182
+        ],
+        [
+          186.5738,
+          186
+        ],
+        [
+          186.7078,
+          190
+        ],
+        [
+          186.7836,
+          194
+        ],
+        [
+          186.4728,
+          198
+        ],
+        [
+          184.0951,
+          202
+        ],
+        [
+          185.9334,
+          206
+        ],
+        [
+          186.0687,
+          210
+        ],
+        [
+          186.1186,
+          214
+        ],
+        [
+          185.71,
+          218
+        ],
+        [
+          186.0046,
+          222
+        ],
+        [
+          185.874,
+          226
+        ],
+        [
+          185.7192,
+          230
+        ],
+        [
+          185.4936,
+          234
+        ],
+        [
+          185.4415,
+          238
+        ],
+        [
+          185.1043,
+          242
+        ],
+        [
+          184.9348,
+          246
+        ],
+        [
+          185.264,
+          250
+        ],
+        [
+          184.8786,
+          254
+        ],
+        [
+          183.3136,
+          258
+        ],
+        [
+          184.4213,
+          262
+        ],
+        [
+          184.3478,
+          266
+        ]
+      ]
+    },
+    {
+      "id": "right_road_lamp_1",
+      "face": "r",
+      "feature": "centreline, furthest-right road light below horizon",
+      "detector": "bright pole ridge centroid",
+      "points": [
+        [
+          1645.1096,
+          768
+        ],
+        [
+          1646.3382,
+          772
+        ],
+        [
+          1645.4376,
+          776
+        ],
+        [
+          1645.5278,
+          780
+        ],
+        [
+          1645.1579,
+          784
+        ],
+        [
+          1645.2251,
+          788
+        ],
+        [
+          1645.1071,
+          792
+        ],
+        [
+          1644.5095,
+          796
+        ],
+        [
+          1644.5064,
+          800
+        ],
+        [
+          1644.2935,
+          804
+        ],
+        [
+          1644.2509,
+          808
+        ],
+        [
+          1644.2649,
+          812
+        ],
+        [
+          1644.0776,
+          816
+        ],
+        [
+          1643.5318,
+          820
+        ],
+        [
+          1643.4115,
+          824
+        ],
+        [
+          1642.9193,
+          828
+        ],
+        [
+          1642.7218,
+          832
+        ],
+        [
+          1642.7785,
+          836
+        ],
+        [
+          1642.3074,
+          840
+        ],
+        [
+          1642.5278,
+          844
+        ],
+        [
+          1642.8232,
+          848
+        ],
+        [
+          1642.6447,
+          852
+        ],
+        [
+          1642.1738,
+          856
+        ],
+        [
+          1642.0373,
+          860
+        ],
+        [
+          1641.4275,
+          864
+        ],
+        [
+          1641.3188,
+          868
+        ],
+        [
+          1641.2737,
+          872
+        ]
+      ]
+    },
+    {
+      "id": "right_road_lamp_2",
+      "face": "r",
+      "feature": "centreline, next road light at two banners",
+      "detector": "bright pole ridge centroid",
+      "points": [
+        [
+          1332.1911,
+          781
+        ],
+        [
+          1332.5017,
+          785
+        ],
+        [
+          1329.8619,
+          789
+        ],
+        [
+          1331.2366,
+          793
+        ],
+        [
+          1330.5808,
+          797
+        ],
+        [
+          1327.0,
+          801
+        ],
+        [
+          1331.206,
+          805
+        ],
+        [
+          1330.275,
+          809
+        ],
+        [
+          1330.1158,
+          813
+        ],
+        [
+          1329.9144,
+          817
+        ],
+        [
+          1329.9262,
+          821
+        ],
+        [
+          1329.6854,
+          825
+        ],
+        [
+          1329.8418,
+          829
+        ],
+        [
+          1329.6315,
+          833
+        ],
+        [
+          1329.1029,
+          837
+        ],
+        [
+          1329.2996,
+          841
+        ],
+        [
+          1329.0003,
+          845
+        ],
+        [
+          1329.2333,
+          849
+        ],
+        [
+          1328.7341,
+          853
+        ],
+        [
+          1328.2728,
+          857
+        ],
+        [
+          1328.0188,
+          861
+        ],
+        [
+          1328.0228,
+          865
+        ],
+        [
+          1327.7555,
+          869
+        ],
+        [
+          1327.7695,
+          873
+        ],
+        [
+          1327.3924,
+          877
+        ]
+      ]
+    }
+  ],
+  "checksums_for_input_map_files": {
+    "bindings/panoramas/studies/gate-plaza-result.json": "e73e12003b42e0b521724803b6d974abceef4aeffe04975a4708a3fece19d2a1",
+    "bindings/panoramas/studies/nmwai-independent-result.json": "12faa83c19d666f0bb95bd95554c3ec30be577309918eda105cde01b5505dca4",
+    "bindings/panoramas/visual/xl_gro_nmwai.json": "118d207d04acfe49c473b17928649ce6dd24d2d8302366649756afe293da1884",
+    "bindings/panoramas/visual/xl_gro_qizi.json": "47832bcc4ae79f92e014cba6e6e66e819411e248884cd31e11bd032a168f3b77",
+    "bindings/panoramas/gate-road-controls.json": "f860143915bf9955fb87ab62fb6cbfac8422fef70a8ee8ea375d9d373391ae1c"
+  },
+  "private_raw_rgb_sha256": {
+    "xl_gro_nmgc/f": "e673d0a5682ede05bac86cbfd482a35333ffe6055820e37c95c70265c146c4e2",
+    "xl_gro_nmgc/b": "663f69529a42a33a30e53c7851e00c7e4d2c68fc6a37c73e8c03be3ef54ef5fb",
+    "xl_gro_nmgc/l": "1be9bf912c971e16bb098b0ef7f9dc15ef840a2bb81ccffeafaf2cb839462cc2",
+    "xl_gro_nmgc/r": "ea75771478d185fe9081cbc98c1c0594600437a0d5c227318d97fef3e55f5ef7",
+    "xl_gro_nmwai/f": "7b300efb0e463a222d7685d61760f6f039715ac9798f03b3714a15529a080d02",
+    "xl_gro_nmwai/b": "8550a9385b2961732e37bc4047483982a9e673e2457bb1302fa5637f552ee62a",
+    "xl_gro_qizi/f": "9a20de3577bd5e50b67302813480cadfc2515aeeec2c3b23a121e6a673922763",
+    "xl_air_nanmen/d": "d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245"
+  },
+  "results": {
+    "cross": {
+      "stations": [
+        "xl_gro_nmwai",
+        "xl_gro_nmgc"
+      ],
+      "input_anchor_z": -15.96136,
+      "poles": [
+        {
+          "id": "east_mast",
+          "xy_m": [
+            61.2071,
+            -872.06599
+          ],
+          "d_anchor": 43.69652377723547,
+          "d_plaza": 112.88702141716078,
+          "cross_deg": 2.3691867987417985,
+          "za": -3.0710636179536372,
+          "plaza_z_m": -19.391055928382233,
+          "ok": true
+        },
+        {
+          "id": "centre_mast",
+          "xy_m": [
+            59.42855,
+            -872.11074
+          ],
+          "d_anchor": 43.656087849949365,
+          "d_plaza": 112.87498153014465,
+          "cross_deg": 1.3782207060949176,
+          "za": -2.541186795088281,
+          "plaza_z_m": -19.16995432433692,
+          "ok": true
+        },
+        {
+          "id": "west_mast",
+          "xy_m": [
+            57.64667,
+            -871.94898
+          ],
+          "d_anchor": 43.48167794536108,
+          "d_plaza": 112.68445140338798,
+          "cross_deg": 0.15907812850667574,
+          "za": -3.28557911187065,
+          "plaza_z_m": -19.55628058268631,
+          "ok": true
+        }
+      ],
+      "roof_sign": [
+        {
+          "id": "frame_1",
+          "xy_m": [
+            43.10778514046618,
+            -732.8986202239989
+          ],
+          "d_anchor": 96.7611302685833,
+          "d_plaza": 29.67357530137744,
+          "cross_deg": 18.30478704231606,
+          "za": 8.336436021581966,
+          "plaza_z_m": -14.622554645015972,
+          "ok": true
+        },
+        {
+          "id": "frame_2",
+          "xy_m": [
+            47.55071041148903,
+            -731.2876961692185
+          ],
+          "d_anchor": 97.7681993441119,
+          "d_plaza": 29.44322057574935,
+          "cross_deg": 11.86537044104797,
+          "za": 8.647458517450024,
+          "plaza_z_m": -15.567728641752124,
+          "ok": true
+        },
+        {
+          "id": "frame_3",
+          "xy_m": [
+            51.581602946173334,
+            -723.2269689604828
+          ],
+          "d_anchor": 105.45383022906086,
+          "d_plaza": 36.40515458514006,
+          "cross_deg": 4.492961390974566,
+          "za": 10.56036476388775,
+          "plaza_z_m": -20.455957369488708,
+          "ok": false
+        },
+        {
+          "id": "frame_4",
+          "xy_m": [
+            56.75546100042701,
+            -758.2668363885703
+          ],
+          "d_anchor": 70.21977219738758,
+          "d_plaza": 1.0023597558318578,
+          "cross_deg": 3.513370694008716,
+          "za": 1.6493159367440935,
+          "plaza_z_m": 0.7909749200040272,
+          "ok": false
+        },
+        {
+          "id": "frame_5",
+          "xy_m": [
+            60.075681718887495,
+            -743.2509577390223
+          ],
+          "d_anchor": 85.24026338212757,
+          "d_plaza": 16.366180466903646,
+          "cross_deg": 10.607044459047996,
+          "za": 5.433936543076433,
+          "plaza_z_m": -8.243022154142562,
+          "ok": true
+        },
+        {
+          "id": "frame_6",
+          "xy_m": [
+            64.21548188013477,
+            -740.0369011431212
+          ],
+          "d_anchor": 88.63678153601396,
+          "d_plaza": 20.642352274823914,
+          "cross_deg": 17.43253770121321,
+          "za": 6.2147790115566846,
+          "plaza_z_m": -10.129225723677125,
+          "ok": true
+        }
+      ],
+      "south_median": -19.391055928382233,
+      "north_median": -12.375890184346549,
+      "group_difference_m": 7.015165744035684,
+      "previous_ball_grade_z": -15.99844,
+      "old_four_plinth_z": [
+        -16.60815,
+        -16.75048,
+        -17.32674,
+        -17.38648
+      ],
+      "decision": "Diagnostic only; original plinths kept withheld; matched poles represent one physical group; no absolute surveyed truth."
+    },
+    "lateral": {
+      "nearby_ties": [
+        {
+          "id": "west_palm",
+          "group": "pots",
+          "distance_m": 11.622781862566315,
+          "aerial_native_uv": [
+            664.0977306146524,
+            1324.9439710771956
+          ],
+          "ground_native_uv": [
+            591.98,
+            976.14
+          ],
+          "bearing_error_deg": -4.704315446726781,
+          "world_z": -16.325687239972112,
+          "dz_to_frozen_eye_m": -0.32724723997211136
+        },
+        {
+          "id": "east_palm",
+          "group": "pots",
+          "distance_m": 12.10061759683364,
+          "aerial_native_uv": [
+            720.016526399818,
+            1022.5587342528763
+          ],
+          "ground_native_uv": [
+            1144.14,
+            978.38
+          ],
+          "bearing_error_deg": 0.33934373956074637,
+          "world_z": -16.284356753949616,
+          "dz_to_frozen_eye_m": -0.2859167539496159
+        },
+        {
+          "id": "west_spur_red",
+          "group": "lateral_spur_globes",
+          "distance_m": 11.541997410535147,
+          "aerial_native_uv": [
+            641.0894514326889,
+            1323.4977947706232
+          ],
+          "ground_native_uv": [
+            755.5,
+            978.38
+          ],
+          "bearing_error_deg": -3.94614537045382,
+          "world_z": -16.172678024490146,
+          "dz_to_frozen_eye_m": -0.1742380244901458
+        },
+        {
+          "id": "east_spur_pale",
+          "group": "lateral_spur_globes",
+          "distance_m": 11.385492937277679,
+          "aerial_native_uv": [
+            698.7137414432586,
+            1023.6780322732845
+          ],
+          "ground_native_uv": [
+            1003.02,
+            973.9
+          ],
+          "bearing_error_deg": -0.8242203038218747,
+          "world_z": -16.287800261807973,
+          "dz_to_frozen_eye_m": -0.2893602618079729
+        },
+        {
+          "id": "west_outer_striped",
+          "group": "outer_main_globes",
+          "distance_m": 10.372173939189446,
+          "aerial_native_uv": [
+            701.1897294667792,
+            1299.2902050304683
+          ],
+          "ground_native_uv": [
+            314.22,
+            1018.7
+          ],
+          "bearing_error_deg": -1.7896891751911141,
+          "world_z": -16.2191406415966,
+          "dz_to_frozen_eye_m": -0.22070064159659886
+        },
+        {
+          "id": "west_outer_blue",
+          "group": "outer_main_globes",
+          "distance_m": 8.433839162848704,
+          "aerial_native_uv": [
+            705.5607034320363,
+            1268.4292310122198
+          ],
+          "ground_native_uv": [
+            142.86,
+            1076.94
+          ],
+          "bearing_error_deg": -1.0499796456002741,
+          "world_z": -16.107030512230832,
+          "dz_to_frozen_eye_m": -0.10859051223083149
+        },
+        {
+          "id": "east_outer_blue",
+          "group": "outer_main_globes",
+          "distance_m": 8.613391006148543,
+          "aerial_native_uv": [
+            740.3884815547201,
+            1099.1237287588444
+          ],
+          "ground_native_uv": [
+            1691.82,
+            1082.54
+          ],
+          "bearing_error_deg": -0.5288406580818901,
+          "world_z": -16.121657068245224,
+          "dz_to_frozen_eye_m": -0.12321706824522316
+        },
+        {
+          "id": "east_outer_dark",
+          "group": "outer_main_globes",
+          "distance_m": 10.39743938788778,
+          "aerial_native_uv": [
+            746.341307091975,
+            1070.1156731698318
+          ],
+          "ground_native_uv": [
+            1463.34,
+            1026.54
+          ],
+          "bearing_error_deg": -1.9120575514598386,
+          "world_z": -16.17991074157466,
+          "dz_to_frozen_eye_m": -0.1814707415746586
+        },
+        {
+          "id": "east_outer_mottled",
+          "group": "outer_main_globes",
+          "distance_m": 12.65726299895834,
+          "aerial_native_uv": [
+            753.0102664599594,
+            1035.9157210290782
+          ],
+          "ground_native_uv": [
+            1342.38,
+            989.58
+          ],
+          "bearing_error_deg": -1.386549768446514,
+          "world_z": -16.28481588809519,
+          "dz_to_frozen_eye_m": -0.2863758880951881
+        }
+      ],
+      "median_by_group": {
+        "lateral_spur_globes": -16.23023914314906,
+        "outer_main_globes": -16.17991074157466,
+        "pots": -16.305021996960864
+      },
+      "median_z": -16.2191406415966,
+      "max_abs_dz_to_frozen_eye": 0.32724723997211136,
+      "old_eye_z": -15.99844,
+      "frozen_nearby_z_vs_four_historical_pier_contacts": [
+        -0.60971,
+        -0.75204,
+        -1.3283,
+        -1.38804
+      ],
+      "status": "Diagnostic; do not discard original pier-foot holdouts or extrapolate a local DEM grade correction."
+    },
+    "third": {
+      "feature": "west_mast",
+      "near_view": "visual_diagnostic",
+      "near_range_m": 13.347927732798109,
+      "near_z_for_every_datum_m": {
+        "仙林/greens/020#SE": -2.794002289223478,
+        "east_verge": -3.2341922892234773,
+        "仙林/腾飞石": -3.528022289223477
+      },
+      "mid_range_m": 43.48167794536108,
+      "mid_z_m": -3.28557911187065,
+      "far_range_m": 112.68445140338798,
+      "far_z_with_lateral_ties_m": 0.05156082921905991,
+      "far_minus_highest_near_m": 2.845563118442538,
+      "far_minus_anchor_m": 3.33713994108971,
+      "south_elevation_angle_reduction_to_match_anchor_deg": 1.668674959424474,
+      "decision": "Relative inconsistency exists in south-facing rays alone. The numerical elevation-angle correction is a sensitivity only, not a fitted pitch. The first two stations share plan points; near view is held/diagnostic. Changes in historical flagpole installation, absolute anchors, registration, or cube pitch/stitching are not ruled out. Do not modify DEM, candidate geometry, or old holdouts."
+    },
+    "gravity": {
+      "front_axis_pitch_old_deg": -2.290722526853009,
+      "roll_old_deg": 0.006880998307160371,
+      "south_finial_explanation_if_entirely_plaza_pitch_deg": -0.6220475674285348,
+      "uprights": [
+        {
+          "id": "left_near_light_pole",
+          "n": 29,
+          "pitch_deg": -2.3122234765792484,
+          "track_variation_deg": [
+            -2.208732859015596,
+            -2.3940168934902992
+          ],
+          "roll_sensitivity_deg": [
+            -2.493722676661453,
+            -2.1305018977348253
+          ],
+          "median_abs_edge_residual_px": 0.08798333333334085
+        },
+        {
+          "id": "left_distant_tower_wall",
+          "n": 21,
+          "pitch_deg": -1.7422072496150147,
+          "track_variation_deg": [
+            -1.6487731347800456,
+            -1.8189114900617767
+          ],
+          "roll_sensitivity_deg": [
+            -1.9521879900765213,
+            -1.5320470628947125
+          ],
+          "median_abs_edge_residual_px": 0.040403529411833006
+        },
+        {
+          "id": "left_near_facade_pilaster",
+          "n": 32,
+          "pitch_deg": -2.6069863542818967,
+          "track_variation_deg": [
+            -2.5206877433643635,
+            -2.691099710291652
+          ],
+          "roll_sensitivity_deg": [
+            -2.292664696514769,
+            -2.9209529125913143
+          ],
+          "median_abs_edge_residual_px": 0.09227523148138062
+        },
+        {
+          "id": "right_near_cylindrical_support",
+          "n": 22,
+          "pitch_deg": -1.5882535564711735,
+          "track_variation_deg": [
+            -1.923088223519055,
+            -1.2626158666481757
+          ],
+          "roll_sensitivity_deg": [
+            -1.9943131695529959,
+            -1.1819133659208232
+          ],
+          "median_abs_edge_residual_px": 0.17980000000000018
+        },
+        {
+          "id": "right_road_lamp_1",
+          "n": 27,
+          "pitch_deg": -2.5764820192163227,
+          "track_variation_deg": [
+            -2.8034267977893297,
+            -2.321885426674599
+          ],
+          "roll_sensitivity_deg": [
+            -2.1615259951378625,
+            -2.9909719537127666
+          ],
+          "median_abs_edge_residual_px": 0.18297777777775082
+        },
+        {
+          "id": "right_road_lamp_2",
+          "n": 25,
+          "pitch_deg": -2.470944473488837,
+          "track_variation_deg": [
+            -2.821301649331498,
+            -2.1245121222377317
+          ],
+          "roll_sensitivity_deg": [
+            -2.2306316316330133,
+            -2.710982489506354
+          ],
+          "median_abs_edge_residual_px": 0.17638030303010055
+        }
+      ],
+      "median_deg": -2.3915839750340426,
+      "range_deg": [
+        -2.6069863542818967,
+        -1.5882535564711735
+      ],
+      "structural_edges_median_deg": -1.7422072496150147,
+      "scope": "Indicative side-face plumb directions, not a surveyed gravity measurement. Theil line-fit variation is within-image; neither actual structural lean nor stitch systematics lies within that interval. A rigid cylinder contour is not an exact axis at finite range; report it separately."
+    }
+  },
+  "decision": "withheld; old pier holdouts stay active; side ties support an approximate local z but neither the northern DEM slope alone nor one rigid camera pitch correction explains all observed groups. Absolute survey epoch absent. Use as geometry reference, never as a passed consumer pose."
+}

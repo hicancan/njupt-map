@@ -126,3 +126,32 @@ in `studies/nmwai-bollard-protocol.md` and `studies/nmwai-original-result.json`.
   incoming rays implies visibility through 18.84 m of building footprint,
   while the other permits visibility and has 0.64°/0.09° at the tested edges.
   These are useful locality checks, not a complete pose or an accepted view.
+
+### Additional checks on unresolved sites
+
+- **南门广场**: nine added near-ground contacts agree on inferred elevation
+  within 0.112 m of their median, yet the four older withheld column
+  contacts still disagree by 0.389–1.167 m. A separate three-station
+  same-flagpole test and six additional plumb objects also reject a simple
+  correction to the entire photo's pitch. The observations cannot isolate
+  a physical surface change from capture or local registration error.
+  See `studies/south-plaza-cross-camera.json`.
+- **教1花前/门口**: road and plumb estimation gives independent
+  Teaching Building 2 bearing medians/maxima of 1.41°/5.27° and 9.24°/10.65°.
+  Two aerial re-intersections of the same photographed plinth corners
+  differ by a median 20.42 m, max 22.30 m; neither site is signed.
+  See `studies/teaching_curbs/`.
+- **湖边园景与小径**: a building axis supplies a view direction near 87.04°,
+  but independent aerial picks of the same corner miss by 10.27 m.
+  Two visually plausible small-path junctions are 29.49 m apart.
+  See `studies/garden-landmarks.json`.
+- **学科楼片区**: whole-object angular holdouts for the central garden and
+  computer building west are 15.02°/29.21° and 7.54°/8.89° (median/max).
+  Their shared fitting building is not independence. See
+  `studies/academic-garden-diagnostics.json`.
+- **北区篮球群与旧体育馆**: the registered ground views and one aerial
+  show the same narrow grandstand but not a reliably identifiable common
+  ground contact. A 12 m canopy-height perturbation changes the predicted
+  bearing by only 0.515°, below the gym candidate's 1.689° independent
+  bearing RMS; it cannot determine camera elevation. See
+  `studies/north_athletics/`.

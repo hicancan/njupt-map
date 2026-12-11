@@ -1,0 +1,271 @@
+{
+  "schema": "garden-landmark-diagnostic-v1",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "method": "Project ENU/grid north. Cube faces numeric pixels are centre-indexed on 800 square; all image measurements precede lane/graph intersection. Real pixels reviewed on private highest-resolution cube faces; no images released.",
+  "disposition": "Two diagnostic scenes only. No supported pose, independent position error, recovered eye height or published runtime camera.",
+  "lakeside": {
+    "scene": "xl_gro_huayuan2",
+    "status": "direction-and-path-hypothesis",
+    "fit_facade_lines_x_y_slope_contrast": [
+      [
+        330.5,
+        312.375,
+        0.8280000000000001,
+        29.872608928201206
+      ],
+      [
+        330.5,
+        298.375,
+        1.00264,
+        29.11317819289427
+      ],
+      [
+        330.5,
+        329.125,
+        0.6108800000000001,
+        13.541298565463174
+      ],
+      [
+        330.5,
+        320.125,
+        0.71472,
+        11.786397206992289
+      ]
+    ],
+    "check_facade_lines_x_y_slope_contrast": [
+      [
+        454.0,
+        318.625,
+        -1.3931999999999998,
+        27.603699086714315
+      ],
+      [
+        454.0,
+        337.875,
+        -1.0068,
+        15.36344398996101
+      ]
+    ],
+    "facade_definition": "B face, looking west between teaching buildings. Teaching 2 east wing north-face cornices fitted; Teaching 3 south-facing gallery is fully withheld. Fit left roof lines; heldout numbers measure only point-line distance, not camera XY error. In-plane vanishing point uses near-level horizontal yaw; absolute pitch/roll not calibrated.",
+    "footprint_proxy_b_face_u": 310.0,
+    "position_basis": "Visible roof/eave corner on rear face assigned to northeast end of Teaching 2 footprint ring vertex 12. Ray intersection with curated garden path 039. Path centre assumed; width, overhang, and rectification offset are additional unquantified errors. Tabulated sensitivity only perturbs pick ±5 px and heading ±0.4°. Willows heavily obscure true grade and opposite facade corner.",
+    "aerial_review_quasi_corner": [
+      {
+        "scene": "xl_air_nanmen",
+        "face": "l",
+        "pixel": [
+          420,
+          552
+        ],
+        "target": "Teaching 2 east-end far parapet corner behind roof skylight; edge shadow/step ambiguous"
+      },
+      {
+        "scene": "xl_air_jxlq",
+        "face": "b",
+        "pixel": [
+          36,
+          659
+        ],
+        "target": "Teaching 2 east-end near stepped parapet above horizontal gallery; upper lip obscures vertical corner"
+      }
+    ],
+    "aerial_limit": "These picks identify the same building/wing; parapet edge and outer footprint need not coincide, and ray skew is reported. Approximate nadir-registered cameras; do not use their unvalidated roof midpoint as precise ground truth. Neither navigation icon used in fit."
+  },
+  "garden_lane": {
+    "scene": "xl_gro_jxhuayuan",
+    "status": "multiple-sites",
+    "observations": "Canopied narrow banded path in front/rear. At front left a stepped path rises; on right another closer stair enters near a solar lamp. Neither lamp nor individual stair has a surveyed map point; crown cover hides ground in reviewed aerials. Both four-arm neighborhoods remain compatible. A step direction or campus tree is not an absolute north observation.",
+    "candidate_intersections": [
+      [
+        "仙林/way/041",
+        "仙林/way/050"
+      ],
+      [
+        "仙林/way/050",
+        "仙林/way/051"
+      ]
+    ],
+    "limit": "Illustrative alternative junctions, not endpoints of an uncertainty interval and not exhaustive. Dual aerial icon intersections cannot disambiguate. No yaw/JX camera accepted."
+  },
+  "source_face_hashes": {
+    "xl_gro_huayuan2/f": {
+      "rgb_sha256": "be2f87189b8882f4284f4978bcee2fb4a30c10f674fd48463b8febcdfa559c22",
+      "png_sha256": "137acc91ae5f3f53b047573d2981536695d1ee43d4136bbb16ab9cf866d22c69",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_huayuan2/r": {
+      "rgb_sha256": "a1db7b770918f6a996ce2a216748140e040a85f3c26e5a192d8382057f392878",
+      "png_sha256": "e785d1e22857996e4fb8f51f9128342f87f141edeb313f6312ae6cfab19b3af3",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_huayuan2/b": {
+      "rgb_sha256": "f09a2f0580980c85678d76a496ec41c20402c5d80427e3a6f668e71e78b35f45",
+      "png_sha256": "c3bcb1b9a1852a08cbb2393050316ea6dcecd47d1c9a80194da12b2916c51dd9",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_huayuan2/l": {
+      "rgb_sha256": "30acc6c6321c4d8a617bd4f71b53eb2de91c45b56667bb66ffd045c99583b213",
+      "png_sha256": "37499f4e702dacb323a57980f5a5c7ccd3f5f2dcccc26fa553797bafbfac0f38",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_jxhuayuan/f": {
+      "rgb_sha256": "ed9bc1bb8b1f49961a366929ea60a13b03d7f150e6e05450f3f2779830cd41bf",
+      "png_sha256": "54a15c84429e1a9b3c2397921cd3a50022e8d336aa1cdf91ee54a8c6b9ef35a5",
+      "size": [
+        4736,
+        4736
+      ]
+    },
+    "xl_gro_jxhuayuan/r": {
+      "rgb_sha256": "733724b5e9488750493ed8ee9fcdcb4f537ac7a8b531c163718bc16d5c03bd8d",
+      "png_sha256": "726f8bb23d8c9cbfe7c62f132cdd236e37136a6b011e68749c5b8fa086657b7e",
+      "size": [
+        4736,
+        4736
+      ]
+    },
+    "xl_gro_jxhuayuan/b": {
+      "rgb_sha256": "4756f1b9e072c024a39f72e2e8c7050bc1f9b5639a978c716ae9877fc28c5d8f",
+      "png_sha256": "372e3c5b4679a3c9896a4649e225a6a2c07b300d8a0c46979631473d14df2a41",
+      "size": [
+        4736,
+        4736
+      ]
+    },
+    "xl_gro_jxhuayuan/l": {
+      "rgb_sha256": "f56dc0ef7379573d2c83fdec8e3a2dabc87606aee479f048d5a6088131981f71",
+      "png_sha256": "1fd587aa8cce4dc5d3c5bdea24846516f20cf118d86890f775dea96f0042b00f",
+      "size": [
+        4736,
+        4736
+      ]
+    },
+    "xl_air_nanmen/l": {
+      "rgb_sha256": "f0632efcd1a7da8919895ed335c5f04b2bec9dc303ca9930513d231d859c51a7",
+      "png_sha256": "0a83b495c24bb4ce0db1f9702f8792bc5b86a993ec0f427d829badbea9085118",
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    "xl_air_jxlq/r": {
+      "rgb_sha256": "85a0f7bae44ae0a1c4e0dde636605601fa60ebe86cdbf1e64f28389ccfe683f4",
+      "png_sha256": "b9571badfcb525d015c86a7bbc13bca150832bd6a2fce7f848ac9469a8d1cdbd",
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    "xl_air_jxlq/b": {
+      "rgb_sha256": "f1ae44bcd8220096e8c59dd3fa3b5b878904344e34ed0d86f0b11acc42f628c2",
+      "png_sha256": "219f113decec3f4d25201d149378e3d2b935077082d54a7ad05d1acdedf274d5",
+      "size": [
+        2560,
+        2560
+      ]
+    }
+  },
+  "results": {
+    "lakeside": {
+      "fit_target_west_grid_deg": 268.64027,
+      "vanishing_sensitivity": [
+        {
+          "n": 2,
+          "vanishing_xy_px": [
+            410.66491,
+            378.75155
+          ],
+          "heading_grid_deg": 87.04143,
+          "opposite_building_point_line_distance_px": [
+            0.14455,
+            1.94021
+          ]
+        },
+        {
+          "n": 3,
+          "vanishing_xy_px": [
+            408.84731,
+            377.05528
+          ],
+          "heading_grid_deg": 87.30161,
+          "opposite_building_point_line_distance_px": [
+            2.61027,
+            4.42517
+          ]
+        },
+        {
+          "n": 4,
+          "vanishing_xy_px": [
+            408.16652,
+            376.28259
+          ],
+          "heading_grid_deg": 87.39907,
+          "opposite_building_point_line_distance_px": [
+            3.6139,
+            5.4527
+          ]
+        }
+      ],
+      "proxy_station_xy_m": [
+        113.90789,
+        -590.69539
+      ],
+      "corner_pixel_and_heading_sensitivity_bbox_xy_m": [
+        [
+          109.23697,
+          -593.71948
+        ],
+        [
+          120.74804,
+          -586.81932
+        ]
+      ],
+      "candidate_to_icon_grade_hits_m": {
+        "xl_air_nanmen": 24.54884,
+        "xl_air_jxlq": 17.0717
+      },
+      "aerial_quasi_corner_skew_m": 10.2742,
+      "aerial_midpoint_xyz_m": [
+        22.8284,
+        -604.8088,
+        2.62238
+      ],
+      "aerial_midpoint_offset_from_map_plan_corner_m": 10.95493
+    },
+    "garden_lane": {
+      "candidate_xy_m": [
+        [
+          119.78142,
+          -466.05073
+        ],
+        [
+          126.15821,
+          -494.83914
+        ]
+      ],
+      "candidate_separation_m": 29.48619,
+      "candidate_to_icon_grade_hits_m": [
+        {
+          "xl_air_nanmen": 77.43498,
+          "xl_air_jxlq": 17.89762
+        },
+        {
+          "xl_air_nanmen": 102.4867,
+          "xl_air_jxlq": 34.99367
+        }
+      ]
+    }
+  }
+}
