@@ -60,6 +60,7 @@ local C = {
     dirt = core.get_content_id("default:dirt"), grass = finishes.grass,
     water = finishes.water, glass = finishes.glass, slab = finishes.slab,
 }
+local stamp_entry_steps = assert(loadfile(path .. "/exterior_steps.lua"))(path, C.air)
 local SURF = finishes.ground
 
 local interiors, interior_base = dofile(path .. "/interiors.lua")(path, C.slab, H)
@@ -130,6 +131,7 @@ core.register_on_generated(function(minp, maxp, seed)
 		end
 	end
 	interiors(minp,maxp,area,data)
+	stamp_entry_steps(minp,maxp,area,data)
 	place_landmarks(data, area, minp, maxp, C.air)
 	draw_trees(data, area, minp, maxp)
     stamp_facilities(minp,maxp,data,area,C.air)
