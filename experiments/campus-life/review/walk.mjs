@@ -13,15 +13,21 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
  const wait=ms=>p.waitForTimeout(ms);
  const go=async(key,dt)=>{await p.keyboard.down(key);try{await wait(dt)}finally{await p.keyboard.up(key)}await wait(650)};
  const ang=v=>Math.atan2(Math.sin(v),Math.cos(v));
- const look=async(mx,my=0)=>{await cd.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:400,y:240,movementX:Math.round(mx),movementY:Math.round(my),modifiers:0,buttons:0});await wait(850)};
+ let cursor={x:400,y:240};const look=async(mx,my=0)=>{cursor.x=Math.max(5,Math.min(795,cursor.x+mx));cursor.y=Math.max(5,Math.min(475,cursor.y+my));await p.mouse.move(cursor.x,cursor.y,{steps:4});await wait(850)};
  const fresh=async start=>{for(let k=0;k<18;k++){const a=await latest();if(a?.clock>start+.2)return a;await wait(180)}return latest()};
  const scene=async()=>{const a=await latest();const pp=a.player;const seen=(Array.isArray(a.people)?a.people:[]).map(o=>{const v=o.pos,dx=v.x-pp.x,dz=v.z-pp.z,dist=Math.hypot(dx,dz);return {...o,distance:dist,heading:Math.atan2(-dx,dz),off:ang(Math.atan2(-dx,dz)-a.yaw)}});return {a,seen:seen.sort((a,b)=>a.distance-b.distance)}};
- let calibrated=0;
- const aim=async(type,label)=>{for(let k=0;k<6;k++){const {a,seen}=await scene(),choice=seen.filter(o=>o.kind.endsWith(type)&&o.distance>2)[0];if(!choice)break;
-   if(Math.abs(choice.off)<.17){await wait(850);await cap(label);return true}
-   const amount=calibrated?Math.max(-230,Math.min(230,choice.off/calibrated)):Math.sign(-choice.off)*65;
-   await look(amount);const v=await fresh(a.clock),dy=ang(v.yaw-a.yaw);if(Math.abs(dy)>.02&&Math.abs(dy)<2.9)calibrated=dy/amount;
- }await cap(label+'-unconfirmed');return false};
+ const aim=async(type,label)=>{
+   // Candidate movement is never scripted by the observer. Frame selection can use an
+   // explicitly separate photo-only orientation after native pointer interaction.
+   await look(-48,32);await wait(700);await mark('trusted relative mouse');
+   for(let k=0;k<11;k++){let q=await scene();if(q.seen.some(o=>o.kind.endsWith(type)))break;await wait(700);}
+   const before=await scene(),count=async()=>p.evaluate(t=>(window.output||'').split('[life-camera] '+t).length-1,type);
+   const n=await count();await p.keyboard.press('KeyT');await wait(500);await p.keyboard.type('/life'+(type==='cycle'?'cycle':'walker'),{delay:80});await p.keyboard.press('Enter');await wait(750);
+   for(let i=0;i<15&&(await count())===n;i++)await wait(250);
+   await wait(1800);const after=await scene(),target=after.seen.find(o=>o.kind.endsWith(type));
+   const framed=(await count())>n&&target&&Math.abs(target.off)<.36&&Math.abs(after.a.pitch)<.55;
+   (r.photoViews??=[]).push({label,usedPhotoOnlyCommand:(await count())>n,target:target||null,from:before.a.player,to:after.a.player});
+   await cap(label+(framed?'':'-unconfirmed'));return !!framed};
  try{
  await p.waitForFunction(()=>window.drawn&&/\[life-review\]/.test(window.output),null,{timeout:100000});
  await wait(3000);const first=await mark('spawn');assert.ok(first.player);await cap('at-gate');const player=p.locator('#canvas');await player.focus();

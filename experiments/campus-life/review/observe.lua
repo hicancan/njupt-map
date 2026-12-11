@@ -15,3 +15,19 @@ core.register_globalstep(function(dt)
     end
     core.log('action','[life-review] '..core.write_json({clock=elapsed,player=player:get_pos(),look=player:get_look_dir(),yaw=player:get_look_horizontal(),pitch=player:get_look_vertical(),people=rows},false))
 end)
+-- Optional photo-only orientation. Never changes feet, clock, residents, or world, and is
+-- unreachable outside this separately mounted review mod. Aim is NOT a user-input test.
+local function compose(player,kind)
+    local here=player:get_pos();local best,dd
+    for _,e in pairs(core.luaentities) do if e.name=='campus_life:'..kind then
+        local p=e.object:get_pos();local d=p and vector.distance(here,p)
+        if d and d>2 and (not dd or d<dd) then best,dd=p,d end
+    end end
+    if not best then return false,'No nearby real entity' end
+    local look={x=best.x-here.x,y=best.y+.98-here.y-1.5,z=best.z-here.z}
+    player:set_look_horizontal(core.dir_to_yaw(look));player:set_look_vertical(-math.atan2(look.y,math.sqrt(look.x^2+look.z^2)))
+    core.log('action','[life-camera] '..kind);return true
+end
+for _,pair in ipairs({{'lifewalker','walker'},{'lifecycle','cycle'}}) do local kind=pair[2]
+    core.register_chatcommand(pair[1],{func=function(name)local p=core.get_player_by_name(name);if p then return compose(p,kind) end end})
+end
