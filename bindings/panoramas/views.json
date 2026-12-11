@@ -16,7 +16,15 @@
         "路缘石转折",
         "信号灯柱根部"
       ],
-      "repeatability_px": 2
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "e3ca5ec52c74215a3877608dfddcdcbb4e5d2927e4d9b19a13a0e7b141e7b580",
+        "r": "e1b2887972c4cd23aa7e37f393c7a8add5321a133a09ecd2b0dd7f6a6cfdb560",
+        "b": "85827f40254fad86f95dbb770ab6d171b4e748241de913ca0a18398ce290c102",
+        "l": "27ce14a34beeaf9d7bae43e12ec3ba6682c6cfd92ab3e9960e3c2c8af0aa4612",
+        "u": "a6cdde69f92b07ca791346c1efc8b1793114673a8b9ed5097f9d6ae8914587d3",
+        "d": "52e1e21966181afa84aa90f8bf95abb1ba5a7c71c9b8fffd9b4eaa88177dd21e"
+      }
     },
     "xl_gro_nmgc": {
       "title": "南门广场",
@@ -33,7 +41,15 @@
         "门廊柱基",
         "广场铺装边线"
       ],
-      "repeatability_px": 2
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "c5638776726a525513504db230df3be1e1e110dc8c2fb1b90fe28836b3cd5038",
+        "r": "2c71b38866d8d9800c09016d6b3af007b568c8d2ee3e4c99b0385d84154f4b7f",
+        "b": "f97be1fe11cc4be1f0d5fa29302e569c15cdb3a0065772da36c6e7f925aed432",
+        "l": "000bc53176cfe2716e55e2024ea3316c1f87515d7143622afed85f46dc375932",
+        "u": "b6ffb9bae0e99dd53043868a4a7eb0ade06b4b7439841d3c75f9ecfb605e5776",
+        "d": "cd1a57e75d6cf72462508032e393e58d6e3b9a65e35846f50c0c134e8ef248e0"
+      }
     },
     "xl_gro_xzl": {
       "title": "行政楼",
@@ -50,7 +66,15 @@
         "北翼檐角",
         "入口台阶下缘"
       ],
-      "repeatability_px": 2
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "320dddca1b5bdac1d79decefcca0346cab1e77ba68e005b89cb2b6ade1e5c083",
+        "r": "6aa7b993de9396950d100d01ad441189f55c2e94eeed79ed1dfaebdc3bb370c0",
+        "b": "684d8053208b848ab2bed7c1400b77efecc799b469bdacbd5ec6f630655a1409",
+        "l": "c8f35a958f10bf058080e515cf4581b14a33d03c7fb40c06e6bee979d4132d5a",
+        "u": "a42a85a588825048f35cf9bc2725f641f393ce66efe8c35d7972de2c3cdab556",
+        "d": "430e0d1f79e44d1f1437edb7942beabddcedf0a706042882e9afebd42515a131"
+      }
     },
     "xl_gro_jiao1": {
       "title": "教1前玉兰",
@@ -67,7 +91,15 @@
         "塔楼顶缘",
         "玉兰主干根部"
       ],
-      "repeatability_px": 2
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "475f4b219af2308469f08a1f85824aa35570b7090e22168c398356e64cc5eabc",
+        "r": "f88b72d3128c4716c732ca07c5c02abe6458d5476a51108a22aeecb5d818bee5",
+        "b": "eb5270c995c44ed351a76200bb705a64d699bf42c8288c339c8f56f793f52927",
+        "l": "76e1d422c8238ed4a9e442e1376efb8708daeb21fa018a06654d70b662c08413",
+        "u": "a1211e49d5f7a2de3af3ae4b553688b103bb8583fc2482deb956c1478d11124a",
+        "d": "6dcbb70be68c83c32912515016a927505c164432ce83f78817b39e1edccab835"
+      }
     },
     "xl_gro_tusuguan": {
       "title": "图书馆彩虹台阶",
@@ -84,7 +116,15 @@
         "中央顶冠右檐角",
         "入口雨棚左檐角"
       ],
-      "repeatability_px": 2
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "ccc33b66cb7f46ef84fab7e4a6e67db4297882bace0f6f452263e66554f4b2fa",
+        "r": "590aa1cb6f45a01a175c28a914da86648a1e20ccf1b044aa697bf178ee057f61",
+        "b": "4969d760c59b6aec26e318ab17f1774752bd2c462e1cba82a87fe03bdc1f8415",
+        "l": "3a62fef24d7f743b7accc78356aefa0155f51d7a693a2a8ce901653a2983a87d",
+        "u": "274888425cd7cdacb20e6c0275a6334756248267d2ecbd42934c171f243394fc",
+        "d": "74f08d1ea542572665e4908ff8ccf67f8b2740b7e3618964d34cc576865e0182"
+      }
     },
     "xl_gro_n1st": {
       "title": "南一食堂",
@@ -101,7 +141,15 @@
         "正门顶缘",
         "入口步道铺装边线"
       ],
-      "repeatability_px": 2
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "95f3d705b6662ac6a156c2268612f90d20bb1ede9617ead7f3c2412eaa04e308",
+        "r": "ee24c0091d13ab1ef62f9f62208e6c461e95adc7c0583f75be6d292acabcee4b",
+        "b": "436306b8e7b849d48dc387141757f3e06475197268d1fa66a1780b8bf67b3e73",
+        "l": "62ae35c8d9e5392c6b0caa0c24afcfbcbec314e46bc8867ef0b76fcc79e4bd64",
+        "u": "797dadf889b71f813c3e89def97e1267b8089c74a1ffb445ee8b7fedc8dcf0f0",
+        "d": "3d5271a4f3f125ee4d03b676385f99de7259dc883cb3037c630a1c3ceb943760"
+      }
     }
   },
   "framing_note": "这些裁切是基于原始立方体照片人工选定的视角；不表示已知地理相机姿态或游戏通过。"

@@ -119,9 +119,14 @@ async def shoot(url, cfg, out, chrome):
             dims=await cv.evaluate('(e) => [e.width,e.height,e.clientWidth,e.clientHeight]')
             if dims != [cfg['width'],cfg['height']]*2:
                 raise ValueError(f'canvas/CSS mismatch {dims}')
+            # This canvas fills the viewport. A framebuffer rectangle avoids an
+            # extra locator scroll/stability wait on CPU-bound software WebGL.
+            box=await cv.bounding_box()
+            if box != {'x':0,'y':0,'width':cfg['width'],'height':cfg['height']}:
+                raise ValueError(f'canvas does not fill fixed viewport: {box}')
             for _ in range(12):
                 await asyncio.sleep(1)
-                await cv.screenshot(path=out/'calibration.png',timeout=45000)
+                await pg.screenshot(clip=box,path=out/'calibration.png',timeout=90000)
                 try: pins=check_pins(Image.open(out/'calibration.png'),cfg); break
                 except ValueError:
                     if _ == 11: raise
@@ -139,7 +144,7 @@ async def shoot(url, cfg, out, chrome):
                 or abs(cfg['fov_setting']-receipt['fov'])>.05):
                 raise ValueError(f'camera readback changed: {receipt}')
             await asyncio.sleep(3)
-            await cv.screenshot(path=out/'game.png',timeout=45000)
+            await pg.screenshot(clip=box,path=out/'game.png',timeout=90000)
             if errors: raise RuntimeError(str(errors[0]))
             return dict(engine=receipt,pins=pins,browser_version=b.version)
         finally:
@@ -147,7 +152,7 @@ async def shoot(url, cfg, out, chrome):
             await b.close()
 
 
-def capture(www, pack, cfg, out, chrome, face_dir=None):
+def capture(www, pack, cfg, out, chrome, face_dir=None, control_sha=None):
     out.mkdir(parents=True,exist_ok=False)
     with tempfile.TemporaryDirectory() as tmp:
         site=Path(tmp)
@@ -170,7 +175,7 @@ def capture(www, pack, cfg, out, chrome, face_dir=None):
                 report=asyncio.run(shoot(f'http://127.0.0.1:{server.server_port}/?go&packs=world,camera&world=/luanti/worlds/njupt&name=reviewer&storage=memory&lang=en',cfg,out,chrome))
             finally:
                 server.shutdown(); th.join()
-        report.update({'format':'world-panorama-frame-v1','camera':cfg,'pack_sha256':sha(pack),
+        report.update({'format':'world-panorama-frame-v1','camera':cfg,'pack_sha256':sha(pack),'ground_control_sha256':control_sha,
             'engine_wasm_sha256':sha(sub/'luanti.wasm'),'launcher_sha256':sha(sub/'launcher.js'),
             'camera_overlay_sha256':sha(sub/'packs/camera.pack'),'calibration_sha256':sha(out/'calibration.png'),'game_sha256':sha(out/'game.png')})
     if face_dir:
@@ -185,15 +190,32 @@ def capture(www, pack, cfg, out, chrome, face_dir=None):
     return report
 
 
-def validate_faces(sources,scene):
+def validate_faces(sources,scene,expected_faces):
+    if set(expected_faces)!=set('frblud'):
+        raise ValueError('review view must pin all six reference faces')
     rows=json.loads((sources/'scenes.json').read_text())['scenes']
     row=next((s for s in rows if s['scene']==scene and s['view']=='gro'),None)
     if row is None: raise ValueError(f'missing ground scene {scene}')
     expected=row['face']
     for face in 'frblud':
-        with Image.open(sources/scene/f'{face}.jpg') as image:
+        path=sources/scene/f'{face}.jpg'
+        if sha(path)!=expected_faces[face]: raise ValueError(f'{scene}/{face}: reference digest changed')
+        with Image.open(path) as image:
             if image.size != (expected,expected):
                 raise ValueError(f'{scene}/{face} does not use the catalogued full face')
+
+
+def validate_controls(controls_path,scene,binding,faces):
+    if sha(controls_path)!=binding.get('input_sha256'):
+        raise ValueError('pose measurement file digest differs from resection input')
+    controls=json.loads(controls_path.read_text())
+    picks=controls.get('face_sha256',{})
+    if controls.get('scene')!=scene or not picks or set(picks)-set('frblud'):
+        raise ValueError('missing pose face provenance')
+    if any(faces.get(k)!=digest for k,digest in picks.items()):
+        raise ValueError('reference face differs from ground measurement')
+    if any(c.get('face') not in picks for c in controls['controls']):
+        raise ValueError('a measured face lacks a source digest')
 
 
 def main():
@@ -207,9 +229,14 @@ def main():
     if intent.get('view_status')!='framed':
         ap.error('reference has no visually reviewed bearing')
     binding=json.loads(a.bindings.read_text())['scenes'][a.scene]
-    validate_faces(a.sources,a.scene)
+    faces=intent['faces_sha256']
+    validate_faces(a.sources,a.scene,faces)
+    controls=a.bindings.parent/'visual'/f'{a.scene}.json'
+    validate_controls(controls,a.scene,binding,faces)
     cfg=recipe(a.scene,binding, intent['ath'],intent['atv'],**intent['frustum'])
-    r=capture(a.www,a.pack,cfg,a.out,a.chrome,a.sources/a.scene)
+    r=capture(a.www,a.pack,cfg,a.out,a.chrome,a.sources/a.scene,binding['input_sha256'])
+    if r['faces_sha256']!=faces:
+        raise RuntimeError('source images changed during capture')
     print(json.dumps({'scene':a.scene,'pins_px':[p['residual_px'] for p in r['pins']],'paired':True}))
 
 

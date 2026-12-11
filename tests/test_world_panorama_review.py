@@ -115,3 +115,36 @@ def test_supported_measured_pose_is_not_a_surveyed_point():
     cfg=recipe('street',b,122,5)
     assert math.isclose(-math.degrees(cfg['yaw_luanti_rad']),122.11,abs_tol=.2)
     assert cfg['pitch_luanti_rad']!=math.radians(5)
+
+
+def test_same_size_media_or_stale_pose_input_refused(tmp_path):
+    from src.world.review.capture import validate_controls,validate_faces
+    from src.world.review.camera import sha
+    scene='sample'; directory=tmp_path/scene;directory.mkdir()
+    (tmp_path/'scenes.json').write_text(json.dumps({'scenes':[{'view':'gro','scene':scene,'face':24}]}))
+    faces={}
+    for k,f in enumerate('frblud'):
+        p=directory/(f+'.jpg');Image.new('RGB',(24,24),(30*k,0,0)).save(p);faces[f]=sha(p)
+    controls=tmp_path/'controls.json'
+    doc={'scene':scene,'face_sha256':{'f':faces['f']},'controls':[{'face':'f'}]}
+    controls.write_text(json.dumps(doc))
+    binding={'input_sha256':sha(controls)}
+    validate_faces(tmp_path,scene,faces);validate_controls(controls,scene,binding,faces)
+    (directory/'b.jpg').write_bytes((directory/'d.jpg').read_bytes()) # unmeasured face, same exact dimensions
+    with pytest.raises(ValueError,match='digest changed'):validate_faces(tmp_path,scene,faces)
+    fake={**faces,'f':faces['l']}
+    with pytest.raises(ValueError,match='ground measurement'):validate_controls(controls,scene,binding,fake)
+    controls.write_text(json.dumps({**doc,'controls':[{'face':'r'}]}))
+    with pytest.raises(ValueError,match='measurement file digest'):validate_controls(controls,scene,binding,faces)
+    with pytest.raises(ValueError,match='lacks a source digest'):
+        validate_controls(controls,scene,{'input_sha256':sha(controls)},faces)
+
+
+def test_cannot_mix_hashes_even_with_six_individually_accepted_pictures():
+    from src.world.review.gate import pack_consistency
+    a='a'*64;b='b'*64
+    references={k:a for k in REQUIRED}
+    assert pack_consistency(references,a) is None
+    assert pack_consistency(references,b) is not None
+    assert pack_consistency({**references,REQUIRED[-1]:b},a) is not None
+    assert pack_consistency({**references,REQUIRED[-1]:''}) is not None

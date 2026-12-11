@@ -26,7 +26,7 @@ uv run --locked --with playwright==1.62.0 python -m src.world.review.capture xl_
 
 把 `--pack` 和 `--out` 换成基准版另跑一次。输出目录必须是新的，避免覆盖旧证据。保留控制光照、相机位置/朝向和对照投影的独立 mod。Luanti 的 +x/+z 向东/北，正经度顺时针而引擎 yaw 逆时针；x/z 的采样中心换算减 0.5m，竖直把地表最上实心格的中心换到它的上表面加 0.5m。从测得的眼高反算 player 足点，不使用默认模型身高估计原相机。渲染实际读回眼高/方位/窗口和 FOV。默认 960×540、垂直视场 65°；窄画布补偿引擎的 16:10 视场修正。为了避免拿到错误视口/轴向，在 3 个不同深度做世界锚定 HUD 光学校准，每点误差须 ≤3px，移除标记/HUD 后从游戏画布另拍干净帧。这个校准测的是渲染光学，不是地图定位精度。
 
-每机位的 `reference.png`（原图同视角）、`game.png`、`comparison.png`（左照片右游戏）、`calibration.png`、`capture.json`、引擎日志应一起归档。JSON 指纹覆盖游戏包、六张源面、浏览器版本、引擎、测试 mod 和输出。未经核准的临时机位只作诊断，不能作为评审基准。
+每机位的 `reference.png`（原图同视角）、`game.png`、`comparison.png`（左照片右游戏）、`calibration.png`、`capture.json`、引擎日志应一起归档。指纹在打开浏览器前核对：六个完整源面须与登记值全部相同，连没有控制点的面也不例外；地面控制文件本身须与位姿求解的 input_sha256 相同，并逐个核对取点用面的 SHA-256。源面重新拼接导致编码差异时显式复核后再建基准，不会因尺寸一样而放行。测试环境禁用云，随机天空不参与地标评定。JSON 指纹覆盖游戏包、六张源面、浏览器版本、引擎、测试 mod 和输出。未经核准的临时机位只作诊断，不能作为评审基准。
 
 ## 独立复核
 
@@ -46,7 +46,9 @@ uv run --locked --with playwright==1.62.0 python -m src.world.review.capture xl_
 参考旧版可记 `verdict=unrecognizable` 以及 `{"reference_px":[...],"state":"missing"}`；这不是零误差。候选评审若辨认不出、登记物体缺失或标记 `relative=worse`，拒绝。按特征分别比较误差，采用预登记的 2px 手工重复标注容差；不能用一处改进抵消另一处退化。人必须检查窗格、铺装、颜色、比例等其余辨识线索，即使误差数值好看也能否决。首版仍须人工建立基线，并保留散列和批注，变更画幅/机位/源照片/引擎必须显式重建基准。
 
 ```sh
-uv run --locked python -m src.world.review.gate build/world/panorama-qa/baseline build/world/panorama-qa/candidate
+uv run --locked python -m src.world.review.gate build/world/panorama-qa/baseline build/world/panorama-qa/candidate --candidate-pack build/world/world.pack
 ```
 
 逐机位输出 `unlocated`、`reference_missing`、`measurements_missing`、`regression` 或 `passes`；六处全通过才允许输出整体 `unchanged` 或 `improved`。如果只交付某个小改进，逐项报告哪些实测恢复、哪些缺失，不宣称整校达标。云 CI 跑投影、跨面、竖直视角、readback 和拒绝回归的纯小夹具，不会每次重抓 1 GB 素材。
+
+六处基准帧必须来自同一基准包，候选帧必须来自同一候选包；用 `--candidate-pack` 将待发布文件也按字节纳入核验。
