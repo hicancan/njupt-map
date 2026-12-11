@@ -14,7 +14,7 @@ import zstandard
 from src.map.authored import load_layers, origin_of, project_local
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
-from .textures import write_textures
+from .materials import way_surface, write_materials
 
 LAYERS = ("campuses", "terrain", "greens", "surfaces", "sports", "ways", "waters",
           "buildings", "building_forms", "places", "entrances")
@@ -54,13 +54,12 @@ def surfaces(root, layers, grid, local, ground, levels):
         kind = f["properties"]["kind"]
         if kind in ways and f["geometry"]:
             by_kind[kind].append(local(f))
-    material_class = {"asphalt": "asphalt", "granite-grey": "steps", "concrete-light": "concrete"}
     for kind in ROAD_PRIORITY:
         if kind not in by_kind:
             continue
         spec = ways[kind]
         road = unary_union([buffer(g, spec["width_m"] / 2, cap_style="flat") for g in by_kind[kind]])
-        surf[grid.mask(road)] = SURFACES.index(material_class.get(spec["material"], "path"))
+        surf[grid.mask(road)] = SURFACES.index(way_surface(kind, spec))
     for f in layers["waters"]:
         hit = grid.mask(local(f))
         level = levels[f["properties"]["id"]]
@@ -157,5 +156,5 @@ def compile_columns(root: Path, mod: Path):
     }
     (mod / "campus.json").write_text(json.dumps(header, ensure_ascii=False, separators=(",", ":")) + "\n",
                                     encoding="utf-8", newline="\n")
-    write_textures(mod, palette)
+    write_materials(root, mod, ids)
     return header
