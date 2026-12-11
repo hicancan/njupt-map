@@ -399,7 +399,7 @@
         58.22738,
         -828.47118
       ],
-      "z_m": -15.84468,
+      "z_m": -15.96136,
       "heading_deg": 176.74158,
       "cube_rdf_to_enu": [
         [
@@ -418,27 +418,57 @@
           -0.05177
         ]
       ],
-      "eye_height_above_world_grade_m": 1.19089,
+      "eye_height_above_world_grade_m": 1.07421,
       "eye_elevation_ties": {
         "仙林/greens/020#NW": {
-          "role": "fit",
+          "role": "holdout",
           "z_estimate_m": -15.84468,
-          "delta_m": 0.0
+          "delta_m": 0.11668
         },
         "仙林/greens/020#NE": {
           "role": "holdout",
           "z_estimate_m": -15.862,
-          "delta_m": -0.01732
+          "delta_m": 0.09936
         },
         "仙林/waters/003#SW": {
           "role": "holdout",
           "z_estimate_m": -16.05832,
-          "delta_m": -0.21364
+          "delta_m": -0.09696
         },
         "仙林/waters/003#SE": {
           "role": "holdout",
           "z_estimate_m": -16.17047,
-          "delta_m": -0.32579
+          "delta_m": -0.20911
+        },
+        "west_bollard_lawn_1": {
+          "role": "fit",
+          "z_estimate_m": -15.89572,
+          "delta_m": 0.06564
+        },
+        "west_bollard_lawn_2": {
+          "role": "fit",
+          "z_estimate_m": -15.96136,
+          "delta_m": 0.0
+        },
+        "west_bollard_lawn_3": {
+          "role": "fit",
+          "z_estimate_m": -16.01866,
+          "delta_m": -0.0573
+        },
+        "east_bollard_lawn_1": {
+          "role": "holdout",
+          "z_estimate_m": -15.97133,
+          "delta_m": -0.00997
+        },
+        "east_bollard_lawn_2": {
+          "role": "holdout",
+          "z_estimate_m": -16.04716,
+          "delta_m": -0.0858
+        },
+        "east_bollard_lawn_3": {
+          "role": "holdout",
+          "z_estimate_m": -16.13123,
+          "delta_m": -0.16987
         }
       },
       "plumb_holdout_deg": [
@@ -446,7 +476,7 @@
       ],
       "scene": "xl_gro_nmwai",
       "fit_kind": "levelled_ground",
-      "status": "visual_diagnostic",
+      "status": "supported_pose",
       "building_ids": [
         "仙林/圆楼"
       ],
@@ -459,11 +489,11 @@
         "max": 6.53313
       },
       "holdout_angle_deg": {
-        "n": 7,
-        "median": 1.12126,
-        "rms": 1.01775,
-        "p90": 1.32629,
-        "max": 1.33327
+        "n": 13,
+        "median": 1.33327,
+        "rms": 1.73535,
+        "p90": 2.46279,
+        "max": 2.57443
       },
       "residuals": [
         {
@@ -531,11 +561,47 @@
           "role": "holdout",
           "group": "gate_columns",
           "deg": 1.33327
+        },
+        {
+          "feature": "west_bollard_lawn_1",
+          "role": "holdout",
+          "group": "west_bollards",
+          "deg": 1.87029
+        },
+        {
+          "feature": "west_bollard_lawn_2",
+          "role": "holdout",
+          "group": "west_bollards",
+          "deg": 2.36576
+        },
+        {
+          "feature": "west_bollard_lawn_3",
+          "role": "holdout",
+          "group": "west_bollards",
+          "deg": 2.17815
+        },
+        {
+          "feature": "east_bollard_lawn_1",
+          "role": "holdout",
+          "group": "east_bollards",
+          "deg": 2.48705
+        },
+        {
+          "feature": "east_bollard_lawn_2",
+          "role": "holdout",
+          "group": "east_bollards",
+          "deg": 2.57443
+        },
+        {
+          "feature": "east_bollard_lawn_3",
+          "role": "holdout",
+          "group": "east_bollards",
+          "deg": 2.29033
         }
       ],
       "rank": 3,
-      "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS.",
-      "input_sha256": "2af59f93769b77844bfc152003a619cd76bf98403959c6a6c262daa2dd8ac510"
+      "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS. These matched five-west/four-east rows have the same counts, ordering and basin/verge relationships in the tour photographs. Filming timestamps are unknown; mirror acquisition date is not a capture date. Position/elevation are suitable for coarse same-view rendering only; grass/pond residuals in the original XY fit reach 6.53 degrees. The nadir registration and all local-height checks share the same authored datum, not an independent absolute survey.",
+      "input_sha256": "118d207d04acfe49c473b17928649ce6dd24d2d8302366649756afe293da1884"
     },
     "xl_gro_qizi": {
       "xy_m": [

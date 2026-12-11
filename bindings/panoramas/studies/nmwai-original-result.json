@@ -1,0 +1,142 @@
+{
+  "xy_m": [
+    58.22738,
+    -828.47118
+  ],
+  "z_m": -15.84468,
+  "heading_deg": 176.74158,
+  "cube_rdf_to_enu": [
+    [
+      -0.99838,
+      -0.00245,
+      0.05676
+    ],
+    [
+      -0.05681,
+      0.05171,
+      -0.99704
+    ],
+    [
+      -0.00049,
+      -0.99866,
+      -0.05177
+    ]
+  ],
+  "eye_height_above_world_grade_m": 1.19089,
+  "eye_elevation_ties": {
+    "仙林/greens/020#NW": {
+      "role": "fit",
+      "z_estimate_m": -15.84468,
+      "delta_m": 0.0
+    },
+    "仙林/greens/020#NE": {
+      "role": "holdout",
+      "z_estimate_m": -15.862,
+      "delta_m": -0.01732
+    },
+    "仙林/waters/003#SW": {
+      "role": "holdout",
+      "z_estimate_m": -16.05832,
+      "delta_m": -0.21364
+    },
+    "仙林/waters/003#SE": {
+      "role": "holdout",
+      "z_estimate_m": -16.17047,
+      "delta_m": -0.32579
+    }
+  },
+  "plumb_holdout_deg": [
+    0.35771
+  ],
+  "scene": "xl_gro_nmwai",
+  "fit_kind": "levelled_ground",
+  "status": "visual_diagnostic",
+  "building_ids": [
+    "仙林/圆楼"
+  ],
+  "holdout_independence": "whole_objects",
+  "fit_angle_deg": {
+    "n": 4,
+    "median": 3.87203,
+    "rms": 4.6443,
+    "p90": 6.45202,
+    "max": 6.53313
+  },
+  "holdout_angle_deg": {
+    "n": 7,
+    "median": 1.12126,
+    "rms": 1.01775,
+    "p90": 1.32629,
+    "max": 1.33327
+  },
+  "residuals": [
+    {
+      "feature": "仙林/greens/020#NW",
+      "role": "fit",
+      "group": "仙林/greens/020",
+      "deg": 1.48129
+    },
+    {
+      "feature": "仙林/greens/020#NE",
+      "role": "fit",
+      "group": "仙林/greens/020",
+      "deg": 1.47642
+    },
+    {
+      "feature": "仙林/waters/003#SW",
+      "role": "fit",
+      "group": "仙林/waters/003",
+      "deg": 6.53313
+    },
+    {
+      "feature": "仙林/waters/003#SE",
+      "role": "fit",
+      "group": "仙林/waters/003",
+      "deg": 6.26277
+    },
+    {
+      "feature": "west_mast",
+      "role": "holdout",
+      "group": "flag_masts",
+      "deg": 1.24756
+    },
+    {
+      "feature": "centre_mast",
+      "role": "holdout",
+      "group": "flag_masts",
+      "deg": 1.32164
+    },
+    {
+      "feature": "east_mast",
+      "role": "holdout",
+      "group": "flag_masts",
+      "deg": 1.12126
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#0",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 0.50653
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#2",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 0.38188
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#4",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 0.7144
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#6",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 1.33327
+    }
+  ],
+  "rank": 3,
+  "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS."
+}

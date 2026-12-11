@@ -1,0 +1,16 @@
+{
+  "scene": "xl_gro_nmwai",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "preregistration_sha256": "b7f57dea0c0552aa737f1bc5540c34ed4b6629195380e6369573b4a5365f97a6",
+  "overhead": {"scene":"xl_air_nanmen","face":"d","width":2560,"sha256_rgb":"d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245"},
+  "ground_thumbnail_width":800,
+  "picks": [
+    {"id":"west_bollard_lawn_1","row":"west","face":"r","nadir_px":[1542.7,1474.3],"contact_px":[229.4,434.65]},
+    {"id":"west_bollard_lawn_2","row":"west","face":"r","nadir_px":[1535.7,1505.4],"contact_px":[263.86,425.53]},
+    {"id":"west_bollard_lawn_3","row":"west","face":"r","nadir_px":[1532,1530],"contact_px":[282.18,420.23]},
+    {"id":"east_bollard_lawn_1","row":"east","face":"l","nadir_px":[1594.1,1204.8],"contact_px":[570.73,430.24]},
+    {"id":"east_bollard_lawn_2","row":"east","face":"l","nadir_px":[1600,1173.75],"contact_px":[540.28,422.59]},
+    {"id":"east_bollard_lawn_3","row":"east","face":"l","nadir_px":[1606.4,1138.9],"contact_px":[519.25,416.70]}
+  ],
+  "correspondence":"Closest to central flag lawn first, followed radially outward towards the outer verge. The same count and ordering is visible in both originals: five balls in west row, four in east row, with the potted palm and basin on the north side of each row. Only the three nearest balls in each row are used, per prior design. The ground coordinate is the centre of the base/paving contact on the visible front lip; aerial position is the sphere's visible footprint centre, never the shadow. Trees and moveable pots are not controls. The physical matches corroborate that these groups existed in both views; they do not date the individual exposures or independently survey absolute elevation."
+}

@@ -1,0 +1,208 @@
+{
+  "xy_m": [
+    58.22738,
+    -828.47118
+  ],
+  "z_m": -15.96136,
+  "heading_deg": 176.74158,
+  "cube_rdf_to_enu": [
+    [
+      -0.99838,
+      -0.00245,
+      0.05676
+    ],
+    [
+      -0.05681,
+      0.05171,
+      -0.99704
+    ],
+    [
+      -0.00049,
+      -0.99866,
+      -0.05177
+    ]
+  ],
+  "eye_height_above_world_grade_m": 1.07421,
+  "eye_elevation_ties": {
+    "仙林/greens/020#NW": {
+      "role": "holdout",
+      "z_estimate_m": -15.84468,
+      "delta_m": 0.11668
+    },
+    "仙林/greens/020#NE": {
+      "role": "holdout",
+      "z_estimate_m": -15.862,
+      "delta_m": 0.09936
+    },
+    "仙林/waters/003#SW": {
+      "role": "holdout",
+      "z_estimate_m": -16.05832,
+      "delta_m": -0.09696
+    },
+    "仙林/waters/003#SE": {
+      "role": "holdout",
+      "z_estimate_m": -16.17047,
+      "delta_m": -0.20911
+    },
+    "west_bollard_lawn_1": {
+      "role": "fit",
+      "z_estimate_m": -15.89572,
+      "delta_m": 0.06564
+    },
+    "west_bollard_lawn_2": {
+      "role": "fit",
+      "z_estimate_m": -15.96136,
+      "delta_m": 0.0
+    },
+    "west_bollard_lawn_3": {
+      "role": "fit",
+      "z_estimate_m": -16.01866,
+      "delta_m": -0.0573
+    },
+    "east_bollard_lawn_1": {
+      "role": "holdout",
+      "z_estimate_m": -15.97133,
+      "delta_m": -0.00997
+    },
+    "east_bollard_lawn_2": {
+      "role": "holdout",
+      "z_estimate_m": -16.04716,
+      "delta_m": -0.0858
+    },
+    "east_bollard_lawn_3": {
+      "role": "holdout",
+      "z_estimate_m": -16.13123,
+      "delta_m": -0.16987
+    }
+  },
+  "plumb_holdout_deg": [
+    0.35771
+  ],
+  "scene": "xl_gro_nmwai",
+  "fit_kind": "levelled_ground",
+  "status": "supported_pose",
+  "building_ids": [
+    "仙林/圆楼"
+  ],
+  "holdout_independence": "whole_objects",
+  "fit_angle_deg": {
+    "n": 4,
+    "median": 3.87203,
+    "rms": 4.6443,
+    "p90": 6.45202,
+    "max": 6.53313
+  },
+  "holdout_angle_deg": {
+    "n": 13,
+    "median": 1.33327,
+    "rms": 1.73535,
+    "p90": 2.46279,
+    "max": 2.57443
+  },
+  "residuals": [
+    {
+      "feature": "仙林/greens/020#NW",
+      "role": "fit",
+      "group": "仙林/greens/020",
+      "deg": 1.48129
+    },
+    {
+      "feature": "仙林/greens/020#NE",
+      "role": "fit",
+      "group": "仙林/greens/020",
+      "deg": 1.47642
+    },
+    {
+      "feature": "仙林/waters/003#SW",
+      "role": "fit",
+      "group": "仙林/waters/003",
+      "deg": 6.53313
+    },
+    {
+      "feature": "仙林/waters/003#SE",
+      "role": "fit",
+      "group": "仙林/waters/003",
+      "deg": 6.26277
+    },
+    {
+      "feature": "west_mast",
+      "role": "holdout",
+      "group": "flag_masts",
+      "deg": 1.24756
+    },
+    {
+      "feature": "centre_mast",
+      "role": "holdout",
+      "group": "flag_masts",
+      "deg": 1.32164
+    },
+    {
+      "feature": "east_mast",
+      "role": "holdout",
+      "group": "flag_masts",
+      "deg": 1.12126
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#0",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 0.50653
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#2",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 0.38188
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#4",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 0.7144
+    },
+    {
+      "feature": "form/仙林/圆楼/南门方柱#6",
+      "role": "holdout",
+      "group": "gate_columns",
+      "deg": 1.33327
+    },
+    {
+      "feature": "west_bollard_lawn_1",
+      "role": "holdout",
+      "group": "west_bollards",
+      "deg": 1.8703
+    },
+    {
+      "feature": "west_bollard_lawn_2",
+      "role": "holdout",
+      "group": "west_bollards",
+      "deg": 2.36577
+    },
+    {
+      "feature": "west_bollard_lawn_3",
+      "role": "holdout",
+      "group": "west_bollards",
+      "deg": 2.17815
+    },
+    {
+      "feature": "east_bollard_lawn_1",
+      "role": "holdout",
+      "group": "east_bollards",
+      "deg": 2.48705
+    },
+    {
+      "feature": "east_bollard_lawn_2",
+      "role": "holdout",
+      "group": "east_bollards",
+      "deg": 2.57443
+    },
+    {
+      "feature": "east_bollard_lawn_3",
+      "role": "holdout",
+      "group": "east_bollards",
+      "deg": 2.29033
+    }
+  ],
+  "rank": 3,
+  "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS. These matched five-west/four-east rows have the same counts, ordering and basin/verge relationships in the tour photographs. Filming timestamps are unknown; mirror acquisition date is not a capture date. Position/elevation are suitable for coarse same-view rendering only; grass/pond residuals in the original XY fit reach 6.53 degrees. The nadir registration and all local-height checks share the same authored datum, not an independent absolute survey."
+}

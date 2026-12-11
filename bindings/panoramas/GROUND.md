@@ -99,3 +99,15 @@ Two wing roof edges on the original `xl_gro_xzl/f` intersect at (302.19,393.73) 
   position 85.86 m from the map's East Gate point. This location has only one
   external object check and no independent height; do not substitute it for the
   gate or expose it as a complete camera (see `studies/east-gate-station-diagnostic.json`).
+
+### 南门外: independent bollard-height check
+
+The original basin-derived elevation failed a 0.30 m held-out check by
+0.32579 m. Do not remove that original observation. With XY, heading, and
+leveling unchanged, three west-row bollard ground contacts determine the camera
+elevation. Seven withheld ground contacts, including all four original height
+checks, now disagree by 0.09936 m median / 0.20911 m maximum. Thirteen
+withheld bearings give 1.33° median / 2.57° maximum (RMS 1.74°). The released
+station is `xl_gro_nmwai`, separate from 南门广场 and from the six framed
+appearance comparisons. The observation protocol and old failing result remain
+in `studies/nmwai-bollard-protocol.md` and `studies/nmwai-original-result.json`.

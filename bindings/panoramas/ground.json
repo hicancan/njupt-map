@@ -4,7 +4,7 @@
     "scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
     "aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
     "runtime-reference.json": "5b8bd0070389c1a702b641f28ec01c4cba00e5dc36eaea2727c3bffff102aad4",
-    "ground-visual.json": "47c9b3af354c00540abb609b748639372ab8efc0a63975e3e79de263cce71502"
+    "ground-visual.json": "63e4bc59671a23fdfec3d1c4857e48c61899d4fe525c6c9aa14482b5d9a06873"
   },
   "coordinates": "Local EPSG:32650 grid metres east/north of map.authored.origin_of; z above world terrain datum; yaw clockwise grid north",
   "ground_eye_above_grade_m_assumed": 1.6,
@@ -74,9 +74,9 @@
       "max": 168.92306
     },
     "visual_pose_status": {
-      "supported_pose": 1,
+      "supported_pose": 2,
       "unresolved": 48,
-      "visual_diagnostic": 7
+      "visual_diagnostic": 6
     },
     "runtime_ui_links_excluded": 3
   },
@@ -1006,10 +1006,13 @@
     "xl_gro_nmwai": {
       "status": "single_ray",
       "reason": "no_independent_source",
-      "xy_m": null,
-      "z_m": null,
-      "heading_deg": null,
-      "heading_status": "unobserved",
+      "xy_m": [
+        58.22738,
+        -828.47118
+      ],
+      "z_m": -15.96136,
+      "heading_deg": 176.74158,
+      "heading_status": "image_resection",
       "building_id": null,
       "cross_ray_separations_m": [],
       "source_holdouts": [],
@@ -1029,9 +1032,30 @@
         }
       ],
       "visual_binding": "ground-visual.json#xl_gro_nmwai",
-      "pose_status": "visual_diagnostic",
+      "pose_status": "supported_pose",
       "building_ids": [
         "仙林/圆楼"
+      ],
+      "aerial_only_xy_m": null,
+      "cube_rdf_to_enu": [
+        [
+          -0.99838,
+          -0.00245,
+          0.05676
+        ],
+        [
+          -0.05681,
+          0.05171,
+          -0.99704
+        ],
+        [
+          -0.00049,
+          -0.99866,
+          -0.05177
+        ]
+      ],
+      "visual_vs_aerial_ray_m": [
+        1.97112
       ]
     },
     "xl_gro_nzqc": {
