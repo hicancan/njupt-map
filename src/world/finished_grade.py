@@ -14,6 +14,7 @@ from .format import MISSING, SURFACES, read_planes
 from .grid import Grid
 
 from .grade_seams import DRY_FINISHES, solve_fields
+from .entry_approach import entrance_columns
 from .passage_grade import passage_columns
 UNITS = 8
 
@@ -90,16 +91,23 @@ def plan(root, mod, header, spec=None):
     raw,_,_=terrain(layers,grid,lambda f:project_local(shape(f['geometry']),o))
     passages=passage_columns(root,layers,o,grid,{**p,'base':shell,'ids':header['building_ids']},raw,
                               landmark['solid'],mounts)
+    facility=json.loads((mod/'facilities.json').read_bytes())
+    v=json.loads((mod/'vegetation.json').read_bytes())
+    frozen={(x,z) for x,_,z,*_ in reserved + v['anchors']}
+    frozen.update((x,z) for rows in facility['tiles'].values() for x,_,z,k in rows
+                  if not facility['names'][k-1].startswith('ink_'))
+    entries=entrance_columns(root,mod,layers,o,grid,p,raw,frozen)
     optional=experiment_cells(spec,root,header,grid,p,raw) if spec is not None else {}
-    if passages.keys() & optional.keys():
-        raise ValueError('experimental grade overlaps declared passage support')
-    cells={**passages,**optional}
+    cells={}
+    for section in (passages,entries,optional):
+        if cells.keys() & section.keys():
+            raise ValueError('overlapping supported ground changes')
+        cells.update(section)
     if not cells:
         return None
 
-    # First iteration cannot fractional-anchor raised fixtures or spanning scenery.
-    # Fail if any eligible scoped cell includes one; never move/drop a fixture.
-    facility=json.loads((mod/'facilities.json').read_bytes())
+    # Do not change the support of unrelated facilities. Ground paint
+    # is moved from the old node onto the new surface, not discarded.
     ink={}
     for tile,rows in facility['tiles'].items():
         keep=[]
@@ -112,7 +120,6 @@ def plan(root, mod, header, spec=None):
             if y!=g[z-grid.z0,x-grid.x0]+1: raise ValueError('non-ground paint')
             ink[x,z]=int(name[4:],16)
         facility['tiles'][tile]=keep
-    v=json.loads((mod/'vegetation.json').read_bytes())
     if any((x,z) in optional for x,_,z,*_ in reserved + v['anchors']):
         raise ValueError('unhandled fractional grade landmark/tree support')
     if any((x,z) in passages for x,_,z,*_ in v['anchors']):
