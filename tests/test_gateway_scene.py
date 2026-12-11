@@ -8,7 +8,7 @@ from shapely.geometry import Point, box, shape
 from twinview_compile.building import Built
 
 from src.map.authored import ROOT, load_layers, origin_of, project_local
-from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
+from src.map.gateway_scene import CanopyMember, CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from src.world.grid import Grid
 from src.world.landmarks import packed_soffit
 
@@ -79,9 +79,11 @@ def test_canopy_volume_keeps_one_deep_center_and_framed_wings_inside_the_same_ro
 
 
 def test_runtime_soffit_seats_below_only_a_packed_dominant_roof():
-    spec, forms = _mapped_portal()
-    author = canopy_soffit(spec, forms)
-    section = CanopySoffit(box(0, 0, 4, 3), author.low, author.high, author.members)
+    section = CanopySoffit(box(0,0,4,3), 13.1, 14.03, (
+        CanopyMember("field", "stone-dark-grey", box(.1,.1,3.9,2.9), .018),
+        CanopyMember("wing-rib", "paint-grey", box(.1,.1,3.9,.4), .13),
+        CanopyMember("carrier", "stone-dark-grey", box(1,.1,1.25,2.9), .22),
+    ))
     grid = Grid(0,0,4,3)
     owners = np.full((3,4), 7, dtype=int)
     lower = np.full((3,4), -5, dtype=int)
@@ -89,6 +91,10 @@ def test_runtime_soffit_seats_below_only_a_packed_dominant_roof():
     seated = packed_soffit(section, grid, owners, lower, upper, 7, -19)
     levels = sorted({y-18.5 for rows in seated.values() for _,_,y in rows})
     assert np.allclose(levels, [-5.72,-5.63,-5.518,-5.475])
+    lower[:,3] = 2
+    upper[:,3] = 3
+    clipped = packed_soffit(section, grid, owners, lower, upper, 7, -19)
+    assert max(x for rows in clipped.values() for x,_,_ in rows) == 3
     lower[:2] -= 12
     with pytest.raises(ValueError, match="needs a dominant authored packed canopy"):
         packed_soffit(section, grid, owners, lower, upper, 7, -19)
