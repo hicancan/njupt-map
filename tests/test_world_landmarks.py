@@ -32,6 +32,13 @@ def test_all_authored_outlines_are_attached_once(source):
     attached = [s.name.removeprefix("glyph/") for s in subjects if s.name.startswith("glyph/")]
     expected = [p.stem for p in (ROOT/"twin/vocabulary/glyphs").glob("*.json")]
     assert sorted(attached) == sorted(expected)
+    for gate in (s for s in subjects if s.name.startswith("colonnade/")):
+        # A complete overhead slab without legs still passes a top-down comparison.
+        # The native side view must include the mapped shafts underneath that slab.
+        shafts = [poly for poly, low, high in gate.supports if low == 0 and high > 2]
+        assert shafts
+        xyz = np.concatenate([a for _, a in gate.surfaces])
+        assert xyz[:,2].min() == 0
     for s in subjects:
         if not s.name.startswith("glyph/"):
             continue
