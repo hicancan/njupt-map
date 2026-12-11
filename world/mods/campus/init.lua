@@ -1,7 +1,7 @@
 -- NJUPT Xianlin campus, one node per metre, generated from njupt-map's authored layers.
 -- campus.json is the header, campus.bin the zstd column arrays written by src/world/columns.py.
 local path = core.get_modpath("campus")
-local place_landmarks = dofile(path .. "/landmarks.lua")
+local place_landmarks, upper_facades = dofile(path .. "/landmarks.lua")
 local function slurp(name)
 	local f = assert(io.open(path .. "/" .. name, "rb")); local s = f:read("*a"); f:close(); return s
 end
@@ -70,6 +70,10 @@ for _, d in ipairs(H.doors) do
 end
 
 local STOREY = 4
+local has_upper_facade = {}
+for i, bid in ipairs(H.building_ids) do
+	if upper_facades[bid] then has_upper_facade[i-1] = true end
+end
 
 -- beyond the raster the ground continues at the nearest edge cell's height, as plain grass
 local function column(x, z)
@@ -121,7 +125,8 @@ core.register_on_generated(function(minp, maxp, seed)
 					elseif y >= floor and h % STOREY == 0 then id = C.slab
 					elseif edge(k, x, y, z) then
 						if h >= 0 and h < 3 and DOOR[x .. "," .. z] then id = C.air
-						elseif h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
+						elseif not (has_upper_facade[k] and h >= STOREY)
+							and h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
 						else id = finishes.wall[k] end
 					end
 				end

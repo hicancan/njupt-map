@@ -4,7 +4,7 @@ local f = assert(io.open(path, "rb"))
 local h = assert(core.parse_json(f:read("*a")))
 f:close()
 assert(h.schema == 1)
-local solids, blocks = {}, {}
+local solids, blocks, upper_facades = {}, {}, {}
 local function key(x,y,z) return x .. ":" .. y .. ":" .. z end
 local function insert(p, id)
 	local k = key(math.floor(p[1]/16), math.floor(p[2]/16), math.floor(p[3]/16))
@@ -18,6 +18,8 @@ core.register_node("campus:landmark_collision", {
 })
 for _, p in ipairs(h.solid) do solids[key(p[1], p[2], p[3])] = p end
 for _, s in ipairs(h.subjects) do
+	local owner = s.subject:match("^facade/(.+)$")
+	if owner then upper_facades[owner] = true end
 	for _, part in ipairs(s.parts) do
 		local p = part.pos
 		local where = key(p[1], p[2], p[3])
@@ -51,4 +53,4 @@ return function(data, area, lo, hi, air)
 			end
 		end
 	end
-end
+end, upper_facades
