@@ -1,0 +1,26 @@
+{
+  "schema": "world-postcard-views/1",
+  "views": {
+    "xl_gro_nmwai": {
+      "view_status": "framed",
+      "source_format": "png",
+      "builder": "south-gate",
+      "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+      "ath": -178,
+      "atv": -3,
+      "frustum": {
+        "width": 480,
+        "height": 270,
+        "vfov": 22
+      },
+      "faces_sha256": {
+        "f": "2eebf1ffae0e63740db43ec59df31fbf9d2b81668b975a15a40103a906c58e86",
+        "r": "7e4ab36cb52889aade9cd4873eda06c646c75b6412052b33e2da27bb014fb967",
+        "b": "d142aa83bda6e8aab53b545c0e02be56fc304f4ea51d6d02352d570f641fecc2",
+        "l": "c2208e2eac15435562c299caa732b246aab14ff4074b2dd747a782f0a1692c16",
+        "u": "260c55674618a528970bd78a2b3478a7fe2f553b65e503a70d551c66a3060d0c",
+        "d": "9bd8b4f6a019b782107d5803a7d60973afb57e5cc8377565f4d957ffb0b641c7"
+      }
+    }
+  }
+}
