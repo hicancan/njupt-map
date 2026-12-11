@@ -28,3 +28,6 @@ function ctx.near_corridor(p)
     return false
 end
 dofile(path..'/mobility.lua')(ctx)
+
+dofile(path..'/nature.lua')(ctx)
+dofile(path..'/soundscape.lua')(ctx)
