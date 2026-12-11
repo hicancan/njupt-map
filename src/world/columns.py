@@ -12,6 +12,7 @@ from shapely.ops import unary_union
 import zstandard
 
 from src.map.authored import load_layers, origin_of, project_local
+from src.map.twin_paving import from_layers as read_paving
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
 from .materials import way_surface, write_materials
@@ -43,7 +44,7 @@ def terrain(layers, grid, local):
     return g, datum, levels
 
 
-def surfaces(root, layers, grid, local, ground, levels):
+def surfaces(root, layers, grid, local, ground, levels, origin):
     surf = np.zeros(grid.shape, dtype=np.uint8)
     water = np.full(grid.shape, MISSING, dtype="<i2")
     for layer, material in (("greens", "green"), ("surfaces", "paving"), ("sports", "concrete")):
@@ -61,6 +62,14 @@ def surfaces(root, layers, grid, local, ground, levels):
         spec = ways[kind]
         road = unary_union([buffer(g, spec["width_m"] / 2, cap_style="flat") for g in by_kind[kind]])
         surf[grid.mask(road)] = SURFACES.index(way_surface(kind, spec))
+    # One geographic footprint, the same one used by the detailed twin. Zone
+    # inlays and seams are finish, not another ground level. Keep any existing
+    # asphalt / steps etc. if this one-metre grid rounds an edge differently.
+    partition = read_paving(root, layers, lambda geom: project_local(geom, origin),
+                            local(layers["campuses"][0]))
+    hit = grid.mask(partition.footprint)
+    replaceable = np.isin(surf, [SURFACES.index(k) for k in ("grass", "path")])
+    surf[hit & replaceable] = SURFACES.index("paving")
     for f in layers["waters"]:
         hit = grid.mask(local(f))
         level = levels[f["properties"]["id"]]
@@ -127,7 +136,7 @@ def compile_columns(root: Path, mod: Path):
 
     grid = Grid.around(local(layers["campuses"][0]))
     ground, datum, levels = terrain(layers, grid, local)
-    surf, water = surfaces(root, layers, grid, local, ground, levels)
+    surf, water = surfaces(root, layers, grid, local, ground, levels, origin)
     bld, base, top, colour, ids, names, palette = buildings(root, layers, grid, local, ground)
     places, doors = [], []
     for layer, out in (("places", places), ("entrances", doors)):
