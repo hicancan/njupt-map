@@ -15,6 +15,7 @@ from src.map.authored import load_layers, origin_of, project_local
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
 from .materials import way_surface, write_materials
+from .landmarks import write_landmarks
 
 LAYERS = ("campuses", "terrain", "greens", "surfaces", "sports", "ways", "waters",
           "buildings", "building_forms", "places", "entrances")
@@ -128,6 +129,7 @@ def compile_columns(root: Path, mod: Path):
     ground, datum, levels = terrain(layers, grid, local)
     surf, water = surfaces(root, layers, grid, local, ground, levels)
     bld, base, top, colour, ids, names, palette = buildings(root, layers, grid, local, ground)
+    write_landmarks(root, mod, layers, origin, grid, ground, water, bld, ids, base, top)
     places, doors = [], []
     for layer, out in (("places", places), ("entrances", doors)):
         for f in layers[layer]:

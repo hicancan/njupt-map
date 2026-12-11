@@ -82,3 +82,11 @@ printf 'interior_slice_floor = 仙林/教2/1\n' > work/probe.conf
 MINETEST_GAME_PATH="$PWD/work/games" luantiserver --world "$PWD/work/worlds/njupt" --gameid njupt --config "$PWD/work/probe.conf"
 uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --render build/world/qa/teach2-floor1.png
 ```
+
+### 校门、题字与地标
+
+校门按 `twin/landscape/gates.json` 的地点和道路切线定位；东、西门仅有推定素柱，不添加无资料的门房。南门门廊及屋顶题字沿用圆楼的支撑、梁板和锚点。图书馆西草坪立体字读取 `site-furniture.json` 和 `site-signs.json`；建筑题字只读 `twin/vocabulary/glyphs/*.json` 的原创轮廓（包括字孔），不依赖系统字体或照片。编译器输出 `models/campus_landmark_*.obj`、材质色图集和 `landmarks.json`。模型为米制，源坐标采样中心与 Luanti 节点中心相差半格。几何锚点和离散碰撞另存，不修改列数组；方案在面向读者的法线方向尝试最小位移（步长 0.125 m，最多 3 m），避免题字被一米栅格的墙遮住，实际偏移记在 `face_offset_m`。东西北门碰撞只占柱/亭主体，不封闭中间道路。
+
+用 `python -m src.world.tools.landmark_sheet` 从已生成的 OBJ 输出 `build/world/review/landmarks.png`；这是几何复核图，不是客户端截图。
+
+原生节点复核：将 `tests/luanti/landmark_probe/` 复制到已解包游戏的 `mods/`（不要加入发布包），在新建的临时世界运行 `luantiserver --world <world> --gameid njupt`。探针请求生成全部模型/碰撞坐标，逐个核对节点名，打印 `LANDMARK_AUDIT tested=… wrong=…` 后自动退出；只有 `wrong=0` 通过。
