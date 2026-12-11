@@ -2,7 +2,7 @@
   "schema": "campus-panorama-ground/1",
   "input_sha256": {
     "scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
-    "aerial.json": "5a01ac5dfd6f2a861828cf8ae856a1aff87ceef5dff22574e23db1bf12b34f9c",
+    "aerial.json": "d0a8e65f3991b2cccd9889aebb18e8f45ad1ede8656677a6fd5c2bd6ec9a2cc4",
     "runtime-reference.json": "5b8bd0070389c1a702b641f28ec01c4cba00e5dc36eaea2727c3bffff102aad4",
     "ground-visual.json": "488d3e57c316c483041c3370c158bff0564ad60f0f9ba8d2a49b5c37b497a583"
   },
@@ -55,23 +55,23 @@
     "source_pair_separation_m": {
       "n": 21,
       "median": 44.5787,
-      "rms": 71.09253,
+      "rms": 71.09237,
       "p90": 106.0574,
-      "max": 170.5037
+      "max": 170.50306
     },
     "withheld_source_angular_error_deg": {
       "n": 33,
-      "median": 4.47006,
-      "rms": 8.31884,
+      "median": 4.47007,
+      "rms": 8.31885,
       "p90": 13.67487,
       "max": 25.63745
     },
     "withheld_source_horizontal_error_m": {
       "n": 33,
       "median": 44.5787,
-      "rms": 55.39143,
-      "p90": 71.55517,
-      "max": 168.92372
+      "rms": 55.39138,
+      "p90": 71.55504,
+      "max": 168.92306
     },
     "visual_pose_status": {
       "supported_pose": 1,
@@ -1044,21 +1044,21 @@
             "xl_air_xybq",
             "xl_air_dssd"
           ],
-          "delta": 167.58382
+          "delta": 167.58315
         },
         {
           "pair": [
             "xl_air_suseq",
             "xl_air_dssd"
           ],
-          "delta": 170.5037
+          "delta": 170.50306
         }
       ],
       "source_holdouts": [
         {
           "source": "xl_air_xybq",
           "angle_deg": 1.00438,
-          "horizontal_m": 27.99903
+          "horizontal_m": 27.99904
         },
         {
           "source": "xl_air_suseq",
@@ -1067,19 +1067,19 @@
         },
         {
           "source": "xl_air_dssd",
-          "angle_deg": 10.47111,
-          "horizontal_m": 168.92372
+          "angle_deg": 10.4711,
+          "horizontal_m": 168.92306
         }
       ],
       "candidate_xy_m": [
-        292.387,
+        292.38699,
         136.07124
       ],
       "candidate_z_m": -15.11063,
       "input_angle_errors_deg": [
         0.95391,
         4.63091,
-        4.45315
+        4.45313
       ],
       "title": "南操场",
       "rays": [
@@ -1113,10 +1113,10 @@
           "atv_deg": 7.82,
           "status": "hypothesis",
           "xy_m": [
-            438.81794,
-            186.17552
+            438.81727,
+            186.17534
           ],
-          "z_m": -14.87144,
+          "z_m": -14.87145,
           "foot_vs_eye_xy_m": 11.0604
         }
       ],
@@ -1402,42 +1402,42 @@
             "xl_air_nanmen",
             "xl_air_dssd"
           ],
-          "delta": 64.76789
+          "delta": 64.76749
         },
         {
           "pair": [
             "xl_air_jxlq",
             "xl_air_dssd"
           ],
-          "delta": 41.32362
+          "delta": 41.32401
         }
       ],
       "source_holdouts": [
         {
           "source": "xl_air_nanmen",
-          "angle_deg": 1.60734,
-          "horizontal_m": 72.66064
+          "angle_deg": 1.60733,
+          "horizontal_m": 72.66047
         },
         {
           "source": "xl_air_jxlq",
-          "angle_deg": 1.5616,
-          "horizontal_m": 43.0311
+          "angle_deg": 1.56161,
+          "horizontal_m": 43.03145
         },
         {
           "source": "xl_air_dssd",
-          "angle_deg": 0.48366,
-          "horizontal_m": 7.28909
+          "angle_deg": 0.48368,
+          "horizontal_m": 7.2895
         }
       ],
       "candidate_xy_m": [
         38.13728,
-        -185.15861
+        -185.15845
       ],
-      "candidate_z_m": -13.85168,
+      "candidate_z_m": -13.85167,
       "input_angle_errors_deg": [
-        1.49083,
+        1.49082,
         1.34677,
-        0.33076
+        0.33077
       ],
       "title": "图书馆彩虹台阶",
       "rays": [
@@ -1471,10 +1471,10 @@
           "atv_deg": 13.69,
           "status": "hypothesis",
           "xy_m": [
-            36.67537,
-            -179.37274
+            36.67531,
+            -179.37232
           ],
-          "z_m": -13.81183,
+          "z_m": -13.81182,
           "foot_vs_eye_xy_m": 6.84197
         }
       ],
@@ -1588,29 +1588,29 @@
             "xl_air_xuekelou",
             "xl_air_dssd"
           ],
-          "delta": 26.22284
+          "delta": 26.22312
         }
       ],
       "source_holdouts": [
         {
           "source": "xl_air_xuekelou",
-          "angle_deg": 7.85643,
-          "horizontal_m": 26.22284
+          "angle_deg": 7.8565,
+          "horizontal_m": 26.22312
         },
         {
           "source": "xl_air_dssd",
-          "angle_deg": 4.47006,
-          "horizontal_m": 26.22284
+          "angle_deg": 4.47007,
+          "horizontal_m": 26.22312
         }
       ],
       "candidate_xy_m": [
-        -219.47246,
-        61.48918
+        -219.47244,
+        61.48917
       ],
       "candidate_z_m": -14.83813,
       "input_angle_errors_deg": [
         1.77356,
-        2.38123
+        2.38125
       ],
       "title": "地生学科楼 . 工程训练中心",
       "rays": [
@@ -1632,10 +1632,10 @@
           "atv_deg": 17.26,
           "status": "hypothesis",
           "xy_m": [
-            -193.68311,
+            -193.68275,
             68.27484
           ],
-          "z_m": -13.96594,
+          "z_m": -13.96592,
           "foot_vs_eye_xy_m": 5.83029
         }
       ],
@@ -1661,11 +1661,11 @@
           "atv_deg": 21.03,
           "status": "hypothesis",
           "xy_m": [
-            -144.29415,
-            25.87642
+            -144.2939,
+            25.8765
           ],
           "z_m": -11.81038,
-          "foot_vs_eye_xy_m": 4.44802
+          "foot_vs_eye_xy_m": 4.448
         }
       ],
       "visual_binding": null,
@@ -1686,29 +1686,29 @@
             "xl_air_xuekelou",
             "xl_air_dssd"
           ],
-          "delta": 16.79438
+          "delta": 16.79468
         }
       ],
       "source_holdouts": [
         {
           "source": "xl_air_xuekelou",
-          "angle_deg": 2.45805,
-          "horizontal_m": 16.79438
+          "angle_deg": 2.45808,
+          "horizontal_m": 16.79468
         },
         {
           "source": "xl_air_dssd",
-          "angle_deg": 2.17941,
-          "horizontal_m": 16.79438
+          "angle_deg": 2.17943,
+          "horizontal_m": 16.79468
         }
       ],
       "candidate_xy_m": [
-        -169.30231,
-        128.39769
+        -169.30222,
+        128.39766
       ],
       "candidate_z_m": -14.60211,
       "input_angle_errors_deg": [
-        1.07866,
-        1.25728
+        1.07867,
+        1.25729
       ],
       "title": "学科楼中央花园",
       "rays": [
@@ -1730,10 +1730,10 @@
           "atv_deg": 19.66,
           "status": "hypothesis",
           "xy_m": [
-            -158.34836,
-            127.3232
+            -158.34806,
+            127.32309
           ],
-          "z_m": -14.20698,
+          "z_m": -14.20696,
           "foot_vs_eye_xy_m": 5.11535
         }
       ],
@@ -1759,10 +1759,10 @@
           "atv_deg": 15.75,
           "status": "hypothesis",
           "xy_m": [
-            -199.78387,
-            -3.16335
+            -199.7835,
+            -3.16322
           ],
-          "z_m": -13.51854,
+          "z_m": -13.51853,
           "foot_vs_eye_xy_m": 6.37595
         }
       ],
@@ -1862,10 +1862,10 @@
           "atv_deg": 11.52,
           "status": "hypothesis",
           "xy_m": [
-            158.12766,
-            340.18383
+            158.12741,
+            340.1834
           ],
-          "z_m": -16.63185,
+          "z_m": -16.63184,
           "foot_vs_eye_xy_m": 8.05324
         }
       ],
@@ -2080,36 +2080,36 @@
             "xl_air_suseq",
             "xl_air_dssd"
           ],
-          "delta": 28.30198
+          "delta": 28.30124
         },
         {
           "pair": [
             "xl_air_xuekelou",
             "xl_air_dssd"
           ],
-          "delta": 20.27488
+          "delta": 20.27495
         }
       ],
       "source_holdouts": [
         {
           "source": "xl_air_suseq",
           "angle_deg": 4.14036,
-          "horizontal_m": 47.16481
+          "horizontal_m": 47.16479
         },
         {
           "source": "xl_air_xuekelou",
           "angle_deg": 4.97581,
-          "horizontal_m": 33.75049
+          "horizontal_m": 33.75051
         },
         {
           "source": "xl_air_dssd",
           "angle_deg": 2.88187,
-          "horizontal_m": 24.67235
+          "horizontal_m": 24.67223
         }
       ],
       "candidate_xy_m": [
         -168.6843,
-        517.74014
+        517.74013
       ],
       "candidate_z_m": -18.12587,
       "input_angle_errors_deg": [
@@ -2149,8 +2149,8 @@
           "atv_deg": 7.7,
           "status": "hypothesis",
           "xy_m": [
-            -155.89325,
-            524.56928
+            -155.89301,
+            524.56858
           ],
           "z_m": -18.1614,
           "foot_vs_eye_xy_m": 11.75441
