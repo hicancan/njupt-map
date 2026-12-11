@@ -26,6 +26,8 @@ luanti/
 
 游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生于南门最近的干燥、无建筑节点。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
 
+校园世界包默认启用 Luanti 创造模式并禁用伤害。网页菜单和 HUD 由宿主提供，须与该世界包配套上线；生成器不修改宿主界面。
+
 ## 列数据契约 v1
 
 `campus.json` 的 `format="njupt-campus-columns", version=1` 对应同目录的 `campus.bin`。后者是**单个 Zstandard 帧**，解压得连续的七个平面；不是每格交错的结构体。未知版本或布局须拒绝读取。兼容的可选元数据可增补；任何改变现有平面或枚举含义的变更必须升版，并同时更新 Lua 与检查器。
