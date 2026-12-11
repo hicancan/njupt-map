@@ -40,12 +40,12 @@ def build(s):
         # Preserve bends: simplify the already sampled centreline by at most 1 cm.
         from shapely.geometry import LineString
         pts=LineString([(x,z) for x,z,_ in samples]).simplify(.01)
-        tracks.append(dict(kind=kind,way=p['id'],xz=[[round(x,3),round(z,3)] for x,z in pts.coords],phase=phase,speed=speed))
+        tracks.append(dict(kind=kind,way=p['id'],search_y=[math.floor(min(y for _,_,y in samples)),math.ceil(max(y for _,_,y in samples))],xz=[[round(x,3),round(z,3)] for x,z in pts.coords],phase=phase,speed=speed))
     return dict(fingerprint=s.hashes,spawn=gate,target=[round(end.x-.5,3),round(end.y-.5,3)],tracks=tracks)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('pack');p.add_argument('--check',action='store_true');a=p.parse_args()
  scene=Scene(a.pack)
- assert scene.sha=='8089ba7949defb897efdfb570df773234f35e747cfb499fb9f6e15d63810d3da','review the new official world before changing this gate'
+ assert scene.sha=='e65e880e8f98e7d871cc618c8fe38bf86343c4c2f9004515404a133b4511938c','review another locked world before changing this gate'
  out=json.dumps(build(scene),ensure_ascii=False,indent=2)+'\n'
  if a.check: assert DATA.read_text()==out
  else: DATA.write_text(out)

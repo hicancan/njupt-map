@@ -1,0 +1,11 @@
+# Gate and administration pilot
+
+## Before building
+
+I looked at the private South Gate exterior left/right/central views, administration courtyard front/left, and the actual unpaused game view at the gate. The exterior plaza has long open paving stripes, a line of stone bollards along the side and a low black water wall; it is not a crowd concourse in the reference. At the administration entrance the pale open approach and dark tree edge lead to a recessed doorway. The gold campus name must keep its gap between the gate wings. Three design choices: leave both axial views open; understated coats and bags at real footpaths, not the gate threshold; cycle only on service asphalt inside the gate. These sparse stills are not observations of actual footfall or current traffic volumes. No photos are embedded.
+
+- P14 art direction read at world@2db170f. Its runtime/ground generator is the same as 83c8b92 (review tooling and documents differ). QA pack e65e880e is a source-built candidate, not a new public release. As shipped it has campus columns but no optional finished-grade overlay, so the read-only inspection follows exactly the same absent-sidecar branch as the game's finished.lua.
+- Original 4 pedestrian / 2 cycle paths, derived from authored projected ways, stay identical in X/Z when checked against e65e880e. No authored surface changes. Compare loaded collision/headroom again before every movement. A local axis-aligned height *search range* is only a hint, not a second ground or claim about new packs.
+- Parking remains absent: administration NE POI is 1.75 m from through traffic with grass beside; the west POI has no dry paved bay; the display-hall parking POI is 0.76 m from a walking path with grassy fringe. No authorized area for a parked car has been shown.
+- Teaching One is the nearest teaching building. None of the six existing paths reaches one of its three published entrances; at closest they are 32 m from its footprint. A building's teaching timetable is not a transferable headcount or arrival route at the gate. Do not assign its schedule to these paths.
+- Packaging stays with the owner: stage just the runtime mod alongside campus in an authorized disposable/review game. Do not change the P14 compiler or release pins.

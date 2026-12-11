@@ -1,8 +1,7 @@
 {
   "fingerprint": {
     "campus.json": "08649a0cc428b5a5fac6a6e12ef0e0aafb353e2b",
-    "campus.bin": "6020fb7b7c642e6143fe633ea679bcba0f64bb7f",
-    "finished.json": "8e12aefc38724468bdf28a2300567d6021ae8017"
+    "campus.bin": "82c7c05e505296481889802e81f312d5e30946e8"
   },
   "spawn": [
     49,
@@ -16,6 +15,10 @@
     {
       "kind": "walker",
       "way": "仙林/way/2473",
+      "search_y": [
+        -17,
+        -16
+      ],
       "xz": [
         [
           39.552,
@@ -32,6 +35,10 @@
     {
       "kind": "walker",
       "way": "仙林/way/2638",
+      "search_y": [
+        -17,
+        -16
+      ],
       "xz": [
         [
           23.172,
@@ -48,6 +55,10 @@
     {
       "kind": "walker",
       "way": "仙林/way/2625",
+      "search_y": [
+        -17,
+        -16
+      ],
       "xz": [
         [
           -32.573,
@@ -64,6 +75,10 @@
     {
       "kind": "walker",
       "way": "仙林/way/1047",
+      "search_y": [
+        -17,
+        -16
+      ],
       "xz": [
         [
           -54.73,
@@ -92,6 +107,10 @@
     {
       "kind": "cycle",
       "way": "仙林/way/0838",
+      "search_y": [
+        -17,
+        -16
+      ],
       "xz": [
         [
           43.973,
@@ -108,6 +127,10 @@
     {
       "kind": "cycle",
       "way": "仙林/way/0841",
+      "search_y": [
+        -17,
+        -16
+      ],
       "xz": [
         [
           19.617,

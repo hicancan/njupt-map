@@ -16,14 +16,14 @@ class Scene:
         with tarfile.open(fileobj=zstd.stream_reader(data),mode='r|') as t:
             wanted={'campus.json','campus.bin','finished.json','materials.json','landmarks.json','facilities.json','vegetation.json'}
             files={m.name[len(PREFIX):]:t.extractfile(m).read() for m in t if m.name.startswith(PREFIX) and m.name[len(PREFIX):] in wanted}
-        self.hashes={k:hashlib.sha1(files[k]).hexdigest() for k in ('campus.json','campus.bin','finished.json')}
+        self.hashes={k:hashlib.sha1(files[k]).hexdigest() for k in ('campus.json','campus.bin','finished.json') if k in files}
         self.h=h=json.loads(files['campus.json']);self.surf=h['surfaces']
         self.materials=json.loads(files['materials.json'])['surface_nodes']
         self.planes={}
         raw=zstd.decompress(files['campus.bin']);i=0
         for name,code in (('ground','<i2'),('water','<i2'),('surf','u1'),('building','<u2'),('base','<i2'),('top','<i2'),('colour','u1')):
             d=np.frombuffer(raw,dtype=code,count=h['w']*h['h'],offset=i).reshape(h['h'],h['w']);i+=d.nbytes;self.planes[name]=d
-        f=json.loads(files['finished.json']); self.finish={(x,z):(y-.5+f['nodes'][k][1]/8,f['nodes'][k][0]) for x,z,y,k in f['columns']}
+        f=json.loads(files.get('finished.json', b'{"columns":[],"nodes":{}}')); self.finish={(x,z):(y-.5+f['nodes'][k][1]/8,f['nodes'][k][0]) for x,z,y,k in f['columns']}
         L=load_layers(ROOT,names=['campuses','places','buildings','entrances','ways','waters','surfaces','greens'])
         o=origin_of(L);assert o==h['origin_easting_northing']
         self.geo={layer:{f['properties']['id']:(f['properties'],project_local(shape(f['geometry']),o)) for f in rows if f.get('geometry')} for layer,rows in L.items()}
