@@ -1,4 +1,4 @@
--- Read-only test mod installed separately from the candidate; never included in candidate mods.
+-- Separately mounted observer. Reads real residents; optional photo-only commands change only the test viewer.
 local acc,elapsed=0,0
 core.register_globalstep(function(dt)
     acc,elapsed=acc+dt,elapsed+dt

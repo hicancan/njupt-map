@@ -30,7 +30,7 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
    await cap(label+(framed?'':'-unconfirmed'));return !!framed};
  try{
  await p.waitForFunction(()=>window.drawn&&/\[life-review\]/.test(window.output),null,{timeout:100000});
- await wait(3000);const first=await mark('spawn');assert.ok(first.player);await cap('at-gate');const player=p.locator('#canvas');await player.focus();
+ await wait(3000);const first=await mark(E.WORLD_STILLS==='1'?'automatic camera initial witness':'spawn');assert.ok(first.player);await cap(E.WORLD_STILLS==='1'?'retake-start':'at-gate');const player=p.locator('#canvas');await player.focus();
  if(E.WORLD_STILLS==='1'){
    r.photoOnly=true;r.stills=true;
    for(const kind of ['walker','cycle']){await p.waitForFunction(kind=>(window.output||'').includes('[life-still] '+kind),kind,{timeout:70000});await cap('close-'+kind);await mark('photo-only native '+kind);}
