@@ -1232,6 +1232,55 @@
       },
       "status": "available"
     },
+    "k-permit-change-2026": {
+      "id": "k-permit-change-2026",
+      "url": "https://ghj.nanjing.gov.cn/pqgs/jsxmpqgs/202603/t20260311_5803810.html",
+      "image_url": "https://ghj.nanjing.gov.cn/pqgs/jsxmpqgs/202603/W020260311604761756379.jpg",
+      "kind": "official_text",
+      "facts": "拟局部变更规划许可；图为文字公示而非总平面，不是最终批准或竣工记录。",
+      "sha256": "6ddb73037c65f6e22acdf750552fda1f68bae5f680c7a4605ab568d076a07ab5",
+      "retrieved_at": "2026-12-11",
+      "photo_taken_at": null,
+      "published_at": "2026-03-11",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher"
+      },
+      "status": "remote_reference"
+    },
+    "k-services-award-2026": {
+      "id": "k-services-award-2026",
+      "url": "https://zbb.njupt.edu.cn/cjgsfwl/9691.chtml",
+      "kind": "official_text",
+      "facts": "K 组团生活配套服务成交；明确六栋五层宿舍。不证明宿舍具体入住状态或第四食堂开放。",
+      "retrieved_at": "2026-12-11",
+      "photo_taken_at": null,
+      "published_at": "2026-08-05",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher"
+      },
+      "status": "remote_reference"
+    },
+    "k-handover-2026": {
+      "id": "k-handover-2026",
+      "url": "https://jjc.njupt.edu.cn/2026/1019/c13411a309927/page.htm",
+      "image_url": "https://jjc.njupt.edu.cn/_upload/article/images/ad/77/69db7fa24c5d8518424b33ea0aed/af6e8040-6abd-4b89-ad8f-86cf48d260ec.jpg",
+      "kind": "official_news",
+      "facts": "校方发布 K 组团和第四食堂移交职能部门；配图是移交会议，不是建筑外景，不证明公众就餐或营业时间。",
+      "sha256": "362a6ceada9d0c208d7ddcb4b89ede4adb251565148dd022df8c935335988551",
+      "retrieved_at": "2026-12-11",
+      "photo_taken_at": null,
+      "published_at": "2026-10-15",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher"
+      },
+      "status": "remote_reference"
+    },
     "k-opening-2026": {
       "url": "https://zgjssw.gov.cn/shixianchuanzhen/nanjing/202608/t20260829_8590897.shtml",
       "kind": "official_news",
