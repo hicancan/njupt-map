@@ -1,0 +1,45 @@
+import copy
+from hashlib import sha256
+import json
+
+import pytest
+
+from src.acquire.panorama_source import ARCHIVE, INDEX, SOURCE_ID, check_projection
+from src.map.authored import ROOT
+
+
+def test_registered_source_is_pinned_without_tracked_media():
+    entry = json.loads((ROOT / "observations/catalog.json").read_bytes())["sources"][SOURCE_ID]
+    source = entry["external_repository"]
+    index = json.loads((ROOT / INDEX).read_bytes())
+    assert not entry.get("local_path") and entry["redistribution"]["status"] == "local_only"
+    assert source["revision"] == index["revision"] and len(index["revision"]) == 40
+    assert source["tour_xml_sha256"] == index["tour_xml_sha256"]
+    assert sha256((ROOT / ARCHIVE).read_bytes()).hexdigest() == index["archived_observation_projection_sha256"]
+    assert index["counts"]["scenes"] == 117 and len(index["north_deg"]) == 11
+
+
+def fixture():
+    layout = dict(campus="仙林", face=512, tiles="cube/%s/%v/%h.jpg")
+    inputs = [dict(layout, name="xl_air_a", aerial=True, lng=118.9, lat=32.1, north=83,
+                   hotspots=[dict(name="xl_gro_b", scene="xl_gro_b", ath=1, atv=115)]),
+              dict(layout, name="XL_GRO_B", aerial=False, hotspots=[])]
+    archived = [dict(layout, scene="xl_air_a", view="air", lng=118.9, lat=32.1,
+                     links=[dict(name="xl_gro_b", ath="1", atv="115")]),
+                dict(layout, scene="xl_gro_b", view="gro", links=[])]
+    return inputs, archived, {"xl_gro_b": {"scene_navigation_icons": []}}
+
+
+def test_verified_observations_preserve_signed_raw_north_and_case_alias():
+    north, counts, aliases = check_projection(*fixture())
+    assert north == {"xl_air_a": 83}
+    assert counts["valid_navigation_links"] == 1
+    assert aliases == {"xl_gro_b": "XL_GRO_B"}
+
+
+def test_authoritative_angle_change_invalidates_previous_bindings():
+    inputs, archived, runtime = fixture()
+    changed = copy.deepcopy(inputs)
+    changed[0]["hotspots"][0]["atv"] = 90
+    with pytest.raises(ValueError, match="navigation angles differ"):
+        check_projection(changed, archived, runtime)
