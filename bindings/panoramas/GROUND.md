@@ -83,3 +83,19 @@ Two wing roof edges on the original `xl_gro_xzl/f` intersect at (302.19,393.73) 
   An independent plumb line misses by 1.62° and there is no ground position
   or camera height from the road axis. See
   `studies/east-gate-bearing-diagnostic.json`.
+
+- **图书馆彩虹台阶，独立姿态检查**: two withheld wall-plumb residuals are
+  0.013° and 0.124°; independent promenade line pairs give grid headings
+  91.32° and 91.97°. With that orientation fixed, four existing building
+  control groups give horizontal candidates up to 35.37 m apart. The first-step
+  solution is the only one with a plausible eye height, yet independent object
+  bearings miss by median 9.33° / maximum 20.28°. Keep the prior rejection.
+  Reproduce with `python bindings/panoramas/studies/check_library_axes.py`.
+- **南一食堂北侧路口**: the ground panorama and two aerial views agree on
+  the three-way junction. Unfitted directions give 0.64°/3.26° median/max.
+  The height is still assumed, and substituting a footprint vertex for a roof
+  edge can miss by 18.74°. See `studies/canteen-junction-diagnostic.json`.
+- **东门内侧候选**: road direction and visible sports-fence corner suggest a
+  position 85.86 m from the map's East Gate point. This location has only one
+  external object check and no independent height; do not substitute it for the
+  gate or expose it as a complete camera (see `studies/east-gate-station-diagnostic.json`).

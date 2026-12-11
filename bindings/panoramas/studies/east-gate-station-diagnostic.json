@@ -1,0 +1,142 @@
+{
+  "source": "results.json",
+  "hypothesis": "Looking outward in r, camera close to painted roadway centreline; closest 90-degree enclosure corner in b=(571,52) maps to a court NW corner. At least three competing court objects. Neither assumption promoted as observation.",
+  "hypotheses": [
+    {
+      "hypothesis_NW_corner": "仙林/sports/006",
+      "unpublished_xy_m": [
+        339.42657842831625,
+        246.56200456716337
+      ],
+      "post_horizontal_range_m": 19.424060556152902,
+      "map_GATE_label_distance_m": 85.86003783926853,
+      "visible_fence_vertical_extent_m_assuming_level_cube": 3.87552761220562,
+      "held_dorm_Tao22_far_right_range_angular_error_deg": -1.1867634762304817,
+      "Li28_predicted_left_silhouette_face_f_x900": 637.130829967364,
+      "Li28_check": "occluded end; no point residual"
+    },
+    {
+      "hypothesis_NW_corner": "仙林/sports/005",
+      "unpublished_xy_m": [
+        336.30109828472513,
+        244.751869649553
+      ],
+      "post_horizontal_range_m": 53.62581412346759,
+      "map_GATE_label_distance_m": 89.40665805503086,
+      "visible_fence_vertical_extent_m_assuming_level_cube": 10.699530243004293,
+      "held_dorm_Tao22_far_right_range_angular_error_deg": -4.058531626522978,
+      "Li28_predicted_left_silhouette_face_f_x900": 654.8775750741255,
+      "Li28_check": "occluded end; no point residual"
+    },
+    {
+      "hypothesis_NW_corner": "仙林/sports/003",
+      "unpublished_xy_m": [
+        334.20338577998433,
+        243.5257944592664
+      ],
+      "post_horizontal_range_m": 76.60837083091143,
+      "map_GATE_label_distance_m": 91.79713205192276,
+      "visible_fence_vertical_extent_m_assuming_level_cube": 15.285056161299773,
+      "held_dorm_Tao22_far_right_range_angular_error_deg": -5.947936658049031,
+      "Li28_predicted_left_silhouette_face_f_x900": 666.6610529524014,
+      "Li28_check": "occluded end; no point residual"
+    }
+  ],
+  "fence_horizontal_axis_crosscheck": [
+    {
+      "samples_x_y900": [
+        [
+          227,
+          79
+        ],
+        [
+          267,
+          76
+        ],
+        [
+          312,
+          73
+        ],
+        [
+          378,
+          67
+        ],
+        [
+          454,
+          61
+        ],
+        [
+          480,
+          58
+        ],
+        [
+          503,
+          57
+        ],
+        [
+          525,
+          55
+        ],
+        [
+          547,
+          53
+        ],
+        [
+          559,
+          52
+        ],
+        [
+          569,
+          51
+        ]
+      ],
+      "line": [
+        -0.08237680299334894,
+        98.10350611190317
+      ],
+      "world_axis_deg_over_horizon_159_to_164": [
+        89.04752085627342,
+        88.57378897707412,
+        88.12036919584955
+      ]
+    },
+    {
+      "samples_x_y900": [
+        [
+          571,
+          52
+        ],
+        [
+          575,
+          57
+        ],
+        [
+          582,
+          69
+        ],
+        [
+          587,
+          78
+        ],
+        [
+          596,
+          98
+        ],
+        [
+          602,
+          112
+        ]
+      ],
+      "line": [
+        1.9512195121951061,
+        -1064.7723577235674
+      ],
+      "world_axis_deg_over_horizon_159_to_164": [
+        179.8599849940066,
+        180.00097803218205,
+        180.1416956429273
+      ]
+    }
+  ],
+  "diagnostic_only": true
+}

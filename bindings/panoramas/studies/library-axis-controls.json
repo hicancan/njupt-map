@@ -1,0 +1,187 @@
+{
+  "scene": "xl_gro_tusuguan",
+  "private_source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "cube_root": "panos/tsgq.tiles",
+  "input_width": 3584,
+  "private_tile_region_rgb_sha256": {
+    "l": {
+      "crop_xyxy_half_open": [
+        0,
+        1024,
+        3584,
+        2560
+      ],
+      "sha256_rgb": "8d12a22f2d306ddd1f4cb0c85ecffd58e7630d099c2c2c20300297013e146b21"
+    },
+    "b": {
+      "crop_xyxy_half_open": [
+        0,
+        1024,
+        3584,
+        2560
+      ],
+      "sha256_rgb": "140089b79b0cd69367a4f92a2aaf0f0376254f8c18259c960809e0b4052584f9"
+    },
+    "r": {
+      "crop_xyxy_half_open": [
+        0,
+        1024,
+        3584,
+        2560
+      ],
+      "sha256_rgb": "e4e36c71575310660a9226317f7f1a6405213e6159903c6184968513a4fb0669"
+    }
+  },
+  "controls_note": "Horizontal ray and verticals assume calibrated square 90-degree cube faces. Plumb picks are contrast edges on two different wing façades; a second edge on each is held out. The four painted or cobble-pattern tile lines are at ground height. Only their common azimuth is used; neither their pitch, scale, elevation nor station coordinates are assumed.",
+  "verticals": [
+    {
+      "id": "north_near_wall",
+      "face": "l",
+      "role": "fit",
+      "pixels": [
+        [
+          3321,
+          1240
+        ],
+        [
+          3298,
+          1680
+        ]
+      ]
+    },
+    {
+      "id": "south_near_wall",
+      "face": "r",
+      "role": "fit",
+      "pixels": [
+        [
+          65,
+          1380
+        ],
+        [
+          94,
+          1680
+        ]
+      ]
+    },
+    {
+      "id": "north_outer_wall",
+      "face": "l",
+      "role": "holdout",
+      "pixels": [
+        [
+          2559,
+          1500
+        ],
+        [
+          2539,
+          1820
+        ]
+      ]
+    },
+    {
+      "id": "south_outer_wall",
+      "face": "r",
+      "role": "holdout",
+      "pixels": [
+        [
+          876,
+          1500
+        ],
+        [
+          898,
+          1750
+        ]
+      ]
+    }
+  ],
+  "rear_face": {
+    "roi_xyxy_half_open": [
+      0,
+      1536,
+      3584,
+      2560
+    ],
+    "resampled_px": [
+      896,
+      256
+    ],
+    "resampling": "Pillow RGB bicubic thumbnail converted to gray; pixel-centre convention. Opposite borders of separate perspective bands. Fitted horizontal Gaussian-derivative edge ridges at 1.5px scale. In resized ROI: u = u_at_row127 + slope*(v−127). For independent source validation use at least 80 rows per line; no shared line between the two pairs.",
+    "edge_lines": [
+      {
+        "id": "central_west",
+        "role": "fit",
+        "u_at_row127": 405.0,
+        "slope": -0.246,
+        "valid_v_inclusive": [
+          127,
+          245
+        ]
+      },
+      {
+        "id": "outer_west",
+        "role": "fit",
+        "u_at_row127": 205.25,
+        "slope": -2.195,
+        "valid_v_inclusive": [
+          127,
+          208
+        ]
+      },
+      {
+        "id": "central_east",
+        "role": "holdout",
+        "u_at_row127": 517.25,
+        "slope": 0.843,
+        "valid_v_inclusive": [
+          127,
+          245
+        ]
+      },
+      {
+        "id": "outer_east",
+        "role": "holdout",
+        "u_at_row127": 591.5,
+        "slope": 1.523,
+        "valid_v_inclusive": [
+          127,
+          245
+        ]
+      }
+    ]
+  },
+  "reference_axes": [
+    "仙林/way/0497",
+    "仙林/way/0498",
+    "仙林/way/0489",
+    "仙林/way/0490",
+    "仙林/way/0491"
+  ],
+  "reference_note": "The long promenade rails run north to south locally. Westward direction of pavement cross-lines is the near-west perpendicular to their median axis, an approximate cross-check, not a surveyed true bearing. Avoid way/0496 beyond the planned profile bend. A common angular offset of the authored axis cannot be diagnosed by using two image pairs.",
+  "control_pairs": {
+    "crown": [
+      0,
+      1
+    ],
+    "first_riser": [
+      2,
+      3
+    ],
+    "canopy": [
+      4,
+      5
+    ],
+    "outer_wings": [
+      6,
+      7
+    ]
+  },
+  "historical_control_receipt": "bindings/panoramas/visual/xl_gro_tusuguan.json",
+  "input_sha256": {
+    "bindings/panoramas/visual/xl_gro_tusuguan.json": "33580f03e12e6fc3885fa709e40332ed71290921fd23f5719e169641fcdda108",
+    "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/terrain-grade.json": "b128d4ea79dedceaa4919a85de4d618e4c6fba6dd84a115d2d3de7395cd77ba3"
+  }
+}

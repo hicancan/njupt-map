@@ -150,5 +150,18 @@
     ]
   },
   "source_DEM_grade_angle_deg": 0.3211528176592915,
-  "boundary": "Five ground stripes share one plane; these are not independent feature groups for the release gate. Camera vertical depends on old plumbs; aerial mapping is extrapolated beyond its fitted lawn/basin. A comparable fit on ground survey points is needed before adopting a grade correction."
+  "boundary": "Five ground stripes share one plane; these are not independent feature groups for the release gate. Camera vertical depends on old plumbs; aerial mapping is extrapolated beyond its fitted lawn/basin. A comparable fit on ground survey points is needed before adopting a grade correction.",
+  "bound_map_inputs_sha256": {
+    "bindings/panoramas/gate-road-controls.json": "f860143915bf9955fb87ab62fb6cbfac8422fef70a8ee8ea375d9d373391ae1c",
+    "bindings/panoramas/studies/gate-plaza-result.json": "e73e12003b42e0b521724803b6d974abceef4aeffe04975a4708a3fece19d2a1",
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/waters.geojson": "8f391d14bd1eeff2230c449783aa523886c59cbfcf653a5569b590b4dcc057b3",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066"
+  },
+  "stitched_source_rgb_sha256": {
+    "xl_gro_nmgc_f": "e673d0a5682ede05bac86cbfd482a35333ffe6055820e37c95c70265c146c4e2",
+    "xl_air_nanmen_d": "d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245"
+  },
+  "source_face_sha256_kind": "Lossless assembled PNG; stitched_source_rgb_sha256 instead hashes the full-resolution faces as raw RGB, row major, with no encoder dependence."
 }

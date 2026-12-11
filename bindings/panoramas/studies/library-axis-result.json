@@ -1,0 +1,112 @@
+{
+  "scene": "xl_gro_tusuguan",
+  "status": "crosscheck_only",
+  "width": 3584,
+  "plumb_pitch_roll_deg": [
+    4.18511,
+    1.42593
+  ],
+  "held_wall_plumb_deg": [
+    0.01253,
+    0.12406
+  ],
+  "cross_axis_west_deg": 269.09457,
+  "source_axes_deg": [
+    178.92166,
+    178.8947,
+    179.24755,
+    179.09457,
+    179.20935
+  ],
+  "vanishing_pairs": {
+    "fit": {
+      "src_pixel": [
+        1722.34864,
+        1635.54618
+      ],
+      "heading_deg": 91.31527,
+      "vertical_angle_deg": 0.73309
+    },
+    "holdout": {
+      "src_pixel": [
+        1702.30735,
+        1608.73529
+      ],
+      "heading_deg": 91.97026,
+      "vertical_angle_deg": 1.56526
+    }
+  },
+  "heading_repeat_difference_deg": 0.65499,
+  "pair_solutions": {
+    "crown": {
+      "candidate_xy_m": [
+        34.79726,
+        -192.72621
+      ],
+      "heights_above_grade_m": [
+        -3.86634,
+        -2.81519
+      ],
+      "unseen_horizontal_angles_deg": {
+        "n": 6,
+        "median": 12.26465,
+        "rms": 13.0623,
+        "p90": 16.08597,
+        "max": 16.32547
+      }
+    },
+    "first_riser": {
+      "candidate_xy_m": [
+        20.78775,
+        -192.35768
+      ],
+      "heights_above_grade_m": [
+        2.05278,
+        2.15774
+      ],
+      "unseen_horizontal_angles_deg": {
+        "n": 6,
+        "median": 9.33384,
+        "rms": 12.51537,
+        "p90": 19.24872,
+        "max": 20.28476
+      }
+    },
+    "canopy": {
+      "candidate_xy_m": [
+        11.95845,
+        -192.71738
+      ],
+      "heights_above_grade_m": [
+        -6.63254,
+        -6.0621
+      ],
+      "unseen_horizontal_angles_deg": {
+        "n": 6,
+        "median": 13.07016,
+        "rms": 16.0502,
+        "p90": 23.95477,
+        "max": 24.8091
+      }
+    },
+    "outer_wings": {
+      "candidate_xy_m": [
+        47.27404,
+        -194.75861
+      ],
+      "heights_above_grade_m": [
+        -3.21336,
+        -0.94566
+      ],
+      "unseen_horizontal_angles_deg": {
+        "n": 6,
+        "median": 29.6264,
+        "rms": 34.88908,
+        "p90": 50.16987,
+        "max": 53.17475
+      }
+    }
+  },
+  "max_pair_spread_m": 35.37453,
+  "interpretation": "The orientation observation is independent of all prior library point correspondences. Only the first-step pair gives plausible eye heights; the six other old points disagree. Disagreement cannot identify whether authored dimensions/heights, actual picked building part, or both differ. No full camera position or complete pose accepted. The historical resection remains unchanged."
+}

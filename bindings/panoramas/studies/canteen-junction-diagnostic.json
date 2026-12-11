@@ -1,0 +1,158 @@
+{
+  "scene": "xl_gro_nan2a",
+  "status": "topology_and_azimuth_only",
+  "consumable_pose": null,
+  "source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "rgb_sha256": {
+    "f": "a8a37dc03098f2106b6b50e9e0fd7c634c482c5ac5d2632c27b109ef429bd298",
+    "l": "f8086a4804a171b4c264b13798270d2d7c8b7f4f84dd84ead1ee5af6e65c3d83",
+    "r": "b1f11417bd2b04fbef30821ea288727f08269ecd0ece08ea0da338d6d73b82c0",
+    "b": "b43383fa2d08877016a9e4a5b180c4cd829871aa069e59fde76bcd5a6b6f1ca8"
+  },
+  "authored_sha256": {
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b"
+  },
+  "topology": "Cross-section: the two sides of the through-road show bicycle-side canteen and wooded uphill verge; the minor alley on face F passes between the long student housing frontage (left) and a wing with horizontal open rail parapet (right). The opposite ground face shows only a wooded verge. Reviewed both aerial #jxlq right and #xybq front: same non-orthogonal fork north of canteen, not its short main-door spur. No incoming ground-scene nav ray.",
+  "authored_junction": {
+    "ways": [
+      "仙林/way/0794",
+      "仙林/way/0795",
+      "仙林/way/0971"
+    ],
+    "xy_m": [
+      199.9213,
+      -520.337
+    ]
+  },
+  "camera_assuming_flat_grade_by_eye_m": {
+    "1.2": [
+      201.1855,
+      -524.0196
+    ],
+    "1.6": [
+      201.6069,
+      -525.2471
+    ],
+    "2.0": [
+      202.0282,
+      -526.4746
+    ]
+  },
+  "axis_yaw_deg": {
+    "right_through_paint_fit": 84.4211,
+    "left_through_paint_check_curving_road": 84.7287,
+    "alley_midline_check_obscured": 87.679,
+    "canteen_west_parapet_independent": 83.7772
+  },
+  "absolute_yaw_checks_deg": {
+    "left_lane": 0.3076,
+    "alley": 3.2579,
+    "west_parapet": 0.6438
+  },
+  "roof_point_proxy_check": {
+    "upper_rim_pixel_f": [
+      587.4,
+      213.0
+    ],
+    "assumed_xy_source": "仙林/一食堂#23 northwest outer ground corner (roof setback unknown)",
+    "signed_error_deg": -18.7448
+  },
+  "plumb": {
+    "fit": [
+      {
+        "face": "r",
+        "pixels": [
+          [
+            109.5,
+            162
+          ],
+          [
+            107,
+            432
+          ]
+        ],
+        "role": "fit"
+      },
+      {
+        "face": "l",
+        "pixels": [
+          [
+            530.3,
+            210
+          ],
+          [
+            529.5,
+            419
+          ]
+        ],
+        "role": "fit"
+      },
+      {
+        "face": "f",
+        "pixels": [
+          [
+            608,
+            245
+          ],
+          [
+            608.2,
+            271
+          ]
+        ],
+        "role": "holdout"
+      }
+    ],
+    "pitch_roll_deg": [
+      -0.0117,
+      -0.7102
+    ],
+    "independent_deg": [
+      1.0248
+    ]
+  },
+  "measurement_pixels_800": {
+    "r_paint": [
+      [
+        311,
+        497
+      ],
+      [
+        319,
+        781
+      ]
+    ],
+    "l_paint": [
+      [
+        313,
+        454
+      ],
+      [
+        309,
+        586
+      ]
+    ],
+    "f_alley_midpoints": [
+      [
+        411.6,
+        410
+      ],
+      [
+        403.5,
+        419
+      ]
+    ],
+    "f_roof_edge": [
+      [
+        588.1,
+        212.7
+      ],
+      [
+        790.0,
+        242.0
+      ]
+    ]
+  },
+  "limits": "Location plus heading proxy, not a 6-DOF pose. The geometric centre of the surveyed alley and large road may not track the painted centre in the old photo. The bright inner parapet roof corner is not the outer ground corner. Height assumed only for diagnostic. Do not set runtime position or heading."
+}
