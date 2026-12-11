@@ -33,7 +33,7 @@ for _,pair in ipairs({{'lifewalker','walker'},{'lifecycle','cycle'}}) do local k
 end
 -- Optional CAMERA-ONLY retake, not a route pass: the two witness poses were walked in
 -- the unmodified route run on 1.0.2. Verify actual loaded support before restoring the camera.
-for _,p in ipairs({{'lifepathview',22.73,-792.033,'campus:path'},{'liferoadview',49,-782.985,'campus:asphalt'}}) do
+for _,p in ipairs({{'lifepathview',22.73,-792.033,'campus:path'},{'liferoadview',49,-782.985,'campus:asphalt'},{'lifebendview',22.73,-782.088,'campus:asphalt'}}) do
     local command,x,z,node=p[1],p[2],p[3],p[4]
     core.register_chatcommand(command,{func=function(name)
         local who=core.get_player_by_name(name);if not who then return false end

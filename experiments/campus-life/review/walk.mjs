@@ -53,7 +53,7 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
  }
  await p.mouse.click(400,240);await wait(650);r.pointer=await p.evaluate(()=>document.pointerLockElement?.id||null);
  r.walkerInFront=await aim('walker','walkway-neighbor');await mark('turn toward a nearby walker');
- if(r.photoOnly){await wait(4200);await cap('walker-after-yield');await mark('before moving photo camera back to road');await retake('liferoadview',a=>a.player_foot==='campus:asphalt'&&Math.abs(a.player.x-49)<.3);}
+ if(r.photoOnly){await wait(4200);await cap('walker-after-yield');await mark('before moving photo camera back to road');const rider=(await scene()).seen.filter(o=>o.kind.endsWith('cycle'))[0],east=!rider||rider.pos.x>36;await retake(east?'liferoadview':'lifebendview',a=>a.player_foot==='campus:asphalt'&&Math.abs(a.player.x-(east?49:22.73))<.3);}
  r.cycleInFront=await aim('cycle','passing-bicycle');await mark('turn toward service-road rider');
  await wait(1600);await cap('road-after');r.rows=await rows();r.nativeErrors=await p.evaluate(()=>(window.output||'').split('\n').filter(x=>/(ERROR\[|ModError|ScriptError|invalid GL|gltf loader|has no texture)/i.test(x)).slice(-30));
  r.cold=s.transfers.filter(t=>t.status===200).reduce((v,t)=>v+t.bytes,0);r.drawnMs=await p.evaluate(()=>window.drawn);r.status='captured; inspect actual images';
