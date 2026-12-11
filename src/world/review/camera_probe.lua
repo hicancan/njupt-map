@@ -1,13 +1,14 @@
 -- Test overlay only; fresh in-memory world. Never packaged with the campus.
 local cfg = assert(core.parse_json([==[%%CONFIG%%]==]))
 local fix = vector.new(cfg.eye_xyz[1], cfg.eye_xyz[2], cfg.eye_xyz[3])
+local eye_height = cfg.probe_eye_height or 1.47
 local colors = {'pin_a', 'pin_b', 'pin_c'}
 local function set(p)
     p:set_physics_override({gravity=0,speed=0,jump=0})
-    p:set_properties({physical=false, collide_with_objects=false, collisionbox={0,0,0,0,0,0}, eye_height=1.47})
+    p:set_properties({physical=false, collide_with_objects=false, collisionbox={0,0,0,0,0,0}, eye_height=eye_height})
     p:set_eye_offset(vector.zero(), vector.zero(), vector.zero())
     p:set_camera({mode='first'})
-    p:set_pos(vector.offset(fix,0,-1.47,0))
+    p:set_pos(vector.offset(fix,0,-eye_height,0))
     p:set_look_horizontal(cfg.yaw_luanti_rad)
     p:set_look_vertical(cfg.pitch_luanti_rad)
     p:set_fov(cfg.fov_setting,false,0)

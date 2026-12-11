@@ -38,7 +38,9 @@ def pin_points(cfg):
 
 def probe_pack(cfg):
     points, _ = pin_points(cfg)
-    lua = Path(__file__).with_name('camera_probe.lua').read_text().replace('%%CONFIG%%', json.dumps({**{k:cfg[k] for k in ('eye_xyz','yaw_luanti_rad','pitch_luanti_rad','fov_setting')},'pins':points},allow_nan=False))
+    keys = ('eye_xyz', 'yaw_luanti_rad', 'pitch_luanti_rad', 'fov_setting', 'probe_eye_height')
+    lua = Path(__file__).with_name('camera_probe.lua').read_text().replace(
+        '%%CONFIG%%', json.dumps({**{k: cfg[k] for k in keys if k in cfg}, 'pins': points}, allow_nan=False))
     files = {'init.lua':lua.encode(), 'mod.conf':b'name = panorama_camera_probe\ndepends = campus\n'}
     for key, col in zip('abc',COLORS):
         buf = io.BytesIO()
