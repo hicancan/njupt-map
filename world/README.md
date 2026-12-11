@@ -117,3 +117,5 @@ uv run python -m src.world.tools.facility_probe --pack build/world/world.pack --
 `python -m src.world.audit --pack build/world/world.pack`：重新按作者多边形与格心交点计数，在 `build/world/audit/` 导出北朝上的地表、16 位楼号、俯视图与差异图。单元测试故意损坏一个非边缘像元和交换楼号表，均应失败。
 
 安装 Luanti 原生服务端后，运行 `python -m src.world.engine_top --server /usr/games/luantiserver`。工具将发布包解到临时隔离目录，在回环地址启动新世界，一个只读测试模组等待生成后取回每格的真实地表、顶端与屋顶节点，另取游戏与 HUD 共用的楼栋查询结果 `campus_world.building_at(x,z)`（整数节点坐标，返回稳定 ID，无楼为 nil）。这些结果分别与作者图层和屋面材质逐格核对；不拿灰色屋面猜楼号。可用 `--window X Z WIDTH DEPTH` 复跑小片段。 `build/world/engine/engine-top.png` 按可见节点顶部贴图的平均色绘制，是正射节点投影，不是三维渲染截图；复杂网格的实际外形仍以游戏画面为准。`engine-diff.png` 中红为地面差、绿为屋面差、蓝为楼号差。JSON 记录精确包的 SHA-256；两个命令任一出现差异都非零退出。
+
+照片同机位、光学校准、逐地标拒绝回退的证据约定见 [实景同机位验收](panorama-review.md)。
