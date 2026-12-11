@@ -75,3 +75,5 @@ if core.settings:get_bool('campus_life_publicity_stills',false) then
         end
     end)
 end
+
+dofile(core.get_modpath('life_review')..'/nature_observer.lua')

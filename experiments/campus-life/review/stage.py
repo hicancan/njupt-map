@@ -24,5 +24,5 @@ if __name__=='__main__':
         assert sha((d/file).read_bytes())==expected_blob;shutil.copytree(d,w/'assets'/r[k],copy_function=os.link)
     (w/'release.json').write_text(json.dumps({k:r[k] for k in ('engine','bridge','world')},separators=(',',':'))+'\n');shutil.copy(HERE/'host.html',w/'index.html')
     product=archive(source(MOD));(w/'life-review.pack').write_bytes(product)
-    obs='luanti/worlds/njupt/worldmods/life_review/';(w/'observer.pack').write_bytes(archive({obs+'init.lua':(HERE/'observe.lua').read_bytes(),obs+'mod.conf':b'name = life_review\ndepends = campus\noptional_depends = campus_life\n'}))
+    obs='luanti/worlds/njupt/worldmods/life_review/';(w/'observer.pack').write_bytes(archive({obs+'init.lua':(HERE/'observe.lua').read_bytes(),obs+'nature_observer.lua':(HERE/'nature_observer.lua').read_bytes(),obs+'mod.conf':b'name = life_review\ndepends = campus\noptional_depends = campus_life\n'}))
     print(json.dumps({'release':{k:r[k] for k in ('engine','bridge','world')},'product_bytes':len(product),'product_sha256':sha(product),'observer_bytes':(w/'observer.pack').stat().st_size,'observer_separate':True}))

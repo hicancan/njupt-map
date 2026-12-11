@@ -3,7 +3,7 @@ const r=await (await fetch('./release.json')).json(),v=new URL(location.href).se
 const a=(key,file)=>'./assets/'+r[key]+'/'+file;
 await new Promise((ok,fail)=>{const s=document.createElement('script');s.src=a('engine','launcher.js');s.onload=ok;s.onerror=fail;document.head.append(s)});
 const l=new LuantiLauncher({embedded:true});l.setStorage('memory');l.setLang('zh_CN',true);l.setConf('touch_controls',v.has('touch')?'true':'false');l.overrideConf('creative_mode','true');l.overrideConf('enable_damage','false');
-if(v.has('stills'))l.overrideConf('campus_life_publicity_stills','true');window.output='';l.onterminaldata=(t)=>window.output=(window.output+t).slice(-180000);l.onworldframe=()=>{window.drawn=performance.now()};l.onerror=e=>console.warn(e);
+if(v.has('activity'))l.overrideConf('campus_life_review_actual_nature','true');if(v.has('stills'))l.overrideConf('campus_life_publicity_stills','true');window.output='';l.onterminaldata=(t)=>window.output=(window.output+t).slice(-180000);l.onworldframe=()=>{window.drawn=performance.now()};l.onerror=e=>console.warn(e);
 const args=new LuantiArgs();args.go=true;args.world='/luanti/worlds/njupt';l.addPack('world',a('world','world.pack'));l.addPack('studev_bridge',a('bridge','bridge.pack'));
 if(!v.has('baseline'))l.addPack('life','./life-review.pack');l.addPack('review','./observer.pack');l.launch(args);
 </script></html>
