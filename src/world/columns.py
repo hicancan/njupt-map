@@ -70,6 +70,17 @@ def surfaces(root, layers, grid, local, ground, levels):
     return surf, water
 
 
+def connected_base(selected, owner, intervals):
+    """Base of the top connected authored interval, leaving vertical gaps open."""
+    base = selected.copy()
+    # Descend in upper-edge order, so any later span cannot bridge an already
+    # skipped gap. Only the selected building's own spans can extend its shell.
+    for mask, bottom, top in sorted(intervals, key=lambda span: -span[2]):
+        hit = mask & owner & (bottom < base) & (top >= base)
+        base[hit] = bottom
+    return base
+
+
 def buildings(root, layers, grid, local, ground):
     bld = np.zeros(grid.shape, dtype="<u2")
     base = np.zeros(grid.shape, dtype="<i2")
@@ -98,6 +109,7 @@ def buildings(root, layers, grid, local, ground):
         grammar = root / "twin/buildings" / (ident.split("/", 1)[-1] + ".json")
         wall = read_json(grammar).get("wall") if grammar.exists() else None
         fallback = materials[wall]["base_color"] if isinstance(wall, str) and wall in materials else None
+        intervals = []
         for part, mask in zip(massing, masks):
             q = part["properties"]
             y0 = floor + int(round(q["base"] or 0))
@@ -105,6 +117,7 @@ def buildings(root, layers, grid, local, ground):
                 raise ValueError(f"{ident}: nonpositive authored massing height")
             # Half-open voxel intervals cannot represent a positive slab with zero cells.
             y1 = max(y0 + 1, floor + max(3, int(round(q["top"]))))
+            intervals.append((mask, y0, y1))
             hit = mask & (top < y1)
             rgb = ImageColor.getrgb(fallback or q.get("color") or "#D8D4CC")
             swatch = tuple(min(255, (c // 24) * 24 + 12) for c in rgb)
@@ -112,6 +125,11 @@ def buildings(root, layers, grid, local, ground):
             if colour_index > 255 or len(ids) > 65536:
                 raise ValueError("column indices exceed the v1 storage contract")
             bld[hit], base[hit], top[hit], colour[hit] = len(ids) - 1, y0, y1, colour_index
+        if len(intervals) > 1:
+            rows, cols = np.nonzero(supported)
+            crop = np.s_[rows.min():rows.max()+1, cols.min():cols.max()+1]
+            base[crop] = connected_base(base[crop], bld[crop] == len(ids) - 1,
+                                        [(mask[crop], lo, hi) for mask, lo, hi in intervals])
     return bld, base, top, colour, ids, names, palette
 
 
