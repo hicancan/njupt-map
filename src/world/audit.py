@@ -192,10 +192,11 @@ def source_reference(root):
         bid = p["id"]
         foot = list(spans(local(f), extent))
         if forms[bid]:
-            parts = [(list(spans(local(seg), extent)), seg["properties"]["top"]) for seg in forms[bid]]
+            parts = [(list(spans(local(seg), extent)), seg["properties"]["base"] or 0, seg["properties"]["top"])
+                     for seg in forms[bid]]
         else:
-            parts = [(foot, p.get("height_m") or 6)]
-        footprint = foot + [span for rows, _ in parts for span in rows]
+            parts = [(foot, p.get("min_height_m") or 0, p.get("height_m") or 6)]
+        footprint = foot + [span for rows, _, _ in parts for span in rows]
         if not footprint:
             continue
         indices = np.unique(np.concatenate([np.arange(j*width + a, j*width + b)
@@ -214,8 +215,9 @@ def source_reference(root):
         flattened.flat[indices] = base
         k = len(identities)
         identities.append(bid)
-        for rows, top in parts:
-            limit = base + 1 + max(3, round(top))
+        for rows, bottom, top in parts:
+            # A positive thin slab still has one solid voxel at its rounded base.
+            limit = base + 1 + max(3, round(top), round(bottom) + 1)
             for j, a, b in rows:
                 high = roofs[j, a:b]
                 win = high < limit
