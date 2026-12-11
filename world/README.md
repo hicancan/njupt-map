@@ -24,7 +24,7 @@ luanti/
   worlds/njupt/{world.mt,map_meta.txt}
 ```
 
-游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生于南门最近的干燥、无建筑节点。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
+游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生在南门外水池西侧的已验证铺路节点。从那里向北直走可通过门廊，起始视野包含右前方暗石金字；地图中的「南门」地点不移动。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
 
 ## 列数据契约 v1
 
@@ -46,7 +46,7 @@ luanti/
 
 - `surfaces` 固定顺序：grass, green, paving, concrete, asphalt, path, steps, water。覆盖顺序从低至高为背景草地、绿地、铺装、场地、按道路类排序的道路、水域。河湖以 water 平面判定水位，不以水底材质猜测；绿地与背景草地即使同色，在游戏中的节点 ID 也不同。
 - `building_ids[0] = names[0] = ""`（此处为零基数组记法）；稳定身份取来自原图层的 building ID，不取可重复的显示名。编号是本包局部的，不跨版本缓存。最高的体块决定楼号、top 和预览色，同高仍保留先读记录。base 沿同一列同一栋楼相接或相叠的体块落到这一连续体段的最低点，不让薄屋面替换其下的墙，不连接其他建筑，也不跨越可由体素表示的真实挑空。一列仍只记录最上方的连续体段：同落在一个整数界面上的亚米空缝不能保真，例如圆楼源高度 19.70–20.34 m 的 0.64 m 缝。正厚度体块取整后至少保留一格，保证真实薄板不消失。
-- `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
+- `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。西侧入场点源米制中心为 (48.5, -828.5)，与地图原来的「南门」地点独立。建包检查铺路、无水、无建筑及完整的桥接返回净空；不在不安全时偷偷改选别的点。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
 
 `build/world/mods/campus/` 保留与包内一致的生成模组供逐格检查。俯视数据比对衡量列的地表类和建筑编号；它不能替代在 Luanti 中实际生成节点和进入游戏的验证。
 
