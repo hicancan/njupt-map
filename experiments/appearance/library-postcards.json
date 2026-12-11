@@ -1,0 +1,17 @@
+{
+  "note": "Art framing only. Not a pose binding, an appearance palette, or a release prerequisite.",
+  "day": {
+    "feet": [25.0, -15.3, -215.0],
+    "target": [69.0, -5.0, -192.5],
+    "time": 0.53,
+    "fov": 74,
+    "light": false
+  },
+  "night": {
+    "feet": [10.0, -14.7, -195.0],
+    "target": [70.0, -2.8, -193.6],
+    "time": 0.825,
+    "fov": 66,
+    "light": true
+  }
+}
