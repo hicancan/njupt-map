@@ -4,9 +4,10 @@
 import numpy as np
 from shapely.geometry import Point
 
+from src.world.columns import connected_base
 from src.world.grid import Grid
 from src.world.interiors import (
-    COMMON, DOOR_X, DOOR_Z, ROOM, STAIR, VOID, WALL, choose_run, connected_base, room_layout,
+    COMMON, DOOR_X, DOOR_Z, ROOM, STAIR, VOID, WALL, choose_run, room_layout,
 )
 
 
