@@ -105,3 +105,9 @@ uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --ren
 - 斑马线沿 `ways.kind=crossing` 合并后的步行线，垂直于行走方向，限校园内实有沥青路面；疏密、宽度为示意。只有 `secondary/tertiary` 才推断虚线，当前校内五米 `service` 路不强加中心线。
 - 运动场地复用固定版本 twin 编译器的 `sports.layout`，按地块和 `sports.json` 生成跑道分道、球场线、球门、篮球架、球网和灯；为了四分之一米采样给细线两侧各加 7 cm。未复制整座看台和围栏，设施不是碰撞或测绘依据。
 - 图书馆依 `site-furniture.json` 以及共享 `forecourt/site_furniture` 计算车位线、自行车停放位置与过道。灯位用 `ground-life.lamps` 的路线、间距、侧别和路缘避让；植被存在时避开成活树位。灯与自行车为原创简化节点，不代表实时占用。树、建筑等先生成的实物优先。同格冲突按输入稳定顺序保留，不另造位置。
+
+自行车和篮球架从同一组件词汇的原创建模器、材质和配色生成 OBJ，同朝向同配色共用同一模型。朝向量化为八向。原生验收可在无存档的新临时世界复跑（不会修改指定 pack）：
+```sh
+uv run python -m src.world.tools.facility_probe --pack build/world/world.pack --server /path/to/luantiserver --output build/world/facility-check
+```
+输出为四个 16 m 机位的实际节点与无碰撞读回、逐节点掩码联系表；不是 GPU 帧率测试。

@@ -10,18 +10,11 @@ return function(slurp)
         light={"glow",{{-.08,-.5,-.08,.08,-.24,.08},{-.30,-.26,-.22,.30,-.08,.22}}},
         basket={"basket",{{-.45,-.25,-.08,.45,.35,.08},{-.24,-.34,.03,.24,-.22,.23}}},
     }
-    for dir=0,1 do
-        local a={{-.44,-.5,-.06,-.24,-.17,.06},{.24,-.5,-.06,.44,-.17,.06},
-            {-.36,-.22,-.045,.33,-.13,.045},{-.2,-.17,-.045,-.12,.12,.045},
-            {-.32,.05,-.085,-.09,.13,.085},{.23,-.18,-.04,.30,.23,.04},
-            {.19,.16,-.16,.33,.24,.16}}
-        if dir==1 then for _,b in ipairs(a) do b[1],b[3],b[4],b[6]=b[3],b[1],b[6],b[4] end end
-        frames["cycle_"..dir]={"cycle",a}
-    end
     local ids={}
     for i,n in ipairs(h.names) do
         local f=frames[n]
-        if not f then
+        local model = n:match("^cycle_[a-z]+_[0-7]$") or n:match("^basket_[0-7]$")
+        if not f and not model then
             local mask=assert(tonumber(assert(n:match("^ink_(%x%x%x%x)$")),16))
             local boxes={}
             for v=0,3 do
@@ -37,10 +30,11 @@ return function(slurp)
             f={"ink",boxes}
         end
         local name="campus:fac_"..n
-        core.register_node(name,{description="Campus site detail",drawtype="nodebox",
-            tiles={"campus_fac_"..f[1]..".png"},paramtype="light",sunlight_propagates=true,
+        core.register_node(name,{description="Campus site detail",drawtype=model and "mesh" or "nodebox",
+            mesh=model and ("campus_fac_"..n..".obj") or nil,
+            tiles={model and "campus_fac_palette.png" or ("campus_fac_"..f[1]..".png")},paramtype="light",sunlight_propagates=true,
             light_source=n=="light" and 10 or 0,walkable=false,pointable=false,diggable=false,
-            groups={not_in_creative_inventory=1},node_box={type="fixed",fixed=f[2]}})
+            groups={not_in_creative_inventory=1},node_box=f and {type="fixed",fixed=f[2]} or nil})
         ids[i]=core.get_content_id(name)
     end
     return function(minp,maxp,data,area,air)
