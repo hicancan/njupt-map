@@ -18,11 +18,12 @@ from twinview_compile.academic import mapped_shells
 from twinview_compile.components import pier
 from twinview_compile.entry_transitions import resolve
 from twinview_compile.landmarks import colonnade
-from twinview_compile.mesh import flat, walls
+from twinview_compile.mesh import Part, flat, walls
 
 from src.map.authored import load_layers, project_local
 from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
+from src.map.paving_inlays import Panel, panels
 from .format import MISSING, read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
@@ -46,6 +47,7 @@ class Subject:
     original_materials: tuple = ()
     soffit: CanopySoffit | None = None
     gatehouse: Gatehouse | None = None
+    paving_panel: Panel | None = None
 
 
 def referenced(node, keys):
@@ -231,6 +233,29 @@ def _obj_point(anchor, vertex):
     e,n,u = vertex
     return tuple(round(float(v),4) for v in (anchor[0]-e,u-anchor[1],n-anchor[2]))
 
+def packed_inlay(panel, level, dry_paving):
+    """Read every touched support cell before installing nonblocking stone bands."""
+    x0, z0, x1, z1 = panel.footprint.bounds
+    for x in range(math.floor(x0), math.ceil(x1)):
+        for z in range(math.floor(z0), math.ceil(z1)):
+            if (panel.footprint.intersection(box(x, z, x+1, z+1)).area > 1e-9
+                    and not dry_paving(x, z, level)):
+                raise ValueError(f"{panel.key}: inlay lacks uniform dry packed stone at {(x, z)}")
+    rows = []
+    # The existing grey field keeps its original texture. Draw only the precisely
+    # positioned warm bands and stone crosses, 8 mm above the existing rendered top
+    # to avoid depth fighting. This has no effect on support or collision.
+    for material, geom in panel.faces[1:]:
+        part = Part(material)
+        for poly in getattr(geom, "geoms", (geom,)):
+            if poly.geom_type == "Polygon" and not poly.is_empty:
+                flat(part, poly, .008)
+        if part.positions:
+            rows.append((material, np.asarray(part.positions)))
+    if len(rows) != 2:
+        raise ValueError(f"{panel.key}: inlay needs both decorative stone roles")
+    return rows
+
 
 def write_obj(path, rows, anchor, palette):
     """Twin RH east/north/up -> OBJ RH (-east,up,north). Irrlicht flips OBJ X on load."""
@@ -299,7 +324,7 @@ def anchors(e, n, u):
 def build_landmarks(root, mod, header, interior):
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     planes = read_planes(mod/"campus.bin", grid.width, grid.height)
-    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens", "waters", "terrain"))
+    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens", "waters", "surfaces", "terrain"))
     bases, reserved = reserve_hosts(mod, interior, grid, planes["base"])
     return write_landmarks(root, mod, layers, header, grid, planes, bases, reserved)
 
@@ -316,6 +341,9 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(Subject(f"gatehouse/{g.name}", [(m,np.asarray(a)) for m,a in g.surfaces.items()],
                             gatehouse=g) for g in gatehouses(root,layers,local))
     material_tiles = read(mod/"materials.json")["materials"] if any(s.gatehouse for s in subjects) else {}
+
+    subjects.extend(Subject(f"paving/{p.key}", [], paving_panel=p)
+                    for p in panels(root, layers, local, vocab["materials"]))
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -326,7 +354,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
         atlas.save(path)
         return palette
-    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse)
+    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel)
                       for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
     records, occupied, solid, shaped, covered = [], set(), set(), [], set()
@@ -348,9 +376,19 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
         j,i = ij(x,z)
         return ground[j,i] == level and water[j,i] == MISSING and building_ids[j,i] == 0
 
+    # Partial floors may be drawn over the base arrays; never add a second finish
+    # to those columns even when the original support was classified as paving.
+    finished = mod / "finished.json"
+    overlay = {(x, z) for x, z, *_ in read(finished)["columns"]} if finished.is_file() else set()
+
+    def dry_paving(x, z, level):
+        j, i = ij(x, z)
+        return ((x, z) not in overlay and dry_level(x, z, level)
+                and header["surfaces"][int(planes["surf"][j, i])] == "paving")
+
     for number, subject in enumerate(subjects):
         override=None
-        means = np.concatenate([a for _, a in subject.surfaces]) if not subject.soffit else None
+        means = np.concatenate([a for _, a in subject.surfaces]) if not (subject.soffit or subject.paving_panel) else None
         if subject.owner:
             ground_sample = np.rint(ground[building_ids == ids.index(subject.owner)]).astype(int)
             elev, frequency = np.unique(ground_sample, return_counts=True)
@@ -358,7 +396,11 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 raise ValueError("no world columns for " + subject.owner)
             level = int(elev[frequency.argmax()])
         else:
-            x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
+            if subject.paving_panel:
+                spot = subject.paving_panel.footprint.representative_point()
+                x, z = math.floor(spot.x), math.floor(spot.y)
+            else:
+                x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
             j, i = ij(x, z)
             if subject.wet_support:
                 level=int(round(subject.wet_support.water_level))
@@ -371,7 +413,10 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                                  ids.index(subject.owner), level)
             subject = replace(subject, surfaces=[(m, np.asarray(a)) for m, a in roof.items()])
             means = np.concatenate([a for _, a in subject.surfaces])
-        if subject.wet_support or subject.covered_supports or subject.soffit:
+        if subject.paving_panel:
+            subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
+        if (subject.wet_support or subject.covered_supports or subject.soffit
+                or subject.paving_panel):
             # Keep local material projections from touching every other attachment's UVs.
             override=f"campus_landmark_palette_{number+1}.png"
             subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
@@ -411,10 +456,16 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 groups[key][mat].append(tri)
                 if uv is not None:
                     texcoords[key][mat].append(uv)
+        # Visual-only stone must not inherit a shape or reserve a collision cube.
+        blocked = ((solid | covered | {tuple(p[0]) for p in shaped})
+                   if subject.paving_panel else ())
+        def free(pos):
+            return pos not in occupied and pos not in blocked and clear(pos)
+
         parts = []
         for key, rows in sorted(groups.items()):
             points = np.concatenate([t for seq in rows.values() for t in seq])
-            pos = next((p for p in anchors(*points.mean(axis=0)) if p not in occupied and clear(p)), None)
+            pos = next((p for p in anchors(*points.mean(axis=0)) if free(p)), None)
             if pos is None:
                 # A decorative support may be inside a solid authored voxel body; its mesh
                 # can be anchored outside it without replacing the original node.
@@ -422,7 +473,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 px, pz = round(px), round(pz)
                 j, i = ij(px, pz)
                 pos = next((p for p in anchors(px, pz, max(float(top[j, i]), pu))
-                            if p not in occupied and clear(p)), None)
+                            if free(p)), None)
             if pos is None:
                 raise ValueError("no empty anchor for " + subject.name)
             occupied.add(pos)
