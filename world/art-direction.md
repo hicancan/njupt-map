@@ -38,7 +38,7 @@
 - **作者定观感，渲染一处实现。** P17 在现有天空/雾的渲染入口实现，地图与世界沿用同一目标；不另给南门或 `world.pack` 加一套竞争的天气覆盖，不更改太阳角度、地点或材质来弥补视觉缺口。P17 现有原生方向雾只作受约束的渲染实现，不是改远裁、地形流送或楼体。后续若要运行时跨端合同，先定共同实现归属。
 - **最小对照。** 同一世界包、引擎、机位（眼点、朝向、FOV）、时刻和视距比较白天旧／新；另在同一傍晚机位比较方向雾，不能靠换镜头得“更好看”。自然出生首屏另留一帧，并走过门廊、转身与升高检查屋顶和地平线。性能仍看实际下载、桌面首帧和实体中端手机帧率；不把软件浏览器单样本或冻结云位当作真实设备验收。
 
-**南门证据。** P17 的 [日间薄云试验](https://github.com/NJUPT-CS-StuDev/studev/blob/7c595e357725e2fbc8da0cf617e9dcb3feddaeb4/scripts/world/review/south-gate-sky.md) 不是公版包，但同位姿右侧仍可读出一块贴近出檐的四边白板。[同一公版 1.0.2 包的傍晚对照](https://github.com/NJUPT-CS-StuDev/studev/blob/7121a5a0d9efec512b4584d3d7c47aee0f0d03e5/scripts/world/review/south-gate-evening.md) 里方向雾让门洞里的纵深、树干和右侧树冠分开，灰楼和池沿没有泛橙；画面上沿仍有一块像悬屋顶的云。它们是实际引擎候选图，不是发布站首帧。匿名生产抽测收到正式包并进入单机，但该次采样止于首屏加载，不能代替首帧验收；也没有通过晴空候选实走或真机性能的结论。
+**南门证据。** P17 的 [日间薄云试验](https://github.com/NJUPT-CS-StuDev/studev/blob/7c595e357725e2fbc8da0cf617e9dcb3feddaeb4/scripts/world/review/south-gate-sky.md) 不是公版包，但同位姿右侧仍可读出一块贴近出檐的四边白板。[同一公版 1.0.2 包的傍晚对照](https://github.com/NJUPT-CS-StuDev/studev/blob/7121a5a0d9efec512b4584d3d7c47aee0f0d03e5/scripts/world/review/south-gate-evening.md) 里方向雾让门洞里的纵深、树干和右侧树冠分开，灰楼和池沿没有泛橙；画面上沿仍有一块像悬屋顶的云。它们是实际引擎候选图，不是发布站首帧。另在匿名发布站正式 1.0.2 首个地形画面复现：白板覆盖上方近半幅，右上漂着小块，楼仍在流送。线上原帧仅留作基准（截图 SHA-256 `4434e007003a455d1c86bdab10a9ecea16389097b5dc3676f4f16386e7e589aa`），不代表晴空候选已经上线、实走或通过真机性能。
 
 ## 南门片打样顺序
 
