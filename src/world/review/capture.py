@@ -152,7 +152,7 @@ async def shoot(url, cfg, out, chrome):
             await b.close()
 
 
-def capture(www, pack, cfg, out, chrome, face_dir=None, control_sha=None):
+def capture(www, pack, cfg, out, chrome, face_dir=None, control_sha=None, *, face_ext="jpg"):
     out.mkdir(parents=True,exist_ok=False)
     with tempfile.TemporaryDirectory() as tmp:
         site=Path(tmp)
@@ -179,13 +179,15 @@ def capture(www, pack, cfg, out, chrome, face_dir=None, control_sha=None):
             'engine_wasm_sha256':sha(sub/'luanti.wasm'),'launcher_sha256':sha(sub/'launcher.js'),
             'camera_overlay_sha256':sha(sub/'packs/camera.pack'),'calibration_sha256':sha(out/'calibration.png'),'game_sha256':sha(out/'game.png')})
     if face_dir:
-        ref=crop(face_dir,(cfg['width'],cfg['height']),cfg['ath'],cfg['atv'],cfg['vfov_deg'],cfg['cube_to_grid_rdf'])
+        ref=crop(face_dir,(cfg['width'],cfg['height']),cfg['ath'],cfg['atv'],cfg['vfov_deg'],
+                 cfg['cube_to_grid_rdf'],face_ext=face_ext)
         ref.save(out/'reference.png')
         both=Image.new('RGB',(cfg['width']*2,cfg['height']))
         both.paste(ref)
         with Image.open(out/'game.png') as game: both.paste(game,(cfg['width'],0))
         both.save(out/'comparison.png')
-        report.update({'faces_sha256':{f:sha(face_dir/f'{f}.jpg') for f in 'frblud'},'reference_sha256':sha(out/'reference.png')})
+        report.update({'faces_sha256':{f:sha(face_dir/f'{f}.{face_ext}') for f in 'frblud'},
+                       'reference_sha256':sha(out/'reference.png')})
     (out/'capture.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     return report
 

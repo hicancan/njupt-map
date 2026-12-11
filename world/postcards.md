@@ -10,12 +10,23 @@
 
 ## 构件和证据交付
 
-当前组装入口（当地机位捕获/独立评审后）：
+先用同一个冷包串行捕获经核准的 20 个机位，避免并行浏览器在云端拿到滞后的画面：
+
+~~~bash
+uv run --locked --with playwright==1.62.0 python -m src.world.review.postcard_capture \
+  --pack build/world/world.pack --sources /path/to/private/png-cubes \
+  --views /path/to/approved-postcard-views.json --bindings /path/to/producer/ground-visual.json \
+  --www /path/to/luanti-wasm/www --chrome /path/to/chromium --out build/postcard-captures
+~~~
+
+视图表用 `views[场景 ID]`，每条登记 `view_status: "framed"`、`source_format: "png"`、实选 `ath`/`atv`/`frustum`、原六面 `faces_sha256` 及该片搭建人 `builder`。绑定的控制文件仍从同目录 `visual/` 读取，不创建第二套相机。可先加 `--dry-run` 不开浏览器，列出全部槽位的缺证原因；低质量空拍或地面定位绝不补猜。正式脚本把通过镜头核验的游戏帧写入对应包 SHA 的 `intake` 子目录。
+
+组装入口（捕获后一次匿名导图，独立评审收回后用同参数再次组装）：
 
 ```bash
 uv run --locked python -m src.world.review.postcards \
-  --pack build/world/world.pack --intake build/postcard-intake \
+  --pack build/world/world.pack --intake build/postcard-captures/<pack-sha>/intake \
   --out build/postcards --previous build/last-release/postcard-report.json --require-release
 ```
 
-首个无明信片前版可省略 `--previous`；诊断首轮不加 `--require-release`。每个场景的 intake 下准备等尺寸 `game.png` 和 `panorama.png`、以及 `capture.json`，其中保存 `scene`、`eligibility: "aligned"`、`builder`、`pack_sha256`、`game_sha256`、`reference_sha256`、`binding_sha256`、`camera_receipt_sha256`；资格必须由已审的相机收据给出，字段不是证明本身。第一次运行先得到匿名并排图。评审后给同槽 `review.json`（`pair_sha256`、`blind: true`、`reviewer`、`identified_place`、`identity_correct`、`material_mismatches`，后者是任何上述实质偏差，不局限于材质）。最后输出包 SHA 下的图与 `postcard-report.json`，保持与 `world.pack`/`places.json` 同版。发布附这些授权裁切与结果，不附私库原始瓦片、照片、访问凭据或源视频。软件截图不替代实体手机性能。此入口自动组装和检查；调用现有无头相机的批量捕获入口仍需连通注册机位，不把人工喂图叫全自动采集。
+首个无明信片前版可省略 `--previous`；诊断首轮不加 `--require-release`。每个场景的 intake 有等尺寸 `game.png` 和 `panorama.png`、`capture.json`，后者绑定照片、游戏包、机位和相机回执摘要。第一次运行先得到匿名并排图。评审后给同槽 `review.json`（`pair_sha256`、`blind: true`、`reviewer`、`identified_place`、`identity_correct`、`material_mismatches`，后者是任何上述实质偏差，不局限于材质）。最后输出包 SHA 下的图与 `postcard-report.json`，保持与 `world.pack`/`places.json` 同版。发布附这些授权裁切与结果，不附私库原始瓦片、照片、访问凭据或源视频。软件截图不替代实体手机性能。

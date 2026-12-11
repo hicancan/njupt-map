@@ -45,7 +45,7 @@ def face_ray(face, x, y, n):
     return math.degrees(math.atan2(r[0], r[2])), math.degrees(math.atan2(r[1], math.hypot(r[0], r[2])))
 
 
-def crop(directory, size, ath, atv, vfov, cube_to_grid_rdf=None):
+def crop(directory, size, ath, atv, vfov, cube_to_grid_rdf=None, *, face_ext="jpg"):
     """Bilinearly sample pixel centers. Only selected faces are decoded, never resized."""
     if cube_to_grid_rdf is None:
         dr = rays(size, ath, atv, vfov)
@@ -62,7 +62,7 @@ def crop(directory, size, ath, atv, vfov, cube_to_grid_rdf=None):
             k = (axis == axis_id) & ((dr[..., axis_id] >= 0) == sign)
             if not np.any(k):
                 continue
-            with Image.open(Path(directory)/f'{face}.jpg') as im:
+            with Image.open(Path(directory)/f'{face}.{face_ext}') as im:
                 if im.width != im.height:
                     raise ValueError(f'non-square {face}')
                 arr = np.asarray(im.convert('RGB'))
