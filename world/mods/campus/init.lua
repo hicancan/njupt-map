@@ -54,6 +54,7 @@ end
 
 -- Bind appearance to stable building IDs without changing column geometry.
 local finishes = dofile(path .. "/materials.lua")(path, H)
+local finished = dofile(path .. "/finished.lua")(path)
 local C = {
     air = core.get_content_id("air"), stone = core.get_content_id("default:stone"),
     dirt = core.get_content_id("default:dirt"), grass = finishes.grass,
@@ -81,6 +82,13 @@ local function column(x, z)
 end
 
 -- is (x,y,z) on the outside of building k? true when a horizontal neighbour is not k at height y
+function campus_world.finished_top(x, z)
+    local f=finished(x,z)
+    if f then return f[3] end
+    local g,wl=column(x,z)
+    return math.max(g,wl or g)+.5
+end
+
 local function edge(k, x, y, z)
 	for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
 		local i = cell(x + d[1], z + d[2])
@@ -98,12 +106,14 @@ core.register_on_generated(function(minp, maxp, seed)
 	for z = minp.z, maxp.z do
 		for x = minp.x, maxp.x do
 			local g, wl, s, k, base, top = column(x, z)
+			local f=finished(x,z)
+			if f then g=f[1] end
 			local floor = g + 1
 			for y = minp.y, maxp.y do
 				local id = C.air
 				if y < g - 3 then id = C.stone
 				elseif y < g then id = C.dirt
-				elseif y == g then id = SURF[s] or C.grass
+				elseif y == g then id = f and f[2] or SURF[s] or C.grass
 				elseif wl and wl > -32768 and y <= wl then id = C.water
 				elseif k > 0 and y >= base and y < top then
 					local h = y - floor

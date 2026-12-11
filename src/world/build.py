@@ -1,5 +1,6 @@
 """Create the browser Luanti data pack, without network access or copying editor files."""
 import argparse
+import json
 from hashlib import sha256
 from io import BytesIO
 import os
@@ -62,7 +63,7 @@ def archive_bytes(files):
     return zstandard.ZstdCompressor(level=19, write_checksum=True).compress(buf.getvalue())
 
 
-def build(root: Path, output: Path, mtg: Path | None):
+def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None):
     root, output = Path(root).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = root / "world"
@@ -75,6 +76,9 @@ def build(root: Path, output: Path, mtg: Path | None):
         meta = compile_columns(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
+        if finished_grade is not None:
+            from .finished_grade import plan
+            plan(root, mod, meta, finished_grade)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
             files[f"{GAME}/minetest-game.rev"] = (revision + "\n").encode("ascii")
@@ -103,11 +107,13 @@ def main():
     p.add_argument("--mtg", type=Path, default=os.getenv("MTG"),
                    help="local checkout containing the commit in world/minetest-game.rev (or $MTG)")
     p.add_argument("--columns-only", action="store_true", help="generate the campus mod without packing MTG")
+    p.add_argument("--finished-grade", type=Path, help="opt-in experimental finished-grade scope JSON")
     args = p.parse_args()
     if not args.columns_only and args.mtg is None:
         p.error("a local Minetest Game checkout (--mtg or MTG) is required; see world/README.md")
     output = args.output or args.root / "build/world"
-    meta = build(args.root, output, None if args.columns_only else args.mtg)
+    spec = json.loads(args.finished_grade.read_bytes()) if args.finished_grade else None
+    meta = build(args.root, output, None if args.columns_only else args.mtg, finished_grade=spec)
     print(f"{meta['w']}×{meta['h']} columns; {len(meta['building_ids']) - 1} buildings")
     if not args.columns_only:
         data = (output / "world.pack").read_bytes()
