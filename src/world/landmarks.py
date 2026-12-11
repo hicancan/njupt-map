@@ -48,14 +48,14 @@ def referenced(node, keys):
     return {node} if isinstance(node, str) and node in keys else set()
 
 
-def building_subjects(root, layers, local, vocabulary):
+def building_subjects(root, layers, local, vocabulary, *, facade_targets=(), facade_surfaces=None):
     signs = lettering.load(root / "twin/vocabulary/glyphs", vocabulary["materials"])
     # Role tags preserve separation even when a facade and a sign use the same paint.
     tagged = {k: replace(s, material="glyph:" + k) for k, s in signs.items()}
     vocab = {**vocabulary, "glyphs": tagged}
     specs = [(g, referenced(g, signs)) for p in sorted((root / "twin/buildings").glob("*.json"))
              if (g := read(p))]
-    specs = [(g, r) for g, r in specs if r]
+    specs = [(g, r) for g, r in specs if r or g["id"] in facade_targets]
     requested = {g["id"] for g, _ in specs}
     props = {f["properties"]["id"]: f for f in layers["buildings"]}
     transitions = read(root / "map/terrain-grade.json").get("entry_transitions", [])
@@ -86,6 +86,11 @@ def building_subjects(root, layers, local, vocabulary):
             shells = sheltered_masses(shells, float(f["properties"]["min_height_m"]))
         built = building.build(g, f["properties"], shells, {}, [], vocab, per_id[owner],
                                entry_transitions=entries, storey_resolver=storeys)
+        if owner in facade_targets:
+            record = f["properties"]
+            high = max(height for _, _, height in building.occupied_volumes(g, shells, per_id[owner]))
+            levels = storeys(g, record["levels"], high, authored=record.get("storey_heights_m"))
+            yield Subject("facade/" + owner, facade_surfaces(built, g, levels), owner)
         for key in sorted(refs):
             part = built.unique["glyph:" + key]
             yield Subject("glyph/" + key, [(signs[key].material, np.array(part.positions))], owner)
@@ -183,20 +188,29 @@ def anchors(e, n, u):
         yield (x + dx, y + dy, z + dz)
 
 
-def build_landmarks(root, mod, header, interior):
+def build_landmarks(root, mod, header, interior, *, facade_targets=()):
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     planes = read_planes(mod/"campus.bin", grid.width, grid.height)
     layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens"))
     bases, reserved = reserve_hosts(mod, interior, grid, planes["base"])
-    return write_landmarks(root, mod, layers, header, grid, planes, bases, reserved)
+    return write_landmarks(root, mod, layers, header, grid, planes, bases, reserved,
+                           facade_targets=facade_targets)
 
 
-def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserved):
+def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserved, *, facade_targets=()):
     origin, ids = header["origin_easting_northing"], header["building_ids"]
     ground, water, building_ids, base, top = (planes[k] for k in ("ground","water","building","base","top"))
     local = lambda geom: project_local(geom, origin)
     vocab = {key: read(root / f"twin/vocabulary/{key}.json") for key in ("materials", "components")}
-    subjects = [*building_subjects(root, layers, local, vocab), *landscape_subjects(root, layers, local, vocab)]
+    if missing := set(facade_targets) - (set(ids) - {""}):
+        raise ValueError(f"facade study has no world buildings: {sorted(missing)}")
+
+    def facade_surfaces(built, grammar, floors):
+        from .facades import surfaces
+        return surfaces(built, grammar, vocab, floors, grid, planes, shell_bases, ids.index(built.id))
+
+    subjects = [*building_subjects(root, layers, local, vocab, facade_targets=facade_targets,
+                                   facade_surfaces=facade_surfaces), *landscape_subjects(root, layers, local, vocab)]
     palette = sorted({mat for s in subjects for mat, _ in s.surfaces})
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
