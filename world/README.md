@@ -20,7 +20,7 @@ luanti/
   games/njupt/game.conf
   games/njupt/minetest-game.rev
   games/njupt/mods/{default,...}/
-  games/njupt/mods/campus/{init.lua,mod.conf,campus.json,campus.bin,textures/...}
+  games/njupt/mods/campus/{init.lua,materials.lua,mod.conf,campus.json,campus.bin,materials.json,textures/...}
   worlds/njupt/{world.mt,map_meta.txt}
 ```
 
@@ -42,10 +42,27 @@ luanti/
 | building | u16 | 5N | 对应 building_ids、names 的零基索引；0 表示无楼 |
 | base | i16 | 7N | 获胜体块的起始 y，包含；无楼时忽略 |
 | top | i16 | 9N | 获胜体块的终止 y，不含；无楼为 −32768 |
-| colour | u8 | 11N | 外墙色，对应 palette 中的零基索引；无楼时忽略 |
+| colour | u8 | 11N | 旧版量化外墙预览色（palette 的零基索引），用于兼容；游戏实际外观以 materials.json 为准 |
 
 - `surfaces` 固定顺序：grass, green, paving, concrete, asphalt, path, steps, water。覆盖顺序从低至高为背景草地、绿地、铺装、场地、按道路类排序的道路、水域。河湖以 water 平面判定水位，不以水底材质猜测；绿地与背景草地即使同色，在游戏中的节点 ID 也不同。
 - `building_ids[0] = names[0] = ""`（此处为零基数组记法）；稳定身份取来自原图层的 building ID，不取可重复的显示名。编号是本包局部的，不跨版本缓存。多个体块在一列重叠时保留绝对顶面最高者，其 base/top/colour 一起生效；同高不覆盖先读记录。参见 `campus.json.arrays`、`building_ids`、`palette`。多个建筑使用同一屋顶节点，因此单凭屋顶颜色不能还原楼号。
 - `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
 
 `build/world/mods/campus/` 保留与包内一致的生成模组供逐格检查。俯视数据比对衡量列的地表类和建筑编号；它不能替代在 Luanti 中实际生成节点和进入游戏的验证。
+
+## 材质与节点核验
+
+`materials.json`（version 1）按稳定楼号将建筑关联到墙和屋顶，而不是按旧调色板上色。优先读取 `twin/buildings/*.json` 的 `wall` 和 `roof.material`；宿舍继承 `_profiles/residences.json` 的 `wall` 和 `roof_material`。地面按 `twin/landscape/ground.json` 绑定。地表类的节点 ID 来自 `surface_nodes`：例如普通草和绿地、广场铺装和步道可以同材质，仍可从地图节点分辨。顶层按屋面材质生成，中间楼板不涂成屋面。
+
+所有校园饰面的 64×64 PNG 均由 `twin/vocabulary/materials.json` 的基色、图案和稳定种子绘制；砖／瓷砖／铺地按给定尺寸取整到每米整数个重复，用抗锯齿计算缝宽及缝色。未使用照片、视频或第三方贴图。输出是方块世界的视觉近似，不是测绘材质采样。
+
+```bash
+# 从已生成的模组读取真实纹理，生成 2× 最近邻样张（不是客户端截图）。
+uv run --locked python -m src.world.materials build/world/mods/campus build/world/qa/materials.png
+# 若需核验实际引擎节点：将 world.pack 解至临时目录，下例 work 是其 luanti 根目录。
+# 安装只读采样的测试模组到临时世界；启动服务端会写临时存档，勿用于玩家存档。
+uv run --locked python -m src.world.tools.material_probe work/games/njupt/mods/campus work/worlds/njupt
+MINETEST_GAME_PATH="$PWD/work/games" luantiserver --world "$PWD/work/worlds/njupt" --gameid njupt
+```
+
+探针等候地图实际生成，核对每种在用地表类、墙面及屋面的节点名和引擎登记纹理；全部通过时打印 `MATERIALS_VERIFIED <数量>` 并退出。
