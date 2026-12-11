@@ -1,0 +1,156 @@
+{
+  "scene": "xl_gro_xzl",
+  "status": "fixed_landmark_identified_camera_not_validated",
+  "source_repo": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "appearance": "A distinctly asymmetrical upright dark-red lettered rock stands on the rectangular lawn west of the administrative wings. Its base, standing volume and long side shadow can also be distinguished in the distant teaching-district aerial; the inscription is not legible there.",
+  "points": [
+    {
+      "scene": "xl_gro_xzl",
+      "face": "b",
+      "face_size": 3328,
+      "native_rgb_sha256": "a4d1a14783e3ce2d2fdfd2f84b2db0e56c6a81ec4a6937aaf05828a7ee2489f4",
+      "points": [
+        {
+          "feature": "courtyard_monolith_toe",
+          "pixel800": [
+            488.5,
+            402.6
+          ],
+          "native_px": [
+            2033.74,
+            1676.396
+          ],
+          "source_path": "panos/xzl.tiles/b/l3/4/l3_b_4_4.jpg",
+          "source_tile_sha256": "399f25d6fb8ea8648edfe20dffc1130e43fcc90259f1a4d2ca602a926a5245a7",
+          "git_blob": "0d9814e32168f59c83ebe71eca83b0dd15b4a781"
+        }
+      ]
+    },
+    {
+      "scene": "xl_air_jxlq",
+      "face": "b",
+      "face_size": 2560,
+      "native_rgb_sha256": "f1ae44bcd8220096e8c59dd3fa3b5b878904344e34ed0d86f0b11acc42f628c2",
+      "points": [
+        {
+          "feature": "north_front_east_toe",
+          "pixel800": [
+            390.4,
+            511.2
+          ],
+          "native_px": [
+            1250.38,
+            1636.94
+          ],
+          "source_path": "panos/jxlq.tiles/b/l3/4/l3_b_4_3.jpg",
+          "source_tile_sha256": "ea89b0f3f8c80ea18bb8f34b71683ea9ec9ba6fdb6bdd29521ff262154fd2a5e",
+          "git_blob": "fd06ee79ae2700bf31fe2ec48ff9d23f1bcaf11a"
+        },
+        {
+          "feature": "north_front_west_toe",
+          "pixel800": [
+            500.8,
+            504.8
+          ],
+          "native_px": [
+            1603.66,
+            1616.46
+          ],
+          "source_path": "panos/jxlq.tiles/b/l3/4/l3_b_4_4.jpg",
+          "source_tile_sha256": "de7c18a6445d315430528c6598a125e1630d1a61288312e867b19b446d905d84",
+          "git_blob": "7a890380fd5e7d7ee73203863215888f88ecf7af"
+        },
+        {
+          "feature": "south_front_west_toe",
+          "pixel800": [
+            518.5,
+            488.7
+          ],
+          "native_px": [
+            1660.3,
+            1564.94
+          ],
+          "source_path": "panos/jxlq.tiles/b/l3/4/l3_b_4_4.jpg",
+          "source_tile_sha256": "de7c18a6445d315430528c6598a125e1630d1a61288312e867b19b446d905d84",
+          "git_blob": "7a890380fd5e7d7ee73203863215888f88ecf7af"
+        },
+        {
+          "feature": "courtyard_monolith_toe",
+          "pixel800": [
+            525.15,
+            495.9
+          ],
+          "native_px": [
+            1681.58,
+            1587.98
+          ],
+          "source_path": "panos/jxlq.tiles/b/l3/4/l3_b_4_4.jpg",
+          "source_tile_sha256": "de7c18a6445d315430528c6598a125e1630d1a61288312e867b19b446d905d84",
+          "git_blob": "7a890380fd5e7d7ee73203863215888f88ecf7af"
+        }
+      ]
+    }
+  ],
+  "point_semantics": {
+    "ground_toe": "middle of silhouette at grass contact; no plinth corners assumed. The facing horizontal dimension is wide; aerial nearly sees its side. The centre-of-face reading is a proxy for a physical centre, not millimetric.",
+    "fit": "Two ends of the same northern wing; eastern front lower plinth is visible, western lower corner partly behind a tree and extrapolated along wall edge. Ground elevation is project DEM. Use exactly two ends for an exploratory local 2D similarity, NEVER count them as independent confirmation.",
+    "withheld": "Whole south wing NW toe with map vertex; large lawn inscription rock with native ground bearing from frozen ground camera; neither fits similarity. Do not train an azimuth, eye level or local affine warp on either one."
+  },
+  "frozen_station": {
+    "xy_m": [
+      -159.49583,
+      -850.69127
+    ],
+    "source": "admin-horizontal-holdout.json + admin skyline plumb; conditional previous horizontal pose; 1.55 m nominal altitude from helper was not used in either azimuth or implied eye calculation",
+    "observed_ground_grid_az_deg": -64.72061
+  },
+  "map_inputs_sha256": {
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "bindings/panoramas/aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317"
+  },
+  "local_trial": {
+    "aerial_prior_stone_xy_m": [
+      -165.80531,
+      -823.95259
+    ],
+    "raw_south_map_error_m": 19.7325,
+    "raw_vs_ground_az_error_deg": 51.4435,
+    "local_similarity_scale": 1.12816,
+    "local_similarity_rotation_deg": -9.0158,
+    "locally_registered_stone_xy_m": [
+      -182.39097,
+      -834.14503
+    ],
+    "south_held_building_map_error_m": 7.5869,
+    "stone_held_az_error_deg": 10.5761,
+    "distance_stone_from_frozen_station_m": 28.248,
+    "implied_eye_agl_m": 0.4392
+  },
+  "vertical_reading_sensitivity": {
+    "trials": 36,
+    "ranges": {
+      "south_held_building_map_error_m": [
+        4.5084,
+        15.2799
+      ],
+      "stone_held_az_error_deg": [
+        -11.2778,
+        27.2341
+      ],
+      "implied_eye_agl_m": [
+        0.3683,
+        0.5163
+      ]
+    },
+    "units": "degree, meter; not confidence bounds; common systematic error and toe-shape bias unmodeled"
+  },
+  "other_views": {
+    "xl_air_nanmen/b": "foreground northern wing roof screens central stone lawn; outer grass strips distinct",
+    "xl_air_xybq/f,r": "no confidently unique stone toe through nearby rooflines",
+    "xl_air_xuekelou/r": "tree canopy screens grade at identified wing",
+    "xl_air_dssd/f": "foreground roofs hide courtyard grade",
+    "xl_gro_flower/r": "annex and grass verge visible; individual trees and a low black object on turf do not independently identify a fixed surveyed toe"
+  },
+  "final_pose": null,
+  "decision": "A second native view supports identity. Two-point similarity helps ground bearing but fails held southern building and stone; do not use rough aerial or implied height as a measured pose. Need another clear oblique courtyard view, a surveyed stone/step foot, or independent near-grade correspondences on separate objects."
+}

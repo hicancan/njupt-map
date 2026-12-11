@@ -1,0 +1,358 @@
+{
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "scene": "xl_gro_qizi",
+  "site_read": "Three flag masts rise behind a clipped red hedge. The rigid axial finial protrudes beyond the cloth in the south-gate nadir. In the viewer-facing frame, the pale rim at the eastern steel mast foot is the single metal–plinth transition that remains pickable; the other two are hidden among leaves. An additional line of white bollards borders the crossing, but repeat spacing and planted interruptions prevent a source-independent ordinal match. No such match was used.",
+  "convention": "All source-face picks use zero-indexed pixel centres on an 800-square face; triple views of mast tips and the east base were verified separately. Panels are fixed still panoramas. The southern nadir is assumed level as in the authored calibration; no camera is adjusted in this test. No wheel, person, foliage or flag cloth is used for triangulation.",
+  "observations": [
+    {
+      "id": "east_white_mast",
+      "group": "mast_finials",
+      "views": {
+        "xl_gro_nm": [
+          "u",
+          455.2,
+          762.3
+        ],
+        "xl_gro_nmwai": [
+          "f",
+          387.6,
+          259.4
+        ],
+        "xl_gro_qizi": [
+          "u",
+          332.75,
+          789.5
+        ],
+        "xl_air_nanmen": [
+          "d",
+          679.5,
+          447.0
+        ]
+      }
+    },
+    {
+      "id": "centre_red_mast",
+      "group": "mast_finials",
+      "views": {
+        "xl_gro_nm": [
+          "u",
+          395.4,
+          750.8
+        ],
+        "xl_gro_nmwai": [
+          "f",
+          401.5,
+          254.6
+        ],
+        "xl_gro_qizi": [
+          "u",
+          389.4,
+          787.1
+        ],
+        "xl_air_nanmen": [
+          "d",
+          680.3,
+          455.2
+        ]
+      }
+    },
+    {
+      "id": "west_dark_mast",
+      "group": "mast_finials",
+      "views": {
+        "xl_gro_nm": [
+          "u",
+          334.3,
+          760.4
+        ],
+        "xl_gro_nmwai": [
+          "f",
+          419.35,
+          260.7
+        ],
+        "xl_gro_qizi": [
+          "f",
+          445.5,
+          6.2
+        ],
+        "xl_air_nanmen": [
+          "d",
+          677.7,
+          463.5
+        ]
+      }
+    },
+    {
+      "id": "east_metal_foot",
+      "group": "mast_bases",
+      "views": {
+        "xl_air_nanmen": [
+          "d",
+          643.15,
+          442.0
+        ],
+        "xl_gro_nm": [
+          "f",
+          457,
+          437.55
+        ],
+        "xl_gro_qizi": [
+          "f",
+          335.46,
+          420.63
+        ]
+      }
+    },
+    {
+      "id": "centre_metal_foot",
+      "group": "mast_bases",
+      "views": {
+        "xl_air_nanmen": [
+          "d",
+          642.2,
+          449.12
+        ],
+        "xl_gro_nm": [
+          "f",
+          391.3,
+          434.3
+        ]
+      }
+    },
+    {
+      "id": "west_metal_foot",
+      "group": "mast_bases",
+      "views": {
+        "xl_air_nanmen": [
+          "d",
+          640.45,
+          455.95
+        ],
+        "xl_gro_nm": [
+          "f",
+          324.84,
+          436.87
+        ]
+      }
+    }
+  ],
+  "faces": {
+    "xl_gro_nm/u": {
+      "scene": "xl_gro_nm",
+      "face": "u",
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "b133412d0e9f32902bdff7374f2ed185e984571b944145f932732f76292df5bb"
+    },
+    "xl_gro_nmwai/f": {
+      "scene": "xl_gro_nmwai",
+      "face": "f",
+      "size": [
+        1792,
+        1792
+      ],
+      "rgb_sha256": "7b300efb0e463a222d7685d61760f6f039715ac9798f03b3714a15529a080d02"
+    },
+    "xl_gro_qizi/u": {
+      "scene": "xl_gro_qizi",
+      "face": "u",
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "885ff081507257d15f2e98e114aed9bb12dc97e9b13de98df797319ea6453820"
+    },
+    "xl_air_nanmen/d": {
+      "scene": "xl_air_nanmen",
+      "face": "d",
+      "size": [
+        2560,
+        2560
+      ],
+      "rgb_sha256": "d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245"
+    },
+    "xl_gro_qizi/f": {
+      "scene": "xl_gro_qizi",
+      "face": "f",
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "9a20de3577bd5e50b67302813480cadfc2515aeeec2c3b23a121e6a673922763"
+    },
+    "xl_gro_nm/f": {
+      "scene": "xl_gro_nm",
+      "face": "f",
+      "size": [
+        3200,
+        3200
+      ],
+      "rgb_sha256": "4162af9ef826644845939e10fa3981e08e4f359d06e2dcab4bc313fa908f7b44"
+    }
+  },
+  "scope": "Cross-station comparison; authored Q XY/attitude held fixed. Individual mast picks do not certify height. A common local aerial offset on three physically co-located finials is not an independent test of a panorama-wide bias or capture-date effects. Exact cause and full pose remain open; no stamp, no change to station or geometry.",
+  "results": {
+    "triangulations": [
+      {
+        "id": "east_white_mast",
+        "xl_gro_nm+xl_air_nanmen": {
+          "xyz_m": [
+            61.26171,
+            -871.31742,
+            -2.49307
+          ],
+          "skew_m": 0.46289,
+          "qizi_implied_eye_m": -14.55742,
+          "eye_range_for_one_pixel_nadir_pick_uncertainty_m": [
+            -16.89064,
+            -12.28762
+          ]
+        },
+        "xl_gro_nm+xl_gro_nmwai": {
+          "xyz_m": [
+            61.65475,
+            -872.02844,
+            -3.10171
+          ],
+          "skew_m": 0.65849,
+          "qizi_implied_eye_m": -15.87177,
+          "aerial_observed_minus_predicted_pixel800": [
+            -2.67076,
+            1.938
+          ]
+        },
+        "xl_gro_nmwai+xl_air_nanmen": {
+          "xyz_m": [
+            61.53235,
+            -871.62006,
+            -3.2703
+          ],
+          "skew_m": 0.8228,
+          "qizi_implied_eye_m": -15.63401
+        }
+      },
+      {
+        "id": "centre_red_mast",
+        "xl_gro_nm+xl_air_nanmen": {
+          "xyz_m": [
+            59.40528,
+            -870.40952,
+            -0.77035
+          ],
+          "skew_m": 0.06216,
+          "qizi_implied_eye_m": -12.33908,
+          "eye_range_for_one_pixel_nadir_pick_uncertainty_m": [
+            -15.30986,
+            -9.38429
+          ]
+        },
+        "xl_gro_nm+xl_gro_nmwai": {
+          "xyz_m": [
+            59.97272,
+            -872.02035,
+            -2.66913
+          ],
+          "skew_m": 1.02203,
+          "qizi_implied_eye_m": -15.76747,
+          "aerial_observed_minus_predicted_pixel800": [
+            -1.66492,
+            2.38931
+          ]
+        },
+        "xl_gro_nmwai+xl_air_nanmen": {
+          "xyz_m": [
+            59.92918,
+            -871.7873,
+            -2.7397
+          ],
+          "skew_m": 1.0849,
+          "qizi_implied_eye_m": -15.60903
+        }
+      },
+      {
+        "id": "west_dark_mast",
+        "xl_gro_nm+xl_air_nanmen": {
+          "xyz_m": [
+            57.47091,
+            -871.39382,
+            -2.34268
+          ],
+          "skew_m": 0.08973,
+          "qizi_implied_eye_m": -14.6625,
+          "eye_range_for_one_pixel_nadir_pick_uncertainty_m": [
+            -16.87578,
+            -12.53176
+          ]
+        },
+        "xl_gro_nm+xl_gro_nmwai": {
+          "xyz_m": [
+            58.0968,
+            -872.34683,
+            -3.32208
+          ],
+          "skew_m": 0.96472,
+          "qizi_implied_eye_m": -16.35385,
+          "aerial_observed_minus_predicted_pixel800": [
+            -1.88734,
+            2.44556
+          ]
+        },
+        "xl_gro_nmwai+xl_air_nanmen": {
+          "xyz_m": [
+            58.02865,
+            -872.04914,
+            -3.33302
+          ],
+          "skew_m": 1.08826,
+          "qizi_implied_eye_m": -16.1051
+        }
+      },
+      {
+        "id": "east_metal_foot",
+        "xl_gro_nm+xl_air_nanmen": {
+          "xyz_m": [
+            61.07196,
+            -871.88606,
+            -16.60019
+          ],
+          "skew_m": 0.47477,
+          "qizi_implied_eye_m": -15.80883,
+          "eye_range_for_one_pixel_nadir_pick_uncertainty_m": [
+            -15.84763,
+            -15.76979
+          ]
+        }
+      },
+      {
+        "id": "centre_metal_foot",
+        "xl_gro_nm+xl_air_nanmen": {
+          "xyz_m": [
+            59.23279,
+            -871.90052,
+            -16.49426
+          ],
+          "skew_m": 0.42309
+        }
+      },
+      {
+        "id": "west_metal_foot",
+        "xl_gro_nm+xl_air_nanmen": {
+          "xyz_m": [
+            57.39039,
+            -871.83184,
+            -16.56893
+          ],
+          "skew_m": 0.31382
+        }
+      }
+    ],
+    "top_base_xy_same_mast_drift_m": [
+      0.59947,
+      1.50094,
+      0.44536
+    ],
+    "same_east_mast_tip_vs_foot_eye_disagreement_m": 1.25141
+  }
+}

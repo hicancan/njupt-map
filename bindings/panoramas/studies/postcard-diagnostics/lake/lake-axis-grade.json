@@ -1,0 +1,242 @@
+{
+  "scene": "xl_gro_huayuan2",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "source_faces": {
+    "xl_gro_huayuan2/f": {
+      "rgb_sha256": "be2f87189b8882f4284f4978bcee2fb4a30c10f674fd48463b8febcdfa559c22",
+      "png_sha256": "137acc91ae5f3f53b047573d2981536695d1ee43d4136bbb16ab9cf866d22c69",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_huayuan2/r": {
+      "rgb_sha256": "a1db7b770918f6a996ce2a216748140e040a85f3c26e5a192d8382057f392878",
+      "png_sha256": "e785d1e22857996e4fb8f51f9128342f87f141edeb313f6312ae6cfab19b3af3",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_huayuan2/b": {
+      "rgb_sha256": "f09a2f0580980c85678d76a496ec41c20402c5d80427e3a6f668e71e78b35f45",
+      "png_sha256": "c3bcb1b9a1852a08cbb2393050316ea6dcecd47d1c9a80194da12b2916c51dd9",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_huayuan2/l": {
+      "rgb_sha256": "30acc6c6321c4d8a617bd4f71b53eb2de91c45b56667bb66ffd045c99583b213",
+      "png_sha256": "37499f4e702dacb323a57980f5a5c7ccd3f5f2dcccc26fa553797bafbfac0f38",
+      "size": [
+        3200,
+        3200
+      ]
+    }
+  },
+  "teaching2_cornices": [
+    [
+      330.5,
+      312.375,
+      0.8280000000000001,
+      29.872608928201206
+    ],
+    [
+      330.5,
+      298.375,
+      1.00264,
+      29.11317819289427
+    ],
+    [
+      330.5,
+      329.125,
+      0.6108800000000001,
+      13.541298565463174
+    ],
+    [
+      330.5,
+      320.125,
+      0.71472,
+      11.786397206992289
+    ]
+  ],
+  "vertical_objects": [
+    {
+      "face": "f",
+      "pixels": [
+        [
+          266.75,
+          375
+        ],
+        [
+          266.5,
+          425
+        ]
+      ],
+      "object": "fit: front blue path-lamp shaft above its flared base"
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          316.5,
+          297
+        ],
+        [
+          316.5,
+          339
+        ]
+      ],
+      "object": "hold: Teaching 2 gallery end jamb below roof lip"
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          771.75,
+          322
+        ],
+        [
+          770,
+          358
+        ]
+      ],
+      "object": "hold: Teaching 3 cream/russet facade pilaster, same positive-contrast edge"
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          126.75,
+          369
+        ],
+        [
+          130.28,
+          429
+        ]
+      ],
+      "object": "hold: distinct rear blue lamp shaft, blue-pixel centre"
+    }
+  ],
+  "teaching2_roof_proxy_uv": [
+    310,
+    282.5
+  ],
+  "teaching2_grade_band_v_interval": [
+    383,
+    390
+  ],
+  "what_is_visible_zh": "树下前后各有一根细蓝色路灯；望回去，路灯后能看到教2伸出的走廊、教3墙角的竖向装饰条。两栋楼的纵向檐线在两组近乎相对的立面上都可追踪。教2外墙上下边不等于地图立面边，墙脚被树篱阻断。",
+  "scope": "Gallery direction + one metal lamp. Separate jamb/pilaster/post left out. Grade interval is a visible band near the occluded base, not a surveyed point. Height excess falsifies treating eave/footprint/DEM as exact. No production pose or walk-through.",
+  "results": [
+    {
+      "cornices": 2,
+      "vanishing_px": [
+        410.6649,
+        378.7515
+      ],
+      "heading_pitch_roll_deg": [
+        87.0435,
+        2.989,
+        0.7063
+      ],
+      "plumb_signed_departure_deg": [
+        0.0,
+        -0.0846,
+        -0.4977,
+        -1.6944
+      ],
+      "conditional_xy_m": [
+        113.858,
+        -590.728
+      ],
+      "range_to_mapped_corner_m": 92.96,
+      "conditional_grade_band_eye_project_z_m": [
+        -14.828,
+        -13.242
+      ],
+      "inferred_wall_eave_height_range_m": [
+        22.465,
+        24.052
+      ],
+      "authored_upper_form_m": 18.6,
+      "apparent_vs_authored_height_m": [
+        3.865,
+        5.452
+      ]
+    },
+    {
+      "cornices": 3,
+      "vanishing_px": [
+        408.8473,
+        377.0553
+      ],
+      "heading_pitch_roll_deg": [
+        87.3036,
+        3.2299,
+        0.7863
+      ],
+      "plumb_signed_departure_deg": [
+        -0.0,
+        -0.114,
+        -0.7198,
+        -1.6251
+      ],
+      "conditional_xy_m": [
+        112.699,
+        -591.478
+      ],
+      "range_to_mapped_corner_m": 91.643,
+      "conditional_grade_band_eye_project_z_m": [
+        -14.442,
+        -12.877
+      ],
+      "inferred_wall_eave_height_range_m": [
+        22.126,
+        23.691
+      ],
+      "authored_upper_form_m": 18.6,
+      "apparent_vs_authored_height_m": [
+        3.526,
+        5.091
+      ]
+    },
+    {
+      "cornices": 4,
+      "vanishing_px": [
+        408.1665,
+        376.2826
+      ],
+      "heading_pitch_roll_deg": [
+        87.401,
+        3.3397,
+        0.8227
+      ],
+      "plumb_signed_departure_deg": [
+        0.0,
+        -0.1274,
+        -0.821,
+        -1.5935
+      ],
+      "conditional_xy_m": [
+        112.273,
+        -591.754
+      ],
+      "range_to_mapped_corner_m": 91.16,
+      "conditional_grade_band_eye_project_z_m": [
+        -14.268,
+        -12.711
+      ],
+      "inferred_wall_eave_height_range_m": [
+        22.001,
+        23.557
+      ],
+      "authored_upper_form_m": 18.6,
+      "apparent_vs_authored_height_m": [
+        3.401,
+        4.957
+      ]
+    }
+  ]
+}

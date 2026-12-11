@@ -1,0 +1,239 @@
+{
+  "scene": "xl_gro_nan2crossroad_day",
+  "crosscheck": "xl_gro_nan2crossroad_night",
+  "third_view": "xl_gro_tsg_st",
+  "source_sha": "85768499bc303656574d180da65413a133bb1f40",
+  "night_face_rgb_sha256": {
+    "f": "f5d51cdfab7ef029cacb7457dbaee85bec11a07d1ed1780e5b01d3ce08b721c9",
+    "r": "9815d81d45f972e885f874fa804a808d20fde6bfa66dedd37ab0b69be830c586",
+    "l": "ffe2a1ecfdf6daa89ca48f31e5192444131fa84a8375b334aff94baba195e192"
+  },
+  "third_back_face_rgb_sha256": "0ff2a367c2f699d7a82e7b60d74a163ae71fb26c2040243f0a8083c39ea01fcc",
+  "physical_identity": "Both images show the same two-colour portrait banner with dark shaft on the NE corner, turn of red hedges, cafeteria visitor sign to its right and library white piers across the road. In the zebrastreet third photo, the shaft near the curb is occluded above its banner by tree foliage. It cannot provide a third independently levelled upper end.",
+  "night_building_edge_controls": [
+    {
+      "face": "l",
+      "id": "student_services_continuous_pier",
+      "seed": [
+        [
+          102.28,
+          311
+        ],
+        [
+          103.3,
+          399
+        ]
+      ],
+      "pixels": [
+        [
+          103.207,
+          310.9893
+        ],
+        [
+          103.958,
+          398.9924
+        ]
+      ],
+      "role": "fit",
+      "native_edge_samples": 257
+    },
+    {
+      "face": "f",
+      "id": "LAN12_nearest_wing_edge",
+      "seed": [
+        [
+          678.2,
+          139
+        ],
+        [
+          675.45,
+          287
+        ]
+      ],
+      "pixels": [
+        [
+          678.3138,
+          139.0021
+        ],
+        [
+          675.3874,
+          286.9988
+        ]
+      ],
+      "role": "fit",
+      "native_edge_samples": 235
+    },
+    {
+      "face": "l",
+      "id": "library_bay2",
+      "seed": [
+        [
+          75.92,
+          310
+        ],
+        [
+          77.2,
+          399
+        ]
+      ],
+      "pixels": [
+        [
+          76.7978,
+          309.9874
+        ],
+        [
+          78.0547,
+          398.9877
+        ]
+      ],
+      "role": "holdout",
+      "native_edge_samples": 69
+    },
+    {
+      "face": "l",
+      "id": "library_bay4",
+      "seed": [
+        [
+          146.7,
+          329
+        ],
+        [
+          147.3,
+          397
+        ]
+      ],
+      "pixels": [
+        [
+          147.0903,
+          328.9966
+        ],
+        [
+          147.6089,
+          396.9973
+        ]
+      ],
+      "role": "holdout",
+      "native_edge_samples": 203
+    }
+  ],
+  "night_independent_arch_err_deg": [
+    0.16802,
+    0.1051
+  ],
+  "night_humps": [
+    {
+      "original": "west_edge_of_north_hump",
+      "face": "l",
+      "px": [
+        439.2,
+        425.6
+      ]
+    },
+    {
+      "original": "northern_hump_at_centre_stripe",
+      "face": "l",
+      "px": [
+        510.5,
+        425.6
+      ]
+    },
+    {
+      "original": "west_edge_of_south_hump",
+      "face": "r",
+      "px": [
+        623.0,
+        427.1
+      ]
+    },
+    {
+      "original": "southern_hump_at_centre_stripe",
+      "face": "r",
+      "px": [
+        529.0,
+        423.9
+      ]
+    }
+  ],
+  "night_ramp_fit_bearing_deg": [
+    0.25527,
+    0.24588,
+    0.24025,
+    0.23095
+  ],
+  "night_xy_yaw": [
+    170.77467,
+    -260.37916,
+    71.72009
+  ],
+  "day_to_night_xy_m": 0.97516,
+  "north_streetlamp_prespecified_crosssections": {
+    "day": [
+      [
+        691.5,
+        204.0
+      ],
+      [
+        702.5,
+        422.0
+      ]
+    ],
+    "night": [
+      [
+        787.85,
+        270
+      ],
+      [
+        791.85,
+        407
+      ]
+    ],
+    "night_edges_x_at_y": [
+      [
+        270,
+        783.6,
+        792.1
+      ],
+      [
+        407,
+        786.7,
+        797.0
+      ]
+    ]
+  },
+  "both_signed_plumb_plane_deg": [
+    -1.54103,
+    -2.82669
+  ],
+  "plane_intersection_condition": {
+    "separation_deg": 1.88475,
+    "inferred_lean_from_vertical_deg": 43.05673,
+    "interpretation": "Small baseline and nearly coincident planes make the inferred 3-D axis unusable; the angular discrepancy may include pano stitching. Two image-plane offsets of the same sign do not establish measured real 3-D pole lean."
+  },
+  "orthogonal_day_ground_only_test": {
+    "fit_object_groups": [
+      "north_arm_hump",
+      "south_arm_hump"
+    ],
+    "fit_xyz_yaw_pitch_roll": [
+      170.58872,
+      -261.33937,
+      -12.94009,
+      77.67929,
+      -0.61248,
+      1.58386
+    ],
+    "complete_west_hump_angular_holdout_deg": 0.93103,
+    "all_vertical_abs_plane_degrees": {
+      "library_dark_pier_2": 0.21511,
+      "library_dark_pier_3": 0.27649,
+      "lan12_nearest_wing_outside": 0.06832,
+      "library_vertical_panel_pier_4": 0.17197,
+      "library_wing_corner_above_trees": 0.45803,
+      "south_avenue_lamp": 1.36876,
+      "north_avenue_lamp": 0.86335,
+      "cctv_pole": 0.09407
+    },
+    "limitation": "No vertical feature from any facade or mast used in this fit. All five architectural edges agree within 0.46 deg, but the opposite street lamp still fails by 1.37 deg. Do not tune pitch/roll to select the favourable mast."
+  },
+  "decision": "Keep original diagnostic. Independent station-identity and surface checks pass; do not use two near-coincident snapshots as evidence that the northern mast is physically inclined. A more distant unobscured view of both shaft endpoints is required if using that lamp to infer gravity. Camera support does not grant rendered/world signoff."
+}

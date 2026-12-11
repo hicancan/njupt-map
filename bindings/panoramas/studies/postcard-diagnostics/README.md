@@ -52,5 +52,20 @@ measurements and conflicting controls remain in Git.
   path being above water. The negative normalized heights reject that tilt
   without relying on the authored roof height. This is not a new pose.
 
+- **Administration stone.** The red-character monument and its grass-level
+  foot are recognizable in the ground view and the teaching aerial. A local
+  tie to the north wing leaves the south wing 7.59 m off; the monument then
+  implies just 0.37–0.52 m eye height across 36 pixel-pick perturbations.
+- **Library junction.** Two library eaves are virtually orthogonal, and the
+  held-out avenue stone seams align to within 1.07°. Three visible verges
+  support an eye 1.06 m above terrain; the fourth misses by up to 0.417 m.
+- **Flagpole's east foot.** It is visible at the pale base, unlike both other
+  feet. It corroborates the two-ground-image pole-top estimate within 0.063 m
+  but disagrees with the independent stone bollards by 1.641 m.
+- **Willow Lake.** Two blue lamps are distinct objects. A solution from the
+  front lamp and Teaching 2 eaves predicts the held-out Teaching 2 column and
+  Teaching 3 trim closely; the rear lamp still misses by 1.694°, and the
+  authored eave height is 3.87–5.45 m lower than the photo-implied range.
+
 All photography stays in its authorized private observation store. These
 studies have not compared any game render, walked a route or judged graphics.

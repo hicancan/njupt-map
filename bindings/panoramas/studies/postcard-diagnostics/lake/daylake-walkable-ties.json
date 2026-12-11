@@ -1,0 +1,83 @@
+{
+  "scene": "xl_gro_ylhj_day",
+  "result": "walkable terrace visually recognized; zero independent point-height controls accepted",
+  "primary_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "face_crops": {
+    "ground_right": {
+      "filename": "r.jpg",
+      "materialized_image_sha256": "984351d4ae82d59e6810de9af38a20257d00a2e2e90575628ea18a61226643d0",
+      "size": [
+        3328,
+        3328
+      ],
+      "native_crop_ltrb": [
+        0,
+        1180,
+        3328,
+        3200
+      ]
+    },
+    "ground_left": {
+      "filename": "l.jpg",
+      "materialized_image_sha256": "5f2b60c99aa2fe9e39474f6ee48fba5430c822cf55bbb6a7ff14752c88a8e882",
+      "size": [
+        3328,
+        3328
+      ],
+      "native_crop_ltrb": [
+        0,
+        1180,
+        3328,
+        3200
+      ]
+    },
+    "south_gate_air": {
+      "filename": "f.png",
+      "materialized_image_sha256": "25fda6079042a0a9d11a2ab7bbb0a823d53220af3851d1f1150cc2c86d7a829a",
+      "size": [
+        2560,
+        2560
+      ],
+      "native_crop_ltrb": [
+        397,
+        1940,
+        577,
+        2030
+      ]
+    },
+    "teaching_air": {
+      "filename": "r.png",
+      "materialized_image_sha256": "b9571badfcb525d015c86a7bbc13bca150832bd6a2fce7f848ac9469a8d1cdbd",
+      "size": [
+        2560,
+        2560
+      ],
+      "native_crop_ltrb": [
+        1845,
+        1656,
+        1968,
+        1720
+      ]
+    }
+  },
+  "visual_review": [
+    "Ground right: from a broad paved landing, a narrow lower path recedes along the lake. A stone seat/knee-wall bends along the water; on the opposite edge grass cuts sharply into the near paved landing. In the far distance the path curves.",
+    "Ground left: three or more risers are visible leading to an offset raised balcony. The wing and seats flank the stairs; the actual stair toe and top landing are distinct surfaces.",
+    "Both aerials identify the east-bank strip by the regularly interrupted seat line, widening beside the grove and pointed end. In the teaching view the stair treads and grass-side right angle are unresolved or hidden. The visible dark gaps along the water are repeated and not the foot of a riser. The high rim and foot of the narrow walk cannot be identified at the same pixel."
+  ],
+  "attempted_control_families": [
+    {
+      "target": "square grass/paving corner at broad landing",
+      "failure": "clear on ground_right, no identifiable identical grass corner on teaching_air (canopy/shadow)"
+    },
+    {
+      "target": "toe of stair to separately raised wing",
+      "failure": "clear on ground_left; aerials show the bright wing but not the edge of an individual tread or whether the pick is a retaining wall/bench cap"
+    },
+    {
+      "target": "regular seat supports",
+      "failure": "many similar bases on same side, aerials show tops/overlap; inadmissible as walkable-floor point"
+    }
+  ],
+  "decision": "Do not attach the provisional aerial apron pixels or a terrain intersection to the eye, a step toe, or the paving corner. No new ground-frame xyz/R/t or error claim. Reuse only original-image framing and nonmetric physical-area identification. Source-only views; no live application walk or appearance verdict."
+}

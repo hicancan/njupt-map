@@ -1,0 +1,216 @@
+{
+  "scene": "xl_gro_tushuguanlukou",
+  "status": "orientation_and_two_landmark_diagnostic",
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "rgb_sha256": {
+    "r-2_4": "b2b762857afce1543522737d7b6b1fa88956f9c19891ceb958a7c806f0f2ab7d",
+    "l-5_7": "1178eb3dfcc0ead86aeea587ad972d6cc142b9c946b3391a27aa40ac171c8650",
+    "f-4_5": "33d183c3eb6973a4e52356057bbf26172f3b1158700c28f139511b5692577e6c"
+  },
+  "roof_fit": {
+    "north_rim_sky": {
+      "m": -0.9505738885721531,
+      "b": 2622.3975717740195,
+      "median_abs_px": 0.5207316828201556,
+      "n": 104,
+      "extent": [
+        1534,
+        1843
+      ]
+    },
+    "north_blackstone": {
+      "m": -0.7763840505680268,
+      "b": 2533.2223955876398,
+      "median_abs_px": 0.27911088619475777,
+      "n": 104,
+      "extent": [
+        1534,
+        1843
+      ]
+    },
+    "north_lower_lip": {
+      "m": -0.7076207552764869,
+      "b": 2499.2235693520133,
+      "median_abs_px": 0.34293398744193837,
+      "n": 104,
+      "extent": [
+        1534,
+        1843
+      ]
+    },
+    "east_rim_sky": {
+      "m": 0.48622358060096976,
+      "b": -249.42802208333117,
+      "median_abs_px": 0.36917745051164275,
+      "n": 221,
+      "extent": [
+        2093,
+        2753
+      ]
+    },
+    "east_blackstone": {
+      "m": 0.372025965518861,
+      "b": 315.63752259230415,
+      "median_abs_px": 0.4379980348568324,
+      "n": 218,
+      "extent": [
+        2093,
+        2753
+      ]
+    },
+    "east_lower_lip": {
+      "m": 0.3467722485129171,
+      "b": 441.5458179598566,
+      "median_abs_px": 0.34805273586084695,
+      "n": 221,
+      "extent": [
+        2093,
+        2753
+      ]
+    }
+  },
+  "vanishing_points_native": {
+    "north": [
+      507.9538689190706,
+      2139.396623232263
+    ],
+    "east": [
+      4952.858544290126,
+      2158.6859366904846
+    ]
+  },
+  "cube_rdf_to_enu": [
+    [
+      0.6124353782918425,
+      -0.004694048462742351,
+      -0.7905067193424465
+    ],
+    [
+      0.7904093590867273,
+      -0.013143334970313947,
+      0.6124379950770261
+    ],
+    [
+      -0.013264708237918033,
+      -0.9999026045845104,
+      -0.004339223487602406
+    ]
+  ],
+  "front_heading_elevation_deg": [
+    307.76641331615343,
+    -0.24861997241294648
+  ],
+  "building_map_axes": [
+    6.419728018923776e-05,
+    0.9999999979393546,
+    0.0,
+    0.9999999855043155,
+    0.00017026852042751717,
+    0.0
+  ],
+  "roof_axes_separation_deg": 89.38276619133688,
+  "roads": {
+    "longitudinal_joints_x_vs_y": [
+      {
+        "m": 0.12322633134277808,
+        "b": 109.51820448015343,
+        "median_abs_px": 0.30582692236835385,
+        "n": 118,
+        "extent": [
+          222,
+          342
+        ]
+      },
+      {
+        "m": 0.6369003158843186,
+        "b": 96.97844426807231,
+        "median_abs_px": 0.33817454965776506,
+        "n": 119,
+        "extent": [
+          222,
+          342
+        ]
+      },
+      {
+        "m": 1.165167640086686,
+        "b": 80.78007058949972,
+        "median_abs_px": 0.910031069869035,
+        "n": 97,
+        "extent": [
+          222,
+          342
+        ]
+      }
+    ],
+    "vp_native_l": [
+      495.4930830906727,
+      2169.753091265748
+    ],
+    "stone_apparent_world_az_el": [
+      180.0953759769494,
+      0.8733116184670398
+    ],
+    "map_0504_south_deg": 179.02413551089154,
+    "difference_deg": 1.0712404660578727
+  },
+  "optical_pair_xy": [
+    39.49647715015918,
+    -275.1702196415684
+  ],
+  "landmarks": [
+    {
+      "face": "f",
+      "pixel": [
+        2111,
+        2020
+      ],
+      "world_xy": [
+        -243.3949,
+        -68.7046
+      ]
+    },
+    {
+      "face": "f",
+      "pixel": [
+        2744,
+        1980
+      ],
+      "world_xy": [
+        -132.7945,
+        -50.9142
+      ]
+    }
+  ],
+  "south_wing_upper_canopy_pixel": [
+    2002,
+    726
+  ],
+  "south_wing_upper_canopy_measured_az_el": [
+    33.08722139589718,
+    32.807486248478575
+  ],
+  "upper_canopy_alternatives": {
+    "outer_ground_outline": {
+      "world_xy": [
+        70.24,
+        -249.7
+      ],
+      "az": 50.3591237261143
+    },
+    "south_high_setback_arm": {
+      "world_xy": [
+        85.7,
+        -249.06
+      ],
+      "az": 60.52863647638733
+    },
+    "west_high_setback_arm": {
+      "world_xy": [
+        70.1,
+        -225.05
+      ],
+      "az": 31.40833621791866
+    }
+  },
+  "limit": "Cloud private original image for the crossroad only. Upper library rim directions and avenue grout lines are separately measured; street name or missing tour hotspot never used. The two remote endpoints are from one source building: position is conditional. Multiple distinct stepped wing corners are not the same physical point. A complete XYZ/roll/pitch/yaw requires distinct spatial point/elevation holdouts; aerials have a demonstrated vertical bias at this lawn. No appearance or walking approval."
+}

@@ -1,0 +1,386 @@
+{
+  "scene": "xl_gro_ylhj_day",
+  "source": "85768499bc303656574d180da65413a133bb1f40",
+  "f_jpg_sha256": "a3143594f5500587d924e1b93f1162457d69f03deea24499a12045d9b13a8de2",
+  "visual_note": "The two lamps on the bridge have asymmetric arm shapes and visible pole tips in real and reflected imagery. An earlier crop cut off the higher pole at its reflected arm; the actual matched endpoint is y=1844, below the arm. The tips of the roundhouse red cap and porch roof and the long projecting cornice of the separate Teaching 2 west-bank block are particularly distinctive; a far residential-roof fin is blurrier and explicitly weaker.",
+  "train_two_objects": [
+    "bridge_upper_lamp_tip",
+    "school2_right_cornice"
+  ],
+  "fit_gravity_up_in_cube_rdf": [
+    0.020211233482896954,
+    -0.9979844528237437,
+    -0.06015428466196472
+  ],
+  "pitch_roll_deg": [
+    -3.449374071918306,
+    -1.1580972324045866
+  ],
+  "other_object_holdouts": [
+    "Roundhouse",
+    "ResidentialRoof",
+    "stone slabs behind the camera"
+  ],
+  "optical_pairs": {
+    "bridge_lower_lamp_tip": {
+      "object": "Bridge",
+      "pixels": [
+        [
+          477,
+          1291
+        ],
+        [
+          485,
+          1755
+        ]
+      ],
+      "elevations_deg": [
+        6.84733056770743,
+        -6.052985882749566
+      ],
+      "vertical_plane_disagreement_deg": 0.24498696269628759,
+      "eye_above_water_over_range": -0.007020681502744507
+    },
+    "bridge_upper_lamp_tip": {
+      "object": "Bridge",
+      "pixels": [
+        [
+          552,
+          1235
+        ],
+        [
+          564,
+          1844
+        ]
+      ],
+      "elevations_deg": [
+        8.573351079290669,
+        -8.686726557886082
+      ],
+      "vertical_plane_disagreement_deg": 1.1395700784834678e-16,
+      "eye_above_water_over_range": 0.0010121783650605398
+    },
+    "beyond_bridge_nearest_long_residential_roof_fin": {
+      "object": "ResidentialRoof",
+      "pixels": [
+        [
+          727,
+          1280
+        ],
+        [
+          737,
+          1712
+        ]
+      ],
+      "elevations_deg": [
+        7.781824727947484,
+        -5.035584082408371
+      ],
+      "vertical_plane_disagreement_deg": 0.4892841084322591,
+      "eye_above_water_over_range": -0.024272646587448723
+    },
+    "projecting_roundhouse_canopy_tip": {
+      "object": "Roundhouse",
+      "pixels": [
+        [
+          1249,
+          1220
+        ],
+        [
+          1251,
+          1850
+        ]
+      ],
+      "elevations_deg": [
+        10.873406635808804,
+        -9.834896427408156
+      ],
+      "vertical_plane_disagreement_deg": 0.46966646969893555,
+      "eye_above_water_over_range": -0.009365524366474462
+    },
+    "roundhouse_red_cap_tip": {
+      "object": "Roundhouse",
+      "pixels": [
+        [
+          1699,
+          1100
+        ],
+        [
+          1681,
+          1960
+        ]
+      ],
+      "elevations_deg": [
+        15.276744993554448,
+        -13.536699817368849
+      ],
+      "vertical_plane_disagreement_deg": 0.01031919954741353,
+      "eye_above_water_over_range": -0.016188262174001516
+    },
+    "school2_left_cornice": {
+      "object": "Teaching2",
+      "pixels": [
+        [
+          2548,
+          1283
+        ],
+        [
+          2528,
+          1764
+        ]
+      ],
+      "elevations_deg": [
+        8.902475439251802,
+        -5.590023367917703
+      ],
+      "vertical_plane_disagreement_deg": 0.5135687635764774,
+      "eye_above_water_over_range": -0.029382512085935397
+    },
+    "school2_right_cornice": {
+      "object": "Teaching2",
+      "pixels": [
+        [
+          3299,
+          1228
+        ],
+        [
+          3254,
+          1803
+        ]
+      ],
+      "elevations_deg": [
+        8.90925247088668,
+        -5.154166929213706
+      ],
+      "vertical_plane_disagreement_deg": 3.871388514618514e-16,
+      "eye_above_water_over_range": -0.033280323391159126
+    }
+  },
+  "real_architectural_verticals": {
+    "bridge_upper_stem": {
+      "raw_seed": [
+        [
+          551.5,
+          1251
+        ],
+        [
+          558,
+          1430
+        ]
+      ],
+      "traced_pixel_line": [
+        [
+          554.4440743656758,
+          1250.8930922716374
+        ],
+        [
+          556.223999763752,
+          1430.0644916286906
+        ]
+      ],
+      "accepted_scanlines": 135,
+      "deviation_deg": 0.46866939409748426
+    },
+    "bridge_lower_stem": {
+      "raw_seed": [
+        [
+          477,
+          1302
+        ],
+        [
+          480.5,
+          1434
+        ]
+      ],
+      "traced_pixel_line": [
+        [
+          477.3554627278007,
+          1301.9905748519143
+        ],
+        [
+          480.79911195464183,
+          1433.9920690012027
+        ]
+      ],
+      "accepted_scanlines": 78,
+      "deviation_deg": 0.17342034812899237
+    },
+    "roundhouse_col1": {
+      "raw_seed": [
+        [
+          1323,
+          1258
+        ],
+        [
+          1323,
+          1465
+        ]
+      ],
+      "traced_pixel_line": [
+        [
+          1326.3220832219674,
+          1258.0
+        ],
+        [
+          1323.388824336823,
+          1465.0
+        ]
+      ],
+      "accepted_scanlines": 187,
+      "deviation_deg": 0.3550386966187151
+    },
+    "roundhouse_col2": {
+      "raw_seed": [
+        [
+          1370,
+          1256
+        ],
+        [
+          1369,
+          1464
+        ]
+      ],
+      "traced_pixel_line": [
+        [
+          1371.3364102052656,
+          1256.0064250490639
+        ],
+        [
+          1368.1418923126814,
+          1463.9958744822725
+        ]
+      ],
+      "accepted_scanlines": 172,
+      "deviation_deg": 0.3329787883787119
+    },
+    "school2_inset_jamb": {
+      "raw_seed": [
+        [
+          2635,
+          1318
+        ],
+        [
+          2627,
+          1463
+        ]
+      ],
+      "traced_pixel_line": [
+        [
+          2633.7668180400456,
+          1317.9319623746233
+        ],
+        [
+          2626.5991022210783,
+          1462.9778815018526
+        ]
+      ],
+      "accepted_scanlines": 47,
+      "deviation_deg": 0.265848449695023
+    },
+    "school2_left_face_edge": {
+      "raw_seed": [
+        [
+          2556,
+          1340
+        ],
+        [
+          2550,
+          1474
+        ]
+      ],
+      "traced_pixel_line": [
+        [
+          2557.952365537657,
+          1340.0874193524323
+        ],
+        [
+          2552.3624067773476,
+          1474.1057794079409
+        ]
+      ],
+      "accepted_scanlines": 93,
+      "deviation_deg": 0.5278982192414142
+    }
+  },
+  "old_plumbs_checked_whole": [
+    {
+      "face": "b",
+      "pixels": [
+        [
+          977.5622222222222,
+          1531.9444444444443
+        ],
+        [
+          972.0155555555556,
+          1838.8600000000001
+        ]
+      ],
+      "new_deviation_deg": 0.7074867206035799
+    },
+    {
+      "face": "b",
+      "pixels": [
+        [
+          2883.766666666667,
+          1554.131111111111
+        ],
+        [
+          2897.4484444444447,
+          1912.8155555555554
+        ]
+      ],
+      "new_deviation_deg": 1.2181911109812633
+    },
+    {
+      "face": "f",
+      "pixels": [
+        [
+          2236.6555555555556,
+          1324.868888888889
+        ],
+        [
+          2238.5044444444443,
+          1469.0822222222223
+        ]
+      ],
+      "new_deviation_deg": 2.9176421601595144
+    }
+  ],
+  "two_pixel_8coordinate_corner_sensitivity": {
+    "n": 256,
+    "all_7_pairs_above_water_n": 0,
+    "best_of_256_worst_eye_to_range_ratio": -0.026190749219602627,
+    "min_max_by_pair": {
+      "bridge_lower_lamp_tip": [
+        -0.013663711518219483,
+        -0.00028249213173835164
+      ],
+      "bridge_upper_lamp_tip": [
+        -0.005878506841408976,
+        0.008001902976793929
+      ],
+      "beyond_bridge_nearest_long_residential_roof_fin": [
+        -0.031507244048230534,
+        -0.016936451039074624
+      ],
+      "projecting_roundhouse_canopy_tip": [
+        -0.0178509178763553,
+        -0.0007611738927223305
+      ],
+      "roundhouse_red_cap_tip": [
+        -0.02546442852902904,
+        -0.006784692604581977
+      ],
+      "school2_left_cornice": [
+        -0.03764091314764601,
+        -0.02101355471982451
+      ],
+      "school2_right_cornice": [
+        -0.040276448303593886,
+        -0.026190749219602627
+      ]
+    }
+  },
+  "method": "For a real tip and mirror tip, their axes with camera center form a vertical plane on a level water surface. Its normal is normalized cross product of the two rays. Intersect the planes from two separate physical objects for the independent candidate up direction. Read withheld points and actual tilted architectural shafts with no clipping or map fit. h/d=−(tan(e_direct)+tan(e_mirror))/2 must be positive for a camera above the lake; this check needs no geographic coordinates or object dimensions.",
+  "verdict": "Reflection pair plane and actual straight architectural profiles across separate objects approximate a common optical vertical, but h/d is negative for the pictured pairs; the two-pair result cannot establish a world-level horizon for a photographer visibly above the water. Tilt remains diagnostic. No enabled six-axis or game render; no claim as to whether surface waves, stitch warping or another source causes the conflict."
+}

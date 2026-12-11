@@ -1,0 +1,940 @@
+{
+  "conventions": "World ENU grid: Z positive up. Each ideal cube case is projected independently with renderer FACE_BASIS, then reconstructed using the independent binding pixel implementation. The middle of a down-face pixel is local down, never up. Origin at flat pool z=0; targets at ±H; station at +2 or −1 m.",
+  "faces": [
+    "b",
+    "d",
+    "f",
+    "l",
+    "r",
+    "u"
+  ],
+  "n": 28,
+  "mean_error_m": 1.2371056560108887e-15,
+  "max_error_m": 3.552713678800501e-15,
+  "cases": [
+    {
+      "input_h_m": 2.0,
+      "range_m": 18.681541692269406,
+      "roof_H_m": 7,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "f",
+        "pixel": [
+          1736.8533950691378,
+          1217.7080932660756
+        ],
+        "world_vertical_angle_deg": 14.983676590371026,
+        "slope": 0.2676438637860949,
+        "ray_replay_vector_error": 2.5438405243138006e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "f",
+        "pixel": [
+          1736.8533950691378,
+          2465.9254321210637
+        ],
+        "world_vertical_angle_deg": -25.722858482489666,
+        "slope": -0.48175895481497044,
+        "ray_replay_vector_error": 2.2887833992611187e-16
+      },
+      "reconstructed_h_m": 1.9999999999999987,
+      "abs_error_m": 1.3322676295501878e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 18.681541692269406,
+      "roof_H_m": 7,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "f",
+        "pixel": [
+          1747.3470648597036,
+          1110.0776523406423
+        ],
+        "world_vertical_angle_deg": 14.983676590371013,
+        "slope": 0.26764386378609467,
+        "ray_replay_vector_error": 1.2412670766236366e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "f",
+        "pixel": [
+          1719.1051647356016,
+          2347.0442445323847
+        ],
+        "world_vertical_angle_deg": -25.722858482489656,
+        "slope": -0.4817589548149702,
+        "ray_replay_vector_error": 1.594436429147036e-16
+      },
+      "reconstructed_h_m": 1.9999999999999987,
+      "abs_error_m": 1.3322676295501878e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 22.360679774997898,
+      "roof_H_m": 17,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "r",
+        "pixel": [
+          1585.1688169732645,
+          546.0187704460241
+        ],
+        "world_vertical_angle_deg": 33.854514812620515,
+        "slope": 0.670820393249937,
+        "ray_replay_vector_error": 1.2412670766236366e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "r",
+        "pixel": [
+          1585.1688169732645,
+          3078.976224101703
+        ],
+        "world_vertical_angle_deg": -40.35475017934234,
+        "slope": -0.8497058314499202,
+        "ray_replay_vector_error": 1.2412670766236366e-16
+      },
+      "reconstructed_h_m": 1.9999999999999998,
+      "abs_error_m": 2.220446049250313e-16
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 22.360679774997898,
+      "roof_H_m": 17,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "r",
+        "pixel": [
+          1650.6799077950654,
+          591.460688136488
+        ],
+        "world_vertical_angle_deg": 33.85451481262051,
+        "slope": 0.6708203932499368,
+        "ray_replay_vector_error": 1.2412670766236366e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "r",
+        "pixel": [
+          1495.212597094748,
+          3130.502183067593
+        ],
+        "world_vertical_angle_deg": -40.354750179342346,
+        "slope": -0.8497058314499203,
+        "ray_replay_vector_error": 1.6653345369377348e-16
+      },
+      "reconstructed_h_m": 2.0000000000000036,
+      "abs_error_m": 3.552713678800501e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 23.769728648009426,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "b",
+        "pixel": [
+          1934.470501521105,
+          1167.0101447942905
+        ],
+        "world_vertical_angle_deg": 16.409290713935874,
+        "slope": 0.29449221333816983,
+        "ray_replay_vector_error": 1.3597399555105182e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "b",
+        "pixel": [
+          1934.470501521105,
+          2443.6983438946863
+        ],
+        "world_vertical_angle_deg": -24.833448022749547,
+        "slope": -0.4627734781028382,
+        "ray_replay_vector_error": 2.0770370905276122e-16
+      },
+      "reconstructed_h_m": 1.9999999999999984,
+      "abs_error_m": 1.5543122344752192e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 23.769728648009426,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "b",
+        "pixel": [
+          1920.1875676066265,
+          1269.1036385554794
+        ],
+        "world_vertical_angle_deg": 16.409290713935874,
+        "slope": 0.29449221333816983,
+        "ray_replay_vector_error": 5.551115123125783e-17
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "b",
+        "pixel": [
+          1958.9950271106081,
+          2563.6160366661147
+        ],
+        "world_vertical_angle_deg": -24.83344802274956,
+        "slope": -0.46277347810283853,
+        "ray_replay_vector_error": 2.0014830212433605e-16
+      },
+      "reconstructed_h_m": 2.0000000000000027,
+      "abs_error_m": 2.6645352591003757e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 20.09975124224178,
+      "roof_H_m": 3,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "l",
+        "pixel": [
+          1450.6493738705087,
+          1580.0383619715894
+        ],
+        "world_vertical_angle_deg": 2.848223102977301,
+        "slope": 0.049751859510499416,
+        "ray_replay_vector_error": 1.2888423398670571e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "l",
+        "pixel": [
+          1450.6493738705087,
+          2080.808190142053
+        ],
+        "world_vertical_angle_deg": -13.969318536137699,
+        "slope": -0.2487592975524972,
+        "ray_replay_vector_error": 1.0838898772828417e-16
+      },
+      "reconstructed_h_m": 1.9999999999999993,
+      "abs_error_m": 6.661338147750939e-16
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 20.09975124224178,
+      "roof_H_m": 3,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "l",
+        "pixel": [
+          1443.723228007653,
+          1559.31561461581
+        ],
+        "world_vertical_angle_deg": 2.848223102977304,
+        "slope": 0.04975185951049947,
+        "ray_replay_vector_error": 1.962615573354719e-17
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "l",
+        "pixel": [
+          1475.0311619967815,
+          2057.2874633685647
+        ],
+        "world_vertical_angle_deg": -13.969318536137699,
+        "slope": -0.2487592975524972,
+        "ray_replay_vector_error": 1.6653345369377348e-16
+      },
+      "reconstructed_h_m": 1.999999999999999,
+      "abs_error_m": 1.1102230246251565e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 2.0591260281974,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          1798.8683414045554,
+          2133.8931103532755
+        ],
+        "world_vertical_angle_deg": 73.60818083904088,
+        "slope": 3.399500518250425,
+        "ray_replay_vector_error": 2.482534153247273e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          1749.6434899847172,
+          1364.1589297751884
+        ],
+        "world_vertical_angle_deg": -79.39732284403603,
+        "slope": -5.342072242964955,
+        "ray_replay_vector_error": 1.8253379971363983e-16
+      },
+      "reconstructed_h_m": 2.0000000000000013,
+      "abs_error_m": 1.3322676295501878e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 2.0591260281974,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          1830.245857974923,
+          2028.2389570420662
+        ],
+        "world_vertical_angle_deg": 73.60818083904088,
+        "slope": 3.399500518250426,
+        "ray_replay_vector_error": 1.3877787807814457e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          1716.620943743361,
+          1259.7375129798781
+        ],
+        "world_vertical_angle_deg": -79.39732284403603,
+        "slope": -5.342072242964953,
+        "ray_replay_vector_error": 1.415262216750919e-16
+      },
+      "reconstructed_h_m": 1.9999999999999987,
+      "abs_error_m": 1.3322676295501878e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 1.969771560359221,
+      "roof_H_m": 5,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          590.8706461375702,
+          1871.2693440904536
+        ],
+        "world_vertical_angle_deg": 56.711476865693854,
+        "slope": 1.523019247700429,
+        "ray_replay_vector_error": 1.1443916996305594e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          1203.80170548753,
+          1574.4559953898058
+        ],
+        "world_vertical_angle_deg": -74.28361381113602,
+        "slope": -3.5537115779676673,
+        "ray_replay_vector_error": 2.618455766672135e-16
+      },
+      "reconstructed_h_m": 2.0000000000000004,
+      "abs_error_m": 4.440892098500626e-16
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 1.969771560359221,
+      "roof_H_m": 5,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          643.5912618372687,
+          1767.5664448291313
+        ],
+        "world_vertical_angle_deg": 56.71147686569386,
+        "slope": 1.5230192477004292,
+        "ray_replay_vector_error": 1.594436429147036e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          1164.8746516331762,
+          1473.0207722941743
+        ],
+        "world_vertical_angle_deg": -74.28361381113604,
+        "slope": -3.5537115779676687,
+        "ray_replay_vector_error": 2.063081476116683e-16
+      },
+      "reconstructed_h_m": 2.0000000000000013,
+      "abs_error_m": 1.3322676295501878e-15
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 7.0,
+      "roof_H_m": 8,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "r",
+        "pixel": [
+          1279.335329967063,
+          199.69711254153947
+        ],
+        "world_vertical_angle_deg": 40.60129464500447,
+        "slope": 0.8571428571428574,
+        "ray_replay_vector_error": 1.5704299782262073e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          2798.446251461842,
+          1401.4770119002662
+        ],
+        "world_vertical_angle_deg": -55.00797980144134,
+        "slope": -1.4285714285714286,
+        "ray_replay_vector_error": 8.3703784834911e-17
+      },
+      "reconstructed_h_m": 1.9999999999999991,
+      "abs_error_m": 8.881784197001252e-16
+    },
+    {
+      "input_h_m": 2.0,
+      "range_m": 7.0,
+      "roof_H_m": 8,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "r",
+        "pixel": [
+          1371.199111996776,
+          238.15508468631728
+        ],
+        "world_vertical_angle_deg": 40.601294645004465,
+        "slope": 0.857142857142857,
+        "ray_replay_vector_error": 1.1369586275041202e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          2762.088515657119,
+          1301.2972380851102
+        ],
+        "world_vertical_angle_deg": -55.00797980144134,
+        "slope": -1.4285714285714286,
+        "ray_replay_vector_error": 5.843984808161681e-18
+      },
+      "reconstructed_h_m": 2.000000000000001,
+      "abs_error_m": 8.881784197001252e-16
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 18.681541692269406,
+      "roof_H_m": 7,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "f",
+        "pixel": [
+          1736.8533950691378,
+          950.2329492257212
+        ],
+        "world_vertical_angle_deg": 23.182070416669884,
+        "slope": 0.4282301820577516,
+        "ray_replay_vector_error": 1.1102230246251565e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "f",
+        "pixel": [
+          1736.8533950691378,
+          2198.450288080709
+        ],
+        "world_vertical_angle_deg": -17.805597094590055,
+        "slope": -0.32117263654331357,
+        "ray_replay_vector_error": 2.5438405243138006e-16
+      },
+      "reconstructed_h_m": -1.0000000000000018,
+      "abs_error_m": 1.7763568394002505e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 18.681541692269406,
+      "roof_H_m": 7,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "f",
+        "pixel": [
+          1753.7398901269537,
+          830.0783870447692
+        ],
+        "world_vertical_angle_deg": 23.182070416669884,
+        "slope": 0.42823018205775154,
+        "ray_replay_vector_error": 2.3714374201337736e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "f",
+        "pixel": [
+          1724.9461442619258,
+          2091.215263196491
+        ],
+        "world_vertical_angle_deg": -17.80559709459006,
+        "slope": -0.3211726365433137,
+        "ray_replay_vector_error": 1.6653345369377348e-16
+      },
+      "reconstructed_h_m": -1.0000000000000002,
+      "abs_error_m": 2.220446049250313e-16
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 22.360679774997898,
+      "roof_H_m": 17,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "r",
+        "pixel": [
+          1585.1688169732643,
+          322.52252453522885
+        ],
+        "world_vertical_angle_deg": 38.83352509463621,
+        "slope": 0.8049844718999245,
+        "ray_replay_vector_error": 1.9229626863835638e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "r",
+        "pixel": [
+          1585.1688169732645,
+          2855.479978190908
+        ],
+        "world_vertical_angle_deg": -35.585302455842225,
+        "slope": -0.7155417527999328,
+        "ray_replay_vector_error": 1.2412670766236366e-16
+      },
+      "reconstructed_h_m": -1.000000000000001,
+      "abs_error_m": 1.1102230246251565e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 22.360679774997898,
+      "roof_H_m": 17,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "r",
+        "pixel": [
+          1663.9456077278003,
+          374.80959642599254
+        ],
+        "world_vertical_angle_deg": 38.83352509463621,
+        "slope": 0.8049844718999245,
+        "ray_replay_vector_error": 1.594436429147036e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "r",
+        "pixel": [
+          1509.3208317804942,
+          2900.09108811795
+        ],
+        "world_vertical_angle_deg": -35.58530245584223,
+        "slope": -0.7155417527999328,
+        "ray_replay_vector_error": 1.1102230246251565e-16
+      },
+      "reconstructed_h_m": -1.000000000000001,
+      "abs_error_m": 1.1102230246251565e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 23.769728648009426,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "b",
+        "pixel": [
+          1934.470501521105,
+          954.2287782775576
+        ],
+        "world_vertical_angle_deg": 22.816644164253614,
+        "slope": 0.42070316191167134,
+        "ray_replay_vector_error": 2.220446049250313e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "b",
+        "pixel": [
+          1934.470501521105,
+          2230.916977377954
+        ],
+        "world_vertical_angle_deg": -18.601304578318764,
+        "slope": -0.3365625295293373,
+        "ray_replay_vector_error": 3.1401849173675503e-16
+      },
+      "reconstructed_h_m": -0.9999999999999976,
+      "abs_error_m": 2.4424906541753444e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 23.769728648009426,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "b",
+        "pixel": [
+          1914.0597505452665,
+          1064.696154513124
+        ],
+        "world_vertical_angle_deg": 22.816644164253617,
+        "slope": 0.4207031619116714,
+        "ray_replay_vector_error": 1.6653345369377348e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "b",
+        "pixel": [
+          1952.2727284449913,
+          2339.3782463631737
+        ],
+        "world_vertical_angle_deg": -18.60130457831875,
+        "slope": -0.336562529529337,
+        "ray_replay_vector_error": 1.7554167342883506e-16
+      },
+      "reconstructed_h_m": -1.0000000000000016,
+      "abs_error_m": 1.5543122344752192e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 20.09975124224178,
+      "roof_H_m": 3,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "l",
+        "pixel": [
+          1450.649373870509,
+          1329.6534478863575
+        ],
+        "world_vertical_angle_deg": 11.255239732662103,
+        "slope": 0.19900743804199794,
+        "ray_replay_vector_error": 1.2412670766236366e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "l",
+        "pixel": [
+          1450.6493738705087,
+          1830.4232760568211
+        ],
+        "world_vertical_angle_deg": -5.682438483516835,
+        "slope": -0.09950371902099885,
+        "ray_replay_vector_error": 2.665835984225005e-16
+      },
+      "reconstructed_h_m": -1.0000000000000018,
+      "abs_error_m": 1.7763568394002505e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 20.09975124224178,
+      "roof_H_m": 3,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "l",
+        "pixel": [
+          1427.9258286900315,
+          1308.0483113688726
+        ],
+        "world_vertical_angle_deg": 11.255239732662094,
+        "slope": 0.1990074380419978,
+        "ray_replay_vector_error": 7.473417450352271e-17
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "l",
+        "pixel": [
+          1459.4247154997618,
+          1809.0573815854448
+        ],
+        "world_vertical_angle_deg": -5.682438483516834,
+        "slope": -0.09950371902099883,
+        "ray_replay_vector_error": 1.0838898772828417e-16
+      },
+      "reconstructed_h_m": -1.0000000000000004,
+      "abs_error_m": 4.440892098500626e-16
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 2.0591260281974,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          1758.2578389831888,
+          1992.7751772472927
+        ],
+        "world_vertical_angle_deg": 78.36470329890236,
+        "slope": 4.856429311786322,
+        "ray_replay_vector_error": 1.8619006149354548e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          1781.947298728986,
+          1251.9060284408843
+        ],
+        "world_vertical_angle_deg": -75.56590516914878,
+        "slope": -3.8851434494290595,
+        "ray_replay_vector_error": 2.0206364052201326e-16
+      },
+      "reconstructed_h_m": -0.9999999999999987,
+      "abs_error_m": 1.3322676295501878e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 2.0591260281974,
+      "roof_H_m": 9,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          1790.7575588616114,
+          1890.2153233921667
+        ],
+        "world_vertical_angle_deg": 78.36470329890236,
+        "slope": 4.856429311786321,
+        "ray_replay_vector_error": 1.1188630228279524e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          1749.623231792956,
+          1144.3844636551935
+        ],
+        "world_vertical_angle_deg": -75.56590516914876,
+        "slope": -3.8851434494290564,
+        "ray_replay_vector_error": 2.7755575615628914e-17
+      },
+      "reconstructed_h_m": -1.0,
+      "abs_error_m": 0.0
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 1.969771560359221,
+      "roof_H_m": 5,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          1127.1853230687852,
+          1767.3846720452268
+        ],
+        "world_vertical_angle_deg": 71.82523694367588,
+        "slope": 3.046038495400859,
+        "ray_replay_vector_error": 2.0206364052201326e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          859.0279846031776,
+          1507.6729919321601
+        ],
+        "world_vertical_angle_deg": -63.78238723176513,
+        "slope": -2.0306923302672386,
+        "ray_replay_vector_error": 2.482534153247273e-16
+      },
+      "reconstructed_h_m": -1.000000000000001,
+      "abs_error_m": 1.1102230246251565e-15
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 1.969771560359221,
+      "roof_H_m": 5,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          1165.035244091769,
+          1666.4234610759845
+        ],
+        "world_vertical_angle_deg": 71.82523694367588,
+        "slope": 3.0460384954008575,
+        "ray_replay_vector_error": 1.8619006149354548e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          810.7194853715631,
+          1404.32631719198
+        ],
+        "world_vertical_angle_deg": -63.78238723176513,
+        "slope": -2.0306923302672377,
+        "ray_replay_vector_error": 1.4946834900704541e-16
+      },
+      "reconstructed_h_m": -1.0000000000000007,
+      "abs_error_m": 6.661338147750939e-16
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 7.0,
+      "roof_H_m": 8,
+      "attitude_pitch_roll_deg": [
+        0,
+        0
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          2924.551390513158,
+          1954.6366534441486
+        ],
+        "world_vertical_angle_deg": 52.1250163489018,
+        "slope": 1.2857142857142858,
+        "ray_replay_vector_error": 1.1613756898937175e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          3284.8517878026314,
+          1289.1814455718088
+        ],
+        "world_vertical_angle_deg": -45.00000000000001,
+        "slope": -1.0000000000000002,
+        "ray_replay_vector_error": 1.5276465041242274e-16
+      },
+      "reconstructed_h_m": -0.9999999999999996,
+      "abs_error_m": 4.440892098500626e-16
+    },
+    {
+      "input_h_m": -1.0,
+      "range_m": 7.0,
+      "roof_H_m": 8,
+      "attitude_pitch_roll_deg": [
+        -3.44937407,
+        -1.15809723
+      ],
+      "direct": {
+        "target": "real",
+        "face": "u",
+        "pixel": [
+          2966.7586313166285,
+          1856.8565248850214
+        ],
+        "world_vertical_angle_deg": 52.1250163489018,
+        "slope": 1.2857142857142856,
+        "ray_replay_vector_error": 1.335976193615236e-16
+      },
+      "mirror": {
+        "target": "mirror",
+        "face": "d",
+        "pixel": [
+          3244.395636524312,
+          1189.7371829729
+        ],
+        "world_vertical_angle_deg": -45.000000000000014,
+        "slope": -1.0000000000000004,
+        "ray_replay_vector_error": 2.523820905611584e-16
+      },
+      "reconstructed_h_m": -0.999999999999998,
+      "abs_error_m": 1.9984014443252818e-15
+    }
+  ]
+}
