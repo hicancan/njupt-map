@@ -1,0 +1,431 @@
+{
+  "scene": "xl_gro_changting",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "status": "diagnostic screenshot candidate; not an accepted registration",
+  "world": "CampusTerrain east/north/up metres; camera right/down/forward; Xcamera=R@Xworld+t",
+  "center_enu_m": [
+    72.492440402,
+    -466.204326501,
+    -13.910208795
+  ],
+  "heading_pitch_roll_deg": [
+    273.119438712,
+    -0.505829037,
+    1.631176687
+  ],
+  "cube_camera": {
+    "R_enu_to_rdf": [
+      [
+        0.054395532,
+        0.99811364,
+        -0.028465558
+      ],
+      [
+        0.00726622,
+        -0.028902685,
+        -0.99955582
+      ],
+      [
+        -0.998493029,
+        0.054164533,
+        -0.00882469
+      ]
+    ],
+    "t_enu_to_rdf_m": [
+      460.985670573,
+      -27.90533304,
+      97.512182758
+    ]
+  },
+  "views": {
+    "photographer_tour_default": {
+      "ath": -99.0,
+      "atv": 0.0,
+      "R_enu_to_rdf": [
+        [
+          -0.994709258,
+          -0.102641695,
+          -0.004263049
+        ],
+        [
+          0.00726622,
+          -0.028902685,
+          -0.99955582
+        ],
+        [
+          0.102472891,
+          -0.994298404,
+          0.029495586
+        ]
+      ],
+      "t_enu_to_rdf_m": [
+        24.197599209,
+        -27.90533304,
+        -470.564438151
+      ],
+      "forward_enu": [
+        0.102472891,
+        -0.994298404,
+        0.029495586
+      ],
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65,
+        "status": "diagnostic renderer choice, not a frozen comparison"
+      }
+    },
+    "teaching4_face_cube_f": {
+      "ath": 0,
+      "atv": 0,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65,
+        "status": "diagnostic"
+      },
+      "R_enu_to_rdf": [
+        [
+          0.054395532,
+          0.99811364,
+          -0.028465558
+        ],
+        [
+          0.00726622,
+          -0.028902685,
+          -0.99955582
+        ],
+        [
+          -0.998493029,
+          0.054164533,
+          -0.00882469
+        ]
+      ],
+      "t_enu_to_rdf_m": [
+        460.985670573,
+        -27.90533304,
+        97.512182758
+      ],
+      "forward_enu": [
+        -0.998493029,
+        0.054164533,
+        -0.00882469
+      ]
+    }
+  },
+  "source_faces": {
+    "f": {
+      "native_face_rgb_sha256": "33ceeac9fe863ec885e854302d08097f3ea0fe4bd2b43414c228e7fe06316610",
+      "highest_level_tile_manifest_sha256": "46e0b56ec696d5de402e39b5d653ed340f11dd6a93ff709bcb0b017519cd8f10",
+      "raw_tile_count": 49,
+      "native_face_size_px": 3584,
+      "source_path": "panos/changting.tiles/f/l3",
+      "original_tile_size": 512
+    },
+    "r": {
+      "native_face_rgb_sha256": "f9b92b2dd893cdc4c0f1bd2e5cdc26554ea3da6c32b2fb7cb9111186363d8180",
+      "highest_level_tile_manifest_sha256": "1b8307d96eca6b06d292e15cac313a174242c26436028c9837ce943c3791a48d",
+      "raw_tile_count": 49,
+      "native_face_size_px": 3584,
+      "source_path": "panos/changting.tiles/r/l3",
+      "original_tile_size": 512
+    },
+    "b": {
+      "native_face_rgb_sha256": "392469fc568f0f7b5c568b6e42a298d70463fbd17206f59ac362824410865ca6",
+      "highest_level_tile_manifest_sha256": "c58f26e4526d4b0a0e45f0933124e35da419f0a91b4c854d83e6cca9ed113f56",
+      "raw_tile_count": 49,
+      "native_face_size_px": 3584,
+      "source_path": "panos/changting.tiles/b/l3",
+      "original_tile_size": 512
+    },
+    "l": {
+      "native_face_rgb_sha256": "f47541a02f9d06259cfb478d1a74e5b3c0b154f1daf78729f10616b625a8f1e2",
+      "highest_level_tile_manifest_sha256": "53003dbf6f4223240c8819d51f934d77c301d872edad137243fd4a20824c04ba",
+      "raw_tile_count": 49,
+      "native_face_size_px": 3584,
+      "source_path": "panos/changting.tiles/l/l3",
+      "original_tile_size": 512
+    }
+  },
+  "gravity": {
+    "shaft_observations": [
+      {
+        "face": "f",
+        "pixels": [
+          [
+            1212.42,
+            1003.0
+          ],
+          [
+            1234.08,
+            1697.0
+          ]
+        ],
+        "role": "fit",
+        "contrast": 28.338
+      },
+      {
+        "face": "r",
+        "pixels": [
+          [
+            984.37,
+            1550.0
+          ],
+          [
+            985.76,
+            1899.0
+          ]
+        ],
+        "role": "fit",
+        "contrast": 9.317
+      },
+      {
+        "face": "l",
+        "pixels": [
+          [
+            3176.62,
+            1469.0
+          ],
+          [
+            3178.53,
+            2262.0
+          ]
+        ],
+        "role": "holdout",
+        "contrast": 19.464
+      }
+    ],
+    "vertical_check_deg": [
+      1.28875
+    ]
+  },
+  "pavement": {
+    "grid_azimuth_deg": 358.9035921187768,
+    "authored_reference": "仙林/way/0470; use directional axis only",
+    "fit_face": "r",
+    "withheld_opposite_face": "l",
+    "opposite_face_difference_deg": 1.0715037484103505,
+    "faces": {
+      "r": {
+        "fit_px_800": [
+          [
+            [
+              296,
+              515
+            ],
+            [
+              246,
+              605
+            ],
+            [
+              215,
+              660
+            ],
+            [
+              188,
+              710
+            ],
+            [
+              158,
+              765
+            ],
+            [
+              147,
+              785
+            ]
+          ],
+          [
+            [
+              483,
+              515
+            ],
+            [
+              561,
+              605
+            ],
+            [
+              605,
+              660
+            ],
+            [
+              647,
+              710
+            ],
+            [
+              694,
+              765
+            ]
+          ]
+        ],
+        "lines_x_equals_ky_plus_b_and_rms_px": [
+          [
+            -0.5515,
+            579.6784,
+            0.3454
+          ],
+          [
+            0.8405,
+            50.8588,
+            0.8881
+          ]
+        ],
+        "vp": [
+          370.158,
+          379.909
+        ],
+        "candidate_heading_deg": 273.11943871249105
+      },
+      "l": {
+        "fit_px_800": [
+          [
+            [
+              417,
+              515
+            ],
+            [
+              434,
+              560
+            ],
+            [
+              473,
+              660
+            ],
+            [
+              492,
+              710
+            ],
+            [
+              512,
+              765
+            ],
+            [
+              521,
+              785
+            ]
+          ],
+          [
+            [
+              268,
+              515
+            ],
+            [
+              223,
+              560
+            ],
+            [
+              176,
+              605
+            ]
+          ],
+          [
+            [
+              438,
+              515
+            ],
+            [
+              465,
+              560
+            ],
+            [
+              523,
+              660
+            ],
+            [
+              553,
+              710
+            ],
+            [
+              589,
+              785
+            ]
+          ]
+        ],
+        "lines_x_equals_ky_plus_b_and_rms_px": [
+          [
+            0.3835,
+            219.4638,
+            0.4545
+          ],
+          [
+            -1.0222,
+            794.7778,
+            0.4714
+          ],
+          [
+            0.565,
+            148.5973,
+            2.2387
+          ]
+        ],
+        "vp": [
+          377.596,
+          407.925
+        ],
+        "candidate_heading_deg": 272.0479349640807
+      }
+    }
+  },
+  "signed_front": {
+    "material": "Teaching 4 tiles, multiple deep window bays, red entrance infill; tree obscures middle, hedges screen exact grade at the two endpoints",
+    "check_type": "two wall bearings use Teaching-4 front ring, not two independent buildings",
+    "vertices_and_feet_px_800": [
+      [
+        16,
+        155,
+        405
+      ],
+      [
+        9,
+        604,
+        402
+      ]
+    ],
+    "map_form": "form/仙林/教4/190",
+    "height_inferred_individually_m": [
+      -15.040341527403898,
+      -12.780076062927419
+    ],
+    "disagreement_m": 2.260265464476479,
+    "eye_height_above_terrain_m": 0.5057231861503801,
+    "foot_row_uncertainty_px": 8
+  },
+  "independent_check": [
+    {
+      "id": "仙林/教5",
+      "vertex": 10,
+      "face": "f",
+      "pixel": [
+        650,
+        287
+      ],
+      "meaning": "教5 signed wall; corner where long face meets the return. Roof lip is displaced from wall line.",
+      "role": "whole other building azimuth check",
+      "signed_bearing_residual_deg": -2.6198
+    },
+    {
+      "id": "仙林/教3",
+      "vertex": 11,
+      "face": "l",
+      "pixel": [
+        675,
+        389
+      ],
+      "meaning": "near corner above window-and-balcony side base, partially obscured by foliage; campus layout suggests teaching 3, no text confirmation",
+      "role": "tentative cross-check, not truth",
+      "signed_bearing_residual_deg": 1.3468
+    }
+  ],
+  "single_aerial_prior": {
+    "xy_m": [
+      42.792,
+      -464.469
+    ],
+    "horizontal_disagreement_m": 29.751092722053546,
+    "used_in_fit": false
+  },
+  "limitations": "Ground contact intervals are read above/near vegetation, not surveyed. Teaching5 bearing tests a whole different building; Teaching3 corner is provisional; vertical geometry of Teaching4 roof is a prior, not control. Opposite pavement view tests gravity/yaw/grade jointly.",
+  "source_scene_tile_pattern": "panos/changting.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+  "source_face_width_px": 3584,
+  "pose_validity": "diagnostic_only; no trusted single-scene 6DoF registration; not evidence of model appearance or play-through",
+  "source_face_hash_kind": "native RGB bytes and ordered highest-level tile SHA256 manifest (49 tiles per lateral face)"
+}

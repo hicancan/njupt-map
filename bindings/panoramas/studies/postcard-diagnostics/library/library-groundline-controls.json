@@ -1,0 +1,529 @@
+{
+  "format": "panorama-library-independent-groundline/1",
+  "source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "edge": "One and the same grass/paving interface: east edge of the large lawn parallel to the long west-facing library gallery. Both aerial stations see it entirely from opposite ends. The close rear panorama sees its straight slotted drain. Static west lawn F sees this curb from the grass. Road centre-lines, street paint, trees, grass polygon and roof geometry were not used for this line.",
+  "selection": "Image edge samples before 3D fitting; alternating samples fit/holdout. Contrast is a local signed double-green step, not a metric confidence weight. Compare independent half-lines; absolute world accuracy depends on aerials. Repeated cycles of moveable white parking signs, trees, shade and bikes are not controls.",
+  "rows": {
+    "xl_air_jxlq": {
+      "face": "f",
+      "width": 2560,
+      "region": [
+        0,
+        1024,
+        2560,
+        2048
+      ],
+      "rgb_sha256": "e3db59bd08ae5dcacb832620a5417666a640c1d6f9e43bdea41feba5b7dd0fbe",
+      "samples": [
+        {
+          "pixel": [
+            1555,
+            1554
+          ],
+          "role": "fit",
+          "contrast": 28.0,
+          "guide_px": 1555
+        },
+        {
+          "pixel": [
+            1563,
+            1562
+          ],
+          "role": "holdout",
+          "contrast": 31.0,
+          "guide_px": 1564
+        },
+        {
+          "pixel": [
+            1575,
+            1570
+          ],
+          "role": "fit",
+          "contrast": 34.0,
+          "guide_px": 1574
+        },
+        {
+          "pixel": [
+            1585,
+            1578
+          ],
+          "role": "holdout",
+          "contrast": 27.0,
+          "guide_px": 1583
+        },
+        {
+          "pixel": [
+            1591,
+            1586
+          ],
+          "role": "fit",
+          "contrast": 32.0,
+          "guide_px": 1592
+        },
+        {
+          "pixel": [
+            1601,
+            1594
+          ],
+          "role": "holdout",
+          "contrast": 29.0,
+          "guide_px": 1602
+        },
+        {
+          "pixel": [
+            1611,
+            1602
+          ],
+          "role": "fit",
+          "contrast": 30.0,
+          "guide_px": 1611
+        },
+        {
+          "pixel": [
+            1621,
+            1610
+          ],
+          "role": "holdout",
+          "contrast": 20.0,
+          "guide_px": 1621
+        },
+        {
+          "pixel": [
+            1631,
+            1618
+          ],
+          "role": "fit",
+          "contrast": 31.0,
+          "guide_px": 1630
+        },
+        {
+          "pixel": [
+            1643,
+            1626
+          ],
+          "role": "holdout",
+          "contrast": 28.0,
+          "guide_px": 1640
+        },
+        {
+          "pixel": [
+            1653,
+            1634
+          ],
+          "role": "fit",
+          "contrast": 28.0,
+          "guide_px": 1649
+        }
+      ]
+    },
+    "xl_air_dssd": {
+      "face": "f",
+      "width": 2560,
+      "region": [
+        0,
+        1024,
+        2560,
+        2048
+      ],
+      "rgb_sha256": "614ac9637b6ef5736a7bb2135e20915195784f0d2635c434f08d2d1d3d83c2fe",
+      "samples": [
+        {
+          "pixel": [
+            1222,
+            1539
+          ],
+          "role": "fit",
+          "contrast": 53.0,
+          "guide_px": 1219
+        },
+        {
+          "pixel": [
+            1220,
+            1547
+          ],
+          "role": "holdout",
+          "contrast": 45.0,
+          "guide_px": 1215
+        },
+        {
+          "pixel": [
+            1214,
+            1555
+          ],
+          "role": "fit",
+          "contrast": 42.0,
+          "guide_px": 1211
+        },
+        {
+          "pixel": [
+            1210,
+            1563
+          ],
+          "role": "holdout",
+          "contrast": 59.0,
+          "guide_px": 1207
+        },
+        {
+          "pixel": [
+            1208,
+            1571
+          ],
+          "role": "fit",
+          "contrast": 46.0,
+          "guide_px": 1203
+        },
+        {
+          "pixel": [
+            1204,
+            1579
+          ],
+          "role": "holdout",
+          "contrast": 44.0,
+          "guide_px": 1199
+        },
+        {
+          "pixel": [
+            1199,
+            1587
+          ],
+          "role": "fit",
+          "contrast": 40.0,
+          "guide_px": 1196
+        },
+        {
+          "pixel": [
+            1196,
+            1595
+          ],
+          "role": "holdout",
+          "contrast": 40.0,
+          "guide_px": 1192
+        },
+        {
+          "pixel": [
+            1192,
+            1603
+          ],
+          "role": "fit",
+          "contrast": 48.0,
+          "guide_px": 1188
+        },
+        {
+          "pixel": [
+            1188,
+            1611
+          ],
+          "role": "holdout",
+          "contrast": 55.0,
+          "guide_px": 1184
+        },
+        {
+          "pixel": [
+            1185,
+            1619
+          ],
+          "role": "fit",
+          "contrast": 69.0,
+          "guide_px": 1180
+        }
+      ]
+    },
+    "xl_gro__tushuguanxi": {
+      "face": "f",
+      "width": 4352,
+      "region": [
+        0,
+        1536,
+        4352,
+        2560
+      ],
+      "rgb_sha256": "cf63601b2eca2d4dca91d86e4d7feef8c3caec20fb27e71c6060af45f0842607",
+      "samples": [
+        {
+          "pixel": [
+            420,
+            2364
+          ],
+          "role": "fit",
+          "contrast": 15.0,
+          "guide_px": 824
+        },
+        {
+          "pixel": [
+            690,
+            2364
+          ],
+          "role": "holdout",
+          "contrast": 22.0,
+          "guide_px": 822
+        },
+        {
+          "pixel": [
+            960,
+            2365
+          ],
+          "role": "fit",
+          "contrast": 16.0,
+          "guide_px": 820
+        },
+        {
+          "pixel": [
+            1230,
+            2372
+          ],
+          "role": "holdout",
+          "contrast": 19.0,
+          "guide_px": 818
+        },
+        {
+          "pixel": [
+            1500,
+            2372
+          ],
+          "role": "fit",
+          "contrast": 24.0,
+          "guide_px": 816
+        },
+        {
+          "pixel": [
+            1770,
+            2370
+          ],
+          "role": "holdout",
+          "contrast": 28.0,
+          "guide_px": 815
+        },
+        {
+          "pixel": [
+            2040,
+            2361
+          ],
+          "role": "fit",
+          "contrast": 17.0,
+          "guide_px": 813
+        },
+        {
+          "pixel": [
+            2310,
+            2358
+          ],
+          "role": "holdout",
+          "contrast": 27.0,
+          "guide_px": 811
+        },
+        {
+          "pixel": [
+            2580,
+            2366
+          ],
+          "role": "fit",
+          "contrast": 21.0,
+          "guide_px": 809
+        },
+        {
+          "pixel": [
+            2850,
+            2366
+          ],
+          "role": "holdout",
+          "contrast": 23.0,
+          "guide_px": 807
+        },
+        {
+          "pixel": [
+            3120,
+            2358
+          ],
+          "role": "fit",
+          "contrast": 27.0,
+          "guide_px": 805
+        },
+        {
+          "pixel": [
+            3390,
+            2362
+          ],
+          "role": "holdout",
+          "contrast": 19.0,
+          "guide_px": 803
+        },
+        {
+          "pixel": [
+            3660,
+            2356
+          ],
+          "role": "fit",
+          "contrast": 17.0,
+          "guide_px": 801
+        }
+      ]
+    },
+    "xl_gro_tusuguan": {
+      "face": "b",
+      "width": 3584,
+      "region": [
+        0,
+        1536,
+        3584,
+        2560
+      ],
+      "rgb_sha256": "b05792a781ff840d5871fb9cb930edcc6e5a2fc02218ee825d2cef13ff7f210f",
+      "samples": [
+        {
+          "pixel": [
+            198,
+            1860
+          ],
+          "role": "fit",
+          "contrast": 17.0,
+          "guide_px": 330
+        },
+        {
+          "pixel": [
+            443,
+            1869
+          ],
+          "role": "holdout",
+          "contrast": 21.0,
+          "guide_px": 335
+        },
+        {
+          "pixel": [
+            688,
+            1878
+          ],
+          "role": "fit",
+          "contrast": 29.0,
+          "guide_px": 340
+        },
+        {
+          "pixel": [
+            933,
+            1884
+          ],
+          "role": "holdout",
+          "contrast": 39.0,
+          "guide_px": 344
+        },
+        {
+          "pixel": [
+            1178,
+            1870
+          ],
+          "role": "fit",
+          "contrast": 21.0,
+          "guide_px": 348
+        },
+        {
+          "pixel": [
+            1423,
+            1890
+          ],
+          "role": "holdout",
+          "contrast": 31.0,
+          "guide_px": 350
+        },
+        {
+          "pixel": [
+            1668,
+            1881
+          ],
+          "role": "fit",
+          "contrast": 21.0,
+          "guide_px": 353
+        },
+        {
+          "pixel": [
+            1913,
+            1874
+          ],
+          "role": "holdout",
+          "contrast": 50.0,
+          "guide_px": 355
+        },
+        {
+          "pixel": [
+            2158,
+            1894
+          ],
+          "role": "fit",
+          "contrast": 31.0,
+          "guide_px": 356
+        },
+        {
+          "pixel": [
+            2403,
+            1894
+          ],
+          "role": "holdout",
+          "contrast": 22.0,
+          "guide_px": 356
+        },
+        {
+          "pixel": [
+            2648,
+            1884
+          ],
+          "role": "fit",
+          "contrast": 23.0,
+          "guide_px": 356
+        },
+        {
+          "pixel": [
+            2893,
+            1882
+          ],
+          "role": "holdout",
+          "contrast": 20.0,
+          "guide_px": 355
+        },
+        {
+          "pixel": [
+            3138,
+            1916
+          ],
+          "role": "fit",
+          "contrast": 10.0,
+          "guide_px": 354
+        },
+        {
+          "pixel": [
+            3383,
+            1876
+          ],
+          "role": "holdout",
+          "contrast": 14.0,
+          "guide_px": 352
+        }
+      ]
+    }
+  },
+  "stairs": {
+    "scene": "xl_gro_tusuguan",
+    "face": "l",
+    "width": 3584,
+    "central_hedge_ground_pixel": [
+      1743,
+      1778
+    ],
+    "aisle_center_pixels": [
+      [
+        1666,
+        1774
+      ],
+      [
+        1824,
+        1780
+      ]
+    ],
+    "world_ways": [
+      "仙林/way/0865",
+      "仙林/way/0876"
+    ],
+    "aerial_jxlq_lower_hedge_pixel": [
+      1570,
+      1538
+    ],
+    "basis": "Ground camera left face: central red hedge separates two open aisles on lowest stair of Ding Shan entrance (NOT library stairs); central hedge and top circle visible independently on static lawn left near original pixel [3450,2251] and teaching aerial front. Map points are two OSM stair route center-line endpoints at south toe. Center of hedge is compared to their midpoint; not survey markers nor guaranteed exact item matches. The other three historic roof/riser families remain withheld."
+  }
+}

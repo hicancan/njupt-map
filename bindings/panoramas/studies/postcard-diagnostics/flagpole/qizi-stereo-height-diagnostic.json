@@ -1,0 +1,409 @@
+{
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "method": "All contacts are from different stationary panorama centres. Roof/flag-cloth movement is excluded: use the rigid axial centre of each mast's upper finial. Paved sphere base: use the axial centre just above contact with the pavement in two ground panoramas; in the nadir, the only observable control is its projected plan centre, not the shadow. The resulting millimetric digits are computational only. All ground view coordinates at an 800-square pixel-centre convention. East/west labels follow grid coordinates. Retain all three masts, all three east contacts and all older complete object groups; west row is physically occluded by hedge.",
+  "observations": [
+    {
+      "id": "east_white_mast",
+      "group": "mast_finials",
+      "views": {
+        "xl_gro_nm": [
+          "u",
+          455.2,
+          762.3
+        ],
+        "xl_gro_nmwai": [
+          "f",
+          387.6,
+          259.4
+        ],
+        "xl_gro_qizi": [
+          "u",
+          332.75,
+          789.5
+        ]
+      }
+    },
+    {
+      "id": "centre_red_mast",
+      "group": "mast_finials",
+      "views": {
+        "xl_gro_nm": [
+          "u",
+          395.4,
+          750.8
+        ],
+        "xl_gro_nmwai": [
+          "f",
+          401.5,
+          254.6
+        ],
+        "xl_gro_qizi": [
+          "u",
+          389.4,
+          787.1
+        ]
+      }
+    },
+    {
+      "id": "west_dark_mast",
+      "group": "mast_finials",
+      "views": {
+        "xl_gro_nm": [
+          "u",
+          334.3,
+          760.4
+        ],
+        "xl_gro_nmwai": [
+          "f",
+          419.35,
+          260.7
+        ],
+        "xl_gro_qizi": [
+          "f",
+          445.5,
+          6.2
+        ]
+      }
+    },
+    {
+      "id": "east_bollard_lawn_1",
+      "group": "apron_east_contacts",
+      "views": {
+        "xl_air_nanmen": [
+          "d",
+          1594.1,
+          1204.8,
+          2560
+        ],
+        "xl_gro_nmwai": [
+          "l",
+          570.73,
+          430.24
+        ],
+        "xl_gro_qizi": [
+          "b",
+          472.5,
+          397.2
+        ]
+      }
+    },
+    {
+      "id": "east_bollard_lawn_2",
+      "group": "apron_east_contacts",
+      "views": {
+        "xl_air_nanmen": [
+          "d",
+          1600.0,
+          1173.75,
+          2560
+        ],
+        "xl_gro_nmwai": [
+          "l",
+          540.28,
+          422.59
+        ],
+        "xl_gro_qizi": [
+          "b",
+          505.3,
+          397.15
+        ]
+      }
+    },
+    {
+      "id": "east_bollard_lawn_3",
+      "group": "apron_east_contacts",
+      "views": {
+        "xl_air_nanmen": [
+          "d",
+          1606.4,
+          1138.9,
+          2560
+        ],
+        "xl_gro_nmwai": [
+          "l",
+          519.25,
+          416.7
+        ],
+        "xl_gro_qizi": [
+          "b",
+          543.4,
+          397.0
+        ]
+      }
+    }
+  ],
+  "outside_plumbs": [
+    {
+      "id": "traffic_signal_support_shaft",
+      "face": "l",
+      "endpoints_800": [
+        [
+          647.625,
+          321
+        ],
+        [
+          645.375,
+          390
+        ]
+      ],
+      "physical": "Near-vertical centreline between bright/dark transitions of the road signal support; no contact-height assumption."
+    },
+    {
+      "id": "gate_guardroom_facade_corner",
+      "face": "b",
+      "endpoints_800": [
+        [
+          498.25,
+          339
+        ],
+        [
+          497.0,
+          376
+        ]
+      ],
+      "physical": "Stationary gate booth vertical west-face edge, omitting eave and foot of wall."
+    }
+  ],
+  "source_face_hashes": {
+    "xl_gro_nm/u": {
+      "png_sha256": "9af66a012e25da22068d7909cf767ae720c55eba478b35cec65bcbb9a73dbb47",
+      "rgb_sha256": "b133412d0e9f32902bdff7374f2ed185e984571b944145f932732f76292df5bb",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_qizi/u": {
+      "png_sha256": "0e2d75338459a533552409e370216f967817b640d7b0d006f04a553d8fe432b8",
+      "rgb_sha256": "885ff081507257d15f2e98e114aed9bb12dc97e9b13de98df797319ea6453820",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_qizi/b": {
+      "png_sha256": "883260f66013a39ee8726538aa0c33f0478d47fc7e6e0de6e070b8bf4d0be3f4",
+      "rgb_sha256": "de3b9d74a0fa131cdd6f3717ae89dcee2a639c06177c278e2d91c7b31e870a9c",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_qizi/l": {
+      "png_sha256": "d4a7ec2b154fc3fe762efa31525761b55991ab07874172673ad92c1425b60d8c",
+      "rgb_sha256": "b7a2dc89b2f7e0d81e87fbfd7c491a844ee3aa27a21bfea1a16b79f6cfd2eaad",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_gro_qizi/f": {
+      "png_sha256": "ace8d8c42d5613ff4566788e03feee29da4fd73d050ef48b1302ebafcc7c7e9e",
+      "rgb_sha256": "9a20de3577bd5e50b67302813480cadfc2515aeeec2c3b23a121e6a673922763",
+      "size": [
+        3200,
+        3200
+      ]
+    },
+    "xl_air_nanmen/d": {
+      "png_sha256": "7cfee9cefa248c4f8ab7d5cb9cdf1fa79fef9a5e0888bc788a8964112d2eff9c",
+      "rgb_sha256": "d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245",
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    "xl_gro_nmwai/l": {
+      "png_sha256": "c2208e2eac15435562c299caa732b246aab14ff4074b2dd747a782f0a1692c16",
+      "rgb_sha256": "4dedf7ad058bec5d5ec398a7045154ba3d47558d4c4b43102fc91f572ffe7128",
+      "size": [
+        1792,
+        1792
+      ]
+    },
+    "xl_gro_nmwai/f": {
+      "png_sha256": "2eebf1ffae0e63740db43ec59df31fbf9d2b81668b975a15a40103a906c58e86",
+      "rgb_sha256": "7b300efb0e463a222d7685d61760f6f039715ac9798f03b3714a15529a080d02",
+      "size": [
+        1792,
+        1792
+      ]
+    }
+  },
+  "results": {
+    "independent_plumb_plane_error_deg": {
+      "traffic_signal_support_shaft": {
+        "frozen": 2.09847,
+        "new_stereo": 1.21225
+      },
+      "gate_guardroom_facade_corner": {
+        "frozen": 1.99162,
+        "new_stereo": 2.45081
+      }
+    },
+    "triangulations": [
+      {
+        "id": "east_white_mast",
+        "group": "mast_finials",
+        "pair": [
+          "xl_gro_nm",
+          "xl_gro_nmwai"
+        ],
+        "skew_m": 0.65849,
+        "intersection_angle_deg": 114.67349,
+        "xyz_m": [
+          61.65475,
+          -872.02844,
+          -3.10171
+        ],
+        "qizi_as_frozen_eye_estimate_m": -15.87177
+      },
+      {
+        "id": "centre_red_mast",
+        "group": "mast_finials",
+        "pair": [
+          "xl_gro_nm",
+          "xl_gro_nmwai"
+        ],
+        "skew_m": 1.02203,
+        "intersection_angle_deg": 113.96325,
+        "xyz_m": [
+          59.97272,
+          -872.02035,
+          -2.66913
+        ],
+        "qizi_as_frozen_eye_estimate_m": -15.76747
+      },
+      {
+        "id": "west_dark_mast",
+        "group": "mast_finials",
+        "pair": [
+          "xl_gro_nm",
+          "xl_gro_nmwai"
+        ],
+        "skew_m": 0.96472,
+        "intersection_angle_deg": 115.43677,
+        "xyz_m": [
+          58.0968,
+          -872.34683,
+          -3.32208
+        ],
+        "qizi_as_frozen_eye_estimate_m": -16.35385
+      },
+      {
+        "id": "east_bollard_lawn_1",
+        "group": "apron_east_contacts",
+        "pair": [
+          "xl_air_nanmen",
+          "xl_gro_nmwai"
+        ],
+        "skew_m": 0.10225,
+        "intersection_angle_deg": 74.96459,
+        "xyz_m": [
+          69.70549,
+          -832.52662,
+          -17.07378
+        ],
+        "qizi_as_frozen_eye_estimate_m": -17.51076
+      },
+      {
+        "id": "east_bollard_lawn_2",
+        "group": "apron_east_contacts",
+        "pair": [
+          "xl_air_nanmen",
+          "xl_gro_nmwai"
+        ],
+        "skew_m": 0.05478,
+        "intersection_angle_deg": 75.43305,
+        "xyz_m": [
+          72.21975,
+          -832.44367,
+          -17.00169
+        ],
+        "qizi_as_frozen_eye_estimate_m": -17.44987
+      },
+      {
+        "id": "east_bollard_lawn_3",
+        "group": "apron_east_contacts",
+        "pair": [
+          "xl_air_nanmen",
+          "xl_gro_nmwai"
+        ],
+        "skew_m": 0.09851,
+        "intersection_angle_deg": 75.3371,
+        "xyz_m": [
+          75.02245,
+          -832.38263,
+          -16.92847
+        ],
+        "qizi_as_frozen_eye_estimate_m": -17.39494
+      }
+    ],
+    "scope": "All inferred heights share the station/affine network; report ray skew, not independent absolute survey error. Neither video, old gate column alignment nor a moving flag is used as a stereo target.",
+    "old_fixed_xy_attitude": {
+      "mast_set_eye_m": -15.87177,
+      "bollard_set_eye_m": -17.44987,
+      "group_medians_disagreement_m": 1.5781,
+      "old_grade_minimax_bound_m": 0.36701,
+      "all_prior_grade_estimates_m": [
+        -15.53513,
+        -15.97532,
+        -16.26915
+      ]
+    },
+    "two_group_resection_diagnostic": {
+      "xy_m": [
+        61.64709,
+        -860.36214
+      ],
+      "z_m": -16.2923,
+      "grid_heading_pitch_roll_deg": [
+        -174.3058,
+        2.76902,
+        3.78622
+      ],
+      "all_6_fit_angle_deg": [
+        0.19531,
+        0.55817,
+        0.43644,
+        0.17358,
+        0.10161,
+        0.19865
+      ],
+      "complete_old_held_azimuth": [
+        {
+          "id": "form/仙林/圆楼/南门方柱#0",
+          "angle_deg": 0.23716
+        },
+        {
+          "id": "form/仙林/圆楼/南门方柱#2",
+          "angle_deg": 0.33956
+        },
+        {
+          "id": "form/仙林/圆楼/南门方柱#4",
+          "angle_deg": 1.56715
+        },
+        {
+          "id": "form/仙林/圆楼/南门方柱#6",
+          "angle_deg": 2.1975
+        },
+        {
+          "id": "仙林/greens/020#SE",
+          "angle_deg": 4.45294
+        },
+        {
+          "id": "east_verge",
+          "angle_deg": 5.55103
+        }
+      ],
+      "old_three_grade_residuals_m": [
+        -0.56247,
+        -1.88498,
+        -0.37206
+      ],
+      "max_old_grade_residual_m": 1.88498,
+      "eye_height_above_grade_m": 0.48702
+    }
+  },
+  "decision": "diagnostic only: keep all stored poses, map layers and gates unchanged. New rigid objects at two heights constrain the ambiguity but moving only z cannot clear the older independent checks. A free 6-DoF resection fits the six new points but fails disjoint gate/verge horizontal, grade or plumb checks. An oblique reference with control near both sides of the platform, or an independently measured plinth/road elevation, would identify the remaining bias. No moving videos or presumed surveyed camera height."
+}

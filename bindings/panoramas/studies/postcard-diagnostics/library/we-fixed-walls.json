@@ -1,0 +1,201 @@
+{
+  "plumbs": [
+    {
+      "id": "library_glass_west_joint",
+      "role": "fit",
+      "face": "f",
+      "pixels": [
+        [
+          2382.92,
+          1935
+        ],
+        [
+          2383.58,
+          2100
+        ]
+      ],
+      "slope": 0.004,
+      "median_contrast": 8.24
+    },
+    {
+      "id": "red_optical_facade_corner",
+      "role": "fit",
+      "face": "l",
+      "pixels": [
+        [
+          1459.444,
+          1850
+        ],
+        [
+          1458.556,
+          1998
+        ]
+      ],
+      "slope": -0.006,
+      "median_contrast": 20.75
+    },
+    {
+      "id": "library_glass_east_joint",
+      "role": "holdout",
+      "face": "f",
+      "pixels": [
+        [
+          2565.492,
+          1940
+        ],
+        [
+          2564.508,
+          2104
+        ]
+      ],
+      "slope": -0.006,
+      "median_contrast": 27.39
+    },
+    {
+      "id": "opposite_utility_outer_wall",
+      "role": "holdout",
+      "face": "b",
+      "pixels": [
+        [
+          1513.465,
+          2026
+        ],
+        [
+          1512.535,
+          2119
+        ]
+      ],
+      "slope": -0.01,
+      "median_contrast": 26.66
+    },
+    {
+      "id": "teaching_five_stepped_wing",
+      "role": "holdout",
+      "face": "r",
+      "pixels": [
+        [
+          618.046,
+          1859
+        ],
+        [
+          613.454,
+          1941
+        ]
+      ],
+      "slope": -0.056,
+      "median_contrast": 16.61
+    },
+    {
+      "id": "west_of_teaching_lamp",
+      "face": "r",
+      "role": "holdout",
+      "pixels": [
+        [
+          3191,
+          1930
+        ],
+        [
+          3194,
+          2124
+        ]
+      ]
+    },
+    {
+      "id": "T_frame_east_edge",
+      "face": "f",
+      "role": "holdout",
+      "pixels": [
+        [
+          3509,
+          2445
+        ],
+        [
+          3513,
+          2630
+        ]
+      ]
+    },
+    {
+      "id": "north_optical_dark_cladding",
+      "face": "l",
+      "role": "holdout",
+      "pixels": [
+        [
+          3390,
+          1796
+        ],
+        [
+          3391,
+          1880
+        ]
+      ]
+    },
+    {
+      "id": "west_street_lamp",
+      "face": "b",
+      "role": "holdout",
+      "pixels": [
+        [
+          101,
+          1899
+        ],
+        [
+          92,
+          2134
+        ]
+      ]
+    }
+  ],
+  "holdout_deg": {
+    "library_glass_east_joint": 0.5866,
+    "opposite_utility_outer_wall": 0.43493,
+    "teaching_five_stepped_wing": 2.94042,
+    "west_of_teaching_lamp": 0.63751,
+    "T_frame_east_edge": 0.74018,
+    "north_optical_dark_cladding": 0.73757,
+    "west_street_lamp": 1.62917
+  },
+  "pitch_roll": [
+    0.2768965503779633,
+    0.20266234565742455
+  ],
+  "xy": [
+    -191.29107346325907,
+    -154.16049121113105
+  ],
+  "yaw": 90.83128345182521,
+  "xy_check": [
+    1.545987353311773,
+    0.9113522869457142
+  ],
+  "heights": {
+    "near_lawn": [
+      -14.996564815495178,
+      -14.986485754045262,
+      -14.958837732672087,
+      -14.958274002324567,
+      -14.949283487894702,
+      -14.947151990652525,
+      -15.035719232996703,
+      -15.136778447525236
+    ],
+    "opposite_lawn": [
+      -15.134192215224683,
+      -15.073247200339726,
+      -14.91773320956497,
+      -14.966883672406667,
+      -15.089600485474204,
+      -15.291926365789667
+    ]
+  },
+  "median_eye": -14.972661743358675,
+  "agl": 1.497621665799283,
+  "opposite_height_delta": [
+    -0.16153047186600844,
+    -0.10058545698105092,
+    0.05492853379370466,
+    0.0057780709520081075,
+    -0.11693874211552924,
+    -0.3192646224309925
+  ]
+}

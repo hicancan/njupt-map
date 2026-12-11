@@ -1,0 +1,299 @@
+{
+  "format": "north-stadium-independent-three-view-depth/1",
+  "scene": "xl_gro_ztyc",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "visual_findings_zh": "地面前方角旗插在白色画线附近，小型球门不止一对；左边主看台深色弧形大屋盖和白色后墙，右边另有写“体育馆”并饰五环的建筑。两个新增空拍加一处此前登记的宿舍区空拍均能区分弧形屋端、未遮挡的绿色草皮南侧两角和外侧红跑道。空拍可可靠识别草皮与跑道的颜色交界，不足以把交界当作地面照的白线、角旗柱脚或任一球门。圆弧屋端也不是墙体接地角。",
+  "coordinate_system": "2560×2560 full cube pixel-centres; UV order below: xl_air_xuekelou/l, xl_air_dssd/b, xl_air_suseq/r. Last view cropped mosaic storage starts at source row 1024; picks below use original full-face rows.",
+  "input_provenance": {
+    "new_air_faces_native_rgb_sha256": {
+      "xl_air_xuekelou/l": "96f93036635038b197024761addf1d8e53f7be8d59e2f2c717f48063406ed1ea",
+      "xl_air_dssd/b": "3f258fd027b3b79335bbbae0406fb9fdec12ab486426f43523916269767030bc"
+    },
+    "existing_suseq_r_manifest": "studies/north_athletics/shared-height-results.json",
+    "ground_old_photo_provenance": "studies/stadium-pose-diagnostics.json",
+    "aerial_baseline": "bindings/panoramas/aerial.json",
+    "cloud_only_ref_only": true
+  },
+  "aerial_poses_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+  "frozen_roles": "Spatial fit uses xuekelou + suseq calibrated aerials. Dssd is an independent oblique camera held outside the fit; alternative pairs quantify sensitivity and must not substitute for the withheld split. Stadium published XY/pose not refit or altered.",
+  "significance_zh": "第三相机未参与拟合；投影检验是三维点到第三条视线的最短距离，不是相机平面残差或地面定位误差。两条草地边界三机合拟距世界地形近，不足以证明独立精度。地面角旗、整座旧体育馆此前的留出失败仍保留。下一步可用局部已测高低点校正历史空拍外方位并将内侧白线及其柱脚分开数字化。",
+  "height_grade_ties_certified": {
+    "fit": 0,
+    "holdout": 0
+  },
+  "accepted_ground_pose": false,
+  "results": {
+    "west_stand_north_outer_roof_tip": {
+      "pixels": [
+        [
+          1148,
+          1497
+        ],
+        [
+          740,
+          1410
+        ],
+        [
+          649,
+          1521
+        ]
+      ],
+      "fit_xuekelou_suseq_check_dssd": {
+        "xyz_enu_m": [
+          -243.3513,
+          572.7212,
+          -7.8887
+        ],
+        "above_authored_terrain_m": 11.6298,
+        "perpendicular_miss_three_rays_m": [
+          2.3206,
+          12.0448,
+          2.3206
+        ]
+      },
+      "alternative_xuekelou_dssd": {
+        "xyz_enu_m": [
+          -238.831,
+          589.9567,
+          -10.0185
+        ],
+        "above_authored_terrain_m": 9.5125,
+        "perpendicular_miss_three_rays_m": [
+          3.1744,
+          3.1744,
+          17.6553
+        ]
+      },
+      "alternative_dssd_suseq": {
+        "xyz_enu_m": [
+          -227.1769,
+          565.6072,
+          -3.4574
+        ],
+        "above_authored_terrain_m": 16.106,
+        "perpendicular_miss_three_rays_m": [
+          18.1171,
+          0.8798,
+          0.8798
+        ]
+      },
+      "all_three_diagnostic_only": {
+        "xyz_enu_m": [
+          -238.4769,
+          574.8324,
+          -7.0823
+        ],
+        "above_authored_terrain_m": 12.4497,
+        "perpendicular_miss_three_rays_m": [
+          5.3661,
+          6.6856,
+          4.2135
+        ]
+      }
+    },
+    "west_stand_south_outer_roof_tip": {
+      "pixels": [
+        [
+          1372,
+          1532
+        ],
+        [
+          787,
+          1437
+        ],
+        [
+          463,
+          1592
+        ]
+      ],
+      "fit_xuekelou_suseq_check_dssd": {
+        "xyz_enu_m": [
+          -198.4721,
+          495.9117,
+          -10.2827
+        ],
+        "above_authored_terrain_m": 9.3604,
+        "perpendicular_miss_three_rays_m": [
+          0.4145,
+          18.538,
+          0.4145
+        ]
+      },
+      "alternative_xuekelou_dssd": {
+        "xyz_enu_m": [
+          -188.7907,
+          518.6804,
+          -11.8629
+        ],
+        "above_authored_terrain_m": 7.8071,
+        "perpendicular_miss_three_rays_m": [
+          2.8221,
+          2.8221,
+          24.7991
+        ]
+      },
+      "alternative_dssd_suseq": {
+        "xyz_enu_m": [
+          -175.2241,
+          487.9949,
+          -5.4209
+        ],
+        "above_authored_terrain_m": 14.2868,
+        "perpendicular_miss_three_rays_m": [
+          25.0282,
+          0.2166,
+          0.2166
+        ]
+      },
+      "all_three_diagnostic_only": {
+        "xyz_enu_m": [
+          -189.9038,
+          499.537,
+          -9.1607
+        ],
+        "above_authored_terrain_m": 10.5062,
+        "perpendicular_miss_three_rays_m": [
+          6.848,
+          9.1946,
+          6.2537
+        ]
+      }
+    },
+    "southwest_outer_green_turf_transition": {
+      "pixels": [
+        [
+          1477,
+          1555
+        ],
+        [
+          902,
+          1463
+        ],
+        [
+          559,
+          1635
+        ]
+      ],
+      "fit_xuekelou_suseq_check_dssd": {
+        "xyz_enu_m": [
+          -160.458,
+          508.1094,
+          -20.598
+        ],
+        "above_authored_terrain_m": -0.8493,
+        "perpendicular_miss_three_rays_m": [
+          0.6693,
+          16.5768,
+          0.6693
+        ]
+      },
+      "alternative_xuekelou_dssd": {
+        "xyz_enu_m": [
+          -150.2137,
+          527.1781,
+          -22.5703
+        ],
+        "above_authored_terrain_m": -2.7931,
+        "perpendicular_miss_three_rays_m": [
+          3.2225,
+          3.2225,
+          21.5862
+        ]
+      },
+      "alternative_dssd_suseq": {
+        "xyz_enu_m": [
+          -140.8438,
+          500.4543,
+          -15.1546
+        ],
+        "above_authored_terrain_m": 4.6486,
+        "perpendicular_miss_three_rays_m": [
+          21.7385,
+          0.314,
+          0.314
+        ]
+      },
+      "all_three_diagnostic_only": {
+        "xyz_enu_m": [
+          -152.5499,
+          510.7781,
+          -19.4044
+        ],
+        "above_authored_terrain_m": 0.3663,
+        "perpendicular_miss_three_rays_m": [
+          6.3823,
+          8.1736,
+          5.3497
+        ]
+      }
+    },
+    "southeast_outer_green_turf_transition": {
+      "pixels": [
+        [
+          1578,
+          1525
+        ],
+        [
+          1084,
+          1449
+        ],
+        [
+          781,
+          1645
+        ]
+      ],
+      "fit_xuekelou_suseq_check_dssd": {
+        "xyz_enu_m": [
+          -103.2567,
+          545.7338,
+          -21.9686
+        ],
+        "above_authored_terrain_m": -1.943,
+        "perpendicular_miss_three_rays_m": [
+          0.9596,
+          16.906,
+          0.9596
+        ]
+      },
+      "alternative_xuekelou_dssd": {
+        "xyz_enu_m": [
+          -90.9834,
+          564.8047,
+          -23.0317
+        ],
+        "above_authored_terrain_m": -2.8849,
+        "perpendicular_miss_three_rays_m": [
+          4.0456,
+          4.0456,
+          22.584
+        ]
+      },
+      "alternative_dssd_suseq": {
+        "xyz_enu_m": [
+          -84.867,
+          535.3785,
+          -15.2113
+        ],
+        "above_authored_terrain_m": 4.8877,
+        "perpendicular_miss_three_rays_m": [
+          22.2275,
+          0.1611,
+          0.1611
+        ]
+      },
+      "all_three_diagnostic_only": {
+        "xyz_enu_m": [
+          -95.3358,
+          547.2307,
+          -20.0316
+        ],
+        "above_authored_terrain_m": 0.0422,
+        "perpendicular_miss_three_rays_m": [
+          6.8463,
+          8.6612,
+          5.1021
+        ]
+      }
+    }
+  }
+}

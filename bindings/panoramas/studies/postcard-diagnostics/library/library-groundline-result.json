@@ -1,0 +1,168 @@
+{
+  "new_full_poses": 0,
+  "scope": "Independent new constraints, not full camera positions. Two unknown aerial pose biases and epoch/curb shape differences are not removed by agreement of subsets. Relative vertical errors and large grass-line to authored grade mismatch must be resolved before scoring physical eye height.",
+  "split_halves": {
+    "holdout": {
+      "xl_air_jxlq": {
+        "held_angular_deg": [
+          0.03954,
+          0.04941,
+          0.04783,
+          0.03755,
+          0.02738,
+          0.03512
+        ]
+      },
+      "xl_air_dssd": {
+        "held_angular_deg": [
+          0.04409,
+          0.05148,
+          0.0194,
+          0.02713,
+          0.00438,
+          0.03567
+        ]
+      },
+      "plane_angle_deg": 24.88146,
+      "ray_to_ray_line_ENU_per_north_m": [
+        0.05128,
+        1.0,
+        -0.06342
+      ],
+      "at_north_m": {
+        "-250": {
+          "xz_m": [
+            29.98989,
+            -21.64265
+          ],
+          "grade_z": -15.05388
+        },
+        "-193": {
+          "xz_m": [
+            32.91292,
+            -25.25757
+          ],
+          "grade_z": -15.47213
+        },
+        "-140": {
+          "xz_m": [
+            35.63082,
+            -28.61882
+          ],
+          "grade_z": -14.91625
+        }
+      }
+    },
+    "fit": {
+      "xl_air_jxlq": {
+        "held_angular_deg": [
+          0.02457,
+          0.04635,
+          0.04477,
+          0.02795,
+          0.0417
+        ]
+      },
+      "xl_air_dssd": {
+        "held_angular_deg": [
+          0.07156,
+          0.03023,
+          0.02628,
+          0.00384,
+          0.01845
+        ]
+      },
+      "plane_angle_deg": 25.59747,
+      "ray_to_ray_line_ENU_per_north_m": [
+        0.03785,
+        1.0,
+        -0.04999
+      ],
+      "at_north_m": {
+        "-250": {
+          "xz_m": [
+            30.45181,
+            -22.19403
+          ],
+          "grade_z": -15.05068
+        },
+        "-193": {
+          "xz_m": [
+            32.60933,
+            -25.04332
+          ],
+          "grade_z": -15.47423
+        },
+        "-140": {
+          "xz_m": [
+            34.61544,
+            -27.69267
+          ],
+          "grade_z": -14.94185
+        }
+      }
+    }
+  },
+  "checks": {
+    "rear_curb_vanish_error_deg": 3.76405,
+    "rear_held_angular_deg": [
+      0.02617,
+      0.31473,
+      0.37027,
+      0.17155,
+      0.30983,
+      0.5365
+    ],
+    "paired_stair_toe_xy_m": [
+      [
+        40.28711,
+        -121.54115
+      ],
+      [
+        48.84664,
+        -121.44356
+      ]
+    ],
+    "lower_hedge_az_el_deg": [
+      -0.2631,
+      1.74258
+    ],
+    "aerial_hedge_intersect_at_toe_northing_xyz_m": [
+      37.6145,
+      -121.49236,
+      -21.55192
+    ],
+    "aerial_hedge_intersect_minus_authored_midpoint_x_z_m": [
+      -6.95238,
+      -7.10622
+    ],
+    "crown": {
+      "new_hedge_authored_xtrack_m": -10.09672,
+      "new_hedge_authored_angle_deg": 8.07241,
+      "new_hedge_aerial_alternative_bearing_deg": 2.52792,
+      "camera_above_DEM_m_from_measured_curb_at_same_y": -9.32488,
+      "station_east_of_reconstructed_lawn_m": 2.17757
+    },
+    "first_riser": {
+      "new_hedge_authored_xtrack_m": -24.10454,
+      "new_hedge_authored_angle_deg": 18.81247,
+      "new_hedge_aerial_alternative_bearing_deg": 13.62044,
+      "camera_above_DEM_m_from_measured_curb_at_same_y": -10.98832,
+      "station_east_of_reconstructed_lawn_m": -11.84589
+    },
+    "canopy": {
+      "new_hedge_authored_xtrack_m": -32.93549,
+      "new_hedge_authored_angle_deg": 24.86248,
+      "new_hedge_aerial_alternative_bearing_deg": 20.07269,
+      "camera_above_DEM_m_from_measured_curb_at_same_y": -12.00886,
+      "station_east_of_reconstructed_lawn_m": -20.66158
+    },
+    "outer_wings": {
+      "new_hedge_authored_xtrack_m": 2.37073,
+      "new_hedge_authored_angle_deg": -1.853,
+      "new_hedge_aerial_alternative_bearing_deg": -7.24755,
+      "camera_above_DEM_m_from_measured_curb_at_same_y": -7.77387,
+      "station_east_of_reconstructed_lawn_m": 14.73128
+    }
+  }
+}

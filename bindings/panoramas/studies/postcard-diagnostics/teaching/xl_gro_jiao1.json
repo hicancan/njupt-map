@@ -1,0 +1,661 @@
+{
+  "scene": "xl_gro_jiao1",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "status": "diagnostic screenshot candidate; not an accepted registration",
+  "world": "CampusTerrain east/north/up metres; camera right/down/forward; Xcamera=R@Xworld+t",
+  "center_enu_m": [
+    -46.628850025,
+    -751.717256366,
+    -15.420600204
+  ],
+  "heading_pitch_roll_deg": [
+    152.458344061,
+    0.120740685,
+    0.876740551
+  ],
+  "cube_camera": {
+    "R_enu_to_rdf": [
+      [
+        -0.886571086,
+        -0.462339244,
+        -0.015301412
+      ],
+      [
+        0.014541759,
+        0.005206747,
+        -0.999880706
+      ],
+      [
+        0.46236376,
+        -0.886687833,
+        0.002107074
+      ]
+    ],
+    "t_enu_to_rdf_m": [
+      -389.124134846,
+      -10.826693275,
+      -644.946562497
+    ]
+  },
+  "views": {
+    "photographer_tour_default": {
+      "ath": -31.0,
+      "atv": -20.0,
+      "R_enu_to_rdf": [
+        [
+          -0.521804804,
+          -0.852980076,
+          -0.012030647
+        ],
+        [
+          0.305387774,
+          -0.173613557,
+          -0.936267398
+        ],
+        [
+          0.796528753,
+          -0.492222838,
+          0.351082074
+        ]
+      ],
+      "t_enu_to_rdf_m": [
+        -665.716520272,
+        -130.706231251,
+        -327.457285508
+      ],
+      "forward_enu": [
+        0.796528753,
+        -0.492222838,
+        0.351082074
+      ]
+    },
+    "comparison_contract_unchanged": {
+      "title": "教1前玉兰",
+      "view_status": "framed",
+      "ath": -66,
+      "atv": -10,
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65
+      },
+      "features": [
+        "求是楼外墙顶角",
+        "塔楼顶缘",
+        "玉兰主干根部"
+      ],
+      "repeatability_px": 2,
+      "faces_sha256": {
+        "f": "475f4b219af2308469f08a1f85824aa35570b7090e22168c398356e64cc5eabc",
+        "r": "f88b72d3128c4716c732ca07c5c02abe6458d5476a51108a22aeecb5d818bee5",
+        "b": "eb5270c995c44ed351a76200bb705a64d699bf42c8288c339c8f56f793f52927",
+        "l": "76e1d422c8238ed4a9e442e1376efb8708daeb21fa018a06654d70b662c08413",
+        "u": "a1211e49d5f7a2de3af3ae4b553688b103bb8583fc2482deb956c1478d11124a",
+        "d": "6dcbb70be68c83c32912515016a927505c164432ce83f78817b39e1edccab835"
+      },
+      "R_enu_to_rdf": [
+        [
+          0.061789365,
+          -0.998079954,
+          -0.004298737
+        ],
+        [
+          0.187618814,
+          0.015845121,
+          -0.982114104
+        ],
+        [
+          0.980296514,
+          0.059877683,
+          0.188237637
+        ]
+      ],
+      "t_enu_to_rdf_m": [
+        -747.459046938,
+        5.514711415,
+        93.623924248
+      ],
+      "forward_enu": [
+        0.980296514,
+        0.059877683,
+        0.188237637
+      ]
+    }
+  },
+  "fit": {
+    "new_anchor": {
+      "authored_feature": "仙林/教1",
+      "exterior_index": 1,
+      "face": "l",
+      "pixel": [
+        3448,
+        2584
+      ],
+      "width": 4736,
+      "xy_m": [
+        -26.17260750173591,
+        -750.6860517407767
+      ]
+    },
+    "bed_joint_heading_median_deg": 151.1256,
+    "bed_joint_selector": "abs(slope)>=0.08 and profile coherence >=0.45; median, no J2 check used",
+    "bed_joints_all": [
+      {
+        "face": "l",
+        "px": [
+          2812,
+          663
+        ],
+        "window_halfwidth_sw": 118,
+        "window_halfheight_sh": 65,
+        "slope": -0.3396,
+        "score": 0.288,
+        "inferred_h": 151.0151
+      },
+      {
+        "face": "l",
+        "px": [
+          2812,
+          953
+        ],
+        "window_halfwidth_sw": 118,
+        "window_halfheight_sh": 65,
+        "slope": -0.28146,
+        "score": 0.72,
+        "inferred_h": 151.1256
+      },
+      {
+        "face": "l",
+        "px": [
+          2812,
+          1291
+        ],
+        "window_halfwidth_sw": 118,
+        "window_halfheight_sh": 65,
+        "slope": -0.2099,
+        "score": 0.741,
+        "inferred_h": 151.7712
+      },
+      {
+        "face": "l",
+        "px": [
+          2812,
+          1628
+        ],
+        "window_halfwidth_sw": 118,
+        "window_halfheight_sh": 65,
+        "slope": -0.1479,
+        "score": 0.66,
+        "inferred_h": 151.4116
+      },
+      {
+        "face": "l",
+        "px": [
+          2812,
+          1865
+        ],
+        "window_halfwidth_sw": 118,
+        "window_halfheight_sh": 65,
+        "slope": -0.10515,
+        "score": 0.261,
+        "inferred_h": 150.6856
+      },
+      {
+        "face": "l",
+        "px": [
+          2812,
+          2125
+        ],
+        "window_halfwidth_sw": 118,
+        "window_halfheight_sh": 65,
+        "slope": -0.05429,
+        "score": 0.302,
+        "inferred_h": 150.3099
+      },
+      {
+        "face": "l",
+        "px": [
+          3185,
+          320
+        ],
+        "window_halfwidth_sw": 148,
+        "window_halfheight_sh": 47,
+        "slope": -0.38516,
+        "score": 0.844,
+        "inferred_h": 150.586
+      },
+      {
+        "face": "l",
+        "px": [
+          3185,
+          663
+        ],
+        "window_halfwidth_sw": 148,
+        "window_halfheight_sh": 47,
+        "slope": -0.3186,
+        "score": 0.351,
+        "inferred_h": 150.8305
+      },
+      {
+        "face": "l",
+        "px": [
+          3185,
+          947
+        ],
+        "window_halfwidth_sw": 148,
+        "window_halfheight_sh": 47,
+        "slope": -0.26548,
+        "score": 0.272,
+        "inferred_h": 150.9175
+      },
+      {
+        "face": "l",
+        "px": [
+          3185,
+          1332
+        ],
+        "window_halfwidth_sw": 148,
+        "window_halfheight_sh": 47,
+        "slope": -0.19523,
+        "score": 0.896,
+        "inferred_h": 150.8633
+      },
+      {
+        "face": "l",
+        "px": [
+          3185,
+          1782
+        ],
+        "window_halfwidth_sw": 148,
+        "window_halfheight_sh": 47,
+        "slope": -0.18793,
+        "score": 0.263,
+        "inferred_h": 134.1182
+      },
+      {
+        "face": "l",
+        "px": [
+          3185,
+          2498
+        ],
+        "window_halfwidth_sw": 148,
+        "window_halfheight_sh": 47,
+        "slope": 0.02084,
+        "score": 0.881,
+        "inferred_h": 148.1197
+      }
+    ],
+    "heading_constraint": "effective 10m lever, soft_l1 width 0.30m; one aggregate term per contributing facade",
+    "old_curbs_only": {
+      "params": [
+        -46.5765,
+        -751.4323,
+        152.8943,
+        1.4069
+      ],
+      "rms_by_edge": {
+        "W:r": 0.812,
+        "E:r": 0.258,
+        "W:b": 0.222,
+        "E:b": 0.08,
+        "S:f": 1.289
+      },
+      "check_angle_deg": {
+        "teaching2_west_outer": -5.273,
+        "teaching2_west_inside": 1.619,
+        "teaching2_rear_west": -1.197,
+        "teaching2_rear_east": -0.187
+      },
+      "ray_hits": {
+        "W:r": [
+          [
+            -59.98,
+            -765.49
+          ],
+          [
+            -58.04,
+            -759.22
+          ],
+          [
+            -57.96,
+            -757.07
+          ],
+          [
+            -58.4,
+            -752.01
+          ],
+          [
+            -58.73,
+            -749.12
+          ]
+        ],
+        "E:r": [
+          [
+            -51.05,
+            -757.27
+          ],
+          [
+            -51.03,
+            -756.11
+          ],
+          [
+            -50.9,
+            -755.03
+          ],
+          [
+            -50.75,
+            -753.57
+          ]
+        ],
+        "W:b": [
+          [
+            -58.87,
+            -746.91
+          ],
+          [
+            -59.15,
+            -745.01
+          ],
+          [
+            -59.34,
+            -743.28
+          ]
+        ],
+        "E:b": [
+          [
+            -50.98,
+            -748.55
+          ],
+          [
+            -51.01,
+            -746.88
+          ],
+          [
+            -51.31,
+            -741.88
+          ]
+        ],
+        "S:f": [
+          [
+            -27.05,
+            -767.61
+          ],
+          [
+            -36.87,
+            -771.26
+          ],
+          [
+            -39.76,
+            -770.92
+          ],
+          [
+            -44.77,
+            -770.88
+          ],
+          [
+            -46.96,
+            -770.41
+          ]
+        ]
+      }
+    },
+    "curbs_and_foot": {
+      "params": [
+        -46.61628284337001,
+        -751.5498675937158,
+        152.99074322901365,
+        1.3994886827066195
+      ],
+      "residual_by_named_holdout_deg": {
+        "teaching2_west_outer": -5.3151,
+        "teaching2_west_inside": 1.5791,
+        "teaching2_rear_west": -1.2533,
+        "teaching2_rear_east": -0.2727
+      },
+      "abs_median_rms_max_deg": [
+        1.4162,
+        2.8456,
+        5.3151
+      ],
+      "predicted_observed_azimuth_deg": {
+        "teaching2_west_outer": [
+          307.2215,
+          312.5367
+        ],
+        "teaching2_west_inside": [
+          337.0445,
+          335.4654
+        ],
+        "teaching2_rear_west": [
+          341.3087,
+          342.562
+        ],
+        "teaching2_rear_east": [
+          9.237,
+          9.5097
+        ]
+      },
+      "fit_height_at_bound": false
+    },
+    "curbs_foot_bed_joints": {
+      "params": [
+        -46.62885002525033,
+        -751.7172563659265,
+        152.4583440607146,
+        1.3902271360905203
+      ],
+      "residual_by_named_holdout_deg": {
+        "teaching2_west_outer": -4.7176,
+        "teaching2_west_inside": 2.1642,
+        "teaching2_rear_west": -0.6861,
+        "teaching2_rear_east": 0.2517
+      },
+      "abs_median_rms_max_deg": [
+        1.4252,
+        2.6208,
+        4.7176
+      ],
+      "predicted_observed_azimuth_deg": {
+        "teaching2_west_outer": [
+          307.2866,
+          312.0043
+        ],
+        "teaching2_west_inside": [
+          337.0972,
+          334.933
+        ],
+        "teaching2_rear_west": [
+          341.3435,
+          342.0296
+        ],
+        "teaching2_rear_east": [
+          9.229,
+          8.9773
+        ]
+      },
+      "fit_height_at_bound": false
+    }
+  },
+  "withheld_observations": [
+    {
+      "name": "teaching2_west_outer",
+      "feature": "form/仙林/教2/179",
+      "vertex": 34,
+      "face": "b",
+      "pixel": [
+        251,
+        350
+      ]
+    },
+    {
+      "name": "teaching2_west_inside",
+      "feature": "form/仙林/教2/179",
+      "vertex": 27,
+      "face": "b",
+      "pixel": [
+        418,
+        320
+      ]
+    },
+    {
+      "name": "teaching2_rear_west",
+      "feature": "form/仙林/教2/181",
+      "vertex": 15,
+      "face": "b",
+      "pixel": [
+        468,
+        332
+      ]
+    },
+    {
+      "name": "teaching2_rear_east",
+      "feature": "form/仙林/教2/181",
+      "vertex": 8,
+      "face": "b",
+      "pixel": [
+        697,
+        323
+      ]
+    }
+  ],
+  "fit_plumbs": {
+    "scene": "xl_gro_jiao1",
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "cube_face_sha256": {
+      "f": "475f4b219af2308469f08a1f85824aa35570b7090e22168c398356e64cc5eabc",
+      "r": "f88b72d3128c4716c732ca07c5c02abe6458d5476a51108a22aeecb5d818bee5",
+      "b": "eb5270c995c44ed351a76200bb705a64d699bf42c8288c339c8f56f793f52927",
+      "l": "76e1d422c8238ed4a9e442e1376efb8708daeb21fa018a06654d70b662c08413"
+    },
+    "verticals": [
+      {
+        "face": "r",
+        "pixels": [
+          [
+            2228.92,
+            2060.16
+          ],
+          [
+            2230.02,
+            2427.2
+          ]
+        ],
+        "role": "fit",
+        "note": "Garden blue lamp shaft",
+        "edge_contrast": 16.282
+      },
+      {
+        "face": "b",
+        "pixels": [
+          [
+            2584.83,
+            1965.44
+          ],
+          [
+            2577.31,
+            2450.88
+          ]
+        ],
+        "role": "fit",
+        "note": "North-facing blue lamp shaft",
+        "edge_contrast": 11.602
+      },
+      {
+        "face": "l",
+        "pixels": [
+          [
+            3485.1,
+            390.72
+          ],
+          [
+            3498.25,
+            988.64
+          ]
+        ],
+        "role": "holdout",
+        "note": "求是楼 masonry tower edge above blossom occlusion",
+        "edge_contrast": 10.522
+      }
+    ],
+    "pitch_roll_deg": [
+      0.12074068491259253,
+      0.8767405508917371
+    ],
+    "withheld_vertical_deviation_deg": [
+      0.85358
+    ]
+  },
+  "source_faces": {
+    "f": "475f4b219af2308469f08a1f85824aa35570b7090e22168c398356e64cc5eabc",
+    "r": "f88b72d3128c4716c732ca07c5c02abe6458d5476a51108a22aeecb5d818bee5",
+    "b": "eb5270c995c44ed351a76200bb705a64d699bf42c8288c339c8f56f793f52927",
+    "l": "76e1d422c8238ed4a9e442e1376efb8708daeb21fa018a06654d70b662c08413"
+  },
+  "authored_inputs_sha256": {
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054"
+  },
+  "source_scene_tile_pattern": "panos/xl_jiao1.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+  "source_face_width_px": 4736,
+  "pose_validity": "diagnostic_only; no trusted single-scene 6DoF registration; not evidence of model appearance or play-through",
+  "source_face_hash_kind": "private reference composite reencoded JPEG Q92; exact tile RGB/manifest below",
+  "source_face_detail": {
+    "f": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1",
+      "face": "f",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "0bc413b53933f874d079e4da4202c7ff116f048b0dac1979f547f20ec3439f5f",
+      "png_sha256": "17e7cc7f88ee2ce10a790c1f9e08219637974fb59fb24fb99d7117665f4b622c",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "fd07ad5e94e821c3add32159aa418cc731b4054befafb556e06100881fa5092a",
+      "input_metadata_sha256": "5a972c2544d5bfc2dc47d7233da17f24fcb09fc39dacfeaef7a8b4474db7292a"
+    },
+    "r": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1",
+      "face": "r",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "ee87fb3504e3d929ab7a8d3763f3d9fab612ca5dd95e27525e9eca6e52e75bb1",
+      "png_sha256": "52cdc1cc5aacacee5954212b18fcf56dfafcbbc68e6ea065e56c7a4723644615",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "683dc80947c61a36f1827ed902087d5360e9048e22e6df619f76f3c62c0a02c2",
+      "input_metadata_sha256": "40780fe42f26552107ca1a4e00733fbba5739fdb6922e04771402c49943fce23"
+    },
+    "b": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1",
+      "face": "b",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "4871abe39dcb8ef47fc528972f71ec2f9a722189420560ed48915ce3957b5134",
+      "png_sha256": "2ee509e5424167e245c6338cba71d8b256c7173a9f5fd8d0da1b4253bd46e37d",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "cbcd016e71bfa90296747a3f0979518d91a10fcae9e8fb63afb56d61bf5d848e",
+      "input_metadata_sha256": "cb35a1d6d8fee79cb6168f36ef876be85e8498db4e8b8495fd8b4fba847e5371"
+    },
+    "l": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1",
+      "face": "l",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "788990661db22c43d151b6af5e609909d31470c3fa737f396dbe1369b0a859b6",
+      "png_sha256": "9675a861848263ac0ef82906e9c34900907b1b0379229e77a4323fd7f434407e",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "78cb04acf1046f68fadc95b6ffb2b79105ec08082a30f9e4d11470b43194d662",
+      "input_metadata_sha256": "27637856622f4666e8af8aea5b1be5d5511e552f2776b30326f5f0c26596b59d"
+    }
+  }
+}

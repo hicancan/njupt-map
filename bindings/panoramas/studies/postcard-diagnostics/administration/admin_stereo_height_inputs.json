@@ -1,0 +1,156 @@
+{
+  "scene": "xl_gro_xzl",
+  "immutable_source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "scale": 800,
+  "skylines": [
+    {
+      "id": "western_tower_main_cap",
+      "description": "Approximate centre of the cap outer fascia at the main roof line; not the thin antenna or separate rooftop equipment. Projected centre is a proxy, not a surveyed point.",
+      "g": [
+        287,
+        253
+      ],
+      "a": [
+        436,
+        414
+      ],
+      "b": [
+        132,
+        416
+      ],
+      "c": [
+        "b",
+        770.5,
+        404
+      ]
+    },
+    {
+      "id": "near_open_arch_front_left_eave",
+      "description": "First open-arch office building, left end of long light-coloured front parapet; not the distant auditorium roof.",
+      "g": [
+        404,
+        315
+      ],
+      "a": [
+        491,
+        449
+      ],
+      "b": [
+        146,
+        437
+      ],
+      "c": null
+    },
+    {
+      "id": "next_open_arch_front_left_eave",
+      "description": "Second open-arch office building, near left corner of long front parapet; the sloping return continues to its left. Roof fixtures are excluded.",
+      "g": [
+        596,
+        309
+      ],
+      "a": [
+        596,
+        455
+      ],
+      "b": [
+        182,
+        438
+      ],
+      "c": [
+        "l",
+        90.5,
+        460
+      ]
+    }
+  ],
+  "plumbs": [
+    {
+      "id": "north_wing_far_west_silhouette",
+      "face": "l",
+      "role": "fit",
+      "seed": [
+        [
+          415,
+          182
+        ],
+        [
+          415,
+          278
+        ]
+      ],
+      "pixels": [
+        [
+          414.75,
+          182.0
+        ],
+        [
+          414.75,
+          278.0
+        ]
+      ],
+      "scanlines": 96
+    },
+    {
+      "id": "south_wing_west_outer_silhouette",
+      "face": "r",
+      "role": "fit",
+      "seed": [
+        [
+          695,
+          108
+        ],
+        [
+          697,
+          266
+        ]
+      ],
+      "pixels": [
+        [
+          694.1792,
+          108.01039
+        ],
+        [
+          696.7414,
+          266.00327
+        ]
+      ],
+      "scanlines": 75
+    },
+    {
+      "id": "courtyard_open_gateway_west_post",
+      "face": "f",
+      "role": "holdout",
+      "seed": [
+        [
+          243,
+          185
+        ],
+        [
+          243,
+          254
+        ]
+      ],
+      "pixels": [
+        [
+          242.71547,
+          185.0
+        ],
+        [
+          243.60441,
+          254.0
+        ]
+      ],
+      "scanlines": 68
+    }
+  ],
+  "source_face_rgb_sha256": {
+    "xl_air_nanmen/b": "f33a0f5071a5e5d11516d76519c828b93972d7c81d3a3a9d92d105f2747b602d",
+    "xl_air_xybq/r": "3d90f104fbed5f9e0a35f8ea1074f0ae8954849173a0084445c9ebf5717399b9",
+    "xl_air_jxlq/b": "f1ae44bcd8220096e8c59dd3fa3b5b878904344e34ed0d86f0b11acc42f628c2",
+    "xl_air_jxlq/l": "f7ac13dc5f593d9de1d2bdc30ffddd43f9d7291591a57af0fb02d1ac81bdd25d",
+    "xl_gro_xzl/b": "a4d1a14783e3ce2d2fdfd2f84b2db0e56c6a81ec4a6937aaf05828a7ee2489f4",
+    "xl_gro_xzl/f": "0c52976261cbcd28fbfe168e12f993faf35b713fb28d6562db5f8b705353ee87",
+    "xl_gro_xzl/l": "b6988d54f469e7673e58f1a80ca516178bbea9d08be2d2702e7a3d8ad7d7434a",
+    "xl_gro_xzl/r": "9f0c0e75920c237b362045a0c57c7f2091c7814c3895c3ab3e84e545164aa781"
+  }
+}

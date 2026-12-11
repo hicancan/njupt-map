@@ -1,0 +1,330 @@
+{
+  "scene": "xl_gro_ylhj_day",
+  "status": "lake_terrace_visually_identified_global_eye_unresolved",
+  "what_is_visible": "The ground left face shows a short stair and a separate protruding seating platform, while the right face shows the elongated line of pale stone seats with regularly repeated uprights narrowing toward a terminal. Both independent aerial originals show a pale ribbon of stone with repeated dark gaps, a widened apron beside grove and a pointed far terminal. They corroborate this physical stretch of lakeshore. Tree cover hides the smaller extremity, the camera itself and the backs of the commemorative plaques.",
+  "sources": {
+    "commit": "85768499bc303656574d180da65413a133bb1f40",
+    "air_names": [
+      "xl_air_nanmen",
+      "xl_air_jxlq"
+    ],
+    "face_names": [
+      "f",
+      "r"
+    ],
+    "face_size_px": 2560,
+    "controls_original_pixels": {
+      "rail_at_pointed_north_terminal": [
+        [
+          415,
+          1999
+        ],
+        [
+          1868,
+          1700
+        ]
+      ],
+      "landward_step_at_white_apron": [
+        [
+          521,
+          1986
+        ],
+        [
+          1908,
+          1692
+        ]
+      ],
+      "region_centre_not_corner_not_station": [
+        [
+          538,
+          1978
+        ],
+        [
+          1913,
+          1687
+        ]
+      ],
+      "white_apron_far_end": [
+        [
+          544,
+          1984
+        ],
+        [
+          1918,
+          1690
+        ]
+      ]
+    }
+  },
+  "official_four_parameter_aerials": {
+    "rail_at_pointed_north_terminal": {
+      "closest_ray_midpoint_xyz_m": [
+        215.4294870380528,
+        -646.8533350836133,
+        -27.084925146119843
+      ],
+      "ray_separation_m": 12.470782214491418,
+      "angle_deg": 66.89213612401537,
+      "height_above_terrain_m": -10.380180735568032,
+      "xy_only_intersection_m": [
+        214.67092786558484,
+        -648.9234762178179
+      ],
+      "height_disagreement_at_xy_m": 13.902876235572606,
+      "height_at_xy_by_aerial_m": [
+        -19.34056618607582,
+        -33.243442421648425
+      ]
+    },
+    "landward_step_at_white_apron": {
+      "closest_ray_midpoint_xyz_m": [
+        222.06814075569443,
+        -659.0137496440943,
+        -27.48808141805828
+      ],
+      "ray_separation_m": 12.65346506973585,
+      "angle_deg": 65.28253904789823,
+      "height_above_terrain_m": -10.715781494744462,
+      "xy_only_intersection_m": [
+        221.0028629221157,
+        -661.0156109552862
+      ],
+      "height_disagreement_at_xy_m": 14.109613666214727,
+      "height_at_xy_by_aerial_m": [
+        -19.52040642304503,
+        -33.63002008925976
+      ]
+    },
+    "region_centre_not_corner_not_station": {
+      "closest_ray_midpoint_xyz_m": [
+        223.37541426158066,
+        -660.8297004907688,
+        -26.791496011156546
+      ],
+      "ray_separation_m": 12.680177262281502,
+      "angle_deg": 65.02502082001818,
+      "height_above_terrain_m": -10.009107888452391,
+      "xy_only_intersection_m": [
+        222.26372789317185,
+        -662.8020570805085
+      ],
+      "height_disagreement_at_xy_m": 14.116045850164284,
+      "height_at_xy_by_aerial_m": [
+        -18.814129127945378,
+        -32.93017497810966
+      ]
+    },
+    "white_apron_far_end": {
+      "closest_ray_midpoint_xyz_m": [
+        223.3248731521477,
+        -661.9280935483657,
+        -27.501270147859927
+      ],
+      "ray_separation_m": 12.591154157227937,
+      "angle_deg": 64.94695622953454,
+      "height_above_terrain_m": -10.712779917346413,
+      "xy_only_intersection_m": [
+        222.19354788574284,
+        -663.8970404534766
+      ],
+      "height_disagreement_at_xy_m": 14.043482090245789,
+      "height_at_xy_by_aerial_m": [
+        -19.54348784579642,
+        -33.58696993604221
+      ]
+    }
+  },
+  "sensitivity_fit_each_aerial_in_6dof_from_nadir_only": {
+    "rail_at_pointed_north_terminal": {
+      "closest_ray_midpoint_xyz_m": [
+        217.16656028521237,
+        -646.9442395704149,
+        -42.563557489694475
+      ],
+      "ray_separation_m": 14.501068599134843,
+      "angle_deg": 65.06670864517837,
+      "height_above_terrain_m": -25.858308424852805,
+      "xy_only_intersection_m": [
+        216.35665724635703,
+        -649.5493547525168
+      ],
+      "height_disagreement_at_xy_m": 16.582571193121446,
+      "height_at_xy_by_aerial_m": [
+        -33.291966843014706,
+        -49.87453803613615
+      ]
+    },
+    "landward_step_at_white_apron": {
+      "closest_ray_midpoint_xyz_m": [
+        223.92570324166755,
+        -659.098117436871,
+        -42.797519906639124
+      ],
+      "ray_separation_m": 15.360560930644324,
+      "angle_deg": 63.4650311590114,
+      "height_above_terrain_m": -26.024751668700475,
+      "xy_only_intersection_m": [
+        222.70108763515887,
+        -661.7109615724734
+      ],
+      "height_disagreement_at_xy_m": 17.53539999539212,
+      "height_at_xy_by_aerial_m": [
+        -32.850579428111644,
+        -50.38597942350376
+      ]
+    },
+    "region_centre_not_corner_not_station": {
+      "closest_ray_midpoint_xyz_m": [
+        225.26453781032478,
+        -660.8717207949668,
+        -42.07615036161023
+      ],
+      "ray_separation_m": 15.494714698668744,
+      "angle_deg": 63.21674068316716,
+      "height_above_terrain_m": -25.293529191379033,
+      "xy_only_intersection_m": [
+        223.9764707252701,
+        -663.4624741030875
+      ],
+      "height_disagreement_at_xy_m": 17.65056658606276,
+      "height_at_xy_by_aerial_m": [
+        -32.05576950317074,
+        -49.706336089233496
+      ]
+    },
+    "white_apron_far_end": {
+      "closest_ray_midpoint_xyz_m": [
+        225.21791359140337,
+        -662.0117423465394,
+        -42.75898342262427
+      ],
+      "ray_separation_m": 15.437109290828216,
+      "angle_deg": 63.129377304750186,
+      "height_above_terrain_m": -25.970028879267616,
+      "xy_only_intersection_m": [
+        223.89776053339753,
+        -664.6031756133882
+      ],
+      "height_disagreement_at_xy_m": 17.619298316685523,
+      "height_at_xy_by_aerial_m": [
+        -32.727688951023836,
+        -50.34698726770936
+      ]
+    }
+  },
+  "nadir_sensitivity_diagnostics": {
+    "xl_air_nanmen": {
+      "held_whole_groups": {
+        "仙林/greens/020": {
+          "held_deg": [
+            0.24110611984644825,
+            0.5807495026130146,
+            0.5189546861955802,
+            0.5739468000182134
+          ],
+          "fit_params": [
+            57.62279910760869,
+            -803.7184762523957,
+            80.67764812143649,
+            78.19356763244751,
+            -0.08349413355161485,
+            -3.301016270469967
+          ]
+        },
+        "仙林/greens/021": {
+          "held_deg": [
+            0.5879504324003859,
+            0.3446089332049868,
+            0.3462729414135121,
+            0.9289592382463963
+          ],
+          "fit_params": [
+            61.18787339191853,
+            -802.9572308564358,
+            78.07914306177413,
+            78.88226008306331,
+            -1.762469972025997,
+            -4.011454515039253
+          ]
+        },
+        "仙林/greens/022": {
+          "held_deg": [
+            0.10116621752690692,
+            0.19473256281127563,
+            0.5990122249687575,
+            0.23916153364619283
+          ],
+          "fit_params": [
+            57.8908020461969,
+            -804.135443072754,
+            81.29230083384451,
+            78.16383021410165,
+            -0.03504903529959548,
+            -3.019465642618908
+          ]
+        }
+      },
+      "training_errors_deg": [
+        0.10133219253017661,
+        0.39549408855530294,
+        0.4786454147461981,
+        0.5870861097987138,
+        0.24040601954240887,
+        0.34229023238985506,
+        0.3073375290852202,
+        0.6042090307445688,
+        0.07006097694238136,
+        0.020179122314211033,
+        0.38072307045141657,
+        0.051476883079341576
+      ]
+    },
+    "xl_air_jxlq": {
+      "held_whole_groups": {
+        "仙林/教3": {
+          "held_deg": [
+            13.804205023896897,
+            8.699154716896956,
+            13.187916976448022,
+            13.005978878762903
+          ],
+          "fit_params": [
+            -57.065613267612264,
+            -532.20102192179,
+            36.50265427415786,
+            1.1868627194224328,
+            18.970358028693045,
+            3.3978338355370314
+          ]
+        },
+        "仙林/教4": {
+          "held_deg": [
+            11.987289602271627,
+            8.495832962886848,
+            10.580874646455582,
+            8.982572608616675
+          ],
+          "fit_params": [
+            -98.5952880767776,
+            -541.7481909246956,
+            43.03315030889108,
+            -3.4482758876346384,
+            17.990979862213308,
+            -29.067061465138156
+          ]
+        }
+      },
+      "training_errors_deg": [
+        3.436596016372079,
+        1.7009360735931092,
+        0.42355833510652946,
+        1.2260409127630978,
+        3.6929410711198156,
+        0.23017615131216604,
+        1.2820513110442036,
+        3.520617386117363
+      ]
+    }
+  },
+  "inference": "No claim that any two similar upright slots correspond one-for-one, or that the centre of the observed apron is the camera. Even matching an elongated physical outline does not validate eye height: keep both individual ray heights and skew; near-planar nadir refit alone does not repair oblique rays. The usable new handoff is the footprint of the terrace and its approximate absolute horizontal neighborhood only. No runtime camera, render/appearance or navigation approval."
+}

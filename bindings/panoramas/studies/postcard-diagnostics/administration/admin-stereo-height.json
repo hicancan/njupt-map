@@ -1,0 +1,81 @@
+{
+  "scene": "xl_gro_xzl",
+  "format": "pano-001-diagnostic/1",
+  "private_source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "inputs_sha256": "84471dba860efedf4ac67dbc55fe8542cf500defb56c65da2f56717c472e8c9b",
+  "source_aerial_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+  "frozen_xy_m": [
+    -159.49583,
+    -850.69127
+  ],
+  "frozen_grid_yaw_deg": 102.74723,
+  "terrain_at_frozen_camera_m": -16.91999,
+  "plumb_pitch_roll_deg": [
+    -0.04987,
+    -1.30775
+  ],
+  "whole_gateway_post_held_plumb_error_deg": [
+    1.89126
+  ],
+  "objects": [
+    {
+      "id": "western_tower_main_cap",
+      "xyz_m": [
+        -396.86883,
+        -861.38499,
+        60.19309
+      ],
+      "ray_skew_m": 16.08199,
+      "eye_estimate_m": -25.4394,
+      "ground_eye_above_terrain_m": -8.51941,
+      "sensitivity_to_two_vertical_pixels_m": [
+        -29.60361,
+        -21.2785
+      ],
+      "unfitted_third_aerial": {
+        "residual_deg": 0.70221,
+        "third_ray_height_difference_at_xy_m": -5.90612
+      }
+    },
+    {
+      "id": "near_open_arch_front_left_eave",
+      "xyz_m": [
+        -363.09474,
+        -800.99741,
+        25.55459
+      ],
+      "ray_skew_m": 16.55636,
+      "eye_estimate_m": -18.83772,
+      "ground_eye_above_terrain_m": -1.91773,
+      "sensitivity_to_two_vertical_pixels_m": [
+        -22.70413,
+        -14.97507
+      ],
+      "unfitted_third_aerial": null
+    },
+    {
+      "id": "next_open_arch_front_left_eave",
+      "xyz_m": [
+        -333.7535,
+        -708.28087,
+        27.01643
+      ],
+      "ray_skew_m": 14.49809,
+      "eye_estimate_m": -16.50265,
+      "ground_eye_above_terrain_m": 0.41734,
+      "sensitivity_to_two_vertical_pixels_m": [
+        -20.08276,
+        -12.9246
+      ],
+      "unfitted_third_aerial": {
+        "residual_deg": 1.80639,
+        "third_ray_height_difference_at_xy_m": -8.79191
+      }
+    }
+  ],
+  "vertical_spread_at_frozen_xy_m": 8.93675,
+  "minimax_disagreement_m": 4.46838,
+  "passes_height_gate": false,
+  "pose": null,
+  "meaning": "Distant skylines independently support bearing but their roof triangulations fail as a common eye-level datum. A projected cap centre, large range, roof outlines and errors in the aerial pitch/z model limit stereo. Two-pixel sensitivity is a sensitivity experiment, not a full confidence interval. Neither a fit of all heights nor a rank of the three can replace a near, independently surveyed/pair-matched pavement tie."
+}

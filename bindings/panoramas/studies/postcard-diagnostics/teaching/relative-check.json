@@ -1,0 +1,173 @@
+{
+  "status": "independent diagnostic from two flower panoramas, scale unknown",
+  "publication": "metadata only; private pixels and descriptors excluded",
+  "unique_mutual_descriptor_pairs": 118,
+  "method": "Eight overlapping synchronized sectors for matching only with independent clouds of 3 image scales. Local gradient descriptors, ratio <0.83, mutual closest, spatial suppression on either sphere. Bearings in native cube frames; normalized essential 8-point RANSAC, enforced two equal nonzero singular values, nonlinear fit on spherical errors with progressively narrowed gates, translation sign from positive depths. Two complementary sector fits test independent support. No map data in R/t recovery; coarse sector pairing uses initial cameras only as descriptor retrieval hints; not a surveyed world anchor.",
+  "models": {
+    "alternate_sectors_even": {
+      "R_camera1_to_camera2": [
+        [
+          0.815880534,
+          0.024950316,
+          -0.57768195
+        ],
+        [
+          -0.001247132,
+          0.999142206,
+          0.041391985
+        ],
+        [
+          0.578219161,
+          -0.033050469,
+          0.815211793
+        ]
+      ],
+      "translation_camera1_in_camera2_unit": [
+        0.640184193,
+        0.05346499,
+        0.766358724
+      ],
+      "test_sectors_fit": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "training_pair_count": 42,
+      "fit_inliers_0p38_deg": 14,
+      "unseen_sector_pairs": 76,
+      "unseen_consensus_0p55_deg": 35,
+      "unseen_inlier_median_deg": 0.18617542627627906,
+      "inlier_points_by_retrieval_sector": [
+        7,
+        0,
+        1,
+        1,
+        4,
+        3,
+        3,
+        31
+      ],
+      "rot_disagreement_vs_separate_world_cameras_deg": 4.798762770555899,
+      "translation_disagreement_vs_separate_world_cameras_deg": 15.366146820145314,
+      "median_epipolar_error_screenshot_vs_photo_on_consensus_deg": [
+        0.42417256815438853,
+        0.1417215428807483
+      ]
+    },
+    "alternate_sectors_odd": {
+      "R_camera1_to_camera2": [
+        [
+          0.801032721,
+          -0.008151499,
+          -0.598565061
+        ],
+        [
+          0.025337159,
+          0.999472904,
+          0.02029636
+        ],
+        [
+          0.598084114,
+          -0.031423987,
+          0.800817036
+        ]
+      ],
+      "translation_camera1_in_camera2_unit": [
+        0.317835507,
+        0.03752535,
+        0.947402997
+      ],
+      "test_sectors_fit": [
+        45,
+        135,
+        225,
+        315
+      ],
+      "training_pair_count": 76,
+      "fit_inliers_0p38_deg": 43,
+      "unseen_sector_pairs": 42,
+      "unseen_consensus_0p55_deg": 11,
+      "unseen_inlier_median_deg": 0.15466486155480247,
+      "inlier_points_by_retrieval_sector": [
+        5,
+        2,
+        1,
+        2,
+        2,
+        4,
+        3,
+        38
+      ],
+      "rot_disagreement_vs_separate_world_cameras_deg": 5.733040580703463,
+      "translation_disagreement_vs_separate_world_cameras_deg": 6.018300223548794,
+      "median_epipolar_error_screenshot_vs_photo_on_consensus_deg": [
+        0.36944994144756665,
+        0.09124522042744257
+      ]
+    },
+    "all": {
+      "R_camera1_to_camera2": [
+        [
+          0.796980309,
+          -0.011287654,
+          -0.603899806
+        ],
+        [
+          0.026482151,
+          0.999516926,
+          0.016266858
+        ],
+        [
+          0.603424463,
+          -0.028956932,
+          0.79689423
+        ]
+      ],
+      "translation_camera1_in_camera2_unit": [
+        0.236850267,
+        0.030629102,
+        0.971063237
+      ],
+      "test_sectors_fit": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "training_pair_count": 118,
+      "fit_inliers_0p38_deg": 56,
+      "unseen_sector_pairs": 0,
+      "unseen_consensus_0p55_deg": 0,
+      "unseen_inlier_median_deg": null,
+      "inlier_points_by_retrieval_sector": [
+        5,
+        1,
+        2,
+        1,
+        3,
+        7,
+        4,
+        37
+      ],
+      "rot_disagreement_vs_separate_world_cameras_deg": 6.10263482125436,
+      "translation_disagreement_vs_separate_world_cameras_deg": 10.840151463845103,
+      "median_epipolar_error_screenshot_vs_photo_on_consensus_deg": [
+        0.3848848861284727,
+        0.08509410343180064
+      ]
+    }
+  },
+  "opposite_training_panel_rotation_difference_deg": 2.3999803464356217,
+  "opposite_training_panel_translation_difference_deg": 21.325398409563068,
+  "translation_scale_assumption": "Two-view estimate has no metric scale. Expressing a difference in metres below fixes camera 1 and the baseline length to the prior independent curb/foot estimates for illustration only; not a new surveyed location.",
+  "holding_camera1_and_scale_camera2_shift_enu_m": [
+    -1.1717,
+    0.5644,
+    -0.0675
+  ]
+}

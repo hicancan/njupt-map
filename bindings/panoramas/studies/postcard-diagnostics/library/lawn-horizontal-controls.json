@@ -1,0 +1,109 @@
+{
+  "scene": "xl_gro__tushuguanxi",
+  "width": 4352,
+  "fit_kind": "bearing_xy",
+  "seed_xyz_m": [
+    -50,
+    -190,
+    -14
+  ],
+  "controls": [
+    {
+      "feature_id": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[1]",
+      "group": "optical_bend",
+      "role": "fit",
+      "face": "b",
+      "pixel": [
+        3346,
+        1991
+      ],
+      "world_xy_m": [
+        -243.3949,
+        -68.7046
+      ]
+    },
+    {
+      "feature_id": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[2]",
+      "group": "optical_bend",
+      "role": "fit",
+      "face": "b",
+      "pixel": [
+        3645.34,
+        1971.94
+      ],
+      "world_xy_m": [
+        -214.2103,
+        -50.6824
+      ]
+    },
+    {
+      "feature_id": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[3]",
+      "group": "optical_bend",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        254,
+        1943
+      ],
+      "world_xy_m": [
+        -132.7945,
+        -50.9142
+      ]
+    },
+    {
+      "feature_id": "library:lower_riser_midpoint",
+      "group": "library_front_midline",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2153,
+        2286
+      ],
+      "world_xy_m": [
+        50.959,
+        -193.4715
+      ]
+    },
+    {
+      "feature_id": "ding:paired_stair_axis_lower_hedge",
+      "group": "hill_approach",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        3456,
+        2254
+      ],
+      "world_xy_m": [
+        44.5669,
+        -121.4924
+      ]
+    },
+    {
+      "feature_id": "building/仙林/教5#outer[13]",
+      "group": "teaching5_distinct_stepped_wing",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        2646,
+        1845
+      ],
+      "world_xy_m": [
+        -34.5075,
+        -367.1958
+      ]
+    }
+  ],
+  "building_ids": [
+    "仙林/图书馆",
+    "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+    "仙林/教5"
+  ],
+  "basis": "Private static panorama from library west lawn. Original highest-level pixels. Cross-walk and curb edges not equated to anything in the floorplan. Three angular picks on bent electro-optical building and front rainbow axis midpoint fitted; whole Ning Shan hill stair planter axis and distinct northeastern Teaching 5 parapet junction held independently. No library roof corner under test was reused.",
+  "limit": "Height/tilt not signed. Optical bend computed from fitted roof-edge intersection; object may not coincide with simplified author footprint. Distant foliage obscures grade bases. A positive 2D result alone is not a consumer pose.",
+  "private_crop_digests": {
+    "f": "cf63601b2eca2d4dca91d86e4d7feef8c3caec20fb27e71c6060af45f0842607",
+    "l": "142ac7065b6d17ea577b4f7220b1a5ed08d23eebc6c6710bbee32c8343331b17",
+    "r": "611138be84b35f86a9cd57b55b98b547b8126b42e8531c45355bcc9a7ab0220b",
+    "b": "2dda796958285804aa3f03b48c5fa18a1e830d41c6c52a8875cb7d9c9b57cdb7"
+  }
+}

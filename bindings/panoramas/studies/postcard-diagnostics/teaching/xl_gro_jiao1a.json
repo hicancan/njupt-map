@@ -1,0 +1,590 @@
+{
+  "scene": "xl_gro_jiao1a",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "status": "diagnostic screenshot candidate; not an accepted registration",
+  "world": "CampusTerrain east/north/up metres; camera right/down/forward; Xcamera=R@Xworld+t",
+  "center_enu_m": [
+    -39.239138883,
+    -737.850544797,
+    -15.190365238
+  ],
+  "heading_pitch_roll_deg": [
+    183.511505255,
+    1.010687402,
+    0.077984641
+  ],
+  "cube_camera": {
+    "R_enu_to_rdf": [
+      [
+        -0.998121595,
+        0.061248912,
+        -0.001361088
+      ],
+      [
+        0.000277957,
+        -0.017689144,
+        -0.999843496
+      ],
+      [
+        -0.061263402,
+        -0.997965763,
+        0.017638892
+      ]
+    ],
+    "t_enu_to_rdf_m": [
+      6.006435484,
+      -28.22902539,
+      -738.4855642
+    ]
+  },
+  "views": {
+    "photographer_tour_default": {
+      "ath": -141.0,
+      "atv": -9.0,
+      "R_enu_to_rdf": [
+        [
+          0.737131858,
+          -0.675639549,
+          0.012158279
+        ],
+        [
+          0.105984949,
+          0.097823949,
+          -0.989544171
+        ],
+        [
+          0.667385806,
+          0.730713128,
+          0.143716772
+        ]
+      ],
+      "t_enu_to_rdf_m": [
+        -469.411901126,
+        61.306674619,
+        567.527834033
+      ],
+      "forward_enu": [
+        0.667385806,
+        0.730713128,
+        0.143716772
+      ],
+      "frustum": {
+        "width": 960,
+        "height": 540,
+        "vfov": 65,
+        "status": "diagnostic renderer choice, not a frozen comparison"
+      }
+    }
+  },
+  "fit": {
+    "new_anchor": {
+      "authored_feature": "仙林/教1",
+      "exterior_index": 1,
+      "face": "f",
+      "pixel": [
+        42,
+        453
+      ],
+      "width": 800,
+      "xy_m": [
+        -26.17260750173591,
+        -750.6860517407767
+      ]
+    },
+    "bed_joint_heading_median_deg": 187.58659999999998,
+    "bed_joint_selector": "abs(slope)>=0.08 and profile coherence >=0.45; median, no J2 check used",
+    "bed_joints_all": [
+      {
+        "face": "f",
+        "px": [
+          136,
+          947
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": 0.79786,
+        "score": 0.556,
+        "inferred_h": 187.534
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          1332
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": 0.58995,
+        "score": 0.819,
+        "inferred_h": 187.6854
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          1687
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": 0.38895,
+        "score": 0.616,
+        "inferred_h": 186.9483
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          1906
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": 0.27655,
+        "score": 0.859,
+        "inferred_h": 187.8062
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          2036
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": 0.20285,
+        "score": 0.892,
+        "inferred_h": 187.3153
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          2291
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": 0.05564,
+        "score": 0.887,
+        "inferred_h": 180.4884
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          2398
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": -0.00457,
+        "score": 0.863,
+        "inferred_h": 248.4941
+      },
+      {
+        "face": "f",
+        "px": [
+          136,
+          2569
+        ],
+        "window_halfwidth_sw": 83,
+        "window_halfheight_sh": 47,
+        "slope": -0.08582,
+        "score": 0.884,
+        "inferred_h": 187.019
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          1172
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.12701,
+        "score": 0.437,
+        "inferred_h": 188.0478
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          1510
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.09322,
+        "score": 0.882,
+        "inferred_h": 187.6392
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          1782
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.70264,
+        "score": 0.461,
+        "inferred_h": 216.5254
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          2025
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.04789,
+        "score": 0.854,
+        "inferred_h": 187.1486
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          2273
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.02677,
+        "score": 0.905,
+        "inferred_h": 186.0372
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          2463
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.00848,
+        "score": 0.918,
+        "inferred_h": 194.1601
+      },
+      {
+        "face": "l",
+        "px": [
+          4428,
+          2599
+        ],
+        "window_halfwidth_sw": 189,
+        "window_halfheight_sh": 71,
+        "slope": 0.0016,
+        "score": 0.862,
+        "inferred_h": 187.5775
+      }
+    ],
+    "heading_constraint": "effective 10m lever, soft_l1 width 0.30m; one aggregate term per contributing facade",
+    "old_curbs_only": {
+      "params": [
+        -40.0358,
+        -738.8309,
+        196.7234,
+        1.4547
+      ],
+      "rms_by_edge": {
+        "W:r": 0.18,
+        "E:r": 0.298,
+        "N:r": 0.215,
+        "NE:b": 1.026
+      },
+      "check_angle_deg": {
+        "teaching2_west_outer": -10.645,
+        "teaching2_rear_west": -7.834
+      },
+      "ray_hits": {
+        "W:r": [
+          [
+            -59.08,
+            -742.34
+          ],
+          [
+            -59.23,
+            -740.95
+          ],
+          [
+            -59.37,
+            -738.15
+          ],
+          [
+            -59.36,
+            -736.76
+          ]
+        ],
+        "E:r": [
+          [
+            -51.16,
+            -741.47
+          ],
+          [
+            -51.25,
+            -739.74
+          ],
+          [
+            -51.08,
+            -737.8
+          ]
+        ],
+        "N:r": [
+          [
+            -46.34,
+            -734.44
+          ],
+          [
+            -45.92,
+            -734.35
+          ],
+          [
+            -44.7,
+            -734.51
+          ],
+          [
+            -43.93,
+            -734.61
+          ],
+          [
+            -42.99,
+            -734.74
+          ]
+        ],
+        "NE:b": [
+          [
+            -46.23,
+            -724.1
+          ],
+          [
+            -44.34,
+            -724.55
+          ],
+          [
+            -42.42,
+            -722.92
+          ],
+          [
+            -39.37,
+            -725.51
+          ]
+        ]
+      }
+    },
+    "curbs_and_foot": {
+      "params": [
+        -39.80727681296167,
+        -737.176864567551,
+        177.56983396141067,
+        1.5321289077343996
+      ],
+      "residual_by_named_holdout_deg": {
+        "teaching2_west_outer": 7.7831,
+        "teaching2_rear_west": 10.788
+      },
+      "abs_median_rms_max_deg": [
+        9.2856,
+        9.4063,
+        10.788
+      ],
+      "predicted_observed_azimuth_deg": {
+        "teaching2_west_outer": [
+          299.8722,
+          292.089
+        ],
+        "teaching2_rear_west": [
+          334.7537,
+          323.9657
+        ]
+      },
+      "fit_height_at_bound": false
+    },
+    "curbs_foot_bed_joints": {
+      "params": [
+        -39.23913888256308,
+        -737.8505447970489,
+        183.51150525490672,
+        1.5459639332309827
+      ],
+      "residual_by_named_holdout_deg": {
+        "teaching2_west_outer": 1.9823,
+        "teaching2_rear_west": 4.7135
+      },
+      "abs_median_rms_max_deg": [
+        3.3479,
+        3.6157,
+        4.7135
+      ],
+      "predicted_observed_azimuth_deg": {
+        "teaching2_west_outer": [
+          300.0131,
+          298.0307
+        ],
+        "teaching2_rear_west": [
+          334.6209,
+          329.9074
+        ]
+      },
+      "fit_height_at_bound": false
+    }
+  },
+  "withheld_observations": [
+    {
+      "name": "teaching2_west_outer",
+      "feature": "form/仙林/教2/179",
+      "vertex": 34,
+      "face": "r",
+      "pixel": [
+        581,
+        342
+      ]
+    },
+    {
+      "name": "teaching2_rear_west",
+      "feature": "form/仙林/教2/181",
+      "vertex": 15,
+      "face": "b",
+      "pixel": [
+        133,
+        329
+      ]
+    }
+  ],
+  "fit_plumbs": {
+    "scene": "xl_gro_jiao1a",
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "cube_face_sha256": {
+      "f": "51d3812d6c2c1cd2fdb305a37e7a0e59380bf6009975af31079e4c03ada362f6",
+      "r": "11adb15aff1f794934854552582c037d9a8516de014374e37e3e02c31a1c1bb5",
+      "b": "0ec6cf8ad4fce04b52d233ed6115f604f08baf38a330dff2bc0ece577c702938",
+      "l": "eb8f9cc01b7c6d4792048b4473abb07955ad4726d68889b92092ed55e70fd4af"
+    },
+    "verticals": [
+      {
+        "face": "r",
+        "pixels": [
+          [
+            869.36,
+            1971.36
+          ],
+          [
+            878.34,
+            2456.8
+          ]
+        ],
+        "role": "fit",
+        "note": "Blue lamp shaft by the western grass verge",
+        "edge_contrast": 10.211
+      },
+      {
+        "face": "l",
+        "pixels": [
+          [
+            3502.48,
+            1847.04
+          ],
+          [
+            3492.52,
+            2433.12
+          ]
+        ],
+        "role": "fit",
+        "note": "Wing right jamb, lower windows",
+        "edge_contrast": 19.986
+      },
+      {
+        "face": "b",
+        "pixels": [
+          [
+            425.91,
+            1622.08
+          ],
+          [
+            426.57,
+            1953.6
+          ]
+        ],
+        "role": "holdout",
+        "note": "Teaching-2 external white/dark wall return above trees",
+        "edge_contrast": 11.777
+      }
+    ],
+    "pitch_roll_deg": [
+      1.0106874017702165,
+      0.07798464128785257
+    ],
+    "withheld_vertical_deviation_deg": [
+      0.49196
+    ]
+  },
+  "source_faces": {
+    "f": "51d3812d6c2c1cd2fdb305a37e7a0e59380bf6009975af31079e4c03ada362f6",
+    "r": "11adb15aff1f794934854552582c037d9a8516de014374e37e3e02c31a1c1bb5",
+    "b": "0ec6cf8ad4fce04b52d233ed6115f604f08baf38a330dff2bc0ece577c702938",
+    "l": "eb8f9cc01b7c6d4792048b4473abb07955ad4726d68889b92092ed55e70fd4af"
+  },
+  "authored_inputs_sha256": {
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054"
+  },
+  "source_scene_tile_pattern": "panos/xl_jiao1a.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+  "source_face_width_px": 4736,
+  "pose_validity": "diagnostic_only; no trusted single-scene 6DoF registration; not evidence of model appearance or play-through",
+  "source_face_hash_kind": "private reference composite reencoded JPEG Q92; exact tile RGB/manifest below",
+  "source_face_detail": {
+    "f": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1a",
+      "face": "f",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "f6f78f3e8675e88950320d70739c3eec52b4a70d659f3d05b29eda75266ec1d3",
+      "png_sha256": "575ad0de5c5f71da21696ef941bf4e126aa7a0fa40a13fd17ddb5cce44b8a2aa",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "92ebc91a2e2fed3fdbb08464e0c8b45a72eaab19fc3077ad6681bdaa57494249",
+      "input_metadata_sha256": "aa7b26f3fdacaaa6ed84a35eccfbe04624fe0b162a5629c1a978e3a910d41d65"
+    },
+    "r": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1a",
+      "face": "r",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "c69f725666ea94827c2ff9e489f35fc108f0dd700d69a8ff89263497ab62af45",
+      "png_sha256": "de8ef09f7db3e34f3cefce6edfd4f8766a18e3ee91ec156b4f56460e070e54b0",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "281aee4a68abd3c380907480d1cfa849dc3bb75ace6644bb6738806674a087c9",
+      "input_metadata_sha256": "046b7a05984c3c693c51c41b83d502ca50176f3f9b2914f9081bd54e9dce2387"
+    },
+    "b": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1a",
+      "face": "b",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "363b08ed29fc66616ca441535735dc51959ad9b13a00a1e324fd50f012e5d974",
+      "png_sha256": "9f457944c445bdef3506aa91b83c4dd3f201131fdc36db93ce9844933f2644d4",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "28cde4cd9caeada3809d0ae99145d3f29eb91c1f08f6c79c3ef00c3260bc2365",
+      "input_metadata_sha256": "480ba7da2ebdd27989530e983a7ff69320f1c56c9273d685369d9dac225a54a9"
+    },
+    "l": {
+      "commit": "85768499bc303656574d180da65413a133bb1f40",
+      "scene": "xl_gro_jiao1a",
+      "face": "l",
+      "size": [
+        4736,
+        4736
+      ],
+      "rgb_sha256": "15da2bb0155ee5a5b960cda2215c28636550049e3d66098a06fb17ef0c1fe4a8",
+      "png_sha256": "6f3d55ceb85b548a0c633417b8e3edcb968e6fe7ecf5a49bed14b00c603407d0",
+      "tile_git_object_count": 100,
+      "tile_git_objects_manifest_sha256": "9ebfa2f5d4ac82f64382df66abe2b69f08c0f5ec900b5dc15e0000a65bdc7c5f",
+      "input_metadata_sha256": "7410dc085b7da1439470d232f59fa077a282ecdac2b770e971a2c5cca0c41e73"
+    }
+  }
+}

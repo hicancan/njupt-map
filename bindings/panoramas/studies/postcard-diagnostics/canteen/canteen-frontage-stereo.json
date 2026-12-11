@@ -1,0 +1,365 @@
+{
+  "format": "campus-observation-canteen-stereo-frontage/1",
+  "scene": "xl_gro_n1st",
+  "status": "relative_camera_measured_absolute_position_unresolved",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "measured_faces": {
+    "xl_air_jxlq/r": "85a0f7bae44ae0a1c4e0dde636605601fa60ebe86cdbf1e64f28389ccfe683f4",
+    "xl_air_nanmen/f": "00fc4563638778746e1bac0e5981ee307800b0805140c99187af8dbe961a322a",
+    "xl_air_nanmen/l": "f0632efcd1a7da8919895ed335c5f04b2bec9dc303ca9930513d231d859c51a7",
+    "xl_air_xybq/f": "13297b6f45d7d08c3684fbc9a04777776843c378e090f4453862b3a88beba70c",
+    "xl_gro_n1st/f": "e965482846a14a3d025bce218daf0b00961d9764cd5fe2aa6a81a8b62a04581b",
+    "xl_gro_n1st/l": "caede5357b1a87c105313075bc3cc7f04447865e39761968f7d6e1f28d0be160",
+    "xl_gro_n1st/r": "b42888dbe665add95b47d609d281748e114c2dabe538b44628a1272887766237",
+    "xl_gro_n1st/b": "aadf04a5790b903344914d6230443980c04ccba0e60025e48cf0ddc206e079b7",
+    "xl_gro_nan2a/r": "b1f11417bd2b04fbef30821ea288727f08269ecd0ece08ea0da338d6d73b82c0"
+  },
+  "authored_sha256": {
+    "map/layers/entrances.geojson": "a5348dd0700518ba4965798797e6410db5274e2263ae86d1889cc3c63ff7b504",
+    "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "bindings/panoramas/aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+    "bindings/panoramas/canteen/check.json": "b5cc4c7014ef49fc311988f793a75f3976e026ad9553c8c5a434811a61b0db7e"
+  },
+  "coordinates": "Local projected E/N, raw 800x800 cube-face pixel centres; unlevelled horizontal aerial rays for local stereo. Nearest two landmarks are NOT assumed to be level or to have equal height. Eye offsets relative to each lamp foot, not a survey of absolute altitude.",
+  "protocol": "First match six piers on the western frontage, including the double-width central pair, in the ground picture and two differently oriented aerial images. Fit local horizontal camera using those piers and the previous independent facade-line yaw. Never use mast or path measurements to adjust that fit. Hold out both lamp masts, independently estimate eye above each base from measured ground elevations; ground dimensions and camera height were not prescribed. The central doorway recess and flanking jambs are visible across epochs; the glass canopy and banners are not used for XY. Tiny aerial lamp shafts are partial silhouette readings, especially the southern mast; no matched surveyed ground toe is asserted. North base behind bin, south base visible. West-face central door midpoint is used only for the two subsequent map alternatives.",
+  "controls": {
+    "frontage_piers": [
+      {
+        "id": "west_facing_pier_1",
+        "jxlq_right_x": 430.8,
+        "nanmen_face_x": [
+          "f",
+          14.4
+        ],
+        "ground_face_xy": [
+          "f",
+          123.5,
+          220
+        ]
+      },
+      {
+        "id": "west_facing_pier_2",
+        "jxlq_right_x": 435.8,
+        "nanmen_face_x": [
+          "f",
+          23.1
+        ],
+        "ground_face_xy": [
+          "f",
+          226,
+          220
+        ]
+      },
+      {
+        "id": "west_facing_pier_3",
+        "jxlq_right_x": 440.8,
+        "nanmen_face_x": [
+          "f",
+          31.6
+        ],
+        "ground_face_xy": [
+          "f",
+          320.5,
+          220
+        ]
+      },
+      {
+        "id": "west_facing_pier_4",
+        "jxlq_right_x": 450.8,
+        "nanmen_face_x": [
+          "f",
+          48.5
+        ],
+        "ground_face_xy": [
+          "f",
+          499.5,
+          220
+        ]
+      },
+      {
+        "id": "west_facing_pier_5",
+        "jxlq_right_x": 455.8,
+        "nanmen_face_x": [
+          "f",
+          56.6
+        ],
+        "ground_face_xy": [
+          "f",
+          586.0,
+          220
+        ]
+      },
+      {
+        "id": "west_facing_pier_6",
+        "jxlq_right_x": 460.2,
+        "nanmen_face_x": [
+          "f",
+          64.5
+        ],
+        "ground_face_xy": [
+          "f",
+          674,
+          220
+        ]
+      }
+    ],
+    "sidewalk_masts": [
+      {
+        "id": "north_sidewalk_light",
+        "jxlq_right_x": 435.4,
+        "nanmen_face_x": [
+          "l",
+          781.1
+        ],
+        "ground_foot": [
+          "l",
+          424,
+          435
+        ],
+        "ground_tip": [
+          "l",
+          424.5,
+          159
+        ],
+        "neighbor_foot": [
+          "r",
+          211,
+          418
+        ],
+        "appearance": "Branch-and-wire mast, double roadside banner and bin; just past zebra seen from n1st facing north. Foot partially behind bin; use ±5 px sensitivity."
+      },
+      {
+        "id": "south_sidewalk_light",
+        "jxlq_right_x": 465.1,
+        "nanmen_face_x": [
+          "f",
+          34.1
+        ],
+        "ground_foot": [
+          "r",
+          255,
+          452
+        ],
+        "ground_tip": [
+          "r",
+          248,
+          47
+        ],
+        "neighbor_foot": [
+          "r",
+          242,
+          408.5
+        ],
+        "appearance": "Sloping-arm mast before curb, double banner; behind first mast in the junction scene. Air shaft partly obscured by foliage. Identified by position relative to wide bay and neighbor mast; not by banner colour."
+      }
+    ],
+    "street_paint_back_pixels": [
+      [
+        40,
+        543.2
+      ],
+      [
+        375,
+        529.5
+      ],
+      [
+        700,
+        512
+      ]
+    ]
+  },
+  "test_portals": [
+    "仙林/一食堂/entrance/01",
+    "仙林/一食堂/entrance/06"
+  ],
+  "street_way_ids": [
+    "仙林/way/0792",
+    "仙林/way/0793",
+    "仙林/way/0794"
+  ],
+  "neighbor_reference": {
+    "scene": "xl_gro_nan2a",
+    "source": "canteen-junction-diagnostic.json",
+    "heading_grid_deg": 84.4211,
+    "pitch_roll_deg": [
+      -0.0117,
+      -0.7102
+    ],
+    "xy_at_assumed_eye_1_6_m": [
+      201.6069,
+      -525.2471
+    ],
+    "limits": "Independent earlier neighbouring road diagnostic; uncertain station and eye, cannot confer absolute pose. Two masts in its right face were matched by ordered location around zebra and curb, with bin/low sign on near side. Third-view beta tests the same two lamp objects and is not two extra topographic objects."
+  },
+  "decisions": [
+    "The two-lamp checks support the six-pier resection in the aerial frame and locally consistent camera-over-ground height. Do not equate these with absolute pose accuracy: both controls use aerial calibration with shared registration systematics.",
+    "The first portal is preferred by absolute aerial distance and the northern-neighbor check. For BOTH map portal assignments the western path centre and even nearest margin remain outliers. The yellow stripe follows an approximately parallel street and alone cannot distinguish the two portals. A surveyed or image-controlled independent ground-to-map tie on the opposite verge is still missing. Retain all errors. Do not change runtime ground.json."
+  ],
+  "result": {
+    "local_aerial_frame": {
+      "central_bay_midpoint_m": [
+        244.09599,
+        -556.91747
+      ],
+      "xy_m": [
+        225.6391,
+        -560.63144
+      ],
+      "front_grid_deg": 76.1403,
+      "pier_training_errors_deg": [
+        -0.50087,
+        -0.13171,
+        0.38688,
+        0.70398,
+        0.40746,
+        -1.32267
+      ],
+      "piers_xy_m": [
+        [
+          239.25659,
+          -544.91355
+        ],
+        [
+          240.94231,
+          -548.87352
+        ],
+        [
+          242.53282,
+          -552.86596
+        ],
+        [
+          245.65916,
+          -560.96897
+        ],
+        [
+          247.04328,
+          -565.05338
+        ],
+        [
+          248.64357,
+          -568.74512
+        ]
+      ]
+    },
+    "whole_mast_pair_holdout": [
+      {
+        "mast": "north_sidewalk_light",
+        "xy_in_aerial_frame_m": [
+          222.2695,
+          -546.47049
+        ],
+        "distance_m": 14.55633,
+        "held_bearing_error_deg": -3.08746,
+        "eye_above_foot_m": 1.27037,
+        "eye_interval_5px_m": [
+          1.08881,
+          1.45193
+        ],
+        "implied_shaft_height_m": 10.0305
+      },
+      {
+        "mast": "south_sidewalk_light",
+        "xy_in_aerial_frame_m": [
+          231.89352,
+          -569.43158
+        ],
+        "distance_m": 10.7963,
+        "held_bearing_error_deg": -1.60386,
+        "eye_above_foot_m": 1.29618,
+        "eye_interval_5px_m": [
+          1.16936,
+          1.42299
+        ],
+        "implied_shaft_height_m": 10.25629
+      }
+    ],
+    "held_median_abs_deg": 2.34566,
+    "held_max_abs_deg": 3.08746,
+    "independent_height_mean_m": 1.28328,
+    "independent_height_disagreement_m": 0.02581,
+    "map_anchor_cases": {
+      "仙林/一食堂/entrance/01": {
+        "shift_m": [
+          -10.40328,
+          3.52439
+        ],
+        "origin_shift_norm_m": 10.98406,
+        "conditional_xy_m": [
+          215.23582,
+          -557.10705
+        ],
+        "two_lamp_checks_in_neighbor": [
+          {
+            "id": "north_sidewalk_light",
+            "bearing_error_deg": 0.70065,
+            "range_m": 20.45748
+          },
+          {
+            "id": "south_sidewalk_light",
+            "bearing_error_deg": 1.00748,
+            "range_m": 45.26135
+          }
+        ],
+        "old_north_roof_proxy_deg": 7.01383,
+        "held_verge_path_centre_error_deg": -30.94581,
+        "smallest_verge_interval_error_deg": 21.85544,
+        "three_paint_lateral_errors_m": [
+          0.89277,
+          0.8844,
+          1.17995
+        ]
+      },
+      "仙林/一食堂/entrance/06": {
+        "shift_m": [
+          3.83329,
+          -30.85721
+        ],
+        "origin_shift_norm_m": 31.0944,
+        "conditional_xy_m": [
+          229.47239,
+          -591.48866
+        ],
+        "two_lamp_checks_in_neighbor": [
+          {
+            "id": "north_sidewalk_light",
+            "bearing_error_deg": 5.60988,
+            "range_m": 57.55378
+          },
+          {
+            "id": "south_sidewalk_light",
+            "bearing_error_deg": 2.61644,
+            "range_m": 82.43436
+          }
+        ],
+        "old_north_roof_proxy_deg": -12.74196,
+        "held_verge_path_centre_error_deg": 37.3682,
+        "smallest_verge_interval_error_deg": 29.3589,
+        "three_paint_lateral_errors_m": [
+          0.48036,
+          0.30648,
+          0.22876
+        ]
+      }
+    },
+    "sensitivity": {
+      "other_eave_yaw_fixed": [
+        225.77551,
+        -561.39739,
+        74.1618
+      ],
+      "free_yaw": [
+        226.00927,
+        -562.37054,
+        71.6219
+      ],
+      "outer_four_piers_only": [
+        225.67832,
+        -560.46977,
+        76.1403
+      ]
+    },
+    "accepted_pose": null
+  }
+}

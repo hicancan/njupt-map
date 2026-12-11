@@ -1,0 +1,55 @@
+{
+  "physical_cues_zh": [
+    "教1花前：求是楼题字墙脚与紧贴其侧的路缘可辨；回看教2外翼，顶端一条长窗带到退进的阳台/蓝灰色楼梯塔，两个端点都有清楚实物。",
+    "把西外角读成最突出檐口而非墙线，只移动约6个800格像素，仍落在旧预测外。另一视点窗带外端相同，内角局部被树遮挡，不作新的精确点。",
+    "长亭：近处树干遮住教4中段，仍能清楚看见楼号、架空层、退进的入口和两侧窗格；右后方亮色墙上的“教5”可直读。东西两端草木遮住真正墙地交界，不能把绿篱顶当高程点。"
+  ],
+  "original_points_at_800": {
+    "outer": {
+      "name": "teaching2_west_outer",
+      "feature": "form/仙林/教2/179",
+      "vertex": 34,
+      "face": "b",
+      "pixel": [
+        251,
+        350
+      ]
+    },
+    "inner": {
+      "name": "teaching2_west_inside",
+      "feature": "form/仙林/教2/179",
+      "vertex": 27,
+      "face": "b",
+      "pixel": [
+        418,
+        320
+      ]
+    }
+  },
+  "original_whole_building_four_signed_deg": {
+    "teaching2_west_outer": -5.3151,
+    "teaching2_west_inside": 1.5791,
+    "teaching2_rear_west": -1.2533,
+    "teaching2_rear_east": -0.2727
+  },
+  "original_map_outer_to_inner_deg": 29.823,
+  "original_photo_outer_to_inner_deg": 22.9287,
+  "original_span_difference_deg": 6.8943,
+  "span_after_new_heading_deg": [
+    29.8106,
+    22.9287
+  ],
+  "map_span_range_within_1m_circle_deg": [
+    29.4587,
+    30.1928
+  ],
+  "interpretation": "Any camera-wide yaw offset cancels in this same-wing span. A 1m horizontal camera perturbation on the old ground-anchor fit also fails to recover the photo span. Photographic corner semantics versus coarse authored wing outline (built form versus wall) and larger position bias remain possible; exact share of each is not established. No map features moved and no original observations removed.",
+  "local_eave_test": {
+    "fixed_measured_wall_u": 251,
+    "heldout_model_predicted_u": 207.07,
+    "visible_roof_eave_u_approx": 245,
+    "eave_u_residual_if_used_deg": -4.565,
+    "range_from_candidate_camera_m": 123.943,
+    "remark": "Photo west tip: wall at u=251, cantilever lip near u=245. Prediction near u=207 is tree/sky, not the same visible roof tip. Eave alternative is an error diagnosis, not a replacement/regrading of the original measurement; eave horizontal angle compared at same nominal row."
+  }
+}

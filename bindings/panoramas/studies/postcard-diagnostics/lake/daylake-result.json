@@ -1,0 +1,153 @@
+{
+  "scene": "xl_gro_ylhj_day",
+  "source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "proof": "visible daylight originals only; night not reused",
+  "images": {
+    "native_faces_sha256": {
+      "f": "a3143594f5500587d924e1b93f1162457d69f03deea24499a12045d9b13a8de2",
+      "r": "984351d4ae82d59e6810de9af38a20257d00a2e2e90575628ea18a61226643d0",
+      "b": "d0d4c98f9988f4e961a764fa309cec21448a9149166fdabe64cae0fff63f93bc",
+      "l": "5f2b60c99aa2fe9e39474f6ee48fba5430c822cf55bbb6a7ff14752c88a8e882",
+      "u": "379e0bddb4bbfb77e49a038493f702dc119aad89534faa4f9b115f4acb491328",
+      "d": "edd16c59bd1bb14205175e7bfb37eddec6cd3fd2a1296fe2eb1ff44e623b3483"
+    },
+    "width": 3328,
+    "framing": {
+      "kind": "photo-only (not world levelled)",
+      "ath": 0,
+      "atv": 0,
+      "vfov": 51,
+      "size": [
+        960,
+        540
+      ],
+      "source_xml_default": [
+        13,
+        0,
+        "MFOV120"
+      ],
+      "crop_sha256": "c601e2b06da522d3a04655e861e435248336ee1cc39a2fd874db3ff04f8ed935"
+    }
+  },
+  "firsthand_visuals": [
+    "Water, curved window ribbons, thin slotted columns under the projecting square slab, triangular red roof cap; bridge enters the left edge; long stone seat immediately in front; a separate cream-colored building with a mast and grid of window bays stands on the right across the lake.",
+    "Its original-pixel sign is pale but consistent with 教2: two dark glyphs with a visible numeral 2; broad run of six ribbon-window groups and overhanging cornice, far right hidden by trees. Ground photo includes separate stepped revetment in front of this block. Current south-gate and teaching-set aerials corroborate a separate teaching building on the west side of the lake; matching exact wing/cornice to ground photo remains a test, not a surveyed corner."
+  ],
+  "manual_f_face_pixels": [
+    [
+      1249,
+      1223
+    ],
+    [
+      1958,
+      1242
+    ],
+    [
+      2548,
+      1282
+    ],
+    [
+      3296,
+      1226
+    ]
+  ],
+  "candidate_feature_geometry": [
+    "圆楼高层敞廊板/85 minimum bearing",
+    "圆楼/85 maximum bearing",
+    "教2 eastern wing exterior vertex 9 roof",
+    "教2 eastern wing exterior vertex 12 roof"
+  ],
+  "assumed_tilt_deg": [
+    -2.7998562144233285,
+    -0.1234724688468832
+  ],
+  "bearing_deg_measured": [
+    -13.85638614019574,
+    9.903504177290145,
+    27.73984814816588,
+    44.10731526982855
+  ],
+  "pose_xy_yaw_candidate": [
+    200.26660352825158,
+    -663.3797508165817,
+    239.7936770437713
+  ],
+  "wet_water_polygon": true,
+  "horizontal_signed_deg": [
+    0.369051104833261,
+    0.01609675919360143,
+    -1.6562826772586732,
+    1.2711348132593514
+  ],
+  "pointwise_not_objectwise_loo": [
+    {
+      "point": 0,
+      "xy_yaw": [
+        224.8718487564145,
+        -598.6412303643974,
+        221.04149039725132
+      ],
+      "held_residual_deg": 8.882108030610226
+    },
+    {
+      "point": 1,
+      "xy_yaw": [
+        145.00775342557827,
+        -732.9999999999999,
+        268.9901258632085
+      ],
+      "held_residual_deg": 46.65064614611322
+    },
+    {
+      "point": 2,
+      "xy_yaw": [
+        201.18237510065188,
+        -667.9530542934124,
+        242.3615980881266
+      ],
+      "held_residual_deg": -2.7145730467664464
+    },
+    {
+      "point": 3,
+      "xy_yaw": [
+        195.429390332604,
+        -658.9203035342199,
+        236.52619021120756
+      ],
+      "held_residual_deg": 3.5524076114481034
+    }
+  ],
+  "implied_eye_heights_above_camera_grade_m": [
+    -1.0469480348185556,
+    -1.2234510070408149,
+    -9.086002111184008,
+    -8.709232750931342
+  ],
+  "roof_heights_assumed_m": [
+    20.81,
+    19.7,
+    18.5,
+    18.5
+  ],
+  "predicted_whole_footprint_relative_bearing_deg": {
+    "圆楼": [
+      -18.98,
+      9.87
+    ],
+    "教1": [
+      3.68,
+      21.99
+    ],
+    "教2": [
+      26.08,
+      45.38
+    ],
+    "教3": [
+      42.52,
+      67.93
+    ]
+  },
+  "status": "photo_framed_pose_unresolved",
+  "accepted_new_pose": false,
+  "reason": "Only two horizontal building groups; tangent points not surveyed fixed 3D corners; private-day plumb independent check 1.728° exceeds 1° threshold, roof heights are nominal, not independent survey ground ties. No engine-side same-view or appearance signoff."
+}

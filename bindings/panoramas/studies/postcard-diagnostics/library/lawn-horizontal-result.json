@@ -1,0 +1,72 @@
+{
+  "xy_m": [
+    -5.39865,
+    -194.14666
+  ],
+  "z_m": null,
+  "heading_deg": 89.90781,
+  "cube_rdf_to_enu": null,
+  "scene": "xl_gro__tushuguanxi",
+  "fit_kind": "bearing_xy",
+  "status": "visual_diagnostic",
+  "building_ids": [
+    "仙林/图书馆",
+    "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+    "仙林/教5"
+  ],
+  "holdout_independence": "whole_objects",
+  "fit_angle_deg": {
+    "n": 4,
+    "median": 0.25226,
+    "rms": 0.3403,
+    "p90": 0.49904,
+    "max": 0.54508
+  },
+  "holdout_angle_deg": {
+    "n": 2,
+    "median": 3.34701,
+    "rms": 3.43825,
+    "p90": 3.97646,
+    "max": 4.13382
+  },
+  "residuals": [
+    {
+      "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[1]",
+      "role": "fit",
+      "group": "optical_bend",
+      "deg": 0.39159
+    },
+    {
+      "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[2]",
+      "role": "fit",
+      "group": "optical_bend",
+      "deg": 0.54508
+    },
+    {
+      "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[3]",
+      "role": "fit",
+      "group": "optical_bend",
+      "deg": 0.11293
+    },
+    {
+      "feature": "library:lower_riser_midpoint",
+      "role": "fit",
+      "group": "library_front_midline",
+      "deg": 0.00175
+    },
+    {
+      "feature": "ding:paired_stair_axis_lower_hedge",
+      "role": "holdout",
+      "group": "hill_approach",
+      "deg": 4.13382
+    },
+    {
+      "feature": "building/仙林/教5#outer[13]",
+      "role": "holdout",
+      "group": "teaching5_distinct_stepped_wing",
+      "deg": 2.5602
+    }
+  ],
+  "rank": 3,
+  "limit": "Height/tilt not signed. Optical bend computed from fitted roof-edge intersection; object may not coincide with simplified author footprint. Distant foliage obscures grade bases. A positive 2D result alone is not a consumer pose."
+}
