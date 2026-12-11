@@ -31,6 +31,10 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
  try{
  await p.waitForFunction(()=>window.drawn&&/\[life-review\]/.test(window.output),null,{timeout:100000});
  await wait(3000);const first=await mark('spawn');assert.ok(first.player);await cap('at-gate');const player=p.locator('#canvas');await player.focus();
+ const retake=async(command,check)=>{await p.keyboard.press('KeyT');await wait(500);await p.keyboard.type('/'+command,{delay:75});await p.keyboard.press('Enter');await p.waitForFunction(q=>(window.output||'').includes('[life-retake] '+q),command,{timeout:15000});await wait(1500);const a=await latest();assert.ok(check(a),'restored wrong camera');return mark('restored former on-foot witness, not a new route');};
+ if(E.WORLD_PHOTO_RETAKE==='1'){
+    r.photoOnly=true;await retake('lifepathview',a=>a.player_foot==='campus:path'&&Math.abs(a.player.x-22.73)<.3);
+ }else{
  // Real W along Dingxin Avenue, until just south of the alternate service road. The first axial travel stays as authored.
  for(let i=0;i<5;i++){const a=await latest();if(a.player.z>=-790)break;await go('KeyW',1400);}
  const moved=await mark('walk on Dingxin');r.walkMeters=Math.hypot(moved.player.x-first.player.x,moved.player.z-first.player.z);
@@ -46,11 +50,13 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
     await axis('z',-782.45,.85);await mark('road center');await axis('x',22.9,.55);const bend=await mark('public bend before turning south');assert.ok(bend.player_foot?.includes('asphalt'),'not on the registered service road');
     await axis('z',-792.7,1.0);const foot=await mark('on authored pedestrian way 2638');assert.ok(foot.player_foot?.includes('path'),'not on authored walking surface');
  }
+ }
  await p.mouse.click(400,240);await wait(650);r.pointer=await p.evaluate(()=>document.pointerLockElement?.id||null);
  r.walkerInFront=await aim('walker','walkway-neighbor');await mark('turn toward a nearby walker');
+ if(r.photoOnly){await wait(4200);await cap('walker-after-yield');await mark('before moving photo camera back to road');await retake('liferoadview',a=>a.player_foot==='campus:asphalt'&&Math.abs(a.player.x-49)<.3);}
  r.cycleInFront=await aim('cycle','passing-bicycle');await mark('turn toward service-road rider');
  await wait(1600);await cap('road-after');r.rows=await rows();r.nativeErrors=await p.evaluate(()=>(window.output||'').split('\n').filter(x=>/(ERROR\[|ModError|ScriptError|invalid GL|gltf loader|has no texture)/i.test(x)).slice(-30));
  r.cold=s.transfers.filter(t=>t.status===200).reduce((v,t)=>v+t.bytes,0);r.drawnMs=await p.evaluate(()=>window.drawn);r.status='captured; inspect actual images';
- assert.ok(r.walkMeters>1);assert.ok(r.rows.some(v=>Array.isArray(v.people)&&v.people.some(o=>o.kind==='campus_life:walker')));assert.ok(r.rows.some(v=>Array.isArray(v.people)&&v.people.some(o=>o.kind==='campus_life:cycle')));
+ if(!r.photoOnly)assert.ok(r.walkMeters>1);assert.ok(r.rows.some(v=>Array.isArray(v.people)&&v.people.some(o=>o.kind==='campus_life:walker')));assert.ok(r.rows.some(v=>Array.isArray(v.people)&&v.people.some(o=>o.kind==='campus_life:cycle')));
  }catch(e){r.terminal=await p.evaluate(()=>String(window.output||'').slice(-9000));r.failure=String(e);await cap('failure').catch(()=>{});throw e}
 }finally{await save();await b?.close();await s.close()}
