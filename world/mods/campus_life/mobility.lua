@@ -93,9 +93,15 @@ return function(ctx)
         end end
         local o=C.add_entity(p,'campus_life:'..t.kind);if not o then return false end
         l.s,l.obj,l.pos,l.sign=s,o,p,((l.n+l.turns)%2==0 and 1 or -1);l.base=l.spec.speed*(.94+.035*((l.turns+l.n)%4))
-        l.wait=nil;l.moving=nil;if leader then l.sign=leader.sign end
+        l.wait=nil;l.turn=nil;l.yield_since=nil;l.moving=nil;if leader then l.sign=leader.sign end
         o:set_properties({textures={'campus_life_coat_'..((l.n+l.turns-2)%3)..'.png'}})
         o:set_yaw(C.dir_to_yaw({x=dx*l.sign,y=0,z=dz*l.sign}));animation(l,true);return true
+    end
+    local function reverse(l)
+        local _,_,dx,dz=sample(l,l.s)
+        local from=C.dir_to_yaw({x=dx*l.sign,y=0,z=dz*l.sign})
+        l.sign=-l.sign;l.wait=nil;l.yield_since=nil
+        l.turn={from=from,at=clock,dir=(l.n%2==0 and 1 or -1)}
     end
     C.register_globalstep(function(dt)
         clock,period=clock+dt,period+dt
@@ -113,14 +119,33 @@ return function(ctx)
                 if t.building then for _,q in ipairs(lanes) do
                     if q~=l and q.spec==t and q.obj and (q.s-l.s)*l.sign>0 and math.abs(q.s-l.s)<1.55 then occupied_path=true end
                 end end
-                if occupied_path or l.wait and clock<l.wait or dist<1.8^2 then animation(l,false)
+                local front=false
+                if dist<(t.kind=='cycle' and 3.0 or 2.8)^2 then
+                    local _,_,dx,dz=sample(l,l.s)
+                    for _,q in ipairs(people) do
+                        local ox,oz=q.p.x-l.pos.x,q.p.z-l.pos.z
+                        if math.abs(q.p.y-l.pos.y)<1.85 and ox^2+oz^2<(t.kind=='cycle' and 3.0 or 2.8)^2
+                                and (ox*dx+oz*dz)*l.sign>-.1 then front=true end
+                    end
+                end
+                if l.turn then
+                    local u=mn(1,(clock-l.turn.at)/.6);l.obj:set_yaw(l.turn.from+l.turn.dir*math.pi*u)
+                    animation(l,false);if u==1 then l.turn=nil end
+                elseif front then
+                    animation(l,false)
+                    if t.kind=='walker' then
+                        l.yield_since=l.yield_since or clock
+                        if clock-l.yield_since>=1.15 then reverse(l) end
+                    end
+                elseif occupied_path or l.wait and clock<l.wait then animation(l,false)
                 else
+                    l.yield_since=nil
                     if l.wait then
                         if t.kind=='cycle' then -- No invented U-turn or disappearing rider in front of a player.
                             if not watching(l.pos,people) then clear(l,7+l.n) end
-                        else l.sign=-l.sign;l.wait=nil end
+                        else reverse(l) end
                     end
-                    if l.obj and not l.wait then
+                    if l.obj and not l.wait and not l.turn then
                         local goal=l.sign>0 and l.length or 0;local left=math.abs(goal-l.s)
                         if left<.018 then l.wait=clock+(t.kind=='cycle' and 4 or 1.7+((l.n+l.turns*1.37)%3.9));animation(l,false)
                         else local speed=l.base*mn(1,.52+left/1.4)

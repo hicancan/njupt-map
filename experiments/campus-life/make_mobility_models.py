@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]/'world/mods/campus_life'
-BASE=['3d4140','c59778','334a50','658a8b','bdb698','364454','2b3034','d1c6ac','94664f','4f716a','94aaa5','adb6aa']
+BASE=['3d4140','c59778','334a50','658a8b','bdb698','364454','2b3034','d1c6ac','94664f','4f716a','94aaa5','adb6aa','986f5e']
 def palette(i):
     cs=BASE[:]
     if i:cs[1],cs[2],cs[3],cs[4],cs[9]=('b98566','634a40','9a6959','d0ba9a','625247') if i==1 else ('d2aa8c','435545','88946e','deb785','6d6757')
@@ -45,6 +45,11 @@ def build(cycle):
     body.box(0,1.205+lift,z,.422,.505,.239,3);body.box(0,.973+lift,z,.441,.068,.25,2)
     body.box(0,1.468+lift,z,.13,.09,.118,1);body.box(0,1.594+lift,z-.018,.221,.228,.185,1)
     body.box(0,1.708+lift,z,.241,.078,.202,0);body.box(0,1.644+lift,z+.078,.239,.10,.067,0)
+    # At hand-shaking distance keep a few original, low-contrast facial planes, not a blank block.
+    for side in (-1,1):
+        body.box(.049*side,1.611+lift,z-.112,.023,.02,.009,0)
+        body.box(.108*side,1.584+lift,z-.008,.018,.045,.046,1)
+    body.box(.008,1.545+lift,z-.113,.044,.012,.009,12)
     body.box(0,1.581+lift,z-.119,.046,.046,.027,1)
     body.box(-.081,1.671+lift,z-.077,.064,.059,.072,0)
     body.box(0,1.429+lift,z-.11,.156,.051,.035,7)
