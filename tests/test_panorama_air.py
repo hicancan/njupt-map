@@ -73,3 +73,16 @@ class AerialModelTest(unittest.TestCase):
             if p['kind'] in ('grade','relief','datum'):
                 x,y=project_local(shape(f['geometry']),terrain.origin).coords[0]
                 self.assertAlmostEqual(terrain(x,y),p['height_m']-terrain.datum,places=6)
+
+class ObliqueHoldoutTest(unittest.TestCase):
+    def test_headings_face_pixels_roundtrip_and_independent_data(self):
+        from src.bindings.panorama_air_holdout import angles,audit,pixel
+        for face in 'frbl':
+            for xy in [(0,0),(1279,1344),(2455,2477)]:
+                a,v=angles(face,*xy,2560)
+                np.testing.assert_allclose(pixel(face,a,v,2560),xy,atol=1e-7)
+        row=audit()['scenes']['xl_air_dssd']
+        self.assertEqual(row['n_features'],5)
+        self.assertEqual(row['binding_external_error_deg']['n'],14)
+        self.assertLess(row['binding_external_error_deg']['p90'],4.0)
+        self.assertLess(row['separate_refit_whole_feature_holdout_deg']['median'],1.5)

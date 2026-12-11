@@ -68,3 +68,15 @@ The reported metre metric is *horizontal point reprojection miss at target heigh
 not the error in geodetic position; angular metrics are unit-sphere great-circle
 distances in degrees. A low photo reprojection error alone cannot validate a
 camera position for a ground panorama connected by an imprecise hotspot.
+
+**Independent Dingshan check:** the down face sees one small pavilion (its actual
+roof has six tips; the map footprint has four corners). Do not invent a one-to-one
+corner match. Instead, the front and right faces show the library and four faculty
+buildings. Fourteen manually digitised library wall/grade and roof-outline pixels
+are stored in `oblique/xl_air_dssd.json`; none enter the pose solver.
+`uv run python -m src.bindings.panorama_air_holdout [--check]` reconstructs the
+external residual, plus a *separate diagnostic* oblique-only adjustment validated
+on whole unseen buildings. AGL, roll and pitch are not survey ground truth.
+`--overlay build/world/panorama-air-oblique.jpg` draws those independent points and
+the binding predictions on the original photos (captured with the same acquisition
+command as above). The scene's F and R faces are required only for the picture.
