@@ -1,0 +1,174 @@
+{
+  "scene": "xl_gro_we_love_njupt",
+  "fit_kind": "bearing_xy",
+  "width": 4352,
+  "seed_xyz_m": [
+    -181.38,
+    -223.04,
+    -13.87
+  ],
+  "building_ids": [
+    "仙林/图书馆",
+    "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+    "仙林/教5"
+  ],
+  "face_sha256": {
+    "f": "2bce448b81d7175f13bd4ddd9e4be0e650b83d68cbadf1f87abb3bc0c07bbad1"
+  },
+  "private_tile_inputs": {
+    "repo": "hicancan/njupt-panorama",
+    "rev": "85768499bc303656574d180da65413a133bb1f40",
+    "tile_root": "panos/xl_WE_LOVE_NJUPT.tiles",
+    "level": "l3",
+    "face_regions": {
+      "f": {
+        "row_range_inclusive": [
+          1,
+          9
+        ],
+        "pixels": [
+          0,
+          0,
+          4352,
+          4352
+        ],
+        "sha256_packed_rgb": "2bce448b81d7175f13bd4ddd9e4be0e650b83d68cbadf1f87abb3bc0c07bbad1"
+      },
+      "l": {
+        "row_range_inclusive": [
+          3,
+          6
+        ],
+        "pixels": [
+          0,
+          1024,
+          4352,
+          3072
+        ],
+        "sha256_packed_rgb": "de6c14c045ee3c6b1e0ab1b2bbae2471d92944bbb41f80877315eb27b7a03fe2"
+      },
+      "r": {
+        "row_range_inclusive": [
+          3,
+          6
+        ],
+        "pixels": [
+          0,
+          1024,
+          4352,
+          3072
+        ],
+        "sha256_packed_rgb": "ee505352090fe9f245ad58bdf12533d848b2927669d4e19883accdfca8a0e669"
+      }
+    }
+  },
+  "basis": "Five horizontal roof-line bearings from two buildings: library front crown ends and the three corners of the electro-optical south bent facade, identified by the short return, red framed window and the eastern dark glazed end. Withhold the entire Teaching 5 block on the right face: NE corner of the offset arm and NW corner of the north wing. Original L3 source pixel centres, full 4352-square coordinates, grid north clockwise. Side faces need only original cube rows 3–6; RGB digests refer to exactly the indicated half-open regions, not recompressed previews. No side-image/source pixel is redistributed.",
+  "limit": "Bearing-only diagnostic. Foliage obscures the ground contact lines; no independent eye elevation, roll or pitch. Teaching 5 roof-line silhouette to mapped footprint is approximate. The frontal lettering reads WE / LOVE / NJUPT in three white rows; not the red-heart letter sculpture. Do not use the latter, terrain eye-height priors, or aerial nav icon as measured image controls.",
+  "controls": [
+    {
+      "feature_id": "form/仙林/图书馆/77#0",
+      "group": "library_crown",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2317,
+        1899
+      ],
+      "world_xy_m": [
+        64.706,
+        -173.275
+      ]
+    },
+    {
+      "feature_id": "form/仙林/图书馆/77#75",
+      "group": "library_crown",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2632,
+        1895
+      ],
+      "world_xy_m": [
+        64.701,
+        -213.657
+      ]
+    },
+    {
+      "feature_id": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[1]",
+      "group": "electro_optical_south_facade",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        830,
+        1663
+      ],
+      "world_xy_m": [
+        -243.3949,
+        -68.7046
+      ]
+    },
+    {
+      "feature_id": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[2]",
+      "group": "electro_optical_south_facade",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        1636,
+        1745
+      ],
+      "world_xy_m": [
+        -214.2103,
+        -50.6824
+      ]
+    },
+    {
+      "feature_id": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[3]",
+      "group": "electro_optical_south_facade",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        3380,
+        1730
+      ],
+      "world_xy_m": [
+        -132.7945,
+        -50.9142
+      ]
+    },
+    {
+      "feature_id": "building/仙林/教5#outer[13]",
+      "group": "teaching_five",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        613,
+        1835
+      ],
+      "world_xy_m": [
+        -34.5075,
+        -367.1958
+      ]
+    },
+    {
+      "feature_id": "building/仙林/教5#outer[1]",
+      "group": "teaching_five",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        1757,
+        1879
+      ],
+      "world_xy_m": [
+        -154.3279,
+        -345.6577
+      ]
+    }
+  ],
+  "authored_inputs_sha256": {
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "twin/buildings/电子与光学工程学院、柔性材料(未来技术)学院.json": "ea20b9885b1ac1e1c47a7eee71881e342893bf402e3c7ae3c9796cfb5bd4129b",
+    "twin/buildings/图书馆.json": "69c130917315a6946afa6a056e6bacfea8b8fd29f1e416ddc15ef3bae00f4459"
+  }
+}

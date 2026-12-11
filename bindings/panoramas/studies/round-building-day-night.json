@@ -1,0 +1,304 @@
+{
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "map_base": "6f9941aaf5d994defeae93cd22420c7c06e9f30b",
+  "scene_ids": [
+    "xl_gro_ylhj_day",
+    "xl_gro_ylhj_night"
+  ],
+  "source": {
+    "day": {
+      "original_width": 3328,
+      "crop_top": 1024,
+      "cube_belt_source_sha256": "029890a060546f4335ffec493a6611b282ebe42e3d8a5316970938a231126280",
+      "n_tiles": 56,
+      "git_blobs_by_path": {
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_1.jpg": "8597f18bd08c4d8cbfd1edfe176d4a8b0bcf670d",
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_2.jpg": "9720e9dbcac68619f649294b06a0e8c5a0612de3",
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_3.jpg": "15ce81bf0865898624d75fcf2f8fcafb11ef9c45",
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_4.jpg": "1a16f9f560ee9aed39430533d0b8a9725db45ebb",
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_5.jpg": "ab9320f3ca092d07abf11bfdd26cdec3ce70faba",
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_6.jpg": "b60ff03021f2b59a5ab19791dd4d7b5ec8cc0e56",
+        "panos/ylhb.tiles/b/l3/3/l3_b_3_7.jpg": "04cda0715d600a4505799d558f905e95c4a73903",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_1.jpg": "a25b1b520f83875ab92854a0b6466867b6a4c61e",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_2.jpg": "c7dbb3b064c4b27831aeaa9ebecbf5786305b908",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_3.jpg": "45338624dd2ce8a59627ed8ad9598fd91faceedd",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_4.jpg": "fd5e7a33d46bab4730e8276f47e79f3093017be3",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_5.jpg": "1ad12bed75b8d7dfe440918a3b50de2407d8ad72",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_6.jpg": "ec800b03978138cb6575d6445ea659beb17026e6",
+        "panos/ylhb.tiles/b/l3/4/l3_b_4_7.jpg": "250670be5bae5c128fff59927c61b979d6a9a643",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_1.jpg": "61306a186cc58a32684927385ac640e5b50bdba9",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_2.jpg": "a337c44ddf66bf86e3decf5e929cb0673add9069",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_3.jpg": "659fc5679ab45db73c1a713caf2835030463ab12",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_4.jpg": "062e7f242329098278b018280b761ebf7ac269cd",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_5.jpg": "60cfe9ff1343655c16c3b1caf8ad7562cb40294d",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_6.jpg": "c2b1aafa8dd3bcd43716fb892c7ef30404fa43a8",
+        "panos/ylhb.tiles/f/l3/3/l3_f_3_7.jpg": "50720b75c9a5f59e46b95e2d74cedfc3b3a47386",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_1.jpg": "42b82b44f4c68f681d7dc54b9981262fa5902d7b",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_2.jpg": "4b7ddf26f28d3caf6c68430832f1b030767109bd",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_3.jpg": "b2d59ecf087fa513e4e71deadac35a738849194e",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_4.jpg": "42fbe94ffaf5f45d22102b26565839d08daccf20",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_5.jpg": "61d47d40d0472d7d1c8f7cedc6f1a98ad76b76d5",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_6.jpg": "30d651a99f33627f35271bbc030a0a54f8594541",
+        "panos/ylhb.tiles/f/l3/4/l3_f_4_7.jpg": "a4494987bd00b9adcc679b3c7d4d8c4492b22a38",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_1.jpg": "eed4dd610eff6cdf6c6d226d428bfe067da60979",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_2.jpg": "52cf01da0574ac686332e6e9d9c00948b95da1c4",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_3.jpg": "c59f97ac00cc3d424a7fa74e98bbc6b051721152",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_4.jpg": "373e905220897cffb6ebb6970505932edc1a42bb",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_5.jpg": "e21fccaaa85ff2e6875501c7e8cab8bce45d165c",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_6.jpg": "f6dee3b18506d8eaf01e63bd5b3c515efab5fb21",
+        "panos/ylhb.tiles/l/l3/3/l3_l_3_7.jpg": "de6f54355b6fa8b9f0f25e06578b55dd69afcc15",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_1.jpg": "0ac6b0e8e7b50cf0ed06d5d119b8dcedf8245def",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_2.jpg": "5e7cf16627f63b1b6f2aa471adefdd42077cd857",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_3.jpg": "91ddbfba8dc1010611bd7114d1e61ea24cf3351f",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_4.jpg": "47398d7db95828e45027abb0016e076f6251c202",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_5.jpg": "832493fcb86ade5a6cdfb9a8c3618eaf2b93a7e8",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_6.jpg": "e18581240c2e2d2c65823cc4c1fa9929cb5dc694",
+        "panos/ylhb.tiles/l/l3/4/l3_l_4_7.jpg": "5e042e21b67cfaf5a5917ed6659383d055166e4f",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_1.jpg": "0e6c3d81b87bc4f29d3c361dde0ec25890c146ad",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_2.jpg": "5177b5212bcb4746ca36ea42ec6a0d8822c039b3",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_3.jpg": "fd47a5c6411d06d37988427c30e829eb87722e06",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_4.jpg": "2f91d0c8c6250006db99d0d017b7f15c875d2f44",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_5.jpg": "8f62b281617404daa8e97e9e65d71f6887020bed",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_6.jpg": "69daa4eef925ee02c0797326d78ec58a208bd65b",
+        "panos/ylhb.tiles/r/l3/3/l3_r_3_7.jpg": "b0edee689161a27a3d6b18311e7d0bc9b3f39178",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_1.jpg": "f10fe51494eaab973bded11274f5c79df1d21a8a",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_2.jpg": "c30c7f6f5d69de6945d6247a82e38aec505cf22d",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_3.jpg": "8947c4188aeaf42459b41cf66464f0eea99ab77e",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_4.jpg": "7db6a80b0761013056acd76551047e7b1c8421d7",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_5.jpg": "5bf8cdef88feb9a23134e1564ba41a930c922ca8",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_6.jpg": "d2bd17f6b4067cb49572ac78176e7e9905c684a8",
+        "panos/ylhb.tiles/r/l3/4/l3_r_4_7.jpg": "901826275fbe7ed268349edadcc191d75d809278"
+      }
+    },
+    "night": {
+      "original_width": 1792,
+      "crop_top": 512,
+      "cube_belt_source_sha256": "1dccfccaf300f3a64aa64613b424dbaff256a5c2221fe24d73e977d350fe3dd2",
+      "n_tiles": 32,
+      "git_blobs_by_path": {
+        "panos/night1.tiles/b/l2/2/l2_b_2_1.jpg": "691a07caf2d8bdca31c2933788f948ab259437c7",
+        "panos/night1.tiles/b/l2/2/l2_b_2_2.jpg": "82c28b90b7daca7b3a14e976b8b581565d41ff14",
+        "panos/night1.tiles/b/l2/2/l2_b_2_3.jpg": "b6793b6c01ac16a113e4af357b13ac5c4e75c350",
+        "panos/night1.tiles/b/l2/2/l2_b_2_4.jpg": "cd3425b24d8f8902c1bba5b9616cd83260ca9d0a",
+        "panos/night1.tiles/b/l2/3/l2_b_3_1.jpg": "ad18bb454d3c40374ef0eb7aff2a237c2763a866",
+        "panos/night1.tiles/b/l2/3/l2_b_3_2.jpg": "274bef615d09595b478bd4e0aac8876087887ebd",
+        "panos/night1.tiles/b/l2/3/l2_b_3_3.jpg": "8f65c7607885badca3802a4829f4122bcd353185",
+        "panos/night1.tiles/b/l2/3/l2_b_3_4.jpg": "a5a8961863a838fa1638a7fe998e6ae2a57152d1",
+        "panos/night1.tiles/f/l2/2/l2_f_2_1.jpg": "1a221aac7bcc48e300681458d7001ba8ba7de6d1",
+        "panos/night1.tiles/f/l2/2/l2_f_2_2.jpg": "7a30dc579232847e02fb3bff7b6058c484e8e91d",
+        "panos/night1.tiles/f/l2/2/l2_f_2_3.jpg": "ff684d52a20febb64e3608c23a533cc3215e9395",
+        "panos/night1.tiles/f/l2/2/l2_f_2_4.jpg": "85d478913282f9f637c625f16041fd088b2eaa60",
+        "panos/night1.tiles/f/l2/3/l2_f_3_1.jpg": "2e9a6c49ba31b5dcb2a1db11770ad2e98b728c81",
+        "panos/night1.tiles/f/l2/3/l2_f_3_2.jpg": "894dfeb36faa39d00adff56faaa864b4f747ea02",
+        "panos/night1.tiles/f/l2/3/l2_f_3_3.jpg": "13f3c9b41f14e463fe0c6b30a3f4ccc204860693",
+        "panos/night1.tiles/f/l2/3/l2_f_3_4.jpg": "86edb3865e3efbfd8761ebe6510329a639b36d48",
+        "panos/night1.tiles/l/l2/2/l2_l_2_1.jpg": "c188e27b16b8126a306518841bb13fa9abc4ade1",
+        "panos/night1.tiles/l/l2/2/l2_l_2_2.jpg": "92711dad8994ea183e86353ac96354406433b037",
+        "panos/night1.tiles/l/l2/2/l2_l_2_3.jpg": "ecdd95cca6cb8bae04ed23e428509e8fbfedd342",
+        "panos/night1.tiles/l/l2/2/l2_l_2_4.jpg": "7b1ba8ed45e499fd7ede6f529808f335c0d7a979",
+        "panos/night1.tiles/l/l2/3/l2_l_3_1.jpg": "c5568110df596b02afd0ee3328af80692110e585",
+        "panos/night1.tiles/l/l2/3/l2_l_3_2.jpg": "99e78bc956da08ee678aa7e06503e363c9d2e6d3",
+        "panos/night1.tiles/l/l2/3/l2_l_3_3.jpg": "58aeb0e5a84b134cad6404f967b4211ae1f40a6d",
+        "panos/night1.tiles/l/l2/3/l2_l_3_4.jpg": "3d26730a8e0ffa5e6549cd400bb532cd5972f7bd",
+        "panos/night1.tiles/r/l2/2/l2_r_2_1.jpg": "5f901fcdaf420b780c91c3a6a2872f88d89cd5e4",
+        "panos/night1.tiles/r/l2/2/l2_r_2_2.jpg": "f8c299dc04a8c3ad4ad6b97702d0c85c4c3ebde5",
+        "panos/night1.tiles/r/l2/2/l2_r_2_3.jpg": "fcd65b529791f0f7bd5bc53a359eaed7b8be8856",
+        "panos/night1.tiles/r/l2/2/l2_r_2_4.jpg": "d18deb5f0a139c1ff5b03132d0ce352dd94e8c74",
+        "panos/night1.tiles/r/l2/3/l2_r_3_1.jpg": "55d59a4611020ae93ba595b9d7ce9252c0fc0e80",
+        "panos/night1.tiles/r/l2/3/l2_r_3_2.jpg": "f76ed7b4223a9612a54a9adfe17a6b4392bebb06",
+        "panos/night1.tiles/r/l2/3/l2_r_3_3.jpg": "ad2ebcaddbfa529728907e8f931ba606eea62ccd",
+        "panos/night1.tiles/r/l2/3/l2_r_3_4.jpg": "63ead5651b93b762261de584d209a50446b5eaaa"
+      }
+    }
+  },
+  "note": "900px wide regrid of original square sides; apply exact pixel-center transform in check.py. Matching angular distances must be invariant under a common camera centre and arbitrary 3-axis rotation. Slab IDs count from the row end. Five preview pixels of isotropic per-axis pick uncertainty used. Rotation fit on only three distant points is descriptive.",
+  "picks_u900_crop_v900": {
+    "day": {
+      "apex": [
+        "f",
+        458,
+        21
+      ],
+      "canopy": [
+        "f",
+        338,
+        55
+      ],
+      "round-east": [
+        "f",
+        529,
+        59
+      ],
+      "hall-roof-R": [
+        "f",
+        887,
+        55
+      ],
+      "slab1": [
+        "b",
+        264,
+        130
+      ],
+      "slab2": [
+        "b",
+        356,
+        132
+      ],
+      "slab3": [
+        "b",
+        494,
+        133
+      ]
+    },
+    "night": {
+      "apex": [
+        "f",
+        338,
+        69
+      ],
+      "canopy": [
+        "f",
+        207,
+        100
+      ],
+      "round-east": [
+        "f",
+        411,
+        103
+      ],
+      "hall-roof-R": [
+        "f",
+        708,
+        117
+      ],
+      "slab1": [
+        "b",
+        457,
+        96
+      ],
+      "slab2": [
+        "b",
+        634,
+        106
+      ],
+      "slab3": [
+        "b",
+        816,
+        110
+      ]
+    }
+  },
+  "rotation_invariant_interray_angles_deg": {
+    "slab1--slab2": {
+      "day": 10.623803656142709,
+      "night": 21.032379783432283,
+      "absolute_difference_deg": 10.408576127289574,
+      "four_picks_total_bound_deg": 3.377258542580699,
+      "lower_gap_deg": 7.031317584708876
+    },
+    "slab2--slab3": {
+      "day": 17.318091263825476,
+      "night": 16.772528999027635,
+      "absolute_difference_deg": 0.5455622647978409,
+      "four_picks_total_bound_deg": 3.2343401371377434,
+      "lower_gap_deg": -2.6887778723399025
+    },
+    "slab1--slab3": {
+      "day": 27.9411654969806,
+      "night": 37.79854405312553,
+      "absolute_difference_deg": 9.857378556144933,
+      "four_picks_total_bound_deg": 3.2319191748819267,
+      "lower_gap_deg": 6.625459381263006
+    },
+    "canopy--round-east": {
+      "day": 23.206086053338108,
+      "night": 23.03471821460104,
+      "absolute_difference_deg": 0.17136783873706918,
+      "four_picks_total_bound_deg": 3.350800828003682,
+      "lower_gap_deg": -3.179432989266613
+    },
+    "apex--canopy": {
+      "day": 15.031644966796415,
+      "night": 14.804021921317378,
+      "absolute_difference_deg": 0.2276230454790369,
+      "four_picks_total_bound_deg": 3.293266605349885,
+      "lower_gap_deg": -3.065643559870848
+    },
+    "apex--slab1": {
+      "day": 146.93786277949408,
+      "night": 149.2580281449609,
+      "absolute_difference_deg": 2.3201653654668064,
+      "four_picks_total_bound_deg": 3.3680410218081844,
+      "lower_gap_deg": -1.047875656341378
+    }
+  },
+  "roof_fitted_rotation_residual_deg": {
+    "apex": 0.26712444180371886,
+    "canopy": 0.14821794624311557,
+    "round-east": 0.1767893307362177,
+    "hall-roof-R": 1.9935261074053772,
+    "slab1": 36.65207447845535,
+    "slab2": 47.11283232209818,
+    "slab3": 46.68029412650055
+  },
+  "round_roof_extent_diagnostic": {
+    "day": {
+      "observed_azimuthal_extent_deg": 23.935221247912466,
+      "grid_step_m": 1,
+      "matching_dry_hypotheses": 502,
+      "excluded_water_hypotheses": 254,
+      "grid_en_yaw_err_examples": [
+        [
+          111,
+          -621,
+          181.9859217014426,
+          0.3354625405065974
+        ],
+        [
+          168,
+          -634,
+          216.0052030186934,
+          0.14318733617986368
+        ],
+        [
+          216,
+          -711,
+          267.40232175622396,
+          0.496730090316305
+        ]
+      ]
+    },
+    "night": {
+      "observed_azimuthal_extent_deg": 23.42967006831052,
+      "grid_step_m": 1,
+      "matching_dry_hypotheses": 553,
+      "excluded_water_hypotheses": 242,
+      "grid_en_yaw_err_examples": [
+        [
+          111,
+          -619,
+          196.6307138562469,
+          0.3287039473759066
+        ],
+        [
+          171,
+          -631,
+          231.30502020397208,
+          0.29432747816685634
+        ],
+        [
+          218,
+          -708,
+          280.57383213268713,
+          0.4956967262112144
+        ]
+      ]
+    }
+  },
+  "gate": {
+    "accepted_new_ground_poses": 0,
+    "new_absolute_positions": null,
+    "independent_height_control_count": 0,
+    "withheld_georeferenced_bearing_rms_deg": null
+  }
+}

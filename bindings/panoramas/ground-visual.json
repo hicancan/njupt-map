@@ -366,6 +366,138 @@
       "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS.",
       "input_sha256": "2af59f93769b77844bfc152003a619cd76bf98403959c6a6c262daa2dd8ac510"
     },
+    "xl_gro_qizi": {
+      "xy_m": [
+        61.42367,
+        -859.14658
+      ],
+      "z_m": -15.53513,
+      "heading_deg": 189.95785,
+      "cube_rdf_to_enu": [
+        [
+          -0.98493,
+          0.00219,
+          -0.17291
+        ],
+        [
+          0.17293,
+          0.00987,
+          -0.98488
+        ],
+        [
+          -0.00045,
+          -0.99995,
+          -0.0101
+        ]
+      ],
+      "eye_height_above_world_grade_m": 1.2537,
+      "eye_elevation_ties": {
+        "仙林/greens/020#SE": {
+          "role": "fit",
+          "z_estimate_m": -15.53513,
+          "delta_m": 0.0
+        },
+        "east_verge": {
+          "role": "holdout",
+          "z_estimate_m": -15.97532,
+          "delta_m": -0.44019
+        },
+        "仙林/腾飞石": {
+          "role": "holdout",
+          "z_estimate_m": -16.26915,
+          "delta_m": -0.73402
+        }
+      },
+      "plumb_holdout_deg": [
+        0.55204
+      ],
+      "scene": "xl_gro_qizi",
+      "fit_kind": "levelled_ground",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/圆楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 0.00173,
+        "rms": 0.00209,
+        "p90": 0.00292,
+        "max": 0.0034
+      },
+      "holdout_angle_deg": {
+        "n": 6,
+        "median": 2.97162,
+        "rms": 3.14865,
+        "p90": 4.19068,
+        "max": 4.23502
+      },
+      "residuals": [
+        {
+          "feature": "west_mast",
+          "role": "fit",
+          "group": "flag_masts",
+          "deg": 0.0018
+        },
+        {
+          "feature": "centre_mast",
+          "role": "fit",
+          "group": "flag_masts",
+          "deg": 0.0034
+        },
+        {
+          "feature": "east_mast",
+          "role": "fit",
+          "group": "flag_masts",
+          "deg": 0.00165
+        },
+        {
+          "feature": "仙林/腾飞石",
+          "role": "fit",
+          "group": "rock",
+          "deg": 5e-05
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#0",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 4.23502
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#2",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 4.14634
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#4",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 2.93127
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#6",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 2.30553
+        },
+        {
+          "feature": "仙林/greens/020#SE",
+          "role": "holdout",
+          "group": "仙林/greens/020",
+          "deg": 1.17324
+        },
+        {
+          "feature": "east_verge",
+          "role": "holdout",
+          "group": "east_verge",
+          "deg": 3.01198
+        }
+      ],
+      "rank": 3,
+      "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS.",
+      "input_sha256": "47832bcc4ae79f92e014cba6e6e66e819411e248884cd31e11bd032a168f3b77"
+    },
     "xl_gro_tusuguan": {
       "xy_m": [
         25.30509,
@@ -465,6 +597,85 @@
       "rank": 6,
       "limit": "Four point fit on two structures; three complete held-out objects, including both wings. Inferred orientation, height and scale must survive physical ground-height and held-out projections. Failure is not a verified pose.",
       "input_sha256": "33580f03e12e6fc3885fa709e40332ed71290921fd23f5719e169641fcdda108"
+    },
+    "xl_gro_we_love_njupt": {
+      "xy_m": [
+        -191.41853,
+        -154.22394
+      ],
+      "z_m": null,
+      "heading_deg": 90.84437,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_we_love_njupt",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/图书馆",
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+        "仙林/教5"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 5,
+        "median": 0.37183,
+        "rms": 0.42398,
+        "p90": 0.56152,
+        "max": 0.66622
+      },
+      "holdout_angle_deg": {
+        "n": 2,
+        "median": 1.23426,
+        "rms": 1.27286,
+        "p90": 1.48314,
+        "max": 1.54536
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/图书馆/77#0",
+          "role": "fit",
+          "group": "library_crown",
+          "deg": 0.31099
+        },
+        {
+          "feature": "form/仙林/图书馆/77#75",
+          "role": "fit",
+          "group": "library_crown",
+          "deg": 0.37183
+        },
+        {
+          "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[1]",
+          "role": "fit",
+          "group": "electro_optical_south_facade",
+          "deg": 0.40447
+        },
+        {
+          "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[2]",
+          "role": "fit",
+          "group": "electro_optical_south_facade",
+          "deg": 0.66622
+        },
+        {
+          "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[3]",
+          "role": "fit",
+          "group": "electro_optical_south_facade",
+          "deg": 0.23746
+        },
+        {
+          "feature": "building/仙林/教5#outer[13]",
+          "role": "holdout",
+          "group": "teaching_five",
+          "deg": 1.54536
+        },
+        {
+          "feature": "building/仙林/教5#outer[1]",
+          "role": "holdout",
+          "group": "teaching_five",
+          "deg": 0.92316
+        }
+      ],
+      "rank": 3,
+      "limit": "Bearing-only diagnostic. Foliage obscures the ground contact lines; no independent eye elevation, roll or pitch. Teaching 5 roof-line silhouette to mapped footprint is approximate. The frontal lettering reads WE / LOVE / NJUPT in three white rows; not the red-heart letter sculpture. Do not use the latter, terrain eye-height priors, or aerial nav icon as measured image controls.",
+      "input_sha256": "48a5c30bc03cbbd29514d32c92cf5c773c4bd55f4c349171683f4a7573cbaeab"
     }
   }
 }

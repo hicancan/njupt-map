@@ -37,3 +37,21 @@ For `xl_gro_nm`, bearing inputs are linked to separate face and scale per tie. T
 ### Administrative building: eastward sector, not a measured position
 
 Two wing roof edges on the original `xl_gro_xzl/f` intersect at (302.19,393.73) on an 800×800 face. Withhold a different pair of window/sill edges: their intersection (311.53,391.17) differs by 9.69 px. The long axes of the two actual authored wings average 89.07° from grid north; roof vs window directions imply a front-face centre around **102.75° vs 101.48°**, not exactly east. This is a facade-axis estimate, not an independently levelled three-axis attitude or camera coordinate. Recompute with `uv run python -m src.bindings.panorama_admin`; add `--check-source-jpeg observations/panoramas/xl_gro_xzl/f.jpg` to repeat all four contrast traces on the SHA-checked original JPEG.
+
+### Additional Xianlin diagnostics
+
+- **南大门旗杆**: the independent bearing errors are 2.97° median / 4.24°
+  maximum. The largest independent elevation disagreement is 0.734 m; the
+  near-zero fitting error on the foreground controls does not generalize.
+- **WE LOVE NJUPT**: fitting the library and one engineering building gives a
+  horizontal hypothesis roughly 69.54 m from the aerial navigation icon. The
+  two withheld Teaching Building 5 directions give 1.23° / 1.55° (median/max).
+  No measured camera height or full pose. The old sign in the image is not the
+  later red-heart structure and was not used as a map control.
+- **圆楼湖景昼夜**: do not share a pose between these two scenes. A rotation
+  matching three distant silhouettes to 0.15–0.27° misses three nearby stone
+  markers by 36.65–47.11°. The angle between the first two markers changes
+  from 10.62° to 21.03°; even allowing ±5 preview pixels on each mark, at
+  least 7.03° of the angular change remains. The observed bearings and source
+  tile manifest are in `studies/round-building-day-night.json`; neither scene
+  supplies a uniquely measured absolute pose.

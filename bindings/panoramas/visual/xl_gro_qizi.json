@@ -1,0 +1,248 @@
+{
+  "scene": "xl_gro_qizi",
+  "width": 800,
+  "fit_kind": "levelled_ground",
+  "seed_xyz_m": [
+    59,
+    -858,
+    -15
+  ],
+  "building_ids": [
+    "仙林/圆楼"
+  ],
+  "face_sha256": {
+    "f": "ace8d8c42d5613ff4566788e03feee29da4fd73d050ef48b1302ebafcc7c7e9e",
+    "b": "883260f66013a39ee8726538aa0c33f0478d47fc7e6e0de6e070b8bf4d0be3f4",
+    "r": "fba43c1c30fc140b304d4496ccfab1393820e03b6ff9179bfbe3bfa82177af9c",
+    "l": "d4a7ec2b154fc3fe762efa31525761b55991ab07874172673ad92c1425b60d8c"
+  },
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "basis": "Physically inspected highest pyramid cube faces, losslessly tiled; image-centre numeric picks on Lanczos 800x800 thumbnails. face_sha256 hashes the unresized stitched RGB PNG per face. Cubemap F/R/B/L normal to corresponding face. UTM 50N project metres. The fitted landmarks are the three flag-shaft axes and the Tengfei stone. The distant gate pillars and the verge/lawn edges are disjoint held-out objects. Two outer real flag masts provide gravity; the central mast never participates in the plumb fit. Camera itself sits on the lawn, not a marked threshold.",
+  "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS.",
+  "controls": [
+    {
+      "feature_id": "west_mast",
+      "group": "flag_masts",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        445,
+        275
+      ],
+      "world_xy_m": [
+        57.64667,
+        -871.94898
+      ]
+    },
+    {
+      "feature_id": "centre_mast",
+      "group": "flag_masts",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        391,
+        275
+      ],
+      "world_xy_m": [
+        59.42855,
+        -872.11074
+      ]
+    },
+    {
+      "feature_id": "east_mast",
+      "group": "flag_masts",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        335.9,
+        275
+      ],
+      "world_xy_m": [
+        61.2071,
+        -872.06599
+      ]
+    },
+    {
+      "feature_id": "仙林/腾飞石",
+      "group": "rock",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        679,
+        392
+      ],
+      "world_xy_m": [
+        33.90781,
+        -886.76018
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#0",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        269,
+        337
+      ],
+      "world_xy_m": [
+        32.21513,
+        -726.04704
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#2",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        303,
+        337
+      ],
+      "world_xy_m": [
+        43.20628,
+        -725.75909
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#4",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        364.7,
+        337
+      ],
+      "world_xy_m": [
+        66.20179,
+        -725.15388
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#6",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        395.8,
+        337
+      ],
+      "world_xy_m": [
+        78.19399,
+        -724.83966
+      ]
+    },
+    {
+      "feature_id": "仙林/greens/020#SE",
+      "group": "仙林/greens/020",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        146,
+        430
+      ],
+      "world_xy_m": [
+        67.14108,
+        -873.84432
+      ]
+    },
+    {
+      "feature_id": "east_verge",
+      "group": "east_verge",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        643,
+        410
+      ],
+      "world_xy_m": [
+        80.1345,
+        -877.39826
+      ]
+    }
+  ],
+  "verticals": [
+    {
+      "feature_id": "mast_e",
+      "role": "fit",
+      "face": "f",
+      "pixels": [
+        [
+          335.5,
+          125
+        ],
+        [
+          335.88,
+          310
+        ]
+      ]
+    },
+    {
+      "feature_id": "mast_w",
+      "role": "fit",
+      "face": "f",
+      "pixels": [
+        [
+          445.38,
+          125
+        ],
+        [
+          445.25,
+          310
+        ]
+      ]
+    },
+    {
+      "feature_id": "mast_c",
+      "role": "holdout",
+      "face": "f",
+      "pixels": [
+        [
+          389.5,
+          125
+        ],
+        [
+          391.4,
+          310
+        ]
+      ]
+    }
+  ],
+  "surface_height_ties": [
+    {
+      "feature_id": "仙林/greens/020#SE",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        146,
+        430
+      ]
+    },
+    {
+      "feature_id": "east_verge",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        643,
+        410
+      ]
+    },
+    {
+      "feature_id": "仙林/腾飞石",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        679,
+        398
+      ]
+    }
+  ],
+  "authored_inputs_sha256": {
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/places.geojson": "197e2bd6ca9d7d331593da486f32c1f3e41767e2a9a5eef510fa809ec057ac03",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/waters.geojson": "8f391d14bd1eeff2230c449783aa523886c59cbfcf653a5569b590b4dcc057b3"
+  }
+}
