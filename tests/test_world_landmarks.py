@@ -82,3 +82,25 @@ def test_gate_passages_have_clear_centres(source):
             assert abs(cross)-width/2 > 2  # 4 m clear centred corridor
     lawn = [s for s in sources if s.name.startswith("site/")]
     assert lawn and all({m for m,_ in s.surfaces} == {"tile-white","lacquer-vermilion"} for s in lawn)
+
+
+def test_hosts_reserve_joined_shells_authored_plates_and_stairs(tmp_path):
+    from src.world.grid import Grid
+    from src.world.interiors import reserve_hosts
+    import zstandard
+    source = bytes([0, 3, 2 | 128, 0])
+    (tmp_path/"interiors.bin").write_bytes(zstandard.ZstdCompressor().compress(source))
+    interior = {
+        "levels": [{"x":-1, "z":-2, "w":2, "h":2, "y":5, "height":4, "offset":0}],
+        "bases": [[-2,-1,0,4]],
+        "flights": [{"x":3, "z":4, "y":1, "rise":2, "dx":1, "dz":0}],
+    }
+    nominal = np.full((2,2),7,dtype="<i2")
+    shell, reserved = reserve_hosts(tmp_path, interior, Grid(-1,-2,2,2), nominal)
+    np.testing.assert_array_equal(shell, [[4,4],[7,7]])
+    assert np.all(nominal == 7)
+    assert reserved((0,6,-2))            # occupied partition
+    assert reserved((-1,8,-1))           # protected roof on a supported room
+    assert not reserved((-1,6,-2))       # untouched neighboring cell
+    assert reserved((4,5,4))             # stair headroom
+    assert not reserved((4,6,4))
