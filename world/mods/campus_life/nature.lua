@@ -29,7 +29,7 @@ return function(ctx)
     local now,acc,ordinal,round=0,0,0,0
     local people,personal={},{}
     local leases={bird={},leaf={}}
-    local caps={bird=2,leaf=4}
+    local caps={bird=ctx.reduced and 1 or 2,leaf=ctx.reduced and 1 or 4}
     local call_at=0
     -- The sounds are optional when the module is being tested by itself.
     local sound={}
