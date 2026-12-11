@@ -33,7 +33,7 @@ def assemble(roster, pack, intake, out, previous=None):
             or len(set(ids)) != 20 or [e["number"] for e in entries] != list(range(1, 21))
             or any(not re.fullmatch(r"xl_(gro|air)_[a-z0-9_]+", i) for i in ids)
             or roster["required_passes"] != 16):
-        raise ValueError("expected the fixed 20 postcard slots with a 16-card gate")
+        raise ValueError("expected the fixed 20 postcard slots with a 16-card review target")
     pack_sha = digest(pack)
     # Per-pack destination prevents old pairs from surviving a later missing input.
     out = out / pack_sha
@@ -103,7 +103,7 @@ def assemble(roster, pack, intake, out, previous=None):
         "schema": "world-postcard-report/1",
         "pack_sha256": pack_sha, "total": len(cards), "paired": paired, "reviewed": reviewed,
         "pass": len(passes), "required_passes": roster["required_passes"], "regressed": regressed,
-        "postcard_gate": reviewed == len(cards) and len(passes) >= roster["required_passes"] and not regressed,
+        "review_target_met": reviewed == len(cards) and len(passes) >= roster["required_passes"] and not regressed,
         "cards": cards,
     }
     (out / "postcard-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -116,13 +116,13 @@ def main():
     parser.add_argument("--intake", type=Path, required=True, help="QA captures, one directory per scene")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--previous", type=Path, help="previous accepted postcard-report.json")
-    parser.add_argument("--require-release", action="store_true")
+    parser.add_argument("--require-complete-review", action="store_true")
     args = parser.parse_args()
     report = assemble(read(ROOT / "world/postcards.json"), args.pack, args.intake,
                       args.out, read(args.previous) if args.previous else None)
     print(f"{report['paired']}/20 paired; {report['reviewed']}/20 reviewed; "
           f"{report['pass']}/20 pass; {len(report['regressed'])} regressions")
-    if args.require_release and not report["postcard_gate"]:
+    if args.require_complete_review and not report["review_target_met"]:
         raise SystemExit(1)
 
 

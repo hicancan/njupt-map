@@ -18,7 +18,7 @@ def test_postcard_deck_binds_previews_to_package_and_review(tmp_path):
 
     pending = assemble(roster, pack, inputs, out)
     assert (pending["paired"], pending["reviewed"], pending["pass"]) == (0, 0, 0)
-    assert not pending["postcard_gate"] and len(pending["cards"]) == 20
+    assert not pending["review_target_met"] and len(pending["cards"]) == 20
 
     receipt = {
         "eligibility": "aligned", "pack_sha256": sha, "builder": "builder-1",
@@ -35,7 +35,7 @@ def test_postcard_deck_binds_previews_to_package_and_review(tmp_path):
 
     images = assemble(roster, pack, inputs, out)
     assert (images["paired"], images["reviewed"], images["pass"]) == (20, 0, 0)
-    assert not images["postcard_gate"]
+    assert not images["review_target_met"]
     for number, card in enumerate(images["cards"]):
         review = {
             "pair_sha256": card["pair_sha256"], "blind": True, "reviewer": "reviewer-2",
@@ -45,12 +45,12 @@ def test_postcard_deck_binds_previews_to_package_and_review(tmp_path):
         (inputs / card["scene"] / "review.json").write_text(json.dumps(review), encoding="utf-8")
 
     passed = assemble(roster, pack, inputs, out)
-    assert passed["pass"] == 16 and passed["postcard_gate"]
+    assert passed["pass"] == 16 and passed["review_target_met"]
     first = inputs / roster["cards"][0]["scene"]
     (first / "review.json").unlink()
     regressed = assemble(roster, pack, inputs, out, passed)
     assert regressed["regressed"] == [roster["cards"][0]["scene"]]
-    assert not regressed["postcard_gate"]
+    assert not regressed["review_target_met"]
 
     # A new package cannot inherit the previous deck's evidence.
     pack.write_bytes(b"another package")

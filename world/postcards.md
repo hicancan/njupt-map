@@ -6,7 +6,7 @@
 
 1. 以相同视点（眼点而非足点）、方位、俯仰、横竖 FOV 和裁切投影出全景视图和同尺寸 Luanti 截图；记录画面所见与实际引擎相机回读。机位未定、守位失败、遮挡或未出图保持缺证。对地面路线另按正常 W/触屏控制实走，不用自由飞行证明可走。
 2. 生成并排图。评审只看匿名图，不给地块名称、构建改动、胜负或前轮答案；先记自己认出的地点、地标及实质性偏差，再由负责收据的人核对答名。视觉只看辨识度，不比像素误差。重要偏差包括屋顶/轮廓、道路和楼/绿化布局、近景比例、关键材质/色块和地标；可接受的方块简化、不同光照或季节不单独作失败理由。评审不能参与同片搭建。
-3. 签完再加入地点名称与结果。每版输出 20 张并排图及逐张盲评。首轮诊断即使有缺口仍输出 20 个槽位，缺图保留原因、不补假图。视觉过门须 20 张齐、盲评齐、至少 16 张通过，且不可丢掉上一版已经通过的卡。楼体、可走、手机帧率和网页联发另验，不由此脚本代签。
+3. 签完再加入地点名称与结果。每版输出 20 张并排图及逐张盲评。首轮诊断即使有缺口仍输出 20 个槽位，缺图保留原因、不补假图。20 张与 16 张通过是追踪目标，不是发版闸。P17 集中准备匿名游戏截图与机位，评审方从私库渲染参考，公开分支不放参考照片。缺评审就登记待补，不延迟已经通过硬护栏的改进。
 
 ## 构件和证据交付
 
@@ -26,7 +26,9 @@ uv run --locked --with playwright==1.62.0 python -m src.world.review.postcard_ca
 ```bash
 uv run --locked python -m src.world.review.postcards \
   --pack build/world/world.pack --intake build/postcard-captures/<pack-sha>/intake \
-  --out build/postcards --previous build/last-release/postcard-report.json --require-release
+  --out build/postcards --previous build/last-release/postcard-report.json
 ```
 
-首个无明信片前版可省略 `--previous`；诊断首轮不加 `--require-release`。每个场景的 intake 有等尺寸 `game.png` 和 `panorama.png`、`capture.json`，后者绑定照片、游戏包、机位和相机回执摘要。第一次运行先得到匿名并排图。评审后给同槽 `review.json`（`pair_sha256`、`blind: true`、`reviewer`、`identified_place`、`identity_correct`、`material_mismatches`，后者是任何上述实质偏差，不局限于材质）。最后输出包 SHA 下的图与 `postcard-report.json`，保持与 `world.pack`/`places.json` 同版。发布附这些授权裁切与结果，不附私库原始瓦片、照片、访问凭据或源视频。软件截图不替代实体手机性能。
+首个无明信片前版可省略 `--previous`；诊断首轮不加 `--require-complete-review`。每个场景的 intake 有等尺寸 `game.png` 和 `panorama.png`、`capture.json`，后者绑定照片、游戏包、机位和相机回执摘要。第一次运行先得到匿名并排图。评审后给同槽 `review.json`（`pair_sha256`、`blind: true`、`reviewer`、`identified_place`、`identity_correct`、`material_mismatches`，后者是任何上述实质偏差，不局限于材质）。最后输出包 SHA 下的图与 `postcard-report.json`，保持与 `world.pack`/`places.json` 同版。发布附这些授权裁切与结果，不附私库原始瓦片、照片、访问凭据或源视频。软件截图不替代实体手机性能。
+
+认路只看游戏截图和 117 场景名；新旧匿名两选，分别记录“更像”和“更好看”；每位评审挑三个最不像的地方。尽量收来自两个外部 Dot 的独立意见，没收齐不计为已评，也不拦合格发行。版本上限仍是硬线：桌面冷启动可用首帧 ≤5 秒，中端真实手机默认视距持续 ≥30 帧，首次下载 ≤30 MB；建筑不悬空、实走通、无明显回退。一处已确认改善便可发世界包，网页不等三端；②→③→④各大阶段追一次三端同步。
