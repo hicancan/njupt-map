@@ -1,0 +1,41 @@
+{
+  "scope": "One-dimensional level-ground test; manual broad edge apertures, not survey uncertainty. Independent N and scale vs slope not established.",
+  "new_full_poses": 0,
+  "observed_west_grass_from_one_signed_aerial_x_on_dem_m": 34.75721229169116,
+  "fit_signed_paver_centre_columns": 2,
+  "ground_held_grass_x_offset_per_eye_m": -8.037139754849486,
+  "conditional_checks": {
+    "conditional_station_east_m": {
+      "central": 43.9936,
+      "min_over_edge_apertures": 42.8285,
+      "max_over_edge_apertures": 45.1664
+    },
+    "conditional_eye_above_assumed_level_surface_m": {
+      "central": 1.2051,
+      "min_over_edge_apertures": 0.9615,
+      "max_over_edge_apertures": 1.4855
+    },
+    "scale_relative_to_1_45m_gauge": {
+      "central": 0.8311,
+      "min_over_edge_apertures": 0.6631,
+      "max_over_edge_apertures": 1.0245
+    },
+    "west_width_error_m": {
+      "central": -0.9009,
+      "min_over_edge_apertures": -3.476,
+      "max_over_edge_apertures": 1.8825
+    },
+    "east_width_error_m": {
+      "central": 0.4043,
+      "min_over_edge_apertures": -2.4415,
+      "max_over_edge_apertures": 3.435
+    },
+    "held_surveyed_aerial_grass_line_error_m": {
+      "central": -0.4494,
+      "min_over_edge_apertures": -2.9899,
+      "max_over_edge_apertures": 1.7631
+    }
+  },
+  "source_sha256": "04a3be58d513aaff4822007eb192052600f2fba26a0d6e5e70fc120eac3d8072",
+  "important": "The two near-ground repeated paver COLumns are visibly outside the grass-to-hedge boundary. No individual transverse course counted, two camera stations may have different lighting and eras, no normal or altitude was chosen to reduce the held residuals. Do not emit a consumer camera."
+}

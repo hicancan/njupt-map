@@ -1,0 +1,165 @@
+{
+  "scene": "xl_gro_huayuan",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "scope": "Companion dorm-registration.json supplies the surveyed-map hypothesis alternatives, observed dark parapet corner, hashes, unsurveyed three-dimensional ray check and six paver/island camera alternatives. All are approximate. Does the independently observed dark parapet on the back face agree with the paver/traffic-island/avenue plan heading and plausible eye height? Local pole and window positions were selected on native 3200-square ground faces. Vertical uncertainty is explicitly perturbed; the roof point itself, aerial camera error, terrain and actual ground camera XY have unquantified systematics. No approval.",
+  "plumbs": [
+    {
+      "id": "street_lamp_shaft",
+      "face": "l",
+      "native_3200": [
+        [
+          2001,
+          1385
+        ],
+        [
+          2002,
+          1467
+        ]
+      ]
+    },
+    {
+      "id": "parapet_left_window_jamb",
+      "face": "b",
+      "native_3200": [
+        [
+          1955.5,
+          1440
+        ],
+        [
+          1957,
+          1462
+        ]
+      ]
+    },
+    {
+      "id": "white_camera_bracket_pole",
+      "face": "l",
+      "native_3200": [
+        [
+          2106.6,
+          1370
+        ],
+        [
+          2108,
+          1530
+        ]
+      ]
+    },
+    {
+      "id": "narrow_parapet_return",
+      "face": "b",
+      "native_3200": [
+        [
+          2030.8,
+          1436
+        ],
+        [
+          2032.15,
+          1454
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "plumb_fit_ids": [
+        "street_lamp_shaft",
+        "parapet_left_window_jamb"
+      ],
+      "p_r_deg": [
+        -1.59273,
+        -3.53537
+      ],
+      "four_plumb_departures_deg": [
+        -0.0,
+        0.0,
+        -0.03326,
+        -0.30139
+      ],
+      "metrics_columns": [
+        "roof_heading_deg",
+        "roof_eye_z_m",
+        "implied_eye_above_terrain_m",
+        "roof_heading_minus_road_heading_deg"
+      ],
+      "range_across_all_six_plan_hypotheses": [
+        [
+          132.56432,
+          -12.15015,
+          3.20269,
+          -7.21268
+        ],
+        [
+          132.68116,
+          -11.62925,
+          3.70546,
+          -2.07284
+        ]
+      ],
+      "range_including_each_endpoint_plusminus_half_a_native_pixel": [
+        [
+          132.14804,
+          -14.13889,
+          1.21395,
+          -7.62896
+        ],
+        [
+          133.02027,
+          -9.66146,
+          5.67325,
+          -1.73373
+        ]
+      ]
+    },
+    {
+      "plumb_fit_ids": [
+        "white_camera_bracket_pole",
+        "narrow_parapet_return"
+      ],
+      "p_r_deg": [
+        -1.71668,
+        -3.81377
+      ],
+      "four_plumb_departures_deg": [
+        0.05159,
+        0.29909,
+        -0.0,
+        -0.0
+      ],
+      "metrics_columns": [
+        "roof_heading_deg",
+        "roof_eye_z_m",
+        "implied_eye_above_terrain_m",
+        "roof_heading_minus_road_heading_deg"
+      ],
+      "range_across_all_six_plan_hypotheses": [
+        [
+          132.52091,
+          -12.27735,
+          3.07549,
+          -7.25609
+        ],
+        [
+          132.63775,
+          -11.75284,
+          3.58187,
+          -2.11625
+        ]
+      ],
+      "range_including_each_endpoint_plusminus_half_a_native_pixel": [
+        [
+          132.03752,
+          -13.54928,
+          1.80356,
+          -7.73948
+        ],
+        [
+          133.03861,
+          -10.46542,
+          4.86929,
+          -1.71539
+        ]
+      ]
+    }
+  ]
+}

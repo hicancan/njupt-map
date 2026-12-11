@@ -1,0 +1,10 @@
+{
+ "scene":"xl_gro_tusuguan",
+ "signoff":"diagnostic_only",
+ "source_commit":"85768499bc303656574d180da65413a133bb1f40",
+ "formal_aerial_binding_sha256":"44df5db0035ef4d4cf3c5aac452d7b0b326ae80b3f645a32b6d4a485e68fc452",
+ "panorama_front_rgb_region":{"face":"f","width":3584,"region":[0,1024,3584,3072],"sha256":"69a5af0573c66c7d7cc6d51fbe8ae88acee1cb35b450a9a04c943782f89ab1fe"},
+ "observation":"Front and rear native images of library rainbow steps show long rectangles of small cobbles, each with a dark narrow inlaid edge, unlike narrow strips of tile between them. Two longitudinal columns of these broad recurring rectangles occupy either side of the same light longitudinal walking strip. The formal Ding Shan full camera photograph independently shows both bands of broad strips even though individual paver boundaries wash out and the entrance canopy screens the east side. Paint, bicycles, flowerpots and light blue poles are not homologous controls. These are matched columns not matched individual stones.",
+ "gauge":{"camera":[46,-192.5,1.45],"approximate_native_ground_window_north_m":[-195,-190],"aerial_cross_plane_dem":true,"windows_condition":"Rough north station inherited only as a gauge; because the same continuous stone columns enter and leave it, it must not be used as a northing residual.","hand_read_edge_apertures_m":{"ground_flat_gauge":{"west_outer":[38.8,39.5],"west_inner":[42.8,43.8],"east_inner":[51.2,52.0],"east_outer":[56.6,57.8]},"signed_aerial":{"west_outer":[37.1,38.6],"west_inner":[41.4,43.0],"east_inner":[48.0,49.7],"east_outer":[52.3,53.9]}}},
+ "protocol":"Use the centres of the two ORDINALALLY DISTINCT stone columns for a level-ground 1-dimensional scale/translation interval. Hold the grass interface (a third physical line), outer/inner width ratios and all four older architectural/reconstruction groups. Do not fit floor pitch to those checks or claim a complete pose. Bracket the very bright aerial edges. If the independently projected grass check fails it remains an unresolved scale or plane mismatch."
+}

@@ -1,0 +1,190 @@
+{
+  "scene": "xl_gro_tushuguanlukou",
+  "status": "diagnostic_not_a_signed_pose",
+  "registry": "pavement-freeze.txt",
+  "aerial": {
+    "scene": "xl_air_xybq",
+    "face": "r",
+    "sha256": "3d90f104fbed5f9e0a35f8ea1074f0ae8954849173a0084445c9ebf5717399b9",
+    "pose_source": "bindings/panoramas/aerial.json (old heading-only prior; NOT six-axis acceptance)",
+    "pose_source_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+    "camera": [
+      254.1878,
+      -251.1642,
+      82.7452,
+      170.6196
+    ]
+  },
+  "ground_strips": {
+    "r-2_4": "b2b762857afce1543522737d7b6b1fa88956f9c19891ceb958a7c806f0f2ab7d",
+    "l-5_7": "1178eb3dfcc0ead86aeea587ad972d6cc142b9c946b3391a27aa40ac171c8650",
+    "f-4_5": "33d183c3eb6973a4e52356057bbf26172f3b1158700c28f139511b5692577e6c"
+  },
+  "coordinate_gauge": {
+    "cam": [
+      55.0,
+      -273.0,
+      1.4
+    ],
+    "surface_slope_per_north": -0.0152
+  },
+  "rows": [
+    {
+      "row": 1,
+      "role": "fit",
+      "gauge_north_south_edges": [
+        -269.4,
+        -271.575
+      ],
+      "gauge_center": -270.48749999999995,
+      "aerial_center": -273.3,
+      "ground_face_pixel_at_gauge_x_51": [
+        "f",
+        [
+          1969.8922101559556,
+          2833.707897006668
+        ]
+      ],
+      "aerial_r_pixel_at_x_46": [
+        1353.554600544935,
+        1876.6968392788417
+      ],
+      "predicted_northing": -273.3,
+      "observed_minus_predicted_m": 0.0
+    },
+    {
+      "row": 2,
+      "role": "fit",
+      "gauge_north_south_edges": [
+        -273.825,
+        -275.625
+      ],
+      "gauge_center": -274.725,
+      "aerial_center": -277.5,
+      "ground_face_pixel_at_gauge_x_51": [
+        "l",
+        [
+          3386.2312499994655,
+          2986.900881321011
+        ]
+      ],
+      "aerial_r_pixel_at_x_46": [
+        1328.018598303109,
+        1874.6048707221776
+      ],
+      "predicted_northing": -277.5,
+      "observed_minus_predicted_m": 0.0
+    },
+    {
+      "row": 3,
+      "role": "holdout",
+      "gauge_north_south_edges": [
+        -278.025,
+        -279.75
+      ],
+      "gauge_center": -278.8875,
+      "aerial_center": -281.7,
+      "ground_face_pixel_at_gauge_x_51": [
+        "l",
+        [
+          2040.9903321369402,
+          2607.43297948654
+        ]
+      ],
+      "aerial_r_pixel_at_x_46": [
+        1302.6487775958908,
+        1872.5265161424315
+      ],
+      "predicted_northing": -281.6256637168141,
+      "observed_minus_predicted_m": -0.07433628318591445
+    },
+    {
+      "row": 4,
+      "role": "censored_aerial_canopy",
+      "gauge_north_south_edges": [
+        -282.225,
+        -284.1
+      ],
+      "gauge_center": -283.1625,
+      "aerial_center": null,
+      "ground_face_pixel_at_gauge_x_51": [
+        "l",
+        [
+          1540.0104571587804,
+          2466.1157035287733
+        ]
+      ],
+      "aerial_r_pixel_at_x_46": null,
+      "predicted_northing": -285.86283185840693,
+      "observed_minus_predicted_m": null
+    }
+  ],
+  "ground_block_ew_edges": [
+    48.85,
+    52.9
+  ],
+  "aerial_gap_ew_edges": [
+    49.3,
+    53.199999999999996
+  ],
+  "lateral_gap_width_ratio": 0.9629629629629632,
+  "axial_scale": 0.9911504424778574,
+  "conditional_xyz_m": [
+    55.33849557522116,
+    -275.7902654867257,
+    -13.311419758886053
+  ],
+  "eye_agl_m": 1.3876106194690003,
+  "third_course_longitudinal_check": -0.07433628318591445,
+  "fixed_external_plantings": {
+    "NW_lawn_east": {
+      "median_m": -0.46750132720679893,
+      "max_abs_m": 0.5364490119978189,
+      "finite": 7,
+      "n": 7
+    },
+    "NE_library_bed_south": {
+      "median_m": -0.25893174931944074,
+      "max_abs_m": 0.4622171097366472,
+      "finite": 5,
+      "n": 9
+    },
+    "SE_bare_grove_west": {
+      "median_m": 0.10728992551654493,
+      "max_abs_m": 0.15847432588565624,
+      "finite": 12,
+      "n": 12
+    },
+    "SW_rockbed_east": {
+      "median_m": -0.07840346755787131,
+      "max_abs_m": 0.08433247228613538,
+      "finite": 4,
+      "n": 4
+    },
+    "NW_large_lawn_south": {
+      "median_m": -1.1153619916259911,
+      "max_abs_m": 1.1395218215261433,
+      "finite": 0,
+      "n": 4
+    }
+  },
+  "independent_optical_endpoints_bearing_deg": [
+    -1.3933106102681734,
+    -2.3818223336101596
+  ],
+  "drain_left": {
+    "ground_face_pixel": [
+      "f",
+      [
+        3770.0208179922133,
+        2667.7316608512697
+      ]
+    ],
+    "conditional_world_xy": [
+      53.19761061946899,
+      -268.3665486725665
+    ],
+    "qualifier": "A small dark grate-like object lies near (54, -268.5) in the aerial but individual slots are not resolved; the full far end of the grate is not visible in ground F either. Not accepted as independently matched."
+  },
+  "limit": "One identified course covariantly establishes station order and metric along-road distance; lateral column is provisional. Similar strips one column left/right and cross-epoch movable bollards are not metric fixes. Absolute uncertainty from the calibrated oblique air view persists. Keep every earlier failure. No appearance test or gameplay acceptance."
+}

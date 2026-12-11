@@ -1,0 +1,837 @@
+{
+  "scene": "xl_gro_huayuan",
+  "media_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "appearance": "Looking down from the garden camera, the nearest four rectangular pavers expose straight pale stone edges against dark lawn. The source aerial over the same curved path shows recurring diagonal bright/dark slashes, resolved in several clear patches interrupted by tree shadows. Aerial pixels do not independently resolve the exact near stone serial numbers or guarantee the brightness repeat is a full same-row period. The ground source clearly shows two staggered rows; use the same row to avoid double-counting.",
+  "scale_domain": "Relative scale on the common walking path, conditional on the dominant aerial spatial period being one same-row repeat. Not a surveyed eye height; not a separate object holdout for the curve. Narrow aerial strips overlap; 3 strips do not triple the sample size. Four windows reflect repeated observations, not independent survey controls. A differential plane from a single slab is not a site grade and the four fitted slabs are imperfect rectangles.",
+  "conditional_grid_xy_m": [
+    175.379,
+    144.5562
+  ],
+  "conditional_heading_deg": 138.9189,
+  "tilt_p_r_deg": [
+    [
+      -1.59273,
+      -3.53537
+    ],
+    [
+      -1.71668,
+      -3.81377
+    ]
+  ],
+  "slabs": [
+    {
+      "id": "close_right",
+      "face": "f",
+      "rough_native_3200_px": [
+        [
+          1737,
+          2773
+        ],
+        [
+          2228,
+          2818
+        ],
+        [
+          2302,
+          3072
+        ],
+        [
+          1730,
+          3008
+        ]
+      ],
+      "fitted_native_3200_px": [
+        [
+          1737.035,
+          2770.824
+        ],
+        [
+          2223.777,
+          2818.787
+        ],
+        [
+          2303.046,
+          3072.037
+        ],
+        [
+          1731.695,
+          3006.91
+        ]
+      ],
+      "edges": [
+        {
+          "used": 53,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.48
+        },
+        {
+          "used": 38,
+          "sampled": 69,
+          "median_abs_fit_native_px": 1.44
+        },
+        {
+          "used": 56,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.78
+        },
+        {
+          "used": 60,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.4
+        }
+      ]
+    },
+    {
+      "id": "mid_right",
+      "face": "f",
+      "rough_native_3200_px": [
+        [
+          1738,
+          2413
+        ],
+        [
+          2063,
+          2430
+        ],
+        [
+          2105,
+          2540
+        ],
+        [
+          1735,
+          2518
+        ]
+      ],
+      "fitted_native_3200_px": [
+        [
+          1743.265,
+          2418.941
+        ],
+        [
+          2078.538,
+          2434.586
+        ],
+        [
+          2119.475,
+          2541.596
+        ],
+        [
+          1740.909,
+          2520.145
+        ]
+      ],
+      "edges": [
+        {
+          "used": 59,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.34
+        },
+        {
+          "used": 29,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.56
+        },
+        {
+          "used": 50,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.46
+        },
+        {
+          "used": 57,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.26
+        }
+      ]
+    },
+    {
+      "id": "close_left",
+      "face": "b",
+      "rough_native_3200_px": [
+        [
+          1457.5,
+          2719.5
+        ],
+        [
+          1901.5,
+          2775.5
+        ],
+        [
+          1889.5,
+          2987.5
+        ],
+        [
+          1381.5,
+          2889.5
+        ]
+      ],
+      "fitted_native_3200_px": [
+        [
+          1457.574,
+          2715.73
+        ],
+        [
+          1899.346,
+          2782.844
+        ],
+        [
+          1889.137,
+          2978.255
+        ],
+        [
+          1382.117,
+          2885.409
+        ]
+      ],
+      "edges": [
+        {
+          "used": 58,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.5
+        },
+        {
+          "used": 60,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.18
+        },
+        {
+          "used": 59,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.33
+        },
+        {
+          "used": 60,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.26
+        }
+      ]
+    },
+    {
+      "id": "mid_left",
+      "face": "b",
+      "rough_native_3200_px": [
+        [
+          1573.5,
+          2455.5
+        ],
+        [
+          1917.5,
+          2491.5
+        ],
+        [
+          1910.3,
+          2600.3
+        ],
+        [
+          1535.5,
+          2553.5
+        ]
+      ],
+      "fitted_native_3200_px": [
+        [
+          1577.2,
+          2455.523
+        ],
+        [
+          1914.095,
+          2489.569
+        ],
+        [
+          1904.853,
+          2596.815
+        ],
+        [
+          1531.031,
+          2550.446
+        ]
+      ],
+      "edges": [
+        {
+          "used": 53,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.49
+        },
+        {
+          "used": 60,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.17
+        },
+        {
+          "used": 60,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.34
+        },
+        {
+          "used": 50,
+          "sampled": 69,
+          "median_abs_fit_native_px": 0.27
+        }
+      ]
+    }
+  ],
+  "four_same_side_intervals_px800": {
+    "f": [
+      [
+        433.884,
+        692.331
+      ],
+      [
+        435.441,
+        604.36
+      ],
+      [
+        437,
+        558
+      ],
+      [
+        437,
+        532.4
+      ],
+      [
+        435.7,
+        512.2
+      ]
+    ],
+    "b": [
+      [
+        474.4615,
+        695.336
+      ],
+      [
+        478.14875,
+        622.01725
+      ],
+      [
+        480.4,
+        577.5
+      ],
+      [
+        481.4,
+        545
+      ],
+      [
+        483.4,
+        522
+      ]
+    ]
+  },
+  "aerial_procedure": "xl_air_suseq/f from source hash in dorm-registration.json, image sampled bilinearly on same authored DEM as in dorm-paver-bend.json. PCHIP through aerial digitized path; chainage and tangential distance in metre, grid step .025m; outwards offsets -0.25,0,+0.25m each mean within .09m across strip. Arithmetic RGB mean minus Gaussian sigma16 samples. Positive crests scipy.signal.find_peaks(distance=15,prominence=4). No ground pixels informed the peaks. Use median interval of each ground face vs sampled aerial cadence; compare horizontal and central-difference DEM slopes.",
+  "aerial_transects": [
+    {
+      "window": "44..49",
+      "across_m": -0.25,
+      "crest_chainage_m": [
+        44.35,
+        45.025,
+        45.75,
+        46.5,
+        47.225,
+        47.975,
+        48.725
+      ]
+    },
+    {
+      "window": "44..49",
+      "across_m": 0,
+      "crest_chainage_m": [
+        44.75,
+        45.6,
+        46.4,
+        47.025,
+        47.825,
+        48.6
+      ]
+    },
+    {
+      "window": "44..49",
+      "across_m": 0.25,
+      "crest_chainage_m": [
+        44.6,
+        45.45,
+        46.325,
+        46.825,
+        47.675,
+        48.475
+      ]
+    },
+    {
+      "window": "53..60",
+      "across_m": -0.25,
+      "crest_chainage_m": [
+        53.075,
+        53.9,
+        54.65,
+        55.3,
+        56.075,
+        56.825,
+        57.55,
+        58.225,
+        58.95,
+        59.675
+      ]
+    },
+    {
+      "window": "53..60",
+      "across_m": 0,
+      "crest_chainage_m": [
+        53.7,
+        54.525,
+        55.375,
+        55.95,
+        56.725,
+        57.45,
+        58.15,
+        58.8,
+        59.525
+      ]
+    },
+    {
+      "window": "53..60",
+      "across_m": 0.25,
+      "crest_chainage_m": [
+        53.475,
+        54.375,
+        55.225,
+        55.775,
+        56.575,
+        57.3,
+        58.025,
+        58.7,
+        59.45
+      ]
+    },
+    {
+      "window": "66..77",
+      "across_m": -0.25,
+      "crest_chainage_m": [
+        66.55,
+        67.25,
+        67.9,
+        68.65,
+        69.425,
+        70.05,
+        70.75,
+        71.45,
+        72.25,
+        72.9,
+        73.6,
+        74.375,
+        75.0,
+        75.7,
+        76.4
+      ]
+    },
+    {
+      "window": "66..77",
+      "across_m": 0,
+      "crest_chainage_m": [
+        66.55,
+        67.175,
+        67.8,
+        68.5,
+        69.25,
+        69.925,
+        70.7,
+        71.35,
+        72.1,
+        72.8,
+        73.475,
+        74.225,
+        74.925,
+        75.625,
+        76.325
+      ]
+    },
+    {
+      "window": "66..77",
+      "across_m": 0.25,
+      "crest_chainage_m": [
+        66.45,
+        67.1,
+        67.7,
+        68.4,
+        69.075,
+        69.8,
+        70.6,
+        71.275,
+        72.0,
+        72.725,
+        73.425,
+        74.175,
+        74.85,
+        75.675,
+        76.275
+      ]
+    },
+    {
+      "window": "78..83",
+      "across_m": -0.25,
+      "crest_chainage_m": [
+        78.525,
+        79.3,
+        80.025,
+        80.8,
+        81.5,
+        82.25,
+        82.85
+      ]
+    },
+    {
+      "window": "78..83",
+      "across_m": 0,
+      "crest_chainage_m": [
+        78.475,
+        79.2,
+        79.925,
+        80.725,
+        81.425,
+        82.2,
+        82.875
+      ]
+    },
+    {
+      "window": "78..83",
+      "across_m": 0.25,
+      "crest_chainage_m": [
+        78.075,
+        78.475,
+        79.15,
+        79.9,
+        80.65,
+        81.45,
+        82.1
+      ]
+    }
+  ],
+  "native_image_samples_per_m_principal_range_for_s_44_to_82": [
+    3.09,
+    9.69
+  ],
+  "results": {
+    "project_DEM_local_grade_e_n": [
+      -0.0231,
+      -0.0077
+    ],
+    "window_median_cadence_m": {
+      "44..49": 0.7625,
+      "53..60": 0.725,
+      "66..77": 0.7,
+      "78..83": 0.725
+    },
+    "all_crest_spacings_p10_median_p90_m": [
+      0.625,
+      0.725,
+      0.8
+    ],
+    "apparent_spacing_sample_count": 101,
+    "fits": [
+      {
+        "pitch_roll_deg": [
+          -1.59273,
+          -3.53537
+        ],
+        "ground_quad_plane_checks": {
+          "f/close_right": {
+            "gradient_east_north": [
+              0.0367,
+              -0.1258
+            ],
+            "corner_axis_departure_from_right_angle_deg": 0.158,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                0.02,
+                -0.1439
+              ],
+              [
+                0.0532,
+                -0.1045
+              ]
+            ]
+          },
+          "f/mid_right": {
+            "gradient_east_north": [
+              -0.0958,
+              -0.0352
+            ],
+            "corner_axis_departure_from_right_angle_deg": 3.303,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                -0.1228,
+                -0.062
+              ],
+              [
+                -0.067,
+                -0.002
+              ]
+            ]
+          },
+          "b/close_left": {
+            "gradient_east_north": [
+              -0.0382,
+              0.0074
+            ],
+            "corner_axis_departure_from_right_angle_deg": 2.083,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                -0.0582,
+                -0.0092
+              ],
+              [
+                -0.0205,
+                0.0234
+              ]
+            ]
+          },
+          "b/mid_left": {
+            "gradient_east_north": [
+              0.0154,
+              0.0171
+            ],
+            "corner_axis_departure_from_right_angle_deg": 6.25,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                -0.0181,
+                -0.0073
+              ],
+              [
+                0.0447,
+                0.039
+              ]
+            ]
+          }
+        },
+        "spacing": {
+          "f/horizontal": {
+            "four_interval_lengths_in_eye_heights": [
+              0.5501,
+              0.5239,
+              0.4349,
+              0.4695
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.4596,
+            "height_from_each_aerial_window_medians_m": [
+              1.5351,
+              1.4596,
+              1.4093,
+              1.4596
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.2583,
+              1.6106
+            ]
+          },
+          "f/project_DEM_tangent": {
+            "four_interval_lengths_in_eye_heights": [
+              0.562,
+              0.5392,
+              0.4511,
+              0.491
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.4074,
+            "height_from_each_aerial_window_medians_m": [
+              1.4802,
+              1.4074,
+              1.3589,
+              1.4074
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.2133,
+              1.553
+            ]
+          },
+          "b/horizontal": {
+            "four_interval_lengths_in_eye_heights": [
+              0.4799,
+              0.4906,
+              0.5551,
+              0.5797
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.3866,
+            "height_from_each_aerial_window_medians_m": [
+              1.4583,
+              1.3866,
+              1.3388,
+              1.3866
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.1953,
+              1.53
+            ]
+          },
+          "b/project_DEM_tangent": {
+            "four_interval_lengths_in_eye_heights": [
+              0.472,
+              0.4805,
+              0.5411,
+              0.5631
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.4194,
+            "height_from_each_aerial_window_medians_m": [
+              1.4928,
+              1.4194,
+              1.3705,
+              1.4194
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.2236,
+              1.5663
+            ]
+          }
+        }
+      },
+      {
+        "pitch_roll_deg": [
+          -1.71668,
+          -3.81377
+        ],
+        "ground_quad_plane_checks": {
+          "f/close_right": {
+            "gradient_east_north": [
+              0.0316,
+              -0.1274
+            ],
+            "corner_axis_departure_from_right_angle_deg": 0.158,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                0.0149,
+                -0.1455
+              ],
+              [
+                0.0481,
+                -0.1061
+              ]
+            ]
+          },
+          "f/mid_right": {
+            "gradient_east_north": [
+              -0.1009,
+              -0.0368
+            ],
+            "corner_axis_departure_from_right_angle_deg": 3.303,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                -0.128,
+                -0.0636
+              ],
+              [
+                -0.0721,
+                -0.0036
+              ]
+            ]
+          },
+          "b/close_left": {
+            "gradient_east_north": [
+              -0.0433,
+              0.0058
+            ],
+            "corner_axis_departure_from_right_angle_deg": 2.083,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                -0.0633,
+                -0.0108
+              ],
+              [
+                -0.0256,
+                0.0219
+              ]
+            ]
+          },
+          "b/mid_left": {
+            "gradient_east_north": [
+              0.0104,
+              0.0156
+            ],
+            "corner_axis_departure_from_right_angle_deg": 6.25,
+            "one_native_px_perturb_range_p10_p90_e_n": [
+              [
+                -0.0232,
+                -0.0088
+              ],
+              [
+                0.0396,
+                0.0374
+              ]
+            ]
+          }
+        },
+        "spacing": {
+          "f/horizontal": {
+            "four_interval_lengths_in_eye_heights": [
+              0.5473,
+              0.5204,
+              0.4313,
+              0.4646
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.472,
+            "height_from_each_aerial_window_medians_m": [
+              1.5481,
+              1.472,
+              1.4212,
+              1.472
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.269,
+              1.6243
+            ]
+          },
+          "f/project_DEM_tangent": {
+            "four_interval_lengths_in_eye_heights": [
+              0.5591,
+              0.5355,
+              0.4471,
+              0.4858
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.4198,
+            "height_from_each_aerial_window_medians_m": [
+              1.4933,
+              1.4198,
+              1.3709,
+              1.4198
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.224,
+              1.5667
+            ]
+          },
+          "b/horizontal": {
+            "four_interval_lengths_in_eye_heights": [
+              0.4819,
+              0.4931,
+              0.5587,
+              0.5839
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.3786,
+            "height_from_each_aerial_window_medians_m": [
+              1.45,
+              1.3786,
+              1.3311,
+              1.3786
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.1885,
+              1.5213
+            ]
+          },
+          "b/project_DEM_tangent": {
+            "four_interval_lengths_in_eye_heights": [
+              0.4738,
+              0.4829,
+              0.5444,
+              0.5671
+            ],
+            "height_from_med_cadence_over_med_interval_m": 1.4116,
+            "height_from_each_aerial_window_medians_m": [
+              1.4846,
+              1.4116,
+              1.3629,
+              1.4116
+            ],
+            "cadence_10_90_over_interval_median_m": [
+              1.2169,
+              1.5576
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

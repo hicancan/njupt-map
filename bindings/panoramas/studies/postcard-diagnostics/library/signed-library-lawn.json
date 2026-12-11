@@ -1,0 +1,161 @@
+{
+  "controls_sha256": "24f927847dfbee2e99619cc567bf26112133e7428c11cd9ecfd95ef52c1f571b",
+  "input_sha256": {
+    "aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+    "postcard-camera-roster.json": "c1630a00f85451fa0cc5f948e12d1011cfaa121c2e6a92f5bb42d279f5904711",
+    "dingshan-postcard.json": "44df5db0035ef4d4cf3c5aac452d7b0b326ae80b3f645a32b6d4a485e68fc452"
+  },
+  "what_is_matched": "One and the same grass/paving interface: east edge of the large lawn parallel to the long west-facing library gallery. Both aerial stations see it entirely from opposite ends. The close rear panorama sees its straight slotted drain. Static west lawn F sees this curb from the grass. Road centre-lines, street paint, trees, grass polygon and roof geometry were not used for this line.",
+  "split": "Original pixels and original alternating fit/holdout frozen. No re-selection.",
+  "modes": {
+    "legacy_Dingshan__legacy_teaching": {
+      "sets": {
+        "fit": {
+          "at_north_m": {
+            "-250": {
+              "x_m": 30.45181053274571,
+              "z_m": -22.194029417793676,
+              "terrain_m": -15.050681683558404,
+              "vertical_gap_m": -7.143347734235272
+            },
+            "-193": {
+              "x_m": 32.60932831691928,
+              "z_m": -25.04332425994515,
+              "terrain_m": -15.474230373624401,
+              "vertical_gap_m": -9.56909388632075
+            },
+            "-140": {
+              "x_m": 34.61544134430875,
+              "z_m": -27.69266858685793,
+              "terrain_m": -14.941845129544902,
+              "vertical_gap_m": -12.750823457313029
+            }
+          },
+          "curb_x_where_each_plane_hits_dem_at_N_minus193_m": {
+            "xl_air_jxlq": [
+              21.123256504499032
+            ],
+            "xl_air_dssd": [
+              28.18412121587137
+            ]
+          },
+          "unsigned_plane_angle_deg": 25.597472569588188
+        },
+        "holdout": {
+          "at_north_m": {
+            "-250": {
+              "x_m": 29.989891990312806,
+              "z_m": -21.642652820353792,
+              "terrain_m": -15.053879383641508,
+              "vertical_gap_m": -6.588773436712284
+            },
+            "-193": {
+              "x_m": 32.91291792906789,
+              "z_m": -25.257573317801743,
+              "terrain_m": -15.472128842927368,
+              "vertical_gap_m": -9.785444474874375
+            },
+            "-140": {
+              "x_m": 35.63081924054192,
+              "z_m": -28.618815183849836,
+              "terrain_m": -14.916253811969257,
+              "vertical_gap_m": -13.702561371880579
+            }
+          },
+          "curb_x_where_each_plane_hits_dem_at_N_minus193_m": {
+            "xl_air_jxlq": [
+              21.02176946309331
+            ],
+            "xl_air_dssd": [
+              28.159656737443694
+            ]
+          },
+          "unsigned_plane_angle_deg": 24.881464962224282
+        }
+      },
+      "angular_checks": {
+        "xl_air_jxlq": {
+          "max_out_of_plane_hold_deg": 0.046347676366734876
+        },
+        "xl_air_dssd": {
+          "max_out_of_plane_hold_deg": 0.07156367368481266
+        }
+      }
+    },
+    "signed_Dingshan__legacy_teaching": {
+      "sets": {
+        "fit": {
+          "at_north_m": {
+            "-250": {
+              "x_m": 42.113995402679805,
+              "z_m": -31.82911497252238,
+              "terrain_m": -14.969948467413143,
+              "vertical_gap_m": -16.859166505109236
+            },
+            "-193": {
+              "x_m": 42.1967225783909,
+              "z_m": -32.964255456495124,
+              "terrain_m": -15.407863796710132,
+              "vertical_gap_m": -17.556391659784992
+            },
+            "-140": {
+              "x_m": 42.27364433826261,
+              "z_m": -34.019736959136445,
+              "terrain_m": -14.748829794462196,
+              "vertical_gap_m": -19.27090716467425
+            }
+          },
+          "curb_x_where_each_plane_hits_dem_at_N_minus193_m": {
+            "xl_air_jxlq": [
+              21.123256504499032
+            ],
+            "xl_air_dssd": [
+              34.75721229169116
+            ]
+          },
+          "unsigned_plane_angle_deg": 27.414011732378707
+        },
+        "holdout": {
+          "at_north_m": {
+            "-250": {
+              "x_m": 42.02099535391559,
+              "z_m": -31.45998614835681,
+              "terrain_m": -14.970592274137369,
+              "vertical_gap_m": -16.489393874219438
+            },
+            "-193": {
+              "x_m": 42.73633767265588,
+              "z_m": -33.27344543934337,
+              "terrain_m": -15.404128432785278,
+              "vertical_gap_m": -17.86931700655809
+            },
+            "-140": {
+              "x_m": 43.40148053043193,
+              "z_m": -34.95964442920806,
+              "terrain_m": -14.720404107558647,
+              "vertical_gap_m": -20.239240321649415
+            }
+          },
+          "curb_x_where_each_plane_hits_dem_at_N_minus193_m": {
+            "xl_air_jxlq": [
+              21.02176946309331
+            ],
+            "xl_air_dssd": [
+              34.759265939656146
+            ]
+          },
+          "unsigned_plane_angle_deg": 26.675838259884316
+        }
+      },
+      "angular_checks": {
+        "xl_air_jxlq": {
+          "max_out_of_plane_hold_deg": 0.046347676366734876
+        },
+        "xl_air_dssd": {
+          "max_out_of_plane_hold_deg": 0.07156367368480977
+        }
+      }
+    }
+  },
+  "conclusion": "The teaching-cluster aerial in BOTH rows has no signed six-axis postcard pose on this roster. No pair of independently signed ground cameras, no library station eye-height, and no production promotion."
+}

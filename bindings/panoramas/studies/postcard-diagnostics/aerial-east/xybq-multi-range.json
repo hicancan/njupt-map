@@ -1,0 +1,1518 @@
+{
+  "format": "panorama-multirange-aerial-diagnostic/1",
+  "scene": "xl_air_xybq",
+  "use": "Six-axis scene resection candidate for broad visual-reference lookup. Do not overwrite active aerial table. No ground eyebrow, building appearance, or walkability signoff.",
+  "certified_ground_scale": false,
+  "survey_error_bound_m": null,
+  "published_site_position": "No surveyed camera position/elevation. Geotag is caption-based, not control. A meter-scale absolute accuracy claim is not supported.",
+  "raw_catalog_geotag_check": {
+    "xy_m": [
+      258.5127,
+      -248.2417
+    ],
+    "distance_to_primary_fit_m": 6.2284745940510104,
+    "catalog_grid_heading_deg": 178.9745,
+    "fit_intrinsic_heading_deg": 170.63904659834063,
+    "elevation_baseline": "no independently observed GNSS altitude"
+  },
+  "mixed": {
+    "scene": "xl_air_xybq",
+    "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+    "frame": "width=2560 cube pixel indices, local EPSG32650 EN in metres, Z above campus vertical datum, front grid angle clockwise; all six axes free.",
+    "source_face_rgb_sha256": {
+      "d": "16e255e8ef2faff42623b0ce0ef2de11596af91706dce7ccc3c6272f932aff79",
+      "f": "13297b6f45d7d08c3684fbc9a04777776843c378e090f4453862b3a88beba70c",
+      "b": "080b1d7ee9514f94f0519155ead63e9200cf057dcd5b57c7749bba77f7ac03d9",
+      "r": "3d90f104fbed5f9e0a35f8ea1074f0ae8954849173a0084445c9ebf5717399b9"
+    },
+    "what_is_visible": "Under the camera are the paired dormitory wings, rooftop stairs and a road shaded by evenly spaced trees. South field green turf meets red surround, but a large foreground dorm hides its near corners. Facing the library, white sandstone corner on the left side comes down to the lawn; the layered roof and glass center cannot be replaced by a uniform 20.2m top. Far on the oblique faces the teaching blocks can be separated by repeated, offset parapets. No high view was used as a photo of the actual operator position.",
+    "photos": [
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "3",
+        "face": "d",
+        "uv": [
+          2078,
+          689
+        ],
+        "xyz": [
+          212.95933364285156,
+          -292.04476415738463,
+          5.155213374555446
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "4",
+        "face": "d",
+        "uv": [
+          708,
+          488
+        ],
+        "xyz": [
+          295.38051276793703,
+          -290.3143922747113,
+          6.186206690589646
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "7",
+        "face": "d",
+        "uv": [
+          497,
+          584
+        ],
+        "xyz": [
+          307.18494977173395,
+          -284.8127578026615,
+          7.513057422913887
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "8",
+        "face": "d",
+        "uv": [
+          478,
+          747
+        ],
+        "xyz": [
+          306.82017236738466,
+          -272.87455034442246,
+          7.505716506917816
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "1",
+        "face": "d",
+        "uv": [
+          2244,
+          827
+        ],
+        "xyz": [
+          200.92406012455467,
+          -286.75912295049056,
+          5.103033133414272
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "0",
+        "face": "d",
+        "uv": [
+          2212,
+          1019
+        ],
+        "xyz": [
+          200.6693566965405,
+          -275.1627629767172,
+          5.133831043819267
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑13栋",
+        "feature": "6",
+        "face": "d",
+        "uv": [
+          443,
+          1272
+        ],
+        "xyz": [
+          300.6595628814539,
+          -246.16741664335132,
+          6.884817941026467
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑13栋",
+        "feature": "8",
+        "face": "d",
+        "uv": [
+          273,
+          1313
+        ],
+        "xyz": [
+          311.88555575045757,
+          -240.52085897745565,
+          8.132084486294625
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑13栋",
+        "feature": "9",
+        "face": "d",
+        "uv": [
+          257,
+          1515
+        ],
+        "xyz": [
+          311.6501107092481,
+          -227.37144290981814,
+          8.105878818049792
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑13栋",
+        "feature": "0",
+        "face": "d",
+        "uv": [
+          1080,
+          1614
+        ],
+        "xyz": [
+          261.65055271587335,
+          -227.90058677224442,
+          5.7521980927126375
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑13栋",
+        "feature": "1",
+        "face": "d",
+        "uv": [
+          1108,
+          1441
+        ],
+        "xyz": [
+          262.00939769507386,
+          -241.09215397806838,
+          5.629015301034476
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑13栋",
+        "feature": "3",
+        "face": "d",
+        "uv": [
+          948,
+          1329
+        ],
+        "xyz": [
+          272.51698010170367,
+          -246.46052364539355,
+          5.6364481531712975
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/二食堂",
+        "feature": "3",
+        "face": "d",
+        "uv": [
+          2030,
+          1454
+        ],
+        "xyz": [
+          204.8071332067484,
+          -252.1419705785811,
+          -1.3792329139197381
+        ],
+        "above_authored_terrain_m": 12.6,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/二食堂",
+        "feature": "6",
+        "face": "d",
+        "uv": [
+          1352,
+          1352
+        ],
+        "xyz": [
+          246.518813682138,
+          -251.5950991222635,
+          -1.145981108861987
+        ],
+        "above_authored_terrain_m": 12.6,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑14栋",
+        "feature": "3",
+        "face": "d",
+        "uv": [
+          824,
+          1988
+        ],
+        "xyz": [
+          274.9440566562116,
+          -203.8175062276423,
+          5.858447366918908
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑14栋",
+        "feature": "7",
+        "face": "d",
+        "uv": [
+          100,
+          1947
+        ],
+        "xyz": [
+          315.7793095873203,
+          -200.72406403440982,
+          8.564568320510737
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑14栋",
+        "feature": "8",
+        "face": "d",
+        "uv": [
+          91,
+          2126
+        ],
+        "xyz": [
+          315.7233984732302,
+          -191.27574374293908,
+          8.55832309649918
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/竹苑14栋",
+        "feature": "0",
+        "face": "d",
+        "uv": [
+          987,
+          2241
+        ],
+        "xyz": [
+          261.86841226613615,
+          -191.03103760350496,
+          5.996084620205918
+        ],
+        "above_authored_terrain_m": 19.2,
+        "observable": "recorded nominal-height roof to authored map footprint"
+      },
+      {
+        "object": "仙林/sports/008",
+        "feature": "1",
+        "face": "b",
+        "uv": [
+          1498,
+          1573
+        ],
+        "xyz": [
+          256.86244968837127,
+          155.0438993126154,
+          -16.52365289549556
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "outer turf northwest corner, distinct from chalk"
+      },
+      {
+        "object": "仙林/sports/008",
+        "feature": "0",
+        "face": "b",
+        "uv": [
+          1727,
+          1578
+        ],
+        "xyz": [
+          326.83750757330563,
+          156.36340592242777,
+          -16.784040317355718
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "outer turf northeast corner, distinct from chalk; south portion is hidden, unused"
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "1",
+        "face": "r",
+        "uv": [
+          918,
+          1504
+        ],
+        "xyz": [
+          -150.8316828010138,
+          -440.476308346726,
+          5.940751321798945
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "far right parapet end"
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "4",
+        "face": "r",
+        "uv": [
+          791,
+          1503
+        ],
+        "xyz": [
+          -149.9061674082186,
+          -491.24416919099167,
+          5.7714160948094
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "far west return parapet"
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "10",
+        "face": "r",
+        "uv": [
+          338,
+          1639
+        ],
+        "xyz": [
+          21.399350993684493,
+          -492.7417780268006,
+          3.215986024719701
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "near facade left outer parapet end"
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "13",
+        "face": "r",
+        "uv": [
+          561,
+          1652
+        ],
+        "xyz": [
+          20.380503325839527,
+          -437.32853202847764,
+          4.13109355901403
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "near facade right outer parapet end"
+      },
+      {
+        "object": "仙林/教3",
+        "feature": "1",
+        "face": "r",
+        "uv": [
+          655,
+          1501
+        ],
+        "xyz": [
+          -149.98833098716568,
+          -537.9153665686026,
+          5.490598137772782
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "rear right parapet"
+      },
+      {
+        "object": "仙林/教3",
+        "feature": "4",
+        "face": "r",
+        "uv": [
+          541,
+          1499
+        ],
+        "xyz": [
+          -148.7209529945394,
+          -587.2131413635798,
+          4.38103125514224
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "rear west roof return"
+      },
+      {
+        "object": "仙林/教3",
+        "feature": "11",
+        "face": "r",
+        "uv": [
+          199,
+          1640
+        ],
+        "xyz": [
+          23.468052831827663,
+          -526.6202436131425,
+          2.712338622608703
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "nearest right projecting wing parapet"
+      },
+      {
+        "object": "仙林/图书馆",
+        "feature": "6",
+        "face": "r",
+        "uv": [
+          1543,
+          2379
+        ],
+        "xyz": [
+          140.22895589028485,
+          -248.20672480994835,
+          -14.315036104651526
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "white library wall base at grass, partly behind low shrub; not canopy or roof"
+      },
+      {
+        "object": "仙林/教1",
+        "feature": "2",
+        "face": "f",
+        "uv": [
+          2123,
+          1496
+        ],
+        "xyz": [
+          28.755240488331765,
+          -749.0056869992986,
+          1.4534128864139646
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "far left projecting parapet tip, left of courtyard dorm"
+      },
+      {
+        "object": "仙林/教1",
+        "feature": "7",
+        "face": "f",
+        "uv": [
+          2216,
+          1525
+        ],
+        "xyz": [
+          27.081700256327167,
+          -694.4581475048326,
+          1.7610993344696766
+        ],
+        "above_authored_terrain_m": 18.5,
+        "observable": "outer upper corner above forward facade; not column at floor"
+      }
+    ],
+    "training": {
+      "objects": [
+        "仙林/兰苑12栋",
+        "仙林/竹苑13栋",
+        "仙林/sports/008",
+        "仙林/教4"
+      ],
+      "params": [
+        252.50169928566575,
+        -249.87319201071048,
+        81.80207512718881,
+        170.63904659834063,
+        1.0500970402643854,
+        0.7843724080234709
+      ],
+      "rank": 6,
+      "fit_angles_deg": {
+        "n": 18,
+        "median": 0.6573954033309188,
+        "rms": 0.873628310426186,
+        "max": 1.9681790488019972
+      },
+      "whole_holdout_angles_deg": {
+        "n": 12,
+        "median": 0.7823657449820507,
+        "rms": 1.3870542169487337,
+        "max": 3.239732934372781
+      },
+      "by_object": {
+        "仙林/竹苑14栋": {
+          "angular_deg": {
+            "n": 4,
+            "median": 0.9329565732544849,
+            "rms": 0.9647038437304291,
+            "max": 1.1629419491904138
+          },
+          "plane_horizontal_miss_m": {
+            "n": 4,
+            "median": 2.1426836680929426,
+            "rms": 2.2484257940354326,
+            "max": 2.864567090554139
+          },
+          "implied_eye_height_minus_fit_m": [
+            3.22667265134136,
+            1.9618936122629265,
+            2.260219290207786,
+            2.1986292288728606
+          ]
+        },
+        "仙林/图书馆": {
+          "angular_deg": {
+            "n": 1,
+            "median": 0.7065360964181715,
+            "rms": 0.7065360964181715,
+            "max": 0.7065360964181715
+          },
+          "plane_horizontal_miss_m": {
+            "n": 1,
+            "median": 2.3186425646939504,
+            "rms": 2.3186425646939504,
+            "max": 2.3186425646939504
+          },
+          "implied_eye_height_minus_fit_m": [
+            1.6618334361153302
+          ]
+        },
+        "仙林/二食堂": {
+          "angular_deg": {
+            "n": 2,
+            "median": 2.8732772158179474,
+            "rms": 2.8965517003154067,
+            "max": 3.239732934372781
+          },
+          "plane_horizontal_miss_m": {
+            "n": 2,
+            "median": 4.452809991284367,
+            "rms": 4.459723794509654,
+            "max": 4.701042754701477
+          },
+          "implied_eye_height_minus_fit_m": [
+            -0.6631078914357147,
+            25.423171052529653
+          ]
+        },
+        "仙林/教1": {
+          "angular_deg": {
+            "n": 2,
+            "median": 0.7813878419576725,
+            "rms": 0.7821009170766303,
+            "max": 0.8147777346325141
+          },
+          "plane_horizontal_miss_m": {
+            "n": 2,
+            "median": 49.35891967762575,
+            "rms": 49.79349364852206,
+            "max": 55.923145297079735
+          },
+          "implied_eye_height_minus_fit_m": [
+            -7.443998229634033,
+            -6.3209221586813555
+          ]
+        },
+        "仙林/教3": {
+          "angular_deg": {
+            "n": 3,
+            "median": 0.5559018188768673,
+            "rms": 0.5359845566506327,
+            "max": 0.671940349853861
+          },
+          "plane_horizontal_miss_m": {
+            "n": 3,
+            "median": 13.220131473809863,
+            "rms": 14.309354850971888,
+            "max": 17.57095519657162
+          },
+          "implied_eye_height_minus_fit_m": [
+            2.808644464661853,
+            1.8665201788810037,
+            -2.310613124104748
+          ]
+        }
+      },
+      "cube_rdf_to_enu": [
+        [
+          -0.9865907806772619,
+          0.01648577699411515,
+          0.16237872594502978
+        ],
+        [
+          -0.16263834217724388,
+          -0.015856308770310884,
+          -0.9865583343756305
+        ],
+        [
+          -0.013689453475888244,
+          -0.9997383640878651,
+          0.018324907488187367
+        ]
+      ]
+    },
+    "independent_disjoint_objects": {
+      "objects": [
+        "仙林/竹苑14栋",
+        "仙林/二食堂",
+        "仙林/图书馆",
+        "仙林/教1",
+        "仙林/教3"
+      ],
+      "params": [
+        252.12336187906797,
+        -253.74488807258803,
+        84.86988967414439,
+        170.54215883341618,
+        0.043582379550728745,
+        1.0120197846745314
+      ],
+      "rank": 6,
+      "fit_angles_deg": {
+        "n": 12,
+        "median": 0.5834417995789788,
+        "rms": 0.8732994697648958,
+        "max": 1.6857996617823583
+      },
+      "whole_holdout_angles_deg": {
+        "n": 18,
+        "median": 1.4184533156276615,
+        "rms": 1.719912569515217,
+        "max": 3.0439543310854758
+      },
+      "by_object": {
+        "仙林/sports/008": {
+          "angular_deg": {
+            "n": 2,
+            "median": 1.4744791084604838,
+            "rms": 1.4808101991688487,
+            "max": 1.6112643586743203
+          },
+          "plane_horizontal_miss_m": {
+            "n": 2,
+            "median": 50.550994241056216,
+            "rms": 50.90513387286517,
+            "max": 56.545127694277426
+          },
+          "implied_eye_height_minus_fit_m": [
+            -9.959252720685157,
+            -12.132784775178337
+          ]
+        },
+        "仙林/兰苑12栋": {
+          "angular_deg": {
+            "n": 6,
+            "median": 2.4049852149850666,
+            "rms": 2.4463176311713237,
+            "max": 3.0439543310854758
+          },
+          "plane_horizontal_miss_m": {
+            "n": 6,
+            "median": 4.517722127585022,
+            "rms": 4.720092405935122,
+            "max": 5.954743673242412
+          },
+          "implied_eye_height_minus_fit_m": [
+            -7.084103367257143,
+            -6.098904963273057,
+            -2.1971573835524083,
+            -2.6745988073731297,
+            -4.202534675182974,
+            -3.4247181913564475
+          ]
+        },
+        "仙林/竹苑13栋": {
+          "angular_deg": {
+            "n": 6,
+            "median": 1.0709652321647125,
+            "rms": 1.4050539282850776,
+            "max": 2.1620395665460883
+          },
+          "plane_horizontal_miss_m": {
+            "n": 6,
+            "median": 1.9693579070964802,
+            "rms": 2.4178649797852487,
+            "max": 3.8320970584188117
+          },
+          "implied_eye_height_minus_fit_m": [
+            -5.643218254122218,
+            -1.7015361907238145,
+            -0.04635113281331371,
+            8.632220451069415,
+            2.163289740183828,
+            -2.033262571493694
+          ]
+        },
+        "仙林/教4": {
+          "angular_deg": {
+            "n": 4,
+            "median": 0.5652872548456984,
+            "rms": 0.5263814648704987,
+            "max": 0.6230112524625311
+          },
+          "plane_horizontal_miss_m": {
+            "n": 4,
+            "median": 13.614125397933117,
+            "rms": 17.4324383954119,
+            "max": 27.135635462534804
+          },
+          "implied_eye_height_minus_fit_m": [
+            3.724048839993273,
+            4.874872271861861,
+            -1.6742339534573034,
+            -0.9678047796766691
+          ]
+        }
+      },
+      "cube_rdf_to_enu": [
+        [
+          -0.9862529105696214,
+          0.01754706062217991,
+          0.16430854225046182
+        ],
+        [
+          -0.16429620974109813,
+          0.002151961466664517,
+          -0.9864087005529477
+        ],
+        [
+          -0.0176621589184151,
+          -0.9998437226513789,
+          0.0007605372923898838
+        ]
+      ]
+    },
+    "split_resection_difference": {
+      "delta_ENZ_signed_m": [
+        -0.3783374065977796,
+        -3.871696061877543,
+        3.0678145469555744
+      ],
+      "horizontal_m": 3.8901374768495276,
+      "vertical_abs_m": 3.0678145469555744,
+      "front_axis_yaw_delta_deg": -0.11049486991745994,
+      "full_attitude_rotation_angle_deg": 1.0379490004051557
+    },
+    "all_objects_leave_one_out": {
+      "仙林/兰苑12栋": {
+        "parameters": [
+          251.64746755140075,
+          -251.87930684924348,
+          83.91786012415064,
+          170.58388864873925,
+          0.6742847082277741,
+          1.0424337328409938
+        ],
+        "held_angles": {
+          "n": 6,
+          "median": 1.7541256356811927,
+          "rms": 1.8178677491667388,
+          "max": 2.416254580209339
+        }
+      },
+      "仙林/竹苑13栋": {
+        "parameters": [
+          253.22974331860334,
+          -250.32981163128588,
+          82.62568598971585,
+          170.5210376072904,
+          0.5212244701783643,
+          0.6218619184226435
+        ],
+        "held_angles": {
+          "n": 6,
+          "median": 1.1607398452237812,
+          "rms": 1.3619780792687346,
+          "max": 2.38293780936751
+        }
+      },
+      "仙林/sports/008": {
+        "parameters": [
+          253.45322386043165,
+          -252.04658245381276,
+          82.75978633202915,
+          170.52523533299214,
+          -0.32999645235029273,
+          0.34225301695415905
+        ],
+        "held_angles": {
+          "n": 2,
+          "median": 1.4519946711463252,
+          "rms": 1.454481139799179,
+          "max": 1.537005617466158
+        }
+      },
+      "仙林/教4": {
+        "parameters": [
+          252.35320797621526,
+          -250.85272897670723,
+          82.58706880381216,
+          170.60038106036143,
+          0.5910630639704991,
+          0.9083697412093181
+        ],
+        "held_angles": {
+          "n": 4,
+          "median": 0.4805041388996749,
+          "rms": 0.5063106136390685,
+          "max": 0.7293347987854125
+        }
+      },
+      "仙林/竹苑14栋": {
+        "parameters": [
+          252.5634933611359,
+          -250.88151730071837,
+          81.88717783516334,
+          170.52932434695464,
+          0.6964428862004842,
+          0.6853162497795185
+        ],
+        "held_angles": {
+          "n": 4,
+          "median": 1.0044985789094791,
+          "rms": 1.0736340958634754,
+          "max": 1.3437627910867214
+        }
+      },
+      "仙林/二食堂": {
+        "parameters": [
+          253.0393674752624,
+          -250.62469905668047,
+          82.47456166152577,
+          170.618443942051,
+          0.41392524976863,
+          0.597820816035659
+        ],
+        "held_angles": {
+          "n": 2,
+          "median": 2.9508273483117557,
+          "rms": 2.9742117045049925,
+          "max": 3.3230547299884763
+        }
+      },
+      "仙林/图书馆": {
+        "parameters": [
+          252.72204055169695,
+          -250.9182598448057,
+          82.55109371211748,
+          170.5907993166539,
+          0.4751750250287964,
+          0.7181111427913607
+        ],
+        "held_angles": {
+          "n": 1,
+          "median": 0.45715882377819705,
+          "rms": 0.45715882377819705,
+          "max": 0.45715882377819705
+        }
+      },
+      "仙林/教1": {
+        "parameters": [
+          252.65158498327966,
+          -250.67545618849164,
+          82.6151652936258,
+          170.51306191197952,
+          0.6896662971984973,
+          0.7361422742178858
+        ],
+        "held_angles": {
+          "n": 2,
+          "median": 0.6967159355515873,
+          "rms": 0.6972022147586486,
+          "max": 0.7227511696170085
+        }
+      },
+      "仙林/教3": {
+        "parameters": [
+          252.4641988711481,
+          -250.95029363997912,
+          82.58419230616455,
+          170.6340754801267,
+          0.49849597151083197,
+          0.8461757445078325
+        ],
+        "held_angles": {
+          "n": 3,
+          "median": 0.5456081725794184,
+          "rms": 0.5746195507786819,
+          "max": 0.6530489406146777
+        }
+      }
+    },
+    "old_4D_prior_as_initial_point_only": {
+      "coords_and_heading": [
+        254.1878,
+        -251.1642,
+        82.7452,
+        170.6196
+      ],
+      "start_only_no_metric_truth": true
+    },
+    "limits": "Shared terrain and synthetic/map heights can shift both fits together. An independent resection of wholly different features provides repeatability but cannot supply a survey-grade error bound. Cross-validation at a far roof is not accurate enough to promote metric ground truth by itself."
+  },
+  "ground": {
+    "visual_first": "Six new foot pixels were picked from source front and right alongside the previously held library lawn corner. Several surfaces touch shadows or foliage; these are not surveyed threshold heights. The brighter lower rectangle in front of Teaching 1 is an intervening roof. All heights in this test use an authored terrain sample; no synthetic eye or local flat datum fitted.",
+    "new_observations": [
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "9",
+        "face": "d",
+        "uv": [
+          804.0,
+          917.0
+        ],
+        "xyz": [
+          292.4442951529054,
+          -273.4092036993243,
+          -13.293031051007985
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "Close, unambiguous foot of the western projected wing meeting the dark lawn; white edge in shade is not the roof."
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "14",
+        "face": "d",
+        "uv": [
+          1861.0,
+          1074.0
+        ],
+        "xyz": [
+          217.3626684633782,
+          -274.89730837661773,
+          -13.972690494015769
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "Eastern projected wing foot meets grass and cast shadow beside a parked red-and-white scooter, not the scooter or the roof."
+      },
+      {
+        "object": "仙林/教1",
+        "feature": "7",
+        "face": "f",
+        "uv": [
+          2217.0,
+          1588.0
+        ],
+        "xyz": [
+          27.081700256327167,
+          -694.4581475048326,
+          -16.738900665530323
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "Foot of the pale front wing of Teaching 1, not the foreground Teaching 2 roof or tree; partial tree overlap."
+      },
+      {
+        "object": "仙林/教3",
+        "feature": "11",
+        "face": "r",
+        "uv": [
+          202.0,
+          1733.0
+        ],
+        "xyz": [
+          23.468052831827663,
+          -526.6202436131425,
+          -15.787661377391297
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "Visible white pier meets paving at the rightmost outside corner of the closest white wing. The retaining-platform fascia is a different point."
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "10",
+        "face": "r",
+        "uv": [
+          347.0,
+          1742.0
+        ],
+        "xyz": [
+          21.399350993684493,
+          -492.7417780268006,
+          -15.284013975280299
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "Outer left wing base, low bushes around the front but pale side contact is visible."
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "13",
+        "face": "r",
+        "uv": [
+          582.0,
+          1754.0
+        ],
+        "xyz": [
+          20.380503325839527,
+          -437.32853202847764,
+          -14.36890644098597
+        ],
+        "above_authored_terrain_m": 0.0,
+        "observable": "Outer right wing base at paving; partial shadow at toe, not the parapet."
+      }
+    ],
+    "freeze_mixed_fit_checks": [
+      {
+        "object": "仙林/sports/008",
+        "feature": "1",
+        "range_m": 404.94057217055604,
+        "miss_at_authored_grade_m": 0.5373472578866326,
+        "eye_from_authored_grade_minus_fit_m": -0.0786854863779638,
+        "ray_angle_deg": 0.05981820177805819
+      },
+      {
+        "object": "仙林/sports/008",
+        "feature": "0",
+        "range_m": 412.9818227162873,
+        "miss_at_authored_grade_m": 9.28909817423735,
+        "eye_from_authored_grade_minus_fit_m": -2.140705498141287,
+        "ray_angle_deg": 0.3456459221168902
+      },
+      {
+        "object": "仙林/图书馆",
+        "feature": "6",
+        "range_m": 112.28511042189103,
+        "miss_at_authored_grade_m": 2.3186425646939504,
+        "eye_from_authored_grade_minus_fit_m": 1.6618334361153302,
+        "ray_angle_deg": 0.7065360964180705
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "9",
+        "range_m": 46.361134701603184,
+        "miss_at_authored_grade_m": 1.6081083745786775,
+        "eye_from_authored_grade_minus_fit_m": -1.2950632268666737,
+        "ray_angle_deg": 0.8562806174391866
+      },
+      {
+        "object": "仙林/兰苑12栋",
+        "feature": "14",
+        "range_m": 43.138821113054775,
+        "miss_at_authored_grade_m": 3.8336136602647692,
+        "eye_from_authored_grade_minus_fit_m": -4.782296701329614,
+        "ray_angle_deg": 2.0166650216857773
+      },
+      {
+        "object": "仙林/教1",
+        "feature": "7",
+        "range_m": 498.46761039619975,
+        "miss_at_authored_grade_m": 27.313215182904873,
+        "eye_from_authored_grade_minus_fit_m": -5.1014581046651415,
+        "ray_angle_deg": 0.6202405024262354
+      },
+      {
+        "object": "仙林/教3",
+        "feature": "11",
+        "range_m": 359.22881535113646,
+        "miss_at_authored_grade_m": 4.6712210132762335,
+        "eye_from_authored_grade_minus_fit_m": -0.7612003309603352,
+        "ray_angle_deg": 0.5817389046259817
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "10",
+        "range_m": 335.2513168647115,
+        "miss_at_authored_grade_m": 4.6966399451060985,
+        "eye_from_authored_grade_minus_fit_m": 0.8948660751312332,
+        "ray_angle_deg": 0.6038066452133682
+      },
+      {
+        "object": "仙林/教4",
+        "feature": "13",
+        "range_m": 298.3617839385546,
+        "miss_at_authored_grade_m": 6.713380837094759,
+        "eye_from_authored_grade_minus_fit_m": 1.9959054680332855,
+        "ray_angle_deg": 0.6336805984096888
+      }
+    ],
+    "disjoint_altitude_modalities": {
+      "all_roof_param": [
+        253.63872922241575,
+        -252.17290144193558,
+        82.80556743310754,
+        170.55079530823488,
+        -0.47141657334648707,
+        0.23517732701567481
+      ],
+      "all_grade_param": [
+        258.47785457485134,
+        -254.03062742799833,
+        76.75104328288649,
+        170.6573189403856,
+        -0.538268342550104,
+        -1.7224466213591432
+      ],
+      "roof_vs_grade": {
+        "dENZ": [
+          4.8391253524355875,
+          -1.8577259860627464,
+          -6.054524150221056
+        ],
+        "xy_m": 5.183462164989502,
+        "dz_m": -6.054524150221056,
+        "attitude_deg": 1.961706217315993,
+        "physical_front_yaw_delta_deg": 0.12463831322409646
+      },
+      "all_grade_rank": 6,
+      "all_roof_rank": 6
+    },
+    "leave_whole_ground_group_out": {
+      "仙林/sports/008": {
+        "fit_on_other_ground_objects_rank": 6,
+        "centre_change_from_all_ground": {
+          "dENZ": [
+            2.045840325492861,
+            -1.7800656760443587,
+            0.08971674687118991
+          ],
+          "xy_m": 2.7118437359929124,
+          "dz_m": 0.08971674687118991,
+          "attitude_deg": 1.402644321067607,
+          "physical_front_yaw_delta_deg": 0.16432809088334466
+        },
+        "held": [
+          {
+            "object": "仙林/sports/008",
+            "feature": "1",
+            "range_m": 410.87090530525575,
+            "miss_at_authored_grade_m": 50.2412542963973,
+            "eye_from_authored_grade_minus_fit_m": -10.154735230502567,
+            "ray_angle_deg": 1.4132795743327191
+          },
+          {
+            "object": "仙林/sports/008",
+            "feature": "0",
+            "range_m": 417.4745616914967,
+            "miss_at_authored_grade_m": 38.82123389493955,
+            "eye_from_authored_grade_minus_fit_m": -7.951560477373903,
+            "ray_angle_deg": 1.0877407552326133
+          }
+        ]
+      },
+      "仙林/兰苑12栋": {
+        "fit_on_other_ground_objects_rank": 6,
+        "centre_change_from_all_ground": {
+          "dENZ": [
+            -1.9845038669945438,
+            0.730045835516222,
+            0.5676608929269094
+          ],
+          "xy_m": 2.1145265474973063,
+          "dz_m": 0.5676608929269094,
+          "attitude_deg": 0.4428201600129639,
+          "physical_front_yaw_delta_deg": -0.08118030068666826
+        },
+        "held": [
+          {
+            "object": "仙林/兰苑12栋",
+            "feature": "9",
+            "range_m": 41.192561094532024,
+            "miss_at_authored_grade_m": 1.2606019992731623,
+            "eye_from_authored_grade_minus_fit_m": 2.8604402830462163,
+            "ray_angle_deg": 0.6640391244561357
+          },
+          {
+            "object": "仙林/兰苑12栋",
+            "feature": "14",
+            "range_m": 44.694841992191364,
+            "miss_at_authored_grade_m": 2.01882397109343,
+            "eye_from_authored_grade_minus_fit_m": -3.225703752730624,
+            "ray_angle_deg": 1.0571099603889458
+          }
+        ]
+      },
+      "仙林/图书馆": {
+        "fit_on_other_ground_objects_rank": 6,
+        "centre_change_from_all_ground": {
+          "dENZ": [
+            -0.4137609328006988,
+            0.03297763322157721,
+            -0.6107721655270097
+          ],
+          "xy_m": 0.4150730463484726,
+          "dz_m": -0.6107721655270097,
+          "attitude_deg": 0.3722590332074463,
+          "physical_front_yaw_delta_deg": -0.016457457462337288
+        },
+        "held": [
+          {
+            "object": "仙林/图书馆",
+            "feature": "6",
+            "range_m": 117.97734740685402,
+            "miss_at_authored_grade_m": 4.8212591627924795,
+            "eye_from_authored_grade_minus_fit_m": 3.7573020649054314,
+            "ray_angle_deg": 1.2038350708935108
+          }
+        ]
+      },
+      "仙林/教1": {
+        "fit_on_other_ground_objects_rank": 6,
+        "centre_change_from_all_ground": {
+          "dENZ": [
+            -0.055522480308354716,
+            0.22029379848007125,
+            0.1764082773286475
+          ],
+          "xy_m": 0.22718297354416742,
+          "dz_m": 0.1764082773286475,
+          "attitude_deg": 0.1407980036604529,
+          "physical_front_yaw_delta_deg": -0.09128646725068279
+        },
+        "held": [
+          {
+            "object": "仙林/教1",
+            "feature": "7",
+            "range_m": 497.6836181876982,
+            "miss_at_authored_grade_m": 15.67410396791321,
+            "eye_from_authored_grade_minus_fit_m": -2.6973777404656687,
+            "ray_angle_deg": 0.6613388405989856
+          }
+        ]
+      },
+      "仙林/教3": {
+        "fit_on_other_ground_objects_rank": 6,
+        "centre_change_from_all_ground": {
+          "dENZ": [
+            0.12628840533631092,
+            0.03425578516490191,
+            0.006349212473736543
+          ],
+          "xy_m": 0.13085190155153376,
+          "dz_m": 0.006349212473736543,
+          "attitude_deg": 0.08605168762201909,
+          "physical_front_yaw_delta_deg": 0.036850189806983735
+        },
+        "held": [
+          {
+            "object": "仙林/教3",
+            "feature": "11",
+            "range_m": 360.0177168672969,
+            "miss_at_authored_grade_m": 7.917544274756095,
+            "eye_from_authored_grade_minus_fit_m": -1.9544124207368725,
+            "ray_angle_deg": 0.374577055375954
+          }
+        ]
+      },
+      "仙林/教4": {
+        "fit_on_other_ground_objects_rank": 6,
+        "centre_change_from_all_ground": {
+          "dENZ": [
+            0.3934831853292735,
+            -0.052557657202214614,
+            -0.10620310565664681
+          ],
+          "xy_m": 0.396977737999824,
+          "dz_m": -0.10620310565664681,
+          "attitude_deg": 0.23292407091164047,
+          "physical_front_yaw_delta_deg": 0.060411354614871016
+        },
+        "held": [
+          {
+            "object": "仙林/教4",
+            "feature": "10",
+            "range_m": 336.67620718383307,
+            "miss_at_authored_grade_m": 5.1673921343629665,
+            "eye_from_authored_grade_minus_fit_m": -1.3332044937331915,
+            "ray_angle_deg": 0.3193092837524803
+          },
+          {
+            "object": "仙林/教4",
+            "feature": "13",
+            "range_m": 300.7602621450352,
+            "miss_at_authored_grade_m": 4.391126162212682,
+            "eye_from_authored_grade_minus_fit_m": -1.294698950919738,
+            "ray_angle_deg": 0.25647852163482815
+          }
+        ]
+      }
+    },
+    "independence_warning": "The mixed primary fit saw the two sports corners, plus roofs on Teaching 4; Lanyuan12 and Teaching4 are same-building surface checks, and only Teaching 1, Teaching 3 and the library are whole-object independent of that primary fit. Roof-only vs grade-only disjoint observations still share map horizontal geometry and terrain. No independent survey of the camera centre or real vertical datum is available."
+  },
+  "gravity": {
+    "scene": "xl_air_xybq",
+    "measured_verticals": [
+      {
+        "label": "library/lower_white_lawn_corner",
+        "face": "r",
+        "pixels": [
+          [
+            1545.6496437558997,
+            2273.9933026416916
+          ],
+          [
+            1546.7322691278612,
+            2370.9924508337335
+          ]
+        ],
+        "initial_pixels": [
+          [
+            1545,
+            2274
+          ],
+          [
+            1546,
+            2371
+          ]
+        ],
+        "role": "fit",
+        "accepted_scanlines": 94,
+        "apparent_through_fitted_up_abs_deg": 1.993942988576444e-07,
+        "absolute_mixed_pose_miss_deg": 0.24941346631280578
+      },
+      {
+        "label": "south_oblique_near_dorm/white_pier",
+        "face": "f",
+        "pixels": [
+          [
+            1373.9762185800878,
+            1933.9997064022234
+          ],
+          [
+            1372.5499640990224,
+            2014.9944440012225
+          ]
+        ],
+        "initial_pixels": [
+          [
+            1374,
+            1934
+          ],
+          [
+            1373,
+            2015
+          ]
+        ],
+        "role": "fit",
+        "accepted_scanlines": 77,
+        "apparent_through_fitted_up_abs_deg": 4.256482595133045e-07,
+        "absolute_mixed_pose_miss_deg": 1.8735994169775478
+      },
+      {
+        "label": "teaching1/distant_forward_west_jamb",
+        "face": "f",
+        "pixels": [
+          [
+            2218.244727834824,
+            1532.0
+          ],
+          [
+            2213.280998122999,
+            1575.0
+          ]
+        ],
+        "initial_pixels": [
+          [
+            2215,
+            1532
+          ],
+          [
+            2215,
+            1575
+          ]
+        ],
+        "role": "holdout",
+        "accepted_scanlines": 36,
+        "apparent_through_fitted_up_abs_deg": 4.686934859511392,
+        "absolute_mixed_pose_miss_deg": 6.519569739036444
+      },
+      {
+        "label": "teaching3/white_front_pier",
+        "face": "r",
+        "pixels": [
+          [
+            195.71789800251457,
+            1647.029637688279
+          ],
+          [
+            198.8985330507461,
+            1724.0013177525877
+          ]
+        ],
+        "initial_pixels": [
+          [
+            198,
+            1647
+          ],
+          [
+            199,
+            1724
+          ]
+        ],
+        "role": "holdout",
+        "accepted_scanlines": 70,
+        "apparent_through_fitted_up_abs_deg": 2.148609023882265,
+        "absolute_mixed_pose_miss_deg": 0.4880852247451074
+      },
+      {
+        "label": "teaching4/front_column_left_edge",
+        "face": "r",
+        "pixels": [
+          [
+            348.44297660403095,
+            1650.0
+          ],
+          [
+            345.90029952864535,
+            1731.0
+          ]
+        ],
+        "initial_pixels": [
+          [
+            348,
+            1650
+          ],
+          [
+            348,
+            1731
+          ]
+        ],
+        "role": "holdout",
+        "accepted_scanlines": 78,
+        "apparent_through_fitted_up_abs_deg": 1.2011218252340528,
+        "absolute_mixed_pose_miss_deg": 2.7709130586647635
+      },
+      {
+        "label": "north_oblique_dorm/terminal_tall_column",
+        "face": "b",
+        "pixels": [
+          [
+            1718.1860070695566,
+            1752.9965554246378
+          ],
+          [
+            1719.0048382383877,
+            1806.9999104029928
+          ]
+        ],
+        "initial_pixels": [
+          [
+            1718,
+            1753
+          ],
+          [
+            1719,
+            1807
+          ]
+        ],
+        "role": "holdout",
+        "accepted_scanlines": 55,
+        "apparent_through_fitted_up_abs_deg": 0.028886199312410446,
+        "absolute_mixed_pose_miss_deg": 1.9018246735029136
+      }
+    ],
+    "excluded_inadequate_trace": [
+      [
+        "dorm/west_edge_of_inset_pale_wall",
+        "not enough visual contrast along this feature"
+      ]
+    ],
+    "fit_gravity_only_tilt_xz_deg": [
+      0.4313249873347301,
+      -1.0445087293307673
+    ],
+    "held_abs_deg": [
+      4.68693,
+      2.14861,
+      1.20112,
+      0.02889
+    ],
+    "check": "Directions only; neither fitted eye nor a roof height enters this image-only check. Two distinct facades train; other facade objects held out."
+  },
+  "next": "Direct camera RTK/marker survey or separately known heights for library-foot/near dorm foundation and an independent heading target; until then withhold absolute ground-scale transfer, especially at distant shallow rays."
+}

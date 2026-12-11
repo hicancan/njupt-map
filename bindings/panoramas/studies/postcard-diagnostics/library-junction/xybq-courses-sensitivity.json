@@ -1,0 +1,132 @@
+{
+  "freeze_sha256": "f6de35d0d603ed52fe3294a94b3cc000e46f5e104e92a72c0b707fbae777ec4e",
+  "pose_variants_source_sha256": "fd7dbeaf1e2e17dc20a32f257388e001934f1dbfd0b8a429e6ac35b524f9c8dc",
+  "aerial_line_points": [
+    [
+      1353.554600544935,
+      1876.6968392788417
+    ],
+    [
+      1328.018598303109,
+      1874.6048707221776
+    ],
+    [
+      1302.6487775958908,
+      1872.5265161424315
+    ]
+  ],
+  "frozen_ew_gap_native_pixels": [
+    [
+      1351.380417910132,
+      1886.018293883004
+    ],
+    [
+      1348.720527153573,
+      1897.4221431008239
+    ]
+  ],
+  "role": "Rows1/2 calibrate along-lane scale. Row3 remains held. These are physical transverse strips: aerial at gauge e=46 vs ground at e=51 is incidence with a line, not a point-point correspondence. New pitch/yaw can shear lines; return X,Y of each native observation. Absolute pose remains withheld across all variants.",
+  "variants": {
+    "legacy": {
+      "xyz_of_same_three_pixels_m": [
+        [
+          46.0,
+          -273.3,
+          -14.7713
+        ],
+        [
+          46.0,
+          -277.5,
+          -14.748
+        ],
+        [
+          46.0,
+          -281.7,
+          -14.7247
+        ]
+      ],
+      "conditional_xy_m": [
+        55.3385,
+        -275.7903
+      ],
+      "eye_above_plane_m": 1.3876,
+      "third_longitudinal_error_m": -0.0743
+    },
+    "mixed_6d": {
+      "xyz_of_same_three_pixels_m": [
+        [
+          54.2504,
+          -272.5327,
+          -14.7239
+        ],
+        [
+          54.1148,
+          -276.5807,
+          -14.7023
+        ],
+        [
+          53.979,
+          -280.6341,
+          -14.6806
+        ]
+      ],
+      "conditional_xy_m": [
+        63.0606,
+        -274.9328
+      ],
+      "eye_above_plane_m": 1.3374,
+      "third_longitudinal_error_m": -0.0771
+    },
+    "roof_only_6d": {
+      "xyz_of_same_three_pixels_m": [
+        [
+          47.2294,
+          -273.5477,
+          -14.7623
+        ],
+        [
+          47.313,
+          -277.708,
+          -14.7386
+        ],
+        [
+          47.3965,
+          -281.8651,
+          -14.715
+        ]
+      ],
+      "conditional_xy_m": [
+        56.4621,
+        -276.0144
+      ],
+      "eye_above_plane_m": 1.3745,
+      "third_longitudinal_error_m": -0.0705
+    },
+    "grade_only_6d": {
+      "xyz_of_same_three_pixels_m": [
+        [
+          46.323,
+          -275.6888,
+          -14.7561
+        ],
+        [
+          46.3633,
+          -279.9036,
+          -14.7324
+        ],
+        [
+          46.4037,
+          -284.1168,
+          -14.7087
+        ]
+      ],
+      "conditional_xy_m": [
+        56.0744,
+        -278.1879
+      ],
+      "eye_above_plane_m": 1.3925,
+      "third_longitudinal_error_m": -0.0729
+    }
+  },
+  "new_full_poses": 0
+}

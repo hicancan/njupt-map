@@ -67,5 +67,25 @@ measurements and conflicting controls remain in Git.
   Teaching 3 trim closely; the rear lamp still misses by 1.694°, and the
   authored eave height is 3.87–5.45 m lower than the photo-implied range.
 
+- **Cherry trees by Administration.** The gray roof box with two rows of
+  narrow windows is the same object in two signed gate panoramas. Its width
+  distinguishes south from north (angle error 0.006° vs 3.413°), but the
+  remaining absolute bearing error is about 6.5°.
+- **Library paving.** Dark joints and stone rows are visibly the same
+  pavement from above and at eye level. At the junction, four variants of the
+  northeast aerial calibration retain a 0.071–0.077 m along-road error on
+  the withheld third course, yet span 7.72 m east-west for the eye. At
+  Rainbow Steps two dark parallel rows narrow the horizontal scale; the
+  grass edge independently misses by 0.45 m. Neither is a full camera.
+- **Dorm garden paving.** Alternating rows of stone slabs are visible ahead
+  and behind. Their repeating intervals support an eye around 1.41–1.42 m
+  under this projection; they are not an independent object from the path
+  fit. Multiple initializations and cross-face exclusions are archived.
+- **Northeast aerial.** The roof-only and ground-only camera elevations
+  differ by 6.05 m. Use for finding buildings, not sidewalk heights.
+- **Main Stadium.** White lane lines constrain the local curve and straight
+  sections. The held-out flag foot misses by 169 px after fitting independent
+  plumb lines; no second scene resolves an entire corresponding lane.
+
 All photography stays in its authorized private observation store. These
 studies have not compared any game render, walked a route or judged graphics.

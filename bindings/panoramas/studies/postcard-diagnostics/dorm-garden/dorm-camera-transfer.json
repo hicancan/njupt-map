@@ -1,0 +1,371 @@
+{
+  "scene": "xl_gro_huayuan",
+  "photo_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "companion_inputs": [
+    "dorm-registration.json",
+    "dorm-roof-grade.json"
+  ],
+  "interpretation": "In the original photograph the high dark window bay and lower right wing are identifiable; the roof side is not an absolute datum for this garden. Using identical pixel picks for all comparisons, transferring the Dingshan postcard calibration well outside its accepted framing makes the previously nearly intersecting rays miss by several metres while the apparent building is still about 59 m outside an authored footprint. The older expected garden eye-height conflict is model-dependent. Both six-dimensional camera predictions remain diagnostics, no mutual corroboration, no move of map geometry or station. Existing photo controls/hashes remain in the companion files.",
+  "results": {
+    "map_source_sha256": {
+      "aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+      "studies/dingshan-postcard.json": "44df5db0035ef4d4cf3c5aac452d7b0b326ae80b3f645a32b6d4a485e68fc452"
+    },
+    "runs": {
+      "aerial_heading_only": {
+        "source_controls_unchanged": true,
+        "triangulations": {
+          "roof_front_dark_strip_upper_right": [
+            {
+              "pair": [
+                "xl_air_xybq",
+                "xl_air_dssd"
+              ],
+              "xyz_m": [
+                93.728542,
+                274.165346,
+                6.198823
+              ],
+              "skew_m": 0.0996,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 58.76433,
+              "independent_station_miss_m": []
+            }
+          ],
+          "roof_blue_cuboid_top_inside_rgb_uncertainty": [
+            {
+              "pair": [
+                "xl_air_suseq",
+                "xl_air_dssd"
+              ],
+              "xyz_m": [
+                81.578817,
+                282.890353,
+                6.195685
+              ],
+              "skew_m": 1.38119,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 45.00315,
+              "independent_station_miss_m": [
+                7.60952
+              ]
+            },
+            {
+              "pair": [
+                "xl_air_suseq",
+                "xl_air_xybq"
+              ],
+              "xyz_m": [
+                75.514696,
+                280.443375,
+                5.146742
+              ],
+              "skew_m": 4.78245,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 44.50546,
+              "independent_station_miss_m": [
+                5.02035
+              ]
+            },
+            {
+              "pair": [
+                "xl_air_dssd",
+                "xl_air_xybq"
+              ],
+              "xyz_m": [
+                77.247771,
+                272.240213,
+                8.619416
+              ],
+              "skew_m": 0.32596,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 52.77761,
+              "independent_station_miss_m": [
+                10.00795
+              ]
+            }
+          ]
+        },
+        "conditional_ground_pose_plumb_groups": [
+          {
+            "plumb_fit_ids": [
+              "street_lamp_shaft",
+              "parapet_left_window_jamb"
+            ],
+            "p_r_deg": [
+              -1.59273,
+              -3.53537
+            ],
+            "four_plumb_departures_deg": [
+              -0.0,
+              0.0,
+              -0.03326,
+              -0.30139
+            ],
+            "metrics_columns": [
+              "roof_heading_deg",
+              "roof_eye_z_m",
+              "implied_eye_above_terrain_m",
+              "roof_heading_minus_road_heading_deg"
+            ],
+            "range_across_all_six_plan_hypotheses": [
+              [
+                132.56435,
+                -12.15013,
+                3.20271,
+                -7.21265
+              ],
+              [
+                132.68118,
+                -11.62923,
+                3.70548,
+                -2.07282
+              ]
+            ],
+            "range_including_each_endpoint_plusminus_half_a_native_pixel": [
+              [
+                132.14806,
+                -14.13887,
+                1.21397,
+                -7.62894
+              ],
+              [
+                133.0203,
+                -9.66144,
+                5.67328,
+                -1.7337
+              ]
+            ]
+          },
+          {
+            "plumb_fit_ids": [
+              "white_camera_bracket_pole",
+              "narrow_parapet_return"
+            ],
+            "p_r_deg": [
+              -1.71668,
+              -3.81377
+            ],
+            "four_plumb_departures_deg": [
+              0.05159,
+              0.29909,
+              -0.0,
+              -0.0
+            ],
+            "metrics_columns": [
+              "roof_heading_deg",
+              "roof_eye_z_m",
+              "implied_eye_above_terrain_m",
+              "roof_heading_minus_road_heading_deg"
+            ],
+            "range_across_all_six_plan_hypotheses": [
+              [
+                132.52094,
+                -12.27733,
+                3.07551,
+                -7.25606
+              ],
+              [
+                132.63777,
+                -11.75282,
+                3.5819,
+                -2.11623
+              ]
+            ],
+            "range_including_each_endpoint_plusminus_half_a_native_pixel": [
+              [
+                132.03754,
+                -13.54926,
+                1.80358,
+                -7.73946
+              ],
+              [
+                133.03863,
+                -10.4654,
+                4.86932,
+                -1.71537
+              ]
+            ]
+          }
+        ]
+      },
+      "accepted_dingshan_six_axis": {
+        "source_controls_unchanged": true,
+        "triangulations": {
+          "roof_front_dark_strip_upper_right": [
+            {
+              "pair": [
+                "xl_air_xybq",
+                "xl_air_dssd"
+              ],
+              "xyz_m": [
+                93.301453,
+                273.587923,
+                2.558952
+              ],
+              "skew_m": 7.51796,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 59.03605,
+              "independent_station_miss_m": []
+            }
+          ],
+          "roof_blue_cuboid_top_inside_rgb_uncertainty": [
+            {
+              "pair": [
+                "xl_air_suseq",
+                "xl_air_dssd"
+              ],
+              "xyz_m": [
+                78.479849,
+                280.130075,
+                1.824491
+              ],
+              "skew_m": 4.08645,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 45.98879,
+              "independent_station_miss_m": [
+                6.74305
+              ]
+            },
+            {
+              "pair": [
+                "xl_air_suseq",
+                "xl_air_xybq"
+              ],
+              "xyz_m": [
+                75.514696,
+                280.443375,
+                5.146742
+              ],
+              "skew_m": 4.78245,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 44.50546,
+              "independent_station_miss_m": [
+                6.30621
+              ]
+            },
+            {
+              "pair": [
+                "xl_air_dssd",
+                "xl_air_xybq"
+              ],
+              "xyz_m": [
+                76.967257,
+                271.454248,
+                5.266516
+              ],
+              "skew_m": 6.57283,
+              "nearest_authored": "仙林/大学生活动中心",
+              "distance_to_nearest_footprint_m": 53.41795,
+              "independent_station_miss_m": [
+                9.15589
+              ]
+            }
+          ]
+        },
+        "conditional_ground_pose_plumb_groups": [
+          {
+            "plumb_fit_ids": [
+              "street_lamp_shaft",
+              "parapet_left_window_jamb"
+            ],
+            "p_r_deg": [
+              -1.59273,
+              -3.53537
+            ],
+            "four_plumb_departures_deg": [
+              -0.0,
+              0.0,
+              -0.03326,
+              -0.30139
+            ],
+            "metrics_columns": [
+              "roof_heading_deg",
+              "roof_eye_z_m",
+              "implied_eye_above_terrain_m",
+              "roof_heading_minus_road_heading_deg"
+            ],
+            "range_across_all_six_plan_hypotheses": [
+              [
+                132.31158,
+                -15.75935,
+                -0.40651,
+                -7.46542
+              ],
+              [
+                132.4358,
+                -15.23862,
+                0.0961,
+                -2.3182
+              ]
+            ],
+            "range_including_each_endpoint_plusminus_half_a_native_pixel": [
+              [
+                131.8953,
+                -17.74477,
+                -2.39193,
+                -7.8817
+              ],
+              [
+                132.77491,
+                -13.27419,
+                2.06052,
+                -1.97909
+              ]
+            ]
+          },
+          {
+            "plumb_fit_ids": [
+              "white_camera_bracket_pole",
+              "narrow_parapet_return"
+            ],
+            "p_r_deg": [
+              -1.71668,
+              -3.81377
+            ],
+            "four_plumb_departures_deg": [
+              0.05159,
+              0.29909,
+              -0.0,
+              -0.0
+            ],
+            "metrics_columns": [
+              "roof_heading_deg",
+              "roof_eye_z_m",
+              "implied_eye_above_terrain_m",
+              "roof_heading_minus_road_heading_deg"
+            ],
+            "range_across_all_six_plan_hypotheses": [
+              [
+                132.26817,
+                -15.88634,
+                -0.5335,
+                -7.50883
+              ],
+              [
+                132.39239,
+                -15.362,
+                -0.02728,
+                -2.36161
+              ]
+            ],
+            "range_including_each_endpoint_plusminus_half_a_native_pixel": [
+              [
+                131.78477,
+                -17.15614,
+                -1.8033,
+                -7.99223
+              ],
+              [
+                132.79324,
+                -14.07678,
+                1.25794,
+                -1.96076
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

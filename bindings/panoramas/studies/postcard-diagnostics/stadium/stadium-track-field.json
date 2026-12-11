@@ -1,0 +1,1421 @@
+{
+  "format": "stadium-track-ground-diagnostic/1",
+  "scene": "xl_gro_ztyc",
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "ground_native_rgb_sha256": {
+    "f": "5c13f6151cb2a6c02811e5e7d60c9761d40c38ef2b4dbba41859f0d63c3193ca",
+    "r": "db5886bc05749f18be42c71b5b1868c9c41df8fce102caff3c8f861223c5be0c",
+    "b": "994b2760ee35be9c45ffa22452faccd5fde38f23d8fedfa35db30b340f2cb5e1",
+    "l": "7ad98225de7d8f3b156138d995bb768c80177fd4e51b3cc9f8b6f4bc1b0e2814"
+  },
+  "status": "diagnostics_only",
+  "consumer_pose": null,
+  "visual_observations": "In front there is a yellow flag with a bulbous freestanding base on a painted white rectangle; green is continued past the white lines and meets red track separately. On the left the covered stand’s wall meets the turquoise apron; its far canopy tip overhangs. On the right broad white gym wall and the open-sided opposite seating block are visible. The curves of the race lanes at front and right flow into a long straight facing the covered stand. The closest stripe is a lane line; a diagonal start/crossover stroke and the red/turquoise boundary were excluded.",
+  "walkthrough_or_appearance_acceptance": false,
+  "racing_line_measurements": {
+    "id": "xl_gro_ztyc",
+    "revision": "85768499bc303656574d180da65413a133bb1f40",
+    "author_model": "twin/landscape/sports.json#仙林/sports/010",
+    "frame": "800px square face, zero-centred pixel indices. EN metres EPSG32650 relative to aerial.json origin, h above playing surface; yaw clockwise from grid north; intrinsic xz tilt. camera is not accepted for release.",
+    "lane_observations_fxy_k_from_outer": [
+      [
+        "f",
+        70,
+        590,
+        0
+      ],
+      [
+        "f",
+        70,
+        524,
+        1
+      ],
+      [
+        "f",
+        70,
+        491,
+        2
+      ],
+      [
+        "f",
+        70,
+        470,
+        3
+      ],
+      [
+        "f",
+        70,
+        457,
+        4
+      ],
+      [
+        "f",
+        70,
+        446,
+        5
+      ],
+      [
+        "f",
+        70,
+        438,
+        6
+      ],
+      [
+        "f",
+        170,
+        594,
+        0
+      ],
+      [
+        "f",
+        170,
+        529,
+        1
+      ],
+      [
+        "f",
+        170,
+        496,
+        2
+      ],
+      [
+        "f",
+        170,
+        475,
+        3
+      ],
+      [
+        "f",
+        170,
+        461,
+        4
+      ],
+      [
+        "f",
+        170,
+        451,
+        5
+      ],
+      [
+        "f",
+        170,
+        443,
+        6
+      ],
+      [
+        "f",
+        300,
+        600,
+        0
+      ],
+      [
+        "f",
+        300,
+        533,
+        1
+      ],
+      [
+        "f",
+        300,
+        499,
+        2
+      ],
+      [
+        "f",
+        300,
+        478,
+        3
+      ],
+      [
+        "f",
+        300,
+        464,
+        4
+      ],
+      [
+        "f",
+        300,
+        454,
+        5
+      ],
+      [
+        "f",
+        300,
+        446,
+        6
+      ],
+      [
+        "f",
+        700,
+        592,
+        0
+      ],
+      [
+        "f",
+        700,
+        525,
+        1
+      ],
+      [
+        "f",
+        700,
+        488,
+        2
+      ],
+      [
+        "f",
+        700,
+        465,
+        3
+      ],
+      [
+        "f",
+        700,
+        450,
+        4
+      ],
+      [
+        "f",
+        700,
+        439,
+        5
+      ],
+      [
+        "r",
+        50,
+        562,
+        0
+      ],
+      [
+        "r",
+        50,
+        499,
+        1
+      ],
+      [
+        "r",
+        50,
+        466,
+        2
+      ],
+      [
+        "r",
+        50,
+        445,
+        3
+      ],
+      [
+        "r",
+        50,
+        432,
+        4
+      ],
+      [
+        "r",
+        50,
+        422,
+        5
+      ],
+      [
+        "r",
+        150,
+        506,
+        0
+      ],
+      [
+        "r",
+        150,
+        460,
+        1
+      ],
+      [
+        "r",
+        150,
+        436,
+        2
+      ],
+      [
+        "r",
+        150,
+        420,
+        3
+      ],
+      [
+        "l",
+        574,
+        418,
+        0
+      ],
+      [
+        "l",
+        597,
+        418,
+        1
+      ],
+      [
+        "l",
+        622,
+        418,
+        2
+      ],
+      [
+        "l",
+        572,
+        422,
+        0
+      ],
+      [
+        "l",
+        599,
+        422,
+        1
+      ],
+      [
+        "l",
+        627,
+        422,
+        2
+      ],
+      [
+        "l",
+        656,
+        422,
+        3
+      ],
+      [
+        "l",
+        568,
+        429,
+        0
+      ],
+      [
+        "l",
+        601,
+        429,
+        1
+      ],
+      [
+        "l",
+        570,
+        440,
+        0
+      ],
+      [
+        "l",
+        611,
+        440,
+        1
+      ],
+      [
+        "l",
+        654,
+        440,
+        2
+      ],
+      [
+        "l",
+        699,
+        440,
+        3
+      ],
+      [
+        "l",
+        579,
+        450,
+        0
+      ],
+      [
+        "l",
+        630,
+        450,
+        1
+      ],
+      [
+        "l",
+        679,
+        450,
+        2
+      ],
+      [
+        "l",
+        734,
+        450,
+        3
+      ],
+      [
+        "l",
+        590,
+        460,
+        0
+      ],
+      [
+        "l",
+        650,
+        460,
+        1
+      ],
+      [
+        "l",
+        710,
+        460,
+        2
+      ],
+      [
+        "l",
+        772,
+        460,
+        3
+      ],
+      [
+        "l",
+        604,
+        470,
+        0
+      ],
+      [
+        "l",
+        672,
+        470,
+        1
+      ],
+      [
+        "l",
+        742,
+        470,
+        2
+      ],
+      [
+        "l",
+        617,
+        480,
+        0
+      ],
+      [
+        "l",
+        696,
+        480,
+        1
+      ],
+      [
+        "l",
+        778,
+        480,
+        2
+      ],
+      [
+        "l",
+        668,
+        510,
+        0
+      ],
+      [
+        "l",
+        773,
+        510,
+        1
+      ],
+      [
+        "l",
+        693,
+        525,
+        0
+      ]
+    ],
+    "fit": {
+      "assumed_outer_boundary": 8,
+      "assumed_inner_radius_m": 36.5,
+      "assumed_straight_half_m": 41.75,
+      "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+      "training_faces": "frl",
+      "v_ENh_yaw_P_R": [
+        -163.91204741502,
+        502.3877958584594,
+        1.9862977547573168,
+        35.64483210403591,
+        -5.24060731746592,
+        1.1796849496394037
+      ],
+      "rank": 6,
+      "training_pixels": {
+        "n": 67,
+        "rms": 3.920173204725033,
+        "median_abs": 2.6705866667072704,
+        "max_abs": 9.750807626711183
+      },
+      "all_track_pixels": {
+        "n": 67,
+        "rms": 3.920173204725033,
+        "median_abs": 2.6705866667072704,
+        "max_abs": 9.750807626711183
+      },
+      "track_held_face_px": null,
+      "planar_play_holdout": [
+        {
+          "target": "authored_play_corner",
+          "observed": [
+            335,
+            429
+          ],
+          "prediction": [
+            348.440588458232,
+            420.06023511052246
+          ],
+          "signed_yaw_error_deg": -1.9447801879087194,
+          "pixel_error": 16.142144045407818
+        },
+        {
+          "target": "authored_far_goal_mid",
+          "observed": [
+            26,
+            395
+          ],
+          "prediction": [
+            11.579531347939776,
+            379.99176386226367
+          ],
+          "signed_yaw_error_deg": 0.9612430346852818,
+          "pixel_error": 20.81338675254718
+        }
+      ],
+      "distinct_gym_silhouette_yaw_errors_deg": [
+        -4.168563169386459,
+        0.2636389965972512
+      ]
+    },
+    "leave_one_face": [
+      {
+        "assumed_outer_boundary": 8,
+        "assumed_inner_radius_m": 36.5,
+        "assumed_straight_half_m": 41.75,
+        "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+        "training_faces": "fl",
+        "v_ENh_yaw_P_R": [
+          -163.47685171260414,
+          502.7905328803609,
+          1.4842010621215365,
+          34.077244544755565,
+          -1.7468994701149578,
+          0.2780761520726451
+        ],
+        "rank": 6,
+        "training_pixels": {
+          "n": 57,
+          "rms": 4.128797660318899,
+          "median_abs": 0.858144534429498,
+          "max_abs": 13.714336560449052
+        },
+        "all_track_pixels": {
+          "n": 67,
+          "rms": 7.517470123056223,
+          "median_abs": 1.212347306566301,
+          "max_abs": 21.69177038756737
+        },
+        "track_held_face_px": {
+          "n": 10,
+          "rms": 16.776920532648873,
+          "median_abs": 16.34290566301721,
+          "max_abs": 21.69177038756737
+        },
+        "planar_play_holdout": [
+          {
+            "target": "authored_play_corner",
+            "observed": [
+              335,
+              429
+            ],
+            "prediction": [
+              352.5010451988603,
+              431.2584220168102
+            ],
+            "signed_yaw_error_deg": -2.4620709891572687,
+            "pixel_error": 17.64616255899748
+          },
+          {
+            "target": "authored_far_goal_mid",
+            "observed": [
+              26,
+              395
+            ],
+            "prediction": [
+              29.226855447536906,
+              395.78157816154544
+            ],
+            "signed_yaw_error_deg": -0.24590421665021722,
+            "pixel_error": 3.320159710300598
+          }
+        ],
+        "distinct_gym_silhouette_yaw_errors_deg": [
+          -5.749183338861883,
+          -1.1841727033999803
+        ]
+      },
+      {
+        "assumed_outer_boundary": 8,
+        "assumed_inner_radius_m": 36.5,
+        "assumed_straight_half_m": 41.75,
+        "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+        "training_faces": "rl",
+        "v_ENh_yaw_P_R": [
+          -162.74134412704188,
+          499.72502827605757,
+          2.9860664229295306,
+          37.70134329804829,
+          -5.80715453303034,
+          -3.1779531821756364
+        ],
+        "rank": 6,
+        "training_pixels": {
+          "n": 40,
+          "rms": 8.287633765364838,
+          "median_abs": 4.275543929084508,
+          "max_abs": 30.95385137903934
+        },
+        "all_track_pixels": {
+          "n": 67,
+          "rms": 10.298679430606517,
+          "median_abs": 5.657241516643232,
+          "max_abs": 30.95385137903934
+        },
+        "track_held_face_px": {
+          "n": 27,
+          "rms": 12.705805803023651,
+          "median_abs": 8.723505551547925,
+          "max_abs": 25.339760388962485
+        },
+        "planar_play_holdout": [
+          {
+            "target": "authored_play_corner",
+            "observed": [
+              335,
+              429
+            ],
+            "prediction": [
+              269.36505889002814,
+              428.70579902873544
+            ],
+            "signed_yaw_error_deg": 8.989837480648816,
+            "pixel_error": 65.63560046743663
+          },
+          {
+            "target": "authored_far_goal_mid",
+            "observed": [
+              26,
+              395
+            ],
+            "prediction": [
+              -25.97114750116677,
+              349.2512622375038
+            ],
+            "signed_yaw_error_deg": 3.58807296470863,
+            "pixel_error": 69.23833605344426
+          }
+        ],
+        "distinct_gym_silhouette_yaw_errors_deg": [
+          -1.161429542018368,
+          3.0043530282425195
+        ]
+      },
+      {
+        "assumed_outer_boundary": 8,
+        "assumed_inner_radius_m": 36.5,
+        "assumed_straight_half_m": 41.75,
+        "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+        "training_faces": "fr",
+        "v_ENh_yaw_P_R": [
+          -163.38077719475947,
+          503.34928269470424,
+          1.1071177440646727,
+          41.92470667738605,
+          0.04578635935207624,
+          -0.7732315148304765
+        ],
+        "rank": 6,
+        "training_pixels": {
+          "n": 37,
+          "rms": 4.9655935215827185,
+          "median_abs": 3.027038853171259,
+          "max_abs": 13.005970908155192
+        },
+        "all_track_pixels": {
+          "n": 67,
+          "rms": 12.619693510221426,
+          "median_abs": 6.545937879033385,
+          "max_abs": 36.17763178885735
+        },
+        "track_held_face_px": {
+          "n": 30,
+          "rms": 18.035042836803708,
+          "median_abs": 15.82140611943882,
+          "max_abs": 36.17763178885735
+        },
+        "planar_play_holdout": [
+          {
+            "target": "authored_play_corner",
+            "observed": [
+              335,
+              429
+            ],
+            "prediction": [
+              300.41621875657415,
+              433.3089529799328
+            ],
+            "signed_yaw_error_deg": 4.7457706052270225,
+            "pixel_error": 34.85118363666298
+          },
+          {
+            "target": "authored_far_goal_mid",
+            "observed": [
+              26,
+              395
+            ],
+            "prediction": [
+              -89.77349935525282,
+              399.01983276205783
+            ],
+            "signed_yaw_error_deg": 7.690309740968189,
+            "pixel_error": 115.84326570153156
+          }
+        ],
+        "distinct_gym_silhouette_yaw_errors_deg": [
+          1.921309871610731,
+          6.607305065901755
+        ]
+      }
+    ],
+    "sensitivity": [
+      {
+        "assumed_outer_boundary": 7,
+        "assumed_inner_radius_m": 36.5,
+        "assumed_straight_half_m": 41.75,
+        "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+        "training_faces": "frl",
+        "v_ENh_yaw_P_R": [
+          -163.1199361202245,
+          503.36491802993237,
+          1.9491183488328703,
+          35.720536002032944,
+          -5.028226812746841,
+          1.136690551598322
+        ],
+        "rank": 6,
+        "training_pixels": {
+          "n": 67,
+          "rms": 3.787794494907616,
+          "median_abs": 2.6610605922377366,
+          "max_abs": 9.3478772685449
+        },
+        "all_track_pixels": {
+          "n": 67,
+          "rms": 3.787794494907616,
+          "median_abs": 2.6610605922377366,
+          "max_abs": 9.3478772685449
+        },
+        "track_held_face_px": null,
+        "planar_play_holdout": [
+          {
+            "target": "authored_play_corner",
+            "observed": [
+              335,
+              429
+            ],
+            "prediction": [
+              340.5835867713756,
+              425.96553474100983
+            ],
+            "signed_yaw_error_deg": -0.8022052947663667,
+            "pixel_error": 6.354873770697503
+          },
+          {
+            "target": "authored_far_goal_mid",
+            "observed": [
+              26,
+              395
+            ],
+            "prediction": [
+              4.557212419928581,
+              381.2987223656269
+            ],
+            "signed_yaw_error_deg": 1.4896860563183338,
+            "pixel_error": 25.446377895846755
+          }
+        ],
+        "distinct_gym_silhouette_yaw_errors_deg": [
+          -4.3570698099482,
+          -0.13424035897040199
+        ]
+      },
+      {
+        "assumed_outer_boundary": 8,
+        "assumed_inner_radius_m": 35,
+        "assumed_straight_half_m": 41.75,
+        "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+        "training_faces": "frl",
+        "v_ENh_yaw_P_R": [
+          -166.97410491234822,
+          506.8980583484775,
+          1.7316213804869347,
+          46.09067787091713,
+          -1.634106438928573,
+          -2.306947333811302
+        ],
+        "rank": 6,
+        "training_pixels": {
+          "n": 67,
+          "rms": 8.8481548192967,
+          "median_abs": 2.8241276966795223,
+          "max_abs": 26.12224478835302
+        },
+        "all_track_pixels": {
+          "n": 67,
+          "rms": 8.8481548192967,
+          "median_abs": 2.8241276966795223,
+          "max_abs": 26.12224478835302
+        },
+        "track_held_face_px": null,
+        "planar_play_holdout": [
+          {
+            "target": "authored_play_corner",
+            "observed": [
+              335,
+              429
+            ],
+            "prediction": [
+              428.8644465403817,
+              444.18302186259365
+            ],
+            "signed_yaw_error_deg": -13.477785144687346,
+            "pixel_error": 95.08448073798465
+          },
+          {
+            "target": "authored_far_goal_mid",
+            "observed": [
+              26,
+              395
+            ],
+            "prediction": [
+              -140.08859597725333,
+              376.3388929526428
+            ],
+            "signed_yaw_error_deg": 10.42215902796164,
+            "pixel_error": 167.13365498883886
+          }
+        ],
+        "distinct_gym_silhouette_yaw_errors_deg": [
+          4.402422614023294,
+          9.74521254200556
+        ]
+      },
+      {
+        "assumed_outer_boundary": 8,
+        "assumed_inner_radius_m": 38,
+        "assumed_straight_half_m": 41.75,
+        "assumed": "bilibili-BV1934y1g7zT@201; bilibili-BV1jD4y1z7Zu@2250",
+        "training_faces": "frl",
+        "v_ENh_yaw_P_R": [
+          -168.95654548860003,
+          505.1856465866433,
+          1.4863173038511008,
+          43.81745056125927,
+          -0.9328626057430061,
+          -1.1091485206389362
+        ],
+        "rank": 6,
+        "training_pixels": {
+          "n": 67,
+          "rms": 8.890349820050261,
+          "median_abs": 3.207794427945715,
+          "max_abs": 23.274011917204337
+        },
+        "all_track_pixels": {
+          "n": 67,
+          "rms": 8.890349820050261,
+          "median_abs": 3.207794427945715,
+          "max_abs": 23.274011917204337
+        },
+        "track_held_face_px": null,
+        "planar_play_holdout": [
+          {
+            "target": "authored_play_corner",
+            "observed": [
+              335,
+              429
+            ],
+            "prediction": [
+              444.6481546622969,
+              433.0762531149571
+            ],
+            "signed_yaw_error_deg": -15.630977689005732,
+            "pixel_error": 109.72389739844363
+          },
+          {
+            "target": "authored_far_goal_mid",
+            "observed": [
+              26,
+              395
+            ],
+            "prediction": [
+              -78.77654113752737,
+              391.58103829216356
+            ],
+            "signed_yaw_error_deg": 7.055971256753537,
+            "pixel_error": 104.83230834005144
+          }
+        ],
+        "distinct_gym_silhouette_yaw_errors_deg": [
+          2.662447111191227,
+          8.513728642738727
+        ]
+      }
+    ]
+  },
+  "independent_vertical_and_pitch_checks": {
+    "objects": [
+      {
+        "object": "old_gym_white_west_corner",
+        "role": "fit",
+        "face": "r",
+        "pixels": [
+          [
+            184.68621887423808,
+            290.0182189804275
+          ],
+          [
+            186.77512551999854,
+            357.00503450328364
+          ]
+        ],
+        "seed": [
+          [
+            185.5,
+            290
+          ],
+          [
+            187,
+            357
+          ]
+        ],
+        "valid_scanlines": 60,
+        "plane": [
+          -0.4670799917519827,
+          0.02755983104592598,
+          0.8837854587045929
+        ]
+      },
+      {
+        "object": "rear_fence_large_post",
+        "role": "fit",
+        "face": "b",
+        "pixels": [
+          [
+            82.30088024553716,
+            298.94737239698566
+          ],
+          [
+            79.849878588064,
+            411.9798634960905
+          ]
+        ],
+        "seed": [
+          [
+            84,
+            299
+          ],
+          [
+            80.5,
+            412
+          ]
+        ],
+        "valid_scanlines": 34,
+        "plane": [
+          0.7813476187331586,
+          -0.016942777160405747,
+          0.6238660441169367
+        ]
+      },
+      {
+        "object": "west_stand_lamp",
+        "role": "holdout",
+        "face": "l",
+        "pixels": [
+          [
+            111.30692085544992,
+            198.20374393896137
+          ],
+          [
+            91.60446492547656,
+            408.79079641720944
+          ]
+        ],
+        "seed": [
+          [
+            108,
+            198
+          ],
+          [
+            95,
+            409
+          ]
+        ],
+        "valid_scanlines": 87,
+        "plane": [
+          0.6072105963881502,
+          -0.07401375965146753,
+          -0.7910861236402784
+        ]
+      },
+      {
+        "object": "football_corner_pole",
+        "role": "holdout",
+        "face": "f",
+        "pixels": [
+          [
+            334.4813314178567,
+            398.0
+          ],
+          [
+            334.8362102842366,
+            422.0
+          ]
+        ],
+        "seed": [
+          [
+            335,
+            398
+          ],
+          [
+            335,
+            422
+          ]
+        ],
+        "valid_scanlines": 83,
+        "plane": [
+          -0.9869489922041278,
+          0.01459363914700609,
+          -0.16037054743219992
+        ]
+      }
+    ],
+    "fit_from_old_gym_corner_and_fence_deg": [
+      0.7946812984620839,
+      1.8761059414923906
+    ],
+    "all_signed_vertical_plane_errors_deg": [
+      -1.0178691747937197e-12,
+      1.1220709444353148e-13,
+      2.471469488863769,
+      0.8883291861769992
+    ],
+    "track_only_tilt_deg": [
+      -5.24060731746592,
+      1.1796849496394037
+    ],
+    "track_only_signed_vertical_plane_errors_deg": [
+      -5.654470960066989,
+      -3.2210765993149364,
+      7.667771749933156,
+      1.1708956762089402
+    ],
+    "constrained_track_fit": {
+      "EN_h_yaw_tilts": [
+        -167.13864304227167,
+        506.9686532015325,
+        0.9514713495481176,
+        36.842581018833265,
+        0.7946812984620839,
+        1.8761059414923906
+      ],
+      "all_67_px": {
+        "n": 67,
+        "rms": 5.95152956111151,
+        "median_abs": 3.6968826487181086,
+        "max_abs": 18.3854172727626
+      },
+      "own_by_face": {
+        "f": {
+          "n": 27,
+          "rms": 5.643509359921927,
+          "median_abs": 3.9573251153301383,
+          "max_abs": 12.11457207132401
+        },
+        "l": {
+          "n": 30,
+          "rms": 2.826052420749216,
+          "median_abs": 2.569724093820722,
+          "max_abs": 5.106189335084755
+        },
+        "r": {
+          "n": 10,
+          "rms": 11.2856619836882,
+          "median_abs": 9.875099810086724,
+          "max_abs": 18.3854172727626
+        }
+      },
+      "no_plane_in_fit_four_foot_checks": [
+        {
+          "name": "near_flag_painted_corner",
+          "observed_uv": [
+            335,
+            429
+          ],
+          "predicted_uv": [
+            503.9972033659688,
+            432.61352967778924
+          ],
+          "signed_az_error_deg": -23.753988053727852,
+          "norm_error_px": 169.03583153358605
+        },
+        {
+          "name": "distant_fullsize_goal_foot_mid",
+          "observed_uv": [
+            26,
+            395
+          ],
+          "predicted_uv": [
+            12.04213263969386,
+            422.2974978151917
+          ],
+          "signed_az_error_deg": 1.089487651361793,
+          "norm_error_px": 30.659019035486054
+        }
+      ]
+    },
+    "no_postcard_pass": "Track line widths and radii are authored approximations. Obstacles near the end of the paint sample, torso of nearest people, portions of the old seating-block roof and grass transitions were never used as ground controls. Pitch was not walked; its flat playing surface is provisional. No absolute height without a separate surveyed floor/grade."
+  },
+  "historical_201_annotation_recapture": {
+    "scene": "xl_gro_ztyc",
+    "video": {
+      "id": "bilibili-BV1934y1g7zT",
+      "seconds": 201,
+      "sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"
+    },
+    "original_frame_available_in_cloud": false,
+    "video_evidence_classification": {
+      "real_pixel_observations": "4 labelled turf corners and 7 distinct marking intersections or centres; points were digitized by earlier reviewers and only the annotation is available here.",
+      "no_observation": "zero individually labelled track lanes, zero pole feet, zero flag base or touchdown, no direct measured tangent or bench corners in that file.",
+      "assumptions": "The planar camera is tied to the authored four outer turf corners; penalty marking world coordinates in camera JSON are explicitly inferred. Inversion reuses the source geometry and is not an independent measurement of earth coordinates, surveyed lane widths, or stadium height."
+    },
+    "ground_panorama_visual": "In front there is a yellow flag with a bulbous freestanding base on a painted white rectangle; green is continued past the white lines and meets red track separately. On the left the covered stand’s wall meets the turquoise apron; its far canopy tip overhangs. On the right broad white gym wall and the open-sided opposite seating block are visible. The curves of the race lanes at front and right flow into a long straight facing the covered stand. The closest stripe is a lane line; a diagonal start/crossover stroke and the red/turquoise boundary were excluded.",
+    "four_control_homography": "Projective matrix from four turf corners only, inverted on recorded source white marks; use for planar geometry only. Datum copied from 201 clip, not terrain altitude.",
+    "held7": [
+      {
+        "label": "halfway line at eastern sideline",
+        "manual_pixel_xy": [
+          1138.3,
+          319.9
+        ],
+        "rectified_xy_m": [
+          -125.67676491621263,
+          595.6359646689938
+        ],
+        "nominal_xy_m": [
+          -125.42543,
+          594.85877
+        ],
+        "nominal_to_mark_m": 0.8168236000630008
+      },
+      {
+        "label": "halfway line at western sideline",
+        "manual_pixel_xy": [
+          610.3,
+          713.5
+        ],
+        "rectified_xy_m": [
+          -184.63010173243288,
+          559.865968705182
+        ],
+        "nominal_xy_m": [
+          -184.43422,
+          559.96677
+        ],
+        "nominal_to_mark_m": 0.22029651413012225
+      },
+      {
+        "label": "centre-circle middle",
+        "manual_pixel_xy": [
+          904.3,
+          499.9
+        ],
+        "rectified_xy_m": [
+          -155.26785786891745,
+          577.1337901984097
+        ],
+        "nominal_xy_m": [
+          -154.92982,
+          577.41277
+        ],
+        "nominal_to_mark_m": 0.43829137627569675
+      },
+      {
+        "label": "northern penalty area, west infield corner",
+        "manual_pixel_xy": [
+          375.1,
+          466.3
+        ],
+        "rectified_xy_m": [
+          -190.7120178096841,
+          598.6130070862444
+        ],
+        "nominal_xy_m": [
+          -190.73448,
+          598.06367
+        ],
+        "nominal_to_mark_m": 0.5497961297765008
+      },
+      {
+        "label": "northern penalty area, east infield corner",
+        "manual_pixel_xy": [
+          706.3,
+          276.7
+        ],
+        "rectified_xy_m": [
+          -156.14357065307334,
+          618.1618181428277
+        ],
+        "nominal_xy_m": [
+          -156.02789,
+          618.58573
+        ],
+        "nominal_to_mark_m": 0.4394124214753012
+      },
+      {
+        "label": "southern penalty area, west infield corner",
+        "manual_pixel_xy": [
+          1171.9,
+          792.7
+        ],
+        "rectified_xy_m": [
+          -153.93174403743916,
+          536.2993814030428
+        ],
+        "nominal_xy_m": [
+          -153.83176,
+          536.23981
+        ],
+        "nominal_to_mark_m": 0.116385393426854
+      },
+      {
+        "label": "southern penalty area, east infield corner",
+        "manual_pixel_xy": [
+          1450.3,
+          526.3
+        ],
+        "rectified_xy_m": [
+          -119.50720782372625,
+          556.8346276732984
+        ],
+        "nominal_xy_m": [
+          -119.12517,
+          556.76187
+        ],
+        "nominal_to_mark_m": 0.3889043298566934
+      }
+    ],
+    "mark_offset_m": {
+      "n": 7,
+      "rms": 0.4732836474075597,
+      "median_abs": 0.43829137627569675,
+      "max_abs": 0.8168236000630008
+    },
+    "source_video_pixels_redistributed": false
+  },
+  "three_panorama_readability": {
+    "scene": "xl_gro_ztyc",
+    "revision": "85768499bc303656574d180da65413a133bb1f40",
+    "scope": "Check existing private panorama source only; no reuse of the old three-dimensional intersects or their heights.",
+    "views": [
+      {
+        "view": "xl_air_suseq/r",
+        "native_crop_xyxy": [
+          420,
+          1447,
+          1070,
+          1687
+        ],
+        "stored_image_row0": 1024,
+        "materialized_file_sha256": "3563fd599fe607e27e7427bf7c9012a499fb90d9426efc03924274b6c5076973",
+        "visually_observed": "Clearest aspect: the southwest end of the track has several separable paint lines as it turns. Part of that semicircle disappears behind the bright blue-roof/white stands near the camera. The far arc/path is exposed but seen at a shallower angle. At its two joins the individual lane lines become too low-contrast to keep one stripe identifiable through the arc and along a straight. The turf ends in square corners; outer red/turquoise surfacing can run past the curve or straight and does not mark the same racing line."
+      },
+      {
+        "view": "xl_air_xuekelou/l",
+        "native_crop_xyxy": [
+          1040,
+          1435,
+          1640,
+          1589
+        ],
+        "stored_image_row0": 0,
+        "materialized_file_sha256": "2def3c59cd326cf62c3c1673e9d9b16fb8d0dcbba84ff9738757d394dac93bfd",
+        "visually_observed": "West stand roof hides the near straight and tangency. The other end shows a red semi-circle, pen marks and small goals. A complete individual running lane across bend + both tangent points is not discernible."
+      },
+      {
+        "view": "xl_air_dssd/b",
+        "native_crop_xyxy": [
+          695,
+          1380,
+          1110,
+          1510
+        ],
+        "stored_image_row0": 0,
+        "materialized_file_sha256": "70bc44873bb2083b6690dccf8e88b2d3c4a58c8d181f0cb0df818dd342f85c0d",
+        "visually_observed": "Seen nearly edge-on behind the curved stand. Turf rectangle and red surround recognizable; blurred individual stripes merge near the far tangent. Neither a complete labelled curve nor the end of a distinct tangent is independently established."
+      }
+    ],
+    "suseq_four_turf_outline_points_for_resolution_only": [
+      [
+        559,
+        1633
+      ],
+      [
+        782,
+        1645
+      ],
+      [
+        925,
+        1562
+      ],
+      [
+        754,
+        1557
+      ]
+    ],
+    "assumed_turf_rectangle_longxshort_m": [
+      109.0,
+      68.6
+    ],
+    "apparent_sampling_only": [
+      {
+        "sample_region": "SW/NW-on-near-bend",
+        "direction_degrees": 0,
+        "nominal_world_position_only_for_resolution_metres": [
+          -41.75,
+          36.5
+        ],
+        "ideal_full_pixel_point": [
+          811.475442601863,
+          1632.535133595004
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 4.103384915414728
+      },
+      {
+        "sample_region": "SW/NW-on-near-bend",
+        "direction_degrees": 45,
+        "nominal_world_position_only_for_resolution_metres": [
+          -67.55939751330898,
+          25.809397513308987
+        ],
+        "ideal_full_pixel_point": [
+          726.8375726139457,
+          1657.6144812144487
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 1.7226598591222597
+      },
+      {
+        "sample_region": "SW/NW-on-near-bend",
+        "direction_degrees": 90,
+        "nominal_world_position_only_for_resolution_metres": [
+          -78.25,
+          2.2349804084439196e-15
+        ],
+        "ideal_full_pixel_point": [
+          611.589189340722,
+          1664.5296460217571
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 3.4212578761814068
+      },
+      {
+        "sample_region": "SW/NW-on-near-bend",
+        "direction_degrees": 135,
+        "nominal_world_position_only_for_resolution_metres": [
+          -67.559397513309,
+          -25.809397513308983
+        ],
+        "ideal_full_pixel_point": [
+          552.8600519198228,
+          1647.4762848653802
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 5.051758441314993
+      },
+      {
+        "sample_region": "SW/NW-on-near-bend",
+        "direction_degrees": 180,
+        "nominal_world_position_only_for_resolution_metres": [
+          -41.75000000000001,
+          -36.5
+        ],
+        "ideal_full_pixel_point": [
+          582.2268609340362,
+          1621.0992878029892
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 3.586383604043358
+      },
+      {
+        "sample_region": "far-bend",
+        "direction_degrees": 0,
+        "nominal_world_position_only_for_resolution_metres": [
+          41.75,
+          36.5
+        ],
+        "ideal_full_pixel_point": [
+          918.4116457088381,
+          1569.4524298901117
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 3.2990805361214077
+      },
+      {
+        "sample_region": "far-bend",
+        "direction_degrees": 45,
+        "nominal_world_position_only_for_resolution_metres": [
+          67.55939751330898,
+          25.809397513308987
+        ],
+        "ideal_full_pixel_point": [
+          915.5848181077323,
+          1554.4430847312306
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 2.9933852376440706
+      },
+      {
+        "sample_region": "far-bend",
+        "direction_degrees": 90,
+        "nominal_world_position_only_for_resolution_metres": [
+          78.25,
+          2.2349804084439196e-15
+        ],
+        "ideal_full_pixel_point": [
+          863.1341517540706,
+          1547.5019931574016
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 1.3694463168460407
+      },
+      {
+        "sample_region": "far-bend",
+        "direction_degrees": 135,
+        "nominal_world_position_only_for_resolution_metres": [
+          67.559397513309,
+          -25.809397513308983
+        ],
+        "ideal_full_pixel_point": [
+          790.4657598123388,
+          1551.0320987213474
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 1.0907299072186862
+      },
+      {
+        "sample_region": "far-bend",
+        "direction_degrees": 180,
+        "nominal_world_position_only_for_resolution_metres": [
+          41.75000000000001,
+          -36.5
+        ],
+        "ideal_full_pixel_point": [
+          731.2924006070749,
+          1563.5928395828312
+        ],
+        "native_pixel_displacement_for_1_22m_normal_to_lane": 2.967315023405249
+      }
+    ],
+    "verified_lane_radius_m": null,
+    "verified_tangent_field_controls": 0,
+    "why": "1.22 m spacing and 36.5 m radius used only to evaluate image sampling of the author prior. The colour-edge rectification carries no independent metric truth and does not recover actual ground-camera height. The captured strips are retained as evidence for track direction, materials and layout, not a new full pose."
+  }
+}

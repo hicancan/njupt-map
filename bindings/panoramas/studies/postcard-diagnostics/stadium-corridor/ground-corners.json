@@ -1,0 +1,1204 @@
+{
+  "format": "teaching-ground-cross-check/1",
+  "panorama_source": "85768499bc303656574d180da65413a133bb1f40",
+  "map_snapshot": "275ae24acd95a90c573fe4671d2422b501d658be",
+  "coordinate_note": "100% observation and projection diagnostics only. Cubeface pixel coordinates are native pixel centres, left-top origin, face width explicit. Grid positions are ENU metres. No registration was modified.",
+  "academic_corridor": {
+    "scene": "xl_gro_xklhy",
+    "visible": "Two exposed brown timber feet, left bench on the concrete apron. Looking behind there are two round-top carved stone bollards on the pale horizontal pavement; right face has a third alongside the road. A different panorama from the junction, xl_gro_xkllk, shows the three bollards on the road apron, the timber roof and bench from the side; a strip of grass and some staked saplings mask the lower portions of the long corridor.",
+    "cross_check": "The ordered row is repeated in the independent view. The three far-camera centroids are identifiable as a group (about 52px span); no claim of a geodetic point or per-bollard absolute identity. A separate roof pair is visible in this side view but survey coordinates for the endpoints are missing.",
+    "near_observed_tolerance_px800": "2–3 pixels on rounded bollard contacts; local paving is textured and the wooden feet have square widths.",
+    "relative_row": {
+      "conditional_eye_m": 1.2,
+      "three_pair_separations_m": [
+        1.748,
+        1.48,
+        3.227
+      ],
+      "middle_offset_from_outer_segment_m": 0.042,
+      "note": "Conditional consistency in this panorama, not a survey or inter-camera pose. Scaling eye height scales dimensions."
+    },
+    "map_check": "Closest geometry in map snapshot is road/path centreline, not a stone post, apron edge, or foot. In the academic aerial the putative bases project onto foreground windows, and in the tunnel aerial onto tree canopy. The independent road-mouth panorama has only a single source hotspot ray, no accepted XY or heading.",
+    "separate_observer": {
+      "status": "single_ray",
+      "reason": "no_independent_source",
+      "xy_m": null,
+      "z_m": null,
+      "heading_deg": null,
+      "heading_status": "unobserved",
+      "building_id": null,
+      "cross_ray_separations_m": [],
+      "source_holdouts": [],
+      "title": "地生学科楼路口",
+      "rays": [
+        {
+          "source": "xl_air_dssd",
+          "ath_deg": 72.5,
+          "atv_deg": 15.75,
+          "status": "hypothesis",
+          "xy_m": [
+            -199.7835,
+            -3.16322
+          ],
+          "z_m": -13.51853,
+          "foot_vs_eye_xy_m": 6.37595
+        }
+      ],
+      "visual_binding": null,
+      "pose_status": "unresolved",
+      "building_ids": []
+    },
+    "certified_ground_controls": 0,
+    "fit_status": "stopped; require independently positioned view with visible individual bases or a map survey of at least two of the three fixed stones or near wood feet"
+  },
+  "long_pavilion": {
+    "scene": "xl_gro_changting",
+    "visible": "Central dark recessed Teach4 arcade with lowest stone riser against pink forecourt and rail/red panel. There is a small square tree pit in the foreground: the near left curb corner is unobstructed, the near right tip partially covered by grass. The lowest riser is visible in small strips; neither sampled point is one of its end corners.",
+    "other_ground": "From Teaching3 east the building wing, a row of signs and trees are visible along the street; the endpoint of the same front riser is not. Teaching3/4 courtyard is an inner elevation; field of view at the lake shows no unique front curb.",
+    "air_check": "In the teaching-group aerial both sampled stone projections land on a roof, while the tree-pit projection lands in canopy. The south-gate oblique reveals real foreground plaza, bands of pavement and canopy by Teach4, but the left side is partly hidden by the frontage and roof awnings. The two observed foreground pit corners project only ~1.44 native pixels apart into the tree/hedge line; the individual curb corners are unresolved.",
+    "projected_tree_pit_corner_separation_southgate_native_px": 1.44,
+    "certified_ground_controls": 0,
+    "fit_status": "stopped; stone contact remains a vertical diagnostic, no new horizontal endpoint"
+  },
+  "measurements": [
+    {
+      "id": "near-left-post",
+      "case": "x",
+      "measured_review_uv800": [
+        245,
+        546
+      ],
+      "face": "f",
+      "inspection_xy_eye_1p2m": [
+        -152.786,
+        10.587
+      ],
+      "sensitivity_eye_0p8m_1p6m": [
+        [
+          -153.791,
+          11.415
+        ],
+        [
+          -151.782,
+          9.759
+        ]
+      ],
+      "nearby_authored_geometry": [
+        [
+          5.53,
+          "ways",
+          "仙林/way/151"
+        ],
+        [
+          5.53,
+          "ways",
+          "仙林/way/2347"
+        ],
+        [
+          8.88,
+          "ways",
+          "仙林/way/138"
+        ],
+        [
+          8.89,
+          "ways",
+          "仙林/way/2298"
+        ],
+        [
+          8.93,
+          "ways",
+          "仙林/way/2297"
+        ],
+        [
+          8.93,
+          "ways",
+          "仙林/way/4160"
+        ],
+        [
+          10.28,
+          "ways",
+          "仙林/way/2296"
+        ],
+        [
+          22.41,
+          "building_forms",
+          "form/仙林/地理与生物信息学院/88"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_dssd": {
+          "face": "r",
+          "uv": [
+            852.89,
+            1774.6
+          ],
+          "width": 2560
+        },
+        "xl_air_xuekelou": {
+          "face": "f",
+          "uv": [
+            1822.85,
+            1691.72
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "near-right-post",
+      "case": "x",
+      "measured_review_uv800": [
+        562,
+        534
+      ],
+      "face": "f",
+      "inspection_xy_eye_1p2m": [
+        -155.29,
+        9.042
+      ],
+      "sensitivity_eye_0p8m_1p6m": [
+        [
+          -155.459,
+          10.385
+        ],
+        [
+          -155.12,
+          7.698
+        ]
+      ],
+      "nearby_authored_geometry": [
+        [
+          2.6,
+          "ways",
+          "仙林/way/151"
+        ],
+        [
+          2.6,
+          "ways",
+          "仙林/way/2347"
+        ],
+        [
+          9.0,
+          "ways",
+          "仙林/way/138"
+        ],
+        [
+          9.0,
+          "ways",
+          "仙林/way/2297"
+        ],
+        [
+          9.22,
+          "ways",
+          "仙林/way/2298"
+        ],
+        [
+          9.22,
+          "ways",
+          "仙林/way/4160"
+        ],
+        [
+          9.27,
+          "ways",
+          "仙林/way/2296"
+        ],
+        [
+          22.63,
+          "building_forms",
+          "form/仙林/地理与生物信息学院/88"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_dssd": {
+          "face": "r",
+          "uv": [
+            848.04,
+            1767.01
+          ],
+          "width": 2560
+        },
+        "xl_air_xuekelou": {
+          "face": "f",
+          "uv": [
+            1840.37,
+            1695.38
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "back-left-stone-bollard",
+      "case": "x",
+      "measured_review_uv800": [
+        147,
+        647
+      ],
+      "face": "b",
+      "inspection_xy_eye_1p2m": [
+        -157.703,
+        14.164
+      ],
+      "sensitivity_eye_0p8m_1p6m": [
+        [
+          -157.033,
+          13.78
+        ],
+        [
+          -158.386,
+          14.556
+        ]
+      ],
+      "nearby_authored_geometry": [
+        [
+          2.79,
+          "ways",
+          "仙林/way/151"
+        ],
+        [
+          2.79,
+          "ways",
+          "仙林/way/2347"
+        ],
+        [
+          3.35,
+          "ways",
+          "仙林/way/138"
+        ],
+        [
+          3.35,
+          "ways",
+          "仙林/way/2297"
+        ],
+        [
+          3.71,
+          "ways",
+          "仙林/way/2298"
+        ],
+        [
+          3.71,
+          "ways",
+          "仙林/way/4160"
+        ],
+        [
+          4.28,
+          "ways",
+          "仙林/way/2296"
+        ],
+        [
+          16.97,
+          "building_forms",
+          "form/仙林/地理与生物信息学院/88"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_dssd": {
+          "face": "r",
+          "uv": [
+            894.98,
+            1759.26
+          ],
+          "width": 2560
+        },
+        "xl_air_xuekelou": {
+          "face": "f",
+          "uv": [
+            1826.78,
+            1702.06
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "back-right-stone-bollard",
+      "case": "x",
+      "measured_review_uv800": [
+        464,
+        652
+      ],
+      "face": "b",
+      "inspection_xy_eye_1p2m": [
+        -156.394,
+        14.854
+      ],
+      "sensitivity_eye_0p8m_1p6m": [
+        [
+          -156.192,
+          14.25
+        ],
+        [
+          -156.608,
+          15.493
+        ]
+      ],
+      "nearby_authored_geometry": [
+        [
+          3.4,
+          "ways",
+          "仙林/way/138"
+        ],
+        [
+          3.4,
+          "ways",
+          "仙林/way/2297"
+        ],
+        [
+          3.4,
+          "ways",
+          "仙林/way/2298"
+        ],
+        [
+          3.4,
+          "ways",
+          "仙林/way/4160"
+        ],
+        [
+          4.27,
+          "ways",
+          "仙林/way/151"
+        ],
+        [
+          4.27,
+          "ways",
+          "仙林/way/2347"
+        ],
+        [
+          5.35,
+          "ways",
+          "仙林/way/2296"
+        ],
+        [
+          16.95,
+          "building_forms",
+          "form/仙林/地理与生物信息学院/88"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_dssd": {
+          "face": "r",
+          "uv": [
+            896.91,
+            1762.9
+          ],
+          "width": 2560
+        },
+        "xl_air_xuekelou": {
+          "face": "f",
+          "uv": [
+            1818.03,
+            1699.88
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "right-stone-bollard",
+      "case": "x",
+      "measured_review_uv800": [
+        672,
+        557
+      ],
+      "face": "r",
+      "inspection_xy_eye_1p2m": [
+        -159.29,
+        13.431
+      ],
+      "sensitivity_eye_0p8m_1p6m": [
+        [
+          -158.037,
+          13.302
+        ],
+        [
+          -160.542,
+          13.56
+        ]
+      ],
+      "nearby_authored_geometry": [
+        [
+          1.04,
+          "ways",
+          "仙林/way/151"
+        ],
+        [
+          1.04,
+          "ways",
+          "仙林/way/2347"
+        ],
+        [
+          3.21,
+          "ways",
+          "仙林/way/138"
+        ],
+        [
+          3.21,
+          "ways",
+          "仙林/way/2297"
+        ],
+        [
+          3.34,
+          "ways",
+          "仙林/way/2296"
+        ],
+        [
+          4.63,
+          "ways",
+          "仙林/way/2298"
+        ],
+        [
+          4.63,
+          "ways",
+          "仙林/way/4160"
+        ],
+        [
+          16.89,
+          "building_forms",
+          "form/仙林/地理与生物信息学院/88"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_dssd": {
+          "face": "r",
+          "uv": [
+            893.46,
+            1754.94
+          ],
+          "width": 2560
+        },
+        "xl_air_xuekelou": {
+          "face": "f",
+          "uv": [
+            1837.01,
+            1704.8
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "visible-left-stone-contact",
+      "case": "t",
+      "inspection_xy": [
+        23.542,
+        -471.444
+      ],
+      "face": "f",
+      "review_uv800": [
+        335,
+        413.5
+      ],
+      "nearby_authored_geometry": [
+        [
+          2.37,
+          "building_forms",
+          "form/仙林/教4/187"
+        ],
+        [
+          2.37,
+          "building_forms",
+          "form/仙林/教4/190"
+        ],
+        [
+          2.45,
+          "greens",
+          "仙林/greens/142"
+        ],
+        [
+          2.53,
+          "buildings",
+          "仙林/教4"
+        ],
+        [
+          17.62,
+          "ways",
+          "仙林/way/004"
+        ],
+        [
+          17.62,
+          "ways",
+          "仙林/way/0522"
+        ],
+        [
+          19.7,
+          "ways",
+          "仙林/way/0521"
+        ],
+        [
+          19.7,
+          "ways",
+          "仙林/way/3655"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_jxlq": {
+          "face": "r",
+          "uv": [
+            588.63,
+            2401.37
+          ],
+          "width": 2560
+        },
+        "xl_air_nanmen": {
+          "face": "l",
+          "uv": [
+            1409.5,
+            1657.28
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "visible-right-stone-contact",
+      "case": "t",
+      "inspection_xy": [
+        23.374,
+        -455.437
+      ],
+      "face": "f",
+      "review_uv800": [
+        465,
+        409.25
+      ],
+      "nearby_authored_geometry": [
+        [
+          2.2,
+          "building_forms",
+          "form/仙林/教4/187"
+        ],
+        [
+          2.2,
+          "building_forms",
+          "form/仙林/教4/190"
+        ],
+        [
+          2.66,
+          "buildings",
+          "仙林/教4"
+        ],
+        [
+          8.59,
+          "greens",
+          "仙林/greens/064"
+        ],
+        [
+          17.48,
+          "ways",
+          "仙林/way/004"
+        ],
+        [
+          17.48,
+          "ways",
+          "仙林/way/0521"
+        ],
+        [
+          18.44,
+          "greens",
+          "仙林/greens/142"
+        ],
+        [
+          18.91,
+          "ways",
+          "仙林/way/0522"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_jxlq": {
+          "face": "r",
+          "uv": [
+            337.4,
+            2404.4
+          ],
+          "width": 2560
+        },
+        "xl_air_nanmen": {
+          "face": "l",
+          "uv": [
+            1414.95,
+            1639.54
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "front-tree-pit-left-curb-corner",
+      "case": "t",
+      "inspection_xy": [
+        67.987,
+        -465.277
+      ],
+      "face": "f",
+      "review_uv800": [
+        463,
+        529
+      ],
+      "nearby_authored_geometry": [
+        [
+          4.81,
+          "greens",
+          "仙林/greens/016"
+        ],
+        [
+          6.48,
+          "ways",
+          "仙林/way/004"
+        ],
+        [
+          6.48,
+          "ways",
+          "仙林/way/0470"
+        ],
+        [
+          7.37,
+          "ways",
+          "仙林/way/0471"
+        ],
+        [
+          7.37,
+          "ways",
+          "仙林/way/3655"
+        ],
+        [
+          26.93,
+          "ways",
+          "仙林/way/0522"
+        ],
+        [
+          27.16,
+          "ways",
+          "仙林/way/0521"
+        ],
+        [
+          27.28,
+          "ways",
+          "仙林/way/0469"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_jxlq": {
+          "face": "r",
+          "uv": [
+            756.34,
+            2007.76
+          ],
+          "width": 2560
+        },
+        "xl_air_nanmen": {
+          "face": "l",
+          "uv": [
+            1581.84,
+            1658.88
+          ],
+          "width": 2560
+        }
+      }
+    },
+    {
+      "id": "front-tree-pit-right-visible-tip",
+      "case": "t",
+      "inspection_xy": [
+        68.016,
+        -464.039
+      ],
+      "face": "f",
+      "review_uv800": [
+        570,
+        523
+      ],
+      "nearby_authored_geometry": [
+        [
+          4.76,
+          "greens",
+          "仙林/greens/016"
+        ],
+        [
+          6.54,
+          "ways",
+          "仙林/way/004"
+        ],
+        [
+          6.54,
+          "ways",
+          "仙林/way/0470"
+        ],
+        [
+          6.92,
+          "ways",
+          "仙林/way/0471"
+        ],
+        [
+          6.92,
+          "ways",
+          "仙林/way/3655"
+        ],
+        [
+          26.99,
+          "ways",
+          "仙林/way/0522"
+        ],
+        [
+          27.08,
+          "ways",
+          "仙林/way/0521"
+        ],
+        [
+          28.49,
+          "ways",
+          "仙林/way/0469"
+        ]
+      ],
+      "aerial_projected_native_px": {
+        "xl_air_jxlq": {
+          "face": "r",
+          "uv": [
+            743.94,
+            2007.55
+          ],
+          "width": 2560
+        },
+        "xl_air_nanmen": {
+          "face": "l",
+          "uv": [
+            1581.82,
+            1657.44
+          ],
+          "width": 2560
+        }
+      }
+    }
+  ],
+  "pinned_tiles": [
+    {
+      "id": "near-left-post",
+      "scene": "xl_gro_xklhy",
+      "face": "f",
+      "native_width": 1792,
+      "source_native_uv": [
+        549.42,
+        1223.66
+      ],
+      "tile": "panos/xuekechangting.tiles/f/l2/3/l2_f_3_2.jpg",
+      "blob": "938488ec7b3540d5a16366bc52acde2e935e82bc",
+      "sha256": "e0d8b00123e96d83e70c3f20ed0600de76a8cf4d5a407fbb1c107fe3cd2c5730"
+    },
+    {
+      "id": "near-left-post-predicted-in-xl_air_dssd",
+      "scene": "xl_air_dssd",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        852.89,
+        1774.6
+      ],
+      "tile": "panos/dssd.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "d7e012a229eb187517f12cd2d02ec167ca4d9c12",
+      "sha256": "3f275edb34058f7ca71547b63defe666c277d2b79f51265be6632ce820d2d958"
+    },
+    {
+      "id": "near-left-post-predicted-in-xl_air_xuekelou",
+      "scene": "xl_air_xuekelou",
+      "face": "f",
+      "native_width": 2560,
+      "source_native_uv": [
+        1822.85,
+        1691.72
+      ],
+      "tile": "panos/xklq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "blob": "5d0d992c8e7c63834034b2cafaac7f60420437b4",
+      "sha256": "af5434e656f2f049d79033ac54726adff96d8d706e23206cc470af2a7a1a5c3e"
+    },
+    {
+      "id": "near-right-post",
+      "scene": "xl_gro_xklhy",
+      "face": "f",
+      "native_width": 1792,
+      "source_native_uv": [
+        1259.5,
+        1196.78
+      ],
+      "tile": "panos/xuekechangting.tiles/f/l2/3/l2_f_3_3.jpg",
+      "blob": "79023e7c13febb053fa2d6d83fc3a8ed0d668289",
+      "sha256": "42553da532475966d0f57ab5bf0418f95e4ae9708436501fd3d7faabef783759"
+    },
+    {
+      "id": "near-right-post-predicted-in-xl_air_dssd",
+      "scene": "xl_air_dssd",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        848.04,
+        1767.01
+      ],
+      "tile": "panos/dssd.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "d7e012a229eb187517f12cd2d02ec167ca4d9c12",
+      "sha256": "3f275edb34058f7ca71547b63defe666c277d2b79f51265be6632ce820d2d958"
+    },
+    {
+      "id": "near-right-post-predicted-in-xl_air_xuekelou",
+      "scene": "xl_air_xuekelou",
+      "face": "f",
+      "native_width": 2560,
+      "source_native_uv": [
+        1840.37,
+        1695.38
+      ],
+      "tile": "panos/xklq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "blob": "5d0d992c8e7c63834034b2cafaac7f60420437b4",
+      "sha256": "af5434e656f2f049d79033ac54726adff96d8d706e23206cc470af2a7a1a5c3e"
+    },
+    {
+      "id": "back-left-stone-bollard",
+      "scene": "xl_gro_xklhy",
+      "face": "b",
+      "native_width": 1792,
+      "source_native_uv": [
+        329.9,
+        1449.9
+      ],
+      "tile": "panos/xuekechangting.tiles/b/l2/3/l2_b_3_1.jpg",
+      "blob": "b00c50fab0e0fd55e0d9914cffd621bc2b905062",
+      "sha256": "3f6cdd8a390a149143117fbe9f4860a1d4f6945cb2a876087f3fd4a7ac7dd8d2"
+    },
+    {
+      "id": "back-left-stone-bollard-predicted-in-xl_air_dssd",
+      "scene": "xl_air_dssd",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        894.98,
+        1759.26
+      ],
+      "tile": "panos/dssd.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "d7e012a229eb187517f12cd2d02ec167ca4d9c12",
+      "sha256": "3f275edb34058f7ca71547b63defe666c277d2b79f51265be6632ce820d2d958"
+    },
+    {
+      "id": "back-left-stone-bollard-predicted-in-xl_air_xuekelou",
+      "scene": "xl_air_xuekelou",
+      "face": "f",
+      "native_width": 2560,
+      "source_native_uv": [
+        1826.78,
+        1702.06
+      ],
+      "tile": "panos/xklq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "blob": "5d0d992c8e7c63834034b2cafaac7f60420437b4",
+      "sha256": "af5434e656f2f049d79033ac54726adff96d8d706e23206cc470af2a7a1a5c3e"
+    },
+    {
+      "id": "back-right-stone-bollard",
+      "scene": "xl_gro_xklhy",
+      "face": "b",
+      "native_width": 1792,
+      "source_native_uv": [
+        1039.98,
+        1461.1
+      ],
+      "tile": "panos/xuekechangting.tiles/b/l2/3/l2_b_3_3.jpg",
+      "blob": "e3fa03c45f2f933dbbfda5ff8e7de3594cbaef6b",
+      "sha256": "a9a5752b4dab04e2e79a865fa9167befc384163f2222a0d5167b0dd42cdcd6de"
+    },
+    {
+      "id": "back-right-stone-bollard-predicted-in-xl_air_dssd",
+      "scene": "xl_air_dssd",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        896.91,
+        1762.9
+      ],
+      "tile": "panos/dssd.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "d7e012a229eb187517f12cd2d02ec167ca4d9c12",
+      "sha256": "3f275edb34058f7ca71547b63defe666c277d2b79f51265be6632ce820d2d958"
+    },
+    {
+      "id": "back-right-stone-bollard-predicted-in-xl_air_xuekelou",
+      "scene": "xl_air_xuekelou",
+      "face": "f",
+      "native_width": 2560,
+      "source_native_uv": [
+        1818.03,
+        1699.88
+      ],
+      "tile": "panos/xklq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "blob": "5d0d992c8e7c63834034b2cafaac7f60420437b4",
+      "sha256": "af5434e656f2f049d79033ac54726adff96d8d706e23206cc470af2a7a1a5c3e"
+    },
+    {
+      "id": "right-stone-bollard",
+      "scene": "xl_gro_xklhy",
+      "face": "r",
+      "native_width": 1792,
+      "source_native_uv": [
+        1505.9,
+        1248.3
+      ],
+      "tile": "panos/xuekechangting.tiles/r/l2/3/l2_r_3_3.jpg",
+      "blob": "8fced5631fea827b44f1a40c63884bb3cdde00bf",
+      "sha256": "265b0162908a755bb95c9a901439305173e8fd12cd5f68aeca16e01d865fce31"
+    },
+    {
+      "id": "right-stone-bollard-predicted-in-xl_air_dssd",
+      "scene": "xl_air_dssd",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        893.46,
+        1754.94
+      ],
+      "tile": "panos/dssd.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "d7e012a229eb187517f12cd2d02ec167ca4d9c12",
+      "sha256": "3f275edb34058f7ca71547b63defe666c277d2b79f51265be6632ce820d2d958"
+    },
+    {
+      "id": "right-stone-bollard-predicted-in-xl_air_xuekelou",
+      "scene": "xl_air_xuekelou",
+      "face": "f",
+      "native_width": 2560,
+      "source_native_uv": [
+        1837.01,
+        1704.8
+      ],
+      "tile": "panos/xklq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "blob": "5d0d992c8e7c63834034b2cafaac7f60420437b4",
+      "sha256": "af5434e656f2f049d79033ac54726adff96d8d706e23206cc470af2a7a1a5c3e"
+    },
+    {
+      "id": "visible-left-stone-contact",
+      "scene": "xl_gro_changting",
+      "face": "f",
+      "native_width": 3584,
+      "source_native_uv": [
+        1502.54,
+        1854.22
+      ],
+      "tile": "panos/changting.tiles/f/l3/4/l3_f_4_3.jpg",
+      "blob": "b2b774cec5d5e80f9962e48f67b2d01fe16402d6",
+      "sha256": "685ec8c6360f75e7792f515383d4da0e934a492d75f3690a5ebe810f6c08ec63"
+    },
+    {
+      "id": "visible-left-stone-contact-predicted-in-xl_air_jxlq",
+      "scene": "xl_air_jxlq",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        588.63,
+        2401.37
+      ],
+      "tile": "panos/jxlq.tiles/r/l3/5/l3_r_5_2.jpg",
+      "blob": "e853e9f5e87165e2efa5a725318717c2b4fa7afb",
+      "sha256": "d3b59976867cced1d795122a8672b50103fb51f81bfcc451e78c7a2b7f5f4ac7"
+    },
+    {
+      "id": "visible-left-stone-contact-predicted-in-xl_air_nanmen",
+      "scene": "xl_air_nanmen",
+      "face": "l",
+      "native_width": 2560,
+      "source_native_uv": [
+        1409.5,
+        1657.28
+      ],
+      "tile": "panos/spot7.tiles/l/l3/4/l3_l_4_3.jpg",
+      "blob": "8ef7002eda4c41cefae05d10057df6d3b2bb32e9",
+      "sha256": "2f12c500e227b443b839c3118cc31603e1d7b559c9c196b6dfc40700e9406f9a"
+    },
+    {
+      "id": "visible-right-stone-contact",
+      "scene": "xl_gro_changting",
+      "face": "f",
+      "native_width": 3584,
+      "source_native_uv": [
+        2084.94,
+        1835.18
+      ],
+      "tile": "panos/changting.tiles/f/l3/4/l3_f_4_5.jpg",
+      "blob": "e7f57002bfb119c519511cff08b3fff1d249996b",
+      "sha256": "c7e89c40c050c5edb771ea948c41635e558fcab3a8660ed63cee03af4c0c59a4"
+    },
+    {
+      "id": "visible-right-stone-contact-predicted-in-xl_air_jxlq",
+      "scene": "xl_air_jxlq",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        337.4,
+        2404.4
+      ],
+      "tile": "panos/jxlq.tiles/r/l3/5/l3_r_5_1.jpg",
+      "blob": "8c148c3f1c8b106dd7651484cb14b82ee8ab8458",
+      "sha256": "4737a922f8906fa9dc02be99a00cde3a6a069ed856e1e75ff11e6185ea012e02"
+    },
+    {
+      "id": "visible-right-stone-contact-predicted-in-xl_air_nanmen",
+      "scene": "xl_air_nanmen",
+      "face": "l",
+      "native_width": 2560,
+      "source_native_uv": [
+        1414.95,
+        1639.54
+      ],
+      "tile": "panos/spot7.tiles/l/l3/4/l3_l_4_3.jpg",
+      "blob": "8ef7002eda4c41cefae05d10057df6d3b2bb32e9",
+      "sha256": "2f12c500e227b443b839c3118cc31603e1d7b559c9c196b6dfc40700e9406f9a"
+    },
+    {
+      "id": "front-tree-pit-left-curb-corner",
+      "scene": "xl_gro_changting",
+      "face": "f",
+      "native_width": 3584,
+      "source_native_uv": [
+        2075.98,
+        2371.66
+      ],
+      "tile": "panos/changting.tiles/f/l3/5/l3_f_5_5.jpg",
+      "blob": "8e18e1486eac1a50eaa6f4b1e9f0de15ab69afb1",
+      "sha256": "7f12d5597493f46cec9d6f05416d116dd0c688f847fa51b77bbf468716a00452"
+    },
+    {
+      "id": "front-tree-pit-left-curb-corner-predicted-in-xl_air_jxlq",
+      "scene": "xl_air_jxlq",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        756.34,
+        2007.76
+      ],
+      "tile": "panos/jxlq.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "0366e42da9967f0adb16e65c51ffe735bfd92178",
+      "sha256": "03dfc28d4adb929433f7639fcc2e4b239613b77b54266dfe9e8a3d7f4d63d360"
+    },
+    {
+      "id": "front-tree-pit-left-curb-corner-predicted-in-xl_air_nanmen",
+      "scene": "xl_air_nanmen",
+      "face": "l",
+      "native_width": 2560,
+      "source_native_uv": [
+        1581.84,
+        1658.88
+      ],
+      "tile": "panos/spot7.tiles/l/l3/4/l3_l_4_4.jpg",
+      "blob": "ef10278dd96c758376273ff7f6294ab3b06e22e5",
+      "sha256": "f26a42521d2afedb6d44d14d09f85cdaa0cd7f8cd96b119436eff05f1d6b82ea"
+    },
+    {
+      "id": "front-tree-pit-right-visible-tip",
+      "scene": "xl_gro_changting",
+      "face": "f",
+      "native_width": 3584,
+      "source_native_uv": [
+        2555.34,
+        2344.78
+      ],
+      "tile": "panos/changting.tiles/f/l3/5/l3_f_5_5.jpg",
+      "blob": "8e18e1486eac1a50eaa6f4b1e9f0de15ab69afb1",
+      "sha256": "7f12d5597493f46cec9d6f05416d116dd0c688f847fa51b77bbf468716a00452"
+    },
+    {
+      "id": "front-tree-pit-right-visible-tip-predicted-in-xl_air_jxlq",
+      "scene": "xl_air_jxlq",
+      "face": "r",
+      "native_width": 2560,
+      "source_native_uv": [
+        743.94,
+        2007.55
+      ],
+      "tile": "panos/jxlq.tiles/r/l3/4/l3_r_4_2.jpg",
+      "blob": "0366e42da9967f0adb16e65c51ffe735bfd92178",
+      "sha256": "03dfc28d4adb929433f7639fcc2e4b239613b77b54266dfe9e8a3d7f4d63d360"
+    },
+    {
+      "id": "front-tree-pit-right-visible-tip-predicted-in-xl_air_nanmen",
+      "scene": "xl_air_nanmen",
+      "face": "l",
+      "native_width": 2560,
+      "source_native_uv": [
+        1581.82,
+        1657.44
+      ],
+      "tile": "panos/spot7.tiles/l/l3/4/l3_l_4_4.jpg",
+      "blob": "ef10278dd96c758376273ff7f6294ab3b06e22e5",
+      "sha256": "f26a42521d2afedb6d44d14d09f85cdaa0cd7f8cd96b119436eff05f1d6b82ea"
+    },
+    {
+      "id": "observer-left-bollard",
+      "scene": "xl_gro_xkllk",
+      "face": "r",
+      "native_width": 1792,
+      "source_native_uv": [
+        1220.0,
+        920.0
+      ],
+      "tile": "panos/xkl5.tiles/r/l2/2/l2_r_2_3.jpg",
+      "blob": "c1b462a4a9eec2f2e14f9e57573adf4a9d3bb0ef",
+      "sha256": "c570cf504e2f88285bcccb9168bd3efb1f8c79d285de3726f5c73d580dbb5631"
+    },
+    {
+      "id": "observer-middle-bollard",
+      "scene": "xl_gro_xkllk",
+      "face": "r",
+      "native_width": 1792,
+      "source_native_uv": [
+        1244.0,
+        923.0
+      ],
+      "tile": "panos/xkl5.tiles/r/l2/2/l2_r_2_3.jpg",
+      "blob": "c1b462a4a9eec2f2e14f9e57573adf4a9d3bb0ef",
+      "sha256": "c570cf504e2f88285bcccb9168bd3efb1f8c79d285de3726f5c73d580dbb5631"
+    },
+    {
+      "id": "observer-right-bollard",
+      "scene": "xl_gro_xkllk",
+      "face": "r",
+      "native_width": 1792,
+      "source_native_uv": [
+        1272.0,
+        925.0
+      ],
+      "tile": "panos/xkl5.tiles/r/l2/2/l2_r_2_3.jpg",
+      "blob": "c1b462a4a9eec2f2e14f9e57573adf4a9d3bb0ef",
+      "sha256": "c570cf504e2f88285bcccb9168bd3efb1f8c79d285de3726f5c73d580dbb5631"
+    },
+    {
+      "id": "pergola-bench-side-profile",
+      "scene": "xl_gro_xkllk",
+      "face": "r",
+      "native_width": 1792,
+      "source_native_uv": [
+        1670.0,
+        917.0
+      ],
+      "tile": "panos/xkl5.tiles/r/l2/2/l2_r_2_4.jpg",
+      "blob": "3f23596464df19870d512c432c67448421d7fb7f",
+      "sha256": "67191dfa5436806d645fef502071e73499e0ea740e9f74cdacf4f36af69188de"
+    },
+    {
+      "id": "side-pergola-roof-at-face-seam",
+      "scene": "xl_gro_xkllk",
+      "face": "b",
+      "native_width": 1792,
+      "source_native_uv": [
+        144.0,
+        816.0
+      ],
+      "tile": "panos/xkl5.tiles/b/l2/2/l2_b_2_1.jpg",
+      "blob": "b23a818fc3310caa95185969e7868e97cddb8de3",
+      "sha256": "6bad7d8efc5c036fb29409df8a3c8c45a2a7b449d3c8c683f953ef4d7b4daf41"
+    },
+    {
+      "id": "teach3-independent-side-elevation",
+      "scene": "xl_gro_jiao3d",
+      "face": "b",
+      "native_width": 3328,
+      "source_native_uv": [
+        1097.33,
+        1401.72
+      ],
+      "tile": "panos/jiao3.tiles/b/l3/3/l3_b_3_3.jpg",
+      "blob": "c8a751cf7d43dda68afd4bb801e85f9354fdff56",
+      "sha256": "91e292e4781a74b6e3703f210800c03445a8ad29ef786410fcc068de5eb3cf18"
+    }
+  ],
+  "signoff": "No game walk, visual appearance acceptance, camera promotion, reweighting or refit."
+}

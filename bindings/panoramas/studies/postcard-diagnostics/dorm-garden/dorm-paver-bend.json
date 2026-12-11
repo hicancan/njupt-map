@@ -1,0 +1,540 @@
+{
+  "scene": "xl_gro_huayuan",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "what_was_seen": "Two staggered rows of plain rectangular stone slabs, in both front and back photos. Their central seam curves in both directions. Independently the same type of winding paving is identifiable west/southwest of the traffic island in the dormitory aerial. The frontmost curb offers a third type of evidence, but it is partly screened by passers-by. Do not assume a particular numbered slab matches across views or treat the transferred roof as control.",
+  "method": "Digitized the paver centre axis in the independent aerial grid, step 0.10 m, before fitting the ground seams; translation from the island-centred aerial datum is inherited, so the entire island cannot be called an independent datum. Two camera tilt alternatives separately taken from lamp/jamb combinations, independent of path. Route starting neighbourhood from existing island/trunk-avenue study; no global uniqueness assertion. Fit ground X,Y,eye height and yaw against only the front and back path pixels. Check street direction, island and curb separately. Outputs are source diagnostics and not engine camera bindings.",
+  "source_faces": "Same private source hash registry as dorm-registration.json; ground plumbs in dorm-roof-grade.json. No absolute survey.",
+  "raw_ortho_x0_y0": [
+    156,
+    192
+  ],
+  "overhead_path_u_v": [
+    [
+      90,
+      0
+    ],
+    [
+      85,
+      24
+    ],
+    [
+      79,
+      52
+    ],
+    [
+      75,
+      80
+    ],
+    [
+      76,
+      112
+    ],
+    [
+      70,
+      141
+    ],
+    [
+      64,
+      165
+    ],
+    [
+      54,
+      190
+    ],
+    [
+      48,
+      212
+    ],
+    [
+      51,
+      234
+    ],
+    [
+      58,
+      252
+    ],
+    [
+      69,
+      272
+    ],
+    [
+      78,
+      293
+    ],
+    [
+      89,
+      314
+    ],
+    [
+      104,
+      337
+    ],
+    [
+      116,
+      359
+    ],
+    [
+      127,
+      378
+    ],
+    [
+      141,
+      399
+    ],
+    [
+      148,
+      416
+    ],
+    [
+      158,
+      437
+    ],
+    [
+      172,
+      462
+    ],
+    [
+      185,
+      482
+    ],
+    [
+      195,
+      504
+    ],
+    [
+      206,
+      522
+    ],
+    [
+      219,
+      539
+    ],
+    [
+      233,
+      560
+    ],
+    [
+      241,
+      581
+    ],
+    [
+      258,
+      598
+    ],
+    [
+      274,
+      610
+    ],
+    [
+      289,
+      626
+    ],
+    [
+      309,
+      641
+    ],
+    [
+      331,
+      655
+    ],
+    [
+      349,
+      665
+    ],
+    [
+      375,
+      684
+    ],
+    [
+      392,
+      694
+    ],
+    [
+      414,
+      710
+    ],
+    [
+      430,
+      728
+    ]
+  ],
+  "seam_ground_pixels800": {
+    "f": [
+      [
+        391,
+        428
+      ],
+      [
+        401,
+        437
+      ],
+      [
+        411,
+        445
+      ],
+      [
+        419,
+        454
+      ],
+      [
+        423,
+        464
+      ],
+      [
+        428,
+        479
+      ],
+      [
+        431,
+        497
+      ],
+      [
+        437,
+        520
+      ],
+      [
+        437,
+        540
+      ],
+      [
+        437,
+        560
+      ],
+      [
+        436,
+        585
+      ],
+      [
+        434,
+        610
+      ],
+      [
+        433,
+        645
+      ],
+      [
+        434,
+        700
+      ],
+      [
+        432,
+        753
+      ]
+    ],
+    "b": [
+      [
+        502,
+        422
+      ],
+      [
+        498,
+        432
+      ],
+      [
+        494,
+        442
+      ],
+      [
+        491,
+        453
+      ],
+      [
+        488,
+        466
+      ],
+      [
+        485,
+        480
+      ],
+      [
+        485,
+        502
+      ],
+      [
+        484,
+        522
+      ],
+      [
+        482,
+        545
+      ],
+      [
+        481,
+        567
+      ],
+      [
+        480,
+        589
+      ],
+      [
+        480,
+        610
+      ],
+      [
+        479,
+        645
+      ],
+      [
+        476,
+        700
+      ],
+      [
+        474,
+        741
+      ]
+    ]
+  },
+  "front_curb_pixels800": [
+    [
+      408,
+      401
+    ],
+    [
+      421,
+      402.25
+    ],
+    [
+      445,
+      402.5
+    ],
+    [
+      472,
+      402.5
+    ],
+    [
+      483,
+      402
+    ]
+  ],
+  "ground_plumb_fits_pitch_roll_deg": [
+    [
+      -1.59273,
+      -3.53537
+    ],
+    [
+      -1.71668,
+      -3.81377
+    ]
+  ],
+  "start": [
+    175.324,
+    144.312,
+    1.6,
+    136.5
+  ],
+  "reference_screenings": {
+    "island_rim_observed_left_right_u_interval800": [
+      [
+        349,
+        368
+      ],
+      [
+        521,
+        531
+      ]
+    ],
+    "avenue_corridor_u800": [
+      470,
+      494
+    ]
+  },
+  "limits": "Plumb endpoint uncertainty, changing seasons, unmeasured paver/curb height, ground terrain gradient and local aerial datum matter. The near and far segments of one path are not separate objects. No game comparison or walk or visualPose acceptance.",
+  "results": [
+    {
+      "fit_model": "DEM",
+      "plumb_pitch_roll_deg": [
+        -1.59273,
+        -3.53537
+      ],
+      "xy_height_above_ground_yaw": [
+        175.379,
+        144.5562,
+        1.4484,
+        138.9189
+      ],
+      "eye_project_z_m": -13.8953,
+      "fit_jac_rank": 4,
+      "active_bounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "front_path_med_max_deg": [
+        0.6893,
+        6.085
+      ],
+      "back_path_med_max_deg": [
+        0.8034,
+        1.636
+      ],
+      "paver_range_m": [
+        2.1555,
+        35.2528
+      ],
+      "outside_digitized_path_count": 0,
+      "predicted_plan_rim_u800": [
+        358.3796,
+        517.4006
+      ],
+      "predicted_avenue_u800_parallel_then_endpoint": [
+        475.6218,
+        467.763
+      ],
+      "outer_front_curb_vertical_pixel_errors_native800": [
+        -4.6349,
+        -5.9922,
+        -6.8346,
+        -7.6692,
+        -7.6831
+      ]
+    },
+    {
+      "fit_model": "local_horizontal",
+      "plumb_pitch_roll_deg": [
+        -1.59273,
+        -3.53537
+      ],
+      "xy_height_above_ground_yaw": [
+        175.327,
+        144.7167,
+        1.8544,
+        139.4747
+      ],
+      "eye_project_z_m": -13.4894,
+      "fit_jac_rank": 4,
+      "active_bounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "front_path_med_max_deg": [
+        0.4426,
+        5.248
+      ],
+      "back_path_med_max_deg": [
+        1.0225,
+        7.5649
+      ],
+      "paver_range_m": [
+        2.7413,
+        43.3934
+      ],
+      "outside_digitized_path_count": 0,
+      "predicted_plan_rim_u800": [
+        355.7404,
+        514.6404
+      ],
+      "predicted_avenue_u800_parallel_then_endpoint": [
+        471.6005,
+        464.0063
+      ],
+      "outer_front_curb_vertical_pixel_errors_native800": [
+        -0.584,
+        -1.8901,
+        -2.7958,
+        -3.6727,
+        -3.8325
+      ]
+    },
+    {
+      "fit_model": "DEM",
+      "plumb_pitch_roll_deg": [
+        -1.71668,
+        -3.81377
+      ],
+      "xy_height_above_ground_yaw": [
+        175.4043,
+        144.5255,
+        1.4205,
+        138.8374
+      ],
+      "eye_project_z_m": -13.9236,
+      "fit_jac_rank": 4,
+      "active_bounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "front_path_med_max_deg": [
+        0.6794,
+        6.4214
+      ],
+      "back_path_med_max_deg": [
+        0.715,
+        1.6075
+      ],
+      "paver_range_m": [
+        2.1104,
+        35.2835
+      ],
+      "outside_digitized_path_count": 0,
+      "predicted_plan_rim_u800": [
+        358.4902,
+        517.6034
+      ],
+      "predicted_avenue_u800_parallel_then_endpoint": [
+        476.1206,
+        468.1985
+      ],
+      "outer_front_curb_vertical_pixel_errors_native800": [
+        -6.8766,
+        -8.265,
+        -9.1562,
+        -10.0453,
+        -10.0748
+      ]
+    },
+    {
+      "fit_model": "local_horizontal",
+      "plumb_pitch_roll_deg": [
+        -1.71668,
+        -3.81377
+      ],
+      "xy_height_above_ground_yaw": [
+        175.3499,
+        144.6969,
+        1.8477,
+        139.4708
+      ],
+      "eye_project_z_m": -13.4965,
+      "fit_jac_rank": 4,
+      "active_bounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "front_path_med_max_deg": [
+        0.6186,
+        5.2081
+      ],
+      "back_path_med_max_deg": [
+        1.0253,
+        8.1478
+      ],
+      "paver_range_m": [
+        2.7271,
+        44.1634
+      ],
+      "outside_digitized_path_count": 0,
+      "predicted_plan_rim_u800": [
+        355.381,
+        514.3479
+      ],
+      "predicted_avenue_u800_parallel_then_endpoint": [
+        471.5346,
+        463.8966
+      ],
+      "outer_front_curb_vertical_pixel_errors_native800": [
+        -2.6058,
+        -3.9408,
+        -4.9074,
+        -5.8422,
+        -6.0364
+      ]
+    }
+  ]
+}

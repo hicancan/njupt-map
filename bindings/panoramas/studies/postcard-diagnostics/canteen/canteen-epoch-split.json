@@ -1,0 +1,172 @@
+{
+  "format": "canteen-physical-epoch-comparison/1",
+  "scene": "xl_gro_n1st",
+  "status": "reference_correction_and_historic_geometry_fingerprint_only",
+  "article": {
+    "title": "“食”全“食”美，南邮食堂又双叒叕翻新啦！",
+    "url": "https://hqjt.njupt.edu.cn/2022/0831/c4999a225248/page.htm",
+    "published": "2022-08-31",
+    "html_sha256_at_inspection": "407ce2305bb8e3f4e9fdbbf1cfd1ed2ad64b9e21c7e850aa72c0f5527cac9399",
+    "paired_figure_caption": "仙林校区南一食堂"
+  },
+  "native_public_evidence": [
+    {
+      "article_image_index_in_caption_group": 1,
+      "original_url": "https://hqjt.njupt.edu.cn/_upload/article/images/16/04/835463864828ae35205451a0ec07/8151b2c3-1785-4225-90a4-8a0fb94bd0c4.png",
+      "size": [
+        866,
+        578
+      ],
+      "original_sha256": "98626f953066792601b93a6384558b9b897b94952f615dd79d987eb00289ff66",
+      "decoded_seen": "近景：橙色长方灯牌白字“第一食堂”，右上有 DEBO 标记，开敞玻璃门内可见室内灯带。两侧绿墙和金棕色竖框；看不到整栋楼、阶梯、两座空拍中的完整六柱列，不能将此入口分配给 /01 或 /06。",
+      "superseded_preview_not_evidence": "能看到凸出的黑色宽矩形门头、两侧黑色高门柱、楼梯边的竖向灯条、中央全高玻璃开间、成行深色窗带及宽台阶。浅色原有通高柱和水平檐线在黑色门头两侧仍露出。"
+    },
+    {
+      "article_image_index_in_caption_group": 2,
+      "original_url": "https://hqc.njupt.edu.cn/_upload/article/images/16/04/835463864828ae35205451a0ec07/0de3a785-66f3-4b89-b19f-606a0859a794.png",
+      "size": [
+        866,
+        577
+      ],
+      "original_sha256": "0a0ac52bafd0e11fc47c82a5d39308d5ed1fae67f069a9ddf0fc7240905512d0",
+      "decoded_seen": "室内：亮色圆盘吊顶、原木色桌椅、分隔板、柱上的纵向灯带、落地窗。没有门外台阶/门廊或黑色外门头，不用于外景、相机或层高。",
+      "superseded_preview_not_evidence": "可辨中央门两侧各一根竖向“南京邮电大学”灯字，顶部黑色深槽与平行线形灯，后面是分格玻璃；门槛前至少有多道连续浅色踏面。"
+    }
+  ],
+  "geometry_fingerprint": {
+    "scene_order": [
+      "xl_gro_n1st/f",
+      "xl_air_jxlq/r",
+      "xl_air_nanmen/f"
+    ],
+    "source_pixel_x_800": [
+      [
+        123.5,
+        226.0,
+        320.5,
+        499.5,
+        586.0,
+        674.0
+      ],
+      [
+        430.8,
+        435.8,
+        440.8,
+        450.8,
+        455.8,
+        460.2
+      ],
+      [
+        14.4,
+        23.1,
+        31.6,
+        48.5,
+        56.6,
+        64.5
+      ]
+    ],
+    "pinned_private_source": "85768499bc303656574d180da65413a133bb1f40",
+    "private_face_rgb_sha256": {
+      "xl_air_jxlq/r": "85a0f7bae44ae0a1c4e0dde636605601fa60ebe86cdbf1e64f28389ccfe683f4",
+      "xl_air_nanmen/f": "00fc4563638778746e1bac0e5981ee307800b0805140c99187af8dbe961a322a",
+      "xl_gro_n1st/f": "e965482846a14a3d025bce218daf0b00961d9764cd5fe2aa6a81a8b62a04581b"
+    },
+    "method": "Projective line cross-ratio of ordered homologous six pier axes on the same facade. Compare 15 correlated ordered quadruples per view, not 15 independent controls. Column centres are a visual approximate projection to a common horizontal band. Hypotheses are uniform versus each of five distinct locations for a nominally doubled bay. Errors in natural logarithm of cross-ratio, dimensionless. This only recognizes the frontage layout, not the absolute position, renovation date or present state.",
+    "models": {
+      "uniform": {
+        "mean_abs_log_crossratio": [
+          0.1122,
+          0.10498,
+          0.11211
+        ],
+        "max_abs_log_crossratio": [
+          0.28853,
+          0.31036,
+          0.30635
+        ]
+      },
+      "wide_gap_1": {
+        "mean_abs_log_crossratio": [
+          0.13846,
+          0.14147,
+          0.14188
+        ],
+        "max_abs_log_crossratio": [
+          0.39389,
+          0.41572,
+          0.41171
+        ]
+      },
+      "wide_gap_2": {
+        "mean_abs_log_crossratio": [
+          0.17777,
+          0.17916,
+          0.17621
+        ],
+        "max_abs_log_crossratio": [
+          0.40078,
+          0.41572,
+          0.41171
+        ]
+      },
+      "wide_gap_3": {
+        "mean_abs_log_crossratio": [
+          0.00859,
+          0.01039,
+          0.0027
+        ],
+        "max_abs_log_crossratio": [
+          0.01774,
+          0.04167,
+          0.00625
+        ]
+      },
+      "wide_gap_4": {
+        "mean_abs_log_crossratio": [
+          0.17772,
+          0.16914,
+          0.17585
+        ],
+        "max_abs_log_crossratio": [
+          0.40062,
+          0.41572,
+          0.41171
+        ]
+      },
+      "wide_gap_5": {
+        "mean_abs_log_crossratio": [
+          0.13872,
+          0.15067,
+          0.14298
+        ],
+        "max_abs_log_crossratio": [
+          0.39389,
+          0.41572,
+          0.41171
+        ]
+      }
+    },
+    "selected": "wide_gap_3",
+    "other_epoch_comparison": "Two contemporary-to-publication original images do not show the four or more persistent exterior axes needed for this test; no cross-era pier match asserted."
+  },
+  "conclusion": {
+    "accepted": "Historic ground and both aerials share the centred wide structural bay. The school identifies both public photos as 南一 in a 2022 article; the former supplied no surveyed position and the latter no exterior at all.",
+    "excluded": "No black facade is supported by these two original images. Publication dates are not capture dates; no claim for present-day finish. The building label does not identify the same doorway, nor a complete camera.",
+    "formally_added_poses": 0,
+    "remaining_verge_gaps_deg": [
+      21.85544,
+      29.3589
+    ]
+  },
+  "other_inspection_photo": {
+    "source": "https://www.njupt.edu.cn/_upload/article/images/d9/34/4225c9004efd8ff93b969f2f5c14/ffc721c9-df02-4389-b063-64cfbafc693d.jpg",
+    "article": "https://www.njupt.edu.cn/2022/0830/c17117a225206/page.htm",
+    "published": "2022-08-30",
+    "size": [
+      799,
+      600
+    ],
+    "original_sha256": "1fa0c91e2facdef9c437e5fd34676e8948a51671de984753e9fcc41908bd999c",
+    "decoded_seen": "餐饮窗口、木格顶、竖向发光柱、木桌椅和室内参观人员。不能用于建筑外景、路口或门头。"
+  }
+}

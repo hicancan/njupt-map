@@ -1,0 +1,449 @@
+{
+  "scene": "xl_gro_flower",
+  "status": "independent_width_disambiguation_only_no_station",
+  "source_repo": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "appearance": "From the blossoms the low grey rooftop headhouse presents two separated horizontal bands of narrow windows on its front face. The same front face and sloped-in-perspective east return can be seen above the continuous southern teaching facade from inside the south gate. Outside the gate the west and east ends fall on adjacent cube faces. The gate crops show the same right-hand setback and separated strips; inscription and building ID are not inferred. Use the two ends of one coping as one held object, not as two independent buildings.",
+  "reference_stations": {
+    "xl_gro_nm": {
+      "xy_m": [
+        59.64092,
+        -883.24933
+      ],
+      "z_m": -15.57983,
+      "cube_rdf_to_enu": [
+        [
+          0.99998,
+          0.00597,
+          0.00265
+        ],
+        [
+          -0.00268,
+          0.00635,
+          0.99998
+        ],
+        [
+          0.00595,
+          -0.99996,
+          0.00637
+        ]
+      ],
+      "status": "supported_pose",
+      "fit_angle_deg": {
+        "n": 5,
+        "median": 0.15033,
+        "rms": 0.30184,
+        "p90": 0.45961,
+        "max": 0.48449
+      },
+      "holdout_angle_deg": {
+        "n": 5,
+        "median": 1.15822,
+        "rms": 1.87322,
+        "p90": 2.77252,
+        "max": 3.79212
+      }
+    },
+    "xl_gro_nmwai": {
+      "xy_m": [
+        58.22738,
+        -828.47118
+      ],
+      "z_m": -15.96136,
+      "cube_rdf_to_enu": [
+        [
+          -0.99838,
+          -0.00245,
+          0.05676
+        ],
+        [
+          -0.05681,
+          0.05171,
+          -0.99704
+        ],
+        [
+          -0.00049,
+          -0.99866,
+          -0.05177
+        ]
+      ],
+      "status": "supported_pose",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 3.87203,
+        "rms": 4.6443,
+        "p90": 6.45202,
+        "max": 6.53313
+      },
+      "holdout_angle_deg": {
+        "n": 13,
+        "median": 1.33327,
+        "rms": 1.73535,
+        "p90": 2.46279,
+        "max": 2.57443
+      }
+    }
+  },
+  "controls": [
+    {
+      "part": "west corner of long upper coping",
+      "flower": {
+        "face": "b",
+        "uv800": [
+          228.5,
+          315.5
+        ],
+        "native_px": [
+          915.5,
+          1263.5
+        ],
+        "native_width": 3200,
+        "face_rgb_sha256": "d7185927896bdcc53ab51a4ffcd41b6a21455f5865f4c9a58a9185c067aba42b",
+        "source_tile": "panos/xl_flower.tiles/b/l3/3/l3_b_3_2.jpg",
+        "source_tile_sha256": "1cf7c7c1673ef4946aaee891d6093d08e7238e822f8f76915ba16a3054a40bf1"
+      },
+      "inside": {
+        "face": "f",
+        "uv800": [
+          128.25,
+          322.8
+        ],
+        "native_px": [
+          514.5,
+          1292.7
+        ],
+        "native_width": 3200,
+        "face_rgb_sha256": "4162af9ef826644845939e10fa3981e08e4f359d06e2dcab4bc313fa908f7b44",
+        "source_tile": "panos/xl_nm.tiles/f/l3/3/l3_f_3_2.jpg",
+        "source_tile_sha256": "29688917023ba9eac5271ada3941da6d86cfb61abb4239bfb14d88ad0974b942"
+      },
+      "outside": {
+        "face": "r",
+        "uv800": [
+          775,
+          282.1
+        ],
+        "native_px": [
+          1736.62,
+          632.52
+        ],
+        "native_width": 1792,
+        "face_rgb_sha256": "4a107dbd6c1a32456394d8bf333ab96f8d8b2c8894f78136658b2924d544e818",
+        "source_tile": "panos/nanmen1.tiles/r/l2/2/l2_r_2_4.jpg",
+        "source_tile_sha256": "67e782d196f0a971a95247ac3d6d59de1ce72860c8aeaa1c43b8cecb9a2f797b"
+      }
+    },
+    {
+      "part": "east corner of same coping (roof turns away)",
+      "flower": {
+        "face": "b",
+        "uv800": [
+          263.5,
+          317.9
+        ],
+        "native_px": [
+          1055.5,
+          1273.1
+        ],
+        "native_width": 3200,
+        "face_rgb_sha256": "d7185927896bdcc53ab51a4ffcd41b6a21455f5865f4c9a58a9185c067aba42b",
+        "source_tile": "panos/xl_flower.tiles/b/l3/3/l3_b_3_3.jpg",
+        "source_tile_sha256": "77615be854233cd8e99fcf8f7963c926c7d124bad088e5b37c7f5433c9607ef2"
+      },
+      "inside": {
+        "face": "f",
+        "uv800": [
+          153.8,
+          323.4
+        ],
+        "native_px": [
+          616.7,
+          1295.1
+        ],
+        "native_width": 3200,
+        "face_rgb_sha256": "4162af9ef826644845939e10fa3981e08e4f359d06e2dcab4bc313fa908f7b44",
+        "source_tile": "panos/xl_nm.tiles/f/l3/3/l3_f_3_2.jpg",
+        "source_tile_sha256": "29688917023ba9eac5271ada3941da6d86cfb61abb4239bfb14d88ad0974b942"
+      },
+      "outside": {
+        "face": "b",
+        "uv800": [
+          16.5,
+          276
+        ],
+        "native_px": [
+          37.58,
+          618.86
+        ],
+        "native_width": 1792,
+        "face_rgb_sha256": "8550a9385b2961732e37bc4047483982a9e673e2457bb1302fa5637f552ee62a",
+        "source_tile": "panos/nanmen1.tiles/b/l2/2/l2_b_2_1.jpg",
+        "source_tile_sha256": "f3ce70907c321f708b09ae7658664de0127197ee63948bbd21d3a159181b0e25"
+      }
+    }
+  ],
+  "source_files_sha256": {
+    "bindings/panoramas/ground.json": "747e98a0a8e9e1ac341a0d8578f7a8458fc970ab8eb9d9db902c71b1510bf82f",
+    "bindings/panoramas/ground-visual.json": "63e4bc59671a23fdfec3d1c4857e48c61899d4fe525c6c9aa14482b5d9a06873"
+  },
+  "conditional_prior_sha256": "c43dbec48c8f98ba3181302f3c7ffcaf4deead9dff434ac5913bc1c2ca8e6906",
+  "result": {
+    "stereo": [
+      {
+        "point_xyz_m": [
+          -20.54514,
+          -764.06997,
+          8.51049
+        ],
+        "closest_ray_gap_m": 2.10434,
+        "crossing_angle_deg": 16.90516,
+        "ranges_m": [
+          145.64599,
+          104.64444
+        ]
+      },
+      {
+        "point_xyz_m": [
+          -13.48703,
+          -763.19186,
+          8.4798
+        ],
+        "closest_ray_gap_m": 1.97474,
+        "crossing_angle_deg": 16.55949,
+        "ranges_m": [
+          142.61616,
+          100.00402
+        ]
+      }
+    ],
+    "width_m": 7.11258,
+    "baseline_m": 54.79771,
+    "observed_width_deg": 4.28938,
+    "stations": {
+      "xl_air_nanmen_hotspot": {
+        "xyz_conditional_m": [
+          -13.23535,
+          -855.09997,
+          -15.08465
+        ],
+        "predicted_width_deg": 4.29545,
+        "width_minus_seen_deg": 0.00606,
+        "absolute_fit_angular_mismatch_deg": [
+          7.07487,
+          7.07757
+        ],
+        "signed_azimuth_mismatch_deg": [
+          6.27016,
+          6.33563
+        ]
+      },
+      "xl_air_jxlq_hotspot": {
+        "xyz_conditional_m": [
+          -11.79694,
+          -810.45946,
+          -15.39116
+        ],
+        "predicted_width_deg": 7.70227,
+        "width_minus_seen_deg": 3.41289,
+        "absolute_fit_angular_mismatch_deg": [
+          15.92563,
+          16.39224
+        ],
+        "signed_azimuth_mismatch_deg": [
+          0.18171,
+          4.44475
+        ]
+      },
+      "near_annex_conditional": {
+        "xyz_conditional_m": [
+          -19.1265,
+          -853.8331,
+          -15.16738
+        ],
+        "predicted_width_deg": 4.32347,
+        "width_minus_seen_deg": 0.03408,
+        "absolute_fit_angular_mismatch_deg": [
+          10.43809,
+          10.46397
+        ],
+        "signed_azimuth_mismatch_deg": [
+          9.95577,
+          10.05274
+        ]
+      }
+    }
+  },
+  "stress": {
+    "description": "Deterministic reading/pose perturbation, not confidence bounds. Per feature and view ±0.65 px/800. For each trial, each accepted gate gets its own small rigid rotation shared by both corners, with random unit axis and angle uniformly up to the stated limit; positions left fixed. Does not model common gate calibration bias or wrong identity.",
+    "series": {
+      "pick_only": {
+        "draws": 1024,
+        "south_closer_count": 1024,
+        "min_and_max_abs_errors_deg": [
+          [
+            0.0005,
+            0.6476
+          ],
+          [
+            2.3755,
+            4.3637
+          ]
+        ],
+        "advantage_south_deg_q05_q50_q95": [
+          2.4589,
+          3.3761,
+          3.6405
+        ]
+      },
+      "pick_plus_independent_one_deg_reference_rotations": {
+        "draws": 1024,
+        "south_closer_count": 1024,
+        "min_and_max_abs_errors_deg": [
+          [
+            0.0,
+            0.7276
+          ],
+          [
+            2.0268,
+            4.7676
+          ]
+        ],
+        "advantage_south_deg_q05_q50_q95": [
+          2.3608,
+          3.3081,
+          3.8496
+        ]
+      },
+      "pick_plus_independent_two_deg_reference_rotations": {
+        "draws": 1024,
+        "south_closer_count": 1024,
+        "min_and_max_abs_errors_deg": [
+          [
+            0.0005,
+            0.8718
+          ],
+          [
+            1.4758,
+            5.4838
+          ]
+        ],
+        "advantage_south_deg_q05_q50_q95": [
+          2.1057,
+          3.2752,
+          4.1675
+        ]
+      }
+    }
+  },
+  "independent_plumb_trial": {
+    "source": "Native 3200px faces. Pixel centres reported at equivalent width 800. Window sash, separate open pavilion and street lamp inspected in original. Short unobscured lamp is a qualitative tilt check, not a surveyed bearing or grade. Horizontal control fixed at previous annex vanishing point; roof-box observations never fit attitude.",
+    "segments": [
+      {
+        "feature": "east annex, slim sash mullion",
+        "role": "fit",
+        "face": "r",
+        "pixels": [
+          [
+            433.75,
+            363
+          ],
+          [
+            433.42,
+            391
+          ]
+        ]
+      },
+      {
+        "feature": "separate two-storey open pavilion, west exposed vertical edge",
+        "role": "fit",
+        "face": "b",
+        "pixels": [
+          [
+            124.5,
+            337
+          ],
+          [
+            124.25,
+            347
+          ]
+        ]
+      },
+      {
+        "feature": "streetlight shaft over foliage, short unobscured segment",
+        "role": "holdout",
+        "face": "b",
+        "pixels": [
+          [
+            94.3,
+            355
+          ],
+          [
+            94.2,
+            361
+          ]
+        ]
+      },
+      {
+        "feature": "transverse building rear (not the rounded annex), left masonry jamb",
+        "role": "holdout",
+        "face": "r",
+        "pixels": [
+          [
+            334.25,
+            360
+          ],
+          [
+            333.3,
+            381
+          ]
+        ]
+      }
+    ],
+    "fit_pitch_roll_deg": [
+      -0.58855,
+      1.02529
+    ],
+    "held_vertical_out_of_plane_deg": [
+      0.41347,
+      2.14323
+    ],
+    "held_names": [
+      "streetlight shaft over foliage, short unobscured segment",
+      "transverse building rear (not the rounded annex), left masonry jamb"
+    ],
+    "prior_heading_after_plumb_deg": 192.29774,
+    "stations": {
+      "xl_air_nanmen_hotspot": {
+        "signed_azimuth_mismatch_deg": [
+          6.4914,
+          6.5552
+        ],
+        "absolute_angle_error_deg": [
+          7.19523,
+          7.15895
+        ]
+      },
+      "xl_air_jxlq_hotspot": {
+        "signed_azimuth_mismatch_deg": [
+          0.40295,
+          4.66431
+        ],
+        "absolute_angle_error_deg": [
+          15.79351,
+          16.2291
+        ]
+      },
+      "near_annex_conditional": {
+        "signed_azimuth_mismatch_deg": [
+          10.17701,
+          10.2723
+        ],
+        "absolute_angle_error_deg": [
+          10.58812,
+          10.5856
+        ]
+      }
+    }
+  },
+  "decision": "Two distinct tests: (1) rotation-free rooftop span and earlier near-annex silhouette both prefer the SOUTH candidate. (2) the frozen annex-derived angle does not predict the absolute roof-box bearing. Confidence in choosing south does not license the conditional XY, heading, eye height or a full pose. Accepted gate stations share a campus frame and have their own sizeable residuals. Two ends are ONE landmark. No continuously identifiable common near-ground toe is visible through the flowering canopy. Do not use the roof as an eye-level tie or fit away its discrepancy.",
+  "final_pose": null
+}
