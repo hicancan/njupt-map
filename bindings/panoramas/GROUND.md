@@ -1,0 +1,31 @@
+# Quantifying a ground viewpoint, not guessing a look-at target
+
+Rebuild in this order, without downloading the photograph JPEGs:
+
+```
+uv run python -m src.bindings.panorama_air
+uv run python -m src.bindings.panorama_visual
+uv run python -m src.bindings.panorama_ground
+uv run --with pytest python -m pytest -q tests/test_panorama_ground.py tests/test_panorama_visual.py
+```
+
+The original photos are inspection evidence; numerical controls retain source cube-face hashes, face/pixel conventions and their fit/holdout roles. World geometry reads only authored layers. Ground estimates write only **bindings**. All coordinate estimates use the campus-local UTM 50N grid, vertical metres relative to the 33.5 m datum; grid north is not true north. The rotation matrix columns are the cube's right, down and front axes expressed in east, north and up. Integer pixel indices are centres (the first centre is 0); thumbnail coordinates use the same convention.
+
+## Two entirely different measurements
+
+- `ground.json` retains all 56 ground scenes, whether there are any usable rays or not. `status` refers **only** to aerial markers. Intersect each source bearing with the first crossing of the continuous campus terrain, plus an assumed 1.6 m destination eye height. Also report the displacement if the marker instead targets a foot. Pitch is downward positive. Past-nadir markers reverse their horizontal bearing; no pitch clipping. This is a view-tour **navigation icon**, not a ground control point.
+- 53 downward icon observations reach 35 scenes: 20 single-source and 15 multisource, 21 scenes with no source. Choose angular residuals on the unit sphere, minimizing robust chord distances. All-source fit does not itself validate anything. Hold one complete aerial camera out, refit the others, then compare to its direction and to its separate terrain intercept. Declare at most a coarse independent *position* if **all** independents agree (pairwise ≤10 m and every holdout ≤2°). Incoming markers can never observe ground yaw. With the five-view nadir refinement at 81ac06d there are zero marker-only scenes passing both checks. Across the 33 withheld observations the median horizontal discrepancy is 44.58 m and the median spherical discrepancy 4.47°; not the actual error at every station. The aggregate excludes single-ray sites whose internal residual is necessarily zero.
+- The catalogue did not record ground interlinks. The public viewer's runtime adds 3 one-way directions; all have vertical angle 22.87°, two share the exact same 0.35° bearing. There are no reciprocal observations. Record these as editorial navigation, not as surveys of a building interior. Default look-at is relative to its own panorama, not absolute heading.
+- `ground-visual.json` uses actual pixels on the **ground** photo tied to independent landmarks. `pose_status` in the main index reflects this different method. Only `supported_pose` may be used as a coarse full pose for rendering; a diagnostic is retained but is not a valid match. Ground pose is not geometry/appearance acceptance.
+
+## Current ground controls and limits
+
+| Ground scene | Fit | Held back entirely | Outcome |
+|---|---|---|---|
+| 文苑路路口 | Centreline bottoms of 3 photographed flags + 2 opposite verge corners tied to south-gate nadir; two straight flagpole axes level the cube; only west verge sets height | All 4 authored gate-column bearings and 腾飞石 bearing, centre pole for vertical, east verge and stone foot for height | Full approximate pose, [59.64, −883.25, −15.58] m, front grid yaw 0.15°. 5 bearing holdouts RMS 1.87°, max 3.79°; two independent height checks differ by −0.14/+0.02 m. Local eye height ~1.00 m. Nadir has its own 8-corner independent holdout of 1.53 m RMS. |
+| 南门广场 | 6 measured shaft bearings on the real structure | 2 other shaft bearings (same object) and 教1 east eave (separate object) | Planar candidate only; 3 held bearings RMS 4.85°, no reliably measured vertical pose; real gate has intermediate columns absent from the model. |
+| 图书馆彩虹台阶 | Free six-axis camera on front crown and first step | Complete canopy (2 tips) and the two outboard wings on separate side faces | 0.95° fitting RMS, but 10.62° RMS on independent objects and implied eye ~16.17 m above grade. **Reject**, do not compare scenes from this camera. |
+
+For the working full-pose designation, inspect rank, separate objects, angular RMS ≤2°/max ≤4°, held vertical direction ≤1°, two separate withheld height discrepancies ≤0.30 m, and fitted eye 0.5–2.5 m above the local grade. These are engineering screening limits, not camera survey confidence intervals or a guarantee of pixel alignment. The plumb/surface method **does not assume** the height of a flag plinth or a nominal human. Height checks share the same authored terrain datum; they cannot detect a common datum or surface-model shift. The shafts/crown/toe in these checks are model geometry, not ground survey monuments. `visual_vs_aerial_ray_m` records disagreement between the independently recovered ground pose and each aerial navigation marker.
+
+For `xl_gro_nm`, bearing inputs are linked to separate face and scale per tie. The two opposing verge corners provide translation/heading geometry in addition to the nearly collinear mast bases. Plumb lines are measured on full-resolution front-face scanlines 500 and 1200; `surface_height_ties` use the centreline of the visible ground/curb contact rather than the top of a flag base. South-gate and library source pick notes are in `visual/`. Unknown scenes are listed explicitly; never infer an adjacent door/camera, building ID, orientation or elevation from the scene's title. Future data must re-bind controls if registered source map/terrain inputs change.

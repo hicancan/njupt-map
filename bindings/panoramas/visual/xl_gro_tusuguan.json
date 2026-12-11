@@ -1,0 +1,151 @@
+{
+  "scene": "xl_gro_tusuguan",
+  "face_sha256": {
+    "f": "ccc33b66cb7f46ef84fab7e4a6e67db4297882bace0f6f452263e66554f4b2fa",
+    "l": "3a62fef24d7f743b7accc78356aefa0155f51d7a693a2a8ce901653a2983a87d",
+    "r": "590aa1cb6f45a01a175c28a914da86648a1e20ccf1b044aa697bf178ee057f61"
+  },
+  "width": 3584,
+  "fit_kind": "full_pose",
+  "seed_xyz_m": [
+    35,
+    -193,
+    -13.4
+  ],
+  "building_ids": [
+    "仙林/图书馆"
+  ],
+  "basis": "Manually picked on the original panorama. Northwest/southwest front crown vertices (form 77), west entrance first riser ends reconstructed from terrain-grade transition and form 44 transverse bounds ±1 riser. Withhold the entire canopy, using terraced_atrium.canopy on form 45 centred on glass axis. Vertical base from bindings/terrain/axis-entries/receipts.json library profile 36 landing minus 5.22 m; no generated screenshots used in fit. Hold out opposite panorama faces with two outboard wing tips: west outer corners of forms 46/47, picked on separate 850x850 thumbnails. Actual projecting eaves and older model blocks are not the same survey control.",
+  "limit": "Four point fit on two structures; three complete held-out objects, including both wings. Inferred orientation, height and scale must survive physical ground-height and held-out projections. Failure is not a verified pose.",
+  "controls": [
+    {
+      "feature_id": "form/仙林/图书馆/77#0",
+      "group": "crown",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        608,
+        127
+      ],
+      "world_xyz_m": [
+        64.706,
+        -173.275,
+        12.84973
+      ]
+    },
+    {
+      "feature_id": "form/仙林/图书馆/77#75",
+      "group": "crown",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2861,
+        180
+      ],
+      "world_xyz_m": [
+        64.701,
+        -213.657,
+        12.84973
+      ]
+    },
+    {
+      "feature_id": "仙林/图书馆/西入口台阶#north-toe",
+      "group": "first_riser",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        962,
+        2028
+      ],
+      "world_xyz_m": [
+        50.959,
+        -179.28,
+        -14.90527
+      ]
+    },
+    {
+      "feature_id": "仙林/图书馆/西入口台阶#south-toe",
+      "group": "first_riser",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2656,
+        1990
+      ],
+      "world_xyz_m": [
+        50.959,
+        -207.663,
+        -14.90527
+      ]
+    },
+    {
+      "feature_id": "form/仙林/图书馆/45#north",
+      "group": "canopy",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        1253,
+        1323
+      ],
+      "world_xyz_m": [
+        61.04,
+        -179.28075,
+        -5.25027
+      ]
+    },
+    {
+      "feature_id": "form/仙林/图书馆/45#south",
+      "group": "canopy",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        2267,
+        1326
+      ],
+      "world_xyz_m": [
+        61.04,
+        -207.66205,
+        -5.25027
+      ]
+    },
+    {
+      "feature_id": "form/仙林/图书馆/47",
+      "group": "outer_wing_47",
+      "role": "holdout",
+      "face": "l",
+      "width": 850,
+      "pixel": [
+        590,
+        332
+      ],
+      "world_xyz_m": [
+        70.1,
+        -137.88,
+        -2.9502699999999997
+      ]
+    },
+    {
+      "feature_id": "form/仙林/图书馆/46",
+      "group": "outer_wing_46",
+      "role": "holdout",
+      "face": "r",
+      "width": 850,
+      "pixel": [
+        225,
+        322
+      ],
+      "world_xyz_m": [
+        70.1,
+        -249.06,
+        -2.9502699999999997
+      ]
+    }
+  ],
+  "authored_inputs_sha256": {
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/terrain-grade.json": "b128d4ea79dedceaa4919a85de4d618e4c6fba6dd84a115d2d3de7395cd77ba3",
+    "twin/buildings/图书馆.json": "69c130917315a6946afa6a056e6bacfea8b8fd29f1e416ddc15ef3bae00f4459"
+  }
+}
