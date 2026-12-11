@@ -1,5 +1,4 @@
 """Project the authored exterior approach into the existing finished-ground overlay."""
-from collections import defaultdict
 import json
 
 import numpy as np
@@ -10,6 +9,7 @@ from src.map.authored import load_layers, project_local
 from src.map.twin_paving import from_layers
 
 from .format import MISSING, SURFACES
+from .grade_mesh import reconstruct
 from .grade_seams import DRY_FINISHES, envelope, neighbours
 
 
@@ -26,7 +26,7 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
     soft grade without making a new path or overwriting a world feature.
     """
     if not (staged / 'entry_steps.json').is_file():
-        return {}
+        return {}, {}
     layout = json.loads((root / 'map/terrain-grade.json').read_bytes())
     packed = json.loads((staged / 'entry_steps.json').read_bytes())
     registry = {f['properties']['id']: (f['properties']['building'],
@@ -41,7 +41,7 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
     support = fields['building'] == 0
     kinds = DRY_FINISHES | {'green','grass'}
     covers = np.isin(surface,[SURFACES.index(s) for s in kinds])
-    result = {}
+    result, ramps = {}, {}
     # Reuse the already-partitioned, shared forecourt geometry. A routing
     # width names a witness, not the edges of a physical plaza.
     paving=None
@@ -135,14 +135,22 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
         minor,_=envelope(allowed,targets,1,pitch)
         chosen={q:min(hi.get(q,100000),max(lo.get(q,-100000),
                     (major[q]+minor[q]+1)//2)) for q in allowed}
+        def outside_height(q):
+            j, i = ix(q)
+            if (q not in protected and 0 <= j < grid.height and 0 <= i < grid.width
+                    and not wet[j,i] and covers[j,i] and support[j,i]):
+                return int(legacy[j,i])
+
+        # Include unchanged cells within the apron. Otherwise the visible
+        # terrace returns at each same-elevation island or ownership edge.
+        patch = reconstruct(chosen, outside_height, core, STEP)
         for q,y in chosen.items():
             for n in neighbours(*q):
                 if n in chosen and abs(y-chosen[n])>pitch(q,n):
                     raise ValueError(f'{key}: finished approach still has a discontinuity at {q}')
-            if y == legacy[ix(q)]:
-                continue
             j,i=ix(q)
             if q in result:
                 raise ValueError(f'{key}: overlapping supported approaches at {q}')
             result[q]=[y,int(surface[j,i])]
-    return result
+        ramps.update(patch)
+    return result, ramps

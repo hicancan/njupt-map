@@ -13,6 +13,7 @@ from .columns import terrain
 from .format import MISSING, SURFACES, read_planes
 from .grid import Grid
 
+from .grade_mesh import mesh_shape, write_mesh
 from .grade_seams import DRY_FINISHES, solve_fields
 from .entry_approach import entrance_columns
 from .passage_grade import passage_columns
@@ -96,7 +97,7 @@ def plan(root, mod, header, spec=None):
     frozen={(x,z) for x,_,z,*_ in reserved + v['anchors']}
     frozen.update((x,z) for rows in facility['tiles'].values() for x,_,z,k in rows
                   if not facility['names'][k-1].startswith('ink_'))
-    entries=entrance_columns(root,mod,layers,o,grid,p,raw,frozen)
+    entries, ramps=entrance_columns(root,mod,layers,o,grid,p,raw,frozen)
     optional=experiment_cells(spec,root,header,grid,p,raw) if spec is not None else {}
     cells={}
     for section in (passages,entries,optional):
@@ -132,11 +133,21 @@ def plan(root, mod, header, spec=None):
     keys={}
     out=[]
     for (x,z),(top,s) in sorted(cells.items()):
-        y,h=voxel(top)
+        ramp=ramps.get((x,z))
+        if ramp is not None:
+            values, sides=ramp
+            if len(set(values)) == 1 and values[0]%4 == 0:
+                top=values[0]//4
+                ramp=None
+        if ramp is None:
+            y,h=voxel(top)
+        else:
+            y, rel, mesh=mesh_shape(values, sides)
+            h=8 # Only legacy caps read the flat height slot.
         paint=ink.get((x,z),0)
         ii,jj=x-grid.x0,z-grid.z0
-        if y==g[jj,ii] and h==8 and paint==0: continue
-        name=f'fgr_{s}_{h}_{paint:04x}'
+        if ramp is None and y==g[jj,ii] and h==8 and paint==0: continue
+        name=f'fgr_{s}_{h}_{paint:04x}' if ramp is None else f'fgrm_{s}_{mesh[13:]}_{paint:04x}'
         if name not in keys:
             texture=mats['materials'][mats['ground'][SURFACES[s]]]['texture']
             top_texture=f'campus_fgr_{s}_{paint:04x}.png' if paint else texture
@@ -145,6 +156,11 @@ def plan(root, mod, header, spec=None):
                 with Image.open(mod/'textures'/texture) as source:
                     ink_texture(source.convert('RGB'),paint,rgb).save(target)
             keys[name]=[s,h,texture,top_texture]
+            if ramp is not None:
+                model=mod/'models'/f'{mesh}.obj'
+                if not model.exists():
+                    write_mesh(model, rel, sides)
+                keys[name].extend([mesh,rel])
         out.append([x,z,y,name])
     report={'schema':'finished-grade-feasibility/1','units_per_m':UNITS,'nodes':keys,'columns':out}
     (mod/'finished.json').write_text(json.dumps(report,separators=(',',':'))+'\n',
