@@ -98,7 +98,7 @@ def stats(vals):
             "max": rounded(max(v))}
 
 
-def assess(obs, terrain):
+def assess(obs, terrain, eye=EYE_M):
     """Require agreement of ALL usable sources; do not silently drop inconvenient rays."""
     rec = {"status": "unlocated", "reason": "no_usable_aerial_ray", "xy_m": None, "z_m": None,
            "heading_deg": None, "heading_status": "unobserved", "building_id": None,
@@ -111,12 +111,12 @@ def assess(obs, terrain):
         return dict(rec, status="single_ray", reason="no_independent_source")
     sep = [dict(pair=[a.source, b.source], delta=rounded(np.linalg.norm(a.hit[:2]-b.hit[:2])))
            for a, b in combinations(obs, 2)]
-    fit = ground_fit(obs, terrain)
+    fit = ground_fit(obs, terrain, eye=eye)
     rec.update(cross_ray_separations_m=sep, candidate_xy_m=rounded(fit[:2]),
                candidate_z_m=rounded(fit[2]),
                input_angle_errors_deg=[rounded(angle(o.ray, fit-o.origin)) for o in obs])
     for i, held in enumerate(obs):
-        p = ground_fit(obs[:i]+obs[i+1:], terrain)
+        p = ground_fit(obs[:i]+obs[i+1:], terrain, eye=eye)
         rec["source_holdouts"].append({"source": held.source,
                                      "angle_deg": rounded(angle(held.ray, p-held.origin)),
                                      "horizontal_m": rounded(np.linalg.norm(p[:2]-held.hit[:2]))})
@@ -181,7 +181,7 @@ def build(scenes, aerial, terrain, eye=EYE_M):
             row.update(status="hypothesis", xy_m=rounded(hit[:2]), z_m=rounded(hit[2]),
                        foot_vs_eye_xy_m=rounded(np.linalg.norm(hit[:2]-surface[:2])) if surface is not None else None)
             hits[target].append(Observation(k,origin,ray,hit,ath,atv))
-    outputs = {k: dict(assess(hits[k], terrain), title=s["title"], rays=evidence[k]) for k,s in grounds.items()}
+    outputs = {k: dict(assess(hits[k], terrain, eye=eye), title=s["title"], rays=evidence[k]) for k,s in grounds.items()}
     for k, row in outputs.items():
         if row["status"] == "unlocated" and not row["rays"]:
             row["reason"] = "no_incoming_aerial_ray"
@@ -222,14 +222,40 @@ def main():
     scenes = json.loads(catalog.read_bytes())["scenes"]
     terrain = CampusTerrain(args.root)
     out = build(scenes, json.loads(aerial.read_bytes())["scenes"], terrain)
+    runtime = args.root/"bindings/panoramas/runtime-reference.json"
+    inputs=[catalog,aerial,runtime]
+    meta=json.loads(runtime.read_bytes())["scenes"]
+    runtime_icons=[]
+    for key in sorted(out):
+        for icon in meta[key].get("scene_navigation_icons",[]):
+            runtime_icons.append({"source":key,**icon,"use":"excluded_editorial_navigation_icon"})
+    visual_path=args.root/"bindings/panoramas/ground-visual.json"
+    visual=json.loads(visual_path.read_bytes())["scenes"]
+    inputs.append(visual_path)
     summary = summarize(out)
+    for key, row in out.items():
+        v=visual.get(key)
+        row["visual_binding"]=f"ground-visual.json#{key}" if v else None
+        row["pose_status"]=v["status"] if v else "unresolved"
+        row["building_ids"]=v.get("building_ids",[]) if v else []
+        # Keep navigation-only fit and actual image resection separate for auditing.
+        if v and v["status"]=="supported_pose":
+            row["aerial_only_xy_m"]=row["xy_m"]
+            row.update(xy_m=v["xy_m"],z_m=v["z_m"],heading_deg=v["heading_deg"],
+                       heading_status="image_resection",cube_rdf_to_enu=v["cube_rdf_to_enu"])
+            row["visual_vs_aerial_ray_m"]=[rounded(np.linalg.norm(np.asarray(r["xy_m"])-row["xy_m"]))
+                                           for r in row["rays"] if r.get("xy_m")]
+    summary["visual_pose_status"]=dict(sorted(Counter(r["pose_status"] for r in out.values()).items()))
+    summary["runtime_ui_links_excluded"]=len(runtime_icons)
     data = {"schema":"campus-panorama-ground/1",
-            "input_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (catalog, aerial)},
+            "input_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
             "coordinates":"Local EPSG:32650 grid metres east/north of map.authored.origin_of; z above world terrain datum; yaw clockwise grid north",
             "ground_eye_above_grade_m_assumed":EYE_M, "pair_gate_m":MAX_SEPARATION_M,
             "source_holdout_gate_deg":MAX_HELD_ANGLE_DEG,
             "ground_to_ground_links_in_catalog":sum(1 for s in scenes if s["scene"] in out
                                                     for l in s.get("links",[]) if l.get("name") in out),
+            "runtime_links":runtime_icons,
+            "note":"status describes aerial evidence only; pose_status is the separately observed image pose. Navigation UI links/default views are not physical ground bearings.",
             "summary":summary, "scenes":dict(sorted(out.items()))}
     path = args.out or args.root/"bindings/panoramas/ground.json"
     path.parent.mkdir(parents=True, exist_ok=True)
