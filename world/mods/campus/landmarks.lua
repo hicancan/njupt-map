@@ -30,7 +30,7 @@ for _, s in ipairs(h.subjects) do
 		local name = "campus:" .. part.model
 		core.register_node(name, {
 			description = s.subject, drawtype = "mesh", mesh = part.model .. ".obj",
-            tiles = {s.texture or "campus_landmark_palette.png"}, walkable = solids[where] ~= nil or shaped[where] ~= nil,
+            tiles = part.tiles or {s.texture or "campus_landmark_palette.png"}, walkable = solids[where] ~= nil or shaped[where] ~= nil,
             collision_box = shaped[where] and shaped[where][3] or nil,
 			pointable = false, diggable = false, paramtype = "light", sunlight_propagates = true,
 			groups = {not_in_creative_inventory=1},
