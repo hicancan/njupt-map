@@ -11,6 +11,7 @@ import math
 
 import numpy as np
 from PIL import Image, ImageColor
+from shapely import coverage_union_all
 from shapely.geometry import Point, box, shape
 from twinview_compile import building, gateways, lettering, site_furniture
 from twinview_compile.academic import mapped_shells
@@ -189,8 +190,13 @@ def packed_soffit(soffit, grid, building_ids, base, top, owner, level):
     matched = mask & (building_ids == owner) & (base == lower) & (top == upper)
     if 2*np.count_nonzero(matched) <= np.count_nonzero(mask):
         raise ValueError("soffit needs a dominant authored packed canopy underneath its framing")
+    # A higher span can replace this span in the single-interval raster.
+    # Do not hang trim in the lower air where there is no packed bearing.
+    rows, cols = np.nonzero(mask & (building_ids == owner) & (base <= lower) & (lower < top))
+    bearing = coverage_union_all([box(x, z, x+1, z+1)
+                                 for x,z in zip(cols+grid.x0, rows+grid.z0, strict=True)])
     # Packed centre y, minus its half voxel, relative to the mesh's level+.5 origin.
-    return soffit.surfaces(seat_adjustment=lower-.5-(level+.5+soffit.low))
+    return soffit.surfaces(seat_adjustment=lower-.5-(level+.5+soffit.low), bearing=bearing)
 
 
 def write_obj(path, rows, anchor, palette):

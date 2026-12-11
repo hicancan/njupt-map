@@ -35,16 +35,20 @@ class CanopySoffit:
     high: float
     members: tuple
 
-    def surfaces(self, *, seat_adjustment=0.):
+    def surfaces(self, *, seat_adjustment=0., bearing=None):
         """The skins follow the structural soffit; a voxel renderer may seat them on its own quantized face."""
         parts = {}
         seat = self.low + seat_adjustment
         for member in self.members:
-            part = parts.setdefault(member.material, Part(member.material))
-            bottom = seat - member.depth
-            if member.role != "field":
-                walls(part, member.plan, bottom, seat + .025, occlude_foot=False)
-            flat(part, member.plan, bottom, up=False)
+            shape = member.plan if bearing is None else member.plan.intersection(bearing)
+            for plan in getattr(shape, "geoms", (shape,)):
+                if plan.geom_type != "Polygon" or plan.area < .0001:
+                    continue
+                part = parts.setdefault(member.material, Part(member.material))
+                bottom = seat - member.depth
+                if member.role != "field":
+                    walls(part, plan, bottom, seat + .025, occlude_foot=False)
+                flat(part, plan, bottom, up=False)
         return {k: part.positions for k, part in parts.items()}
 
 
