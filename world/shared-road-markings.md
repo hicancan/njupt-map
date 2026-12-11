@@ -27,3 +27,15 @@ commit, test the material in decoded triangles and verify zero deviation in
 the owned ground fabric. No new author-facing recipe fields are needed to
 support the current single pigment. Until this is integrated, Twinview does
 not show these measured stripes.
+
+The targeted published-mesh probe intentionally rejects the current compiler
+output (85/85 asphalt centres, 0/85 paint centres):
+
+```sh
+uv run --locked python -m src.twin.road_paint_audit build/twin --baseline /path/to/unchanged-twin
+```
+
+A candidate must carry visible mesh faces assigned to the shared ID at the
+85 authored stations; not just the fact that the palette contains the name.
+Nearby overspray, detachment from the asphalt and movement of the measured
+asphalt surface are separate failures. Re-run actual walking independently.
