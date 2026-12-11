@@ -4,11 +4,13 @@ local start = vector.new(c.start[1], c.start[2], c.start[3])
 local p, elapsed, ledger = nil, 0, 0
 local function receipt(label)
     local q = p:get_pos()
-    local t = vector.new(math.floor(q.x+.5), math.floor(q.y+.44), math.floor(q.z+.5))
+    local x,z = math.floor(q.x+.5),math.floor(q.z+.5)
+    local top = campus_world.finished_top(x,z)
+    local t = vector.new(x, math.floor(top+.49), z)
     local under = core.get_node(t).name
     core.log('action',label .. ' ' .. core.write_json({
         x=q.x,y=q.y,z=q.z,yaw=p:get_look_horizontal(),pitch=p:get_look_vertical(),
-        eye=p:get_properties().eye_height, support=under,
+        eye=p:get_properties().eye_height, support=under, grade_top=top,
         walkable=core.registered_nodes[under].walkable,paced=p:get_player_control().up,
         t=elapsed
     }))

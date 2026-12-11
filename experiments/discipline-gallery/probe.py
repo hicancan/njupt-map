@@ -1,8 +1,8 @@
 """Run the same coordinate FRAMING with unchanged candidate/base game packs; optional physical walk."""
 import argparse
 import asyncio
+import base64
 import functools
-from hashlib import sha256
 import http.server
 import io
 import json
@@ -22,7 +22,7 @@ E0,N0 = -161.66,15.78
 UE,UN = .45564,-.89016
 CFG = dict(start=[E0+3.5*UE-.5,-13.50,N0+3.5*UN-.5],
            yaw=(-math.atan2(UE, UN))%(2*math.pi),fov=73.7)
-VIEW = dict(width=1050,height=660)
+VIEW = dict(width=800,height=500)
 
 
 def overlay():
@@ -56,6 +56,17 @@ async def shot(url, out, chrome, walk):
             else:
                 await route.abort()
         await pg.route('**/*',local)
+        async def screenshot(name):
+            cdp=await pg.context.new_cdp_session(pg)
+            try:
+                image=await asyncio.wait_for(
+                    cdp.send('Page.captureScreenshot',{'format':'png','fromSurface':True}),45)
+                (out/name).write_bytes(base64.b64decode(image['data']))
+                return None
+            except TimeoutError:
+                return 'no CPU-rendered compositor frame within 45 seconds'
+            finally:
+                await cdp.detach()
         try:
             await pg.goto(url,wait_until='domcontentloaded')
             for _ in range(360):
@@ -69,11 +80,10 @@ async def shot(url, out, chrome, walk):
                 raise ValueError(f'fixed view drift: {p}')
             await pg.add_style_tag(content='#settings_button,#console_button,#coach_mark {visibility:hidden!important}')
             await asyncio.sleep(3)
-            await pg.screenshot(path=out/'game.png',timeout=90000)
+            screenshot_error=await screenshot('game.png')
             trace=[]
             if walk:
-                cv=pg.locator('canvas#canvas')
-                await cv.click()
+                await pg.mouse.click(VIEW['width']/2,VIEW['height']/2)
                 await pg.keyboard.down('w')
                 try:
                     for _ in range(160):
@@ -85,15 +95,20 @@ async def shot(url, out, chrome, walk):
                 finally:
                     await pg.keyboard.up('w')
                 trace=[q for q in rows('GALLERY_STEP') if q.get('paced')]
-                await pg.screenshot(path=out/'walk-end.png',timeout=90000)
                 if not trace or along(trace[-1])<26.8:
                     raise ValueError(f'walk did not reach the far posts: {trace[-5:]}')
-                if any(abs(lateral(q))>.75 or not q['walkable'] or not -13.56<q['y']<-13.38 for q in trace):
+                if any(abs(lateral(q))>.75 or not q['walkable'] or
+                       not -14.08<q['y']<-13.10 or abs(q['y']-q['grade_top'])>.23 for q in trace):
                     raise ValueError('walk drift or no ground support')
+                end_screenshot_error=await screenshot('walk-end.png')
+            else:
+                end_screenshot_error=None
             return dict(browser=b.version,view=VIEW,request=CFG,ready=p,rows=trace,
                         walked_m=(along(trace[-1])-3.5) if trace else None,
                         max_lateral_deviation_m=max((abs(lateral(q)) for q in trace),default=None),
-                        page_errors=errors,frame_sha256=sha(out/'game.png'))
+                        page_errors=errors,screenshot_error=screenshot_error,
+                        end_screenshot_error=end_screenshot_error,
+                        frame_sha256=sha(out/'game.png') if (out/'game.png').is_file() else None)
         finally:
             (out/'console.log').write_text('\n'.join(logs),encoding='utf-8')
             await b.close()
