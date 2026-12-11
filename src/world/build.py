@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 import zstandard
 
 from src.map.authored import ROOT
+from .audit import require_massing
 from .columns import compile_columns
 from .interiors import build_interiors
 from .landmarks import build_landmarks
@@ -74,6 +75,7 @@ def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None):
         mod = stage / "campus"
         shutil.copytree(source / "mods/campus", mod)
         meta = compile_columns(root, mod)
+        require_massing(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
         if finished_grade is not None:
