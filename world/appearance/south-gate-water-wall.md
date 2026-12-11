@@ -15,3 +15,5 @@
     uv run --locked python experiments/appearance/south-gate-water-wall-study.py build/water-wall-study/front.svg
 
 只画深石大色面、一条顶缝和六个疏排金字，直接取共享 stone-dark-grey、paint-navy 和 lettering-brass 的颜色，复用 university-name 原创字形；相片像素不参与生成。没有厚度、坐标、背面、喷泉特效和碰撞；不是游戏截图，未进入任一客户端，未变更任何地图图层。下一步先以合格的另一地面机位核对金字板上下沿与水面，再依同一 waters/003 宿主正式搭建。白天原镜头保持冻结；傍晚名场另拍。
+
+加可选参数 --obj-dir build/water-wall-study/mesh 会从同一正面图形导出原创三角面和小色表。石板只有一个正面，字形保留通孔，不是可碰撞体，背面没有复制校名。它只用于搭建预览，而非通过降级为单面就误入世界包。
