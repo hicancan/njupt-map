@@ -4,7 +4,7 @@ local f = assert(io.open(path, "rb"))
 local h = assert(core.parse_json(f:read("*a")))
 f:close()
 assert(h.schema == 1)
-local solids, blocks = {}, {}
+local solids, blocks, shaped = {}, {}, {}
 local function key(x,y,z) return x .. ":" .. y .. ":" .. z end
 local function insert(p, id)
 	local k = key(math.floor(p[1]/16), math.floor(p[2]/16), math.floor(p[3]/16))
@@ -17,6 +17,12 @@ core.register_node("campus:landmark_collision", {
 	groups = {not_in_creative_inventory=1},
 })
 for _, p in ipairs(h.solid) do solids[key(p[1], p[2], p[3])] = p end
+for i, q in ipairs(h.shaped or {}) do
+	local p = q[1]
+	local where = key(p[1], p[2], p[3])
+	assert(shaped[where] == nil and solids[where] == nil)
+	shaped[where] = {i, p, {type = "fixed", fixed = q[2]}}
+end
 for _, s in ipairs(h.subjects) do
 	for _, part in ipairs(s.parts) do
 		local p = part.pos
@@ -24,16 +30,27 @@ for _, s in ipairs(h.subjects) do
 		local name = "campus:" .. part.model
 		core.register_node(name, {
 			description = s.subject, drawtype = "mesh", mesh = part.model .. ".obj",
-			tiles = {"campus_landmark_palette.png"}, walkable = solids[where] ~= nil,
+            tiles = {s.texture or "campus_landmark_palette.png"}, walkable = solids[where] ~= nil or shaped[where] ~= nil,
+            collision_box = shaped[where] and shaped[where][3] or nil,
 			pointable = false, diggable = false, paramtype = "light", sunlight_propagates = true,
 			groups = {not_in_creative_inventory=1},
 		})
 		solids[where] = nil
+        shaped[where] = nil
 		insert(p, core.get_content_id(name))
 	end
 end
 local collision = core.get_content_id("campus:landmark_collision")
 for _, p in pairs(solids) do insert(p, collision) end
+for _, q in pairs(shaped) do
+    local name = "campus:landmark_shape_" .. q[1]
+    core.register_node(name, {
+        description = "Campus landmark solid", drawtype = "airlike", walkable = true,
+        collision_box = q[3], pointable = false, diggable = false, paramtype = "light",
+        sunlight_propagates = true, groups = {not_in_creative_inventory=1},
+    })
+    insert(q[2], core.get_content_id(name))
+end
 return function(data, area, lo, hi, air)
 	for bz = math.floor(lo.z/16), math.floor(hi.z/16) do
 		for by = math.floor(lo.y/16), math.floor(hi.y/16) do
