@@ -10,9 +10,11 @@ from dataclasses import dataclass
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
+from pyproj import Geod
 from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
 from scipy.optimize import least_squares
 from shapely.geometry import shape
@@ -24,6 +26,35 @@ from src.map.authored import ROOT, M_TO_WGS, WGS_TO_M, load_layers, origin_of, p
 
 def wrap(v):
     return (v + 180.) % 360. - 180.
+
+
+def grid_bearing_of_true_north(xy, origin):
+    """Project a short geodesic pointing true north; negative east of the central meridian."""
+    en=np.asarray(xy,dtype=float)+np.asarray(origin,dtype=float)
+    lon,lat=M_TO_WGS(*en)
+    north_lon,north_lat,_=Geod(ellps='WGS84').fwd(lon,lat,0.,20.)
+    de,dn=np.array(WGS_TO_M(north_lon,north_lat))-en
+    return math.degrees(math.atan2(de,dn))
+
+
+def heading_from_north(north_deg, xy, origin):
+    """The source's north is *ath at true north*, not true azimuth at ath=0."""
+    if not math.isfinite(north_deg):
+        raise ValueError('non-finite panorama north')
+    return (grid_bearing_of_true_north(xy,origin)-north_deg)%360.
+
+
+def check_source_index(index, required):
+    """Accept a small provenance/compass index, never ingest or copy private Tour XML."""
+    if (index.get('format')!='njupt-panorama-source-index/1' or
+        index.get('source_id')!='njupt-panorama' or not re.fullmatch(r'[0-9a-f]{40}',index.get('revision','')) or
+        not re.fullmatch(r'[0-9a-f]{64}',index.get('tour_xml_sha256',''))):
+        raise ValueError('invalid panorama source provenance')
+    north=index.get('north_deg',{})
+    for key in required:
+        if isinstance(north.get(key),bool) or not isinstance(north.get(key),(int,float)) or not math.isfinite(north[key]):
+            raise ValueError(f'no finite true-north azimuth for {key}')
+    return north
 
 
 def bd_to_wgs(lng, lat):
@@ -97,7 +128,7 @@ def sphere_error(a, v, b, w):
     return np.degrees(2*np.arcsin(np.sqrt(np.clip(chord,0,1))))
 
 
-def fit(prior_xy, controls, *, fixed=False):
+def fit(prior_xy, controls, *, fixed=False, initial_grid_heading_deg=None):
     """Fit E,N,local up and heading. Raw caption anchors are not survey control.
 
     Soft-L1 angular components; a 3 degree residual is comparable to a 40 m map-pin
@@ -114,7 +145,13 @@ def fit(prior_xy, controls, *, fixed=False):
     blur=np.degrees(np.arctan2([c.depth_m for c in controls],np.maximum(d0,1)))
     weight=1/np.hypot(1., blur/4.)
     dirs=wrap(np.degrees(np.arctan2(xyz[:,0]-prior_xy[0],xyz[:,1]-prior_xy[1]))-obs[:,0])
-    seed=dirs[np.argmin([np.median(abs(wrap(dirs-v))) for v in dirs])]
+    # Source compass only initialises the optimiser. There is deliberately no
+    # north residual or bound in the objective; contradictory controls can rotate it.
+    if initial_grid_heading_deg is None:
+        seed=dirs[np.argmin([np.median(abs(wrap(dirs-v))) for v in dirs])]
+    else:
+        if not math.isfinite(initial_grid_heading_deg): raise ValueError('bad heading seed')
+        seed=initial_grid_heading_deg
     h0=np.median(xyz[:,2]+d0*np.tan(np.radians(obs[:,1])))
     # A drone must be above the roof targets, never at or below one of them.
     low=float(xyz[:,2].max()+.01)
@@ -187,12 +224,15 @@ def cerr(pose, control):
     return float(sphere_error(a,v,control.ath,control.atv))
 
 
-def solve(root=ROOT):
+def solve(root=ROOT, *, source_index=None):
     root=Path(root); folder=root/'bindings/panoramas'
     fname=root/'observations/panoramas/scenes.json'
     scenes={s['scene']: s for s in json.loads(fname.read_text())['scenes']
             if s['campus']=='仙林' and s['view']=='air'}
     aliases=json.loads((folder/'aerial-controls.json').read_text())
+    if source_index is None:
+        source_index=json.loads((folder/'source-index.json').read_text(encoding='utf-8'))
+    raw_north=check_source_index(source_index,scenes)
     terrain=CampusTerrain(root)
     cs,exclusions=controls_by_scene(root,terrain,scenes,aliases)
     if any(len(v)<4 for v in cs.values()):
@@ -203,9 +243,10 @@ def solve(root=ROOT):
         errs=[]
         for sid,s in scenes.items():
             prior=geotag_xy(s,terrain.origin,mode)
+            compass=heading_from_north(raw_north[sid],prior,terrain.origin)
             for i,c in enumerate(cs[sid]):
                 other=cs[sid][:i]+cs[sid][i+1:]
-                errs.append(cerr(fit(prior,other,fixed=True),c))
+                errs.append(cerr(fit(prior,other,fixed=True,initial_grid_heading_deg=compass),c))
         comparison[mode]=stats(errs)
     winner=min(comparison,key=lambda q:comparison[q]['median'])
     if winner!='BD-09':
@@ -216,13 +257,14 @@ def solve(root=ROOT):
     for sid,s in scenes.items():
         prior=geotag_xy(s,terrain.origin,winner)
         controls=cs[sid]
-        pose=fit(prior,controls)
-        fixed_pose=fit(prior,controls,fixed=True)
+        compass=heading_from_north(raw_north[sid],prior,terrain.origin)
+        pose=fit(prior,controls,initial_grid_heading_deg=compass)
+        fixed_pose=fit(prior,controls,fixed=True,initial_grid_heading_deg=compass)
         caption_pose=pose.copy()
         rows=[]
         samples=[]
         for i,c in enumerate(controls):
-            loo=fit(prior,controls[:i]+controls[i+1:])
+            loo=fit(prior,controls[:i]+controls[i+1:],initial_grid_heading_deg=compass)
             samples.append(loo)
             a,v=project(pose,c.xyz)
             err,looe=cerr(pose,c),cerr(loo,c)
@@ -256,6 +298,7 @@ def solve(root=ROOT):
         # and direct positional shifts are also retained, in different units.
         lonlat=M_TO_WGS(*(pose[:2]+terrain.origin))
         res[sid]=dict(status='estimated',method=method, status_scope='approximate registration; not a surveyed pose',
+            source_north_ath_deg=raw_north[sid],initial_grid_heading_deg=rnd(compass),
             photo_control=photo_report,caption_only_pose=[rnd(v) for v in caption_pose],
             catalog_lonlat=[s['lng'],s['lat']],geotag_xy_m=list(map(rnd,prior)),
             xy_m=list(map(rnd,pose[:2])),wgs84_lonlat=[round(v,8) for v in lonlat],
@@ -287,12 +330,9 @@ def solve(root=ROOT):
                   'map/layers/campuses.geojson','map/layers/buildings.geojson','map/layers/ways.geojson','map/layers/greens.geojson','map/layers/terrain.geojson']
     # Negative sign expresses panorama heading from geographic north, not north's
     # panorama azimuth. Compare both signs in the grid frame, never fit the compass.
-    from pyproj import Proj
-    raw_north=aliases['viewer_compass']['north_deg']
     cmp={'minus':[],'plus':[]}
     for sid,s in scenes.items():
-        xy=res[sid]['wgs84_lonlat']
-        conv=Proj('EPSG:32650').get_factors(*xy).meridian_convergence
+        conv=-grid_bearing_of_true_north(poses[sid][:2],terrain.origin)
         heading=poses[sid][3]; north=raw_north[sid]
         for name,sign in (('minus',-1),('plus',1)):
             cmp[name].append(abs(wrap(sign*north-conv-heading)))
@@ -303,6 +343,9 @@ def solve(root=ROOT):
             'origin_easting_northing':terrain.origin,'datum_height_m':terrain.datum,
             'source_sha256':{p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in source_paths},
             'viewer_north_sign_check_abs_error_deg':{k:stats(v) for k,v in cmp.items()},
+            'north_initialization':{'source_id':source_index['source_id'],'revision':source_index['revision'],
+                                    'tour_xml_sha256':source_index['tour_xml_sha256'],
+                                    'method':'grid bearing of a projected 20 m true-north geodesic minus north (ath at geographic north), modulo 360 degrees. Initial heading only; no compass observation or penalty in any fit or held-out fold.'},
             'geotag_frame':winner,'fixed_pin_candidate_loo_error_deg':comparison,
             'method':'Building roof centroid + authored height proxy; robust E/N/up/yaw adjustment of approximate geotags under level panorama assumption. Leave one entire building out per scene; withheld air links never used in the fit. No surveyed point labels, roll or pitch correction, or real-camera metre accuracy implied.',
             'control_fit_error_deg':stats(combined),'control_loo_error_deg':stats(held),

@@ -23,9 +23,12 @@ coordinate reference system. Compare WGS84, GCJ-02 and BD-09 under a fixed-pin f
 by holding out each entire building label at each station. The approximate
 BD-09→GCJ-02→WGS84 conversion gives by far the smallest median; all three scores are
 retained. Even converted pins are approximate: scenes with large position shifts
-are explicitly reported. The site's seven coarse `scene.north` values are
-sign-checked against the final directions with UTM grid convergence; they do not
-enter the fit. No reliable magnetic, survey or EXIF north is claimed.
+are explicitly reported. The pinned source-index `north_deg` values are the panorama ath of true
+north. For each scene (and every held-out fold), initialise heading from the grid
+bearing of a 20 m geodesic pointing true north minus this ath. It is **an initial
+guess, never a heading observation or penalty**; labels and pixels may overturn it.
+At Xianlin the grid bearing of true north is about −1.03°. Sign comparison is
+reported after fitting, but the convention itself is declared by the source. No reliable magnetic, survey or EXIF north is claimed.
 
 **Buildings and observations.** `aerial-controls.json` explicitly maps historical
 Chinese text to authored features, and records why other labels are not usable.
