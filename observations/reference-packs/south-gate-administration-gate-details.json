@@ -1,0 +1,249 @@
+{
+  "source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "scope": "Independent visual observations on existing assembled highest-level cube imagery. No source image is redistributed. Boxes locate evidence, not tight object segmentation or render alignment. No crop or texture is licensed for publication by this record.",
+  "coord": "native cube face pixels, top-left origin, [xmin,ymin,xmax,ymax], rounded from original 800-square previews, RGB SHA256 for stitched uncompressed native pixels. Horizontal face-center compass = front+0 / right+90 / back+180 / left-90 degrees; actual local roll is retained in bindings.",
+  "epoch": "Capture times unknown; visible cloth banner appears on nmwai far canopy, absent in nmgc near view; vegetation, parked vehicles, poles with flags may vary. Never reproduce people/vehicles/temporary banner as permanent structures. The nearby ground dates must not be equated to the December mirror date.",
+  "items": [
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "f",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "e673d0a5682ede05bac86cbfd482a35333ffe6055820e37c95c70265c146c4e2",
+      "bbox": [
+        1,
+        41,
+        1790,
+        536
+      ],
+      "observation": "南邮六字架及整块架空顶板",
+      "face_center_bearing_deg": 358.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "f",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "e673d0a5682ede05bac86cbfd482a35333ffe6055820e37c95c70265c146c4e2",
+      "bbox": [
+        462,
+        346,
+        1311,
+        868
+      ],
+      "observation": "内圈四列银灰柱与前后深度关系",
+      "face_center_bearing_deg": 358.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "f",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "e673d0a5682ede05bac86cbfd482a35333ffe6055820e37c95c70265c146c4e2",
+      "bbox": [
+        10,
+        899,
+        1779,
+        1770
+      ],
+      "observation": "广场浅石板、五道深色横带及矩形嵌缝；前景不应是草",
+      "face_center_bearing_deg": 358.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "b",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "663f69529a42a33a30e53c7851e00c7e4d2c68fc6a37c73e8c03be3ef54ef5fb",
+      "bbox": [
+        216,
+        1011,
+        1678,
+        1136
+      ],
+      "observation": "五颗彩绘球桩：蓝、米、橙、绿、赭；近排足部",
+      "face_center_bearing_deg": 178.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "b",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "663f69529a42a33a30e53c7851e00c7e4d2c68fc6a37c73e8c03be3ef54ef5fb",
+      "bbox": [
+        314,
+        785,
+        1434,
+        935
+      ],
+      "observation": "校训墙中央及两侧门岗、远方三旗杆",
+      "face_center_bearing_deg": 178.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "l",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "1be9bf912c971e16bb098b0ef7f9dc15ef840a2bb81ccffeafaf2cb839462cc2",
+      "bbox": [
+        99,
+        668,
+        1024,
+        1098
+      ],
+      "observation": "花盆苏铁、横向球列、蓝色信息柱和左侧树池",
+      "face_center_bearing_deg": 268.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "face": "r",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "ea75771478d185fe9081cbc98c1c0594600437a0d5c227318d97fef3e55f5ef7",
+      "bbox": [
+        1,
+        641,
+        1786,
+        1092
+      ],
+      "observation": "右树池/台阶、蓝色信息柱、苏铁盆、彩绘球桩",
+      "face_center_bearing_deg": 88.959,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_nmwai",
+      "face": "b",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "8550a9385b2961732e37bc4047483982a9e673e2457bb1302fa5637f552ee62a",
+      "bbox": [
+        1,
+        807,
+        1788,
+        1179
+      ],
+      "observation": "入口两门岗、深色校名石墙金字、水池与近岸石砌池壁",
+      "face_center_bearing_deg": 356.7416,
+      "orientation_status": "supported_pose"
+    },
+    {
+      "scene": "xl_gro_nmwai",
+      "face": "b",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "8550a9385b2961732e37bc4047483982a9e673e2457bb1302fa5637f552ee62a",
+      "bbox": [
+        45,
+        617,
+        1674,
+        908
+      ],
+      "observation": "后方南门正面平顶、字架及左右教学楼；拍摄时有红色横幅",
+      "face_center_bearing_deg": 356.7416,
+      "orientation_status": "supported_pose"
+    },
+    {
+      "scene": "xl_gro_nmwai",
+      "face": "f",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "7b300efb0e463a222d7685d61760f6f039715ac9798f03b3714a15529a080d02",
+      "bbox": [
+        659,
+        545,
+        1065,
+        1121
+      ],
+      "observation": "国旗和两面校旗、绿篱与条形草坪",
+      "face_center_bearing_deg": 176.7416,
+      "orientation_status": "supported_pose"
+    },
+    {
+      "scene": "xl_gro_nmwai",
+      "face": "f",
+      "native_face_size": 1792,
+      "raw_rgb_sha256": "7b300efb0e463a222d7685d61760f6f039715ac9798f03b3714a15529a080d02",
+      "bbox": [
+        84,
+        691,
+        1714,
+        879
+      ],
+      "observation": "文苑路口方向的过街信号灯、车道、远处建筑",
+      "face_center_bearing_deg": 176.7416,
+      "orientation_status": "supported_pose"
+    },
+    {
+      "scene": "xl_gro_qizi",
+      "face": "f",
+      "native_face_size": 3200,
+      "raw_rgb_sha256": "9a20de3577bd5e50b67302813480cadfc2515aeeec2c3b23a121e6a673922763",
+      "bbox": [
+        1162,
+        2,
+        2202,
+        2302
+      ],
+      "observation": "三支旗杆；中央红旗、两侧白/深蓝旗及低矮造型绿篱",
+      "face_center_bearing_deg": 189.9579,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_qizi",
+      "face": "f",
+      "native_face_size": 3200,
+      "raw_rgb_sha256": "9a20de3577bd5e50b67302813480cadfc2515aeeec2c3b23a121e6a673922763",
+      "bbox": [
+        2,
+        1194,
+        2954,
+        1686
+      ],
+      "observation": "旗后街道、白色球桩、斑马线附近红绿灯和右方景石",
+      "face_center_bearing_deg": 189.9579,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_qizi",
+      "face": "b",
+      "native_face_size": 3200,
+      "raw_rgb_sha256": "de3b9d74a0fa131cdd6f3717ae89dcee2a639c06177c278e2d91c7b31e870a9c",
+      "bbox": [
+        98,
+        1058,
+        2458,
+        1606
+      ],
+      "observation": "由草坪回望南门：门楼平顶、架体，右边教学楼水平条窗与局部圆角",
+      "face_center_bearing_deg": 9.9579,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_gro_qizi",
+      "face": "b",
+      "native_face_size": 3200,
+      "raw_rgb_sha256": "de3b9d74a0fa131cdd6f3717ae89dcee2a639c06177c278e2d91c7b31e870a9c",
+      "bbox": [
+        2,
+        1294,
+        2790,
+        1970
+      ],
+      "observation": "矩形花池、远侧浅色立方门岗与隔离球列",
+      "face_center_bearing_deg": 9.9579,
+      "orientation_status": "diagnostic orientation only; pose not accepted"
+    },
+    {
+      "scene": "xl_air_nanmen",
+      "face": "d",
+      "native_face_size": 2560,
+      "raw_rgb_sha256": "d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245",
+      "bbox": [
+        1,
+        638,
+        2539,
+        1867
+      ],
+      "observation": "场地总图：横向门廊、铺石广场、两门岗、水池、中轴旗坛草坪、临街斑马线",
+      "face_center_bearing_deg": null,
+      "orientation_status": "direct overhead; do not read north from page top"
+    }
+  ],
+  "coverage_limit": "The actual framed xl_gro_nm Wenyuan Road source image was not open in this pass. The roadside clues below are adjacent views, not an independent signature of that fixed view."
+}

@@ -1,0 +1,178 @@
+{
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "tour_sha256": "e617be61925f3aab39628e010c7b016fc4a30fcee4d49ba35eb90efbd3d84ebf",
+  "panoramas": [
+    {
+      "scene": "xl_air_nanmen",
+      "tree": "panos/spot7.tiles",
+      "width": 2560,
+      "level": 3,
+      "heading_status": "aerial estimate",
+      "faces": {
+        "d": {
+          "note": "downface; orientation comes from aerial pose, not a horizontal sight line"
+        },
+        "f": {
+          "heading_deg": 78.24
+        },
+        "r": {
+          "heading_deg": 168.24
+        },
+        "b": {
+          "heading_deg": 258.24
+        },
+        "l": {
+          "heading_deg": 348.24
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_nm",
+      "tree": "panos/xl_nm.tiles",
+      "width": 3200,
+      "level": 3,
+      "heading_status": "supported",
+      "faces": {
+        "f": {
+          "heading_deg": 0.15
+        },
+        "r": {
+          "heading_deg": 90.15
+        },
+        "b": {
+          "heading_deg": 180.15
+        },
+        "l": {
+          "heading_deg": 270.15
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_nmwai",
+      "tree": "panos/nanmen1.tiles",
+      "width": 1792,
+      "level": 2,
+      "heading_status": "supported",
+      "faces": {
+        "f": {
+          "heading_deg": 176.74
+        },
+        "r": {
+          "heading_deg": 266.74
+        },
+        "b": {
+          "heading_deg": 356.74
+        },
+        "l": {
+          "heading_deg": 86.74
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_qizi",
+      "tree": "panos/nanmen_qizi.tiles",
+      "width": 3200,
+      "level": 3,
+      "heading_status": "diagnostic, still image only",
+      "faces": {
+        "f": {
+          "heading_deg": 189.96
+        },
+        "r": {
+          "heading_deg": 279.96
+        },
+        "b": {
+          "heading_deg": 9.96
+        },
+        "l": {
+          "heading_deg": 99.96
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_nmgc",
+      "tree": "panos/nanmen2.tiles",
+      "width": 1792,
+      "level": 2,
+      "heading_status": "diagnostic",
+      "faces": {
+        "f": {
+          "heading_deg": 5.26
+        },
+        "r": {
+          "heading_deg": 95.26
+        },
+        "b": {
+          "heading_deg": 185.26
+        },
+        "l": {
+          "heading_deg": 275.26
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_xzl",
+      "tree": "panos/xzl.tiles",
+      "width": 3328,
+      "level": 3,
+      "heading_status": "facade-axis estimate",
+      "faces": {
+        "f": {
+          "heading_deg": 102.75
+        },
+        "r": {
+          "heading_deg": 192.75
+        },
+        "b": {
+          "heading_deg": 282.75
+        },
+        "l": {
+          "heading_deg": 12.75
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_flower",
+      "tree": "panos/xl_flower.tiles",
+      "width": 3200,
+      "level": 3,
+      "heading_status": "diagnostic",
+      "faces": {
+        "f": {
+          "heading_deg": 192.29
+        },
+        "r": {
+          "heading_deg": 282.29
+        },
+        "b": {
+          "heading_deg": 12.29
+        },
+        "l": {
+          "heading_deg": 102.29
+        }
+      }
+    },
+    {
+      "scene": "xl_gro_ylhj_day",
+      "tree": "panos/ylhb.tiles",
+      "width": 3328,
+      "level": 3,
+      "heading_status": "unresolved",
+      "faces": {
+        "f": {},
+        "b": {}
+      }
+    },
+    {
+      "scene": "xl_gro_ylhj_night",
+      "tree": "panos/night1.tiles",
+      "width": 1792,
+      "level": 2,
+      "heading_status": "unresolved",
+      "faces": {
+        "f": {},
+        "b": {}
+      }
+    }
+  ]
+}

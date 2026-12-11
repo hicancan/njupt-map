@@ -1,0 +1,496 @@
+{
+  "format": "pano-001-p14-private-observation-index/1",
+  "area": "仙林/行政楼",
+  "use": "供 P14 按同机位核对体量、楼翼、铺装、绿化；观察值供理解，不写外观属性或替代底图。",
+  "source_repo": "hicancan/njupt-panorama",
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "media_policy": "Private reference only; neither photographs nor crops are included or authorized for distribution.",
+  "coordinates": "Each rect is approx [x0,y0,x1,y1] (inclusive) on a 600x600 upright native cube face; x right/y down. Centre directions use the scene provisional horizontal yaw and face offset with pinhole bearing; not survey results. Centre tile SHA is the file-byte SHA-256 from pinned Git object, not a recompressed mosaic.",
+  "headings": {
+    "xl_gro_xzl": {
+      "front_grid_deg": 102.74723,
+      "status": "diagnostic_only",
+      "support": "Admin near/skyline resection; wrong south-wing control remains."
+    },
+    "xl_gro_flower": {
+      "front_grid_deg": 192.2855,
+      "status": "diagnostic_only",
+      "support": "Two measured roof lines plus southern-flank check; no independent ground position signed."
+    }
+  },
+  "source_faces": {
+    "xl_gro_xzl/f": {
+      "size_px": [
+        3328,
+        3328
+      ],
+      "native_face_rgb_sha256": "0c52976261cbcd28fbfe168e12f993faf35b713fb28d6562db5f8b705353ee87",
+      "ordered_raw_jpeg_manifest_sha256": "7300ae74edd5f12a2b9f29c2d9439c53966aa3b892dfea4e29ccbb4311a3e34e",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_xzl/l": {
+      "size_px": [
+        3328,
+        3328
+      ],
+      "native_face_rgb_sha256": "b6988d54f469e7673e58f1a80ca516178bbea9d08be2d2702e7a3d8ad7d7434a",
+      "ordered_raw_jpeg_manifest_sha256": "8afea2ee3310cd73dbe49080bccc7fd4705d4885988c6981f26fa0bdec15c9fd",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_xzl/r": {
+      "size_px": [
+        3328,
+        3328
+      ],
+      "native_face_rgb_sha256": "9f0c0e75920c237b362045a0c57c7f2091c7814c3895c3ab3e84e545164aa781",
+      "ordered_raw_jpeg_manifest_sha256": "d8d1ae4f826635dc92d198b00311d3245c67bbb364c89b655543b9df0a58d6a7",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_xzl/b": {
+      "size_px": [
+        3328,
+        3328
+      ],
+      "native_face_rgb_sha256": "a4d1a14783e3ce2d2fdfd2f84b2db0e56c6a81ec4a6937aaf05828a7ee2489f4",
+      "ordered_raw_jpeg_manifest_sha256": "cfbb04b2c5130bcf164ee3ab1cd7b2e95ce47f036f59f132cac2fea134fd84b8",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_flower/r": {
+      "size_px": [
+        3200,
+        3200
+      ],
+      "native_face_rgb_sha256": "51e492d6d8544d2617590ddbec47ae80b47655b3914a773bce56cec923905675",
+      "ordered_raw_jpeg_manifest_sha256": "ce0a31f6cfa9c345a579df37f0a55eef8e3440fa4ebab2876e44dfe6a4827a74",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_flower/f": {
+      "size_px": [
+        3200,
+        3200
+      ],
+      "native_face_rgb_sha256": "9ad72a50e99cea638e5f41dc509b8378b19da1fc8eb7d82f97b6c5bbb2513664",
+      "ordered_raw_jpeg_manifest_sha256": "2544819150373c4a6b00596f6c6f34b53304b22882ea49d0b925ee73baa8e15f",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_flower/l": {
+      "size_px": [
+        3200,
+        3200
+      ],
+      "native_face_rgb_sha256": "06a0bde8c8fc976cb6e8baec610332a7559b505f7d7fd07444f77c745728d313",
+      "ordered_raw_jpeg_manifest_sha256": "b78c9b7c7c557d3fdb102b501de72a97738c0c785dd83735182b94a55b1786ef",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    },
+    "xl_gro_flower/b": {
+      "size_px": [
+        3200,
+        3200
+      ],
+      "native_face_rgb_sha256": "d7185927896bdcc53ab51a4ffcd41b6a21455f5865f4c9a58a9185c067aba42b",
+      "ordered_raw_jpeg_manifest_sha256": "2190f222627593c92f6577be1d61e329deb8f5744e15406d67f7ffdb522c1bd7",
+      "raw_jpeg_count": 49,
+      "raw_manifest_recipe": "For this face, sort native highest-level JPEG paths lexicographically; UTF-8 encode lines path<TAB>JPEG_SHA256<LF>, then SHA-256 the concatenation. Native face RGB digest is row-major decoded pixels."
+    }
+  },
+  "observations": [
+    {
+      "id": "administration/atrium",
+      "feature_zh": "中央门厅及顶架",
+      "scene": "xl_gro_xzl",
+      "face": "f",
+      "roi_xyxy_600": [
+        178,
+        130,
+        396,
+        306
+      ],
+      "centre_approx_grid_bearing_deg": 100.36,
+      "centre_native_xy": [
+        1594,
+        1211
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/f/l3/3/l3_f_3_4.jpg",
+        "sha256": "08a8bb31097fba6453319ded2fbbed69ff5664c66d82b7e948c3c01f7d44103d"
+      },
+      "observed_zh": "正面可见浅色横梁、矩形框架，顶层有数个透光间隙；下方是整幅玻璃和深色长方屏。门厅在两翼之间，并非贯穿庭院的实心雨棚。",
+      "limits_zh": "门厅整体；不能从此面推出后部进深。"
+    },
+    {
+      "id": "administration/entry-steps",
+      "feature_zh": "门厅和南翼平台台阶",
+      "scene": "xl_gro_xzl",
+      "face": "f",
+      "roi_xyxy_600": [
+        142,
+        291,
+        582,
+        331
+      ],
+      "centre_approx_grid_bearing_deg": 114.52,
+      "centre_native_xy": [
+        2010,
+        1727
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/f/l3/4/l3_f_4_4.jpg",
+        "sha256": "80ab7d03cbc8f4e60ffbe2f8a30a45894dd6213d8ec5826ab3252f755e513086"
+      },
+      "observed_zh": "浅色低台阶沿门厅前展开，连续到右侧楼前；庭院铺地与上层平台可见分界。",
+      "limits_zh": "记录高差外观，照片不提供每一级绝对高度。"
+    },
+    {
+      "id": "administration/north-wing",
+      "feature_zh": "北翼庭院立面和西端转角",
+      "scene": "xl_gro_xzl",
+      "face": "f",
+      "roi_xyxy_600": [
+        0,
+        40,
+        181,
+        307
+      ],
+      "centre_approx_grid_bearing_deg": 67.88,
+      "centre_native_xy": [
+        504,
+        965
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/f/l3/2/l3_f_2_1.jpg",
+        "sha256": "b7823df4f71952743cd763b65d9ae372d229af0ffbd37f2b0fb63bb16cfe7b8e"
+      },
+      "observed_zh": "近处为浅灰细格饰面，回折墙面有窄深色横条和深窗洞，向门厅方向收进。",
+      "limits_zh": "左侧临近相机，不能按画面宽度直接确定楼长。"
+    },
+    {
+      "id": "administration/south-wing",
+      "feature_zh": "南翼庭院窗带",
+      "scene": "xl_gro_xzl",
+      "face": "f",
+      "roi_xyxy_600": [
+        400,
+        107,
+        590,
+        298
+      ],
+      "centre_approx_grid_bearing_deg": 135.84,
+      "centre_native_xy": [
+        2748,
+        1125
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/f/l3/3/l3_f_3_6.jpg",
+        "sha256": "3339c4e7ff331879667447fcc6a7eeffcbe48951378cff288bed1e3e1bf88afd"
+      },
+      "observed_zh": "浅色框梁分组长窗，楼层横线贯穿，顶层是檐下敞开栏杆。",
+      "limits_zh": "与右面连看，避免把敞开层画作玻璃。"
+    },
+    {
+      "id": "forecourt/paving",
+      "feature_zh": "庭院正面铺装",
+      "scene": "xl_gro_xzl",
+      "face": "f",
+      "roi_xyxy_600": [
+        48,
+        350,
+        548,
+        560
+      ],
+      "centre_approx_grid_bearing_deg": 102.46,
+      "centre_native_xy": [
+        1655,
+        2526
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/f/l3/5/l3_f_5_4.jpg",
+        "sha256": "a7cf7bd051ce59d59775f555c401428775f9b80185d8d6fb0df7123b0c1f42cc"
+      },
+      "observed_zh": "大面积灰色方形铺板，有方向一致的深色分缝；落脚区不需要额外抬高。",
+      "limits_zh": "只描述外观，不能凭铺缝推高差。"
+    },
+    {
+      "id": "administration/north-end",
+      "feature_zh": "北翼端部百叶与校徽",
+      "scene": "xl_gro_xzl",
+      "face": "l",
+      "roi_xyxy_600": [
+        310,
+        49,
+        581,
+        274
+      ],
+      "centre_approx_grid_bearing_deg": 38.7,
+      "centre_native_xy": [
+        2473,
+        898
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/l/l3/2/l3_l_2_5.jpg",
+        "sha256": "b676c73588619b1648e2a21862a284386deea8febcfd866ba04d6cb3a17b9766"
+      },
+      "observed_zh": "两块实墙之间是窄而高的深色开敞槽；旁边出现成排横格，右端白墙有蓝白盾形校徽。",
+      "limits_zh": "图样不用作贴图；主体比例可核。"
+    },
+    {
+      "id": "forecourt/sidewalk",
+      "feature_zh": "庭院北侧铺色带和绿带",
+      "scene": "xl_gro_xzl",
+      "face": "l",
+      "roi_xyxy_600": [
+        6,
+        291,
+        504,
+        542
+      ],
+      "centre_approx_grid_bearing_deg": 4.31,
+      "centre_native_xy": [
+        1417,
+        2312
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/l/l3/5/l3_l_5_3.jpg",
+        "sha256": "7aeccb32c9dc4bffcf11b09793b0206fa949caf70352b7515fb48bcecb9a4b76"
+      },
+      "observed_zh": "左地面成带出现灰砖与暗红色砖，沿路尽端是低矮绿化、绿篱；右侧草坛有路缘。",
+      "limits_zh": "不从此图猜测树种或实体路网。"
+    },
+    {
+      "id": "administration/south-wing",
+      "feature_zh": "南翼长窗与檐口",
+      "scene": "xl_gro_xzl",
+      "face": "r",
+      "roi_xyxy_600": [
+        5,
+        15,
+        391,
+        304
+      ],
+      "centre_approx_grid_bearing_deg": 174.05,
+      "centre_native_xy": [
+        1101,
+        887
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/r/l3/2/l3_r_2_3.jpg",
+        "sha256": "a1d12f29c4c70cc7a625d6a7c7d5883f4186d347f5dfa6498dfc9d1c3a4b97f5"
+      },
+      "observed_zh": "长窗按浅色竖向宽柱分开，楼层间有连续浅色腰线，顶檐下看见深阴影与栏杆轮廓。",
+      "limits_zh": "形体和明暗关系可用；精确饰面色受时段影响。"
+    },
+    {
+      "id": "administration/south-end",
+      "feature_zh": "南翼端部短窗列",
+      "scene": "xl_gro_xzl",
+      "face": "r",
+      "roi_xyxy_600": [
+        424,
+        65,
+        523,
+        292
+      ],
+      "centre_approx_grid_bearing_deg": 222.86,
+      "centre_native_xy": [
+        2629,
+        992
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/r/l3/2/l3_r_2_6.jpg",
+        "sha256": "1098b85326e2696f770e9fdc80585787a4f2e4032c923f02e190341206f2e468"
+      },
+      "observed_zh": "端部体量窄，深凹横排小窗，每排有立梃；不同于旁边的大片窗。",
+      "limits_zh": "西端角与底图近控仍差 12.14°；不可据此改轮廓。"
+    },
+    {
+      "id": "forecourt/furniture",
+      "feature_zh": "蓝色双臂灯与草缘",
+      "scene": "xl_gro_xzl",
+      "face": "r",
+      "roi_xyxy_600": [
+        531,
+        208,
+        599,
+        322
+      ],
+      "centre_approx_grid_bearing_deg": 234.26,
+      "centre_native_xy": [
+        3136,
+        1472
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/r/l3/3/l3_r_3_7.jpg",
+        "sha256": "35a5274dab0bac5ad30ad54e26b84464bb7316f0814124fcbbd2b36476b0ff6f"
+      },
+      "observed_zh": "草坛边可见蓝绿色双臂圆灯头和浅色路缘。",
+      "limits_zh": "单个观测，仅作灯型证据，不能反推间距。"
+    },
+    {
+      "id": "forecourt/landmark-stone",
+      "feature_zh": "草坪题字石",
+      "scene": "xl_gro_xzl",
+      "face": "b",
+      "roi_xyxy_600": [
+        345,
+        224,
+        391,
+        306
+      ],
+      "centre_approx_grid_bearing_deg": 295.61,
+      "centre_native_xy": [
+        2043,
+        1472
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/b/l3/3/l3_b_3_4.jpg",
+        "sha256": "2869207213131b3d9b9a1e09bf27f83054351bc539125aad892e3ba6c4b05747"
+      },
+      "observed_zh": "庭院背向门厅的草地有一块直立的深褐色圆顶景石，正面能见红色字迹。",
+      "limits_zh": "不录入无法核实的字。"
+    },
+    {
+      "id": "forecourt/paving",
+      "feature_zh": "砖带、草地和塔楼参照",
+      "scene": "xl_gro_xzl",
+      "face": "b",
+      "roi_xyxy_600": [
+        42,
+        304,
+        583,
+        493
+      ],
+      "centre_approx_grid_bearing_deg": 285.23,
+      "centre_native_xy": [
+        1736,
+        2213
+      ],
+      "centre_original_tile": {
+        "path": "panos/xzl.tiles/b/l3/5/l3_b_5_4.jpg",
+        "sha256": "ff040868993a9c65924e741af545609814f98856b1e177c3df02f3bfe20a2247"
+      },
+      "observed_zh": "广场铺板与红灰相间条带衔接，后侧是草坪、低绿植及远塔。",
+      "limits_zh": "塔楼属远景方向参照，不属于行政楼本体。"
+    },
+    {
+      "id": "administration/east-annex",
+      "feature_zh": "东侧弧形玻璃端厅",
+      "scene": "xl_gro_flower",
+      "face": "r",
+      "roi_xyxy_600": [
+        260,
+        225,
+        385,
+        307
+      ],
+      "centre_approx_grid_bearing_deg": 286.67,
+      "centre_native_xy": [
+        1722,
+        1421
+      ],
+      "centre_original_tile": {
+        "path": "panos/xl_flower.tiles/r/l3/3/l3_r_3_4.jpg",
+        "sha256": "f736035335e5102670d8d555ecb651646d7432ee0490e805cb618b9a676c4a6a"
+      },
+      "observed_zh": "行政楼东侧可见平直白色屋檐向弧形端部过渡，圆端下分层带窗，亮色竖梃夹在浅色腰线之间。",
+      "limits_zh": "枝叶遮住弧面右半；不可从此图拟合完整半径。"
+    },
+    {
+      "id": "orchard/lawn",
+      "feature_zh": "花圃草地和疏植层次",
+      "scene": "xl_gro_flower",
+      "face": "r",
+      "roi_xyxy_600": [
+        92,
+        314,
+        458,
+        529
+      ],
+      "centre_approx_grid_bearing_deg": 277.62,
+      "centre_native_xy": [
+        1469,
+        2250
+      ],
+      "centre_original_tile": {
+        "path": "panos/xl_flower.tiles/r/l3/5/l3_r_5_3.jpg",
+        "sha256": "e4fa22b36186f03fecd4bece2d12940392a8ffbaebc46b4a66fb59d1a250f8da"
+      },
+      "observed_zh": "树木立在草地上，中间保留通视带；樱花遮前景，建筑退在后景。",
+      "limits_zh": "这是花期外观，不能作为全年常色。"
+    },
+    {
+      "id": "orchard/blossom",
+      "feature_zh": "近景粉色花冠与多枝树形",
+      "scene": "xl_gro_flower",
+      "face": "f",
+      "roi_xyxy_600": [
+        53,
+        40,
+        550,
+        537
+      ],
+      "centre_approx_grid_bearing_deg": 192.67,
+      "centre_native_xy": [
+        1610,
+        1541
+      ],
+      "centre_original_tile": {
+        "path": "panos/xl_flower.tiles/f/l3/4/l3_f_4_4.jpg",
+        "sha256": "bc6f4660ba8a7eeae48f477d68fb14b1478a4dad9a24d08e6ccc84bf8486c0a6"
+      },
+      "observed_zh": "粉红花束集中枝梢、较低处分枝，草坪下方仍露出深色土色斑。",
+      "limits_zh": "题名为樱花，可用作花期树形参考；不开到具体品种。"
+    },
+    {
+      "id": "orchard/spacing",
+      "feature_zh": "树间空隙和下层枝架",
+      "scene": "xl_gro_flower",
+      "face": "l",
+      "roi_xyxy_600": [
+        71,
+        100,
+        543,
+        550
+      ],
+      "centre_approx_grid_bearing_deg": 103.72,
+      "centre_native_xy": [
+        1640,
+        1736
+      ],
+      "centre_original_tile": {
+        "path": "panos/xl_flower.tiles/l/l3/4/l3_l_4_4.jpg",
+        "sha256": "5131de9b1f1652d8e91d3b9e9e992a0d94c4b4a787123f7dd54a6adf5e80bdb0"
+      },
+      "observed_zh": "前景单株低分叉，树间仍能看到绿色草地与后排植株，未形成无缝高篱。",
+      "limits_zh": "不同取景的行株距不按像素反算。"
+    },
+    {
+      "id": "orchard/boundary",
+      "feature_zh": "花圃边界与北侧远楼",
+      "scene": "xl_gro_flower",
+      "face": "b",
+      "roi_xyxy_600": [
+        14,
+        214,
+        488,
+        392
+      ],
+      "centre_approx_grid_bearing_deg": 3.1,
+      "centre_native_xy": [
+        1341,
+        1618
+      ],
+      "centre_original_tile": {
+        "path": "panos/xl_flower.tiles/b/l3/4/l3_b_4_3.jpg",
+        "sha256": "1e8672bacf55ac8a47f6a3be15fd353ecdc737c37f779957cd03d7f91987d569"
+      },
+      "observed_zh": "开敞草地前后有疏密不同的开花树列，后方校园办公/教学楼剪影及小型通透塔冠可见。",
+      "limits_zh": "塔冠在校园有多个相似者，此处不指认楼号。"
+    }
+  ]
+}

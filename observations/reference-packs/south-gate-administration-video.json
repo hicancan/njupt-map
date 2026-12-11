@@ -1,0 +1,368 @@
+{
+  "scope": "Existing catalogue / frame-review audit only, not new video inspection. No media redistributed. Historical observation and present-day appearance are different claims.",
+  "registry_sha256": "12fe61ccae6ad9fb4c1f5b9a9881059df05a1e991618570b7c9a1bf8874804fb",
+  "clips": {
+    "BV15M411d7go@0.0": {
+      "url": "https://www.bilibili.com/video/BV15M411d7go",
+      "location": "南门外校园名石墙与向北的前广场",
+      "interval_s": [
+        0.0,
+        33.9
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        {
+          "seconds": 18.267,
+          "role": "partial",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 25.633,
+          "role": "partial",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "observed_features": [
+        "南门外校园名石墙与向北的前广场"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV15M411d7go@33.9": {
+      "url": "https://www.bilibili.com/video/BV15M411d7go",
+      "location": "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整",
+      "interval_s": [
+        33.9,
+        87.9
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        {
+          "seconds": 39.4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 61.4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 78,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ],
+      "observed_features": [
+        "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV15M411d7go@87.9": {
+      "url": "https://www.bilibili.com/video/BV15M411d7go",
+      "location": "自南门向内教学楼及门廊下柱列，含一次航拍插入",
+      "interval_s": [
+        87.9,
+        118.06
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        {
+          "seconds": 93.5,
+          "role": "context",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 107.5,
+          "role": "context",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ],
+      "observed_features": [
+        "自南门向内教学楼及门廊下柱列，含一次航拍插入"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV15M411d7go@290.3": {
+      "url": "https://www.bilibili.com/video/BV15M411d7go",
+      "location": "湖边步道向南门方向看圆楼、柱线及岸侧水面",
+      "interval_s": [
+        290.3,
+        313
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        {
+          "seconds": 290.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        },
+        {
+          "seconds": 295.967,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        },
+        {
+          "seconds": 301.467,
+          "role": "exterior",
+          "labels": [
+            "圆楼",
+            "南门"
+          ]
+        }
+      ],
+      "observed_features": [
+        "湖边步道向南门方向看圆楼、柱线及岸侧水面"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV15M411d7go@434.2": {
+      "url": "https://www.bilibili.com/video/BV15M411d7go",
+      "location": "行政楼南侧沿路圆弧落地窗、街道及院内连接",
+      "interval_s": [
+        434.2,
+        458.8
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        {
+          "seconds": 443.5,
+          "role": "exterior",
+          "labels": [
+            "行政楼"
+          ]
+        },
+        {
+          "seconds": 456,
+          "role": "exterior",
+          "labels": [
+            "行政楼"
+          ]
+        }
+      ],
+      "observed_features": [
+        "行政楼南侧沿路圆弧落地窗、街道及院内连接"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV1E24y1j7b7@0.0": {
+      "url": "https://www.bilibili.com/video/BV1E24y1j7b7",
+      "location": "南门圆楼与超长的矩形架空门廊；门廊下可看到柱和远侧校园",
+      "interval_s": [
+        0.0,
+        12.3
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        {
+          "seconds": 4,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        },
+        {
+          "seconds": 8,
+          "role": "exterior",
+          "labels": [
+            "南门",
+            "圆楼"
+          ]
+        }
+      ],
+      "observed_features": [
+        "南门圆楼与超长的矩形架空门廊；门廊下可看到柱和远侧校园"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV1MpNBzSERZ@42.95": {
+      "url": "https://www.bilibili.com/video/BV1MpNBzSERZ",
+      "location": "有南门名墙、主门廊及两侧建筑；演员遮部分前景",
+      "interval_s": [
+        42.95,
+        45.48
+      ],
+      "eligibility": "current_candidate",
+      "frame_refs": [
+        {
+          "seconds": 42.96,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        },
+        {
+          "seconds": 45.44,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "observed_features": [
+        "有南门名墙、主门廊及两侧建筑；演员遮部分前景"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV1MpNBzSERZ@80.75": {
+      "url": "https://www.bilibili.com/video/BV1MpNBzSERZ",
+      "location": "南门校名主跨和两侧柱，正轴取景，含影视布景",
+      "interval_s": [
+        80.75,
+        82.62
+      ],
+      "eligibility": "current_candidate",
+      "frame_refs": [
+        {
+          "seconds": 80.76,
+          "role": "exterior",
+          "labels": [
+            "南门"
+          ]
+        }
+      ],
+      "observed_features": [
+        "南门校名主跨和两侧柱，正轴取景，含影视布景"
+      ],
+      "limits": [
+        "发片日期不等于拍摄日期；只登记可见构件，不把旧外装注为现状。"
+      ]
+    },
+    "BV1PqDQB2Epk@2.0": {
+      "url": "https://www.bilibili.com/video/BV1PqDQB2Epk",
+      "location": "南门前场、门卫房、跨鼎新大道高门廊、教1和圆楼",
+      "interval_s": [
+        2.0,
+        19.8
+      ],
+      "eligibility": "current_candidate",
+      "frame_refs": [
+        8.0,
+        15.0,
+        19.0
+      ],
+      "observed_features": [
+        "低矮校名门头和水景与后方高门廊为不同构件",
+        "两座门卫房；两侧车道及中间人行/自行车通道",
+        "教1矩形教学楼；圆楼曲面玻璃立面；后方跨路门廊",
+        "鼎新大道从门内延伸至校园纵向主轴"
+      ],
+      "limits": [
+        "门牌水景没有单独GeoPackage建筑ID，不能误用高门廊ID作为门头位置",
+        "航拍拍摄时间未知"
+      ]
+    },
+    "BV1934y1g7zT@280.0": {
+      "url": "https://www.bilibili.com/video/BV1934y1g7zT",
+      "location": "南门内教学屋顶",
+      "interval_s": [
+        280.0,
+        288.0
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        280.0,
+        284.0,
+        287.0
+      ],
+      "observed_features": [
+        "门背",
+        "教学内院",
+        "主轴",
+        "圆楼"
+      ],
+      "limits": []
+    },
+    "BV1bN41177FV@196.0": {
+      "url": "https://www.bilibili.com/video/BV1bN41177FV",
+      "location": "南门、圆楼与教学区屋顶",
+      "interval_s": [
+        196.0,
+        218.0
+      ],
+      "eligibility": "excluded_historical",
+      "frame_refs": [
+        196.0,
+        207.0,
+        217.0
+      ],
+      "observed_features": [
+        "南门",
+        "圆楼",
+        "教学楼群",
+        "湖岸"
+      ],
+      "limits": []
+    }
+  },
+  "exclude_as_facade": [
+    "BV1PqDQB2Epk at 23,29s: map insert only (administration-building identity/location, not a filmed facade)",
+    "BV1S3411H7VX at 198s: 89x57px rear eave only (not all piers / dimensions)",
+    "BV15M411d7go from 458.8s onward: next segment is clinic, do not transfer the previous administration-building tag"
+  ],
+  "only_quantified_camera_in_this_list": {
+    "source": {
+      "id": "bilibili-BV1934y1g7zT",
+      "seconds": 284,
+      "sha256": "03ebb3c0661846cde41621431fdbb8ea3a1800aaf1ff94bb7619071d966d3a54"
+    },
+    "resolution": [
+      1920,
+      1080
+    ],
+    "position_project_native": [
+      59.4121092,
+      -805.5389371,
+      72.5933032
+    ],
+    "quaternion_project_native": [
+      0.51022644635,
+      0.1610149406,
+      0.21438413018,
+      0.81717966634
+    ],
+    "fov_v_deg": 54.95743339,
+    "residual_px": 16.313,
+    "file": "bindings/cameras/BV1934y1g7zT-284.json",
+    "warning": "Current terrain datum and small rear-eave mask have separate checks; do not substitute camera residuals for facade fit quality."
+  }
+}

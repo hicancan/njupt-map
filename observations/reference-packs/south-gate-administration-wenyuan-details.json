@@ -1,0 +1,515 @@
+{
+  "format": "pano-001-p14-private-observation-index/1",
+  "scene": "xl_gro_nm",
+  "title": "文苑路路口",
+  "source_repo": "hicancan/njupt-panorama",
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "media_policy": "Private reference only, do not export image pixels or textures.",
+  "camera_frame": "ENU(grid east/north/up). Heading is clockwise grid north. Front/right/back/left are source cube labels; page left/right are local to an image, not map east/west.",
+  "ground_pose_ref": "bindings/panoramas/ground-visual.json#scenes.xl_gro_nm",
+  "pose_status": "supported_pose",
+  "pose_xy_m": [
+    59.64092,
+    -883.24933
+  ],
+  "coordinates": "Approximate framing guide. Native reference face 3200x3200. XY from top-left; normalized based on pixel centers. Boxes are [x0,y0,x1,y1], points and polylines are [[x,y],...]. Do not treat regions as metric control or release tests.",
+  "provenance_recipe": "Individual L3 source JPEGs hashed as bytes. For each face: SHA256 of sorted UTF-8 lines path<TAB>JPEG_sha256<LF>. Native RGB is packed row major, 8-bit RGB. PNG checksum refers to current private physical assembled file; Q92 JPEG matches views.json.",
+  "faces": {
+    "f": {
+      "native_size_px": [
+        3200,
+        3200
+      ],
+      "centre_grid_heading_deg": 0.152,
+      "centre_elevation_deg": 0.365,
+      "native_face_rgb_sha256": "4162af9ef826644845939e10fa3981e08e4f359d06e2dcab4bc313fa908f7b44",
+      "private_assembled_png_sha256": "2b727b188103fcebe1e216d22d6332d350b66170a9cc0a9336f65e1bcca189ad",
+      "canonical_jpeg_quality_92_sha256": "e3ca5ec52c74215a3877608dfddcdcbb4e5d2927e4d9b19a13a0e7b141e7b580",
+      "ordered_raw_jpeg_manifest_sha256": "ebd7bc9077aaca8fb167b7e615abf3576144670010752a8e11e9bb48b11618fe",
+      "raw_jpeg_count": 49,
+      "private_source_pattern": "panos/xl_nm.tiles/f/l3/{row}/l3_f_{row}_{col}.jpg"
+    },
+    "r": {
+      "native_size_px": [
+        3200,
+        3200
+      ],
+      "centre_grid_heading_deg": 90.154,
+      "centre_elevation_deg": 0.341,
+      "native_face_rgb_sha256": "aa59fb03978264e02a54e0d525d92cd51810b242f7b1f60829c536f0547c139f",
+      "private_assembled_png_sha256": "7b5a19d498ab0dc762ec1ef6eba04f80e29314a7e15b0bb85cb63ff224bbda6d",
+      "canonical_jpeg_quality_92_sha256": "e1b2887972c4cd23aa7e37f393c7a8add5321a133a09ecd2b0dd7f6a6cfdb560",
+      "ordered_raw_jpeg_manifest_sha256": "e99a56a8be3f33e5960c2ccc634174a353d4c3ada2cd9712ae828b50dab7b5e7",
+      "raw_jpeg_count": 49,
+      "private_source_pattern": "panos/xl_nm.tiles/r/l3/{row}/l3_r_{row}_{col}.jpg"
+    },
+    "b": {
+      "native_size_px": [
+        3200,
+        3200
+      ],
+      "centre_grid_heading_deg": 180.152,
+      "centre_elevation_deg": -0.365,
+      "native_face_rgb_sha256": "32169632e2e31c9bbab6e34a993720b0295376ca10d2e2428779dff84269ad26",
+      "private_assembled_png_sha256": "dfd194158fc2fbdf8be17b4d87aba3ceb9cf1cd70e94b8a8b3c1fa9cb99953c8",
+      "canonical_jpeg_quality_92_sha256": "85827f40254fad86f95dbb770ab6d171b4e748241de913ca0a18398ce290c102",
+      "ordered_raw_jpeg_manifest_sha256": "1d137bd7cbe6bb7123643dcb240c2fc350d54950fad42f727657abb7e60cab65",
+      "raw_jpeg_count": 49,
+      "private_source_pattern": "panos/xl_nm.tiles/b/l3/{row}/l3_b_{row}_{col}.jpg"
+    },
+    "l": {
+      "native_size_px": [
+        3200,
+        3200
+      ],
+      "centre_grid_heading_deg": 270.154,
+      "centre_elevation_deg": -0.341,
+      "native_face_rgb_sha256": "fae7e199a02bb9e0edc428784701881820ee21061411fa10648b230ae8643b70",
+      "private_assembled_png_sha256": "c025ef68d071f431d3bb549676638aa2d45b98a22a3f50e0443225e5d61f4e79",
+      "canonical_jpeg_quality_92_sha256": "27ce14a34beeaf9d7bae43e12ec3ba6682c6cfd92ab3e9960e3c2c8af0aa4612",
+      "ordered_raw_jpeg_manifest_sha256": "6ff8a6dba65b098bd4ec40a0f15786427db257570c1d907f4f4f55b339429af7",
+      "raw_jpeg_count": 49,
+      "private_source_pattern": "panos/xl_nm.tiles/l/l3/{row}/l3_l_{row}_{col}.jpg"
+    }
+  },
+  "observations": [
+    {
+      "face": "f",
+      "feature": "旗杆与独立基座",
+      "geometry": "points",
+      "approx_normalized": [
+        [
+          0.4056,
+          0.5456
+        ],
+        [
+          0.49,
+          0.5433
+        ],
+        [
+          0.5722,
+          0.5456
+        ]
+      ],
+      "approx_native_px": [
+        [
+          1297.3,
+          1745.3
+        ],
+        [
+          1567.5,
+          1738.2
+        ],
+        [
+          1830.6,
+          1745.3
+        ]
+      ],
+      "observation": "镜头朝北，西、中、东三杆依次在左、中、右；铅直杆跨过门廊轮廓，白灰基座压在中央草岛的近沿。",
+      "qualification": "此为区域索引，已有 bindings/panoramas/visual/xl_gro_nm.json 的测量控制精度更高；杆顶在画面之外。"
+    },
+    {
+      "face": "f",
+      "feature": "红花方形花箱，不是旗杆草岛",
+      "geometry": "box",
+      "approx_normalized": [
+        0.2211,
+        0.5233,
+        0.39,
+        0.7033
+      ],
+      "approx_native_px": [
+        707.1,
+        1674.2,
+        1247.5,
+        2250.2
+      ],
+      "observation": "长方形赤色底座、白色方牌、红花在灰红分格的广场地面上；另一个整箱在框右约 x=0.66。后面是低草坪和整形灌木，前后层次分明。"
+    },
+    {
+      "face": "f",
+      "feature": "南门平门廊与柱列",
+      "geometry": "box",
+      "approx_normalized": [
+        0.4033,
+        0.4322,
+        0.59,
+        0.5078
+      ],
+      "approx_native_px": [
+        1290.2,
+        1382.6,
+        1887.5,
+        1624.4
+      ],
+      "observation": "远景两楼之间的平薄檐口、连续暗色柱下通透，部分柱正被前景旗杆或树遮。",
+      "qualification": "长方板不是屏幕上的实心高墙；此图可认相对轮廓，不能独立估屋顶深度。"
+    },
+    {
+      "face": "f",
+      "feature": "教1方向的方形楼翼",
+      "geometry": "box",
+      "approx_normalized": [
+        0.1589,
+        0.4033,
+        0.41,
+        0.5078
+      ],
+      "approx_native_px": [
+        507.9,
+        1290.2,
+        1311.5,
+        1624.4
+      ],
+      "observation": "门廊左边是规整矩形窗带、水平檐和左端竖向凸起；底部被灌木及较低的门口设施遮住。",
+      "qualification": "地图教1轮廓投到此方向；这里不是门口玉兰近景，不宜从此图抄花株、墙色或楼层。"
+    },
+    {
+      "face": "f",
+      "feature": "门廊右方的弧形楼体",
+      "geometry": "box",
+      "approx_normalized": [
+        0.5767,
+        0.41,
+        0.7456,
+        0.5033
+      ],
+      "approx_native_px": [
+        1844.8,
+        1311.5,
+        2385.3,
+        1610.2
+      ],
+      "observation": "向北右侧即校园东侧，楼体呈一弧形水平带、深玻璃带、红褐色近屋顶构件。"
+    },
+    {
+      "face": "f",
+      "feature": "旗杆前的草岛与绕行道路",
+      "geometry": "polyline",
+      "approx_normalized": [
+        [
+          0.0189,
+          0.5833
+        ],
+        [
+          0.1989,
+          0.5856
+        ],
+        [
+          0.3967,
+          0.5789
+        ],
+        [
+          0.5544,
+          0.5833
+        ],
+        [
+          0.8056,
+          0.5833
+        ]
+      ],
+      "approx_native_px": [
+        [
+          59.9,
+          1866.2
+        ],
+        [
+          635.9,
+          1873.3
+        ],
+        [
+          1268.8,
+          1851.9
+        ],
+        [
+          1773.7,
+          1866.2
+        ],
+        [
+          2577.3,
+          1866.2
+        ]
+      ],
+      "observation": "低上凸的路缘与旗杆草地把近侧硬铺面和后方内部道路分开；左右两端有花箱遮断。",
+      "qualification": "端部位置是目视索引，不当连续测量线。"
+    },
+    {
+      "face": "r",
+      "feature": "石球队列与前景红灰铺带",
+      "geometry": "polyline",
+      "approx_normalized": [
+        [
+          0.3433,
+          0.5278
+        ],
+        [
+          0.4033,
+          0.5567
+        ],
+        [
+          0.4322,
+          0.5878
+        ],
+        [
+          0.4833,
+          0.6278
+        ],
+        [
+          0.5856,
+          0.71
+        ],
+        [
+          0.9433,
+          0.9344
+        ]
+      ],
+      "approx_native_px": [
+        [
+          1098.2,
+          1688.4
+        ],
+        [
+          1290.2,
+          1780.8
+        ],
+        [
+          1382.6,
+          1880.4
+        ],
+        [
+          1546.2,
+          2008.4
+        ],
+        [
+          1873.3,
+          2271.5
+        ],
+        [
+          3018.2,
+          2989.7
+        ]
+      ],
+      "observation": "东望时路沿石球从近右下向左中远去，球后有长影；球座贴在硬铺的路口边缘。"
+    },
+    {
+      "face": "r",
+      "feature": "斑马线倾斜进入近侧画框",
+      "geometry": "box",
+      "approx_normalized": [
+        0.5122,
+        0.5144,
+        0.9989,
+        0.65
+      ],
+      "approx_native_px": [
+        1638.6,
+        1645.7,
+        3195.9,
+        2079.5
+      ],
+      "observation": "横过沥青的浅色宽条向画面右缘变宽，并延伸到后方相邻面；整个路口不能只用此一面验收。"
+    },
+    {
+      "face": "r",
+      "feature": "交通信号灯和近端立柱",
+      "geometry": "points",
+      "approx_normalized": [
+        [
+          0.3411,
+          0.3678
+        ],
+        [
+          0.3367,
+          0.5256
+        ]
+      ],
+      "approx_native_px": [
+        [
+          1091.1,
+          1176.4
+        ],
+        [
+          1076.8,
+          1681.3
+        ]
+      ],
+      "observation": "植栽岛和斑马线附近有一处黑灯头，细柱下接路缘；镜头更右的道路对面另有路灯、道路树。"
+    },
+    {
+      "face": "r",
+      "feature": "东侧绿岛、花箱与直立浅色景石",
+      "geometry": "box",
+      "approx_normalized": [
+        0.1078,
+        0.4211,
+        0.3167,
+        0.59
+      ],
+      "approx_native_px": [
+        344.4,
+        1347.1,
+        1012.8,
+        1887.5
+      ],
+      "observation": "近处红花方箱在绿岛之前；岛中树冠、修剪灌木和直立浅色石景分层。",
+      "qualification": "不是左面西侧那块腾飞石，需保留两处独立对象。"
+    },
+    {
+      "face": "b",
+      "feature": "完整道路横带和斑马线延续",
+      "geometry": "box",
+      "approx_normalized": [
+        0.0011,
+        0.5233,
+        0.9967,
+        0.67
+      ],
+      "approx_native_px": [
+        3.1,
+        1674.2,
+        3188.8,
+        2143.5
+      ],
+      "observation": "南望可见多车道横过正前方，近车道斑马线宽白带从左侧向右远端收细；前面的硬铺广场应平顺接沥青。"
+    },
+    {
+      "face": "b",
+      "feature": "最近道路边缘与完整石球",
+      "geometry": "points",
+      "approx_normalized": [
+        [
+          0.6411,
+          0.8278
+        ],
+        [
+          0.9233,
+          0.7278
+        ]
+      ],
+      "approx_native_px": [
+        [
+          2051.1,
+          2648.4
+        ],
+        [
+          2954.2,
+          2328.4
+        ]
+      ],
+      "observation": "左下石球仅露一部分；两个完整的近球及其长投影明确限定路口前后层次。",
+      "qualification": "标点是球外形内侧，不能当其接地点。"
+    },
+    {
+      "face": "b",
+      "feature": "远侧街景",
+      "geometry": "box",
+      "approx_normalized": [
+        0.69,
+        0.2967,
+        0.9967,
+        0.5189
+      ],
+      "approx_native_px": [
+        2207.5,
+        948.8,
+        3188.8,
+        1659.9
+      ],
+      "observation": "道路另一侧右半部是深浅交错的竖条大楼，底部被连续行道树遮挡；不拿车流、长影或牌照作固定地物。",
+      "qualification": "这里望向校外，不应把该楼认作教1。"
+    },
+    {
+      "face": "l",
+      "feature": "西绿岛、腾飞石与路缘",
+      "geometry": "box",
+      "approx_normalized": [
+        0.3211,
+        0.4322,
+        0.4522,
+        0.5256
+      ],
+      "approx_native_px": [
+        1027.1,
+        1382.6,
+        1446.6,
+        1681.3
+      ],
+      "observation": "不规则赭色大石在绿岛近缘，底部有暗色台座；右后是矮灌木，后方密树。",
+      "qualification": "对应现有腾飞石绑定；反光与逆光不能当石材固有颜色。"
+    },
+    {
+      "face": "l",
+      "feature": "西侧路缘与石球消失方向",
+      "geometry": "polyline",
+      "approx_normalized": [
+        [
+          0.0011,
+          0.6367
+        ],
+        [
+          0.1078,
+          0.6256
+        ],
+        [
+          0.1789,
+          0.5722
+        ],
+        [
+          0.2256,
+          0.5478
+        ],
+        [
+          0.2589,
+          0.5278
+        ]
+      ],
+      "approx_native_px": [
+        [
+          3.1,
+          2036.8
+        ],
+        [
+          344.4,
+          2001.3
+        ],
+        [
+          571.9,
+          1830.6
+        ],
+        [
+          721.3,
+          1752.4
+        ],
+        [
+          827.9,
+          1688.4
+        ]
+      ],
+      "observation": "西望时球列在画面左侧，收向路口石景附近；广场灰红铺装格线纵深方向与球列不同。",
+      "qualification": "与右面的东侧收束方向分开，以免将两边镜像。"
+    },
+    {
+      "face": "l",
+      "feature": "近景广场与红花箱",
+      "geometry": "box",
+      "approx_normalized": [
+        0.7189,
+        0.5011,
+        0.9989,
+        0.6767
+      ],
+      "approx_native_px": [
+        2299.9,
+        1603.1,
+        3195.9,
+        2164.8
+      ],
+      "observation": "回望西侧仍能看到红花箱列延续；其余前景为带红色格线的宽灰铺广场，非草地。"
+    }
+  ],
+  "map_identity": [
+    "For the north-facing reference, 教1 is the west/left rectilinear wing. The curved eastern wing is on frame right.",
+    "Flag bases and mapped gate column centres with survey/pixel data already exist, use visual/xl_gro_nm.json when point precision is required."
+  ],
+  "visual_release": "not_passed; see bindings/panoramas/evidence/xl_gro_nm.md; no game screenshot or pixel residual has been derived here."
+}
