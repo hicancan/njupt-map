@@ -24,7 +24,7 @@ def references(views,sources,out):
             row['status']='measurements_missing';continue
         try:
             fr=d['frustum']
-            validate_faces(sources,sid)
+            validate_faces(sources,sid,d['faces_sha256'])
             face_sha={f:sha(sources/sid/f'{f}.jpg') for f in 'frblud'}
             im=crop(sources/sid,(fr['width'],fr['height']),d['ath'],d['atv'],fr['vfov'])
             im.save(out/f'{sid}.png'); sheet.paste(im.resize((480,270),Image.Resampling.LANCZOS),(x,y))

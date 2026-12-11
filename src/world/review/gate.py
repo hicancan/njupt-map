@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -83,8 +84,19 @@ def compare(intent, before, after, old_review, new_review):
     return {'previous_px':prev, 'current_px':now, 'relative':new_review['relative']}
 
 
-def evaluate(views, bindings, baselines, candidates):
+def pack_consistency(scene_hashes, expected=None):
+    values=set(scene_hashes.values())
+    if any(not isinstance(v,str) or not re.fullmatch(r'[0-9a-f]{64}',v) for v in values):
+        return 'invalid pack_sha256 in capture'
+    if len(values)>1: return 'captures from more than one world.pack'
+    if expected is not None and values and expected not in values:
+        return 'captured pack differs from specified world.pack'
+    return None
+
+
+def evaluate(views, bindings, baselines, candidates, baseline_sha=None, candidate_sha=None):
     report={'status':'blocked','scenes':{}}
+    hashes={'baseline':{},'candidate':{}}
     for name in REQUIRED:
         stage='unlocated'
         try:
@@ -98,6 +110,13 @@ def evaluate(views, bindings, baselines, candidates):
                 raise ValueError('no calibrated baseline and candidate pair')
             stage='measurements_missing'
             old,new=load_frame(prior),load_frame(current)
+            hashes['baseline'][name]=old['pack_sha256']
+            hashes['candidate'][name]=new['pack_sha256']
+            expected_controls=bindings[name]['input_sha256']
+            if old.get('ground_control_sha256')!=expected_controls or new.get('ground_control_sha256')!=expected_controls:
+                raise ValueError('frame does not use registered pose controls')
+            if old['faces_sha256']!=views[name]['faces_sha256'] or new['faces_sha256']!=views[name]['faces_sha256']:
+                raise ValueError('frame does not use registered reference faces')
             if old['camera']['scene']!=name or new['camera']['scene']!=name: raise ValueError('wrong scene')
             if not views[name]['features']: raise ValueError('no registered salient visual anchors')
             for k in ['ath','atv']:
@@ -118,7 +137,12 @@ def evaluate(views, bindings, baselines, candidates):
             report['scenes'][name]={'status':'passes',**m}
         except (FileNotFoundError,KeyError,TypeError,ValueError) as e:
             report['scenes'][name]={'status':stage,'reason':str(e)}
-    if all(i['status']=='passes' for i in report['scenes'].values()):
+    for name,expected in [('baseline',baseline_sha),('candidate',candidate_sha)]:
+        reason=pack_consistency(hashes[name],expected)
+        if reason: report.setdefault('pack_failures',{})[name]=reason
+        if hashes[name] and not reason:
+            report[name+'_sha256']=next(iter(hashes[name].values()))
+    if not report.get('pack_failures') and all(i['status']=='passes' for i in report['scenes'].values()):
         report['status']='improved' if any(i['relative']=='better' for i in report['scenes'].values()) else 'unchanged'
     return report
 
@@ -128,9 +152,12 @@ def main():
     ap.add_argument('baseline',type=Path); ap.add_argument('candidate',type=Path)
     ap.add_argument('--views',type=Path,default=Path('bindings/panoramas/views.json'))
     ap.add_argument('--bindings',type=Path,default=Path('bindings/panoramas/ground-visual.json'))
+    ap.add_argument('--candidate-pack',type=Path,help='require identical digest to this proposed world.pack')
+    ap.add_argument('--baseline-pack',type=Path,help='require identical digest to this baseline world.pack')
     a=ap.parse_args()
     bindings=json.loads(a.bindings.read_text())['scenes'] if a.bindings.is_file() else {}
-    r=evaluate(json.loads(a.views.read_text())['views'],bindings, a.baseline, a.candidate)
+    r=evaluate(json.loads(a.views.read_text())['views'],bindings, a.baseline, a.candidate,
+               sha(a.baseline_pack) if a.baseline_pack else None,sha(a.candidate_pack) if a.candidate_pack else None)
     print(json.dumps(r,ensure_ascii=False,indent=2))
     if r['status']=='blocked': raise SystemExit(1)
 

@@ -12,7 +12,7 @@ local function set(p)
     p:set_look_vertical(cfg.pitch_luanti_rad)
     p:set_fov(cfg.fov_setting,false,0)
     p:hud_set_flags({hotbar=false,healthbar=false,crosshair=false,wielditem=false,breathbar=false,chat=false,minimap=false,basic_debug=false})
-    p:set_clouds({speed={x=0,z=0}})
+    p:set_clouds({density=0,speed={x=0,z=0}})
     core.set_timeofday(.47)
 end
 core.register_on_joinplayer(function(p)
