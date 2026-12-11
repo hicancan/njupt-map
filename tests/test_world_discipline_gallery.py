@@ -2,14 +2,44 @@
 from pathlib import Path
 import json
 
+import numpy as np
 from shapely.geometry import shape
 
 from src.map.authored import load_layers, origin_of, project_local
+from src.world.columns import buildings
+from src.world.grid import Grid
 from src.world.landmarks import gallery_subject, gallery_finish
 from twinview_compile.building import build, occupied_volumes
 
 ROOT = Path(__file__).resolve().parents[1]
 OWNER = "仙林/学科楼长廊"
+
+
+def test_gallery_voxel_shell_is_only_the_existing_roof_and_never_the_posts_or_bench():
+    layers = load_layers(ROOT, names=("campuses", "buildings", "building_forms"))
+    origin = origin_of(layers)
+    local = lambda feature: project_local(shape(feature["geometry"]), origin)
+    record, = (f for f in layers["buildings"] if f["properties"]["id"] == OWNER)
+    forms = [f for f in layers["building_forms"] if f["properties"]["building"] == OWNER]
+    roof, = (f for f in forms if f["properties"]["id"].endswith("/顶板"))
+    assert len(forms) == 6
+    grid = Grid.around(local(record), margin=2)
+    roof_mask = grid.mask(local(roof))
+    ground = np.linspace(-14.41, -13.85, num=grid.width*grid.height).reshape(grid.shape)
+    # Independently recover the previous building datum and projected ground
+    # from every source footprint, even though the lower bodies no longer
+    # participate in the upper shell's vertical intervals.
+    seating = np.logical_or.reduce([grid.mask(local(f)) for f in [record, *forms]])
+    expected_ground = ground.copy()
+    expected_ground[seating] = np.floor(expected_ground[seating].min())
+
+    owner, base, top, *_ = buildings(ROOT, {"buildings": [record], "building_forms": forms},
+                                    grid, local, ground)
+    assert np.array_equal(ground, expected_ground)
+    assert np.array_equal(owner == 1, roof_mask)
+    assert roof_mask.sum() > 95
+    assert np.unique(base[roof_mask]).tolist() == [-10]
+    assert np.unique(top[roof_mask]).tolist() == [-9]
 
 
 def test_shared_gallery_spans_retained_path_without_sealing_it():

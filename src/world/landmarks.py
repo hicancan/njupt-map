@@ -23,6 +23,7 @@ from src.map.authored import load_layers, project_local
 from .format import read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
+from .massing import gallery_finish
 from src.map.storey_levels import storey_layout
 
 
@@ -46,12 +47,6 @@ def referenced(node, keys):
     if isinstance(node, list):
         return set().union(*(referenced(v, keys) for v in node))
     return {node} if isinstance(node, str) and node in keys else set()
-
-
-def gallery_finish(spec, props):
-    """An open gallery uses finished forms for the roof and smaller physical parts."""
-    return (props.get("category") == "连廊" and props.get("min_height_m", 0) >= 2.5
-            and bool(spec.get("mass_finishes")) and not spec.get("facades"))
 
 
 def gallery_subject(spec, props, form_groups):

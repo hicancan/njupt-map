@@ -23,6 +23,7 @@ import zstandard
 
 from src.map.authored import ROOT, load_layers, origin_of, project_local
 from src.map.twin_paving import from_layers as read_paving
+from .massing import gallery_finish
 
 MEMBER = "luanti/games/njupt/mods/campus/"
 SURF = ("grass", "green", "paving", "concrete", "asphalt", "path", "steps", "water")
@@ -227,6 +228,16 @@ def source_reference(root, *, with_massing=False):
             vals[raw] = np.minimum(terrain_z, water_bed.flat[indices[raw]])
         base = math.floor(float(vals.min()))
         flattened.flat[indices] = base
+        # The footprint above still locates the common construction datum.
+        # Independently rasterize only the upper shell for an open gallery;
+        # finished components under its clearance live in the landmark mesh.
+        if p.get("category") == "连廊":
+            grammar = root / "twin/buildings" / (bid.split("/", 1)[-1] + ".json")
+            spec = json.loads(grammar.read_bytes()) if grammar.exists() else {}
+            if gallery_finish(spec, p):
+                parts = [(rows, low, high) for rows, low, high in parts if low > p["min_height_m"]]
+                if not parts:
+                    raise ValueError(f"{bid}: no authored roof above the open gallery construction")
         k = len(identities)
         identities.append(bid)
         if with_massing:

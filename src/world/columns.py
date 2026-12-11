@@ -15,6 +15,7 @@ from src.map.authored import load_layers, origin_of, project_local
 from src.map.twin_paving import from_layers as read_paving
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
+from .massing import gallery_finish
 from .materials import way_surface, write_materials
 from .vegetation import write_vegetation
 
@@ -116,14 +117,23 @@ def buildings(root, layers, grid, local, ground):
         floor = int(np.floor(np.min(ground[supported]))) + 1
         ground[supported] = floor - 1
         grammar = root / "twin/buildings" / (ident.split("/", 1)[-1] + ".json")
-        wall = read_json(grammar).get("wall") if grammar.exists() else None
+        spec = read_json(grammar) if grammar.exists() else {}
+        wall = spec.get("wall")
         fallback = materials[wall]["base_color"] if isinstance(wall, str) and wall in materials else None
+        gallery = gallery_finish(spec, p)
         intervals = []
         for part, mask in zip(massing, masks):
             q = part["properties"]
-            y0 = floor + int(round(q["base"] or 0))
-            if q["top"] <= (q["base"] or 0):
+            bottom = q["base"] or 0
+            if q["top"] <= bottom:
                 raise ValueError(f"{ident}: nonpositive authored massing height")
+            # Only the spanning roof belongs to the building shell. Authored
+            # posts, bench and battens are already emitted by gallery_subject
+            # with independent physical supports; joining them to this shell
+            # adds floor slabs, facade panels and glass to an open passage.
+            if gallery and bottom <= p["min_height_m"]:
+                continue
+            y0 = floor + int(round(bottom))
             # Half-open voxel intervals cannot represent a positive slab with zero cells.
             y1 = max(y0 + 1, floor + max(3, int(round(q["top"]))))
             intervals.append((mask, y0, y1))
@@ -134,6 +144,8 @@ def buildings(root, layers, grid, local, ground):
             if colour_index > 255 or len(ids) > 65536:
                 raise ValueError("column indices exceed the v1 storage contract")
             bld[hit], base[hit], top[hit], colour[hit] = len(ids) - 1, y0, y1, colour_index
+        if gallery and not intervals:
+            raise ValueError(f"{ident}: no authored roof above the open gallery construction")
         if len(intervals) > 1:
             rows, cols = np.nonzero(supported)
             crop = np.s_[rows.min():rows.max()+1, cols.min():cols.max()+1]
