@@ -9,8 +9,6 @@ core.register_on_joinplayer(function(player)
         colors.fog_tint_type = "custom"
         colors.fog_sun_tint, colors.fog_moon_tint = "#ffc795", "#9aafc6"
     end
-    -- Preserve any already authored fog interval and never change view distance.
-    if sky.fog and sky.fog.fog_start == -1 then sky.fog.fog_start = 0.6 end
     sky.clouds = false
     player:set_sky(sky)
 end)

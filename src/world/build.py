@@ -81,6 +81,7 @@ def build(root: Path, output: Path, mtg: Path | None):
         write_passages(root, mod, meta)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
+            files[f"{GAME}/minetest.conf"] = (source / "minetest.conf").read_bytes()
             files[f"{GAME}/minetest-game.rev"] = (revision + "\n").encode("ascii")
             for file in sorted(mod.rglob("*")):
                 if file.is_file():
