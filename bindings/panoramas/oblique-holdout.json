@@ -1,7 +1,7 @@
 {
   "format": "campus-aerial-oblique-holdout/1",
   "method": "All pixels are independent of the aerial pose solver. Nominal roof elevations or visible wall/grade corners. Report great-circle error in degrees; optional diagnostic refits remove all corners on one entire building at a time, and never change the binding.",
-  "aerial_binding_sha256": "d0a8e65f3991b2cccd9889aebb18e8f45ad1ede8656677a6fd5c2bd6ec9a2cc4",
+  "aerial_binding_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
   "scenes": {
     "xl_air_dssd": {
       "n_features": 5,

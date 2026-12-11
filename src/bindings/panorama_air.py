@@ -249,8 +249,8 @@ def solve(root=ROOT, *, source_index=None):
                 errs.append(cerr(fit(prior,other,fixed=True,initial_grid_heading_deg=compass),c))
         comparison[mode]=stats(errs)
     winner=min(comparison,key=lambda q:comparison[q]['median'])
-    if winner!='BD-09':
-        raise ValueError(f'geotag frame evidence changed: {comparison}')
+    if winner!=source_index['geotag_reference']['datum']:
+        raise ValueError(f'geotag frame evidence conflicts with source documentation: {comparison}')
     photo=read_photo_controls(root,terrain,scenes)
     res,poses={},{}
     held,combined,photo_held,photo_fitted,final_caption=[],[],[],[],[]
@@ -346,8 +346,9 @@ def solve(root=ROOT, *, source_index=None):
             'north_initialization':{'source_id':source_index['source_id'],'revision':source_index['revision'],
                                     'tour_xml_sha256':source_index['tour_xml_sha256'],
                                     'method':'grid bearing of a projected 20 m true-north geodesic minus north (ath at geographic north), modulo 360 degrees. Initial heading only; no compass observation or penalty in any fit or held-out fold.'},
-            'source_declared_geotag_frame':'WGS84',
-            'geotag_frame_evidence':'WGS84 is declared in the pinned source README. Raw values are not modified; interpreting them as BD-09 aligns much better with independent building and image controls, so the computational frame is an empirical hypothesis, not vendor confirmation.',
+            'source_declared_geotag_frame':source_index['geotag_reference']['datum'],
+            'source_geotag_reference':source_index['geotag_reference'],
+            'geotag_frame_evidence':'The source owner confirmed BD-09 and corrected README.md without changing the pinned observations. The conversion to the authored coordinate frame is approximate; compare all retained independent residuals.',
             'geotag_frame':winner,'fixed_pin_candidate_loo_error_deg':comparison,
             'method':'Building roof centroid + authored height proxy; robust E/N/up/yaw adjustment of approximate geotags under level panorama assumption. Leave one entire building out per scene; withheld air links never used in the fit. No surveyed point labels, roll or pitch correction, or real-camera metre accuracy implied.',
             'control_fit_error_deg':stats(combined),'control_loo_error_deg':stats(held),

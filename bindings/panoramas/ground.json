@@ -2,7 +2,7 @@
   "schema": "campus-panorama-ground/1",
   "input_sha256": {
     "scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
-    "aerial.json": "d0a8e65f3991b2cccd9889aebb18e8f45ad1ede8656677a6fd5c2bd6ec9a2cc4",
+    "aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
     "runtime-reference.json": "5b8bd0070389c1a702b641f28ec01c4cba00e5dc36eaea2727c3bffff102aad4",
     "ground-visual.json": "488d3e57c316c483041c3370c158bff0564ad60f0f9ba8d2a49b5c37b497a583"
   },
