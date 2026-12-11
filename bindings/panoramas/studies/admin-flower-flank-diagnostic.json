@@ -1,0 +1,120 @@
+{
+  "format": "pano-001-diagnostic/1",
+  "scene": "xl_gro_flower",
+  "status": "independent_screening_only",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "face": "r",
+  "rgb_sha256": "51e492d6d8544d2617590ddbec47ae80b47655b3914a773bce56cec923905675",
+  "crosschecked_aerial_face_hashes": {
+    "xl_air_nanmen/b": "f33a0f5071a5e5d11516d76519c828b93972d7c81d3a3a9d92d105f2747b602d",
+    "xl_air_jxlq/b": "f1ae44bcd8220096e8c59dd3fa3b5b878904344e34ed0d86f0b11acc42f628c2"
+  },
+  "authored_sha256": {
+    "bindings/panoramas/ground.json": "92a21380b248633d69f47b48907d418a7237c6833178038b18c08b19e7592c17",
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b"
+  },
+  "frame": "grid EPSG:32650, local E/N metres. Ground r-face resized to 1500 square; zero-based pixel centres.",
+  "physical_identification": "Two aerial obliques show the rounded head of the east extension joined to the north main wing. The ground image shows a glazed rounded end, part of its white long side receding leftwards, with transverse office wing in the background. Viewed from NE the westward vanishing point would appear to the RIGHT of the nose; the south flank also lies behind the building.",
+  "entity_id": "仙林/行政楼",
+  "geom_component": 0,
+  "straight_flank_vertex_indices": [
+    1,
+    2
+  ],
+  "flank_vertex_xy_m": [
+    [
+      -68.91519,
+      -848.46022
+    ],
+    [
+      -45.01186,
+      -848.03318
+    ]
+  ],
+  "image_traces": {
+    "roof_sky_boundary": [
+      [
+        680,
+        627
+      ],
+      [
+        740,
+        572
+      ]
+    ],
+    "window_soffit": [
+      [
+        720,
+        649.5
+      ],
+      [
+        750,
+        634
+      ]
+    ],
+    "independent_shadow_trim": [
+      [
+        680,
+        640
+      ],
+      [
+        740,
+        591.5
+      ]
+    ],
+    "rear_corner_and_fillet_proxy": [
+      [
+        669,
+        636
+      ],
+      [
+        754,
+        625
+      ]
+    ]
+  },
+  "vanishing_pixel": [
+    572.083,
+    725.924
+  ],
+  "west_axis_grid_deg": 268.9765,
+  "front_heading_grid_deg": 192.2855,
+  "alternate_heading_grid_deg": 191.9604,
+  "conditional_resection_xy_m": [
+    -19.1265,
+    -853.8331
+  ],
+  "two_input_hotspot_separation_m": 44.66368,
+  "hypotheses": [
+    {
+      "source": "xl_air_nanmen",
+      "xy_m": [
+        -13.23535,
+        -855.09997
+      ],
+      "modelled_south_flank_blocked_path_m": 0.0,
+      "unfitted_corner_bearing_errors_deg": [
+        0.6411,
+        -0.0913
+      ],
+      "distance_from_near_field_resection_m": 6.026
+    },
+    {
+      "source": "xl_air_jxlq",
+      "xy_m": [
+        -11.79694,
+        -810.45946
+      ],
+      "modelled_south_flank_blocked_path_m": 18.8377,
+      "unfitted_corner_bearing_errors_deg": [
+        -39.795,
+        -61.1528
+      ],
+      "distance_from_near_field_resection_m": 43.989
+    }
+  ],
+  "distinct_held_objects": 0,
+  "final_pose": null,
+  "conclusion": "Northern ray is false for a photograph of the visible south flank. Southern ray is supported, with the absolute discrepancies given above. The vertex-2 fillet is a proxy; the two plan corners belong to the same structure; this study cannot satisfy an independent multi-object holdout. Do not promote the southern hotspot, refitted XY, or height as verified geolocation."
+}

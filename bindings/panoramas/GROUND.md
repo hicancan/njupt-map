@@ -102,7 +102,7 @@ Two wing roof edges on the original `xl_gro_xzl/f` intersect at (302.19,393.73) 
 
 ### 南门外: independent bollard-height check
 
-The original basin-derived elevation failed a 0.30 m held-out check by
+The original basin-derived elevation failed a 0.30 m held-out check, with a residual of
 0.32579 m. Do not remove that original observation. With XY, heading, and
 leveling unchanged, three west-row bollard ground contacts determine the camera
 elevation. Seven withheld ground contacts, including all four original height
@@ -111,3 +111,18 @@ withheld bearings give 1.33° median / 2.57° maximum (RMS 1.74°). The released
 station is `xl_gro_nmwai`, separate from 南门广场 and from the six framed
 appearance comparisons. The observation protocol and old failing result remain
 in `studies/nmwai-bollard-protocol.md` and `studies/nmwai-original-result.json`.
+
+- **旧材料楼**: the historic sign and mapped shape identify today's 教5; the
+  new Materials Building is 640.51 m away by mapped footprint centroids.
+  Of two road-axis hypotheses, independent eaves miss 0.88° and 48.92°.
+  The day and night views are close but do not agree by one exact rotation
+  (seven unseen correspondences, 0.45° median / 0.72° maximum). No pose
+  transfer or sign-off. The two `check_materials_*.py` studies reproduce
+  the numerical findings.
+- **行政楼远景、樱花侧面**: frozen administrative XY/yaw checked against
+  three distant landmarks triangulated from two aerial stations gives
+  median/max 0.37°/0.53°; the previously rejected near south-wing control
+  is not silently dropped. At the cherry-blossom station, one of the two
+  incoming rays implies visibility through 18.84 m of building footprint,
+  while the other permits visibility and has 0.64°/0.09° at the tested edges.
+  These are useful locality checks, not a complete pose or an accepted view.

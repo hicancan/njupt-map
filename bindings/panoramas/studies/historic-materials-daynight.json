@@ -1,0 +1,428 @@
+{
+  "format": "campus-historical-materials-daynight/1",
+  "scene_ids": [
+    "xl_gro_cailiao_day",
+    "xl_gro_cailiao_night"
+  ],
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "face_sha256_stitched_native_rgb": {
+    "xl_gro_cailiao_day": {
+      "f": "ae08f3d9f4ca215bfb6e0424dc406ff85819b2c5d3eecb2e1310b54eb3e2c94a",
+      "l": "09c914b593e8baf25fb73029efb61efea13198adb616c4ed10e74c27ca9f2177",
+      "b": "8d53da9fe221c1979d3bb9ed1161139bf787ba299fa8887ee61021c7103314bd",
+      "r": "a057768519ae45801d97e690b73a24938ef3f43785b58f75bd3934af8b9a4162"
+    },
+    "xl_gro_cailiao_night": {
+      "f": "73b76ff3ae0ef5e2737db856f7d8b3b6ffe46d992beecc81ac474519a4ee7c7c",
+      "l": "7d4c911f87f4711fd9c19f6713a5e313754b142f95e793af2b68414948c2d58c",
+      "b": "a5caed08cff566b3862b8a4da23a3d80c80f780b176cf7b1edbf6173659c2c4e",
+      "r": "2038513a67e18a725287438b20339c6874cf6e4197319c0eb42ce6c246ad65ab"
+    }
+  },
+  "correspondences": [
+    {
+      "label": "front west tower, upper roof corner",
+      "face": "f",
+      "source_px": [
+        491,
+        339
+      ],
+      "manual_target_px": [
+        559,
+        337
+      ],
+      "role": "fit",
+      "refined_6": [
+        [
+          559.5384784394596,
+          337.8649211973287
+        ],
+        0.9752480983734131
+      ],
+      "refined_10": [
+        [
+          559.5024278817148,
+          337.85289508481986
+        ],
+        0.9804893732070923
+      ],
+      "refined_15": [
+        [
+          559.5139202776652,
+          337.83827132613465
+        ],
+        0.9776166081428528
+      ]
+    },
+    {
+      "label": "left teaching 5 square roof frame, top NW joint",
+      "face": "l",
+      "source_px": [
+        298,
+        218
+      ],
+      "manual_target_px": [
+        360,
+        226
+      ],
+      "role": "fit",
+      "refined_6": [
+        [
+          360.680849127181,
+          226.3698157535856
+        ],
+        0.9745814204216003
+      ],
+      "refined_10": [
+        [
+          360.70312048899206,
+          226.33520130076053
+        ],
+        0.969325602054596
+      ],
+      "refined_15": [
+        [
+          360.6972022831308,
+          226.33227123744223
+        ],
+        0.9706442356109619
+      ]
+    },
+    {
+      "label": "rear building, main roof ridge break",
+      "face": "b",
+      "source_px": [
+        357,
+        348
+      ],
+      "manual_target_px": [
+        420,
+        352
+      ],
+      "role": "fit",
+      "refined_6": [
+        [
+          419.16614879318774,
+          351.3129847857778
+        ],
+        0.9894890189170837
+      ],
+      "refined_10": [
+        [
+          419.11232274939573,
+          351.2839534967849
+        ],
+        0.9870426058769226
+      ],
+      "refined_15": [
+        [
+          419.16642063185276,
+          351.226059279186
+        ],
+        0.9898681640625
+      ]
+    },
+    {
+      "label": "teaching 5 inscribed wall, right eave tip",
+      "face": "f",
+      "source_px": [
+        87,
+        231
+      ],
+      "manual_target_px": [
+        176,
+        249
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          175.49309896192898,
+          250.25853286143268
+        ],
+        0.9751107692718506
+      ],
+      "refined_10": [
+        [
+          176.5268285382572,
+          250.20316465805806
+        ],
+        0.9956842064857483
+      ],
+      "refined_15": [
+        [
+          176.49645024810988,
+          250.14931536362306
+        ],
+        0.9957376718521118
+      ]
+    },
+    {
+      "label": "front small distant tower, upper right roof",
+      "face": "f",
+      "source_px": [
+        534,
+        362
+      ],
+      "manual_target_px": [
+        608,
+        361
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          607.7470019621779,
+          361.4853565578369
+        ],
+        0.9810644388198853
+      ],
+      "refined_10": [
+        [
+          607.087279724656,
+          361.46621489953134
+        ],
+        0.9657679200172424
+      ],
+      "refined_15": [
+        [
+          607.8326302395836,
+          361.38659507049437
+        ],
+        0.9805911779403687
+      ]
+    },
+    {
+      "label": "teach5 far wing, left end of main eave",
+      "face": "l",
+      "source_px": [
+        150,
+        296
+      ],
+      "manual_target_px": [
+        230,
+        308
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          228.0427353635682,
+          307.468745810252
+        ],
+        0.984355628490448
+      ],
+      "refined_10": [
+        [
+          227.93971930400707,
+          307.44249362946465
+        ],
+        0.9898324012756348
+      ],
+      "refined_15": [
+        [
+          228.0787958215996,
+          307.48972349576104
+        ],
+        0.988193154335022
+      ]
+    },
+    {
+      "label": "rear building, right annex roof end",
+      "face": "b",
+      "source_px": [
+        440,
+        366
+      ],
+      "manual_target_px": [
+        502,
+        370
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          504.10648288770506,
+          368.16836784919104
+        ],
+        0.9828386306762695
+      ],
+      "refined_10": [
+        [
+          504.2435396488574,
+          368.11257224314596
+        ],
+        0.983833909034729
+      ],
+      "refined_15": [
+        [
+          504.30823773384975,
+          368.05993412691134
+        ],
+        0.9791215658187866
+      ]
+    },
+    {
+      "label": "foreground right: left white trunk base",
+      "face": "r",
+      "source_px": [
+        351,
+        455
+      ],
+      "manual_target_px": [
+        413,
+        461
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          413.4386578886396,
+          457.60577176390603
+        ],
+        0.9416186213493347
+      ],
+      "refined_10": [
+        [
+          412.84561167544183,
+          457.6186822199136
+        ],
+        0.8797601461410522
+      ],
+      "refined_15": [
+        [
+          413.3371134716221,
+          457.8173580473869
+        ],
+        0.9180940985679626
+      ]
+    },
+    {
+      "label": "foreground right: right white trunk base",
+      "face": "r",
+      "source_px": [
+        459,
+        457
+      ],
+      "manual_target_px": [
+        524,
+        462
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          523.7563500866851,
+          462.47913279000744
+        ],
+        0.9589832425117493
+      ],
+      "refined_10": [
+        [
+          523.8233308751601,
+          462.73110709504107
+        ],
+        0.9445428252220154
+      ],
+      "refined_15": [
+        [
+          523.8300660577413,
+          462.3803686467276
+        ],
+        0.8691918253898621
+      ]
+    },
+    {
+      "label": "foreground front: immobile boulder top",
+      "face": "f",
+      "source_px": [
+        592,
+        395
+      ],
+      "manual_target_px": [
+        676,
+        400
+      ],
+      "role": "hold",
+      "refined_6": [
+        [
+          675.5402202609965,
+          396.9096496867176
+        ],
+        0.9660741090774536
+      ],
+      "refined_10": [
+        [
+          675.5104608085746,
+          396.861916772777
+        ],
+        0.9736649990081787
+      ],
+      "refined_15": [
+        [
+          675.5115771930055,
+          396.81320576163336
+        ],
+        0.9680309295654297
+      ]
+    }
+  ],
+  "procedure": "Coordinates index pixel centres on 800×800 face. Manually freeze 10 stationary physical marks across all 4 cube faces; first three landmarks only solve 3D rotation. Refine the image correspondence via spherical patch warp and local normalized correlation of smoothed log luminance at native 3200-pixel resolution. Table refined_W contains [target XY in 800px indices, correlation] using patch half-width W on 800 geometry; none of the remaining 7 landmarks fit the rotation. The observed small print/stitched differences could reflect translation, different stitching/calibration, or residual measurement error. No ground-truth baseline inferred.",
+  "measured": {
+    "refined_6": {
+      "held_median_deg": 0.4699949794136874,
+      "held_max_deg": 0.6854779253897819,
+      "errors_deg": [
+        0.4404403494398813,
+        0.19716516735183837,
+        0.331824444074776,
+        0.28153853262375744,
+        0.4699949794136874,
+        0.18962982094176495,
+        0.27529831610733435,
+        0.6837814691633102,
+        0.6854779253897819,
+        0.504393253840696
+      ],
+      "left_trunk_base_to_roof_frame_day_deg": 162.62128933921278,
+      "left_trunk_base_to_roof_frame_night_deg": 163.30763902403856,
+      "rear_annex_to_front_tower_day_deg": 165.06286998142366,
+      "rear_annex_to_front_tower_night_deg": 165.62977294928191
+    },
+    "refined_10": {
+      "held_median_deg": 0.4534544589137866,
+      "held_max_deg": 0.71655090883836,
+      "errors_deg": [
+        0.43564392642382427,
+        0.19284351508020206,
+        0.32986025840810135,
+        0.27626122294524597,
+        0.4534544589137866,
+        0.1951550407791292,
+        0.2721286223083247,
+        0.6793970912667472,
+        0.71655090883836,
+        0.4957847154339688
+      ],
+      "left_trunk_base_to_roof_frame_day_deg": 162.62128933921278,
+      "left_trunk_base_to_roof_frame_night_deg": 163.34220106945165,
+      "rear_annex_to_front_tower_day_deg": 165.06286998142366,
+      "rear_annex_to_front_tower_night_deg": 165.63312074236012
+    },
+    "refined_15": {
+      "held_median_deg": 0.4555918573847312,
+      "held_max_deg": 0.7113346144535992,
+      "errors_deg": [
+        0.4316018774879152,
+        0.19389649858285837,
+        0.3246323159396046,
+        0.26580328418067695,
+        0.4555918573847312,
+        0.19183900439429072,
+        0.2682642939870792,
+        0.7113346144535992,
+        0.6722161761524719,
+        0.48829475119401455
+      ],
+      "left_trunk_base_to_roof_frame_day_deg": 162.62128933921278,
+      "left_trunk_base_to_roof_frame_night_deg": 163.33752343817298,
+      "rear_annex_to_front_tower_day_deg": 165.06286998142366,
+      "rear_annex_to_front_tower_night_deg": 165.62896206659283
+    }
+  },
+  "decision": "Shared identifiable architecture and approximate relative orientation are supported; a single rigid rotation does not match the frozen near/far tie directions exactly. Do not copy absolute XY, Z or the full rotation between the scenes. Nothing here upgrades either to a publisher-supported pose."
+}

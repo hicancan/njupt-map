@@ -1,0 +1,156 @@
+{
+  "format": "campus-historical-materials-diagnostics/1",
+  "scope": "Diagnostic evidence: do not import either camera into a consumer. No panorama imagery included.",
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "source_rgb_sha256": {
+    "xl_gro_cailiaolulou": {
+      "f": "7fd52bdc3ef010b46e4147589407319240f8957e8f47aa2c082c01365feb5814",
+      "r": "a0f18c99c6162c23eac505acde0f8c00cb765330c60b433d3c1b81d1e7b65252",
+      "b": "88a30f2b8aaacb5662fc46ab52ed3ad932572a61053376789a025c20098772c3",
+      "l": "c0a6ca1e9288c0a1914fb687eb023386119bdcbcbc4f91468c39c7e78651ef9a"
+    },
+    "xl_gro_cailiao_day": {
+      "f": "ae08f3d9f4ca215bfb6e0424dc406ff85819b2c5d3eecb2e1310b54eb3e2c94a",
+      "r": "a057768519ae45801d97e690b73a24938ef3f43785b58f75bd3934af8b9a4162",
+      "b": "8d53da9fe221c1979d3bb9ed1161139bf787ba299fa8887ee61021c7103314bd",
+      "l": "09c914b593e8baf25fb73029efb61efea13198adb616c4ed10e74c27ca9f2177"
+    }
+  },
+  "measurement_convention": "Pinned highest cube level; native stitched RGB SHA256 before downsampling. Pillow LANCZOS 800 pixels wide; integer indices at pixel centres. XY campus UTM metres; yaw deg clockwise from grid north. Day camera is assumed level (not independently levelled). Junction curbs provide forward horizon, assuming road is locally level; curved arm and grade are not solved.",
+  "dated_identity": {
+    "photographic": "On daylight west-end wall the visible Chinese characters are 材料学科楼; the junction shows the same inscription, plus a blue road plate clearly reading 鼎山南路. Modern way polygons do not carry this exact street name. Visible slightly recessed paired windows, square frame above roof and vertical blue letters match historical teaching-5 reference.",
+    "corroboration": [
+      "bindings/assets.json: teaching_5, guide-2020-32",
+      "bindings/campus-exterior/materials-building.json: 2023-12-08 handover explicitly distinguishes modern courtyard building from older teaching 5"
+    ],
+    "avoid_confusion": "Do not attach to 仙林/材料科学与工程学院-新大楼 from the scene title. Site centroids differ by 640.51 m."
+  },
+  "day_controls": {
+    "map_building": "仙林/教5",
+    "three_fit_bearings": [
+      "f (68,345): NW wall, footprint index 1",
+      "l (300,350): NE corner of northern wing, index 0",
+      "l (156,345): east wing, set back to south, index 13"
+    ],
+    "holdout": "Three separate skyline towers were withheld entirely. Their ray cones intersect multiple or foreground polygons; cultural naming or intersection alone does not fix these tower correspondences. No independent angular median or maximum can be reported. Other checks compare elevations of three subjective roof proxy points, all on the same fit building, not independent height checks."
+  },
+  "junction_controls": {
+    "fit": "two front road curbs measured independently to the front vanishing point. Assume near the road centreline from the yellow stripe; solve distance along the road from right-face NW wall corner. Test two north-of-building roads ending at a western side road. These are bounding hypotheses, not a surveyed image-centre mark.",
+    "vertical_check": "Right-face top right (365,297): roof elevation withheld from horizontal fit. Compares two road hypotheses via the same authored 22.2 m roof proxy. High-confidence rejection of way/076, no absolute pose sign-off on way/001. Feet obscured by vegetation/berm and western crest is not independently surveyed.",
+    "whole_object_holdout": "The far rear-side tower and sign were not used to fit. No unique map identity for tower, no mapped post location for sign. Neither counts toward passed independent objects."
+  },
+  "night": "No pose transferred. A separate diagnostic tests relative day/night orientation on 10 identifiable ties: historic-materials-daynight.json.",
+  "numerical_results": {
+    "identity_separation_m": 640.5115263516194,
+    "day_three_ray_candidate": {
+      "xy_m": [
+        -117.85245041978297,
+        -291.4615452334693
+      ],
+      "grid_front_yaw_deg": 253.59188660917985,
+      "fit_resid_deg": [
+        0.0,
+        -5.684341886080802e-14,
+        -2.842170943040401e-14
+      ],
+      "whole_tower_ambiguity": [
+        {
+          "face": "f",
+          "u": 477,
+          "grid_bearing": 264.55708329431775,
+          "compatible_local_polygons_nonunique": [
+            "仙林/建筑/027",
+            "仙林/context_buildings/097"
+          ]
+        },
+        {
+          "face": "f",
+          "u": 522,
+          "grid_bearing": 270.6190939442278,
+          "compatible_local_polygons_nonunique": [
+            "仙林/建筑/027"
+          ]
+        },
+        {
+          "face": "f",
+          "u": 576,
+          "grid_bearing": 277.4013565642857,
+          "compatible_local_polygons_nonunique": [
+            "仙林/建筑/027",
+            "仙林/context_buildings/095"
+          ]
+        }
+      ],
+      "three_same_building_eave_proxies": [
+        {
+          "distance_m": 65.32748364057213,
+          "eave_elevation_deg_observed_level_assumption": 17.870268137737234,
+          "model_roof_proxy_m": 22.2,
+          "implied_eye_above_world_grade_m": 2.6547890241839855
+        },
+        {
+          "distance_m": 61.46011701422704,
+          "eave_elevation_deg_observed_level_assumption": 19.935565663081277,
+          "model_roof_proxy_m": 22.2,
+          "implied_eye_above_world_grade_m": -0.09141136914934833
+        },
+        {
+          "distance_m": 112.61467080939211,
+          "eave_elevation_deg_observed_level_assumption": 11.995625376396577,
+          "model_roof_proxy_m": 22.2,
+          "implied_eye_above_world_grade_m": -1.6831549029945023
+        }
+      ]
+    },
+    "road_two_candidates": [
+      {
+        "candidate_road_id": "仙林/way/001",
+        "straight_segment_start": [
+          -181.50898597948253,
+          -266.0680720885284
+        ],
+        "front_curbs_vp_f_uv800": [
+          398.74593796159525,
+          401.2304283604136
+        ],
+        "along_straight_road_from_west_junction_m": 19.842270493321365,
+        "xy_m": [
+          -161.667292977236,
+          -265.9166880248616
+        ],
+        "front_yaw_deg": 89.67087624386848,
+        "roof_elevation_residual_deg_camera_eye_assumed_1p6": -0.8830077825996572,
+        "same_building_proxy": {
+          "distance_m": 80.07801785515046,
+          "eave_elevation_deg_observed_level_assumption": 14.569669507813499,
+          "model_roof_proxy_m": 22.2,
+          "implied_eye_above_world_grade_m": 2.9228893258727187
+        }
+      },
+      {
+        "candidate_road_id": "仙林/way/076",
+        "straight_segment_start": [
+          -173.7914012579713,
+          -335.6354172700085
+        ],
+        "front_curbs_vp_f_uv800": [
+          398.74593796159525,
+          401.2304283604136
+        ],
+        "along_straight_road_from_west_junction_m": 18.45656490068979,
+        "xy_m": [
+          -155.3365678023298,
+          -335.3826128833588
+        ],
+        "front_yaw_deg": 89.32319151450065,
+        "roof_elevation_residual_deg_camera_eye_assumed_1p6": -48.91992969689239,
+        "same_building_proxy": {
+          "distance_m": 10.32443476790107,
+          "eave_elevation_deg_observed_level_assumption": 14.569669507813499,
+          "model_roof_proxy_m": 22.2,
+          "implied_eye_above_world_grade_m": 19.614724011637207
+        }
+      }
+    ]
+  }
+}

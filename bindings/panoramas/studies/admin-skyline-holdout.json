@@ -1,0 +1,81 @@
+{
+  "format": "pano-001-diagnostic/1",
+  "scene": "xl_gro_xzl",
+  "method": "The diagnostic courtyard pose was frozen before selecting these far features; fit feature locations with two independent aerial rays, test the frozen ground photograph, also inspect the third aerial when the feature is visible. All columns use centre index 0 on 800x800 cube faces, ignoring pitch/roll. These are image proxies, not surveyed points. Near-parallel rays + distance limit position information.",
+  "private_source": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "rgb_sha256": {
+    "xl_gro_xzl/b": "a4d1a14783e3ce2d2fdfd2f84b2db0e56c6a81ec4a6937aaf05828a7ee2489f4",
+    "xl_air_nanmen/b": "f33a0f5071a5e5d11516d76519c828b93972d7c81d3a3a9d92d105f2747b602d",
+    "xl_air_xybq/r": "3d90f104fbed5f9e0a35f8ea1074f0ae8954849173a0084445c9ebf5717399b9",
+    "xl_air_jxlq/b": "f1ae44bcd8220096e8c59dd3fa3b5b878904344e34ed0d86f0b11acc42f628c2",
+    "xl_air_jxlq/l": "f7ac13dc5f593d9de1d2bdc30ffddd43f9d7291591a57af0fb02d1ac81bdd25d"
+  },
+  "aerial_binding_sha256": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
+  "candidate_xy_m": [
+    -159.49583,
+    -850.69127
+  ],
+  "frozen_candidate_grid_yaw_deg": 102.74723,
+  "observations": [
+    {
+      "landmark": "cap_of_tall_white_tower_centre",
+      "fit_columns": {
+        "xl_air_nanmen/b": 436,
+        "xl_air_xybq/r": 132
+      },
+      "triangulated_xy_m": [
+        -396.7639,
+        -861.445
+      ],
+      "intersection_angle_deg": 36.608,
+      "ground_column": 287,
+      "ground_abs_error_deg": 0.3664,
+      "third_view": {
+        "scene_face": "xl_air_jxlq/b",
+        "column": 770.5,
+        "abs_error_deg": 0.0568
+      }
+    },
+    {
+      "landmark": "first_rectangular_opening_building_left_eave",
+      "fit_columns": {
+        "xl_air_nanmen/b": 490,
+        "xl_air_xybq/r": 146
+      },
+      "triangulated_xy_m": [
+        -362.961,
+        -801.8914
+      ],
+      "intersection_angle_deg": 42.734,
+      "ground_column": 404,
+      "ground_abs_error_deg": 0.0955,
+      "third_view": null
+    },
+    {
+      "landmark": "second_rectangular_opening_building_left_eave",
+      "fit_columns": {
+        "xl_air_nanmen/b": 596,
+        "xl_air_xybq/r": 182
+      },
+      "triangulated_xy_m": [
+        -333.0196,
+        -708.5485
+      ],
+      "intersection_angle_deg": 52.319,
+      "ground_column": 595,
+      "ground_abs_error_deg": 0.5285,
+      "third_view": {
+        "scene_face": "xl_air_jxlq/l",
+        "column": 90.5,
+        "abs_error_deg": 0.9187
+      }
+    }
+  ],
+  "held_ground_median_deg": 0.3664,
+  "held_ground_max_deg": 0.5285,
+  "held_third_aerial_median_deg": 0.4877,
+  "held_third_aerial_max_deg": 0.9187,
+  "uncounted_third_observations": "First white opening building at cube seam: landmark left eave cannot be picked reliably. Excluded rather than silently assigning a seam pixel.",
+  "interpretation": "The frozen ground ray directions agree with all three distant held landmarks. This identifies a LOCAL conflict at the south wing (admin-holdout.json); it does not invalidate that 12.14 degree holdout or certify a final position.",
+  "final_pose": null
+}
