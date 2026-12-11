@@ -49,6 +49,7 @@ local C = {
 }
 local SURF = finishes.ground
 local finished = dofile(path .. "/finished.lua")(path, SURF)
+local facade = dofile(path .. "/facades.lua")(path, finishes.material)
 
 local interiors, interior_base = dofile(path .. "/interiors.lua")(path, C.slab, H)
 
@@ -71,9 +72,9 @@ end
 
 -- is (x,y,z) on the outside of building k? true when a horizontal neighbour is not k at height y
 local function edge(k, x, y, z)
-	for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+	for n, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
 		local i = cell(x + d[1], z + d[2])
-		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return true end
+		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return n <= 2 and "z" or "x" end
 	end
 	return false
 end
@@ -88,6 +89,7 @@ core.register_on_generated(function(minp, maxp, seed)
 		for x = minp.x, maxp.x do
 			local g, wl, s, k, base, top = column(x, z)
 			local f = finished(x,z)
+			local profile = facade(k, x, z)
 			if f then g = f[1] end
 			local floor = g + 1
 			for y = minp.y, maxp.y do
@@ -99,11 +101,22 @@ core.register_on_generated(function(minp, maxp, seed)
 				elseif k > 0 and y >= base and y < top then
 					local h = y - floor
 					if y == top - 1 then id = finishes.roof[k]
-					elseif y >= floor and h % STOREY == 0 then id = C.slab
-					elseif edge(k, x, y, z) then
-						if h >= 0 and h < 3 and DOOR[x .. "," .. z] then id = C.air
-						elseif h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
-						else id = finishes.wall[k] end
+					else
+						local has_slab = y >= floor and h % STOREY == 0
+						local outside
+						if profile or not has_slab then outside = edge(k, x, y, z) end
+						local is_door = outside and h >= 0 and h < 3 and DOOR[x .. "," .. z]
+						local veneer
+						if profile and outside and not is_door then
+							veneer = profile(h, top - y, outside, x, z, finishes.wall[k])
+						end
+						if veneer then id = veneer
+						elseif has_slab then id = C.slab
+						elseif is_door then id = C.air
+						elseif outside then
+							if h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
+							else id = finishes.wall[k] end
+						end
 					end
 				end
 				data[area:index(x, y, z)] = id

@@ -73,6 +73,9 @@
       {"near_m": [-1.93,27.25], "span": [0.4302,0.4421], "z_m": [0.75,1.6]}
     ]
   },
+  "world_facade": [
+    {"bay_m": 4.0, "pier_m": 1.2, "glass": "glass-dark", "pier": "tile-white", "band": "tile-white", "rim": "tile-white"}
+  ],
   "wall_tone": 0,
   "courtyard_planting": {"coverage": 0.14, "min_area_m2": 50, "inset_m": 2.75, "species": "camphor"}
 }
