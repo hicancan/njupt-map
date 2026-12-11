@@ -2,7 +2,6 @@
 return function(ctx)
     local C=core
     local mx,mn,floor,sqrt=math.max,math.min,math.floor,math.sqrt
-    local zero={x=0,y=0,z=0}
     local props={physical=false,collide_with_objects=false,pointable=false,static_save=false,visual='mesh',
         collisionbox={-.18,0,-.13,.18,1.71,.13},selectionbox={0,0,0,0,0,0},makes_footstep_sound=false,
         shaded=true,backface_culling=true,mesh='campus_life_walker.glb',textures={'campus_life_coat_0.png'}}
@@ -17,6 +16,9 @@ return function(ctx)
             assert(d>0);l.seg[#l.seg+1]={a=a,dx=dx/d,dz=dz/d,stop=l.length+d,start=l.length};l.length=l.length+d
         end
         lanes[#lanes+1]=l
+        if t.building then -- One additional independently phased walker only in the strongest local band.
+            lanes[#lanes+1]={spec=t,length=l.length,n=i+9,seg=l.seg,turns=0,cool=0,tier=3}
+        end
     end
     local function sample(l,s)
         for _,g in ipairs(l.seg) do if s<=g.stop+.001 then local u=s-g.start;return g.a[1]+u*g.dx,g.a[2]+u*g.dz,g.dx,g.dz end end
@@ -81,10 +83,15 @@ return function(ctx)
     end
     local function create(l,people,slot)
         l.turns=l.turns+1;local t=l.spec;local phase=l.turns==1 and t.phase or ((t.phase+.381*l.turns)%1)
+        if l.tier then phase=(phase+.46)%1 end
         local s=l.length*(.14+.72*phase);local p,dx,dz=ground(l,s);if not p or nearest(p,people)<4^2 then return false end
+        local leader
+        for _,v in ipairs(lanes) do if v~=l and v.obj and v.spec==t then
+            if math.abs(v.s-s)<3.0 then return false end;leader=v
+        end end
         local o=C.add_entity(p,'campus_life:'..t.kind);if not o then return false end
         l.s,l.obj,l.pos,l.sign=s,o,p,((l.n+l.turns)%2==0 and 1 or -1);l.base=l.spec.speed*(.94+.035*((l.turns+l.n)%4))
-        l.wait=nil;l.moving=nil;l.look=l.sign;l.school=slot
+        l.wait=nil;l.moving=nil;if leader then l.sign=leader.sign end
         o:set_properties({textures={'campus_life_coat_'..((l.n+l.turns-2)%3)..'.png'}})
         o:set_yaw(C.dir_to_yaw({x=dx*l.sign,y=0,z=dz*l.sign}));animation(l,true);return true
     end
@@ -100,7 +107,11 @@ return function(ctx)
             if not l.obj:get_pos() or nearest(l.pos,people)>45^2 then clear(l)
             else occupied=occupied+1
                 local t=l.spec;local dist=nearest(l.pos,people)
-                if l.wait and clock<l.wait or dist<1.8^2 then animation(l,false)
+                local occupied_path=false
+                if t.building then for _,q in ipairs(lanes) do
+                    if q~=l and q.spec==t and q.obj and (q.s-l.s)*l.sign>0 and math.abs(q.s-l.s)<1.55 then occupied_path=true end
+                end end
+                if occupied_path or l.wait and clock<l.wait or dist<1.8^2 then animation(l,false)
                 else
                     if l.wait then
                         if t.kind=='cycle' then -- No invented U-turn or disappearing rider in front of a player.
@@ -127,8 +138,9 @@ return function(ctx)
             local t=l.spec;local x,z=sample(l,l.length*.5);local d=nearest({x=x,y=t.search_y[2],z=z},people)
             -- No invented travel from teaching buildings to the gate. This is one local walkway only.
             local band=t.building and ctx.level(t.building,os.time()) or 0
-            if t.building and l.obj and band==0 and not watching(l.pos,people) then clear(l,10) end
-            if not l.obj and (not t.building or band>0) and d<(reduced and 27 or 40)^2 and clock>=l.cool then
+            if l.obj and not ground(l,l.s) then clear(l,4.3) end
+            if t.building and l.obj and (band<(l.tier or 1) or l.tier and reduced) and not watching(l.pos,people) then clear(l,10) end
+            if not l.obj and (not t.building or band>=(l.tier or 1) and not (l.tier and reduced)) and d<(reduced and 27 or 40)^2 and clock>=l.cool then
                 todo[#todo+1]={l=l,d=d,band=band}
             end
         end
