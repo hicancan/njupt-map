@@ -1,0 +1,3430 @@
+{
+ "source": "https://campus.njupt.edu.cn/",
+ "note": "360 实景漫游 Ver 2.4 (krpano 1.19). Scene list decrypted from the running tour; tiles are public. Angles: ath = yaw (deg, clockwise, pano frame), atv = pitch (deg, down positive).",
+ "retrieved_at": "2026-12-11",
+ "scenes": [
+  {
+   "scene": "xl_air_nanmen",
+   "title": "仙林校区南门(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.112543,
+   "lng": 118.937851,
+   "face": 2560,
+   "tiles": "panos/spot7.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_xybq",
+     "ath": "-60",
+     "atv": "0"
+    },
+    {
+     "name": "xl_air_jxlq",
+     "ath": "-100",
+     "atv": "-3.45"
+    },
+    {
+     "name": "xl_air_dssd",
+     "ath": "-80",
+     "atv": "-4"
+    },
+    {
+     "name": "xl_gro_tusuguan",
+     "ath": "-79",
+     "atv": "8"
+    },
+    {
+     "name": "xl_gro_xzl",
+     "ath": "179.41",
+     "atv": "20.41"
+    },
+    {
+     "name": "xl_gro_nmwai",
+     "ath": "100",
+     "atv": "80"
+    },
+    {
+     "name": "xl_gro_nmgc",
+     "ath": "97",
+     "atv": "115"
+    },
+    {
+     "name": "xl_gro_jiao3d",
+     "ath": "-79.84",
+     "atv": "18.86"
+    },
+    {
+     "name": "xl_gro_ylhj_day",
+     "ath": "-31.5",
+     "atv": "23.9"
+    },
+    {
+     "name": "xl_gro_qizi",
+     "ath": "100",
+     "atv": "63"
+    },
+    {
+     "name": "xl_gro_nm",
+     "ath": "101.82",
+     "atv": "54.16"
+    },
+    {
+     "name": "xl_gro_flower",
+     "ath": "159.24",
+     "atv": "49.46"
+    },
+    {
+     "name": "xl_gro_jiao1",
+     "ath": "-140.94",
+     "atv": "41.53"
+    },
+    {
+     "name": "xl_gro_huayuan2",
+     "ath": "-61.89",
+     "atv": "21.77"
+    },
+    {
+     "name": "xl_gro_jxhuayuan",
+     "ath": "-65.52",
+     "atv": "12.89"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "175.74",
+     "atv": "-3.26"
+    },
+    {
+     "name": "xz",
+     "ath": "185",
+     "atv": "23",
+     "text": "行政楼"
+    },
+    {
+     "name": "j1",
+     "ath": "250",
+     "atv": "40",
+     "text": "1号教学楼"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "235",
+     "atv": "17",
+     "text": "2号教学楼"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "245",
+     "atv": "12",
+     "text": "3号教学楼"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "255",
+     "atv": "10",
+     "text": "4号教学楼"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "265",
+     "atv": "8",
+     "text": "材料学科楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "287",
+     "atv": "7",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "-38",
+     "atv": "14.59",
+     "text": "南1食堂"
+    },
+    {
+     "name": "yanshan",
+     "ath": "0",
+     "atv": "10",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "jinying",
+     "ath": "153",
+     "atv": "7",
+     "text": "金鹰商圈"
+    },
+    {
+     "name": "nancai",
+     "ath": "-150",
+     "atv": "3",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_air_jxlq",
+   "title": "教学楼群区(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.115365,
+   "lng": 118.936568,
+   "face": 2560,
+   "tiles": "panos/jxlq.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_nanmen",
+     "ath": "156.19",
+     "atv": "9.97"
+    },
+    {
+     "name": "xl_air_xybq",
+     "ath": "44.39",
+     "atv": "4.46"
+    },
+    {
+     "name": "xl_air_xuekelou",
+     "ath": "-17.58",
+     "atv": "1.38"
+    },
+    {
+     "name": "xl_air_suseq",
+     "ath": "13.76",
+     "atv": "1.69"
+    },
+    {
+     "name": "xl_air_dssd",
+     "ath": "5",
+     "atv": "1.69"
+    },
+    {
+     "name": "xl_gro_nm",
+     "ath": "159.81",
+     "atv": "12.51"
+    },
+    {
+     "name": "xl_gro_tusuguan",
+     "ath": "15.18",
+     "atv": "13.16"
+    },
+    {
+     "name": "xl_gro_tushuguanxi",
+     "ath": "4.63",
+     "atv": "13.63"
+    },
+    {
+     "name": "xl_gro_WE_LOVE_NJUPT",
+     "ath": "-23.73",
+     "atv": "12.88"
+    },
+    {
+     "name": "xl_gro_jiao1bd",
+     "ath": "147.19",
+     "atv": "19.36"
+    },
+    {
+     "name": "xl_gro_jiao34",
+     "ath": "146.94",
+     "atv": "84.26"
+    },
+    {
+     "name": "xl_gro_jiao1x",
+     "ath": "176.02",
+     "atv": "20.46"
+    },
+    {
+     "name": "xl_gro_changting",
+     "ath": "62.91",
+     "atv": "31.75"
+    },
+    {
+     "name": "xl_gro_ylhj_day",
+     "ath": "115.51",
+     "atv": "16.07"
+    },
+    {
+     "name": "xl_gro_xzl",
+     "ath": "-165.3",
+     "atv": "11.59"
+    },
+    {
+     "name": "xl_gro_flower",
+     "ath": "169.28",
+     "atv": "13.8"
+    },
+    {
+     "name": "xl_gro_jiao1",
+     "ath": "172.38",
+     "atv": "18.31"
+    },
+    {
+     "name": "xl_gro_huayuan2",
+     "ath": "111.38",
+     "atv": "22.72"
+    },
+    {
+     "name": "xl_gro_jxhuayuan",
+     "ath": "73.2",
+     "atv": "22.72"
+    },
+    {
+     "name": "xl_gro_tsg_st",
+     "ath": "35.42",
+     "atv": "10.9"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "-92.74",
+     "atv": "-8.26"
+    },
+    {
+     "name": "xz",
+     "ath": "-177.94",
+     "atv": "11.16",
+     "text": "行政办公楼"
+    },
+    {
+     "name": "j1",
+     "ath": "142.22",
+     "atv": "13.36",
+     "text": "教1 圆楼"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "166.26",
+     "atv": "16.36",
+     "text": "教1 方楼"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "-159.33",
+     "atv": "25.23",
+     "text": "2号教学楼"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "-125.56",
+     "atv": "46.44",
+     "text": "3号教学楼"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "-48.24",
+     "atv": "41.95",
+     "text": "4号教学楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "-15.06",
+     "atv": "21.95",
+     "text": "材料学科楼"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "25",
+     "atv": "8.71",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "96.18",
+     "atv": "13.05",
+     "text": "南1食堂"
+    },
+    {
+     "name": "yanshan",
+     "ath": "109.98",
+     "atv": "5.88",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "jinying",
+     "ath": "-155.51",
+     "atv": "3.24",
+     "text": "金鹰商圈"
+    },
+    {
+     "name": "nancai",
+     "ath": "-109.95",
+     "atv": "5.9",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_air_xybq",
+   "title": "学生宿舍南区(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.117562,
+   "lng": 118.940007,
+   "face": 2560,
+   "tiles": "panos/sushebei.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_nanmen",
+     "ath": "30",
+     "atv": "3.2"
+    },
+    {
+     "name": "xl_air_suseq",
+     "ath": "178.94",
+     "atv": "0.69"
+    },
+    {
+     "name": "xl_air_jxlq",
+     "ath": "55.5",
+     "atv": "7.47"
+    },
+    {
+     "name": "xl_air_xuekelou",
+     "ath": "135.53",
+     "atv": "4.38"
+    },
+    {
+     "name": "xl_air_dssd",
+     "ath": "151.64",
+     "atv": "1.69"
+    },
+    {
+     "name": "xl_gro_tsglk",
+     "ath": "95.45",
+     "atv": "25"
+    },
+    {
+     "name": "xl_gro_n1st",
+     "ath": "18.88",
+     "atv": "18.21"
+    },
+    {
+     "name": "xl_gro_tsg_st",
+     "ath": "130",
+     "atv": "45.32"
+    },
+    {
+     "name": "xl_gro_tsgxc",
+     "ath": "108.7",
+     "atv": "17"
+    },
+    {
+     "name": "xl_gro_nlqc",
+     "ath": "-153",
+     "atv": "12.07"
+    },
+    {
+     "name": "xl_gro_nzqc",
+     "ath": "-165",
+     "atv": "15.07"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "82.74",
+     "atv": "-3.26"
+    },
+    {
+     "name": "xz",
+     "ath": "-159.47",
+     "atv": "24.69",
+     "text": "学生宿舍-菊苑"
+    },
+    {
+     "name": "j1",
+     "ath": "210",
+     "atv": "50",
+     "text": "学生宿舍-竹苑"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "30.85",
+     "atv": "49.68",
+     "text": "学生宿舍-兰苑"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "13.03",
+     "atv": "22.32",
+     "text": "学生宿舍-梅苑"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "122.33",
+     "atv": "24.59",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "160",
+     "atv": "51.88",
+     "text": "南2食堂"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "5.54",
+     "atv": "14.98",
+     "text": "南1食堂"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "80.62",
+     "atv": "14.72",
+     "text": "材料学科楼"
+    },
+    {
+     "name": "yanshan",
+     "ath": "-36.70",
+     "atv": "6.92",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "jinying",
+     "ath": "43.61",
+     "atv": "4",
+     "text": "金鹰商圈"
+    },
+    {
+     "name": "nancai",
+     "ath": "72.71",
+     "atv": "4.17",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_air_suseq",
+   "title": "学生宿舍北区(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.123728,
+   "lng": 118.940461,
+   "face": 2560,
+   "tiles": "panos/sushenan.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_xybq",
+     "ath": "-56.37",
+     "atv": "3.07"
+    },
+    {
+     "name": "xl_air_xuekelou",
+     "ath": "15.53",
+     "atv": "4.38"
+    },
+    {
+     "name": "xl_air_jxlq",
+     "ath": "-31.62",
+     "atv": "2.31"
+    },
+    {
+     "name": "xl_air_bmlk",
+     "ath": "36.88",
+     "atv": "2.94"
+    },
+    {
+     "name": "xl_air_dssd",
+     "ath": "-13.74",
+     "atv": "1.69"
+    },
+    {
+     "name": "xl_gro_qcjc",
+     "ath": "56.31",
+     "atv": "21.96"
+    },
+    {
+     "name": "xl_gro_ztyc",
+     "ath": "60.27",
+     "atv": "13.97"
+    },
+    {
+     "name": "xl_gro_bcc",
+     "ath": "93.7",
+     "atv": "14.26"
+    },
+    {
+     "name": "xl_gro_tyg",
+     "ath": "77.66",
+     "atv": "20"
+    },
+    {
+     "name": "xl_gro_n3st",
+     "ath": "128.9",
+     "atv": "41.48"
+    },
+    {
+     "name": "xl_gro_sshy",
+     "ath": "115.61",
+     "atv": "27.42"
+    },
+    {
+     "name": "xl_gro_nzqc",
+     "ath": "-63.96",
+     "atv": "20.17"
+    },
+    {
+     "name": "xl_gro_nlqc",
+     "ath": "-86.6",
+     "atv": "21.39"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "8.74",
+     "atv": "-8.26"
+    },
+    {
+     "name": "xz",
+     "ath": "149.82",
+     "atv": "30.5",
+     "text": "学生宿舍-柳苑"
+    },
+    {
+     "name": "j1",
+     "ath": "178.66",
+     "atv": "34.2",
+     "text": "学生宿舍-李苑"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "101.85",
+     "atv": "21.06",
+     "text": "学生宿舍 荷苑"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "-72.47",
+     "atv": "49.95",
+     "text": "学生宿舍-桃苑"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "47.03",
+     "atv": "21.32",
+     "text": "大学生活动中心"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "50.38",
+     "atv": "8.14",
+     "text": "教工宿舍区"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "129.35",
+     "atv": "21.44",
+     "text": "学生宿舍区 桂苑"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "-37.51",
+     "atv": "6.85",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "24.22",
+     "atv": "28.28",
+     "text": "门诊部"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "71.83",
+     "atv": "16.85",
+     "text": "体育馆"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "94.89",
+     "atv": "42.09",
+     "text": "南3食堂"
+    },
+    {
+     "name": "yanshan",
+     "ath": "-72.91",
+     "atv": "3.78",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "jinying",
+     "ath": "-27.54",
+     "atv": "2.09",
+     "text": "金鹰商圈"
+    },
+    {
+     "name": "nancai",
+     "ath": "-8.97",
+     "atv": "3.28",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_air_xuekelou",
+   "title": "学科楼群区(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.121486,
+   "lng": 118.933566,
+   "face": 2560,
+   "tiles": "panos/xklq.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_suseq",
+     "ath": "-36.37",
+     "atv": "-2.07"
+    },
+    {
+     "name": "xl_air_jxlq",
+     "ath": "52.82",
+     "atv": "-1"
+    },
+    {
+     "name": "xl_air_xybq",
+     "ath": "29.51",
+     "atv": "-2.9"
+    },
+    {
+     "name": "xl_air_bmlk",
+     "ath": "-66.88",
+     "atv": "2"
+    },
+    {
+     "name": "xl_air_dssd",
+     "ath": "-1.44",
+     "atv": "1.69"
+    },
+    {
+     "name": "xl_gro_qcjc",
+     "ath": "-55.32",
+     "atv": "12.47"
+    },
+    {
+     "name": "xl_gro_tsgxc",
+     "ath": "32.07",
+     "atv": "9.32"
+    },
+    {
+     "name": "xl_gro_ztyc",
+     "ath": "-84.08",
+     "atv": "11.44"
+    },
+    {
+     "name": "xl_gro_xkllt",
+     "ath": "0",
+     "atv": "54"
+    },
+    {
+     "name": "xl_gro_xklds",
+     "ath": "26.43",
+     "atv": "23.01"
+    },
+    {
+     "name": "xl_gro_xklxc",
+     "ath": "52.75",
+     "atv": "32.05"
+    },
+    {
+     "name": "xl_gro_xkldg",
+     "ath": "64.47",
+     "atv": "28.05"
+    },
+    {
+     "name": "xl_gro_xkljsj",
+     "ath": "-2.51",
+     "atv": "23.79"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "114.12",
+     "atv": "-8.26"
+    },
+    {
+     "name": "xz",
+     "ath": "-49.13",
+     "atv": "9.28",
+     "text": "大学生活动中心"
+    },
+    {
+     "name": "j1",
+     "ath": "-134.26",
+     "atv": "14.95",
+     "text": "教工公寓"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "44.51",
+     "atv": "16.54",
+     "text": "自动化学科楼"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "52.81",
+     "atv": "20.38",
+     "text": "电光学科楼B"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "9.89",
+     "atv": "21.32",
+     "text": "工程训练中心"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "-20.69",
+     "atv": "19.24",
+     "text": "文科楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "-63.57",
+     "atv": "8.46",
+     "text": "体育馆"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "19.09",
+     "atv": "5.02",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "23.74",
+     "atv": "14.02",
+     "text": "地生学科楼"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "36.16",
+     "atv": "11.93",
+     "text": "光电学科楼"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "37.73",
+     "atv": "30.42",
+     "text": "计算机学科楼"
+    },
+    {
+     "name": "yanshan",
+     "ath": "6.5",
+     "atv": "0.5",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "jinying",
+     "ath": "104.12",
+     "atv": "1.75",
+     "text": "金鹰商圈"
+    },
+    {
+     "name": "nancai",
+     "ath": "93.97",
+     "atv": "10.05",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_air_bmlk",
+   "title": "体育场馆(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.122968,
+   "lng": 118.935532,
+   "face": 2560,
+   "tiles": "panos/bmlk.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_suseq",
+     "ath": "-58.39",
+     "atv": "0"
+    },
+    {
+     "name": "xl_air_jxlq",
+     "ath": "44.59",
+     "atv": "-3.25"
+    },
+    {
+     "name": "xl_air_xybq",
+     "ath": "10.84",
+     "atv": "-0.3"
+    },
+    {
+     "name": "xl_air_dssd",
+     "ath": "14.75",
+     "atv": "3.7"
+    },
+    {
+     "name": "xl_air_xuekelou",
+     "ath": "90.99",
+     "atv": "4.01"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "125.74",
+     "atv": "-8.26"
+    },
+    {
+     "name": "xz",
+     "ath": "-48.67",
+     "atv": "16.14",
+     "text": "大学生活动中心"
+    },
+    {
+     "name": "j1",
+     "ath": "179.2",
+     "atv": "9.52",
+     "text": "教工公寓"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "62.44",
+     "atv": "7.01",
+     "text": "自动化学科楼"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "68.62",
+     "atv": "7.65",
+     "text": "电光学科楼B"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "58.17",
+     "atv": "10.39",
+     "text": "工程训练中心"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "38.65",
+     "atv": "16.48",
+     "text": "文科楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "-80.54",
+     "atv": "14.33",
+     "text": "体育馆"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "24.60",
+     "atv": "3.71",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "46.14",
+     "atv": "8.76",
+     "text": "地生学科楼"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "54.18",
+     "atv": "6.86",
+     "text": "光电学科楼"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "73.35",
+     "atv": "9.73",
+     "text": "计算机学科楼"
+    },
+    {
+     "name": "Vorbourg10",
+     "ath": "-124.83",
+     "atv": "17.46",
+     "text": "主体育场"
+    },
+    {
+     "name": "Vorbourg11",
+     "ath": "-100.86",
+     "atv": "10.66",
+     "text": "北篮球场/网球场"
+    },
+    {
+     "name": "yanshan",
+     "ath": "-1.43",
+     "atv": "0.12",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "hongyun",
+     "ath": "-154.53",
+     "atv": "2.18",
+     "text": "鸿运嘉园"
+    },
+    {
+     "name": "nancai",
+     "ath": "82.56",
+     "atv": "3.13",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_air_dssd",
+   "title": "鼎山山顶(空拍视点)",
+   "campus": "仙林",
+   "view": "air",
+   "lat": 32.119253,
+   "lng": 118.937527,
+   "face": 2560,
+   "tiles": "panos/dssd.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "xl_air_suseq",
+     "ath": "-143.31",
+     "atv": "-1.36"
+    },
+    {
+     "name": "xl_air_jxlq",
+     "ath": "10.84",
+     "atv": "-0.3"
+    },
+    {
+     "name": "xl_air_xybq",
+     "ath": "-31.89",
+     "atv": "0.9"
+    },
+    {
+     "name": "xl_air_bmlk",
+     "ath": "150.6",
+     "atv": "2"
+    },
+    {
+     "name": "xl_air_nanmen",
+     "ath": "0",
+     "atv": "-0.33"
+    },
+    {
+     "name": "xl_gro_xyy",
+     "ath": "-148.29",
+     "atv": "11.52"
+    },
+    {
+     "name": "xl_gro_xklhy",
+     "ath": "75.82",
+     "atv": "21.03"
+    },
+    {
+     "name": "xl_gro_xkllk",
+     "ath": "72.5",
+     "atv": "15.75"
+    },
+    {
+     "name": "xl_gro_tsgxc",
+     "ath": "13.33",
+     "atv": "13.05"
+    },
+    {
+     "name": "xl_gro_nzqc",
+     "ath": "-103.13",
+     "atv": "7.82"
+    },
+    {
+     "name": "xl_gro_tusuguan",
+     "ath": "-5.77",
+     "atv": "13.69"
+    },
+    {
+     "name": "xl_gro_ztyc",
+     "ath": "162.77",
+     "atv": "7.7"
+    },
+    {
+     "name": "xl_gro_xklds",
+     "ath": "91.9",
+     "atv": "17.26"
+    },
+    {
+     "name": "xl_gro_xkljsj",
+     "ath": "112",
+     "atv": "19.66"
+    },
+    {
+     "name": "spl_air_zhulou",
+     "ath": "56.74",
+     "atv": "-3.26"
+    },
+    {
+     "name": "xz",
+     "ath": "-167.05",
+     "atv": "8",
+     "text": "大学生活动中心"
+    },
+    {
+     "name": "j1",
+     "ath": "140.32",
+     "atv": "5.67",
+     "text": "教工公寓"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "75.71",
+     "atv": "10.75",
+     "text": "自动化学科楼"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "88.26",
+     "atv": "9.97",
+     "text": "电光学科楼B"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "97.24",
+     "atv": "12.03",
+     "text": "工程训练中心"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "130.44",
+     "atv": "11.97",
+     "text": "文科楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "-179.9",
+     "atv": "6.02",
+     "text": "体育馆"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "-13.02",
+     "atv": "6.89",
+     "text": "图书馆"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "82.30",
+     "atv": "13.58",
+     "text": "地生学科楼"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "59.57",
+     "atv": "12.87",
+     "text": "光电学科楼"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "105.6",
+     "atv": "9.51",
+     "text": "计算机学科楼"
+    },
+    {
+     "name": "yanshan",
+     "ath": "-42.83",
+     "atv": "2.86",
+     "text": "羊山湖公园"
+    },
+    {
+     "name": "jinying",
+     "ath": "18.33",
+     "atv": "2.88",
+     "text": "金鹰商圈"
+    },
+    {
+     "name": "nancai",
+     "ath": "42.74",
+     "atv": "3.73",
+     "text": "南京财经大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nm",
+   "title": "文苑路路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_nm.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_qizi",
+   "title": "南大门旗杆（动态）",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/nanmen_qizi.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": [
+    "panos/nanmen_qizi.tiles/movie.webm"
+   ]
+  },
+  {
+   "scene": "xl_gro_nmwai",
+   "title": "南大门外",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/nanmen1.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nmgc",
+   "title": "南门广场",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/nanmen2.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xzl",
+   "title": "行政楼",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3328,
+   "tiles": "panos/xzl.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": [
+    "video/zsxc.mp4"
+   ]
+  },
+  {
+   "scene": "xl_gro_flower",
+   "title": "行政楼旁樱花",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_flower.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_ylhj_day",
+   "title": "圆楼湖景",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3328,
+   "tiles": "panos/ylhb.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_ylhj_night",
+   "title": "圆楼湖景",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/night1.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jiao1bd",
+   "title": "1号教学楼 . 后母戊鼎",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3328,
+   "tiles": "panos/jiao1bd.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jiao1x",
+   "title": "1号教学楼西侧",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3584,
+   "tiles": "panos/jiao1xi.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jiao1",
+   "title": "1号教学楼前玉兰花",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4736,
+   "tiles": "panos/xl_jiao1.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jiao1a",
+   "title": "1号教学楼门口玉兰花",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4736,
+   "tiles": "panos/xl_jiao1a.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_huayuan2",
+   "title": "教学区花园/垂柳湖景",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_huayuan2.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jxhuayuan",
+   "title": "教学区花园小径",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4736,
+   "tiles": "panos/xl_jxhuayuan.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jiao3d",
+   "title": "3号教学楼东侧",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3328,
+   "tiles": "panos/jiao3.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_changting",
+   "title": "4号教学楼 . 长亭",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3584,
+   "tiles": "panos/changting.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_jiao34",
+   "title": "教3-教4间花园",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/___34.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_tushuguanlukou",
+   "title": "图书馆路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_tushuguanlukou.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_tusuguan",
+   "title": "图书馆彩虹台阶",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3584,
+   "tiles": "panos/tsgq.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_tsg1",
+   "title": "图书馆一楼大厅",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/tsgn.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": [
+    "video/library.mp4"
+   ]
+  },
+  {
+   "scene": "xl_gro_tushuguanxi",
+   "title": "图书馆大草坪(动态)",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/library_caopin.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": [
+    "panos/library_caopin.tiles/movie.webm"
+   ]
+  },
+  {
+   "scene": "xl_gro__tushuguanxi",
+   "title": "图书馆大草坪",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_tushuguanxi.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_we_love_njupt",
+   "title": "WE LOVE NJUPT",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_WE_LOVE_NJUPT.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_n1st",
+   "title": "南一食堂",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3584,
+   "tiles": "panos/nan1.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nan2a",
+   "title": "南一食堂路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_nan2a.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_tsg_st",
+   "title": "南二食堂/学生事务中心服务大厅",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_tsg_st.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nan2crossroad_day",
+   "title": "南二食堂路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_nan2crossroad.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nan2crossroad_night",
+   "title": "南二食堂路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_nan2crossroad_night.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_guofanglou",
+   "title": "国防生楼",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_guofanglou.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_huayuan",
+   "title": "宿舍区花园",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_huayuan.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_dongmen",
+   "title": "仙林校区东门",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_dongmen.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nlqc",
+   "title": "南篮球场",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/nancao1.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_nzqc",
+   "title": "南操场",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 2560,
+   "tiles": "panos/nancao.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_qcjc",
+   "title": "大学生活动中心.青春剧场",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_qcjc.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_biaoyan",
+   "title": "青春剧场演出场景",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/dahuo_biaoyan.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": [
+    "panos/dahuo_biaoyan.tiles/movie.mp4"
+   ]
+  },
+  {
+   "scene": "xl_gro_xyy",
+   "title": "校医院/门诊部",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_hospital.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_ztyc",
+   "title": "主体育场",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3584,
+   "tiles": "panos/zuqiuch1.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_bcc",
+   "title": "北操场",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3584,
+   "tiles": "panos/beicaochang.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_tyg",
+   "title": "体育馆",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/tiyuguan.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_tygn",
+   "title": "体育馆内部",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3328,
+   "tiles": "panos/tygn.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": [
+    "video/gym_one.mp4",
+    "video/gym_two.mp4"
+   ]
+  },
+  {
+   "scene": "xl_gro_n3st",
+   "title": "南3食堂门口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/nan3.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_sshy",
+   "title": "宿舍区 荷桂苑",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/heyuan1.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xkllt",
+   "title": "学科楼礼堂",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/jsjlt.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xklwkl",
+   "title": "计算机学科楼.文科楼.工程训练中心",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/jsjlou.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xkldg",
+   "title": "电光学科楼B",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/gdxk.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xkljsj",
+   "title": "学科楼中央花园",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/wenke.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xklhy",
+   "title": "学科楼长廊",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/xuekechangting.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xklds",
+   "title": "地生学科楼 . 工程训练中心",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 5120,
+   "tiles": "panos/xl_dsy.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xklxc",
+   "title": "计算机学科楼西侧",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/xkl4.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_xkllk",
+   "title": "地生学科楼路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/xkl5.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_cailiao_day",
+   "title": "材料学科楼",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_cailiao.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_cailiao_night",
+   "title": "材料学科楼",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/xl_cailiao_night.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_cailiaolulou",
+   "title": "材料学科楼路口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_cailiaolulou.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_guangdian",
+   "title": "微电子学院楼",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 5120,
+   "tiles": "panos/xl_guangdian.tiles/%s/l4/%0v/l4_%s_%0v_%0h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_zhuyuan1",
+   "title": "竹苑门口",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_zhuyuan1.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "xl_gro_zhuyuan2",
+   "title": "竹苑内部",
+   "campus": "仙林",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 4352,
+   "tiles": "panos/xl_zhuyuan2.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_air_keyanlou",
+   "title": "科研楼/眼镜湖(空拍视点)",
+   "campus": "三牌楼",
+   "view": "air",
+   "lat": 32.086786,
+   "lng": 118.777458,
+   "face": 2560,
+   "tiles": "panos/Panorama1.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "spl_air_zhulou",
+     "ath": "-60",
+     "atv": "0"
+    },
+    {
+     "name": "spl_air_kp2a",
+     "ath": "96.08",
+     "atv": "-2.01"
+    },
+    {
+     "name": "xl_air_nanmen",
+     "ath": "5.54",
+     "atv": "-4.11"
+    },
+    {
+     "name": "spl_gro_dongmen",
+     "ath": "-19.7",
+     "atv": "15.25"
+    },
+    {
+     "name": "spl_gro_ximen",
+     "ath": "-176.83",
+     "atv": "10.55"
+    },
+    {
+     "name": "spl_gro_caochang",
+     "ath": "141.67",
+     "atv": "34.26"
+    },
+    {
+     "name": "spl_gro_yjh",
+     "ath": "-87.96",
+     "atv": "23.7"
+    },
+    {
+     "name": "spl_gro_keyan",
+     "ath": "-73.99",
+     "atv": "17.13"
+    },
+    {
+     "name": "spl_gro_zhulou",
+     "ath": "97.23",
+     "atv": "20.98"
+    },
+    {
+     "name": "spl_gro_shitang",
+     "ath": "25.29",
+     "atv": "30.07"
+    },
+    {
+     "name": "spl_gro_diaosu",
+     "ath": "-118.62",
+     "atv": "59.67"
+    },
+    {
+     "name": "spl_gro_erdaomen",
+     "ath": "-150.65",
+     "atv": "24.16"
+    },
+    {
+     "name": "spl_gro_jch",
+     "ath": "4.34",
+     "atv": "32.51"
+    },
+    {
+     "name": "spl_gro_lyd",
+     "ath": "-101.86",
+     "atv": "31.16"
+    },
+    {
+     "name": "spl_gro_wxl",
+     "ath": "-117.96",
+     "atv": "19.75"
+    },
+    {
+     "name": "spl_gro_yxl",
+     "ath": "88.8",
+     "atv": "42.67"
+    },
+    {
+     "name": "spl_gro_pxzx",
+     "ath": "48.22",
+     "atv": "27.22"
+    },
+    {
+     "name": "spl_gro_ztcl",
+     "ath": "-62.57",
+     "atv": "25.45"
+    },
+    {
+     "name": "spl_gro_tushuguan",
+     "ath": "93.13",
+     "atv": "29.08"
+    },
+    {
+     "name": "spl_gro_ccn",
+     "ath": "119.77",
+     "atv": "25.67"
+    },
+    {
+     "name": "spl_gro_wlzx",
+     "ath": "-54.69",
+     "atv": "12.84"
+    },
+    {
+     "name": "xz",
+     "ath": "-167.83",
+     "atv": "21.83",
+     "text": "体育馆"
+    },
+    {
+     "name": "j1",
+     "ath": "68.96",
+     "atv": "37.16",
+     "text": "有线楼"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "105.06",
+     "atv": "-6.08",
+     "text": "南邮大厦"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "101.26",
+     "atv": "19.95",
+     "text": "教学主楼"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "-108.91",
+     "atv": "13.73",
+     "text": "无线楼"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "-73.93",
+     "atv": "9.76",
+     "text": "科学报告厅/科研楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "80.3",
+     "atv": "26.52",
+     "text": "图书馆/图科楼"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "23.12",
+     "atv": "21.95",
+     "text": "学生食堂"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "-14.36",
+     "atv": "16.26",
+     "text": "学五楼"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "-24.85",
+     "atv": "11.98",
+     "text": "学四楼"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "-33.69",
+     "atv": "10.96",
+     "text": "学三楼"
+    },
+    {
+     "name": "Vorbourg10",
+     "ath": "-48.06",
+     "atv": "9.81",
+     "text": "学二楼"
+    },
+    {
+     "name": "Vorbourg10a",
+     "ath": "-54.19",
+     "atv": "9.24",
+     "text": "学一楼"
+    },
+    {
+     "name": "Vorbourg11",
+     "ath": "-82.93",
+     "atv": "7.27",
+     "text": "研究生宿舍楼"
+    },
+    {
+     "name": "Vorbourg12",
+     "ath": "-8.34",
+     "atv": "19.29",
+     "text": "华礼堂"
+    },
+    {
+     "name": "Vorbourg13",
+     "ath": "48.86",
+     "atv": "12.11",
+     "text": "培训中心楼"
+    },
+    {
+     "name": "Vorbourg14",
+     "ath": "-88.55",
+     "atv": "10.72",
+     "text": "游泳池"
+    },
+    {
+     "name": "Vorbourg15",
+     "ath": "-64.38",
+     "atv": "13.12",
+     "text": "设备处楼"
+    },
+    {
+     "name": "Vorbourg16",
+     "ath": "-49.54",
+     "atv": "19.54",
+     "text": "行政北楼"
+    },
+    {
+     "name": "Vorbourg17",
+     "ath": "-27.83",
+     "atv": "27.92",
+     "text": "行政南楼"
+    },
+    {
+     "name": "Vorbourg18",
+     "ath": "57.24",
+     "atv": "13.07",
+     "text": "青年教师公寓"
+    },
+    {
+     "name": "Vorbourg19",
+     "ath": "91.39",
+     "atv": "16.07",
+     "text": "教东阶梯教室"
+    },
+    {
+     "name": "Vorbourg20",
+     "ath": "122.62",
+     "atv": "15.14",
+     "text": "教西阶梯教室"
+    },
+    {
+     "name": "xuanwu",
+     "ath": "15.04",
+     "atv": "1.8",
+     "text": "玄武湖"
+    },
+    {
+     "name": "zijin",
+     "ath": "21.8",
+     "atv": "-2.2",
+     "text": "紫金山"
+    },
+    {
+     "name": "zifeng",
+     "ath": "74.68",
+     "atv": "-5.55",
+     "text": "紫峰大厦"
+    },
+    {
+     "name": "dianst",
+     "ath": "151.9",
+     "atv": "-2.48",
+     "text": "江苏广播电视塔"
+    },
+    {
+     "name": "yuejiang",
+     "ath": "-134.18",
+     "atv": "-0.55",
+     "text": "阅江楼"
+    },
+    {
+     "name": "nangong",
+     "ath": "45.47",
+     "atv": "1",
+     "text": "南京工业大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "spl_air_zhulou",
+   "title": "主楼/大操场(空拍视点)",
+   "campus": "三牌楼",
+   "view": "air",
+   "lat": 32.088431,
+   "lng": 118.777234,
+   "face": 2560,
+   "tiles": "panos/Panorama2.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "spl_air_keyanlou",
+     "ath": "81.11",
+     "atv": "20.24"
+    },
+    {
+     "name": "spl_air_kp2a",
+     "ath": "80.11",
+     "atv": "0"
+    },
+    {
+     "name": "xl_air_nanmen",
+     "ath": "-25.54",
+     "atv": "-4.11"
+    },
+    {
+     "name": "spl_gro_dongmen",
+     "ath": "14.62",
+     "atv": "25.2"
+    },
+    {
+     "name": "spl_gro_ximen",
+     "ath": "132.24",
+     "atv": "10.5"
+    },
+    {
+     "name": "spl_gro_caochang",
+     "ath": "97.28",
+     "atv": "18.41"
+    },
+    {
+     "name": "spl_gro_yjh",
+     "ath": "141.16",
+     "atv": "45.82"
+    },
+    {
+     "name": "spl_gro_keyan",
+     "ath": "-140.42",
+     "atv": "52.66"
+    },
+    {
+     "name": "spl_gro_zhulou",
+     "ath": "80.31",
+     "atv": "14.41"
+    },
+    {
+     "name": "spl_gro_shitang",
+     "ath": "53.46",
+     "atv": "22.07"
+    },
+    {
+     "name": "spl_gro_diaosu",
+     "ath": "116.71",
+     "atv": "29.35"
+    },
+    {
+     "name": "spl_gro_erdaomen",
+     "ath": "129.41",
+     "atv": "18.48"
+    },
+    {
+     "name": "spl_gro_jch",
+     "ath": "49.73",
+     "atv": "28.02"
+    },
+    {
+     "name": "spl_gro_lyd",
+     "ath": "123.19",
+     "atv": "32.63"
+    },
+    {
+     "name": "spl_gro_wxl",
+     "ath": "140.52",
+     "atv": "28.46"
+    },
+    {
+     "name": "spl_gro_ss12",
+     "ath": "-57.44",
+     "atv": "38.74"
+    },
+    {
+     "name": "spl_gro_ss34",
+     "ath": "1.43",
+     "atv": "40.71"
+    },
+    {
+     "name": "spl_gro_ztcl",
+     "ath": "113.72",
+     "atv": "72.95"
+    },
+    {
+     "name": "spl_gro_ss23",
+     "ath": "-27.44",
+     "atv": "42.38"
+    },
+    {
+     "name": "spl_gro_ccn",
+     "ath": "88.6",
+     "atv": "15.55"
+    },
+    {
+     "name": "spl_gro_wlzx",
+     "ath": "-54.69",
+     "atv": "12.84"
+    },
+    {
+     "name": "spl_gro_yyc",
+     "ath": "-141.03",
+     "atv": "24.77"
+    },
+    {
+     "name": "spl_gro_kylx",
+     "ath": "-101.27",
+     "atv": "43.45"
+    },
+    {
+     "name": "spl_gro_ht",
+     "ath": "150.25",
+     "atv": "47.66"
+    },
+    {
+     "name": "xz",
+     "ath": "117.82",
+     "atv": "17.79",
+     "text": "体育馆"
+    },
+    {
+     "name": "j1",
+     "ath": "61.35",
+     "atv": "17.26",
+     "text": "有线楼"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "81.88",
+     "atv": "-3.14",
+     "text": "南邮大厦"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "86.44",
+     "atv": "12.91",
+     "text": "教学主楼"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "161.04",
+     "atv": "23.11",
+     "text": "无线楼"
+    },
+    {
+     "name": "Vorbourg4",
+     "ath": "-120.37",
+     "atv": "31.89",
+     "text": "科学报告厅"
+    },
+    {
+     "name": "Vorbourg4a",
+     "ath": "-113.96",
+     "atv": "0.77",
+     "text": "科研楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "69.67",
+     "atv": "14.42",
+     "text": "图书馆/图科楼"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "50.17",
+     "atv": "18.39",
+     "text": "学生食堂"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "9.31",
+     "atv": "27.54",
+     "text": "学四楼"
+    },
+    {
+     "name": "Vorbourg8",
+     "ath": "-12.45",
+     "atv": "30.75",
+     "text": "学三楼"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "-39.09",
+     "atv": "30.97",
+     "text": "学二楼"
+    },
+    {
+     "name": "Vorbourg10",
+     "ath": "-60.74",
+     "atv": "29",
+     "text": "学一楼"
+    },
+    {
+     "name": "Vorbourg11",
+     "ath": "-13.13",
+     "atv": "15.66",
+     "text": "研究生宿舍楼"
+    },
+    {
+     "name": "Vorbourg12",
+     "ath": "22.18",
+     "atv": "26.42",
+     "text": "学五楼"
+    },
+    {
+     "name": "Vorbourg13",
+     "ath": "53.84",
+     "atv": "10.5",
+     "text": "培训中心楼"
+    },
+    {
+     "name": "Vorbourg14",
+     "ath": "-134.91",
+     "atv": "25.5",
+     "text": "游泳池"
+    },
+    {
+     "name": "Vorbourg15",
+     "ath": "-114.49",
+     "atv": "52.53",
+     "text": "设备处楼"
+    },
+    {
+     "name": "Vorbourg16",
+     "ath": "46.2",
+     "atv": "57.3",
+     "text": "行政北楼"
+    },
+    {
+     "name": "Vorbourg17",
+     "ath": "58.77",
+     "atv": "34.3",
+     "text": "行政南楼"
+    },
+    {
+     "name": "Vorbourg18",
+     "ath": "31.01",
+     "atv": "27.76",
+     "text": "华礼堂"
+    },
+    {
+     "name": "Vorbourg19",
+     "ath": "75.76",
+     "atv": "11.77",
+     "text": "教东阶梯教室"
+    },
+    {
+     "name": "Vorbourg20",
+     "ath": "91.7",
+     "atv": "11.23",
+     "text": "教西阶梯教室"
+    },
+    {
+     "name": "xuanwu",
+     "ath": "-14.34",
+     "atv": "1.75",
+     "text": "玄武湖"
+    },
+    {
+     "name": "zijin",
+     "ath": "-5.46",
+     "atv": "-2.99",
+     "text": "紫金山"
+    },
+    {
+     "name": "zifeng",
+     "ath": "48.68",
+     "atv": "-7.83",
+     "text": "紫峰大厦"
+    },
+    {
+     "name": "dianst",
+     "ath": "121.6",
+     "atv": "-5.68",
+     "text": "江苏广播电视塔"
+    },
+    {
+     "name": "yuejiang",
+     "ath": "-166.13",
+     "atv": "-0.45",
+     "text": "阅江楼"
+    },
+    {
+     "name": "nangong",
+     "ath": "30.8",
+     "atv": "-1.68",
+     "text": "南京工业大学"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "spl_air_kp2a",
+   "title": "教学主楼/南邮大厦(空拍视点)",
+   "campus": "三牌楼",
+   "view": "air",
+   "lat": 32.084683,
+   "lng": 118.777183,
+   "face": 2560,
+   "tiles": "panos/spl_kp2a.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "spl_air_zhulou",
+     "ath": "32.6",
+     "atv": "4.37"
+    },
+    {
+     "name": "spl_air_keyanlou",
+     "ath": "19.94",
+     "atv": "10.88"
+    },
+    {
+     "name": "xl_air_nanmen",
+     "ath": "98.31",
+     "atv": "-3.63"
+    },
+    {
+     "name": "spl_gro_2",
+     "ath": "-56.99",
+     "atv": "74.64"
+    },
+    {
+     "name": "spl_gro_dongmen",
+     "ath": "54.32",
+     "atv": "12.05"
+    },
+    {
+     "name": "spl_gro_ximen",
+     "ath": "-31.25",
+     "atv": "13.41"
+    },
+    {
+     "name": "spl_gro_nanmen",
+     "ath": "-132.5",
+     "atv": "63.28"
+    },
+    {
+     "name": "spl_gro_caochang",
+     "ath": "6.87",
+     "atv": "23.94"
+    },
+    {
+     "name": "spl_gro_yjh",
+     "ath": "30.15",
+     "atv": "13.98"
+    },
+    {
+     "name": "spl_gro_zhulou",
+     "ath": "43.3",
+     "atv": "46.67"
+    },
+    {
+     "name": "spl_gro_shitang",
+     "ath": "56.46",
+     "atv": "22.17"
+    },
+    {
+     "name": "spl_gro_erdaomen",
+     "ath": "-8.18",
+     "atv": "15.98"
+    },
+    {
+     "name": "spl_gro_16",
+     "ath": "21.42",
+     "atv": "19.42"
+    },
+    {
+     "name": "spl_gro_wxl",
+     "ath": "11.78",
+     "atv": "14.09"
+    },
+    {
+     "name": "spl_gro_19",
+     "ath": "-160",
+     "atv": "35.57"
+    },
+    {
+     "name": "spl_gro_29",
+     "ath": "-3.74",
+     "atv": "17.86"
+    },
+    {
+     "name": "xz",
+     "ath": "-2.76",
+     "atv": "16.45",
+     "text": "体育馆"
+    },
+    {
+     "name": "j1",
+     "ath": "35.95",
+     "atv": "21.26",
+     "text": "有线楼"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "-132.18",
+     "atv": "-9.32",
+     "text": "南邮大厦"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "2.58",
+     "atv": "26.76",
+     "text": "教学主楼"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "12.25",
+     "atv": "10.57",
+     "text": "无线楼"
+    },
+    {
+     "name": "Vorbourg4a",
+     "ath": "31.4",
+     "atv": "1.7",
+     "text": "科研楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "45.04",
+     "atv": "28.36",
+     "text": "图书馆/图科楼"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "57.95",
+     "atv": "18.15",
+     "text": "学生食堂"
+    },
+    {
+     "name": "Vorbourg7",
+     "ath": "50.02",
+     "atv": "13.52",
+     "text": "学四楼"
+    },
+    {
+     "name": "Vorbourg9",
+     "ath": "40.66",
+     "atv": "9.25",
+     "text": "学二楼"
+    },
+    {
+     "name": "Vorbourg11",
+     "ath": "22.63",
+     "atv": "7.26",
+     "text": "研究生宿舍楼"
+    },
+    {
+     "name": "Vorbourg13",
+     "ath": "66.42",
+     "atv": "17.47",
+     "text": "培训中心楼"
+    },
+    {
+     "name": "Vorbourg19",
+     "ath": "64.85",
+     "atv": "55.60",
+     "text": "教东阶梯教室"
+    },
+    {
+     "name": "Vorbourg20",
+     "ath": "-33.28",
+     "atv": "44.3",
+     "text": "教西阶梯教室"
+    },
+    {
+     "name": "xuanwu",
+     "ath": "108.32",
+     "atv": "2.54",
+     "text": "玄武湖"
+    },
+    {
+     "name": "zijin",
+     "ath": "126.15",
+     "atv": "-1.57",
+     "text": "紫金山"
+    },
+    {
+     "name": "zifeng",
+     "ath": "177.13",
+     "atv": "-8.69",
+     "text": "紫峰大厦"
+    },
+    {
+     "name": "dianst",
+     "ath": "-99.03",
+     "atv": "-5.72",
+     "text": "江苏广播电视塔"
+    },
+    {
+     "name": "yuejiang",
+     "ath": "-25.34",
+     "atv": "-0.51",
+     "text": "阅江楼"
+    },
+    {
+     "name": "daqiao",
+     "ath": "-2.03",
+     "atv": "1.03",
+     "text": "南京长江大桥"
+    },
+    {
+     "name": "nangong",
+     "ath": "137.58",
+     "atv": "-0.98",
+     "text": "南京工业大学"
+    },
+    {
+     "name": "dongnan",
+     "ath": "161.39",
+     "atv": "5.36",
+     "text": "东南大学（医学院）"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "spl_air_kp1a",
+   "title": "新模范马路南大门(空拍视点)",
+   "campus": "三牌楼",
+   "view": "air",
+   "lat": 32.0843,
+   "lng": 118.777232,
+   "face": 2560,
+   "tiles": "panos/spl_kp1a.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [
+    {
+     "name": "spl_air_zhulou",
+     "ath": "-3.04",
+     "atv": "7.33"
+    },
+    {
+     "name": "spl_air_keyanlou",
+     "ath": "-6.46",
+     "atv": "19.13"
+    },
+    {
+     "name": "xl_air_nanmen",
+     "ath": "64.67",
+     "atv": "0"
+    },
+    {
+     "name": "spl_gro_ximen",
+     "ath": "-49.04",
+     "atv": "17.41"
+    },
+    {
+     "name": "spl_gro_caochang",
+     "ath": "-14.68",
+     "atv": "27.63"
+    },
+    {
+     "name": "spl_gro_yjh",
+     "ath": "-11.45",
+     "atv": "16.87"
+    },
+    {
+     "name": "spl_gro_shitang",
+     "ath": "11.45",
+     "atv": "22.28"
+    },
+    {
+     "name": "spl_gro_erdaomen",
+     "ath": "-30.82",
+     "atv": "19.98"
+    },
+    {
+     "name": "spl_gro_16",
+     "ath": "-9.9",
+     "atv": "21.77"
+    },
+    {
+     "name": "spl_gro_wxl",
+     "ath": "-19.61",
+     "atv": "19.04"
+    },
+    {
+     "name": "spl_gro_19",
+     "ath": "69.05",
+     "atv": "79.33"
+    },
+    {
+     "name": "spl_gro_29",
+     "ath": "-27.62",
+     "atv": "22.66"
+    },
+    {
+     "name": "xz",
+     "ath": "-27.15",
+     "atv": "21.61",
+     "text": "体育馆"
+    },
+    {
+     "name": "j1",
+     "ath": "5.75",
+     "atv": "21.25",
+     "text": "有线楼"
+    },
+    {
+     "name": "Vorbourg1",
+     "ath": "-0.49",
+     "atv": "37.71",
+     "text": "南邮大厦"
+    },
+    {
+     "name": "Vorbourg2",
+     "ath": "-4.33",
+     "atv": "25.75",
+     "text": "教学主楼"
+    },
+    {
+     "name": "Vorbourg3",
+     "ath": "-19.45",
+     "atv": "15.3",
+     "text": "无线楼"
+    },
+    {
+     "name": "Vorbourg4a",
+     "ath": "-8.21",
+     "atv": "7.16",
+     "text": "科研楼"
+    },
+    {
+     "name": "Vorbourg5",
+     "ath": "9.71",
+     "atv": "25.49",
+     "text": "图书馆/图科楼"
+    },
+    {
+     "name": "Vorbourg6",
+     "ath": "14.38",
+     "atv": "20.41",
+     "text": "学生食堂"
+    },
+    {
+     "name": "Vorbourg11",
+     "ath": "-12.46",
+     "atv": "11.33",
+     "text": "研究生宿舍楼"
+    },
+    {
+     "name": "Vorbourg13",
+     "ath": "19.30",
+     "atv": "20.55",
+     "text": "培训中心楼"
+    },
+    {
+     "name": "Vorbourg17",
+     "ath": "1.37",
+     "atv": "18.24",
+     "text": "行政南楼"
+    },
+    {
+     "name": "Vorbourg20",
+     "ath": "-26.05",
+     "atv": "41.26",
+     "text": "教西阶梯教室"
+    },
+    {
+     "name": "xuanwu",
+     "ath": "75.81",
+     "atv": "3.46",
+     "text": "玄武湖"
+    },
+    {
+     "name": "zijin",
+     "ath": "82.98",
+     "atv": "-0.41",
+     "text": "紫金山"
+    },
+    {
+     "name": "zifeng",
+     "ath": "133.46",
+     "atv": "-6.18",
+     "text": "紫峰大厦"
+    },
+    {
+     "name": "dianst",
+     "ath": "-137.86",
+     "atv": "-2.57",
+     "text": "江苏广播电视塔"
+    },
+    {
+     "name": "yuejiang",
+     "ath": "-63.26",
+     "atv": "2.6",
+     "text": "阅江楼"
+    },
+    {
+     "name": "daqiao",
+     "ath": "-39.22",
+     "atv": "2.87",
+     "text": "南京长江大桥"
+    }
+   ],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_19",
+   "title": "新模范马路大门",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_19.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_nanmen",
+   "title": "校区南门",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_1.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_2",
+   "title": "物联网广场",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_2.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_zhulou",
+   "title": "教学主楼",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/splzl.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_jiaoxi",
+   "title": "主楼教西",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_4.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_fudiao",
+   "title": "主楼浮雕",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_5.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_3",
+   "title": "我爱管理学院",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_3.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_tushuguan",
+   "title": "图书馆",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_6.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_22",
+   "title": "图科楼入口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_22.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ccn",
+   "title": "操场南侧",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_7.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_caochang",
+   "title": "大操场",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_8.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_15",
+   "title": "大操场田径跑道",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_15.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_16",
+   "title": "女篮雕塑",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_16.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ccdm",
+   "title": "操场东门",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_9.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_yxl",
+   "title": "有线楼",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_10.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_pxzx",
+   "title": "南邮培训中心",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_25.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_shitang",
+   "title": "学生食堂",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_12.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_dongmen",
+   "title": "东门",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_8.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_xzl",
+   "title": "行政楼",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_14.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_zhulin",
+   "title": "竹林",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_15.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_xhy",
+   "title": "小花园晨读",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_16.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_xhy1",
+   "title": "小花园",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_17.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_wxlk",
+   "title": "无线楼路口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_18.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_5",
+   "title": "华礼堂门口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_5.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_hlt",
+   "title": "华礼堂",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_6.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_7",
+   "title": "行政楼路口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_7.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_jch",
+   "title": "金川河",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_22.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_diaosu",
+   "title": "金川桥",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_13.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ss12",
+   "title": "学一学二之间",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_10.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ss23",
+   "title": "学二学三之间",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_28.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ss34",
+   "title": "学三学四之间",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_9.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_lyd",
+   "title": "梧桐林荫大道",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_30.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_kylx",
+   "title": "科研大楼",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_11.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_12",
+   "title": "科研大楼入口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_12.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_keyan",
+   "title": "科学报告厅",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_13.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_htyj",
+   "title": "眼镜湖的荷塘景色",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_33.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ztcl",
+   "title": "紫藤长廊",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_28.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ht",
+   "title": "眼镜湖",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_17.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_yjh",
+   "title": "三好亭",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_35.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_26",
+   "title": "三好亭路口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_26.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_erdaomen",
+   "title": "二道门",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_39.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_wxl",
+   "title": "无线楼",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_40.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_14",
+   "title": "无线楼南入口",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_14.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_yyc",
+   "title": "游泳池",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_38.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_29",
+   "title": "室内体育馆",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_29.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_yey",
+   "title": "幼儿园",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 1792,
+   "tiles": "panos/Panorama_41.tiles/%s/l2/%v/l2_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_ximen",
+   "title": "西门",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_23.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_24",
+   "title": "南邮幼儿园",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_24.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_25",
+   "title": "无线楼篮球场",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_25.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  },
+  {
+   "scene": "spl_gro_27",
+   "title": "研究生宿舍",
+   "campus": "三牌楼",
+   "view": "gro",
+   "lat": null,
+   "lng": null,
+   "face": 3200,
+   "tiles": "panos/spl_27.tiles/%s/l3/%v/l3_%s_%v_%h.jpg",
+   "links": [],
+   "video": null
+  }
+ ]
+}
