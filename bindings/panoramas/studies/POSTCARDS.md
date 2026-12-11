@@ -14,10 +14,17 @@ in frame. The reference crop is reproduced with the existing
 engine camera. Source JPEGs and the crop remain private. Wenyuan Road keeps
 its already reviewed framing. Numeric success does not certify the rendering.
 
-The other 18 remain pending as full postcard cameras. In particular, the
-Dingshan source is aerial and its earlier validated position/yaw did not
-independently determine roll, pitch and postcard framing. The source's
-default heading is not a substitute. Record complete pose, validated reference
-frustum and independent visual pass separately, and only compare photos and
-renders from the same frustum. The appearance team owns the unlabeled
-side-by-side review and release outputs.
+Dingshan's aerial source now also has a complete camera and checked photo
+frustum: 8 controls on three buildings fit, 10 controls on four other
+buildings held out (0.87° median, 1.58° maximum, rank six). The image is
+not assumed level; pitch and roll are solved. The private 960×540 reference
+crop at relative ath 91°, atv 20°, VFOV 65° reproduces exactly and contains
+foreground forest, campus roofs, and the distant skyline. The resection and
+evidence live in `dingshan-postcard.json`; the older aerial and ground
+consumer tables are unchanged. This is a camera sign-off, not a surveyed
+absolute elevation or a blind appearance pass.
+
+The other 17 remain pending as full postcard cameras. Record complete pose,
+validated reference frustum and independent visual pass separately, and
+only compare photos and renders from the same frustum. The appearance team
+owns the unlabeled side-by-side review and release outputs.

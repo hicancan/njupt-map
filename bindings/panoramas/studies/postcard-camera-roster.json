@@ -173,8 +173,62 @@
       "appearance_blind_review": "not_run"
     },
     "xl_air_dssd": {
-      "pose_stage": "aerial_yaw_only_review_in_progress",
-      "appearance_blind_review": "not_run"
+      "pose_stage": "supported_aerial_pose",
+      "appearance_blind_review": "not_run",
+      "pose_binding": "dingshan-postcard.json#binding",
+      "camera_recipe": {
+        "scene": "xl_air_dssd",
+        "eye_xyz": [
+          6.606079350950996,
+          45.80854752544276,
+          66.75745615468018
+        ],
+        "ath": 91,
+        "atv": 20,
+        "heading_grid_deg": 177.11397881112538,
+        "cube_to_grid_rdf": [
+          [
+            -0.998205552966888,
+            -0.03241888801000108,
+            0.05034570216279161
+          ],
+          [
+            -0.033057929424066775,
+            0.9993824425938853,
+            -0.011912461427971883
+          ],
+          [
+            -0.049928422048598056,
+            -0.013555409815808047,
+            -0.9986608050466698
+          ]
+        ],
+        "yaw_luanti_rad": 1.6078075921843553,
+        "pitch_luanti_rad": 0.31618687405725504,
+        "width": 960,
+        "height": 540,
+        "vfov_deg": 65,
+        "fov_setting": 65.0
+      },
+      "framed_photo": {
+        "ath": 91,
+        "atv": 20,
+        "frustum": {
+          "width": 960,
+          "height": 540,
+          "vfov": 65
+        },
+        "source_default_fovtype": "MFOV at 120; postcard explicitly uses 65 vertical instead.",
+        "faces_sha256": {
+          "f": "8bded3396e960cfeca59e2e70bc38ce7ead0b844366bcf926c562aacccc41884",
+          "r": "0cb89fe1a837cf081acda1fbec99a7f43a790f7c050df8e3eb13a94ee55c585a",
+          "b": "70bc44873bb2083b6690dccf8e88b2d3c4a58c8d181f0cb0df818dd342f85c0d",
+          "l": "ca5bb9f9c5eef1c28eef9cec93e7766266cdfb259b922b9a0ba693d69581d69d",
+          "u": "5faf8d9f7f8e89f10de15fb19bab64f7e213a13a7d13a08c2d744485b538a202",
+          "d": "f7b47552b0b36803336a96e33c73280635ce4ff0a499e639430ccb888faf22f6"
+        },
+        "leveled_reference_png_sha256": "24ce841a1ffb22d5f4ed4e704a35b2196372cef05b5b92ce2c6c66460ebfa049"
+      }
     }
   }
 }

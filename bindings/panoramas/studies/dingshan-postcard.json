@@ -1,0 +1,314 @@
+{
+  "format": "postcard-aerial-object-resection/1",
+  "scope": "Dingshan photo-based six-DOF working pose, not a published absolute geodetic survey; no game or recognizability signoff. No orientation/height constrained to zero; no floor-person height test applies to an aerial camera.",
+  "input_files": {
+    "bindings/panoramas/oblique/xl_air_dssd.json": "a3a576ee4ee38bda42ba668b81c7a14acabd0039204db54f85ed370804749b96",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066"
+  },
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "scene": "xl_air_dssd",
+  "new_manual_whole_building_checks": [
+    {
+      "feature": "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+      "outer_index": 4,
+      "face": "r",
+      "x_px": 523.2333333333333,
+      "y_px": 1641.1,
+      "lonlat": [
+        118.9244251,
+        32.1155377
+      ],
+      "target_height_m_above_grade": 22.2
+    },
+    {
+      "feature": "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+      "outer_index": 5,
+      "face": "r",
+      "x_px": 798.4333333333333,
+      "y_px": 1538.7,
+      "lonlat": [
+        118.9235032,
+        32.1155422
+      ],
+      "target_height_m_above_grade": 22.2
+    },
+    {
+      "feature": "仙林/体育馆(旧馆)",
+      "outer_index": 11,
+      "face": "b",
+      "x_px": 1417.1,
+      "y_px": 1402.1666666666667,
+      "lonlat": [
+        118.9261984,
+        32.120172
+      ],
+      "target_height_m_above_grade": 22.13
+    },
+    {
+      "feature": "仙林/体育馆(旧馆)",
+      "outer_index": 0,
+      "face": "b",
+      "x_px": 1177.1,
+      "y_px": 1403.2333333333333,
+      "lonlat": [
+        118.9253318,
+        32.1202801
+      ],
+      "target_height_m_above_grade": 22.13
+    }
+  ],
+  "fit_groups": [
+    "仙林/图书馆",
+    "仙林/地理与生物信息学院",
+    "仙林/集成电路科学与工程学院"
+  ],
+  "checker_control_semantics": "Whole-object holdouts for validation; new object identities disclosed by map outline overlay, final pixel picks from separately enlarged source. Old roof->22.2 m from map is nominal, so map heights may share bias.",
+  "fit_angles_deg": {
+    "n": 8,
+    "median": 0.2496962128050026,
+    "rms": 0.28986068129204096,
+    "max": 0.45957349696539773
+  },
+  "holdout_angles_deg": {
+    "n": 10,
+    "median": 0.8662538963477493,
+    "rms": 0.9790887504689418,
+    "max": 1.5795255124884806
+  },
+  "holdout_by_object_deg": {
+    "仙林/体育馆(旧馆)": [
+      0.8282434933359212,
+      0.9042642993595774
+    ],
+    "仙林/工程实验教学部": [
+      0.98980586643745,
+      1.3980069586332406,
+      1.5795255124884806
+    ],
+    "仙林/电子与光学工程学院、柔性材料(未来技术)学院": [
+      1.5104782540938884,
+      0.2546269380652417
+    ],
+    "仙林/自动化学院、人工智能学院": [
+      0.28560453257076546,
+      0.2937806998272127,
+      0.373055182353623
+    ]
+  },
+  "jacobian_rank": 6,
+  "intrinsic_euler_xz_pitch_roll_parameters_deg": [
+    0.6829231851684762,
+    -1.8944249887060292
+  ],
+  "multistart": [
+    {
+      "seed_delta_xyz": [
+        0,
+        0,
+        0
+      ],
+      "max_abs_solution_delta_m_or_deg": 0.0
+    },
+    {
+      "seed_delta_xyz": [
+        30,
+        30,
+        15
+      ],
+      "max_abs_solution_delta_m_or_deg": 0.00014742026973912914
+    },
+    {
+      "seed_delta_xyz": [
+        -30,
+        40,
+        -15
+      ],
+      "max_abs_solution_delta_m_or_deg": 7.941119236676286e-05
+    },
+    {
+      "seed_delta_xyz": [
+        40,
+        -40,
+        -20
+      ],
+      "max_abs_solution_delta_m_or_deg": 359.9999942543927
+    }
+  ],
+  "loo_all_original_five_objects": {
+    "仙林/图书馆": {
+      "held_errors_deg": [
+        2.3615359083359935,
+        1.9807837556732726
+      ],
+      "centre_xyz_m": [
+        5.040672439018687,
+        67.85656409583936,
+        43.94346830512446
+      ],
+      "tilt_params_deg": [
+        3.200694417260297,
+        -1.7156292184027773
+      ]
+    },
+    "仙林/地理与生物信息学院": {
+      "held_errors_deg": [
+        0.32962074961702265,
+        1.1500762941043174,
+        1.1169610241343866
+      ],
+      "centre_xyz_m": [
+        3.6480387645337524,
+        71.61427150713712,
+        39.6198017540976
+      ],
+      "tilt_params_deg": [
+        2.764697253726352,
+        -2.7116674012672073
+      ]
+    },
+    "仙林/工程实验教学部": {
+      "held_errors_deg": [
+        1.0116856967106183,
+        1.3968490528548922,
+        1.6788773786511968
+      ],
+      "centre_xyz_m": [
+        7.104402726371818,
+        67.17745608399036,
+        45.82599168729328
+      ],
+      "tilt_params_deg": [
+        0.48070532998998644,
+        -1.7473256433696345
+      ]
+    },
+    "仙林/自动化学院、人工智能学院": {
+      "held_errors_deg": [
+        0.7380932795319038,
+        0.3109753897020686,
+        0.3966443860167629
+      ],
+      "centre_xyz_m": [
+        6.443712019802076,
+        69.40301592466854,
+        40.40369232782496
+      ],
+      "tilt_params_deg": [
+        2.587606402167636,
+        -2.861299996146707
+      ]
+    },
+    "仙林/集成电路科学与工程学院": {
+      "held_errors_deg": [
+        0.3205480673416596,
+        0.4165695991424062,
+        0.6962416561469684
+      ],
+      "centre_xyz_m": [
+        4.402480252421966,
+        69.74369660687258,
+        41.77415912072611
+      ],
+      "tilt_params_deg": [
+        2.0961974650113224,
+        -2.2434861987969654
+      ]
+    }
+  },
+  "loo_original_errors_deg": {
+    "n": 14,
+    "median": 0.874889488121261,
+    "rms": 1.1811754360660123,
+    "max": 2.3615359083359935
+  },
+  "binding": {
+    "scene": "xl_air_dssd",
+    "xy_m": [
+      7.106079350950996,
+      67.25745615468018
+    ],
+    "z_m": 45.30854752544276,
+    "heading_deg": 177.11397881112538,
+    "cube_rdf_to_enu": [
+      [
+        -0.998205552966888,
+        -0.03241888801000108,
+        0.05034570216279161
+      ],
+      [
+        -0.049928422048598056,
+        -0.013555409815808047,
+        -0.9986608050466698
+      ],
+      [
+        0.033057929424066775,
+        -0.9993824425938853,
+        0.011912461427971883
+      ]
+    ],
+    "fit_kind": "full_pose",
+    "status": "supported_pose",
+    "holdout_independence": "whole_objects",
+    "holdout_angle_deg": {
+      "n": 10,
+      "median": 0.8662538963477493,
+      "rms": 0.9790887504689418,
+      "max": 1.5795255124884806
+    }
+  },
+  "camera_recipe": {
+    "scene": "xl_air_dssd",
+    "eye_xyz": [
+      6.606079350950996,
+      45.80854752544276,
+      66.75745615468018
+    ],
+    "ath": 91,
+    "atv": 20,
+    "heading_grid_deg": 177.11397881112538,
+    "cube_to_grid_rdf": [
+      [
+        -0.998205552966888,
+        -0.03241888801000108,
+        0.05034570216279161
+      ],
+      [
+        -0.033057929424066775,
+        0.9993824425938853,
+        -0.011912461427971883
+      ],
+      [
+        -0.049928422048598056,
+        -0.013555409815808047,
+        -0.9986608050466698
+      ]
+    ],
+    "yaw_luanti_rad": 1.6078075921843553,
+    "pitch_luanti_rad": 0.31618687405725504,
+    "width": 960,
+    "height": 540,
+    "vfov_deg": 65,
+    "fov_setting": 65.0
+  },
+  "framed_photo": {
+    "ath": 91,
+    "atv": 20,
+    "frustum": {
+      "width": 960,
+      "height": 540,
+      "vfov": 65
+    },
+    "source_default_fovtype": "MFOV at 120; postcard explicitly uses 65 vertical instead.",
+    "faces_sha256": {
+      "f": "8bded3396e960cfeca59e2e70bc38ce7ead0b844366bcf926c562aacccc41884",
+      "r": "0cb89fe1a837cf081acda1fbec99a7f43a790f7c050df8e3eb13a94ee55c585a",
+      "b": "70bc44873bb2083b6690dccf8e88b2d3c4a58c8d181f0cb0df818dd342f85c0d",
+      "l": "ca5bb9f9c5eef1c28eef9cec93e7766266cdfb259b922b9a0ba693d69581d69d",
+      "u": "5faf8d9f7f8e89f10de15fb19bab64f7e213a13a7d13a08c2d744485b538a202",
+      "d": "f7b47552b0b36803336a96e33c73280635ce4ff0a499e639430ccb888faf22f6"
+    },
+    "leveled_reference_png_sha256": "24ce841a1ffb22d5f4ed4e704a35b2196372cef05b5b92ce2c6c66460ebfa049"
+  },
+  "appearance_blind_review": "not_run"
+}
