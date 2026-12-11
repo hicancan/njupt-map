@@ -1,7 +1,7 @@
-"""Author-space basin furniture; consumers share one plan and letter mesh."""
+"""Shared author-space models for campus entrance structures and lettering."""
 from dataclasses import dataclass
 import json
-from math import hypot
+from math import ceil, hypot
 
 from shapely import constrained_delaunay_triangles
 from shapely.affinity import affine_transform, scale, translate
@@ -18,6 +18,34 @@ class BasinWall:
     height: float
     water_level: float
     surfaces: dict
+
+
+@dataclass(frozen=True)
+class CanopyMember:
+    role: str
+    material: str
+    plan: object
+    depth: float
+
+
+@dataclass(frozen=True)
+class CanopySoffit:
+    host: object
+    low: float
+    high: float
+    members: tuple
+
+    def surfaces(self, *, seat_adjustment=0.):
+        """The skins follow the structural soffit; a voxel renderer may seat them on its own quantized face."""
+        parts = {}
+        seat = self.low + seat_adjustment
+        for member in self.members:
+            part = parts.setdefault(member.material, Part(member.material))
+            bottom = seat - member.depth
+            if member.role != "field":
+                walls(part, member.plan, bottom, seat + .025, occlude_foot=False)
+            flat(part, member.plan, bottom, up=False)
+        return {k: part.positions for k, part in parts.items()}
 
 
 def plan_frame(basin, *, long_axis=False):
@@ -110,6 +138,63 @@ def portal_specs(root):
     if len(out)!=len(records):
         raise ValueError('duplicate portal appearance')
     return out
+
+
+def canopy_soffit(spec, forms):
+    """Use the mapped roof plane, with one solid center and two framed wings.
+
+    The beams follow the existing lateral shaft files; no extra shafts, roof
+    holes, opaque end walls, or second footprint are inferred from shadows.
+    """
+    (host, low, high), = forms[spec["canopy"]]
+    geometry, transform = plan_frame(host, long_axis=True)
+    to_u = lambda x, y: transform[0]*(x-transform[4]) + transform[2]*(y-transform[5])
+    points = sorted(to_u(*poly.centroid.coords[0]) for poly, _, _ in forms[spec["shafts"]])
+    files = []
+    for u in points:
+        if not files or u-files[-1][0] > .25:
+            files.append([u])
+        else:
+            files[-1].append(u)
+    if len(files) < 4 or len(files) % 2 or any(len(group) < 2 for group in files):
+        raise ValueError("canopy needs mapped pairs of inner and outer shaft files")
+    axes = [sum(group)/len(group) for group in files]
+    inside = len(axes)//2
+    left, right = axes[inside-1:inside+1]
+    lo, v0, hi, v1 = geometry.bounds
+    style = spec["underside"]
+    setback, width = style["edge_setback_m"], style["carrier_width_m"]
+    v0, v1 = v0+setback, v1-setback
+    depth, drop = style["carrier_drop_m"], style["rib_drop_m"]
+    pitch, rib = style["rib_pitch_m"], style["rib_width_m"]
+    if not (hi-lo > v1-v0 > 4*pitch and .12 < setback < 1
+            and 0 < rib < pitch/2 and 0 < drop < depth < (high-low)/3
+            and lo+setback < axes[0]-width/2 < left < right < axes[-1]+width/2 < hi-setback
+            and 0 < width < min(b-a for a,b in zip(axes, axes[1:]))/3):
+        raise ValueError("soffit framing must fit the mapped canopy without deepening its fascia")
+    members = []
+
+    def member(role, material, x0, y0, x1, y1, thickness):
+        plan = affine_transform(box(x0, y0, x1, y1), transform)
+        if not host.covers(plan):
+            raise ValueError("soffit framing crosses the mapped roof edge")
+        members.append(CanopyMember(role, style[material+"_material"], plan, thickness))
+
+    # Small field tiles are coplanar, not grooves. They keep the large lower
+    # plane attached to nearby mapblocks for both looking up and flying past.
+    cols, rows = ceil((right-left)/4), ceil((v1-v0)/4)
+    for i in range(cols):
+        for j in range(rows):
+            member("field", "field", left+(right-left)*i/cols, v0+(v1-v0)*j/rows,
+                   left+(right-left)*(i+1)/cols, v0+(v1-v0)*(j+1)/rows, .018)
+    for u in axes:
+        member("carrier", "carrier", u-width/2, v0, u+width/2, v1, depth)
+    count = int((v1-v0)/pitch)
+    for i in range(count):
+        v = v0+(i+.5)*(v1-v0)/count
+        for a,b in ((axes[0],left), (right,axes[-1])):
+            member("wing-rib", "rib", a, v-rib/2, b, v+rib/2, drop)
+    return CanopySoffit(host, low, high, tuple(members))
 
 
 def portal_mesh(out, owner, spec, forms):

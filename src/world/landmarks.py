@@ -20,7 +20,7 @@ from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import flat, walls
 
 from src.map.authored import load_layers, project_local
-from src.map.gateway_scene import basin_walls, portal_mesh, portal_specs
+from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from .format import read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
@@ -42,6 +42,7 @@ class Subject:
     wet_support: object | None = None
     covered_supports: tuple = ()
     original_materials: tuple = ()
+    soffit: CanopySoffit | None = None
 
 
 def referenced(node, keys):
@@ -166,6 +167,32 @@ def landscape_subjects(root, layers, local, vocab):
         yield Subject(key, rows, blocks=tuple((p.x, p.y, p.yaw, *b) for b in boxes))
 
 
+def canopy_subjects(root, layers, local):
+    for (owner, _), spec in portal_specs(root).items():
+        if "underside" not in spec:
+            continue
+        forms = {}
+        for row in layers["building_forms"]:
+            p = row["properties"]
+            if p["building"] != owner or p["id"] not in (spec["shafts"], spec["canopy"]):
+                continue
+            geom = local(shape(row["geometry"]))
+            forms[p["id"]] = [(g, p["base"], p["top"]) for g in getattr(geom, "geoms", (geom,))]
+        yield Subject(f"soffit/{spec['id']}", [], owner, soffit=canopy_soffit(spec, forms))
+
+
+def packed_soffit(soffit, grid, building_ids, base, top, owner, level):
+    """Seat decorative surfaces just below the same packed roof, not a second roof or collider."""
+    mask = grid.mask(soffit.host)
+    lower = level+1+round(soffit.low)
+    upper = max(lower+1, level+1+max(3, round(soffit.high)))
+    matched = mask & (building_ids == owner) & (base == lower) & (top == upper)
+    if 2*np.count_nonzero(matched) <= np.count_nonzero(mask):
+        raise ValueError("soffit needs a dominant authored packed canopy underneath its framing")
+    # Packed centre y, minus its half voxel, relative to the mesh's level+.5 origin.
+    return soffit.surfaces(seat_adjustment=lower-.5-(level+.5+soffit.low))
+
+
 def write_obj(path, rows, anchor, palette):
     """Twin RH east/north/up -> OBJ RH (-east,up,north). Irrlicht flips OBJ X on load."""
     lines = [f"vt {(i+.5)/len(palette):.8f} .5" for i in range(len(palette))]
@@ -211,6 +238,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects = [*building_subjects(root, layers, local, vocab), *landscape_subjects(root, layers, local, vocab)]
     subjects.extend(Subject(w.name, [(m,np.asarray(a)) for m,a in w.surfaces.items()],
                             wet_support=w) for w in basin_walls(root,layers,local))
+    subjects.extend(canopy_subjects(root, layers, local))
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -241,28 +269,33 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
 
     for number, subject in enumerate(subjects):
         override=None
-        if subject.wet_support or subject.covered_supports:
-            # Do not shift every existing sign's UVs when a local wall adds a
-            # material. Its atlas only contains the materials it actually uses.
-            override=f"campus_landmark_palette_{number+1}.png"
-            subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
-        else:
-            subject_palette=palette
-        means = np.concatenate([a for _, a in subject.surfaces])
-        x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
-        j, i = ij(x, z)
-        if subject.wet_support:
-            level=int(round(subject.wet_support.water_level))
-            if water[j,i] != level:
-                raise ValueError(f"landmark is not on the packed basin datum: {subject.name}")
-        elif subject.owner:
+        means = np.concatenate([a for _, a in subject.surfaces]) if not subject.soffit else None
+        if subject.owner:
             ground_sample = np.rint(ground[building_ids == ids.index(subject.owner)]).astype(int)
             elev, frequency = np.unique(ground_sample, return_counts=True)
             if not len(elev):
                 raise ValueError("no world columns for " + subject.owner)
             level = int(elev[frequency.argmax()])
         else:
-            level = int(round(ground[j, i]))
+            x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
+            j, i = ij(x, z)
+            if subject.wet_support:
+                level=int(round(subject.wet_support.water_level))
+                if water[j,i] != level:
+                    raise ValueError(f"landmark is not on the packed basin datum: {subject.name}")
+            else:
+                level = int(round(ground[j, i]))
+        if subject.soffit:
+            roof = packed_soffit(subject.soffit, grid, building_ids, base, top,
+                                 ids.index(subject.owner), level)
+            subject = replace(subject, surfaces=[(m, np.asarray(a)) for m, a in roof.items()])
+            means = np.concatenate([a for _, a in subject.surfaces])
+        if subject.wet_support or subject.covered_supports or subject.soffit:
+            # Keep local material projections from touching every other attachment's UVs.
+            override=f"campus_landmark_palette_{number+1}.png"
+            subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
+        else:
+            subject_palette=palette
         offset = np.zeros(3)
         if subject.name.startswith("glyph/"):
             # The first face of lettering.extrude is the readable front. Push only along

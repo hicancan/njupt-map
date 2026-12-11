@@ -10,10 +10,21 @@
     "reveal_material": "paint-grey",
     "reveal_height_m": 0.15,
     "reveal_projection_m": 0.12,
+    "underside": {
+      "field_material": "granite-grey",
+      "carrier_material": "stone-dark-grey",
+      "rib_material": "paint-grey",
+      "edge_setback_m": 0.36,
+      "carrier_width_m": 0.43,
+      "carrier_drop_m": 0.22,
+      "rib_pitch_m": 0.67,
+      "rib_width_m": 0.19,
+      "rib_drop_m": 0.13
+    },
     "basis": {
       "observed": "南向高门廊是独立细平顶，八根银灰圆柱下为连续通路，薄亮台口下沿有一道内收的暗缝。不是低门卫亭和两侧教学楼。",
-      "inferred": "沿用作者柱心、最短边的直径量级和屋板标高；压边尺寸只是轻量影缝估计。不增高门梁，不移通过中轴。",
-      "references": ["xl_gro_nmwai/b", "xl_gro_nmgc/f", "xl_air_nanmen/d", "bilibili-BV1PqDQB2Epk@10"]
+      "inferred": "沿用作者柱心和屋板标高。中腹的两侧梁与内侧柱列对齐，翼带横肋的节奏是地面与俯视照片共同支持的估计。不增高门梁，不移通过中轴；翼带保留既有连续屋盖，不把明暗条纹当作已确认的实体孔洞。",
+      "references": ["xl_gro_nmwai/b", "xl_gro_nmgc/f", "xl_air_nanmen/d", "njup-official-gate-2021", "njup-official-gate-2026", "bilibili-BV1PqDQB2Epk@10"]
     }
   }
 ]
