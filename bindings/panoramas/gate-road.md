@@ -69,3 +69,35 @@ obvious zebra where the old pack had none. In the rear view a pre-existing
 metre-scale terrace breaks the stripe run near screen x=600 (960px frame),
 while the real zebra is continuous. The stone apron and bollards are also
 still absent. Do not call the whole road or plaza accepted.
+
+## What makes the apparent “curb” in the rear photo comparison?
+
+Run `python -m bindings.panoramas.profile_gate_grade --pack build/world/world.pack`.
+On the 81.299 m stripe-centre axis, all 99 distinct one-metre cells are inside
+the triangulation. Relative to the 33.5 m model datum the continuous surface
+ranges from −16.7444 to −16.3917 m (a maximum adjacent difference of 0.0111 m).
+At stations 44.1–44.8 m, consecutive cells (58,−893) and (58,−894) go from
+−16.50277 to −16.49444 m. Their packed heights are respectively −17 and −16.
+All 99 agree with nearest-integer rounding, none contains water or a building.
+That precise jump is **8.33 mm in the interpolant, 1 m in the engine**, not
+a measured physical curb or evidence for a stair. The closest source point
+to the latter cell is still 92.22 m away; the interpolant is not a survey.
+
+**Suggested next contract (not implemented here).** Preserve canonical
+ground class plus a versioned fractional *finished surface* grade separately
+from the full-voxel body, with explicit measured curb/step breaks only where
+independently observed. E.g. calculate integer eighths of a metre from the
+same continuous grade (quarter-voxel may suffice only if walking and screenshots
+pass). For a top in engine coordinates `h`, make `floor(h−0.5)` the highest
+complete solid voxel and fill only the remainder of the cell above it with a
+matching rendered **and collision** nodebox/slope. Dry crossings, paint and
+bollards must all use that same surface query; thin paint on residual-height
+cells must share the surface renderer, not silently collide or consume the
+same node slot. A decorative mesh alone cannot make the stair walkable.
+
+Keep existing lake beds/water, unknown wet areas, indoor floors, building
+foundations and explicit steps untouched. Reject unjoined transitions at the
+edges of any new domain instead of flattening the whole approach. Require
+both crossing directions on foot, a dry/wet and entrance boundary check,
+apron/bollard ground contacts, the original same-pose comparisons including
+the 180° sight line, and whole-campus regression before enabling broadly.
