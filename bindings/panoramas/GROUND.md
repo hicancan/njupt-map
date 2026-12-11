@@ -55,3 +55,15 @@ Two wing roof edges on the original `xl_gro_xzl/f` intersect at (302.19,393.73) 
   least 7.03° of the angular change remains. The observed bearings and source
   tile manifest are in `studies/round-building-day-night.json`; neither scene
   supplies a uniquely measured absolute pose.
+
+- **南操场、主体育场**: independent bearing residuals are respectively
+  1.30°/2.54° and 8.67°/9.33° (median/max). The two goal feet at 南操场
+  disagree in inferred camera elevation by 1.05 m. At 主体育场 the distant
+  held-out objects fail even when a close corner looks aligned. Re-run
+  `python bindings/panoramas/studies/check_stadium_poses.py --root .` for
+  both numerical diagnoses. Neither enters the camera reader.
+- **行政楼**: a horizontal candidate derived from the north wing and the
+  independent eave-axis estimate gives a 0.53° residual at the island and
+  12.14° at a withheld south-wing edge. See
+  `studies/admin-horizontal-holdout.json`. The north wing solve is not the
+  full-station result.

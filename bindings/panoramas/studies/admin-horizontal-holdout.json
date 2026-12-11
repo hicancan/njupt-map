@@ -1,0 +1,131 @@
+{
+  "scene": "xl_gro_xzl",
+  "result": "diagnostic_rejected",
+  "source_repo": "hicancan/njupt-panorama@85768499bc303656574d180da65413a133bb1f40",
+  "private_rgb_sha256": {
+    "f": "0c52976261cbcd28fbfe168e12f993faf35b713fb28d6562db5f8b705353ee87",
+    "l": "b6988d54f469e7673e58f1a80ca516178bbea9d08be2d2702e7a3d8ad7d7434a",
+    "r": "9f0c0e75920c237b362045a0c57c7f2091c7814c3895c3ab3e84e545164aa781"
+  },
+  "measurement_basis": "800px cube resized Pillow LANCZOS; first pixel centre index=0; unlevelled azimuths. Grid EPSG:32650 local E/N. Method combines independent east-axis estimate from traced eaves with angular triangulation from unambiguous western end of the north wing. South wing and island do not enter fit.",
+  "authored_sha256": {
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "bindings/panoramas/studies/admin-east-axis.json": "50be314cc7b0bdd0176d42e179b86a05898bedf9bb9ba9795f7d5cc2d67a9f10"
+  },
+  "controls": [
+    {
+      "id": "north_main_west_end_north",
+      "object": "north_wing",
+      "role": "fit",
+      "xy_m": [
+        -148.62068,
+        -810.0903
+      ],
+      "face": "l",
+      "pixel": [
+        415.2,
+        340
+      ],
+      "definition": "leftmost vertical silhouette of north block"
+    },
+    {
+      "id": "north_main_west_end_south",
+      "object": "north_wing",
+      "role": "fit",
+      "xy_m": [
+        -147.98161,
+        -844.29373
+      ],
+      "face": "f",
+      "pixel": [
+        41.8,
+        321
+      ],
+      "definition": "vertical tiled return between west wall and receding south facade"
+    },
+    {
+      "id": "south_west_end_north",
+      "object": "south_wing",
+      "role": "holdout",
+      "xy_m": [
+        -182.71138,
+        -863.28003
+      ],
+      "face": "r",
+      "pixel": [
+        697.0,
+        321
+      ],
+      "definition": "western exterior vertical edge of pale end bay, not a window or roof overhang"
+    },
+    {
+      "id": "planted_island_midspan_proxy",
+      "object": "landscape",
+      "role": "holdout",
+      "xy_m": [
+        -164.88053,
+        -784.72236
+      ],
+      "face": "l",
+      "pixel": [
+        270,
+        394
+      ],
+      "definition": "mid-bearing of bright rounded low planted island between x~205..335; the physical centre is occluded, so this is a proxy"
+    }
+  ],
+  "east_axis_prior_deg": 102.74723,
+  "primary": {
+    "xy_m": [
+      -159.49583,
+      -850.69127
+    ],
+    "front_grid_az_deg": 102.74723,
+    "errors_deg_by_control": {
+      "north_main_west_end_north": 0.0,
+      "north_main_west_end_south": 0.0,
+      "south_west_end_north": 12.1437,
+      "planted_island_midspan_proxy": 0.5257
+    },
+    "mean_abs_held_deg": 6.33472
+  },
+  "sensitivity": {
+    "replace_eave_by_independent_window_vanishing_direction": {
+      "xy_m": [
+        -158.47346,
+        -850.43139
+      ],
+      "front_grid_az_deg": 101.47734,
+      "errors_deg_by_control": {
+        "north_main_west_end_north": 0.0,
+        "north_main_west_end_south": 0.0,
+        "south_west_end_north": 13.9544,
+        "planted_island_midspan_proxy": 0.8929
+      },
+      "mean_abs_held_deg": 7.42363
+    },
+    "free_yaw_add_south_wing_withheld_island": {
+      "xy_m": [
+        -164.94738,
+        -851.30029
+      ],
+      "front_grid_az_deg": 109.36492,
+      "errors_deg_by_control": {
+        "north_main_west_end_north": 0.0,
+        "north_main_west_end_south": 0.0,
+        "south_west_end_north": -0.0,
+        "planted_island_midspan_proxy": -1.368
+      },
+      "mean_abs_held_deg": 1.36804
+    }
+  },
+  "independent_checks": {
+    "count": 2,
+    "median_deg": 6.335,
+    "max_deg": 12.144
+  },
+  "final_pose": null,
+  "limits": "At least one withheld control fails the 4 degree ceiling. The grass-island observable is a silhouette centre proxy only; yaw is a vanishing-point proxy; ground height remains unmeasured. Need a surveyed independent corner or aerial orthocontrol near south-wing wingtip. No changes to ground.json."
+}

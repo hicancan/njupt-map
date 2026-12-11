@@ -1,0 +1,537 @@
+{
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "scene_inputs_rgb_sha256": {
+    "xl_gro_nzqc": {
+      "f": "933a2aac79a87d2354e9980518a37c0eaca828d7d47ce8787bb77991bfb666ef",
+      "r": "9d7f632fadfdfcdfc5e1938d9481b92ade2325cc281432b7e1760f609d613f32",
+      "b": "4836be65b0f6ca8f8be0fe465e7438fdf28b5103d6398e4496d3881b60ede087",
+      "l": "0a8313812d68ae165529bd7d85207264084654767690a6031c06ec2770eff9a6"
+    },
+    "xl_gro_ztyc": {
+      "f": "5c13f6151cb2a6c02811e5e7d60c9761d40c38ef2b4dbba41859f0d63c3193ca",
+      "r": "db5886bc05749f18be42c71b5b1868c9c41df8fce102caff3c8f861223c5be0c",
+      "b": "994b2760ee35be9c45ffa22452faccd5fde38f23d8fedfa35db30b340f2cb5e1",
+      "l": "7ad98225de7d8f3b156138d995bb768c80177fd4e51b3cc9f8b6f4bc1b0e2814"
+    }
+  },
+  "frame": "Pinned private krpano highest side faces, pixel coordinates width=800 Pillow LANCZOS, first pixel centre index zero; ENU metres relative to bindings/panoramas/aerial.json origin; yaw clockwise from grid north. SHA-256 is decoded native stitched RGB, not a file hash of a thumbnail. No panorama imagery distributed.",
+  "decision": "Diagnostics only; neither camera passes independent 3D checks. Do not feed these candidates to a consumer.",
+  "south_fit": [
+    {
+      "ray_fit_xy_m": [
+        294.5255390127072,
+        98.38440773381892
+      ],
+      "eye_above_flat_pitch_m": 1.358708380128788,
+      "yaw_deg": 327.37917243378195,
+      "pitch_roll_deg": [
+        0.09842451756703251,
+        0.08707455864835709
+      ],
+      "paint_circle_radius_assumed_m": 8.5,
+      "fit_circle": {
+        "n": 29,
+        "median_abs_deg": 0.02991,
+        "max_abs_deg": 0.15742
+      },
+      "fit_halfway": {
+        "n": 8,
+        "median_abs_deg": 0.12099,
+        "max_abs_deg": 0.53101
+      },
+      "held_goal_bearings_signed_deg": [
+        -0.4295003109611018,
+        -1.373940911160787
+      ],
+      "held_dorm21_extrema_signed_deg": [
+        -2.5369722284714555,
+        -0.9721288683620628
+      ],
+      "held_whole_object_horizontal": {
+        "n": 4,
+        "median_abs_deg": 1.17303,
+        "max_abs_deg": 2.53697
+      }
+    },
+    {
+      "ray_fit_xy_m": [
+        294.65189807279614,
+        98.1391041269566
+      ],
+      "eye_above_flat_pitch_m": 1.4626096014424599,
+      "yaw_deg": 327.37917198257315,
+      "pitch_roll_deg": [
+        0.09842463900585852,
+        0.08707471445593841
+      ],
+      "paint_circle_radius_assumed_m": 9.15,
+      "fit_circle": {
+        "n": 29,
+        "median_abs_deg": 0.02991,
+        "max_abs_deg": 0.15742
+      },
+      "fit_halfway": {
+        "n": 8,
+        "median_abs_deg": 0.12099,
+        "max_abs_deg": 0.53101
+      },
+      "held_goal_bearings_signed_deg": [
+        -0.31538796933644947,
+        -1.5202667230235534
+      ],
+      "held_dorm21_extrema_signed_deg": [
+        -2.536243749039272,
+        -1.0734336412950256
+      ],
+      "held_whole_object_horizontal": {
+        "n": 4,
+        "median_abs_deg": 1.29685,
+        "max_abs_deg": 2.53624
+      }
+    },
+    {
+      "ray_fit_xy_m": [
+        294.81713822694263,
+        97.81832266908478
+      ],
+      "eye_above_flat_pitch_m": 1.5984803708869888,
+      "yaw_deg": 327.379168588375,
+      "pitch_roll_deg": [
+        0.098425426934037,
+        0.08707603094073056
+      ],
+      "paint_circle_radius_assumed_m": 10,
+      "fit_circle": {
+        "n": 29,
+        "median_abs_deg": 0.02991,
+        "max_abs_deg": 0.15742
+      },
+      "fit_halfway": {
+        "n": 8,
+        "median_abs_deg": 0.12099,
+        "max_abs_deg": 0.53101
+      },
+      "held_goal_bearings_signed_deg": [
+        -0.1676579138580519,
+        -1.7137547668824027
+      ],
+      "held_dorm21_extrema_signed_deg": [
+        -2.535289643442752,
+        -1.2063431782169118
+      ],
+      "held_whole_object_horizontal": {
+        "n": 4,
+        "median_abs_deg": 1.46005,
+        "max_abs_deg": 2.53529
+      }
+    }
+  ],
+  "south_observations": {
+    "circle_mark_pixels": {
+      "f": [
+        [
+          160,
+          457
+        ],
+        [
+          260,
+          450
+        ],
+        [
+          460,
+          445
+        ],
+        [
+          560,
+          449
+        ],
+        [
+          660,
+          456
+        ],
+        [
+          740,
+          463
+        ]
+      ],
+      "r": [
+        [
+          60,
+          467
+        ],
+        [
+          160,
+          462
+        ],
+        [
+          360,
+          464
+        ],
+        [
+          460,
+          472
+        ],
+        [
+          560,
+          486
+        ],
+        [
+          660,
+          503
+        ],
+        [
+          740,
+          518
+        ]
+      ],
+      "b": [
+        [
+          60,
+          526
+        ],
+        [
+          160,
+          518
+        ],
+        [
+          260,
+          512
+        ],
+        [
+          360,
+          510
+        ],
+        [
+          460,
+          511
+        ],
+        [
+          560,
+          516
+        ],
+        [
+          660,
+          524
+        ],
+        [
+          740,
+          534
+        ]
+      ],
+      "l": [
+        [
+          60,
+          528
+        ],
+        [
+          160,
+          508
+        ],
+        [
+          260,
+          491
+        ],
+        [
+          360,
+          478
+        ],
+        [
+          460,
+          470
+        ],
+        [
+          560,
+          467
+        ],
+        [
+          660,
+          469
+        ],
+        [
+          740,
+          472
+        ]
+      ]
+    },
+    "halfway_mark_pixels": {
+      "r": [
+        [
+          260,
+          539
+        ],
+        [
+          360,
+          501
+        ],
+        [
+          460,
+          463
+        ],
+        [
+          560,
+          425
+        ]
+      ],
+      "f": [
+        [
+          60,
+          468
+        ],
+        [
+          160,
+          491
+        ],
+        [
+          260,
+          512
+        ],
+        [
+          360,
+          535
+        ]
+      ]
+    },
+    "goal_center_holdouts": [
+      [
+        "f",
+        626,
+        407
+      ],
+      [
+        "b",
+        649,
+        404
+      ]
+    ],
+    "assumed_whole_object_silhouette_holdout": [
+      [
+        "b",
+        417
+      ],
+      [
+        "l",
+        128
+      ]
+    ]
+  },
+  "south_limits": "Radius is not surveyed; half-turn ambiguities resolved by southern building; centreline registration and full-size goals belong to the same pitch; southern dorm correspondence independently challenged, not surveyed; lacks separate height checks.",
+  "south_height_checks": [
+    {
+      "face": "f",
+      "range_m": 57.63269901264237,
+      "camera_up_implied_by_terrain_at_goal_foot_m": -15.978406088038868,
+      "expected_camera_up_m": -14.826806106102229,
+      "delta_m": -1.1515999819366396,
+      "pixel_reading": [
+        626,
+        407
+      ]
+    },
+    {
+      "face": "b",
+      "range_m": 50.661319537757834,
+      "camera_up_implied_by_terrain_at_goal_foot_m": -14.930594526252078,
+      "expected_camera_up_m": -14.826806106102229,
+      "delta_m": -0.1037884201498489,
+      "pixel_reading": [
+        649,
+        404
+      ]
+    }
+  ],
+  "north_fit": [
+    {
+      "eye_above_flat_turf_m": 1.25,
+      "xy_m": [
+        -163.6000173931858,
+        502.65084659983677
+      ],
+      "front_grid_yaw_deg": 43.48759487134408,
+      "pitch_roll_deg": [
+        -1.4568303708860233,
+        -0.2348872700319451
+      ],
+      "corner_angular_3components_deg": [
+        -1.90833280887811e-14,
+        1.2722218725854067e-14,
+        0.0
+      ],
+      "arms_cross_plane_deg": [
+        -3.8702489945187043e-16,
+        -1.6840170170136953e-15
+      ],
+      "flag_plumb_plane_deg": 0.0,
+      "held_far_full_size_goal_az_el_signed_deg": [
+        9.468650695262626,
+        -0.17245536761516478
+      ],
+      "held_gym_extrema_obs_deg": [
+        79.39507532857527,
+        119.61656606156696
+      ],
+      "held_gym_map_extrema_deg": [
+        75.71272097938338,
+        111.30035747287292
+      ],
+      "held_gym_edge_signed_deg": [
+        3.682354349191897,
+        8.316208588694039
+      ]
+    },
+    {
+      "eye_above_flat_turf_m": 1.5,
+      "xy_m": [
+        -165.02770300326316,
+        500.5603280095417
+      ],
+      "front_grid_yaw_deg": 43.48759487134371,
+      "pitch_roll_deg": [
+        -1.4568303708860937,
+        -0.23488727003188414
+      ],
+      "corner_angular_3components_deg": [
+        -1.90833280887811e-14,
+        1.90833280887811e-14,
+        0.0
+      ],
+      "arms_cross_plane_deg": [
+        -7.167811377498949e-16,
+        1.7759619314967775e-16
+      ],
+      "flag_plumb_plane_deg": -9.457954904937179e-14,
+      "held_far_full_size_goal_az_el_signed_deg": [
+        8.67211799307707,
+        -0.06649832077898621
+      ],
+      "held_gym_extrema_obs_deg": [
+        79.3950753285749,
+        119.61656606156659
+      ],
+      "held_gym_map_extrema_deg": [
+        75.12217464601683,
+        110.28983428334368
+      ],
+      "held_gym_edge_signed_deg": [
+        4.272900682558074,
+        9.326731778222907
+      ]
+    },
+    {
+      "eye_above_flat_turf_m": 1.75,
+      "xy_m": [
+        -166.45538861333708,
+        498.4698094192492
+      ],
+      "front_grid_yaw_deg": 43.48759487133817,
+      "pitch_roll_deg": [
+        -1.4568303708872685,
+        -0.2348872700311728
+      ],
+      "corner_angular_3components_deg": [
+        -6.933609205590466e-13,
+        5.152498583970897e-13,
+        2.7829853462805774e-13
+      ],
+      "arms_cross_plane_deg": [
+        2.350675783560859e-13,
+        -3.061911594976704e-14
+      ],
+      "flag_plumb_plane_deg": -9.142689741439276e-13,
+      "held_far_full_size_goal_az_el_signed_deg": [
+        7.898999947951477,
+        0.03621268956071477
+      ],
+      "held_gym_extrema_obs_deg": [
+        79.39507532856933,
+        119.61656606156093
+      ],
+      "held_gym_map_extrema_deg": [
+        74.54540597591155,
+        109.28814643671785
+      ],
+      "held_gym_edge_signed_deg": [
+        4.849669352657784,
+        10.328419624843079
+      ]
+    },
+    {
+      "eye_above_flat_turf_m": 2.0,
+      "xy_m": [
+        -167.88307422295165,
+        496.3792908293345
+      ],
+      "front_grid_yaw_deg": 43.48759487091056,
+      "pitch_roll_deg": [
+        -1.456830370998993,
+        -0.23488727001433235
+      ],
+      "corner_angular_3components_deg": [
+        3.788040625623048e-11,
+        -1.9713077915710876e-11,
+        5.140253448447263e-11
+      ],
+      "arms_cross_plane_deg": [
+        6.034117592722955e-11,
+        -1.222555385880201e-11
+      ],
+      "flag_plumb_plane_deg": -3.5246645279065894e-11,
+      "held_far_full_size_goal_az_el_signed_deg": [
+        7.148548513839093,
+        0.13577010991357266
+      ],
+      "held_gym_extrema_obs_deg": [
+        79.39507532813847,
+        119.61656606112146
+      ],
+      "held_gym_map_extrema_deg": [
+        73.9820512613823,
+        108.29578257168372
+      ],
+      "held_gym_edge_signed_deg": [
+        5.413024066756179,
+        11.320783489437744
+      ]
+    }
+  ],
+  "north_observations": {
+    "map_pitch": "仙林/sports/010 (stored CCW vertices 0..3; corner 2)",
+    "corner_uv": [
+      335,
+      429
+    ],
+    "arm_uv_f": [
+      "to vertex 1",
+      [
+        6,
+        418
+      ],
+      "to vertex 3",
+      [
+        499,
+        393
+      ]
+    ],
+    "flag_top_uv": [
+      335,
+      388
+    ],
+    "goal_midpoint_holdout_uv": [
+      26,
+      395
+    ],
+    "whole_gym_holdouts": [
+      [
+        "f",
+        690,
+        355
+      ],
+      [
+        "r",
+        302,
+        350
+      ]
+    ],
+    "map_gym": "仙林/体育馆(旧馆)"
+  },
+  "north_limits": "One corner and its two flat painted arms + vertical flag: absolute scale/height cannot be determined; older-photo building silhouette endpoints not confirmed corresponding to today's gym footprint. Fit and validation separated; reference height scenarios are not measured heights."
+}
