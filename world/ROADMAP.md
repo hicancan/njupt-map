@@ -28,7 +28,7 @@
 
 每次候选记四组值：完整对照通过的地点数及分母（另列局部），有效定位全景数及有观测外观的楼占比，首帧/下载体积/真实手机帧率，以及与上一公开版相比的退化项。软件渲染不是手机实测；下载体积必须对应最终发布字节。未测、未定位、被遮挡不能算通过。
 
-现场与发布比较基线是 StuDev 采用的 [`world-v1.0.1`](https://github.com/hicancan/njupt-map/releases/tag/world-v1.0.1)。旧的 [1.1.0 局部复核](../experiments/finished-grade/v1.1.0-review.md)仍可复现，但该公开包早于楼体热修，不能用它替换目前部署。任何新包必须先通过楼体、路线和前序已验收地点的复查。发布按同一提交打包 `world.pack` 与 `places.json`，公网重新下载校验并回报 SHA-256。
+下一版发布的比较基线是 [`world-v1.0.2`](https://github.com/hicancan/njupt-map/releases/tag/world-v1.0.2)：保留 1.0.1 内容，修正南门门廊并启用无伤害创造模式。网页现场用实际加载的包辨认，不从 Git 标签推断部署。旧的 [1.1.0 局部复核](../experiments/finished-grade/v1.1.0-review.md)仍可复现，但该公开包早于楼体热修，不能用它替换目前部署。任何新包必须先通过楼体、路线和前序已验收地点的复查。发布按同一提交打包 `world.pack` 与 `places.json`，公网重新下载校验并回报 SHA-256。
 
 ## 六片实景搭建
 

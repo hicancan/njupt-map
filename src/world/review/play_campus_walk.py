@@ -20,7 +20,7 @@ from .capture import Serve
 from .postcards import digest, read
 
 LUA = """
-local route = core.parse_json([==[%s]==])
+local route = core.parse_json([==[%%POINTS%%]==])
 local name, next_point, tm = nil, 1, 0
 core.register_on_joinplayer(function(p)
   name=p:get_player_name()
@@ -78,7 +78,7 @@ def overlay(points):
     with tarfile.open(fileobj=buf, mode="w") as t:
         for name, payload in {
             "mod.conf": b"name = campus_walk_probe\ndepends = campus\n",
-            "init.lua": (LUA % json.dumps(points, separators=(",", ":"))).encode(),
+            "init.lua": LUA.replace("%%POINTS%%", json.dumps(points, separators=(",", ":"))).encode(),
         }.items():
             entry = tarfile.TarInfo(f"luanti/worlds/njupt/worldmods/campus_walk_probe/{name}")
             entry.size = len(payload)
