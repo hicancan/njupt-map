@@ -18,13 +18,12 @@ from UTM **grid** north at pano `ath=0`. The unit vector for heading `H` and hot
 A pitch past 90° crosses the nadir; simply clipping it at 90° is incorrect.
 `wgs84_lonlat` is derived from the fitted pose, not a datum label for the original pin.
 
-**Pin frame.** The pinned source README declares that the raw geotags are WGS84.
-That declaration conflicts with the authored map control: using the numbers unchanged
-puts the south-gate pin over a kilometre away. Preserve the raw values and declaration,
-then perform a diagnostic frame comparison rather than silently relabel them. Compare WGS84, GCJ-02 and BD-09 under a fixed-pin fit
-by holding out each entire building label at each station. The approximate
-BD-09→GCJ-02→WGS84 conversion gives by far the smallest median; all three scores are
-retained. Even converted pins are approximate: scenes with large position shifts
+**Pin frame.** The source owner confirmed that the tour's Baidu Maps plug-in
+supplied BD-09 geotags and corrected the upstream README at `336849c`. The pinned
+observation revision does not change; its earlier WGS84 description is historical,
+not the datum in use. The existing fixed-pin comparison holds out an entire
+building label at a time and retains the WGS84, GCJ-02 and BD-09 residuals. The
+BD-09→GCJ-02→WGS84 conversion is approximate, not a survey transformation. Even converted pins are approximate: scenes with large position shifts
 are explicitly reported. The pinned source-index `north_deg` values are the panorama ath of true
 north. For each scene (and every held-out fold), initialise heading from the grid
 bearing of a 20 m geodesic pointing true north minus this ath. It is **an initial

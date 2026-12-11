@@ -15,6 +15,10 @@ def test_registered_source_is_pinned_without_tracked_media():
     assert not entry.get("local_path") and entry["redistribution"]["status"] == "local_only"
     assert source["revision"] == index["revision"] and len(index["revision"]) == 40
     assert source["tour_xml_sha256"] == index["tour_xml_sha256"]
+    assert index["geotag_reference"] == source["geotag_reference"]
+    assert index["geotag_reference"]["datum"] == "BD-09"
+    assert index["geotag_reference"]["documentation_revision"].startswith("336849c")
+    assert index["revision"] != index["geotag_reference"]["documentation_revision"]
     assert sha256((ROOT / ARCHIVE).read_bytes()).hexdigest() == index["archived_observation_projection_sha256"]
     assert index["counts"]["scenes"] == 117 and len(index["north_deg"]) == 11
 

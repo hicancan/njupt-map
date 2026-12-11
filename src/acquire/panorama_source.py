@@ -129,6 +129,7 @@ def generate(source, root=ROOT):
     return {
         "format": "njupt-panorama-source-index/1",
         "source_id": SOURCE_ID, "revision": revision, "tour_xml_sha256": digest,
+        "geotag_reference": registration["external_repository"]["geotag_reference"],
         "archived_observation_projection_sha256": sha256(archive).hexdigest(),
         "north_degrees_definition": "clockwise panorama ath that points to geographic true north",
         "north_deg": north, "counts": counts, "source_name_case_aliases": aliases,

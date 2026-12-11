@@ -13,6 +13,13 @@
     "xianlin_ground_navigation_links": 3
   },
   "format": "njupt-panorama-source-index/1",
+  "geotag_reference": {
+    "basis": "Source owner confirmed the panorama uses the Baidu Maps plug-in.",
+    "datum": "BD-09",
+    "documentation_path": "README.md",
+    "documentation_revision": "336849c404b42055e0c7390ac93b3324343bdacf",
+    "previous_documentation_datum": "WGS84"
+  },
   "north_deg": {
     "spl_air_keyanlou": -90.0,
     "spl_air_kp1a": -110.0,

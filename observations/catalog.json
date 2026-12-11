@@ -23,6 +23,13 @@
           "revision": "85768499bc303656574d180da65413a133bb1f40",
           "tour_xml_sha256": "e617be61925f3aab39628e010c7b016fc4a30fcee4d49ba35eb90efbd3d84ebf",
           "scene_definition": "tour.xml",
+          "geotag_reference": {
+            "datum": "BD-09",
+            "basis": "Source owner confirmed the panorama uses the Baidu Maps plug-in.",
+            "documentation_revision": "336849c404b42055e0c7390ac93b3324343bdacf",
+            "documentation_path": "README.md",
+            "previous_documentation_datum": "WGS84"
+          },
           "derived_faces": "tools/faces.py → build/faces/<scene>/*.png"
         },
         "redistribution": {

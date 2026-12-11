@@ -40,6 +40,17 @@ uv run --locked python -m src.acquire.panorama_source --source ../njupt-panorama
 
 `north` 是全景 yaw 中朝向地理真北的刻度，不是全景正向的地理方位。
 把地理真北投影到校园 UTM 网格后，减去该数值作为空拍后方交会的初始航向；
-它是人工指南针标定，不是要强制拟合的观测。私库 README 把空拍
-`lat/lng` 称为 WGS84；本提交中七组数值与旧公开观测相同，仍应以三种
-候选坐标系的独立留出比较判断坐标框架，不能因改了来源位置就强行改投影。
+它是人工指南针标定，不是要强制拟合的观测。原始 `lat/lng` 的坐标系为
+**BD-09**，由上游作者确认（漫游用百度地图插件），已在私库 README 修订
+`336849c` 更正。原始观测仍锁定 `8576849`，早期 README 的 WGS84 写法不再
+作为事实；拟合后的本地 UTM 或派生 WGS84 不应再做一次 BD-09 转换。
+
+## MAP-001 只读接口
+
+WORLD-001 是机位解算的唯一生产方。P17 / MAP-001 从同一个固定
+`njupt-map` 提交读取 `bindings/panoramas/aerial.json`、
+`bindings/panoramas/ground.json` 和 `bindings/panoramas/ground-visual.json`；
+不自行重解，不回读私库原始图层以推断机位。地面先看 `ground.json` 的
+`pose_status`，只有 `supported_pose` 才读取对应 `ground-visual.json` 的
+`xy_m`、`z_m` 与 `cube_rdf_to_enu`；孤立射线、未定位和诊断结果不算通过。
+坐标系、原点、角度约定分别见 `AERIAL.md`、`GROUND.md`。

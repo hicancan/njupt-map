@@ -42,8 +42,15 @@
     "tour_xml_sha256": "e617be61925f3aab39628e010c7b016fc4a30fcee4d49ba35eb90efbd3d84ebf",
     "method": "grid bearing of a projected 20 m true-north geodesic minus north (ath at geographic north), modulo 360 degrees. Initial heading only; no compass observation or penalty in any fit or held-out fold."
   },
-  "source_declared_geotag_frame": "WGS84",
-  "geotag_frame_evidence": "WGS84 is declared in the pinned source README. Raw values are not modified; interpreting them as BD-09 aligns much better with independent building and image controls, so the computational frame is an empirical hypothesis, not vendor confirmation.",
+  "source_declared_geotag_frame": "BD-09",
+  "source_geotag_reference": {
+    "basis": "Source owner confirmed the panorama uses the Baidu Maps plug-in.",
+    "datum": "BD-09",
+    "documentation_path": "README.md",
+    "documentation_revision": "336849c404b42055e0c7390ac93b3324343bdacf",
+    "previous_documentation_datum": "WGS84"
+  },
+  "geotag_frame_evidence": "The source owner confirmed BD-09 and corrected README.md without changing the pinned observations. The conversion to the authored coordinate frame is approximate; compare all retained independent residuals.",
   "geotag_frame": "BD-09",
   "fixed_pin_candidate_loo_error_deg": {
     "WGS84": {
