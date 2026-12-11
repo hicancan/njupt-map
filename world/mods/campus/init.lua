@@ -56,17 +56,6 @@ for _, d in ipairs(H.doors) do
 end
 
 local STOREY = 4
-local TREE = core.get_modpath("default") .. "/schematics/apple_tree.mts"
-local trees = {}
-local crown = core.read_schematic(TREE, {}).size
-local radius = math.floor(math.max(crown.x,crown.z)/2)
-local function tree_fits(x,z)
-    for zz=z-radius,z+radius do for xx=x-radius,x+radius do
-        local i=cell(xx,zz)
-        if i and u16(OFF.bld,i)>0 then return false end
-    end end
-    return true
-end
 
 -- beyond the raster the ground continues at the nearest edge cell's height, as plain grass
 local function column(x, z)
@@ -86,6 +75,8 @@ local function edge(k, x, y, z)
 	end
 	return false
 end
+
+local draw_trees = dofile(path .. "/vegetation.lua")(path, column)
 
 core.register_on_generated(function(minp, maxp, seed)
 	local vm, emin, emax = core.get_mapgen_object("voxelmanip")
@@ -113,17 +104,12 @@ core.register_on_generated(function(minp, maxp, seed)
 				end
 				data[area:index(x, y, z)] = id
 			end
-			-- sparse trees on authored greens, deterministic per column
-			if s == 1 and k == 0 and g >= minp.y and g < maxp.y - 8 and PcgRandom(x * 65536 + z):next(0, 89) == 0 and tree_fits(x,z) then
-				trees[#trees + 1] = vector.new(x - 2, g + 1, z - 2)
-			end
 		end
 	end
 	interiors(minp,maxp,area,data)
 	place_landmarks(data, area, minp, maxp, C.air)
+	draw_trees(data, area, minp, maxp)
 	vm:set_data(data)
-	for _, p in ipairs(trees) do core.place_schematic_on_vmanip(vm, p, TREE, "random", nil, false) end
-	trees = {}
 	vm:set_lighting({ day = 0, night = 0 })
 	vm:calc_lighting()
 	vm:write_to_map()
