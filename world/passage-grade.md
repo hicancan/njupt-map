@@ -24,3 +24,28 @@ backward walking along x=49 from northing −811 to −700 and back, with no jum
 flight or teleport. Check the entire route and both threshold edges, not just
 headroom in the covered middle. The world and twin use the same source
 declaration; this alone is not a survey of campus grades or photo-pose acceptance.
+
+## Library approach
+
+When a build contains the authored exterior stair recipe, that same
+finished-surface planner reads the packed toe/clearance rather than
+reconstructing the stair. The sole source for the approach limits is the
+mapped entry and adjoining apron. Its overlay is disjoint from the stairs;
+existing features and vertical curb boundaries remain protected.
+
+The two reported catches were different: x27→28 was an abrupt metre in
+the original quantized lawn despite 7 mm of source grade; x50 on the return
+was an at-grade rim above the valid stair foot. The corrected central route
+passes both in the actual browser game without jumping or flying. In the
+software-cloud integration dry run, along x23.00 → 66.20 → 19.13, feet
+went −15.50 → −10.28 → −15.50 m. The test fixture begins on the
+approach, not at the public spawn. The screenshot and blind comparison are
+separate from this physical pass; do not claim mobile performance.
+
+Reproduce against the authored stair adapter first: configure its existing
+build option together with the documented Wenyuan Road finished-grade
+experiment, then walk both ways from the west lawn past the true 36 treads.
+Adding the library plane did not regenerate any of the 1,770 already
+accepted / separately reviewed gate and road caps, or any authored stair
+support box. The exact integration sample SHA-256 was
+`c80b30d7093ca8b07334763ca7f3729b83d6f8f1223b6012a7d509c420bd1d12`.
