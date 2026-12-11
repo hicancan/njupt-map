@@ -85,6 +85,12 @@ def build(root: Path, output: Path, mtg: Path | None):
             for file in sorted(mod.rglob("*")):
                 if file.is_file():
                     files[f"{GAME}/mods/campus/{file.relative_to(mod).as_posix()}"] = file.read_bytes()
+            life = source / "mods/campus_life"
+            for file in sorted(life.rglob("*")):
+                rel = file.relative_to(life)
+                if (file.is_file() and rel.parts[0] != "tools"
+                        and file.suffix in {".txt", ".lua", ".conf", ".json", ".glb", ".png", ".ogg"}):
+                    files[f"{GAME}/mods/campus_life/{rel.as_posix()}"] = file.read_bytes()
             for name in ("world.mt", "map_meta.txt"):
                 files[f"{WORLD}/{name}"] = (source / name).read_bytes()
             packed = archive_bytes(files)
