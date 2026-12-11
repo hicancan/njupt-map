@@ -70,3 +70,16 @@ without player-physics overrides. Inspect `receipt.json` and `console.log`
 in the replay output. The checked summary is
 [`library-receipt.json`](../experiments/finished-grade/library-receipt.json);
 no reference photo or panorama is included.
+
+### Forecourt visual follow-up (candidate)
+
+The first playable library screenshot exposed a separate defect: the
+corrected middle crossed normally, but a narrow lower strip looked like a
+trench in one continuous plaza. Keep that earlier receipt pinned to its
+exact package; it does not sign the approach layout. The next candidate
+uses the existing shared forecourt rails and paved surface, not the width
+of a navigation line. Across the same wide west-front field, use a shared
+lower lateral grade limit and stable anchors rather than individual
+one-metre cures. Independent packed-column preview found at most one
+eighth-metre lateral change for x38–50 across the measured frontage;
+fresh direct visual and playing checks are still required.

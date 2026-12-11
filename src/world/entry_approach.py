@@ -6,7 +6,8 @@ import numpy as np
 from shapely.geometry import shape
 from twinview_compile.entry_transitions import resolve
 
-from src.map.authored import project_local
+from src.map.authored import load_layers, project_local
+from src.map.twin_paving import from_layers
 
 from .format import MISSING, SURFACES
 from .grade_seams import DRY_FINISHES, envelope, neighbours
@@ -41,6 +42,9 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
     kinds = DRY_FINISHES | {'green','grass'}
     covers = np.isin(surface,[SURFACES.index(s) for s in kinds])
     result = {}
+    # Reuse the already-partitioned, shared forecourt geometry. A routing
+    # width names a witness, not the edges of a physical plaza.
+    paving=None
 
     def ix(point):
         return point[1]-grid.z0,point[0]-grid.x0
@@ -57,12 +61,21 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
         accepted = near
         apron = aprons.get(t.owner)
         if apron and apron['blend_m']>t.blend:
-            # Wide local shoulder around the authenticated foot, with a narrower
-            # tie across the corresponding apron towards the path.
-            mid=(t.left+t.right)/2
-            half=apron['walk_width_m']/2+apron['verge_width_m']
             reach=apron['blend_m']+apron['verge_width_m']
-            accepted=accepted.union(t.frame.poly(t.toe-reach,mid-half,t.toe,mid+half))
+            # The whole frontage and its verge ease towards the foot. Farther
+            # out, follow contiguous real paving rather than carving a strip
+            # from the width of a way.
+            soft=t.frame.poly(t.toe-reach,t.left-t.blend,t.toe,t.right+t.blend)
+            if paving is None:
+                from .columns import LAYERS
+                src=load_layers(root,names=LAYERS)
+                local=lambda geom:project_local(geom,origin)
+                area=local(shape(src['campuses'][0]['geometry']))
+                paving=from_layers(root,src,local,area).footprint
+            connected=paving.intersection(t.core.buffer(reach))
+            accepted=accepted.union(soft).union(connected)
+        else:
+            connected=t.core
         available = cells(grid.mask(accepted) & ~wet & covers & support)
         protected = set(cells(grid.mask(t.area))) | void
         allowed = {q:0 for q in available if q not in protected and q not in frozen}
@@ -72,6 +85,14 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
         foot = round(float(stamp['base_m'])*8)
         if abs(foot/8-float(stamp['base_m'])) > 1e-5:
             raise ValueError(f'{key}: exterior foot is not a stable finished-ground datum')
+        paved = set(cells(grid.mask(connected)))
+        def pitch(a,b):
+            if a in paved and b in paved:
+                projected = (b[0]-a[0])*t.frame.u[0]+(b[1]-a[1])*t.frame.u[1]
+                if projected == 0:
+                    return 1 # no abrupt sideways channels on one plaza
+            return STEP
+
         lower = [(q,foot,q) for q in core]
         upper = lower.copy()
         for q in allowed:
@@ -87,12 +108,12 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
                     # building. None of these is a walkable neighbour here.
                     continue
                 fixed = int(legacy[j,i])
-                budget = max(STEP,abs(fixed-old))
+                budget = max(pitch(q,n),abs(fixed-old))
                 lower.append((q,fixed-budget,n))
                 upper.append((q,fixed+budget,n))
-        lo,l_src=envelope(allowed,lower,-1,STEP)
-        hi,h_src=envelope(allowed,upper,1,STEP)
-        chosen={}
+        lo,l_src=envelope(allowed,lower,-1,pitch)
+        hi,h_src=envelope(allowed,upper,1,pitch)
+        targets=[]
         for q in allowed:
             l,h=lo.get(q,-100000),hi.get(q,100000)
             if l>h:
@@ -105,10 +126,18 @@ def entrance_columns(root, staged, layers, origin, grid, fields, raw, frozen):
             d=max(abs(t.toe-u),side)
             mix=min(1.,d/t.blend)
             preferred=round(foot+(int(ideal[ix(q)])-foot)*mix)
-            chosen[q]=min(h,max(l,preferred))
+            targets.append((q,preferred,q))
+        # A raw terrain sample can exceed a permitted cross slope. Project
+        # the targets between their two cone hulls before clamping to the
+        # surveyed/fixed boundaries, otherwise individual clamping could
+        # recreate visible gullies inside one continuous paved surface.
+        major,_=envelope(allowed,targets,-1,pitch)
+        minor,_=envelope(allowed,targets,1,pitch)
+        chosen={q:min(hi.get(q,100000),max(lo.get(q,-100000),
+                    (major[q]+minor[q]+1)//2)) for q in allowed}
         for q,y in chosen.items():
             for n in neighbours(*q):
-                if n in chosen and abs(y-chosen[n])>STEP:
+                if n in chosen and abs(y-chosen[n])>pitch(q,n):
                     raise ValueError(f'{key}: finished approach still has a discontinuity at {q}')
             if y == legacy[ix(q)]:
                 continue

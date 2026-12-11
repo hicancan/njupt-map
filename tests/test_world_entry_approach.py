@@ -23,6 +23,11 @@ def test_library_approach_keeps_true_flight_and_joins_both_seams(tmp_path):
     y_at_27=physical_top(27,-194)
     assert abs(y_at_27-physical_top(28,-194)) <= .125
     assert max(abs(physical_top(x,-194)-physical_top(x+1,-194)) for x in range(24,50)) <= .375
+    # The broad paved apron is not owned by the width of a navigation
+    # witness. Across the flight frontage there may not be a trench.
+    for x in (38, 40, 43, 45, 47, 48, 49, 50):
+        across=[physical_top(x,z) for z in range(-207,-178)]
+        assert max(abs(a-b) for a,b in zip(across,across[1:])) <= .125
 
     geometry=entry['sources']['仙林/图书馆/西入口台阶']
     assert geometry['count']==36

@@ -39,7 +39,7 @@ def envelope(cells, seeds, direction, step):
         if value!=q[p]:continue
         for other in neighbours(*p):
             if cells.get(other)!=cells[p]:continue
-            d=value+step
+            d=value+(step(p,other) if callable(step) else step)
             if d<q.get(other,float('inf')):
                 q[other]=d
                 causes[other]=causes[p]
