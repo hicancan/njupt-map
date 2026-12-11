@@ -8,7 +8,8 @@ from inspect_routes import ROOT, Scene
 CHOICES=[
  ('walker','2473',1.8,2.0,0,.79,1.15), ('walker','2638',1.8,2.4,0,.29,1.28),
  ('walker','2625',2.3,3.0,0,.54,.99), ('walker','1047',4.8,2.4,0,.14,1.07),
- ('cycle','0838',2.6,3.0,-1.02,.37,2.75), ('cycle','0841',3.0,3.1,-1.02,.82,2.98)]
+ ('cycle','0838',2.6,3.0,-1.02,.37,2.75), ('cycle','0841',3.0,3.1,-1.02,.82,2.98),
+ ('walker','0536',2.0,31.0,0,.41,1.09)]
 DATA=ROOT/'world/mods/campus_life/tracks.json'
 def build(s):
     h=s.h
@@ -41,6 +42,11 @@ def build(s):
         from shapely.geometry import LineString
         pts=LineString([(x,z) for x,z,_ in samples]).simplify(.01)
         tracks.append(dict(kind=kind,way=p['id'],search_y=[math.floor(min(y for _,_,y in samples)),math.ceil(max(y for _,_,y in samples))],xz=[[round(x,3),round(z,3)] for x,z in pts.coords],phase=phase,speed=speed))
+        if way=='0536':
+            # Only apply this building's class-change band on its local, separately verified path.
+            d,ref=min((pts.distance(g),key) for key,(_,g) in s.geo['entrances'].items())
+            assert ref=='仙林/教1/entrance/03' and d<23 and all(Point(q).distance(s.geo['entrances'][ref][1])<26 for q in pts.coords)
+            tracks[-1]['building']='仙林/教1'
     return dict(fingerprint=s.hashes,spawn=gate,target=[round(end.x-.5,3),round(end.y-.5,3)],tracks=tracks)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('pack');p.add_argument('--check',action='store_true');a=p.parse_args()
