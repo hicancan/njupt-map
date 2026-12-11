@@ -1,0 +1,104 @@
+{
+  "format": "library-forecourt-review/1",
+  "build_sha": "ace93e45428b16a7cf48c2d063b8e470ccad9639",
+  "engine_sha256": "1d6267e5a42859da0bd7cf5d351d44fb1625d894acce84fede2be2951103e76f",
+  "browser": "151.0.7922.34",
+  "archive": {
+    "narrow_pack_sha256": "c80b30d7093ca8b07334763ca7f3729b83d6f8f1223b6012a7d509c420bd1d12",
+    "wide_pack_sha256": "42bcbd79293aed303514bc904122d19ec8cede82d1a3dd7a0d867c3d604d82f7",
+    "wide_pack_bytes": 3299877,
+    "previous_grade_caps_unchanged": 1770,
+    "local_grade_caps_narrow": 348,
+    "local_grade_caps_wide": 1652,
+    "retained_paint_masks": 62,
+    "new_paint_textures": 13,
+    "cross_paving_checks": 364,
+    "max_lateral_step_m": 0.125,
+    "x23_to_50_support_top_m": [
+      -15.5,
+      -15.5,
+      -15.125,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -15.0,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -14.875,
+      -15.0,
+      -15.0,
+      -15.25,
+      -15.5
+    ]
+  },
+  "walk": {
+    "pose": {
+      "x": 23,
+      "y": -15.5,
+      "z": -193.9709930419922
+    },
+    "arrive": {
+      "x": 65.55999755859375,
+      "y": -10.280000686645508,
+      "z": -193.9709930419922
+    },
+    "return": {
+      "x": 9.267999649047852,
+      "y": -15.5,
+      "z": -193.9709930419922
+    }
+  },
+  "walk_controls": {
+    "up": 70,
+    "down": 86,
+    "jump": 0,
+    "sneak": 0,
+    "aux": 0
+  },
+  "walk_samples": 235,
+  "walk_errors": [],
+  "screenshots": {
+    "scope": "same synthetic elevated game diagnostics; not an accepted real photo pose",
+    "pose": {
+      "aux": false,
+      "down": false,
+      "eye": 1.4700000286102295,
+      "jump": false,
+      "p": {
+        "x": 31,
+        "y": -8.5,
+        "z": -204.1999969482422
+      },
+      "pitch": 0.21991148591041565,
+      "sneak": false,
+      "up": false,
+      "yaw": 4.996353626251221
+    },
+    "viewport": [
+      960,
+      640
+    ],
+    "narrow_sha256": "855b232f48e049dff31daa4dd990350fadb3a4b1abb91bf9c3bcc5ade41b40be",
+    "wide_sha256": "1e7e50f1a457bb6ce877171ffba35204cd1701bf1b72abde74b5c02f67ca925b",
+    "comparison_sha256": "1f8654d5095c0ccacd8dcc6bc2e4660e67eefe9f981c87d0009960e5deaece42"
+  },
+  "verdict": {
+    "walk": "pass",
+    "visual": "hold",
+    "reason": "Broad grading removes the long lowered-strip wall, but short zig-zag seams are visible across the open paving. It still does not read as one continuous forecourt."
+  }
+}

@@ -71,7 +71,7 @@ in the replay output. The checked summary is
 [`library-receipt.json`](../experiments/finished-grade/library-receipt.json);
 no reference photo or panorama is included.
 
-### Forecourt visual follow-up (candidate)
+### Forecourt visual follow-up (not approved)
 
 The first playable library screenshot exposed a separate defect: the
 corrected middle crossed normally, but a narrow lower strip looked like a
@@ -80,6 +80,24 @@ exact package; it does not sign the approach layout. The next candidate
 uses the existing shared forecourt rails and paved surface, not the width
 of a navigation line. Across the same wide west-front field, use a shared
 lower lateral grade limit and stable anchors rather than individual
-one-metre cures. Independent packed-column preview found at most one
-eighth-metre lateral change for x38–50 across the measured frontage;
-fresh direct visual and playing checks are still required.
+one-metre cures. That limit did not guarantee a smooth-looking plaza. In
+clean, same-camera Luanti frames, the new grade removes the long channel
+but creates zig-zag edges across both paved wings. It looks terraced in
+a place that should read as one forecourt. Hold for visual refinement.
+
+The new pack separately passed a real W/S round trip: x23.00 at −15.50 m,
+x65.56 at −10.28 m on the stair landing, then back across the lawn to
+x9.27 at −15.50 m. No jump, sneak, flight or engine errors. The ground
+archive preserved every one of the 1,770 South Gate and Wenyuan caps,
+retained 62 road-paint masks in the replacement surfaces, and left the
+stair geometry, vegetation and other layout unchanged. Client hardware
+performance and a matched real-photo pose were not tested.
+
+The exact package and screenshots are identified by their hashes in
+[`library-forecourt-receipt.json`](../experiments/finished-grade/library-forecourt-receipt.json).
+No reference photo or screenshots are committed. Build the narrow
+comparison from `fed1193` and the wide comparison from `ace93e4`,
+using the same build arguments above; pass `--photo` instead of `--back`
+to produce a clean diagnostic view from the same raised game camera.
+`audit_library.py NARROW_PACK WIDE_PACK PRE_LIBRARY_PACK` independently
+checks archive entries, painting and lateral grades.
