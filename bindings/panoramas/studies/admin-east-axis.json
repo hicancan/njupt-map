@@ -1,0 +1,21 @@
+{
+  "scene": "xl_gro_xzl",
+  "reference_face": "f",
+  "source_face_sha256": "320dddca1b5bdac1d79decefcca0346cab1e77ba68e005b89cb2b6ade1e5c083",
+  "native_size": 3328,
+  "working_size": 800,
+  "resample": "Pillow LANCZOS, first pixel centre at index zero",
+  "source_note": "Legacy JPEG reproducible from the pinned original faces; this hash is for the reviewed JPEG, not the PNG. The rear skyline and aerial view identify the open west courtyard and the eastward-going wings (see bindings/panoramas/evidence/xl_gro_xzl.md).",
+  "expected_building": "仙林/行政楼",
+  "map_axes": [
+    {"part": 0, "vertices": [9,7], "object": "north wing long facade"},
+    {"part": 1, "vertices": [0,11], "object": "south wing long facade"}
+  ],
+  "segments": [
+    {"group":"north eave","role":"fit","seed":[[145,13],[237,236]],"line":[[144.5347545,13.19193985],[236.86664298,236.05501724]],"fit_scanline_count":241},
+    {"group":"south eave","role":"fit","seed":[[541,185],[738,12]],"line":[[540.93311369,184.92383466],[738.28289521,12.32214079]],"fit_scanline_count":263},
+    {"group":"north window/sill run","role":"holdout","seed":[[67,294],[148,327]],"line":[[65.15371964,298.53177906],[147.05303743,329.32436267]],"fit_scanline_count":64},
+    {"group":"south window/sill run","role":"holdout","seed":[[540,325],[751,280]],"line":[[541.8763132,333.79782409],[751.34742519,281.6290381]],"fit_scanline_count":98}
+  ],
+  "limit":"Camera heading proxy only: assumes architectural facade edges follow the average authored wing axis; no measured roll, true level, origin, or eye height. Actual depth spans and connector geometry are absent from the authored forms. Never use this as a complete pose."
+}
