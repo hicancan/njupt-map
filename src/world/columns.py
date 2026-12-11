@@ -15,6 +15,7 @@ from src.map.authored import load_layers, origin_of, project_local
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
 from .materials import way_surface, write_materials
+from .vegetation import write_vegetation
 
 LAYERS = ("campuses", "terrain", "greens", "surfaces", "sports", "ways", "waters",
           "buildings", "building_forms", "places", "entrances")
@@ -160,4 +161,5 @@ def compile_columns(root: Path, mod: Path):
     (mod / "campus.json").write_text(json.dumps(header, ensure_ascii=False, separators=(",", ":")) + "\n",
                                     encoding="utf-8", newline="\n")
     write_materials(root, mod, ids)
+    write_vegetation(root, mod, layers, header, planes)
     return header

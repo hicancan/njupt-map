@@ -92,3 +92,5 @@ uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --ren
 原生节点复核：将 `tests/luanti/landmark_probe/` 复制到已解包游戏的 `mods/`（不要加入发布包），在新建的临时世界运行 `luantiserver --world <world> --gameid njupt`。探针请求生成全部模型/碰撞坐标，逐个核对节点名，打印 `LANDMARK_AUDIT tested=… wrong=…` 后自动退出；只有 `wrong=0` 通过。
 
 锚点在室内生成后选择：不占室内楼板、隔墙、门、楼梯或楼梯净空，也不占连到屋面的原体块。更换锚点只改变 OBJ 相对原点，不移动已放样的几何。Luanti 仍会拒绝用网格节点覆盖非空气。
+
+植栽的数据来源、树位区分和原生 Luanti 读回流程见 [植被契约](vegetation.md)。
