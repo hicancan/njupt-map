@@ -28,6 +28,33 @@
     {
       "where": {
         "ring": "outer",
+        "facing": ["W"],
+        "min_length_m": 24
+      },
+      "bay_m": 5.4,
+      "margin_m": 0.65,
+      "rhythm": "A",
+      "floors": {
+        "1-2": {
+          "A": [
+            {
+              "c": "window-casement",
+              "w_m": 2.8,
+              "h_m": 2.35,
+              "sill_m": 0.8
+            }
+          ]
+        }
+      },
+      "piers": {
+        "c": "pier",
+        "w_m": 0.62,
+        "depth_m": 0.74
+      }
+    },
+    {
+      "where": {
+        "ring": "outer",
         "min_length_m": 7
       },
       "bay_m": 5.4,
@@ -54,9 +81,12 @@
   ],
   "basis": {
     "observations": [
-      "bilibili-BV1TL4y1a7nJ@01:40"
+      "bilibili-BV1TL4y1a7nJ@01:40",
+      "njupt-panorama#xl_gro_n1st/f",
+      "njupt-panorama#xl_gro_nan2a/f",
+      "njupt-panorama#xl_air_jxlq/r"
     ],
-    "note": "沿用地图分段、外轮廓和层数。2021 年画面确认浅色横向楼板、挑檐、重复柱列；林冠遮挡的底层及背面以简化规则推定。"
+    "note": "临教学区一侧两道窗带分在凸出白色柱间，檐下是挑梁、板口和暗槽而非第三排普通窗。两段长西立面用统一节奏，窗／柱尺寸按画面比例近似；保持既有楼体、背立面和道路。屋顶开敞构件、橙色入口及雨棚未定位，不复制到两个门口，也不据全景判断当前是否可进入。"
   },
   "facade_chord_m": 10.0,
   "bands": [
