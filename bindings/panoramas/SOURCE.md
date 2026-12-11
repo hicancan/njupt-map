@@ -45,12 +45,14 @@ uv run --locked python -m src.acquire.panorama_source --source ../njupt-panorama
 `336849c` 更正。原始观测仍锁定 `8576849`，早期 README 的 WGS84 写法不再
 作为事实；拟合后的本地 UTM 或派生 WGS84 不应再做一次 BD-09 转换。
 
-## MAP-001 只读接口
+## 机位生产与只读接口
 
-WORLD-001 是机位解算的唯一生产方。P17 / MAP-001 从同一个固定
+PANO-001 是机位解算的唯一生产方，从 `world` 切出 `panorama-poses`，
+由 WORLD-001 复核后合回 `world`。WORLD-001 与 P17 / MAP-001 从同一个固定
 `njupt-map` 提交读取 `bindings/panoramas/aerial.json`、
 `bindings/panoramas/ground.json` 和 `bindings/panoramas/ground-visual.json`；
 不自行重解，不回读私库原始图层以推断机位。地面先看 `ground.json` 的
 `pose_status`，只有 `supported_pose` 才读取对应 `ground-visual.json` 的
 `xy_m`、`z_m` 与 `cube_rdf_to_enu`；孤立射线、未定位和诊断结果不算通过。
-坐标系、原点、角度约定分别见 `AERIAL.md`、`GROUND.md`。
+坐标系、原点、角度约定分别见 `AERIAL.md`、`GROUND.md`。本交接沿用
+`164bef7` 的格式；字段、单位或通过状态的语义变更需先协调。
