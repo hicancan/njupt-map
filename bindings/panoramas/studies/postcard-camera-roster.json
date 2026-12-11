@@ -1,0 +1,180 @@
+{
+  "purpose": "Exact postcard roster and verified camera handoff; evidence only; does not replace existing consumer interfaces or denote any blind appearance pass.",
+  "pose_source_sha256": "63e4bc59671a23fdfec3d1c4857e48c61899d4fe525c6c9aa14482b5d9a06873",
+  "postcards": {
+    "xl_gro_nmwai": {
+      "pose_stage": "supported_pose",
+      "appearance_blind_review": "not_run",
+      "pose_binding": "ground-visual.json#scenes.xl_gro_nmwai",
+      "camera_recipe": {
+        "scene": "xl_gro_nmwai",
+        "eye_xyz": [
+          57.72738,
+          -15.46136,
+          -828.97118
+        ],
+        "ath": 180,
+        "atv": 0,
+        "heading_grid_deg": 176.74158,
+        "cube_to_grid_rdf": [
+          [
+            -0.99838,
+            -0.00245,
+            0.05676
+          ],
+          [
+            0.00049,
+            0.99866,
+            0.05177
+          ],
+          [
+            -0.05681,
+            0.05171,
+            -0.99704
+          ]
+        ],
+        "yaw_luanti_rad": 0.0568671286793729,
+        "pitch_luanti_rad": -0.05179339686705218,
+        "width": 960,
+        "height": 540,
+        "vfov_deg": 65,
+        "fov_setting": 65.0
+      },
+      "framed_photo": {
+        "ath": 180,
+        "atv": 0,
+        "frustum": {
+          "width": 960,
+          "height": 540,
+          "vfov": 65
+        },
+        "faces_sha256": {
+          "f": "93b14e1327d47759b2b0a048275eebf99be81c807c7cc6c4d2bcc6fbbc2ae006",
+          "r": "37e2c2f42bdedd0ab765ccef250826a86963854ff9545b6c1fffd78cba22083b",
+          "b": "a08a5e3ae916fe62d80a85ddc4f87fb080c47baa1cc1aa39eb808b4dcd869fb9",
+          "l": "44a55bf71dbcb446d54dcefb113556a90b42b1266deca72899d82241e72fa844",
+          "u": "6d52bf1f26bf4cc436797eb79ec6f6d0c7b882f92e118b898f8e6b984e39e1a8",
+          "d": "13a000d54100c9ff20b4d9c0b33a7107e610aca372511696ef7fd58a8fef040d"
+        },
+        "leveled_reference_png_sha256": "b270cd72101d60686154165d3e260a41eb29d34807dba1d23f4aa908f8ef950a"
+      }
+    },
+    "xl_gro_nm": {
+      "pose_stage": "supported_pose",
+      "appearance_blind_review": "not_run",
+      "pose_binding": "ground-visual.json#scenes.xl_gro_nm",
+      "camera_recipe": {
+        "scene": "xl_gro_nm",
+        "eye_xyz": [
+          59.14092,
+          -15.07983,
+          -883.74933
+        ],
+        "ath": 122,
+        "atv": 5,
+        "heading_grid_deg": 0.15165,
+        "cube_to_grid_rdf": [
+          [
+            0.99998,
+            0.00597,
+            0.00265
+          ],
+          [
+            -0.00595,
+            0.99996,
+            -0.00637
+          ],
+          [
+            -0.00268,
+            0.00635,
+            0.99998
+          ]
+        ],
+        "yaw_luanti_rad": -2.1312250710721297,
+        "pitch_luanti_rad": 0.08559288244380336,
+        "width": 960,
+        "height": 540,
+        "vfov_deg": 65,
+        "fov_setting": 65.0
+      },
+      "framed_photo": {
+        "views_binding": "views.json#views.xl_gro_nm"
+      }
+    },
+    "xl_gro_qizi": {
+      "pose_stage": "visual_diagnostic",
+      "appearance_blind_review": "not_run",
+      "pose_binding": "ground-visual.json#scenes.xl_gro_qizi"
+    },
+    "xl_gro_xzl": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_flower": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_ylhj_day": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_jiao1": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_jiao1a": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_huayuan2": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_changting": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_tusuguan": {
+      "pose_stage": "visual_diagnostic",
+      "appearance_blind_review": "not_run",
+      "pose_binding": "ground-visual.json#scenes.xl_gro_tusuguan"
+    },
+    "xl_gro_tushuguanlukou": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro__tushuguanxi": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_we_love_njupt": {
+      "pose_stage": "visual_diagnostic",
+      "appearance_blind_review": "not_run",
+      "pose_binding": "ground-visual.json#scenes.xl_gro_we_love_njupt"
+    },
+    "xl_gro_n1st": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_nan2crossroad_day": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_huayuan": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_xklhy": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_gro_ztyc": {
+      "pose_stage": "unresolved",
+      "appearance_blind_review": "not_run"
+    },
+    "xl_air_dssd": {
+      "pose_stage": "aerial_yaw_only_review_in_progress",
+      "appearance_blind_review": "not_run"
+    }
+  }
+}
