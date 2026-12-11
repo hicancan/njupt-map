@@ -41,3 +41,19 @@ silhouettes, coarser than the campus, and keep expensive detail near the
 viewer. Capture a neutral comparison and the dusk extra separately, with the
 same terrain and stand coordinates. Preserve the true ridge and foot contacts,
 and record frame time and bytes without calling a cloud render a phone result.
+
+## New indoor gym (not the outdoor stadium)
+
+The school's [year-end account](https://news.njupt.edu.cn/2025/0110/c7866a277964/page.psp)
+dates this gym's opening to June 2024. The [roof contractor](https://shhonour.cn/al-info.asp?id=39&type_id=4)
+distinguishes the main and training volumes. Its first two images are
+design views, not trustworthy evidence for finish colour. In the third
+image a real construction aerial shows a wide and a narrower metal
+roof separated by a visibly open court; it supplies a third shape
+cue in the stadium-side recesses and opening. Existing paired-hall
+forms in `twin/buildings/新体育馆.json` are the shared starting point.
+Use the renewed street-level appearance in
+[BV1PqDQB2Epk](https://www.bilibili.com/video/BV1PqDQB2Epk)
+near 02:32–02:36 and the existing source review before approving the
+look; the historical indoor panorama is not the new building's pose.
+No source image is an in-game texture.
