@@ -99,8 +99,11 @@ def buildings(root, layers, grid, local, ground):
         fallback = materials[wall]["base_color"] if isinstance(wall, str) and wall in materials else None
         for part, mask in zip(massing, masks):
             q = part["properties"]
-            y1 = floor + max(3, int(round(q["top"])))
             y0 = floor + int(round(q["base"] or 0))
+            if q["top"] <= (q["base"] or 0):
+                raise ValueError(f"{ident}: nonpositive authored massing height")
+            # Half-open voxel intervals cannot represent a positive slab with zero cells.
+            y1 = max(y0 + 1, floor + max(3, int(round(q["top"]))))
             hit = mask & (top < y1)
             rgb = ImageColor.getrgb(fallback or q.get("color") or "#D8D4CC")
             swatch = tuple(min(255, (c // 24) * 24 + 12) for c in rgb)

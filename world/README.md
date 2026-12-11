@@ -45,7 +45,7 @@ luanti/
 | colour | u8 | 11N | 旧版量化外墙预览色（palette 的零基索引），用于兼容；游戏实际外观以 materials.json 为准 |
 
 - `surfaces` 固定顺序：grass, green, paving, concrete, asphalt, path, steps, water。覆盖顺序从低至高为背景草地、绿地、铺装、场地、按道路类排序的道路、水域。河湖以 water 平面判定水位，不以水底材质猜测；绿地与背景草地即使同色，在游戏中的节点 ID 也不同。
-- `building_ids[0] = names[0] = ""`（此处为零基数组记法）；稳定身份取来自原图层的 building ID，不取可重复的显示名。编号是本包局部的，不跨版本缓存。多个体块在一列重叠时保留绝对顶面最高者，其 base/top/colour 一起生效；同高不覆盖先读记录。参见 `campus.json.arrays`、`building_ids`、`palette`。多个建筑使用同一屋顶节点，因此单凭屋顶颜色不能还原楼号。
+- `building_ids[0] = names[0] = ""`（此处为零基数组记法）；稳定身份取来自原图层的 building ID，不取可重复的显示名。编号是本包局部的，不跨版本缓存。多个体块在一列重叠时保留绝对顶面最高者，其 base/top/colour 一起生效；同高不覆盖先读记录。正厚度体块取整后至少保留一层方块，以免高架薄板变成空区间。参见 `campus.json.arrays`、`building_ids`、`palette`。多个建筑使用同一屋顶节点，因此单凭屋顶颜色不能还原楼号。
 - `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
 
 `build/world/mods/campus/` 保留与包内一致的生成模组供逐格检查。俯视数据比对衡量列的地表类和建筑编号；它不能替代在 Luanti 中实际生成节点和进入游戏的验证。
