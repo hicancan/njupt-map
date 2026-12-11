@@ -1,6 +1,7 @@
 -- NJUPT Xianlin campus, one node per metre, generated from njupt-map's authored layers.
 -- campus.json is the header, campus.bin the zstd column arrays written by src/world/columns.py.
 local path = core.get_modpath("campus")
+dofile(path .. "/sky.lua")
 local place_landmarks = dofile(path .. "/landmarks.lua")
 local function slurp(name)
 	local f = assert(io.open(path .. "/" .. name, "rb")); local s = f:read("*a"); f:close(); return s
