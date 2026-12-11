@@ -101,3 +101,38 @@ using the same build arguments above; pass `--photo` instead of `--back`
 to produce a clean diagnostic view from the same raised game camera.
 `audit_library.py NARROW_PACK WIDE_PACK PRE_LIBRARY_PACK` independently
 checks archive entries, painting and lateral grades.
+
+### Continuous forecourt surface
+
+The continuous candidate takes its mesh and quarter-metre collision boxes
+from one set of shared vertices on the existing graded field. This changes
+representation, not the authored forecourt outline or the 36 rainbow
+treads. Where a dry boundary meets conflicting existing ground heights,
+the planner preserves the previously supported cap instead of creating a
+larger lip. The 1,770 previously checked South Gate and Wenyuan caps and all
+stair geometry remain unchanged. No panorama bindings were edited.
+
+Rebuild using the same `--exterior-steps` and `--finished-grade` arguments
+above. Against the simple wide predecessor and the pre-library grade pack:
+
+```sh
+python experiments/finished-grade/audit_library_continuous.py \
+  WIDE_PACK CONTINUOUS_PACK PRE_LIBRARY_PACK
+```
+
+The audit checks actual archive files, equal paint masks, every affected
+dry seam, and mesh height versus local quarter-node collision. The diagonal
+between shared corner vertices is the same on render and physics. The
+engine uses the two triangles directly for the surface and derives each
+quarter-box height from its centre, so an edge no longer looks like a flight
+of tiny metre-wide slabs. Roof/facade, separate courtyard features and
+device performance remain outside the scope of this correction.
+
+The [continuous forecourt receipt](../experiments/finished-grade/library-continuous-receipt.json)
+locks the measured pack and two screenshot pairs: against the public
+world-v1.0.2 bytes, and against the rejected wide precursor. No reference
+media or screenshots are committed. The real W/S cloud replay crossed the
+west lawn, reached the landing and walked back across its starting point
+without jumping. It is not a full world, public spawn, or mobile signoff.
+The exact package was staged with the pinned P17 engine and bridge as a
+local rehearsal only; its asset file total is not a measured download.

@@ -1,0 +1,107 @@
+{
+  "format": "library-continuous-forecourt-review/1",
+  "source_commit": "57f97f7717695ee37a9d3ae3dee556224cb848dd",
+  "acceptance_scope": "library west forecourt and rainbow stair route only",
+  "archive": {
+    "wide_pack_sha256": "42bcbd79293aed303514bc904122d19ec8cede82d1a3dd7a0d867c3d604d82f7",
+    "continuous_pack_sha256": "fcba8dc710ef647faacceaa18f9ce26a4a841ea2cd33977653f007e1ecb21052",
+    "wide_pack_bytes": 3299877,
+    "continuous_pack_bytes": 3318234,
+    "previous_caps_byte_equivalent": 1770,
+    "newly_baked_unchanged_paint_masks": 6,
+    "local_mesh_cells": 918,
+    "stored_mesh_definitions": 396,
+    "local_mesh_triangles": 2258,
+    "mesh_source_bytes": 82202,
+    "max_quarter_collision_error_m": 0.125,
+    "affected_dry_edge_checks": 3604,
+    "dry_perimeter_checks": 381,
+    "retained_worst_old_perimeter_edge_m": 0.5,
+    "native_or_mobile_fps": "not measured"
+  },
+  "checked_assertions": {
+    "focused_pytest": 7,
+    "ordinary_source_fidelity_pytest": 1,
+    "native_collision_node_samples": 72,
+    "real_wasm_walk_samples": 237
+  },
+  "walk": {
+    "route": {
+      "pose": {
+        "x": 23,
+        "y": -15.5,
+        "z": -193.9709930419922
+      },
+      "arrive": {
+        "x": 66.19999694824219,
+        "y": -10.280000686645508,
+        "z": -193.9709930419922
+      },
+      "return": {
+        "x": 22.088001251220703,
+        "y": -15.5,
+        "z": -193.9709930419922
+      }
+    },
+    "input_counts": {
+      "up": 119,
+      "down": 45,
+      "jump": 0,
+      "sneak": 0,
+      "aux": 0
+    },
+    "errors": []
+  },
+  "clean_ab": {
+    "engine_sha256": "1d6267e5a42859da0bd7cf5d351d44fb1625d894acce84fede2be2951103e76f",
+    "browser": "151.0.7922.34",
+    "viewport": [
+      960,
+      640
+    ],
+    "pose": {
+      "aux": false,
+      "down": false,
+      "eye": 1.4700000286102295,
+      "jump": false,
+      "p": {
+        "x": 31,
+        "y": -8.5,
+        "z": -204.1999969482422
+      },
+      "pitch": 0.21991148591041565,
+      "sneak": false,
+      "up": false,
+      "yaw": 4.996353626251221
+    },
+    "camera_scope": "same raised diagnostic game pose; not surveyed or matched to a source photograph",
+    "public_pack_sha256": "daf3c5494477fbb2194d32a276a5da5a85150b1b66d49c94c4603249374b703e",
+    "public_frame_sha256": "80b46a6e40efef703d0d32e77e82236b01d28a785e39de6e8783c295910d62c2",
+    "candidate_frame_sha256": "b1d4ddd624543dcc3759efbd50a5092ead50c410cb157ffe8a6c7e1bfb07deee",
+    "public_vs_candidate_sha256": "9cb40c533f9824e8faf2a9ba11d68509b1b8ac96db259259a0f23c5bbb8ace00",
+    "wide_vs_candidate_sha256": "8697d2c5d96bfc95dd38614e106d0e23b51f7aaa96e4ee56e37bdab97e7433c3",
+    "visual_result": "Both sides of the courtyard now look like one continuous surface; the earlier zigzag ledges are gone. The actual stair edges and stationary bike rows remain."
+  },
+  "p17_joint_rehearsal": {
+    "public_pointer": {
+      "schema": 1,
+      "engine": "13ce90c9d49ac0f22db1678813a46c054a7bd7fd",
+      "world": "daf3c5494477fbb2194d32a276a5da5a85150b1b66d49c94c4603249374b703e",
+      "places": "5f46cb717c4495b37b13f550e8942e9af8474ca94161f98b7d65cd18955699e2",
+      "bridge": "af7aef6b52044b610db1d4cd96daab10101a813a5a055739e8d846252bd132b5"
+    },
+    "local_candidate_pointer": {
+      "schema": 1,
+      "engine": "13ce90c9d49ac0f22db1678813a46c054a7bd7fd",
+      "world": "fcba8dc710ef647faacceaa18f9ce26a4a841ea2cd33977653f007e1ecb21052",
+      "places": "578504eacf47344f17b57d1e693cd5f142f1a6890a301240c2c2879caa45f7f2",
+      "bridge": "af7aef6b52044b610db1d4cd96daab10101a813a5a055739e8d846252bd132b5"
+    },
+    "eligible_arrivals_unchanged": 60,
+    "excluded_arrivals_unchanged": 1210,
+    "public_file_bytes": 22494274,
+    "candidate_file_bytes": 23052461,
+    "scope": "Engine/world/arrival/bridge assets as staged; not measured browser transfer, first-frame timing or mobile performance; engine differs from the diagnostic WASM player."
+  },
+  "status": "scoped visual and walk pass; not published; no complete campus or phone signoff"
+}
