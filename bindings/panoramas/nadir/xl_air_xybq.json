@@ -1,0 +1,207 @@
+{
+  "source": "xl_air_xybq",
+  "face": "d",
+  "size_px": 2560,
+  "target_height": "Authored nominal roof elevation above local grade.",
+  "method": "Manually matched visible outline corners of Lanyuan 12, Zhuyuan 13 and 14 dormitories and cafeteria 2. Match the distinctive long dorm with extended wings and the shorter porticoed dorms to authored footprints. Picks were made on the 800-pixel contact view of the full 2560-pixel nadir image; converted with pixel centres. Some authored map exterior rings simplify overhangs/annexes. Hold out each entire building.",
+  "points": [
+    {
+      "feature": "仙林/兰苑12栋",
+      "outer_index": 3,
+      "x_px": 2078,
+      "y_px": 689,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9280429,
+        32.1131145
+      ]
+    },
+    {
+      "feature": "仙林/兰苑12栋",
+      "outer_index": 4,
+      "x_px": 708,
+      "y_px": 488,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9289164,
+        32.1131168
+      ]
+    },
+    {
+      "feature": "仙林/兰苑12栋",
+      "outer_index": 7,
+      "x_px": 497,
+      "y_px": 584,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9290425,
+        32.1131645
+      ]
+    },
+    {
+      "feature": "仙林/兰苑12栋",
+      "outer_index": 8,
+      "x_px": 478,
+      "y_px": 747,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9290409,
+        32.1132722
+      ]
+    },
+    {
+      "feature": "仙林/兰苑12栋",
+      "outer_index": 1,
+      "x_px": 2244,
+      "y_px": 827,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9279164,
+        32.1131641
+      ]
+    },
+    {
+      "feature": "仙林/兰苑12栋",
+      "outer_index": 0,
+      "x_px": 2212,
+      "y_px": 1019,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9279159,
+        32.1132687
+      ]
+    },
+    {
+      "feature": "仙林/竹苑13栋",
+      "outer_index": 6,
+      "x_px": 443,
+      "y_px": 1272,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9289807,
+        32.113514
+      ]
+    },
+    {
+      "feature": "仙林/竹苑13栋",
+      "outer_index": 8,
+      "x_px": 273,
+      "y_px": 1313,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9291007,
+        32.1135631
+      ]
+    },
+    {
+      "feature": "仙林/竹苑13栋",
+      "outer_index": 9,
+      "x_px": 257,
+      "y_px": 1515,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9291007,
+        32.1136817
+      ]
+    },
+    {
+      "feature": "仙林/竹苑13栋",
+      "outer_index": 0,
+      "x_px": 1080,
+      "y_px": 1614,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9285709,
+        32.113685
+      ]
+    },
+    {
+      "feature": "仙林/竹苑13栋",
+      "outer_index": 1,
+      "x_px": 1108,
+      "y_px": 1441,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9285722,
+        32.113566
+      ]
+    },
+    {
+      "feature": "仙林/竹苑13栋",
+      "outer_index": 3,
+      "x_px": 948,
+      "y_px": 1329,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9286825,
+        32.1135159
+      ]
+    },
+    {
+      "feature": "仙林/二食堂",
+      "outer_index": 3,
+      "x_px": 2030,
+      "y_px": 1454,
+      "target_height_m_above_grade": 12.6,
+      "lonlat": [
+        118.9279641,
+        32.1134756
+      ]
+    },
+    {
+      "feature": "仙林/二食堂",
+      "outer_index": 6,
+      "x_px": 1352,
+      "y_px": 1352,
+      "target_height_m_above_grade": 12.6,
+      "lonlat": [
+        118.9284061,
+        32.1134738
+      ]
+    },
+    {
+      "feature": "仙林/竹苑14栋",
+      "outer_index": 3,
+      "x_px": 824,
+      "y_px": 1988,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9287163,
+        32.1139
+      ]
+    },
+    {
+      "feature": "仙林/竹苑14栋",
+      "outer_index": 7,
+      "x_px": 100,
+      "y_px": 1947,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9291495,
+        32.1139213
+      ]
+    },
+    {
+      "feature": "仙林/竹苑14栋",
+      "outer_index": 8,
+      "x_px": 91,
+      "y_px": 2126,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9291507,
+        32.1140065
+      ]
+    },
+    {
+      "feature": "仙林/竹苑14栋",
+      "outer_index": 0,
+      "x_px": 987,
+      "y_px": 2241,
+      "target_height_m_above_grade": 19.2,
+      "lonlat": [
+        118.9285802,
+        32.1140174
+      ]
+    }
+  ]
+}

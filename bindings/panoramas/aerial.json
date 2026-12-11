@@ -1,0 +1,1639 @@
+{
+  "format": "campus-aerial-resection/1",
+  "frame": "local EPSG:32650 east,north relative to origin; up relative to authored datum; heading clockwise from UTM grid north, not true north. ath clockwise, atv down-positive.",
+  "origin_easting_northing": [
+    681692.108,
+    3554893.117
+  ],
+  "datum_height_m": 33.5,
+  "source_sha256": {
+    "observations/panoramas/scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
+    "bindings/panoramas/aerial-controls.json": "2e80881ff904ac837862d1a2dbcc74ffd4418cc3c1825368b5da7a8db340d7a5",
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/buildings.geojson": "8b598b3e022b76a7123f2124157464e3cafa1053ddcdcfcda219763e6ae8c47b",
+    "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "bindings/panoramas/nadir/xl_air_jxlq.json": "b1c6802458141c42934d20dccd8c49ce563aa8133f81ce036cba41b92aedf9da",
+    "bindings/panoramas/nadir/xl_air_suseq.json": "c1e8acd18e310f240cb8a7e7d9ea06e53878aab52d6a8c7ac08ccfd39ed9821e",
+    "bindings/panoramas/nadir/xl_air_xuekelou.json": "ff387571d0a83172097c1506e46487ddcd26edf313d17b1e1b77fd2a2827d8fb",
+    "bindings/panoramas/nadir/xl_air_xybq.json": "31f6a854a580250d7136de8a162adf81341e9a1ccdc78321d165f4338b88ce2f"
+  },
+  "viewer_north_sign_check_abs_error_deg": {
+    "minus": {
+      "n": 7,
+      "median": 5.0643,
+      "p90": 20.152,
+      "rmse": 15.0944,
+      "max": 37.8475
+    },
+    "plus": {
+      "n": 7,
+      "median": 96.0484,
+      "p90": 149.7252,
+      "rmse": 102.6083,
+      "max": 161.0843
+    }
+  },
+  "geotag_frame": "BD-09",
+  "fixed_pin_candidate_loo_error_deg": {
+    "WGS84": {
+      "n": 49,
+      "median": 31.941,
+      "p90": 97.0176,
+      "rmse": 58.8554,
+      "max": 142.0473
+    },
+    "GCJ-02": {
+      "n": 49,
+      "median": 30.9947,
+      "p90": 89.7776,
+      "rmse": 56.619,
+      "max": 135.5286
+    },
+    "BD-09": {
+      "n": 49,
+      "median": 5.1064,
+      "p90": 29.9795,
+      "rmse": 15.3577,
+      "max": 43.2373
+    }
+  },
+  "method": "Building roof centroid + authored height proxy; robust E/N/up/yaw adjustment of approximate geotags under level panorama assumption. Leave one entire building out per scene; withheld air links never used in the fit. No surveyed point labels, roll or pitch correction, or real-camera metre accuracy implied.",
+  "control_fit_error_deg": {
+    "n": 49,
+    "median": 3.1526,
+    "p90": 9.9117,
+    "rmse": 7.319,
+    "max": 27.5749
+  },
+  "control_loo_error_deg": {
+    "n": 49,
+    "median": 4.4512,
+    "p90": 16.7033,
+    "rmse": 10.4516,
+    "max": 34.3617
+  },
+  "final_pose_caption_error_deg": {
+    "n": 49,
+    "median": 3.5054,
+    "p90": 9.3919,
+    "rmse": 10.1859,
+    "max": 37.851
+  },
+  "nadir_fit_horizontal_miss_m": {
+    "n": 48,
+    "median": 1.4543,
+    "p90": 3.8764,
+    "rmse": 2.2758,
+    "max": 5.7152
+  },
+  "nadir_whole_feature_holdout_m": {
+    "n": 48,
+    "median": 2.271,
+    "p90": 6.2499,
+    "rmse": 3.8469,
+    "max": 11.2598
+  },
+  "unfitted_peer_abs_down_deg": {
+    "n": 33,
+    "median": 2.5691,
+    "p90": 6.2458,
+    "rmse": 4.1382,
+    "max": 13.3951
+  },
+  "unfitted_peer_abs_yaw_deg": {
+    "n": 33,
+    "median": 3.3071,
+    "p90": 7.0741,
+    "rmse": 5.2347,
+    "max": 17.186
+  },
+  "unfitted_peer_error_deg": {
+    "n": 33,
+    "median": 5.0276,
+    "p90": 9.5183,
+    "rmse": 6.6689,
+    "max": 17.7981
+  },
+  "scenes": {
+    "xl_air_nanmen": {
+      "status": "estimated",
+      "method": "building-caption-proxies",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": null,
+      "caption_only_pose": [
+        72.3007,
+        -805.2917,
+        77.4068,
+        77.0601
+      ],
+      "catalog_lonlat": [
+        118.937851,
+        32.112543
+      ],
+      "geotag_xy_m": [
+        65.6486,
+        -810.9533
+      ],
+      "xy_m": [
+        72.3007,
+        -805.2917
+      ],
+      "wgs84_lonlat": [
+        118.92645554,
+        32.10850948
+      ],
+      "z_m": 77.4068,
+      "height_agl_m": 94.6747,
+      "heading_deg": 77.0601,
+      "geotag_shift_m": 8.7352,
+      "fixed_pin_control_error_deg": {
+        "n": 8,
+        "median": 4.7866,
+        "p90": 10.517,
+        "rmse": 6.4709,
+        "max": 10.642
+      },
+      "control_fit_error_deg": {
+        "n": 8,
+        "median": 5.2926,
+        "p90": 9.3473,
+        "rmse": 6.3051,
+        "max": 9.8902
+      },
+      "control_loo_error_deg": {
+        "n": 8,
+        "median": 9.4377,
+        "p90": 14.7989,
+        "rmse": 10.9932,
+        "max": 21.81
+      },
+      "control_loo_rmse_deg": 10.9932,
+      "loo_position_shift_m": {
+        "n": 8,
+        "median": 5.9483,
+        "p90": 27.5394,
+        "rmse": 17.613,
+        "max": 43.5283
+      },
+      "loo_heading_mad_deg": 0.8077,
+      "loo_height_mad_m": 1.0897,
+      "control_proxies": [
+        {
+          "label": "行政楼",
+          "id": "仙林/行政楼",
+          "ath_deg": 185.0,
+          "atv_deg": 23.0,
+          "proxy_xyz_m": [
+            -113.6926,
+            -843.6181,
+            5.2
+          ],
+          "centroid_ambiguity_m": 18.5619,
+          "residual_deg": 4.0698,
+          "yaw_residual_deg": -3.7036,
+          "down_residual_deg": -2.1815,
+          "loo_residual_deg": 11.7941,
+          "final_pose_caption_error_deg": 4.0698
+        },
+        {
+          "label": "1号教学楼",
+          "id": "仙林/教1",
+          "ath_deg": 250.0,
+          "atv_deg": 40.0,
+          "proxy_xyz_m": [
+            1.7132,
+            -722.5311,
+            1.6756
+          ],
+          "centroid_ambiguity_m": 11.9974,
+          "residual_deg": 7.8837,
+          "yaw_residual_deg": -7.5213,
+          "down_residual_deg": -5.1535,
+          "loo_residual_deg": 21.81,
+          "final_pose_caption_error_deg": 7.8837
+        },
+        {
+          "label": "2号教学楼",
+          "id": "仙林/教2",
+          "ath_deg": 235.0,
+          "atv_deg": 17.0,
+          "proxy_xyz_m": [
+            -57.6307,
+            -643.7182,
+            2.6503
+          ],
+          "centroid_ambiguity_m": 20.4333,
+          "residual_deg": 9.1147,
+          "yaw_residual_deg": 9.135,
+          "down_residual_deg": 2.8272,
+          "loo_residual_deg": 11.185,
+          "final_pose_caption_error_deg": 9.1147
+        },
+        {
+          "label": "3号教学楼",
+          "id": "仙林/教3",
+          "ath_deg": 245.0,
+          "atv_deg": 12.0,
+          "proxy_xyz_m": [
+            -59.0526,
+            -560.763,
+            3.0759
+          ],
+          "centroid_ambiguity_m": 20.4774,
+          "residual_deg": 9.8902,
+          "yaw_residual_deg": 9.6966,
+          "down_residual_deg": 2.9913,
+          "loo_residual_deg": 11.3885,
+          "final_pose_caption_error_deg": 9.8902
+        },
+        {
+          "label": "4号教学楼",
+          "id": "仙林/教4",
+          "ath_deg": 255.0,
+          "atv_deg": 10.0,
+          "proxy_xyz_m": [
+            -62.3817,
+            -462.6384,
+            3.367
+          ],
+          "centroid_ambiguity_m": 19.2855,
+          "residual_deg": 6.5154,
+          "yaw_residual_deg": 6.4823,
+          "down_residual_deg": 1.3706,
+          "loo_residual_deg": 7.6904,
+          "final_pose_caption_error_deg": 6.5154
+        },
+        {
+          "label": "材料学科楼",
+          "id": "仙林/教5",
+          "ath_deg": 265.0,
+          "atv_deg": 8.0,
+          "proxy_xyz_m": [
+            -97.4006,
+            -376.031,
+            7.3595
+          ],
+          "centroid_ambiguity_m": 16.2275,
+          "residual_deg": 3.6471,
+          "yaw_residual_deg": -3.6306,
+          "down_residual_deg": 0.629,
+          "loo_residual_deg": 5.0831,
+          "final_pose_caption_error_deg": 3.6471
+        },
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": 287.0,
+          "atv_deg": 7.0,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 1.1289,
+          "yaw_residual_deg": -1.084,
+          "down_residual_deg": -0.3405,
+          "loo_residual_deg": 1.9573,
+          "final_pose_caption_error_deg": 1.1289
+        },
+        {
+          "label": "南1食堂",
+          "id": "仙林/一食堂",
+          "ath_deg": -38.0,
+          "atv_deg": 14.59,
+          "proxy_xyz_m": [
+            261.2112,
+            -562.1246,
+            -3.2351
+          ],
+          "centroid_ambiguity_m": 14.9578,
+          "residual_deg": 1.1809,
+          "yaw_residual_deg": -1.2173,
+          "down_residual_deg": 0.0855,
+          "loo_residual_deg": 2.9015,
+          "final_pose_caption_error_deg": 1.1809
+        }
+      ],
+      "excluded_caption_reasons": {
+        "羊山湖公园": "Regional landmark, not a building.",
+        "金鹰商圈": "Regional landmark, not a building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 1.5972,
+      "peer_angular_error_deg": {
+        "n": 3,
+        "median": 6.1876,
+        "p90": 6.9006,
+        "rmse": 5.4744,
+        "max": 7.0789
+      },
+      "viewer_north_hint_deg": -83,
+      "viewer_inverse_north_hint_abs_error_deg": 4.9157
+    },
+    "xl_air_jxlq": {
+      "status": "estimated",
+      "method": "nadir-photo-control",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": {
+        "used_for_pose": true,
+        "source": "bindings/panoramas/nadir/xl_air_jxlq.json",
+        "n_authored_features": 2,
+        "caption_only_photo_miss_m": {
+          "n": 8,
+          "median": 21.8394,
+          "p90": 24.5585,
+          "rmse": 21.4042,
+          "max": 26.9057
+        },
+        "fit_horizontal_miss_m": {
+          "n": 8,
+          "median": 2.1742,
+          "p90": 5.6857,
+          "rmse": 3.6809,
+          "max": 5.7152
+        },
+        "withheld_feature_horizontal_miss_m": {
+          "n": 8,
+          "median": 6.8359,
+          "p90": 9.4438,
+          "rmse": 6.9881,
+          "max": 11.2598
+        },
+        "method": "Horizontal ray/grade-at-target reprojection residual (not geodetic camera position error). Leave one entire authored feature out; nearby features can share survey or image biases. Only replace caption pose if held median improves and P90 <20 m."
+      },
+      "caption_only_pose": [
+        -40.9122,
+        -519.9804,
+        64.9439,
+        0.9005
+      ],
+      "catalog_lonlat": [
+        118.936568,
+        32.115365
+      ],
+      "geotag_xy_m": [
+        -60.2498,
+        -501.3101
+      ],
+      "xy_m": [
+        -60.9453,
+        -514.623
+      ],
+      "wgs84_lonlat": [
+        118.92509901,
+        32.11115178
+      ],
+      "z_m": 58.2692,
+      "height_agl_m": 73.5546,
+      "heading_deg": 1.2874,
+      "geotag_shift_m": 13.331,
+      "fixed_pin_control_error_deg": {
+        "n": 9,
+        "median": 4.0496,
+        "p90": 33.0667,
+        "rmse": 18.1481,
+        "max": 37.9309
+      },
+      "control_fit_error_deg": {
+        "n": 9,
+        "median": 6.944,
+        "p90": 19.933,
+        "rmse": 11.2551,
+        "max": 21.2575
+      },
+      "control_loo_error_deg": {
+        "n": 9,
+        "median": 11.9296,
+        "p90": 22.6237,
+        "rmse": 13.7961,
+        "max": 26.0483
+      },
+      "control_loo_rmse_deg": 13.7961,
+      "loo_position_shift_m": {
+        "n": 2,
+        "median": 1.9722,
+        "p90": 2.5722,
+        "rmse": 2.11,
+        "max": 2.7222
+      },
+      "loo_heading_mad_deg": 2.8328,
+      "loo_height_mad_m": 3.4117,
+      "control_proxies": [
+        {
+          "label": "行政办公楼",
+          "id": "仙林/行政楼",
+          "ath_deg": -177.94,
+          "atv_deg": 11.16,
+          "proxy_xyz_m": [
+            -113.6926,
+            -843.6181,
+            5.2
+          ],
+          "centroid_ambiguity_m": 18.5619,
+          "residual_deg": 9.5917,
+          "yaw_residual_deg": 9.7135,
+          "down_residual_deg": -0.9503,
+          "loo_residual_deg": 12.4512,
+          "final_pose_caption_error_deg": 6.0513
+        },
+        {
+          "label": "教1 圆楼",
+          "id": "仙林/圆楼",
+          "ath_deg": 142.22,
+          "atv_deg": 13.36,
+          "proxy_xyz_m": [
+            110.2512,
+            -719.6547,
+            6.4008
+          ],
+          "centroid_ambiguity_m": 11.006,
+          "residual_deg": 0.3153,
+          "yaw_residual_deg": -0.2481,
+          "down_residual_deg": -0.2027,
+          "loo_residual_deg": 0.4681,
+          "final_pose_caption_error_deg": 4.0572
+        },
+        {
+          "label": "教1 方楼",
+          "id": "仙林/教1",
+          "ath_deg": 166.26,
+          "atv_deg": 16.36,
+          "proxy_xyz_m": [
+            1.7132,
+            -722.5311,
+            1.6756
+          ],
+          "centroid_ambiguity_m": 11.9974,
+          "residual_deg": 1.1147,
+          "yaw_residual_deg": 0.9554,
+          "down_residual_deg": 0.6364,
+          "loo_residual_deg": 2.2673,
+          "final_pose_caption_error_deg": 4.5158
+        },
+        {
+          "label": "2号教学楼",
+          "id": "仙林/教2",
+          "ath_deg": -159.33,
+          "atv_deg": 25.23,
+          "proxy_xyz_m": [
+            -57.6307,
+            -643.7182,
+            2.6503
+          ],
+          "centroid_ambiguity_m": 20.4333,
+          "residual_deg": 12.5446,
+          "yaw_residual_deg": -13.8758,
+          "down_residual_deg": 1.2846,
+          "loo_residual_deg": 15.4634,
+          "final_pose_caption_error_deg": 21.4182
+        },
+        {
+          "label": "3号教学楼",
+          "id": "仙林/教3",
+          "ath_deg": -125.56,
+          "atv_deg": 46.44,
+          "proxy_xyz_m": [
+            -59.0526,
+            -560.763,
+            3.0759
+          ],
+          "centroid_ambiguity_m": 20.4774,
+          "residual_deg": 21.2575,
+          "yaw_residual_deg": -31.3608,
+          "down_residual_deg": 7.7511,
+          "loo_residual_deg": 26.0483,
+          "final_pose_caption_error_deg": 37.851
+        },
+        {
+          "label": "4号教学楼",
+          "id": "仙林/教4",
+          "ath_deg": -48.24,
+          "atv_deg": 41.95,
+          "proxy_xyz_m": [
+            -62.3817,
+            -462.6384,
+            3.367
+          ],
+          "centroid_ambiguity_m": 19.2855,
+          "residual_deg": 19.6019,
+          "yaw_residual_deg": 26.8131,
+          "down_residual_deg": 3.2121,
+          "loo_residual_deg": 21.7675,
+          "final_pose_caption_error_deg": 32.3675
+        },
+        {
+          "label": "材料学科楼",
+          "id": "仙林/教5",
+          "ath_deg": -15.06,
+          "atv_deg": 21.95,
+          "proxy_xyz_m": [
+            -97.4006,
+            -376.031,
+            7.3595
+          ],
+          "centroid_ambiguity_m": 16.2275,
+          "residual_deg": 6.944,
+          "yaw_residual_deg": -7.2665,
+          "down_residual_deg": -1.5254,
+          "loo_residual_deg": 11.9296,
+          "final_pose_caption_error_deg": 2.5568
+        },
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": 25.0,
+          "atv_deg": 8.71,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 2.0335,
+          "yaw_residual_deg": -1.9409,
+          "down_residual_deg": 0.6791,
+          "loo_residual_deg": 4.0511,
+          "final_pose_caption_error_deg": 1.0217
+        },
+        {
+          "label": "南1食堂",
+          "id": "仙林/一食堂",
+          "ath_deg": 96.18,
+          "atv_deg": 13.05,
+          "proxy_xyz_m": [
+            261.2112,
+            -562.1246,
+            -3.2351
+          ],
+          "centroid_ambiguity_m": 14.9578,
+          "residual_deg": 0.9528,
+          "yaw_residual_deg": 0.8606,
+          "down_residual_deg": -0.4513,
+          "loo_residual_deg": 1.5555,
+          "final_pose_caption_error_deg": 2.5208
+        }
+      ],
+      "excluded_caption_reasons": {
+        "羊山湖公园": "Regional landmark, not a building.",
+        "金鹰商圈": "Regional landmark, not a building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 4.3612,
+      "peer_angular_error_deg": {
+        "n": 5,
+        "median": 5.6035,
+        "p90": 11.7459,
+        "rmse": 8.0929,
+        "max": 13.5582
+      },
+      "viewer_north_hint_deg": 0,
+      "viewer_inverse_north_hint_abs_error_deg": 2.311
+    },
+    "xl_air_xybq": {
+      "status": "estimated",
+      "method": "nadir-photo-control",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": {
+        "used_for_pose": true,
+        "source": "bindings/panoramas/nadir/xl_air_xybq.json",
+        "n_authored_features": 4,
+        "caption_only_photo_miss_m": {
+          "n": 18,
+          "median": 9.2303,
+          "p90": 12.3181,
+          "rmse": 9.2717,
+          "max": 13.1433
+        },
+        "fit_horizontal_miss_m": {
+          "n": 18,
+          "median": 1.5175,
+          "p90": 3.8764,
+          "rmse": 2.2208,
+          "max": 4.8727
+        },
+        "withheld_feature_horizontal_miss_m": {
+          "n": 18,
+          "median": 2.496,
+          "p90": 5.2553,
+          "rmse": 3.4636,
+          "max": 6.0763
+        },
+        "method": "Horizontal ray/grade-at-target reprojection residual (not geodetic camera position error). Leave one entire authored feature out; nearby features can share survey or image biases. Only replace caption pose if held median improves and P90 <20 m."
+      },
+      "caption_only_pose": [
+        252.9199,
+        -259.8504,
+        85.4896,
+        171.9501
+      ],
+      "catalog_lonlat": [
+        118.940007,
+        32.117562
+      ],
+      "geotag_xy_m": [
+        258.5127,
+        -248.2417
+      ],
+      "xy_m": [
+        254.1878,
+        -251.1642
+      ],
+      "wgs84_lonlat": [
+        118.92848743,
+        32.11347645
+      ],
+      "z_m": 82.7452,
+      "height_agl_m": 96.4474,
+      "heading_deg": 170.6196,
+      "geotag_shift_m": 5.2197,
+      "fixed_pin_control_error_deg": {
+        "n": 4,
+        "median": 3.4631,
+        "p90": 4.042,
+        "rmse": 3.5763,
+        "max": 4.1865
+      },
+      "control_fit_error_deg": {
+        "n": 4,
+        "median": 1.9882,
+        "p90": 2.7356,
+        "rmse": 2.1672,
+        "max": 2.9081
+      },
+      "control_loo_error_deg": {
+        "n": 4,
+        "median": 4.1031,
+        "p90": 4.1864,
+        "rmse": 3.7863,
+        "max": 4.2208
+      },
+      "control_loo_rmse_deg": 3.7863,
+      "loo_position_shift_m": {
+        "n": 4,
+        "median": 0.5033,
+        "p90": 1.4839,
+        "rmse": 1.0368,
+        "max": 1.8999
+      },
+      "loo_heading_mad_deg": 0.2763,
+      "loo_height_mad_m": 0.3899,
+      "control_proxies": [
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": 122.33,
+          "atv_deg": 24.59,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 1.4785,
+          "yaw_residual_deg": -0.303,
+          "down_residual_deg": 1.4529,
+          "loo_residual_deg": 2.4203,
+          "final_pose_caption_error_deg": 2.0412
+        },
+        {
+          "label": "南2食堂",
+          "id": "仙林/二食堂",
+          "ath_deg": 160.0,
+          "atv_deg": 51.88,
+          "proxy_xyz_m": [
+            224.9283,
+            -197.8126,
+            -0.7663
+          ],
+          "centroid_ambiguity_m": 16.7968,
+          "residual_deg": 2.333,
+          "yaw_residual_deg": 3.7649,
+          "down_residual_deg": -0.1552,
+          "loo_residual_deg": 4.2208,
+          "final_pose_caption_error_deg": 2.0781
+        },
+        {
+          "label": "南1食堂",
+          "id": "仙林/一食堂",
+          "ath_deg": 5.54,
+          "atv_deg": 14.98,
+          "proxy_xyz_m": [
+            261.2112,
+            -562.1246,
+            -3.2351
+          ],
+          "centroid_ambiguity_m": 14.9578,
+          "residual_deg": 1.6433,
+          "yaw_residual_deg": 0.9387,
+          "down_residual_deg": 1.3724,
+          "loo_residual_deg": 4.1003,
+          "final_pose_caption_error_deg": 2.5022
+        },
+        {
+          "label": "材料学科楼",
+          "id": "仙林/教5",
+          "ath_deg": 80.62,
+          "atv_deg": 14.72,
+          "proxy_xyz_m": [
+            -97.4006,
+            -376.031,
+            7.3595
+          ],
+          "centroid_ambiguity_m": 16.2275,
+          "residual_deg": 2.9081,
+          "yaw_residual_deg": -0.9177,
+          "down_residual_deg": -2.7677,
+          "loo_residual_deg": 4.106,
+          "final_pose_caption_error_deg": 3.3862
+        }
+      ],
+      "excluded_caption_reasons": {
+        "学生宿舍-菊苑": "Dormitory neighbourhoods span multiple buildings.",
+        "学生宿舍-竹苑": "Dormitory neighbourhoods span multiple buildings.",
+        "学生宿舍-兰苑": "Dormitory neighbourhoods span multiple buildings.",
+        "学生宿舍-梅苑": "Dormitory neighbourhoods span multiple buildings.",
+        "羊山湖公园": "Regional landmark, not a building.",
+        "金鹰商圈": "Regional landmark, not a building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 2.4477,
+      "peer_angular_error_deg": {
+        "n": 5,
+        "median": 3.6252,
+        "p90": 7.9049,
+        "rmse": 5.4967,
+        "max": 9.3915
+      },
+      "viewer_north_hint_deg": 180,
+      "viewer_inverse_north_hint_abs_error_deg": 8.3549
+    },
+    "xl_air_suseq": {
+      "status": "estimated",
+      "method": "nadir-photo-control",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": {
+        "used_for_pose": true,
+        "source": "bindings/panoramas/nadir/xl_air_suseq.json",
+        "n_authored_features": 5,
+        "caption_only_photo_miss_m": {
+          "n": 16,
+          "median": 29.6244,
+          "p90": 31.3526,
+          "rmse": 29.922,
+          "max": 32.255
+        },
+        "fit_horizontal_miss_m": {
+          "n": 16,
+          "median": 1.3487,
+          "p90": 2.3904,
+          "rmse": 1.584,
+          "max": 2.8641
+        },
+        "withheld_feature_horizontal_miss_m": {
+          "n": 16,
+          "median": 1.6791,
+          "p90": 3.21,
+          "rmse": 2.0461,
+          "max": 3.3799
+        },
+        "method": "Horizontal ray/grade-at-target reprojection residual (not geodetic camera position error). Leave one entire authored feature out; nearby features can share survey or image biases. Only replace caption pose if held median improves and P90 <20 m."
+      },
+      "caption_only_pose": [
+        261.9393,
+        323.9735,
+        83.8284,
+        231.4763
+      ],
+      "catalog_lonlat": [
+        118.940461,
+        32.123728
+      ],
+      "geotag_xy_m": [
+        289.2484,
+        436.9852
+      ],
+      "xy_m": [
+        242.7614,
+        347.3867
+      ],
+      "wgs84_lonlat": [
+        118.92847989,
+        32.11887514
+      ],
+      "z_m": 85.1292,
+      "height_agl_m": 103.43,
+      "heading_deg": 231.1269,
+      "geotag_shift_m": 100.9403,
+      "fixed_pin_control_error_deg": {
+        "n": 4,
+        "median": 14.3966,
+        "p90": 23.8615,
+        "rmse": 16.868,
+        "max": 24.7122
+      },
+      "control_fit_error_deg": {
+        "n": 4,
+        "median": 3.3248,
+        "p90": 8.0163,
+        "rmse": 5.7117,
+        "max": 9.9975
+      },
+      "control_loo_error_deg": {
+        "n": 4,
+        "median": 12.1378,
+        "p90": 19.2723,
+        "rmse": 14.1059,
+        "max": 21.6626
+      },
+      "control_loo_rmse_deg": 14.1059,
+      "loo_position_shift_m": {
+        "n": 5,
+        "median": 0.2916,
+        "p90": 0.6369,
+        "rmse": 0.4338,
+        "max": 0.8229
+      },
+      "loo_heading_mad_deg": 0.1825,
+      "loo_height_mad_m": 0.0607,
+      "control_proxies": [
+        {
+          "label": "大学生活动中心",
+          "id": "仙林/大学生活动中心",
+          "ath_deg": 47.03,
+          "atv_deg": 21.32,
+          "proxy_xyz_m": [
+            59.1012,
+            346.6895,
+            -4.7676
+          ],
+          "centroid_ambiguity_m": 10.5965,
+          "residual_deg": 2.9027,
+          "yaw_residual_deg": -2.1164,
+          "down_residual_deg": 2.1441,
+          "loo_residual_deg": 10.5806,
+          "final_pose_caption_error_deg": 9.0216
+        },
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": -37.51,
+          "atv_deg": 6.85,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 3.2562,
+          "yaw_residual_deg": 2.9915,
+          "down_residual_deg": 1.3445,
+          "loo_residual_deg": 21.6626,
+          "final_pose_caption_error_deg": 1.4361
+        },
+        {
+          "label": "体育馆",
+          "id": "仙林/体育馆(旧馆)",
+          "ath_deg": 71.83,
+          "atv_deg": 16.85,
+          "proxy_xyz_m": [
+            -18.2163,
+            495.8071,
+            2.346
+          ],
+          "centroid_ambiguity_m": 15.384,
+          "residual_deg": 3.3934,
+          "yaw_residual_deg": -1.7834,
+          "down_residual_deg": -2.9256,
+          "loo_residual_deg": 5.2092,
+          "final_pose_caption_error_deg": 3.5054
+        },
+        {
+          "label": "南3食堂",
+          "id": "仙林/三食堂",
+          "ath_deg": 94.89,
+          "atv_deg": 42.09,
+          "proxy_xyz_m": [
+            205.0797,
+            442.8647,
+            -6.2394
+          ],
+          "centroid_ambiguity_m": 19.4255,
+          "residual_deg": 9.9975,
+          "yaw_residual_deg": 8.0742,
+          "down_residual_deg": -7.7402,
+          "loo_residual_deg": 13.6949,
+          "final_pose_caption_error_deg": 9.2673
+        }
+      ],
+      "excluded_caption_reasons": {
+        "学生宿舍-柳苑": "Dormitory neighbourhoods span multiple buildings.",
+        "学生宿舍-李苑": "Dormitory neighbourhoods span multiple buildings.",
+        "学生宿舍 荷苑": "Dormitory neighbourhoods span multiple buildings.",
+        "学生宿舍-桃苑": "Dormitory neighbourhoods span multiple buildings.",
+        "教工宿舍区": "Housing district; no unique roof.",
+        "学生宿舍区 桂苑": "Dormitory neighbourhoods span multiple buildings.",
+        "门诊部": "Named place point has no certain roof elevation or footprint.",
+        "羊山湖公园": "Regional landmark, not a building.",
+        "金鹰商圈": "Regional landmark, not a building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 3.3071,
+      "peer_angular_error_deg": {
+        "n": 5,
+        "median": 5.0276,
+        "p90": 6.3021,
+        "rmse": 4.6292,
+        "max": 6.9383
+      },
+      "viewer_north_hint_deg": 90,
+      "viewer_inverse_north_hint_abs_error_deg": 37.8475
+    },
+    "xl_air_xuekelou": {
+      "status": "estimated",
+      "method": "nadir-photo-control",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": {
+        "used_for_pose": true,
+        "source": "bindings/panoramas/nadir/xl_air_xuekelou.json",
+        "n_authored_features": 3,
+        "caption_only_photo_miss_m": {
+          "n": 6,
+          "median": 19.268,
+          "p90": 23.754,
+          "rmse": 19.406,
+          "max": 24.4165
+        },
+        "fit_horizontal_miss_m": {
+          "n": 6,
+          "median": 1.2562,
+          "p90": 1.7708,
+          "rmse": 1.3716,
+          "max": 1.8119
+        },
+        "withheld_feature_horizontal_miss_m": {
+          "n": 6,
+          "median": 2.1128,
+          "p90": 3.2481,
+          "rmse": 2.4744,
+          "max": 4.1081
+        },
+        "method": "Horizontal ray/grade-at-target reprojection residual (not geodetic camera position error). Leave one entire authored feature out; nearby features can share survey or image biases. Only replace caption pose if held median improves and P90 <20 m."
+      },
+      "caption_only_pose": [
+        -324.0253,
+        191.1917,
+        65.3539,
+        112.6946
+      ],
+      "catalog_lonlat": [
+        118.933566,
+        32.121486
+      ],
+      "geotag_xy_m": [
+        -354.1502,
+        170.2867
+      ],
+      "xy_m": [
+        -335.3283,
+        174.4535
+      ],
+      "wgs84_lonlat": [
+        118.9223225,
+        32.11740904
+      ],
+      "z_m": 58.8711,
+      "height_agl_m": 76.5812,
+      "heading_deg": 108.9134,
+      "geotag_shift_m": 19.2776,
+      "fixed_pin_control_error_deg": {
+        "n": 8,
+        "median": 3.7946,
+        "p90": 17.3381,
+        "rmse": 14.1198,
+        "max": 37.9478
+      },
+      "control_fit_error_deg": {
+        "n": 8,
+        "median": 3.2797,
+        "p90": 12.1056,
+        "rmse": 10.221,
+        "max": 27.5749
+      },
+      "control_loo_error_deg": {
+        "n": 8,
+        "median": 5.4221,
+        "p90": 16.134,
+        "rmse": 13.2005,
+        "max": 34.3617
+      },
+      "control_loo_rmse_deg": 13.2005,
+      "loo_position_shift_m": {
+        "n": 3,
+        "median": 0.6934,
+        "p90": 1.0937,
+        "rmse": 0.8738,
+        "max": 1.1938
+      },
+      "loo_heading_mad_deg": 0.075,
+      "loo_height_mad_m": 0.4852,
+      "control_proxies": [
+        {
+          "label": "大学生活动中心",
+          "id": "仙林/大学生活动中心",
+          "ath_deg": -49.13,
+          "atv_deg": 9.28,
+          "proxy_xyz_m": [
+            59.1012,
+            346.6895,
+            -4.7676
+          ],
+          "centroid_ambiguity_m": 10.5965,
+          "residual_deg": 4.2997,
+          "yaw_residual_deg": 4.3449,
+          "down_residual_deg": 0.3451,
+          "loo_residual_deg": 6.5583,
+          "final_pose_caption_error_deg": 6.6055
+        },
+        {
+          "label": "自动化学科楼",
+          "id": "仙林/自动化学院、人工智能学院",
+          "ath_deg": 44.51,
+          "atv_deg": 16.54,
+          "proxy_xyz_m": [
+            -240.9685,
+            -1.0322,
+            5.5672
+          ],
+          "centroid_ambiguity_m": 9.5408,
+          "residual_deg": 0.8179,
+          "yaw_residual_deg": -0.573,
+          "down_residual_deg": -0.6052,
+          "loo_residual_deg": 1.3995,
+          "final_pose_caption_error_deg": 2.2558
+        },
+        {
+          "label": "工程训练中心",
+          "id": "仙林/工程实验教学部",
+          "ath_deg": 9.89,
+          "atv_deg": 21.32,
+          "proxy_xyz_m": [
+            -191.037,
+            87.3535,
+            6.4837
+          ],
+          "centroid_ambiguity_m": 7.8198,
+          "residual_deg": 5.4759,
+          "yaw_residual_deg": 5.3983,
+          "down_residual_deg": -2.0855,
+          "loo_residual_deg": 8.3222,
+          "final_pose_caption_error_deg": 4.6037
+        },
+        {
+          "label": "文科楼",
+          "id": "仙林/文科楼",
+          "ath_deg": -20.69,
+          "atv_deg": 19.24,
+          "proxy_xyz_m": [
+            -150.5778,
+            179.5968,
+            4.4294
+          ],
+          "centroid_ambiguity_m": 13.5574,
+          "residual_deg": 1.7195,
+          "yaw_residual_deg": 1.8199,
+          "down_residual_deg": 0.0742,
+          "loo_residual_deg": 4.2858,
+          "final_pose_caption_error_deg": 2.8323
+        },
+        {
+          "label": "体育馆",
+          "id": "仙林/体育馆(旧馆)",
+          "ath_deg": -63.57,
+          "atv_deg": 8.46,
+          "proxy_xyz_m": [
+            -18.2163,
+            495.8071,
+            2.346
+          ],
+          "centroid_ambiguity_m": 15.384,
+          "residual_deg": 3.9727,
+          "yaw_residual_deg": -4.0126,
+          "down_residual_deg": -0.1549,
+          "loo_residual_deg": 8.0369,
+          "final_pose_caption_error_deg": 1.5055
+        },
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": 19.09,
+          "atv_deg": 5.02,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 0.8925,
+          "yaw_residual_deg": 0.1687,
+          "down_residual_deg": 0.8766,
+          "loo_residual_deg": 0.9677,
+          "final_pose_caption_error_deg": 1.9595
+        },
+        {
+          "label": "地生学科楼",
+          "id": "仙林/地理与生物信息学院",
+          "ath_deg": 23.74,
+          "atv_deg": 14.02,
+          "proxy_xyz_m": [
+            -167.2891,
+            40.4068,
+            7.8526
+          ],
+          "centroid_ambiguity_m": 7.037,
+          "residual_deg": 2.5866,
+          "yaw_residual_deg": -2.5433,
+          "down_residual_deg": 0.7893,
+          "loo_residual_deg": 3.895,
+          "final_pose_caption_error_deg": 4.014
+        },
+        {
+          "label": "计算机学科楼",
+          "id": "仙林/计算机学院、软件学院、网络空间安全学院",
+          "ath_deg": 37.73,
+          "atv_deg": 30.42,
+          "proxy_xyz_m": [
+            -246.8,
+            150.2012,
+            4.0577
+          ],
+          "centroid_ambiguity_m": 14.8836,
+          "residual_deg": 27.5749,
+          "yaw_residual_deg": -32.4657,
+          "down_residual_deg": 4.614,
+          "loo_residual_deg": 34.3617,
+          "final_pose_caption_error_deg": 35.3515
+        }
+      ],
+      "excluded_caption_reasons": {
+        "教工公寓": "Housing district; no unique historical roof.",
+        "电光学科楼B": "Historical wing identity not resolved to a unique current footprint.",
+        "光电学科楼": "Historical wing identity not resolved to a unique current footprint.",
+        "羊山湖公园": "Regional landmark, not a building.",
+        "金鹰商圈": "Regional landmark, not a building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 3.4454,
+      "peer_angular_error_deg": {
+        "n": 5,
+        "median": 3.6006,
+        "p90": 9.2005,
+        "rmse": 6.1602,
+        "max": 12.625
+      },
+      "viewer_north_hint_deg": -115,
+      "viewer_inverse_north_hint_abs_error_deg": 5.0643
+    },
+    "xl_air_bmlk": {
+      "status": "estimated",
+      "method": "building-caption-proxies",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": null,
+      "caption_only_pose": [
+        -180.8805,
+        323.1403,
+        50.2501,
+        127.9284
+      ],
+      "catalog_lonlat": [
+        118.935532,
+        32.122968
+      ],
+      "geotag_xy_m": [
+        -172.1789,
+        339.3748
+      ],
+      "xy_m": [
+        -180.8805,
+        323.1403
+      ],
+      "wgs84_lonlat": [
+        118.92398694,
+        32.11872482
+      ],
+      "z_m": 50.2501,
+      "height_agl_m": 69.3261,
+      "heading_deg": 127.9284,
+      "geotag_shift_m": 18.4194,
+      "fixed_pin_control_error_deg": {
+        "n": 8,
+        "median": 3.6732,
+        "p90": 5.3847,
+        "rmse": 4.0842,
+        "max": 7.4587
+      },
+      "control_fit_error_deg": {
+        "n": 8,
+        "median": 3.3631,
+        "p90": 5.2485,
+        "rmse": 3.6542,
+        "max": 5.961
+      },
+      "control_loo_error_deg": {
+        "n": 8,
+        "median": 4.1553,
+        "p90": 9.2868,
+        "rmse": 5.595,
+        "max": 9.4542
+      },
+      "control_loo_rmse_deg": 5.595,
+      "loo_position_shift_m": {
+        "n": 8,
+        "median": 2.2241,
+        "p90": 11.5959,
+        "rmse": 6.8629,
+        "max": 13.9553
+      },
+      "loo_heading_mad_deg": 0.5489,
+      "loo_height_mad_m": 0.3836,
+      "control_proxies": [
+        {
+          "label": "大学生活动中心",
+          "id": "仙林/大学生活动中心",
+          "ath_deg": -48.67,
+          "atv_deg": 16.14,
+          "proxy_xyz_m": [
+            59.1012,
+            346.6895,
+            -4.7676
+          ],
+          "centroid_ambiguity_m": 10.5965,
+          "residual_deg": 5.961,
+          "yaw_residual_deg": 5.1372,
+          "down_residual_deg": -3.2873,
+          "loo_residual_deg": 9.4542,
+          "final_pose_caption_error_deg": 5.961
+        },
+        {
+          "label": "自动化学科楼",
+          "id": "仙林/自动化学院、人工智能学院",
+          "ath_deg": 62.44,
+          "atv_deg": 7.01,
+          "proxy_xyz_m": [
+            -240.9685,
+            -1.0322,
+            5.5672
+          ],
+          "centroid_ambiguity_m": 9.5408,
+          "residual_deg": 0.7203,
+          "yaw_residual_deg": 0.1327,
+          "down_residual_deg": 0.7082,
+          "loo_residual_deg": 0.8271,
+          "final_pose_caption_error_deg": 0.7203
+        },
+        {
+          "label": "工程训练中心",
+          "id": "仙林/工程实验教学部",
+          "ath_deg": 58.17,
+          "atv_deg": 10.39,
+          "proxy_xyz_m": [
+            -191.037,
+            87.3535,
+            6.4837
+          ],
+          "centroid_ambiguity_m": 7.8198,
+          "residual_deg": 3.5735,
+          "yaw_residual_deg": -3.6319,
+          "down_residual_deg": 0.116,
+          "loo_residual_deg": 4.4263,
+          "final_pose_caption_error_deg": 3.5735
+        },
+        {
+          "label": "文科楼",
+          "id": "仙林/文科楼",
+          "ath_deg": 38.65,
+          "atv_deg": 16.48,
+          "proxy_xyz_m": [
+            -150.5778,
+            179.5968,
+            4.4294
+          ],
+          "centroid_ambiguity_m": 13.5574,
+          "residual_deg": 1.6767,
+          "yaw_residual_deg": 1.5012,
+          "down_residual_deg": 0.865,
+          "loo_residual_deg": 3.2728,
+          "final_pose_caption_error_deg": 1.6767
+        },
+        {
+          "label": "体育馆",
+          "id": "仙林/体育馆(旧馆)",
+          "ath_deg": -80.54,
+          "atv_deg": 14.33,
+          "proxy_xyz_m": [
+            -18.2163,
+            495.8071,
+            2.346
+          ],
+          "centroid_ambiguity_m": 15.384,
+          "residual_deg": 4.9431,
+          "yaw_residual_deg": -4.097,
+          "down_residual_deg": -2.9133,
+          "loo_residual_deg": 9.215,
+          "final_pose_caption_error_deg": 4.9431
+        },
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": 24.6,
+          "atv_deg": 3.71,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 1.517,
+          "yaw_residual_deg": -1.4019,
+          "down_residual_deg": 0.5878,
+          "loo_residual_deg": 2.1374,
+          "final_pose_caption_error_deg": 1.517
+        },
+        {
+          "label": "地生学科楼",
+          "id": "仙林/地理与生物信息学院",
+          "ath_deg": 46.14,
+          "atv_deg": 8.76,
+          "proxy_xyz_m": [
+            -167.2891,
+            40.4068,
+            7.8526
+          ],
+          "centroid_ambiguity_m": 7.037,
+          "residual_deg": 3.1526,
+          "yaw_residual_deg": 3.1795,
+          "down_residual_deg": -0.2414,
+          "loo_residual_deg": 3.8843,
+          "final_pose_caption_error_deg": 3.1526
+        },
+        {
+          "label": "计算机学科楼",
+          "id": "仙林/计算机学院、软件学院、网络空间安全学院",
+          "ath_deg": 73.35,
+          "atv_deg": 9.73,
+          "proxy_xyz_m": [
+            -246.8,
+            150.2012,
+            4.0577
+          ],
+          "centroid_ambiguity_m": 14.8836,
+          "residual_deg": 4.3029,
+          "yaw_residual_deg": -0.4129,
+          "down_residual_deg": 4.2839,
+          "loo_residual_deg": 5.0491,
+          "final_pose_caption_error_deg": 4.3029
+        }
+      ],
+      "excluded_caption_reasons": {
+        "教工公寓": "Housing district; no unique historical roof.",
+        "电光学科楼B": "Historical wing identity not resolved to a unique current footprint.",
+        "光电学科楼": "Historical wing identity not resolved to a unique current footprint.",
+        "主体育场": "Playing field, stadium bowl, and stands are distinct targets.",
+        "北篮球场/网球场": "Multiple courts; no unique target.",
+        "羊山湖公园": "Regional landmark, not a building.",
+        "鸿运嘉园": "Residential area, not a single building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 4.0856,
+      "peer_angular_error_deg": {
+        "n": 5,
+        "median": 4.6785,
+        "p90": 14.4988,
+        "rmse": 9.4832,
+        "max": 17.7981
+      },
+      "viewer_north_hint_deg": -135,
+      "viewer_inverse_north_hint_abs_error_deg": 6.0484
+    },
+    "xl_air_dssd": {
+      "status": "estimated",
+      "method": "building-caption-proxies",
+      "status_scope": "approximate registration; not a surveyed pose",
+      "photo_control": null,
+      "caption_only_pose": [
+        2.9595,
+        68.5319,
+        47.1309,
+        178.0251
+      ],
+      "catalog_lonlat": [
+        118.937527,
+        32.119253
+      ],
+      "geotag_xy_m": [
+        22.4068,
+        -67.5384
+      ],
+      "xy_m": [
+        2.9595,
+        68.5319
+      ],
+      "wgs84_lonlat": [
+        118.92588644,
+        32.11639952
+      ],
+      "z_m": 47.1309,
+      "height_agl_m": 43.4388,
+      "heading_deg": 178.0251,
+      "geotag_shift_m": 137.453,
+      "fixed_pin_control_error_deg": {
+        "n": 8,
+        "median": 11.8572,
+        "p90": 32.3967,
+        "rmse": 21.1539,
+        "max": 41.5575
+      },
+      "control_fit_error_deg": {
+        "n": 8,
+        "median": 1.9437,
+        "p90": 4.9639,
+        "rmse": 3.0587,
+        "max": 6.2177
+      },
+      "control_loo_error_deg": {
+        "n": 8,
+        "median": 2.3205,
+        "p90": 6.69,
+        "rmse": 4.6782,
+        "max": 10.7419
+      },
+      "control_loo_rmse_deg": 4.6782,
+      "loo_position_shift_m": {
+        "n": 8,
+        "median": 1.9658,
+        "p90": 10.6065,
+        "rmse": 5.8668,
+        "max": 12.6286
+      },
+      "loo_heading_mad_deg": 0.355,
+      "loo_height_mad_m": 0.4168,
+      "control_proxies": [
+        {
+          "label": "大学生活动中心",
+          "id": "仙林/大学生活动中心",
+          "ath_deg": -167.05,
+          "atv_deg": 8.0,
+          "proxy_xyz_m": [
+            59.1012,
+            346.6895,
+            -4.7676
+          ],
+          "centroid_ambiguity_m": 10.5965,
+          "residual_deg": 2.4032,
+          "yaw_residual_deg": 0.4359,
+          "down_residual_deg": 2.3644,
+          "loo_residual_deg": 2.898,
+          "final_pose_caption_error_deg": 2.4032
+        },
+        {
+          "label": "自动化学科楼",
+          "id": "仙林/自动化学院、人工智能学院",
+          "ath_deg": 75.71,
+          "atv_deg": 10.75,
+          "proxy_xyz_m": [
+            -240.9685,
+            -1.0322,
+            5.5672
+          ],
+          "centroid_ambiguity_m": 9.5408,
+          "residual_deg": 1.4842,
+          "yaw_residual_deg": 0.3477,
+          "down_residual_deg": -1.4442,
+          "loo_residual_deg": 1.7429,
+          "final_pose_caption_error_deg": 1.4842
+        },
+        {
+          "label": "工程训练中心",
+          "id": "仙林/工程实验教学部",
+          "ath_deg": 97.24,
+          "atv_deg": 12.03,
+          "proxy_xyz_m": [
+            -191.037,
+            87.3535,
+            6.4837
+          ],
+          "centroid_ambiguity_m": 7.8198,
+          "residual_deg": 0.3684,
+          "yaw_residual_deg": 0.2764,
+          "down_residual_deg": -0.25,
+          "loo_residual_deg": 0.5055,
+          "final_pose_caption_error_deg": 0.3684
+        },
+        {
+          "label": "文科楼",
+          "id": "仙林/文科楼",
+          "ath_deg": 130.44,
+          "atv_deg": 11.97,
+          "proxy_xyz_m": [
+            -150.5778,
+            179.5968,
+            4.4294
+          ],
+          "centroid_ambiguity_m": 13.5574,
+          "residual_deg": 2.6275,
+          "yaw_residual_deg": -2.5841,
+          "down_residual_deg": 0.729,
+          "loo_residual_deg": 4.4512,
+          "final_pose_caption_error_deg": 2.6275
+        },
+        {
+          "label": "体育馆",
+          "id": "仙林/体育馆(旧馆)",
+          "ath_deg": -179.9,
+          "atv_deg": 6.02,
+          "proxy_xyz_m": [
+            -18.2163,
+            495.8071,
+            2.346
+          ],
+          "centroid_ambiguity_m": 15.384,
+          "residual_deg": 0.9581,
+          "yaw_residual_deg": -0.9623,
+          "down_residual_deg": -0.0437,
+          "loo_residual_deg": 1.5175,
+          "final_pose_caption_error_deg": 0.9581
+        },
+        {
+          "label": "图书馆",
+          "id": "仙林/图书馆",
+          "ath_deg": -13.02,
+          "atv_deg": 6.89,
+          "proxy_xyz_m": [
+            104.0983,
+            -193.6621,
+            5.8985
+          ],
+          "centroid_ambiguity_m": 21.968,
+          "residual_deg": 6.2177,
+          "yaw_residual_deg": -6.0987,
+          "down_residual_deg": 1.457,
+          "loo_residual_deg": 10.7419,
+          "final_pose_caption_error_deg": 6.2177
+        },
+        {
+          "label": "地生学科楼",
+          "id": "仙林/地理与生物信息学院",
+          "ath_deg": 82.3,
+          "atv_deg": 13.58,
+          "proxy_xyz_m": [
+            -167.2891,
+            40.4068,
+            7.8526
+          ],
+          "centroid_ambiguity_m": 7.037,
+          "residual_deg": 0.809,
+          "yaw_residual_deg": 0.2944,
+          "down_residual_deg": -0.7565,
+          "loo_residual_deg": 1.1623,
+          "final_pose_caption_error_deg": 0.809
+        },
+        {
+          "label": "计算机学科楼",
+          "id": "仙林/计算机学院、软件学院、网络空间安全学院",
+          "ath_deg": 105.6,
+          "atv_deg": 9.51,
+          "proxy_xyz_m": [
+            -246.8,
+            150.2012,
+            4.0577
+          ],
+          "centroid_ambiguity_m": 14.8836,
+          "residual_deg": 4.4265,
+          "yaw_residual_deg": 4.4823,
+          "down_residual_deg": -0.201,
+          "loo_residual_deg": 4.9535,
+          "final_pose_caption_error_deg": 4.4265
+        }
+      ],
+      "excluded_caption_reasons": {
+        "教工公寓": "Housing district; no unique historical roof.",
+        "电光学科楼B": "Historical wing identity not resolved to a unique current footprint.",
+        "光电学科楼": "Historical wing identity not resolved to a unique current footprint.",
+        "羊山湖公园": "Regional landmark, not a building.",
+        "金鹰商圈": "Regional landmark, not a building.",
+        "南京财经大学": "Regional landmark, not a building."
+      },
+      "peer_bearing_median_abs_deg": 4.2965,
+      "peer_angular_error_deg": {
+        "n": 5,
+        "median": 5.1431,
+        "p90": 7.4176,
+        "rmse": 5.5254,
+        "max": 7.4957
+      },
+      "viewer_north_hint_deg": 180,
+      "viewer_inverse_north_hint_abs_error_deg": 0.9508
+    }
+  }
+}
