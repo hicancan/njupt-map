@@ -204,7 +204,7 @@ def canopy_soffit(spec, forms):
 def portal_mesh(out, owner, spec, forms):
     """Draw circular cladding on mapped centres; report existing shaft volumes."""
     spans=forms[spec['shafts']]
-    (canopy,soffit,_),=forms[spec['canopy']]
+    (canopy,soffit,roof),=forms[spec['canopy']]
     if not spans or not all(low == 0 and low < high < soffit for _,low,high in spans):
         raise ValueError(f'{owner}: portal shafts must support the mapped roof')
     faces=spec['shaft_faces']
@@ -219,11 +219,13 @@ def portal_mesh(out, owner, spec, forms):
     strip_material=out.part(spec['reveal_material'])
     uv,transform=plan_frame(canopy,long_axis=True)
     lo,v0,hi,v1=uv.bounds
-    d=spec['reveal_projection_m']
+    d, recess = spec['reveal_projection_m'], spec['reveal_height_m']
+    if not (0 < d <= .20 and 0 < recess < (roof-soffit)/3):
+        raise ValueError("a portal reveal must remain a thin return below its mapped fascia")
     # Narrow shadow reveal beneath the south fascia; roof/threshold authored
     # geometry and the retained headroom are not rescaled for the picture.
     strip=affine_transform(box(lo+.1,v0-d,hi-.1,v0+d/4),transform)
-    base=soffit-spec['reveal_height_m']
+    base=soffit-recess
     walls(strip_material,strip,base,soffit,occlude_foot=False)
     flat(strip_material,strip,base,up=False)
     return spans

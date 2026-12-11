@@ -8,15 +8,15 @@
     "shaft_material": "alu-grey",
     "shaft_faces": 24,
     "reveal_material": "paint-grey",
-    "reveal_height_m": 0.15,
+    "reveal_height_m": 0.28,
     "reveal_projection_m": 0.12,
     "underside": {
       "field_material": "granite-grey",
       "carrier_material": "stone-dark-grey",
       "rib_material": "paint-grey",
       "edge_setback_m": 0.36,
-      "carrier_width_m": 0.43,
-      "carrier_drop_m": 0.22,
+      "carrier_width_m": 0.55,
+      "carrier_drop_m": 0.27,
       "rib_pitch_m": 0.67,
       "rib_width_m": 0.19,
       "rib_drop_m": 0.13

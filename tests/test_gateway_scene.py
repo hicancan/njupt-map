@@ -54,6 +54,11 @@ def test_south_portal_round_cladding_uses_all_eight_existing_shaft_centres():
         assert .54 < radius < .65
     reveal=out.unique['paint-grey'].positions
     assert max(y for _,_,y in reveal)==forms[spec['canopy']][0][1]
+    assert min(y for _,_,y in reveal)==pytest.approx(12.82)
+    tall=deepcopy(spec)
+    tall["reveal_height_m"]=.4
+    with pytest.raises(ValueError, match="thin return"):
+        portal_mesh(Built(spec['owner']), spec['owner'], tall, forms)
 
 
 def test_canopy_volume_keeps_one_deep_center_and_framed_wings_inside_the_same_roof():
@@ -70,7 +75,7 @@ def test_canopy_volume_keeps_one_deep_center_and_framed_wings_inside_the_same_ro
     assert all(center.intersection(m.plan).area < 1e-6 for m in ribs)
     assert all(carriers[i].plan.intersects(r.plan) for i in range(4)
                for r in ribs[i//2::2])
-    assert soffit.host.area > center.area and max(m.depth for m in soffit.members) == .22
+    assert soffit.host.area > center.area and max(m.depth for m in soffit.members) == .27
     assert sum(len(row)//3 for row in soffit.surfaces().values()) <= 450
     invalid = deepcopy(spec)
     invalid["underside"]["carrier_drop_m"] = 1.4
