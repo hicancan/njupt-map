@@ -6,10 +6,10 @@ f:close()
 assert(h.schema == 1)
 local solids, blocks, shaped = {}, {}, {}
 local function key(x,y,z) return x .. ":" .. y .. ":" .. z end
-local function insert(p, id)
+local function insert(p, id, covers)
 	local k = key(math.floor(p[1]/16), math.floor(p[2]/16), math.floor(p[3]/16))
 	if not blocks[k] then blocks[k] = {} end
-	table.insert(blocks[k], {p[1], p[2], p[3], id})
+	table.insert(blocks[k], {p[1], p[2], p[3], id, covers})
 end
 core.register_node("campus:landmark_collision", {
 	description = "Campus gateway solid", drawtype = "airlike", walkable = true,
@@ -42,6 +42,9 @@ for _, s in ipairs(h.subjects) do
 end
 local collision = core.get_content_id("campus:landmark_collision")
 for _, p in pairs(solids) do insert(p, collision) end
+-- No new collider when a covered old support is air (e.g. an existing opening).
+-- The compiler limits these substitutions to the same authored shaft volumes.
+for _, p in ipairs(h.covered or {}) do insert(p, collision, true) end
 for _, q in pairs(shaped) do
     local name = "campus:landmark_shape_" .. q[1]
     core.register_node(name, {
@@ -61,7 +64,8 @@ return function(data, area, lo, hi, air)
 						local x,y,z = item[1],item[2],item[3]
 						if x >= lo.x and x <= hi.x and y >= lo.y and y <= hi.y and z >= lo.z and z <= hi.z then
 							local i = area:index(x,y,z)
-							if data[i] == air then data[i] = item[4] end
+							local empty = data[i] == air
+							if (empty and not item[5]) or (not empty and item[5]) then data[i] = item[4] end
 						end
 					end
 				end

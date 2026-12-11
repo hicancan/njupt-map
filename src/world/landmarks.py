@@ -20,7 +20,7 @@ from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import flat, walls
 
 from src.map.authored import load_layers, project_local
-from src.map.gateway_scene import basin_walls
+from src.map.gateway_scene import basin_walls, portal_mesh, portal_specs
 from .format import read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
@@ -40,6 +40,8 @@ class Subject:
     blocks: tuple = ()  # Collidable filled bodies, separate from decorative surfaces.
     supports: tuple = ()
     wet_support: object | None = None
+    covered_supports: tuple = ()
+    original_materials: tuple = ()
 
 
 def referenced(node, keys):
@@ -55,6 +57,7 @@ def building_subjects(root, layers, local, vocabulary):
     # Role tags preserve separation even when a facade and a sign use the same paint.
     tagged = {k: replace(s, material="glyph:" + k) for k, s in signs.items()}
     vocab = {**vocabulary, "glyphs": tagged}
+    portals=portal_specs(root)
     specs = [(g, referenced(g, signs)) for p in sorted((root / "twin/buildings").glob("*.json"))
              if (g := read(p))]
     specs = [(g, r) for g, r in specs if r]
@@ -100,6 +103,8 @@ def building_subjects(root, layers, local, vocabulary):
                 # even when there are no parametric support stations in the grammar.
                 support = []
                 group = feature.get("observation_part")
+                portal=portals.get((owner,group))
+                original_materials=set(k for k,p in gate.unique.items() if p.positions and not k.startswith('glyph:'))
                 soffit = feature.get("slab_interval_m", [feature.get("soffit_m", 0)])[0]
                 for fid in g.get("observation_parts", {}).get(group, []):
                     for poly, low, high in per_id[owner][fid]:
@@ -107,14 +112,19 @@ def building_subjects(root, layers, local, vocabulary):
                             continue
                         finish = building.volume_finish(g, low, high) or {}
                         side = finish.get("wall", g.get("wall", "concrete-light"))
+                        support.append((poly, low, high))
+                        original_materials.update((side,finish.get("top",side)))
+                        if portal and fid==portal['shafts']:
+                            continue  # exact old support retained; original shafts now have circular cladding
                         walls(gate.part(side), poly, low, high)
                         flat(gate.part(finish.get("top", side)), poly, high)
                         if low > 0:
                             flat(gate.part(side), poly, low, up=False)
-                        support.append((poly, low, high))
+                covered=tuple(portal_mesh(gate,owner,portal,per_id[owner])) if portal else ()
                 yield Subject(f"colonnade/{owner}/{n}", [(k, np.array(p.positions))
                               for k, p in gate.unique.items() if p.positions and not k.startswith("glyph:")],
-                              owner, supports=tuple(support))
+                              owner, supports=tuple(support), covered_supports=covered,
+                              original_materials=tuple(sorted(original_materials)) if portal else ())
 
 
 def landscape_subjects(root, layers, local, vocab):
@@ -211,9 +221,10 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
         atlas.save(path)
         return palette
-    palette=atlas_for({mat for s in subjects if not s.wet_support for mat,_ in s.surfaces}, path)
+    palette=atlas_for({mat for s in subjects if not s.wet_support
+                      for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
-    records, occupied, solid, shaped = [], set(), set(), []
+    records, occupied, solid, shaped, covered = [], set(), set(), [], set()
 
     def ij(x, z):
         a, b = z-grid.z0, x-grid.x0
@@ -230,7 +241,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
 
     for number, subject in enumerate(subjects):
         override=None
-        if subject.wet_support:
+        if subject.wet_support or subject.covered_supports:
             # Do not shift every existing sign's UVs when a local wall adds a
             # material. Its atlas only contains the materials it actually uses.
             override=f"campus_landmark_palette_{number+1}.png"
@@ -323,6 +334,12 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     pos = x, y, z
                     if clear(pos):
                         solid.add(pos)
+                    elif (poly,low,high) in subject.covered_supports:
+                        j,i=ij(x,z)
+                        if (building_ids[j,i] == ids.index(subject.owner)
+                                and shell_bases[j,i] <= y < top[j,i]
+                                and y > max(ground[j,i],water[j,i])):
+                            covered.add(pos)
         if (wall := subject.wet_support) is not None:
             xmin,zmin,xmax,zmax=wall.plan.bounds
             for x in range(math.floor(xmin),math.ceil(xmax)):
@@ -352,6 +369,8 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     body = {"schema": 1, "subjects": records, "solid": sorted(solid)}
     if shaped:
         body["shaped"]=shaped
+    if covered:
+        body["covered"]=sorted(covered)
     (mod / "landmarks.json").write_text(json.dumps(body, separators=(",", ":"), ensure_ascii=False)+"\n",
                                         encoding="utf8")
     return body
