@@ -201,7 +201,7 @@
     "note": "临湖一侧有贴地砌石台基、沿弧伸出的小段浅色平台及其上的独立透空柱廊。台基承接平台，水沿原有岸线与石立面相接，悬出的平台不填为陆地。保留南门通廊与红围护定位。"
   },
   "mass_finishes": [
-    {"interval_m": [0, 12.88], "wall": "tile-warm-grey", "top": "tile-warm-grey"},
+    {"interval_m": [0, 12.88], "wall": "alu-grey", "top": "tile-warm-grey"},
     {"interval_m": [12.88, 13.1], "wall": "paint-grey", "top": "paint-grey"},
     {"interval_m": [13.1, 14.03], "wall": "concrete-light", "top": "concrete-light"},
     {
