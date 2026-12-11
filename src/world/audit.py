@@ -131,7 +131,7 @@ def spans(poly, extent):
                 yield j, a, b
 
 
-def source_reference(root):
+def source_reference(root, *, with_massing=False):
     root = Path(root)
     layers = load_layers(root, names=KINDS)
     origin = origin_of(layers)
@@ -187,6 +187,10 @@ def source_reference(root):
         forms[f["properties"]["building"]].append(f)
     identities = [""]
     building, roofs = np.zeros(size, "<u2"), np.full(size, -32768, "<i2")
+    if with_massing:
+        starts = np.zeros(size, "<i2")
+        form_starts = np.zeros(size, "<i2")
+        form_roofs = np.full(size, -32768, "<i2")
     for f in sorted(layers["buildings"], key=lambda f: f["properties"]["id"]):
         p = f["properties"]
         bid = p["id"]
@@ -215,6 +219,24 @@ def source_reference(root):
         flattened.flat[indices] = base
         k = len(identities)
         identities.append(bid)
+        if with_massing:
+            # Independent ascending sweep: fuse touching authored intervals
+            # from the lowest covered volume; start a new component only at
+            # a gap documented by the authored vertical sections.
+            form_roofs.flat[indices] = -32768
+            for rows, bottom, top in sorted(parts, key=lambda span: round(span[1])):
+                lo = base + 1 + round(bottom)
+                hi = base + 1 + max(3, round(top), round(bottom) + 1)
+                for j, a, b in rows:
+                    high = form_roofs[j, a:b]
+                    split = high < lo
+                    form_starts[j, a:b][split] = lo
+                    np.maximum(high, hi, out=high)
+            winner = indices[form_roofs.flat[indices] > roofs.flat[indices]]
+            building.flat[winner] = k
+            roofs.flat[winner] = form_roofs.flat[winner]
+            starts.flat[winner] = form_starts.flat[winner]
+            continue
         for rows, bottom, top in parts:
             # A positive thin slab still has one solid voxel at its rounded base.
             limit = base + 1 + max(3, round(top), round(bottom) + 1)
@@ -223,12 +245,41 @@ def source_reference(root):
                 win = high < limit
                 building[j, a:b][win] = k
                 high[win] = limit
-    return origin, extent, identities, surface, building
+    ref = (origin, extent, identities, surface, building)
+    return (*ref, starts, roofs) if with_massing else ref
 
 
-def audit(root, path, output, *, is_pack=True):
+def massing_delta(columns, starts, roofs):
+    if columns["base"].dtype != np.dtype("<i2") or columns["top"].dtype != np.dtype("<i2"):
+        raise ValueError("world massing requires signed 16 bit base and top")
+    return columns["base"] != starts, columns["top"] != roofs
+
+
+def require_massing(root, path):
+    """Fail closed before stamping or packing any generated world."""
+    h, columns = read_columns(path, False)
+    origin, extent, ids, _, bld, starts, roofs = source_reference(root, with_massing=True)
+    if (tuple(h[k] for k in ("x0", "z0", "w", "h")) != extent or
+            h["origin_easting_northing"] != list(origin) or h["building_ids"] != ids or
+            (columns["building"] != bld).any()):
+        raise ValueError("massing grid or building ownership differs from the authored forms")
+    bad_base, bad_top = massing_delta(columns, starts, roofs)
+    if (bad_base | bad_top).any():
+        j, i = np.argwhere(bad_base | bad_top)[0]
+        ident = ids[bld[j, i]]
+        raise ValueError(f"world massing differs from the covered authored spans: "
+                         f"{bad_base.sum()} bases, {bad_top.sum()} tops; first at {ident} "
+                         f"({h['x0']+i},{h['z0']+j}) expected [{starts[j,i]},{roofs[j,i]}), "
+                         f"got [{columns['base'][j,i]},{columns['top'][j,i]})")
+
+
+def audit(root, path, output, *, is_pack=True, check_massing=False):
     h, columns = read_columns(path, is_pack)
-    origin, extent, ids, ref_s, ref_b = source_reference(root)
+    if check_massing:
+        origin, extent, ids, ref_s, ref_b, starts, roofs = source_reference(root, with_massing=True)
+        bad_base, bad_top = massing_delta(columns, starts, roofs)
+    else:
+        origin, extent, ids, ref_s, ref_b = source_reference(root)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     if tuple(h[k] for k in ("x0", "z0", "w", "h")) != extent or h["origin_easting_northing"] != list(origin):
@@ -271,6 +322,10 @@ def audit(root, path, output, *, is_pack=True):
                   surface_mismatches=int(err_s.sum()), building_mismatches=int(err_b.sum()),
                   examples=samples, surfaces={name:int((s==i).sum()) for i,name in enumerate(SURF)},
                   images=["top.png", "surfaces.png", "buildings.png", "diff.png"])
+    if check_massing:
+        report.update(massing_base_mismatches=int(bad_base.sum()),
+                      massing_top_mismatches=int(bad_top.sum()))
+        report["passed"] = report["passed"] and not bool((bad_base | bad_top).any())
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     return report
 
@@ -282,9 +337,10 @@ def main(argv=None):
     group.add_argument("--pack", type=Path)
     group.add_argument("--columns", type=Path, help="directory containing generated campus.json and campus.bin")
     parser.add_argument("--output", type=Path, default=Path("build/world/audit"))
+    parser.add_argument("--require-massing", action="store_true", help="also check every authored solid's base/top span")
     args = parser.parse_args(argv)
     report = audit(args.root, args.columns or args.pack or Path("build/world/world.pack"), args.output,
-                   is_pack=args.columns is None)
+                   is_pack=args.columns is None, check_massing=args.require_massing)
     print(json.dumps(report, ensure_ascii=False))
     return 0 if report["passed"] else 1
 
