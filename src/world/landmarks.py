@@ -227,6 +227,11 @@ def shaped_rooms(unit, level, dry_level, clear):
     return [[list(node), boxes] for node, boxes in sorted(out.items())]
 
 
+def _obj_point(anchor, vertex):
+    e,n,u = vertex
+    return tuple(round(float(v),4) for v in (anchor[0]-e,u-anchor[1],n-anchor[2]))
+
+
 def write_obj(path, rows, anchor, palette):
     """Twin RH east/north/up -> OBJ RH (-east,up,north). Irrlicht flips OBJ X on load."""
     lines = [f"vt {(i+.5)/len(palette):.8f} .5" for i in range(len(palette))]
@@ -236,8 +241,8 @@ def write_obj(path, rows, anchor, palette):
         uv = palette.index(mat) + 1
         for triangle in triangles:
             indices = []
-            for e, n, u in triangle:
-                point = tuple(round(float(v), 4) for v in (anchor[0]-e, u-anchor[1], n-anchor[2]))
+            for vertex in triangle:
+                point = _obj_point(anchor,vertex)
                 if point not in vertices:
                     vertices[point] = len(vertices) + 1
                     lines.append("v %.4f %.4f %.4f" % point)
@@ -246,6 +251,41 @@ def write_obj(path, rows, anchor, palette):
                 faces.append("f " + " ".join(f"{i}/{uv}" for i in indices))
     path.write_text("\n".join(lines + faces) + "\n", encoding="ascii")
     return len(faces)
+
+
+def write_tiled_obj(path, rows, anchor, uv_m):
+    """One material buffer per shared tile. Face normals keep voxel-like hard edges."""
+    vertices, uvs, normals = {}, {}, {}
+    faces, count = [], 0
+
+    def index(table, value):
+        return table.setdefault(value,len(table)+1)
+
+    # Luanti assigns tiles in first OBJ group order (no MTL file is needed).
+    tiles = []
+    for mat, triangles in rows.items():
+        first = True
+        for tri, tex in zip(triangles,uv_m[mat],strict=True):
+            a,b,c = xyz = np.array([_obj_point(anchor,p) for p in tri])
+            normal = np.cross(b-a,c-a)
+            length = np.linalg.norm(normal)
+            if not length:
+                continue
+            if first:
+                faces.append(f"g {mat}")
+                tiles.append(mat)
+                first = False
+            ni = index(normals,tuple(np.round(normal/length,6)))
+            faces.append("f " + " ".join(
+                f"{index(vertices,tuple(p))}/{index(uvs,tuple(np.round(uv,5)))}/{ni}"
+                for p,uv in zip(xyz,tex,strict=True)))
+            count += 1
+    if not 1 <= len(tiles) <= 6:
+        raise ValueError("a Luanti mesh node requires one to six populated material groups")
+    header = [*("v %.4f %.4f %.4f" % p for p in vertices),
+              *("vt %.5f %.5f" % p for p in uvs), *("vn %.6f %.6f %.6f" % p for p in normals)]
+    path.write_text("\n".join(header+faces)+"\n",encoding="ascii")
+    return count,tiles
 
 
 def anchors(e, n, u):
@@ -275,6 +315,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(canopy_subjects(root, layers, local))
     subjects.extend(Subject(f"gatehouse/{g.name}", [(m,np.asarray(a)) for m,a in g.surfaces.items()],
                             gatehouse=g) for g in gatehouses(root,layers,local))
+    material_tiles = read(mod/"materials.json")["materials"] if any(s.gatehouse for s in subjects) else {}
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -330,7 +371,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                                  ids.index(subject.owner), level)
             subject = replace(subject, surfaces=[(m, np.asarray(a)) for m, a in roof.items()])
             means = np.concatenate([a for _, a in subject.surfaces])
-        if subject.wet_support or subject.covered_supports or subject.soffit or subject.gatehouse:
+        if subject.wet_support or subject.covered_supports or subject.soffit:
             # Keep local material projections from touching every other attachment's UVs.
             override=f"campus_landmark_palette_{number+1}.png"
             subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
@@ -358,11 +399,18 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             else:
                 raise ValueError("sign cannot clear its voxel facade within 3 m: " + subject.name)
         groups = defaultdict(lambda: defaultdict(list))
+        texcoords = defaultdict(lambda: defaultdict(list))
         for mat, a in subject.surfaces:
-            for tri in (a + offset + np.array([-.5, -.5, level+.5])).reshape((-1, 3, 3)):
+            triangles = (a + offset + np.array([-.5, -.5, level+.5])).reshape((-1, 3, 3))
+            uv_m = (np.asarray(subject.gatehouse.uv_m[mat]).reshape((-1,3,2))
+                    if subject.gatehouse else (None for _ in triangles))
+            for tri, uv in zip(triangles,uv_m,strict=True):
                 # Each small source is mapblock-local so distant mapblocks cannot cull a sign.
                 e, n, u = tri.mean(axis=0)
-                groups[math.floor(e/8), math.floor(n/8), math.floor(u/8)][mat].append(tri)
+                key = math.floor(e/8),math.floor(n/8),math.floor(u/8)
+                groups[key][mat].append(tri)
+                if uv is not None:
+                    texcoords[key][mat].append(uv)
         parts = []
         for key, rows in sorted(groups.items()):
             points = np.concatenate([t for seq in rows.values() for t in seq])
@@ -379,8 +427,16 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 raise ValueError("no empty anchor for " + subject.name)
             occupied.add(pos)
             model = f"campus_landmark_{len(occupied):03d}"
-            faces = write_obj(mod / "models" / (model+".obj"), rows, pos, subject_palette)
-            parts.append({"model": model, "pos": list(pos), "triangles": faces})
+            destination = mod/"models"/(model+".obj")
+            if subject.gatehouse:
+                faces,mats = write_tiled_obj(destination,rows,pos,texcoords[key])
+                # Colour the windows without making new sightlines into the staff volume.
+                tiles = [material_tiles[k]["texture"] + ("^[noalpha" if material_tiles[k]["kind"]=="glass" else "")
+                         for k in mats]
+                parts.append({"model":model,"pos":list(pos),"triangles":faces,"tiles":tiles})
+            else:
+                faces = write_obj(destination,rows,pos,subject_palette)
+                parts.append({"model": model, "pos": list(pos), "triangles": faces})
         for ex, no, angle, dx, dz, w, d, h in subject.blocks:
             c, s = math.cos(angle), math.sin(angle)
             ex, no = ex+dx*c-dz*s, no+dx*s+dz*c

@@ -33,3 +33,16 @@ PYTHONPATH=. python experiments/gate-scene/audit_booth.py \
 
 包对照只允许增加一个门房附件及其局部实体。真实的向北 W 与机内
 固定视角图另验；静态测距不能替代玩家试走。
+
+## 统一方块材质
+
+`xl_gro_nmwai/b` 的近景可见屋角的硬转折和浅色细砖缝。这一轮不量新
+平面或改屋高：保留原面数、锚点和碰撞，用与其他体素相同的原生材质
+图块（64 像素/米）取代没有纹理的局部色块。大墙、压边、暗屋面和蓝灰
+窗按原材料分别绑定；用硬法线保留旧几何的直角，窗不透视未知室内。
+墙砖尺度按共用游戏画风处理，不把老照片的单块砖缝当精确测量。
+实现使用 [Luanti OBJ 材质组](https://docs.luanti.org/for-creators/models/obj-spec/)；
+没有额外下载的材质图片。
+
+`PYTHONPATH=. python experiments/gate-scene/audit_booth_finish.py BEFORE AFTER`
+核对确切发布包，逐面比对原位置、绕序、碰撞和纹理映射密度。

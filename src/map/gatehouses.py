@@ -1,5 +1,5 @@
 """Low gatehouses: one basin-relative author plan for rendering and collision."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 
 from shapely import union_all
@@ -16,6 +16,7 @@ class Gatehouse:
     plan: object
     surfaces: dict
     volumes: tuple
+    uv_m: dict = field(default_factory=dict)
 
 
 def _render(spec, frame):
@@ -81,7 +82,8 @@ def _render(spec, frame):
     if plan.geom_type != "Polygon" or plan.area > 120:
         raise ValueError("gatehouse wings must form one compact unit")
     surfaces = {p.material:p.positions for p in parts.values() if p.positions}
-    return Gatehouse(spec["id"],plan,surfaces,tuple(volumes))
+    uv_m = {p.material:p.uvs for p in parts.values() if p.positions}
+    return Gatehouse(spec["id"],plan,surfaces,tuple(volumes),uv_m)
 
 
 def gatehouses(root, layers, local):
