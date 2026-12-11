@@ -48,6 +48,29 @@ def paint_cells(poly, grid):
         yield x0+int(i), z0+int(j), int(masks[j, i])
 
 
+def observed_crossings(spec, anchors):
+    """Original paint geometry; metre offsets are east/north from an authored place.
+
+    The first and last stations delimit stripe *centres*. An optional normalized
+    station series preserves observed phase without baking in a list of meshes.
+    Raster and Luanti still decide where ink can be drawn, never collision.
+    """
+    for entry in spec["crossings"]:
+        centre = anchors[entry["anchor"]]
+        start, end = (np.array([centre.x, centre.y]) + offset for offset in entry["ends_m"])
+        axis = end - start
+        stations = np.asarray(entry["fraction"], dtype=float)
+        width, depth = entry["span_m"], entry["paint_m"]
+        if (len(stations) < 2 or stations[0] != 0 or stations[-1] != 1
+                or not np.isfinite(stations).all() or not (np.diff(stations) > 0).all()
+                or not (0 < depth < width) or not np.linalg.norm(axis) > 0):
+            raise ValueError("invalid observed crossing dimensions or stations")
+        side = np.array([-axis[1], axis[0]]) / np.linalg.norm(axis) * width / 2
+        for t in stations:
+            point = start + t * axis
+            yield LineString([point - side, point + side]).buffer(depth / 2, cap_style="flat")
+
+
 def fixture_models(root, mod, used):
     """Compile only the shared templates actually instanced, not a mesh per bicycle."""
     from .landmarks import write_obj
@@ -130,6 +153,15 @@ def build_facilities(root, mod, layers, origin, grid, ground, surf, bld):
                 for t in np.arange(start, line.length, 1.45):
                     p1, _ = at(line,t,-1.45); p2, _ = at(line,t,1.45)
                     stroke(LineString([p1,p2]).buffer(.22,cap_style="flat"), {4}, k)
+
+    # Independently registered street paint can fall outside the campus boundary
+    # (the south entrance meets the municipal road). Do not generalize nearby
+    # dashed centrelines or drop the asphalt/building/water eligibility checks.
+    observed = read("road-markings")
+    anchors = {f["properties"]["id"]: local(shape(f["geometry"])) for f in layers["places"]
+               if f["geometry"] and f["geometry"]["type"] == "Point"}
+    for poly in observed_crossings(observed, anchors):
+        stroke(poly, {4}, "observed_crossing")
 
     sport = sports.layout(layers, local, rules, read("sports"))
     for material, polygon, _ in sport.faces:
