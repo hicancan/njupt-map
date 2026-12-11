@@ -47,6 +47,7 @@ local C = {
     water = finishes.water, glass = finishes.glass, slab = finishes.slab,
 }
 local SURF = finishes.ground
+local finished = dofile(path .. "/finished.lua")(path, SURF)
 
 local interiors, interior_base = dofile(path .. "/interiors.lua")(path, C.slab, H)
 
@@ -85,12 +86,14 @@ core.register_on_generated(function(minp, maxp, seed)
 	for z = minp.z, maxp.z do
 		for x = minp.x, maxp.x do
 			local g, wl, s, k, base, top = column(x, z)
+			local f = finished(x,z)
+			if f then g = f[1] end
 			local floor = g + 1
 			for y = minp.y, maxp.y do
 				local id = C.air
 				if y < g - 3 then id = C.stone
 				elseif y < g then id = C.dirt
-				elseif y == g then id = SURF[s] or C.grass
+				elseif y == g then id = f and f[2] or SURF[s] or C.grass
 				elseif wl and wl > -32768 and y <= wl then id = C.water
 				elseif k > 0 and y >= base and y < top then
 					local h = y - floor
