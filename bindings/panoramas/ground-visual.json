@@ -1,6 +1,177 @@
 {
   "schema": "campus-ground-resection/1",
   "scenes": {
+    "xl_gro_jiao1x": {
+      "xy_m": [
+        -57.06004,
+        -720.17788
+      ],
+      "z_m": null,
+      "heading_deg": 271.75784,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_jiao1x",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/教1",
+        "仙林/教2",
+        "仙林/行政楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 1.09651,
+        "rms": 1.54324,
+        "p90": 2.25587,
+        "max": 2.50381
+      },
+      "holdout_angle_deg": {
+        "n": 3,
+        "median": 4.55416,
+        "rms": 5.51781,
+        "p90": 7.35803,
+        "max": 8.059
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/教2/179#27",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 0.51568
+        },
+        {
+          "feature": "form/仙林/教2/180#27",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 0.42174
+        },
+        {
+          "feature": "form/仙林/教2/181#15",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 2.50381
+        },
+        {
+          "feature": "form/仙林/教2/181#8",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 1.67735
+        },
+        {
+          "feature": "form/仙林/教1/175#4",
+          "role": "holdout",
+          "group": "teach1",
+          "deg": 2.3772
+        },
+        {
+          "feature": "form/仙林/教1/175#29",
+          "role": "holdout",
+          "group": "teach1",
+          "deg": 4.55416
+        },
+        {
+          "feature": "form/仙林/行政楼/455#17",
+          "role": "holdout",
+          "group": "administration",
+          "deg": 8.059
+        }
+      ],
+      "rank": 3,
+      "limit": "Perspective eaves and six-sided simplified volumes are proxies; not all measured physical facade breaks are individually represented. Holdouts never used in the fit. Heights have no independent ground ties. Horizontal result diagnostic only.",
+      "input_sha256": "455e1ec78adf8562b56855fd01cd65beae0e36fcfc3f4c4382665c34a211ac38"
+    },
+    "xl_gro_jiao3d": {
+      "xy_m": [
+        56.61004,
+        -577.08516
+      ],
+      "z_m": null,
+      "heading_deg": 181.82678,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_jiao3d",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4",
+        "仙林/圆楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 1.09202,
+        "rms": 2.85567,
+        "p90": 4.3042,
+        "max": 5.42126
+      },
+      "holdout_angle_deg": {
+        "n": 5,
+        "median": 2.13551,
+        "rms": 2.38311,
+        "p90": 3.39554,
+        "max": 3.59367
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/圆楼/南门方柱#7",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 3.59367
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#5",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 2.13551
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#3",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 0.14682
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#1",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 1.14012
+        },
+        {
+          "feature": "form/仙林/教2/180#11",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 5.42126
+        },
+        {
+          "feature": "form/仙林/教3/184#42",
+          "role": "fit",
+          "group": "teach3",
+          "deg": 0.48631
+        },
+        {
+          "feature": "form/仙林/教3/184#35",
+          "role": "fit",
+          "group": "teach3",
+          "deg": 0.33256
+        },
+        {
+          "feature": "form/仙林/教4/190#16",
+          "role": "holdout",
+          "group": "teach4",
+          "deg": 3.09833
+        },
+        {
+          "feature": "form/仙林/教2/180#22",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 1.69773
+        }
+      ],
+      "rank": 3,
+      "limit": "A shaft or model-block corner is a physical proxy, not a cadastral survey reference. Test only horizontal bearings; no height or supported_pose. Ground feet of teaching-2/3/4 are obscured at several vertices. Do not transfer roof height into an eye-height tie.",
+      "input_sha256": "30414b0fea451255d80bea79d4fb8f6ae807f8c3eabf0ce7d3f888dd2d140100"
+    },
     "xl_gro_nm": {
       "xy_m": [
         59.64092,

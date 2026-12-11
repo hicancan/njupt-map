@@ -1,0 +1,128 @@
+{
+  "scene": "xl_gro_jiao1x",
+  "face_sha256": {
+    "f": "7e230a52969114a8517f8da75a72373c8ba96a0647d5606dd723802d4902514a",
+    "r": "d594eac9b3c94a4c039bdb5ba9d453986e07d577494b9fb813bba5d9eef4b875",
+    "b": "c01d7666a3302b9ef6c53c2741502fda85651633187c22fbc556125a233de51c",
+    "l": "786db8a8c285e0dbcdc2e752b8cdf522fb95dc36bd1f85a830886b31f9c006c6"
+  },
+  "width": 3584,
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "fit_kind": "bearing_xy",
+  "seed_xyz_m": [
+    -52,
+    -710,
+    -14.8334
+  ],
+  "building_ids": [
+    "仙林/教1",
+    "仙林/教2",
+    "仙林/行政楼"
+  ],
+  "basis": "Left and right fronts and the recessed rear face of the teaching-2 southern court are used for resection. In the right cube face the front inside corners are the return in the lateral wings; recessed inner wall meets stair towers to either side. Distinct building-1 western silhouette and administration northern east return are held out as whole buildings. On the left cube, the outer point chosen is the corner at the start of the front facade, not the west edge of the separate closer administration tower.",
+  "limit": "Perspective eaves and six-sided simplified volumes are proxies; not all measured physical facade breaks are individually represented. Holdouts never used in the fit. Heights have no independent ground ties. Horizontal result diagnostic only.",
+  "authored_inputs_sha256": {
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066"
+  },
+  "controls": [
+    {
+      "feature_id": "form/仙林/教2/179#27",
+      "group": "teach2",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        830.54,
+        1153.1
+      ],
+      "world_xy_m": [
+        -79.13548,
+        -674.77363
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教2/180#27",
+      "group": "teach2",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        2788.3,
+        1099.34
+      ],
+      "world_xy_m": [
+        -32.5149,
+        -678.37698
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教2/181#15",
+      "group": "teach2",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        1206.86,
+        1318.86
+      ],
+      "world_xy_m": [
+        -81.1148,
+        -649.57761
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教2/181#8",
+      "group": "teach2",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        2353.74,
+        1327.82
+      ],
+      "world_xy_m": [
+        -29.93468,
+        -648.97373
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教1/175#4",
+      "group": "teach1",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        275.02,
+        1045.58
+      ],
+      "world_xy_m": [
+        -28.85287,
+        -695.77943
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教1/175#29",
+      "group": "teach1",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        3303.5,
+        1027.66
+      ],
+      "world_xy_m": [
+        -27.05007,
+        -751.76644
+      ]
+    },
+    {
+      "feature_id": "form/仙林/行政楼/455#17",
+      "group": "administration",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        2013.26,
+        1265.1
+      ],
+      "world_xy_m": [
+        -58.23128,
+        -809.25221
+      ]
+    }
+  ]
+}

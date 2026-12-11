@@ -1,0 +1,154 @@
+{
+  "scene": "xl_gro_nmgc",
+  "scope": "independent diagnostic; not a released camera or terrain correction",
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "source_face_sha256": {
+    "xl_gro_nmgc_f": "3fb77c34324c943f42f64f12215affde4262a6717f37c93b4dc3e3595eed9ebb",
+    "xl_air_nanmen_d": "7cfee9cefa248c4f8ab7d5cb9cdf1fa79fef9a5e0888bc788a8964112d2eff9c"
+  },
+  "coordinate_convention": "Integer pixel centre; numbers for f are on 896-square resampling, d on 1000-square resampling. Georegister with the existing affine from gate-road-controls. Two picked aerial points define each cross-stripe line. Intersect a ground pan ray with the line in XY. Stripe crosses an inset rectangle on both sides in the ground image and the overhead, and they repeat at approx 4.44m. Stripe picks did not use pillar residuals or heights.",
+  "stripes_nearest_first": [
+    {
+      "nadir_uv_1000": [
+        [
+          220.587,
+          489.042
+        ],
+        [
+          226.377,
+          460.843
+        ]
+      ],
+      "front_uv_896": [
+        447.5,
+        533.5
+      ],
+      "station_m": 5.53448,
+      "relative_height": -1.29374,
+      "horizontal_world_m": [
+        56.6146,
+        -753.7348
+      ],
+      "ground_dem_m": -17.15025,
+      "eye_if_DEM_m": -15.85651,
+      "tan_ray_elevation": -0.23376012492138568
+    },
+    {
+      "nadir_uv_1000": [
+        [
+          199.349,
+          484.416
+        ],
+        [
+          205.138,
+          456.217
+        ]
+      ],
+      "front_uv_896": [
+        447.5,
+        477
+      ],
+      "station_m": 9.93666,
+      "relative_height": -1.05457,
+      "horizontal_world_m": [
+        56.5346,
+        -749.3334
+      ],
+      "ground_dem_m": -17.12557,
+      "eye_if_DEM_m": -16.071,
+      "tan_ray_elevation": -0.10612924161045072
+    },
+    {
+      "nadir_uv_1000": [
+        [
+          178.11,
+          479.791
+        ],
+        [
+          183.417,
+          451.486
+        ]
+      ],
+      "front_uv_896": [
+        447.5,
+        455.5
+      ],
+      "station_m": 14.47077,
+      "relative_height": -0.83786,
+      "horizontal_world_m": [
+        56.4522,
+        -744.8
+      ],
+      "ground_dem_m": -17.10016,
+      "eye_if_DEM_m": -16.2623,
+      "tan_ray_elevation": -0.05790022106331524
+    },
+    {
+      "nadir_uv_1000": [
+        [
+          156.389,
+          475.059
+        ],
+        [
+          162.178,
+          446.86
+        ]
+      ],
+      "front_uv_896": [
+        447.5,
+        444
+      ],
+      "station_m": 18.84107,
+      "relative_height": -0.60629,
+      "horizontal_world_m": [
+        56.3728,
+        -740.4304
+      ],
+      "ground_dem_m": -17.07566,
+      "eye_if_DEM_m": -16.46937,
+      "tan_ray_elevation": -0.03217928902081544
+    },
+    {
+      "nadir_uv_1000": [
+        [
+          134.668,
+          470.328
+        ],
+        [
+          140.94,
+          442.234
+        ]
+      ],
+      "front_uv_896": [
+        447.5,
+        437.5
+      ],
+      "station_m": 23.21427,
+      "relative_height": -0.41007,
+      "horizontal_world_m": [
+        56.2933,
+        -736.0579
+      ],
+      "ground_dem_m": -17.05115,
+      "eye_if_DEM_m": -16.64108,
+      "tan_ray_elevation": -0.017664714853271736
+    }
+  ],
+  "calibration": "Reuses independently measured shaft plumbs and bollard-based XY/yaw from gate-plaza-result. The five stripe positions are new controls, not part of the pre-existing fit.",
+  "fit": "tan(ray elevation)=slope - eye_height/(distance+offset); free along-axis offset absorbs horizontal registration error. Fits only five observed stripes, no pillar heights.",
+  "floating_origin_fit": {
+    "rise_per_m": 0.04754077938471021,
+    "grade_angle_deg": 2.7218366835703156,
+    "eye_above_slope_m": 1.4949771654183142,
+    "range_offset_m": -0.21968024010229656,
+    "jackknife_angles_deg": [
+      2.8196259223313866,
+      2.7926270414417322,
+      2.709200500328766,
+      2.6804258239647765,
+      2.770883215694512
+    ]
+  },
+  "source_DEM_grade_angle_deg": 0.3211528176592915,
+  "boundary": "Five ground stripes share one plane; these are not independent feature groups for the release gate. Camera vertical depends on old plumbs; aerial mapping is extrapolated beyond its fitted lawn/basin. A comparable fit on ground survey points is needed before adopting a grade correction."
+}

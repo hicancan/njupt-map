@@ -1,0 +1,225 @@
+{
+  "source_commit": "85768499bc303656574d180da65413a133bb1f40",
+  "source_id": "xl_gro_dongmen",
+  "width": 3200,
+  "crop_origin_pixel": 1024,
+  "results_preview_width": 900,
+  "source_tiles_by_path": {
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_1.jpg": "6bcc163c9f0454f6c64a84c0e948dc97e4471864",
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_2.jpg": "ec3f9e50912a3f974f80745f1074e5a1f6360d6d",
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_3.jpg": "e4787a158da66cddaed481a9d8f857636fef97a3",
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_4.jpg": "880791f0c283a9c79c3dabaadb7f01231cbe178f",
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_5.jpg": "891b4d3220409e03b405571003f00654633fb72a",
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_6.jpg": "9c3c23f2b66e350776a1a6fcb759ff583cf8f6cb",
+    "panos/xl_dongmen.tiles/b/l3/3/l3_b_3_7.jpg": "b67fdbbc2ef172c320b45e6cf2a436057db11f6e",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_1.jpg": "f3e3ba7060f9f5b8a9d409fce723ad854967a87a",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_2.jpg": "c10045ce5906f327b3b4fadfd688428715a65a9a",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_3.jpg": "c033b2400e87a1ceafb600a49a745abd7eb09183",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_4.jpg": "872df233562da57d42c99512fc359b7aaad1358a",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_5.jpg": "25800e1c98db9a84e6f9b039d50c1b6c7e73944c",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_6.jpg": "a3acd237655bcb031c866635158afc785b1b0dc2",
+    "panos/xl_dongmen.tiles/b/l3/4/l3_b_4_7.jpg": "0e371e999fdb85521539ff9a2664b1208b0cfc5a",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_1.jpg": "6a55963c2af26519063e879a9c1e9a906ae5745e",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_2.jpg": "c54b2780bcf986865b461e71cdb4fb56c20e5410",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_3.jpg": "a5a838a71db193c199ccdb5dac87ffadfa631f50",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_4.jpg": "924db70b047fb28b800188ce99274a4ee1da7896",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_5.jpg": "69951cd6ad9f455fd443209aefea8ad9230b3990",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_6.jpg": "7f013d09ec99a85a1fd35a4c83c380ee9afb8cbf",
+    "panos/xl_dongmen.tiles/f/l3/3/l3_f_3_7.jpg": "7eb8b73210b04b5234be05cf90688f555401b354",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_1.jpg": "025c34b4af53c81a73921565f6880234e7e520c0",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_2.jpg": "9bdc8225af4d33fa8a95f8a02084f9baad6a7cf6",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_3.jpg": "770dbd37185ba886c761051b18407688d2783206",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_4.jpg": "97e3b42c9929515949cf9e30ad1f7cf7293d1121",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_5.jpg": "64b24349564cbc24f7c36d7f213ffa27fdf83516",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_6.jpg": "c6dee73d33edd2bcb7f166db7d899ca0550877f3",
+    "panos/xl_dongmen.tiles/f/l3/4/l3_f_4_7.jpg": "f31c0ad22b21bb82179399271b07bb54dc252535",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_1.jpg": "217db4077aef02a7d2c953f5591ba1801417ced3",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_2.jpg": "cf832e2acb5dfd065dd5571f197d206f98382171",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_3.jpg": "0f6abc6ffcb0c99976f2edef6a90842c6a1bbb1e",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_4.jpg": "ba088b8376f84e68f697a8cad816d965fdb18f51",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_5.jpg": "d6755f4322b4aad010a32e5bf841e6fe402179cc",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_6.jpg": "80493015c350c084e13305dea550bd4164b6253f",
+    "panos/xl_dongmen.tiles/l/l3/3/l3_l_3_7.jpg": "9495ab442bf03cafc0c330f5b0ea231704adb6dc",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_1.jpg": "451c7b971e25f2ac2c00b6fb26f0bf433ef5c442",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_2.jpg": "e94f2ee8c9c3e165ec15dd8ea6a4cb44d1a52bd5",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_3.jpg": "7b3605568aa73938fc120c1d638bef7ca508658a",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_4.jpg": "032e3849c9941cb6b16574c954db3fec6c0a1aca",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_5.jpg": "c857cee16a248ee33fecd1d171051d6b2f5a824d",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_6.jpg": "fec88555e9a3bd297e9152e04d7fd26713620737",
+    "panos/xl_dongmen.tiles/l/l3/4/l3_l_4_7.jpg": "1abea8768e9dba521bf252518f782600f8be059e",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_1.jpg": "57735191b42f59ce95c30f7c34f00fba7ad77931",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_2.jpg": "b9489e0d671016774d229e0eca17c82b61da94a7",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_3.jpg": "be058c4b5864a2a853df3b28113206fa5cdbefcc",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_4.jpg": "763776e3f8bfb541a5cf20e59e3026f0c89d28d0",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_5.jpg": "5085163189949d303fa49652d8652e27d7cc4ecb",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_6.jpg": "5f1eef0e7a02a53cf10bd1a174cce9f63f5ae16b",
+    "panos/xl_dongmen.tiles/r/l3/3/l3_r_3_7.jpg": "b25d9842edc9ecbbd31f2203c342eb1823b22dea",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_1.jpg": "2230367388278c7128c4bfb4b842ec086a503fec",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_2.jpg": "e95bd37ba47d699388b459979f7a74f285d16fdb",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_3.jpg": "3337dda5e2506d90b4c2bd1fdc9bb5157d1fe6b8",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_4.jpg": "44f49e53cf589fa67ab15f8f3882ab74289e56ea",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_5.jpg": "fd625377ee5b5d927af5ed5085ee476249dfaf8b",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_6.jpg": "0e236976108e54d24e2b2ce838db84630826491a",
+    "panos/xl_dongmen.tiles/r/l3/4/l3_r_4_7.jpg": "58b857e5b299a487b72b206bc1f987242d79c335"
+  },
+  "files_sha256": {
+    "map/layers/ways.geojson": "b5452f2259654f58fd737b1c218970a181c38389a5c587ac1ff4b6c589d73123",
+    "map/layers/places.geojson": "197e2bd6ca9d7d331593da486f32c1f3e41767e2a9a5eef510fa809ec057ac03",
+    "twin/landscape/gates.json": "9462ad531f1fe821d15fa814e904e5cd434b3a8a9d54362ca58c526e6fa3ff78"
+  },
+  "manually_bounded_curb_search_ranges": {
+    "r": [
+      [
+        10,
+        180,
+        -0.233,
+        250
+      ],
+      [
+        676,
+        875,
+        0.248,
+        65.3
+      ]
+    ],
+    "l": [
+      [
+        12,
+        116,
+        -0.248,
+        247.8
+      ],
+      [
+        510,
+        880,
+        0.232,
+        66
+      ]
+    ]
+  },
+  "independent_end_vanishing_points": {
+    "r": {
+      "lines": [
+        {
+          "m": -0.23191599688877343,
+          "b": 249.76501598824646,
+          "n": 57,
+          "n_samples": 57,
+          "rms_px": 0.36923089217838556
+        },
+        {
+          "m": 0.2468273605235851,
+          "b": 66.03715380317676,
+          "n": 67,
+          "n_samples": 67,
+          "rms_px": 0.3262426497739052
+        }
+      ],
+      "vp_900": [
+        383.77109434610577,
+        160.76236006587382
+      ],
+      "ath_deg": 81.68990127992004,
+      "atv_deg": -0.09293303094182578
+    },
+    "l": {
+      "lines": [
+        {
+          "m": -0.2492997198879547,
+          "b": 248.0487394957983,
+          "n": 35,
+          "n_samples": 35,
+          "rms_px": 0.37777385461952373
+        },
+        {
+          "m": 0.23382428533962749,
+          "b": 65.03645318646724,
+          "n": 124,
+          "n_samples": 124,
+          "rms_px": 0.30654323861103744
+        }
+      ],
+      "vp_900": [
+        378.8101694990722,
+        153.61147034897095
+      ],
+      "ath_deg": -98.92755137784248,
+      "atv_deg": -0.9921316845255086
+    }
+  },
+  "azimuth_only": {
+    "right_face_towards_east_assumed": 338.00458174612714,
+    "left_face_towards_west_assumed": 338.62203440388964,
+    "unresolved_180_deg_flip": true,
+    "right_left_antipodal_error_deg": 0.6174526577624988,
+    "reference_road_azimuths_deg": [
+      59.69448302604716,
+      60.845056064039575,
+      59.13412614066609,
+      59.64418073206786,
+      60.45859768659343
+    ]
+  },
+  "plumb": {
+    "lines": [
+      {
+        "face": "b",
+        "pixels": [
+          [
+            1260.6555555555553,
+            1156.8333333333333
+          ],
+          [
+            1268.8333333333333,
+            1949.7222222222222
+          ]
+        ],
+        "role": "fit"
+      },
+      {
+        "face": "b",
+        "pixels": [
+          [
+            1953.2777777777776,
+            1448.388888888889
+          ],
+          [
+            1960.3888888888887,
+            1892.8333333333333
+          ]
+        ],
+        "role": "fit"
+      },
+      {
+        "face": "r",
+        "pixels": [
+          [
+            529.2777777777777,
+            1565.7222222222222
+          ],
+          [
+            531.0555555555555,
+            1711.5
+          ]
+        ],
+        "role": "holdout"
+      }
+    ],
+    "pitch_roll_deg": [
+      -0.7548910839136582,
+      -0.7485594199747646
+    ],
+    "withheld_plane_deviation_deg": [
+      1.62441
+    ]
+  },
+  "east_gate_map_marker_xy_m": [
+    404.0230895698769,
+    303.1238012686372
+  ],
+  "marker_to_authored_approach_centreline_m": 16.509188822741834,
+  "reason": "Road vanishing direction can constrain heading if orientation and street identity are known, not longitudinal position. East pier pair is explicitly inferred, no surveyed direct controls for the stair, kerbs, cabinet or field fence were identified. No incoming aerial ray, no surveyed ground control or withheld heights. Do not substitute the gate label, inferred pier positions, road centreline or athlete-court edge for camera location.",
+  "pose_status": "unresolved",
+  "new_supported_poses": 0,
+  "absolute_position_and_height": null
+}

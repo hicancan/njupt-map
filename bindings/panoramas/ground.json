@@ -4,7 +4,7 @@
     "scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
     "aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
     "runtime-reference.json": "5b8bd0070389c1a702b641f28ec01c4cba00e5dc36eaea2727c3bffff102aad4",
-    "ground-visual.json": "73e1f87c9d6be2a943904890dd40591d28d2027453c8fe9d7780ecfe6678b229"
+    "ground-visual.json": "47c9b3af354c00540abb609b748639372ab8efc0a63975e3e79de263cce71502"
   },
   "coordinates": "Local EPSG:32650 grid metres east/north of map.authored.origin_of; z above world terrain datum; yaw clockwise grid north",
   "ground_eye_above_grade_m_assumed": 1.6,
@@ -75,8 +75,8 @@
     },
     "visual_pose_status": {
       "supported_pose": 1,
-      "unresolved": 50,
-      "visual_diagnostic": 5
+      "unresolved": 48,
+      "visual_diagnostic": 7
     },
     "runtime_ui_links_excluded": 3
   },
@@ -560,9 +560,13 @@
           "foot_vs_eye_xy_m": 4.38952
         }
       ],
-      "visual_binding": null,
-      "pose_status": "unresolved",
-      "building_ids": []
+      "visual_binding": "ground-visual.json#xl_gro_jiao1x",
+      "pose_status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/教1",
+        "仙林/教2",
+        "仙林/行政楼"
+      ]
     },
     "xl_gro_jiao34": {
       "status": "single_ray",
@@ -618,9 +622,14 @@
           "foot_vs_eye_xy_m": 4.46896
         }
       ],
-      "visual_binding": null,
-      "pose_status": "unresolved",
-      "building_ids": []
+      "visual_binding": "ground-visual.json#xl_gro_jiao3d",
+      "pose_status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4",
+        "仙林/圆楼"
+      ]
     },
     "xl_gro_jxhuayuan": {
       "status": "inconsistent_rays",

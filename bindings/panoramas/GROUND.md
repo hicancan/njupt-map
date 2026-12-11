@@ -67,3 +67,19 @@ Two wing roof edges on the original `xl_gro_xzl/f` intersect at (302.19,393.73) 
   12.14° at a withheld south-wing edge. See
   `studies/admin-horizontal-holdout.json`. The north wing solve is not the
   full-station result.
+
+- **教1西侧、教3东侧**: independent angular holdout median/max are 4.55°/8.06°
+  and 2.14°/3.59° respectively. The controls determine horizontal candidates
+  only. Neither resection supplies validated camera height or full orientation.
+- **南门广场铺装**: five real paving strips were matched in ground and nadir
+  source photos. Their along-axis grade is 2.72° (leave-one-strip-out 2.68–2.82°);
+  the current authored elevation surface gives 0.32° over the same line.
+  Imposing that surface causes a monotonic 0.78 m drift in inferred camera
+  elevation. This is a useful terrain/registration check, not an authored
+  grade change, and does not explain the separate lateral column discrepancy.
+  See `studies/south-plaza-grade-diagnostic.json`.
+- **东门**: opposite road-edge vanishing directions agree to 0.62°. They
+  constrain an axis, while the orientation still has a 180° ambiguity.
+  An independent plumb line misses by 1.62° and there is no ground position
+  or camera height from the road axis. See
+  `studies/east-gate-bearing-diagnostic.json`.
