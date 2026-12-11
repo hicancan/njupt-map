@@ -63,7 +63,8 @@ def archive_bytes(files):
     return zstandard.ZstdCompressor(level=19, write_checksum=True).compress(buf.getvalue())
 
 
-def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None, exterior_steps=False):
+def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None, exterior_steps=False,
+          exterior_glazing=False):
     root, output = Path(root).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = root / "world"
@@ -76,9 +77,9 @@ def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None, ex
         meta = compile_columns(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
-        if exterior_steps:
+        if exterior_steps or exterior_glazing:
             from .exterior_steps import compile_steps
-            compile_steps(root, mod, meta)
+            compile_steps(root, mod, meta, glazing=exterior_glazing)
         if finished_grade is not None:
             from .finished_grade import plan
             plan(root, mod, meta, finished_grade)
@@ -112,13 +113,14 @@ def main():
     p.add_argument("--columns-only", action="store_true", help="generate the campus mod without packing MTG")
     p.add_argument("--finished-grade", type=Path, help="opt-in experimental finished-grade scope JSON")
     p.add_argument("--exterior-steps", action="store_true", help="opt-in authored exterior stair adapter")
+    p.add_argument("--exterior-glazing", action="store_true", help="opt-in shared curtain wall rendering with exterior steps")
     args = p.parse_args()
     if not args.columns_only and args.mtg is None:
         p.error("a local Minetest Game checkout (--mtg or MTG) is required; see world/README.md")
     output = args.output or args.root / "build/world"
     spec = json.loads(args.finished_grade.read_bytes()) if args.finished_grade else None
     meta = build(args.root, output, None if args.columns_only else args.mtg, finished_grade=spec,
-                 exterior_steps=args.exterior_steps)
+                 exterior_steps=args.exterior_steps, exterior_glazing=args.exterior_glazing)
     print(f"{meta['w']}×{meta['h']} columns; {len(meta['building_ids']) - 1} buildings")
     if not args.columns_only:
         data = (output / "world.pack").read_bytes()

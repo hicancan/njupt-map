@@ -2,11 +2,13 @@ from collections import defaultdict
 import json
 import math
 
+import numpy as np
 import pytest
+from twinview_compile import building, components
 
 from src.map.authored import ROOT
 from src.world.build import build
-from src.world.exterior_steps import boxes_for_strip
+from src.world.exterior_steps import boxes_for_strip, curtain_panels, write_textured_obj
 
 
 def test_nodebox_clips_both_sides_of_fractional_tile_boundaries():
@@ -40,3 +42,24 @@ def test_shared_source_steps_keep_all_walk_surfaces_and_legacy_places(tmp_path):
     # The columns still identify the original campus buildings for consumers.
     h = json.loads((mod/"campus.json").read_bytes())
     assert h["version"] == 1 and "仙林/图书馆" in h["building_ids"]
+
+
+def test_placed_curtain_wall_keeps_shared_triangles_uvs_and_materials(tmp_path):
+    parts = json.loads((ROOT/"twin/vocabulary/components.json").read_bytes())
+    spec = parts["curtain-wall"]
+    made = building.Built("fixture")
+    place = building.Placement("curtain-wall", {"w_m":1.49,"h_m":2.12,"grid_m":[1.49,2.12]},
+                               2.25, 3.29, 4.32, math.pi/2)
+    made.placements = [place]
+    got = list(curtain_panels(made, parts))
+    direct = components.GENERATORS[spec["generator"]](building.quantize({**spec["defaults"],**place.params}))
+    for (mat, xyz, uv), (slot, part) in zip(got, direct.items(), strict=True):
+        assert mat == spec["materials"][slot]
+        np.testing.assert_array_equal(uv, part.uvs)
+        u,v,w = np.array(part.positions).T
+        np.testing.assert_allclose(xyz, np.column_stack((place.x-v,place.y+u,place.z+w)))
+        path = tmp_path/f"{slot}.obj"
+        write_textured_obj(path, [(xyz,uv)], [8,9,10])
+        rows = path.read_text().splitlines()
+        assert sum(r.startswith("f ") for r in rows) == len(xyz)//3
+        np.testing.assert_allclose([list(map(float,r.split()[1:])) for r in rows if r.startswith("vt ")], uv)

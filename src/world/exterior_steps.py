@@ -12,26 +12,30 @@ from PIL import Image, ImageColor
 from shapely import box
 from shapely.geometry import Point, shape
 from shapely.ops import unary_union
-from twinview_compile import atrium, building, lettering
+from twinview_compile import atrium, building, components, lettering
 from twinview_compile.entry_transitions import resolve
 
 from src.map.authored import load_layers, project_local
 from .format import MISSING, read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
-from .landmarks import write_obj
+from .landmarks import anchors, write_obj
 
 
 def read(path):
     return json.loads(path.read_bytes())
 
 
-def painted_risers(root, owner, spec, forms, entry, materials):
-    """Use the very same material faces as the twinview entry, not traced pixels."""
+def shared_atrium(root, owner, spec, forms, entry, materials):
     out = building.Built(owner)
     signs = lettering.load(root / "twin/vocabulary/glyphs", materials)
     atrium.assemble(out, spec, forms, [], read(root / "twin/buildings" / (owner.split("/", 1)[1] + ".json"))["wall"],
                     signs, transition=entry)
+    return out
+
+
+def painted_risers(out, spec, entry):
+    """Use the very same material faces as the twinview entry, not traced pixels."""
     risers = defaultdict(list)
     vdir = np.array(entry.frame.u)
     for mat, part in out.unique.items():
@@ -53,6 +57,34 @@ def painted_risers(root, owner, spec, forms, entry, materials):
     return risers
 
 
+def curtain_panels(built, vocabulary):
+    """Expand the same placed component parameters as the two-view compiler."""
+    for placement in built.placements:
+        if placement.component != "curtain-wall":
+            continue
+        spec = vocabulary[placement.component]
+        args = building.quantize({**spec["defaults"], **placement.params})
+        cs, sn = math.cos(placement.yaw), math.sin(placement.yaw)
+        for slot, part in components.GENERATORS[spec["generator"]](args).items():
+            u,v,w = np.asarray(part.positions).T
+            xyz = np.column_stack((placement.x+cs*u-sn*v, placement.y+sn*u+cs*v, placement.z+w))
+            yield spec["materials"][slot], xyz, np.asarray(part.uvs)
+
+
+def write_textured_obj(path, pieces, anchor):
+    """Keep compiler UVs instead of looking up single-color texture swatches."""
+    lines, faces = [], []
+    for xyz, uv in pieces:
+        idx = len(lines)//2 + 1
+        for (x,z,y), (u,v) in zip(xyz, uv, strict=True):
+            lines.extend((f"v {anchor[0]-x:.5f} {y-anchor[1]:.5f} {z-anchor[2]:.5f}",
+                          f"vt {u:.7f} {v:.7f}"))
+        for k in range(0,len(xyz),3):
+            a,b,c = idx+k,idx+k+1,idx+k+2
+            faces.append(f"f {a}/{a} {b}/{b} {c}/{c}")
+    path.write_text("\n".join(lines+faces)+"\n", encoding="ascii")
+
+
 def boxes_for_strip(bounds, top, floor, column_x, column_z):
     """Clip a constant-elevation shared tread to each occupied Luanti cell."""
     a, b, c, d = bounds
@@ -66,7 +98,7 @@ def boxes_for_strip(bounds, top, floor, column_x, column_z):
             yield y, tuple(round(p, 5) for p in (x0, y0, z0, x1, y1, z1))
 
 
-def compile_steps(root, mod, header):
+def compile_steps(root, mod, header, *, glazing=False):
     rows = read(root / "map/terrain-grade.json").get("entry_transitions", [])
     if not rows:
         return
@@ -81,9 +113,10 @@ def compile_steps(root, mod, header):
     entries = resolve(rows, registry)
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     planes = read_planes(mod / "campus.bin", grid.width, grid.height)
-    _, reserved = reserve_hosts(mod, read(mod/"interiors.json"), grid, planes["base"])
+    shell_bases, reserved = reserve_hosts(mod, read(mod/"interiors.json"), grid, planes["base"])
     materials = read(root / "twin/vocabulary/materials.json")
-    model_batches, columns, kinds, cuts = [], [], {}, []
+    component_defs = read(root / "twin/vocabulary/components.json") if glazing else {}
+    model_batches, glazing_batches, columns, kinds, cuts, veils = [], [], [], {}, [], set()
     measures = {}
     for entry in entries.values():
         if entry.kind != "steps":
@@ -107,7 +140,8 @@ def compile_steps(root, mod, header):
         soffit = floor + canopy_top - .30
         subtract = physics["hole"].difference(protected)
         stair_faces = [(entry.material, np.asarray(entry.pieces(floor).positions)-[.5, .5, 0.])]
-        risers = painted_risers(root, entry.owner, profile, forms[entry.owner], entry, materials)
+        built = shared_atrium(root, entry.owner, profile, forms[entry.owner], entry, materials)
+        risers = painted_risers(built, profile, entry)
         for r in risers.values():
             stair_faces.extend((mat, tri + [-.5, -.5, floor]) for mat, tri in r)
         batches = defaultdict(lambda: defaultdict(list))
@@ -153,6 +187,34 @@ def compile_steps(root, mod, header):
             "threshold": entry.frame.xy(entry.upper, (entry.left+entry.right)/2), "cleared_columns": altered,
             "painted_risers": len(risers), "soffit_m": soffit,
         }
+        if glazing:
+            batches = defaultdict(list)
+            pane_faces = 0
+            for mat, xyz, uv in curtain_panels(built, component_defs):
+                q = xyz + [-.5, -.5, floor]
+                x,z,y = q.mean(axis=0)
+                tile = math.floor(x/8), math.floor(z/8), math.floor(y/8)
+                batches[mat, tile].append((q, uv))
+                if mat == component_defs["curtain-wall"]["materials"]["glass"]:
+                    pane_faces += len(q)//3
+            glazing_batches.extend((entry, mat, rows) for (mat, _), rows in sorted(batches.items()))
+            measures[entry.id]["curtain_wall_triangles"] = pane_faces
+            curtain, upper = atrium.front_role_bounds(profile, forms[entry.owner], entry.frame, "atrium")
+            crown, _ = atrium.front_role_bounds(profile, forms[entry.owner], entry.frame, "crown")
+            frontage = entry.frame.poly(crown[0], curtain[1], curtain[0]+.5, curtain[3])
+            xa,za,xb,zb = frontage.bounds
+            for x in range(math.floor(xa), math.ceil(xb)):
+                for z in range(math.floor(za), math.ceil(zb)):
+                    if not frontage.contains(Point(x+.5,z+.5)):
+                        continue
+                    j,i = z-grid.z0, x-grid.x0
+                    if planes["building"][j,i]!=ident:
+                        continue
+                    # Only the outside masking screen above the portal.
+                    # The unchanged node collision is kept at generation.
+                    low = max(math.ceil(floor+entry.floor+3.2), int(shell_bases[j,i]))
+                    high = min(math.floor(floor+upper), int(planes["top"][j,i])-1)
+                    veils.update((x,y,z) for y in range(low, high+1) if not reserved((x,y,z)))
     if not columns:
         return
     mats = sorted({mat for pts, _ in model_batches for mat in pts})
@@ -181,8 +243,30 @@ def compile_steps(root, mod, header):
         raise ValueError("entry support or mesh would escape the intended cleared stair prism")
     if changed & uses or any(reserved(node) for node in changed):
         raise ValueError("entry would erase a building interior, landmark, facility or tree")
+    for n, (_entry, mat, surfaces) in enumerate(glazing_batches, 1):
+        x,z,y = np.concatenate([verts for verts,_ in surfaces]).mean(axis=0)
+        anchor = None
+        for q in anchors(x,z,y):
+            ix,iy,iz = q
+            j,i = iz-grid.z0,ix-grid.x0
+            if (q in taken or q in solids or q in uses or q in veils or reserved(q) or
+                    not (0 <= j < grid.height and 0 <= i < grid.width)):
+                continue
+            if (q in changed or
+                    (iy>max(planes["ground"][j,i],planes["water"][j,i]) and
+                     not (planes["building"][j,i] and shell_bases[j,i]<=iy<planes["top"][j,i]))):
+                anchor = q
+                break
+        if anchor is None:
+            raise ValueError("shared glazing meshes have no clear attachment node")
+        taken.add(anchor)
+        model = f"campus_entry_glazing_{n}__{mat.replace('-', '_')}"
+        write_textured_obj(mod/"models"/f"{model}.obj", surfaces, anchor)
+        meshes.append([*anchor, model])
     recipe = {"schema": 1, "boxes": list(kinds), "solids": columns, "clearance": cuts,
               "models": meshes, "sources": measures}
+    if veils:
+        recipe["veil"] = sorted(veils-changed-uses)
     (mod / "entry_steps.json").write_text(json.dumps(recipe, separators=(",", ":"), ensure_ascii=False)+"\n",
                                         encoding="utf-8", newline="\n")
     return recipe
