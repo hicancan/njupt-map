@@ -30,6 +30,12 @@ local function run(building,band,low,breakage)
  loop(38);print('active',building,band,low,active())
  if building and band==0 then assert(active()==1) elseif building and band==3 and not low then assert(active()==3) else assert(active()==2) end
  local seen=false;for _,o in ipairs(sim) do if not o.del and o.p.x~=o.initial.x then seen=true end end;assert(seen)
+ if building==nil then
+    local w;for _,o in ipairs(sim) do if o.name=='campus_life:walker' and not o.del then w=o end end
+    assert(w);local x=w.p.x;people[1].p={x=x+2.2,y=.506,z=0}
+    loop(5);assert(w.p.x==x,'walker did not yield when facing the real player')
+    loop(24);assert(w.p.x<x-1 and w.p.z==0,'walker did not retreat along the same path')
+ end
  blocked=true;loop(12);assert(active()==0,'blocked/unloaded surface accepted')
  people={};loop(40);assert(active()==0)
 end
