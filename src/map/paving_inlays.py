@@ -4,6 +4,7 @@ All faces are flat 2D material partitions in authored local metres. This
 resolver decides neither the actual support nor how a runtime does depth bias.
 """
 from dataclasses import dataclass
+import json
 import math
 
 from shapely.affinity import rotate, translate
@@ -62,7 +63,25 @@ def panel(spec, *, layers, local, materials):
     bands = footprint.intersection(cols.union(rows))
     crosses = footprint.intersection(cols.intersection(rows))
     faces = tuple(zip(mats,(footprint.difference(bands),bands.difference(crosses),crosses)))
-    assert all(g.area>0 for _,g in faces)
+    if not all(g.area > 0 for _, g in faces):
+        raise ValueError(f"{key}: inlay loses a stone role inside the permitted extent")
     def world(g):
         return translate(rotate(g,angle,origin=(0,0)),xoff=cx,yoff=cy)
     return Panel(key, sp, world(footprint), tuple((m,world(g)) for m,g in faces))
+
+
+def panels(root, layers, local, materials):
+    """Read the versioned source, retaining the named stone carrier."""
+    path = root / "twin/landscape/paving-inlays.json"
+    if not path.is_file():
+        return
+    table = json.loads(path.read_bytes())
+    if table.get("format") != "map-paving-inlay/1":
+        raise ValueError("unknown paving inlay format")
+    seen = set()
+    for spec in table["panels"]:
+        result = panel(spec, layers=layers, local=local, materials=materials)
+        if result.key in seen:
+            raise ValueError(f"duplicate paving inlay {result.key}")
+        seen.add(result.key)
+        yield result
