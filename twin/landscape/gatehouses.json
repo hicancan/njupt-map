@@ -1,0 +1,35 @@
+[
+  {
+    "id": "仙林/南门/西门房",
+    "anchor_basin": "仙林/waters/003",
+    "wall": "tile-warm-grey",
+    "trim": "tile-white",
+    "roof": "stone-dark-grey",
+    "glazing": "glass-blue",
+    "rooms": [
+      {
+        "bounds_m": [-26.45, -2.70, -19.10, 5.95],
+        "deck_m": 4.32,
+        "rim_m": 0.30,
+        "roof_dividers_from_west_m": [0.64, 1.25]
+      },
+      {
+        "bounds_m": [-19.65, 0.45, -15.50, 4.30],
+        "deck_m": 2.96,
+        "rim_m": 0.19,
+        "window_faces": ["east", "south"]
+      },
+      {
+        "bounds_m": [-19.50, -1.98, -17.20, -0.10],
+        "deck_m": 2.64,
+        "rim_m": 0.16,
+        "window_faces": ["east"]
+      }
+    ],
+    "basis": {
+      "observed": "西侧独立低门房，浅灰大墙、低平暗屋面、外侧两条浅色屋脊条，水池一侧有低蓝灰玻璃值班间。不接远处高门廊。",
+      "inferred": "使用已登记的空拍仅约束门房在水池框架下的相对位置和宽深，宽深、高差与内侧玻璃为保守估计。门房内部、门禁栏杆和东门房不推断。",
+      "references": ["xl_air_nanmen/d", "xl_gro_nmwai/b", "xl_gro_qizi/b", "bilibili-BV1PqDQB2Epk@10"]
+    }
+  }
+]
