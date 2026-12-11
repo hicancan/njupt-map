@@ -13,7 +13,6 @@ import tempfile
 import threading
 from urllib.parse import urlsplit
 
-from playwright.async_api import async_playwright
 import zstandard as zstd
 from src.world.review.capture import Serve, sha
 
@@ -23,6 +22,8 @@ UE,UN = .45564,-.89016
 CFG = dict(start=[E0+3.5*UE-.5,-13.50,N0+3.5*UN-.5],
            yaw=(-math.atan2(UE, UN))%(2*math.pi),fov=73.7)
 VIEW = dict(width=800,height=500)
+WALK_START, WALK_END = 3.5, 26.8
+MAX_OBSERVED_GAP = 2.5
 
 
 def overlay():
@@ -38,6 +39,7 @@ def overlay():
 
 
 async def shot(url, out, chrome, walk, explore):
+    from playwright.async_api import async_playwright
     async with async_playwright() as pw:
         b=await pw.chromium.launch(executable_path=str(chrome),headless=True,
               args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
@@ -97,22 +99,20 @@ async def shot(url, out, chrome, walk, explore):
             trace=[]
             if walk:
                 await pg.mouse.click(VIEW['width']/2,VIEW['height']/2)
-                await pg.keyboard.down('w')
-                try:
-                    for _ in range(160):
-                        fatal()
-                        vals=[q for q in rows('GALLERY_STEP') if q.get('paced')]
-                        if vals and along(vals[-1])>=26.8:
-                            break
-                        await asyncio.sleep(.25)
-                finally:
-                    await pg.keyboard.up('w')
+                # Step the real client in short W inputs rather than holding
+                # the key open across a potentially delayed compositor frame.
+                for _ in range(32):
+                    fatal()
+                    vals=[q for q in rows('GALLERY_STEP') if q.get('paced')]
+                    if vals and max(map(along,vals))>=WALK_END:
+                        break
+                    await pg.keyboard.press('w',delay=370)
+                    await asyncio.sleep(.25)
                 trace=[q for q in rows('GALLERY_STEP') if q.get('paced')]
-                if not trace or along(trace[-1])<26.8:
-                    raise ValueError(f'walk did not reach the far posts: {trace[-5:]}')
-                if any(abs(lateral(q))>.75 or not q['walkable'] or
-                       not -14.08<q['y']<-13.10 or abs(q['y']-q['grade_top'])>.23 for q in trace):
-                    raise ValueError('walk drift or no ground support')
+                path=walk_report(trace)
+                (out/'walk-readback.json').write_text(json.dumps(dict(path,rows=trace),indent=2)+'\n',encoding='utf-8')
+                if path['issues']:
+                    raise ValueError(f"gallery walk not verified: {', '.join(path['issues'])}")
                 end_screenshot_error=await screenshot('walk-end.png')
             else:
                 end_screenshot_error=None
@@ -166,6 +166,27 @@ def along(q):
 
 def lateral(q):
     return (q['x']+.5-E0)*UN-(q['z']+.5-N0)*UE
+
+
+def walk_report(trace):
+    """Scope floor height to the gallery; never let a telemetry gap count as continuous movement."""
+    end=next((i for i,p in enumerate(trace) if along(p)>=WALK_END), None)
+    under=[p for p in trace[:end] if WALK_START-.1<=along(p)<WALK_END]
+    after=[] if end is None else trace[end:]
+    along_samples=[WALK_START,*map(along,under),*map(along,after[:1])]
+    largest=max((b-a for a,b in zip(along_samples,along_samples[1:])),default=0.)
+    issues=[]
+    if end is None:
+        issues.append('exit not reached')
+    if not under or largest>MAX_OBSERVED_GAP:
+        issues.append('incomplete telemetry inside the gallery')
+    if any(abs(lateral(q))>.75 or not q['walkable'] or not -14.08<q['y']<-13.10 or
+           abs(q['y']-q['grade_top'])>.23 for q in under):
+        issues.append('unsupported or off-axis sample inside the gallery')
+    return dict(issues=issues, gallery_samples=len(under), exit_samples=len(after),
+                max_progress_gap_m=largest, max_station_m=max(map(along,trace),default=None),
+                first_exit_m=along(after[0]) if after else None,
+                farthest_after_exit_m=max((along(q)-WALK_END for q in after),default=None))
 
 
 def main():

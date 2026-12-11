@@ -1,6 +1,7 @@
 """The open academic gallery is a construction, not a closed building shell."""
 from pathlib import Path
 import json
+import runpy
 
 import numpy as np
 from shapely.geometry import shape
@@ -76,3 +77,23 @@ def test_shared_gallery_spans_retained_path_without_sealing_it():
                   for k in ("components", "materials")})
     assert {"granite-grey", "paint-grey", "concrete-light"} <= set(twin.unique)
     assert all(twin.unique[key].positions for key in ("paint-grey", "concrete-light"))
+
+
+def test_walk_probe_separates_exit_grade_from_missing_telemetry():
+    probe = runpy.run_path(str(ROOT / "experiments/discipline-gallery/probe.py"))
+
+    def sample(station, y=-13.5):
+        return dict(x=probe["E0"] + probe["UE"]*station - .5,
+                    z=probe["N0"] + probe["UN"]*station - .5,
+                    y=y, grade_top=y, walkable=True)
+
+    points = [sample(s) for s in range(4, 27, 2)] + [sample(27.1, -14.5)]
+    report = probe["walk_report"](points)
+    assert not report["issues"]  # the destination step lower is outside the scoped gallery
+    assert report["gallery_samples"] == 12 and report["exit_samples"] == 1
+    jumped = probe["walk_report"]([sample(4), sample(16.725), sample(32.379,-14.5)])
+    assert jumped["issues"] == ["incomplete telemetry inside the gallery"]
+    assert jumped["max_progress_gap_m"] > 15
+    points[2] = sample(8, -14.5)
+    obstructed = probe["walk_report"](points)
+    assert obstructed["issues"] == ["unsupported or off-axis sample inside the gallery"]
