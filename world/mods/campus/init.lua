@@ -40,6 +40,18 @@ local function cell(x, z)
 	return j * W + i
 end
 
+-- Stable IDs, not local array offsets or nonunique translated names. Used by
+-- mapgen, the HUD, and a read-only query for consumers that need identity.
+local function building_number(i)
+    return i and u16(OFF.bld, i) or 0
+end
+campus_world = {}
+function campus_world.building_at(x, z)
+    assert(integer(x) and integer(z), "expected integer world node coordinates")
+    local k = building_number(cell(x, z))
+    return k ~= 0 and H.building_ids[k + 1] or nil
+end
+
 -- Bind appearance to stable building IDs without changing column geometry.
 local finishes = dofile(path .. "/materials.lua")(path, H)
 local C = {
@@ -65,14 +77,14 @@ local function column(x, z)
 		local e = (math.min(math.max(z - Z0, 0), D - 1)) * W + math.min(math.max(x - X0, 0), W - 1)
 		return i16(OFF.ground, e), nil, 0, 0, 0, 0
 	end
-	return i16(OFF.ground, i), i16(OFF.water, i), u8(OFF.surf, i), u16(OFF.bld, i), interior_base[i] or i16(OFF.base, i), i16(OFF.top, i)
+	return i16(OFF.ground, i), i16(OFF.water, i), u8(OFF.surf, i), building_number(i), interior_base[i] or i16(OFF.base, i), i16(OFF.top, i)
 end
 
 -- is (x,y,z) on the outside of building k? true when a horizontal neighbour is not k at height y
 local function edge(k, x, y, z)
 	for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
 		local i = cell(x + d[1], z + d[2])
-		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return true end
+		if not i or building_number(i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return true end
 	end
 	return false
 end
@@ -132,7 +144,7 @@ local function where(pos)
 	local x, z = math.floor(pos.x + 0.5), math.floor(pos.z + 0.5)
 	local i = cell(x, z)
 	if i then
-		local k = u16(OFF.bld, i)
+		local k = building_number(i)
 		if k > 0 then return NAMES[k + 1] end
 	end
 	local best, bd = nil, 40 * 40
