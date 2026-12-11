@@ -5,17 +5,16 @@ or runtime registration. Neither the World nor the Twinview build imports it.
 """
 import argparse
 import json
+from pathlib import Path
+import sys
 
 import numpy as np
 from PIL import Image, ImageColor
 from shapely import constrained_delaunay_triangles
-from shapely.geometry.polygon import orient
-from twinview_compile.mesh import Part
-from src.world.landmarks import write_obj
-from pathlib import Path
-
 from shapely.affinity import scale, translate
 from shapely.geometry import Polygon
+from shapely.geometry.polygon import orient
+from twinview_compile.mesh import Part
 
 ROOT = Path(__file__).resolve().parents[2]
 VOCAB = ROOT / 'twin/vocabulary'
@@ -78,6 +77,8 @@ def study(materials, brass_id, paths):
 
 def obj_model(directory, materials, brass_id, paths):
     """One flat body face plus ornamental foreground triangles. No rear or volume."""
+    sys.path.insert(0, str(ROOT))
+    from src.world.landmarks import write_obj
     directory.mkdir(parents=True, exist_ok=True)
     stone = Part('stone-dark-grey')
     stone.quad((0,0,0),(WIDTH,0,0),(WIDTH,0,HEIGHT),(0,0,HEIGHT),
