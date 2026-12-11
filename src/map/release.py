@@ -31,11 +31,13 @@ def main(argv=None):
     assets = stage_release(ROOT, args.output, version)
     if not args.dry_run:
         subprocess.run(['gh', 'release', 'create', version, str(assets.archive), str(assets.manifest),
-                        str(assets.twin_manifest), str(assets.twin_pack), str(assets.world_pack), '--title', version,
+                        str(assets.twin_manifest), str(assets.twin_pack), str(assets.world_pack), str(assets.places),
+                        '--title', version,
                         '--notes', 'Authored NJUPT campus map', '--latest'], cwd=ROOT, check=True)
     print(json.dumps({'version': version, 'archive': str(assets.archive), 'manifest': str(assets.manifest),
                       'twin_manifest': str(assets.twin_manifest), 'twin_pack': str(assets.twin_pack),
-                      'world_pack': str(assets.world_pack), 'published': not args.dry_run}, ensure_ascii=False))
+                      'world_pack': str(assets.world_pack), 'places': str(assets.places),
+                      'published': not args.dry_run}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

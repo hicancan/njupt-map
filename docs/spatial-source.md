@@ -126,13 +126,21 @@ digests. Standalone downloads of the same two files are named
 graph requires a graph/2 router. Keep the release tag and downstream data
 promotion on hold until the clients and data publisher use that format.
 The Luanti world has an independent pointer: join `world.base` and
-`world.pack` to resolve `space/仙林/world/world.pack` in the archive.
+`world.pack` or `world.places` to resolve `space/仙林/world/world.pack`
+and `space/仙林/world/places.json` in the archive.
 `formats.world` is `luanti-world-pack/1`: one Zstandard-compressed tar with
 top-level `luanti/`. The versioned Luanti column schema is documented in
 [the world contract](../world/README.md). The standalone release attachment
 `world.pack` contains the exact same bytes and can be checked against the
 canonical path's `artifacts` SHA-256 and length. A passing per-cell audit
 is required for those exact compressed bytes, not merely for the loose columns.
+The `places.json` attachment is a GeoJSON FeatureCollection (`njupt-world-places/1`)
+with the same release version and source commit, and the paired pack's byte count
+and SHA-256. Its points, stable IDs and properties come unmodified from the
+authored places layer. Points are `[longitude, latitude]` in WGS84 degrees, not
+verified game destinations. `world.grid` describes the packed one-metre Luanti
+grid, including projection, origin, datum, bounds and horizontal conversion;
+it does not designate a floor, walkable cell, or safe teleport point.
 For a local full rehearsal, run
 `uv run --locked python -m src.map.release map-v1.2.3 --dry-run`.
 The release command fetches the exact `world/minetest-game.rev` from public
