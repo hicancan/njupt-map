@@ -79,7 +79,8 @@ return function(ctx)
     local function clear(l,delay)if l.obj then l.obj:remove() end;l.obj=nil;l.cool=clock+(delay or 1.4);l.pos=nil end
     local function animation(l,moving)
         if moving~=l.moving then l.moving=moving
-            l.obj:set_animation({x=0,y=moving and 1 or 0},moving and (l.spec.kind=='cycle' and 1.25 or l.spec.speed*.87)*(1+l.n*.019) or 0,.18,true)
+            local rest=not moving and l.spec.kind=='cycle' and 2 or 0
+            l.obj:set_animation({x=rest,y=moving and 1 or rest},moving and (l.spec.kind=='cycle' and 1.25 or l.spec.speed*.87)*(1+l.n*.019) or 0,.18,true)
         end
     end
     local function create(l,people,slot)

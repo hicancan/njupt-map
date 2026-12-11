@@ -34,7 +34,7 @@ class Group:
         v/=np.linalg.norm(v);u=np.cross(v,t)
         self.solid((a+b)/2,[u,v,t],[w/2,h/2,np.linalg.norm(b-a)/2],c)
 def build(cycle):
-    nodes=[];gs=[];anim=[]
+    nodes=[];gs=[];anim=[];extra=[]
     def group(name,p=(0,0,0),angle=None):
         g=Group();i=len(gs);gs.append(g);nodes.append({'name':name,'mesh':i,'translation':[float(v*10) for v in p]})
         if angle:anim.append((i,angle))
@@ -45,6 +45,8 @@ def build(cycle):
     body.box(0,1.205+lift,z,.422,.505,.239,3);body.box(0,.973+lift,z,.441,.068,.25,2)
     body.box(0,1.468+lift,z,.13,.09,.118,1);body.box(0,1.594+lift,z-.018,.221,.228,.185,1)
     body.box(0,1.708+lift,z,.241,.078,.202,0);body.box(0,1.644+lift,z+.078,.239,.10,.067,0)
+    body.box(0,1.581+lift,z-.119,.046,.046,.027,1)
+    body.box(-.081,1.671+lift,z-.077,.064,.059,.072,0)
     body.box(0,1.429+lift,z-.11,.156,.051,.035,7)
     body.box(0,1.201+lift,z+.16,.282,.311,.119,9);body.box(0,1.161+lift,z+.224,.219,.083,.032,4)
     for s in [-1,1]:
@@ -54,11 +56,25 @@ def build(cycle):
             arm.rod((0,0,0),(0,-.23,-.06),.118,.12,3);arm.rod((0,-.23,-.06),(0,-.31,-.253),.093,.099,1)
         else:
             arm.box(0,-.139,0,.127,.284,.138,3);arm.box(0,-.355,-.017,.096,.159,.101,1)
-        leg=group('trouser-'+str(s),(.105*s,.945+lift,z),[xrot(a*s) for a in ([0,12,0,-12,0] if cycle else [0,-21,0,21,0])])
         if cycle:
-            leg.rod((0,0,0),(0,-.271,-.219),.145,.148,5);leg.rod((0,-.271,-.219),(0,-.517,.015),.115,.119,5)
-            leg.box(0,-.529,-.005,.123,.076,.206,6)
+            # Two-link pedal stroke: ankles follow the crank, knees bend forwards.
+            # At rest only the curb-side foot comes down; preserve the other ankle at its pedal.
+            ts=[i/8 for i in range(9)]+[2];ky=[];kz=[];an=[];foot=[]
+            hip=np.array([.945+lift,z]);length=.432
+            for t in ts:
+                phase=(0 if t==2 else t)*math.tau+(0 if s==1 else math.pi)
+                ankle=np.array([.377+.103*math.cos(phase),.023+.103*math.sin(phase)])
+                if t==2 and s==-1:ankle=np.array([.061,.067])
+                delta=ankle-hip;dist=np.linalg.norm(delta);norm=delta/dist
+                knee=(hip+ankle)/2+np.array([-norm[1],norm[0]])*math.sqrt(max(0,length**2-(dist/2)**2))
+                def rot(v):return xrot(math.degrees(math.atan2(-v[1],-v[0])))
+                ky.append(rot(knee-hip));kz.append(rot(ankle-knee));an.append([s*.105*10,knee[0]*10,knee[1]*10]);foot.append([s*.105*10,ankle[0]*10,ankle[1]*10])
+            upper=group('thigh-'+str(s),(s*.105,*hip));upper.box(0,-length/2,0,.139,length,.143,5);extra.append((len(gs)-1,'rotation',ts,ky))
+            lower=group('shin-'+str(s));lower.box(0,-length/2,0,.116,length,.112,5);idx=len(gs)-1;extra.extend([(idx,'translation',ts,an),(idx,'rotation',ts,kz)])
+            shoe=group('shoe-'+str(s));shoe.box(0,-.018,-.034,.13,.078,.214,6);shoe.box(0,-.054,-.034,.13,.014,.214,7);extra.append((len(gs)-1,'translation',ts,foot))
+            pedal=group('pedal-'+str(s));pedal.box(0,-.067,-.014,.095,.021,.078,0);pf=[q[:] for q in foot];pf[-1]=pf[0];extra.append((len(gs)-1,'translation',ts,pf))
         else:
+            leg=group('trouser-'+str(s),(.105*s,.945+lift,z),[xrot(a*s) for a in [0,-21,0,21,0]])
             leg.box(0,-.432,0,.158,.859,.153,5);leg.box(0,-.888,-.039,.163,.107,.243,6);leg.box(0,-.929,-.041,.165,.032,.244,7)
     if cycle:
         for end,cz in [('rear',.515),('front',-.538)]:
@@ -84,6 +100,9 @@ def build(cycle):
     times=acc('SCALAR',[0,.25,.5,.75,1],'<f4',5126,mm=True);action={'name':'travel','channels':[],'samplers':[]}
     for i,a in anim:
         action['channels'].append({'sampler':len(action['samplers']),'target':{'node':i,'path':'rotation'}});action['samplers'].append({'input':times,'output':acc('VEC4',a,'<f4',5126),'interpolation':'LINEAR'})
+    for i,path,t,values in extra:
+        inp=acc('SCALAR',t,'<f4',5126,mm=True);outp=acc('VEC4' if path=='rotation' else 'VEC3',values,'<f4',5126)
+        action['channels'].append({'sampler':len(action['samplers']),'target':{'node':i,'path':path}});action['samplers'].append({'input':inp,'output':outp,'interpolation':'LINEAR'})
     doc['animations']=[action];doc['buffers']=[{'byteLength':len(buf)}];j=json.dumps(doc,separators=(',',':')).encode();j+=b' '*((-len(j))%4);buf.extend(bytes((-len(buf))%4))
     return b'glTF'+struct.pack('<II',2,28+len(j)+len(buf))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(buf),b'BIN\0')+buf
 if __name__=='__main__':
