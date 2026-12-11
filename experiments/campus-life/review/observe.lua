@@ -13,7 +13,7 @@ core.register_globalstep(function(dt)
             end
         end
     end
-    core.log('action','[life-review] '..core.write_json({clock=elapsed,player=player:get_pos(),look=player:get_look_dir(),yaw=player:get_look_horizontal(),pitch=player:get_look_vertical(),people=rows},false))
+    core.log('action','[life-review] '..core.write_json({clock=elapsed,player=player:get_pos(),player_foot=(core.get_node_or_nil(vector.add(player:get_pos(),{x=0,y=-.12,z=0})) or {}).name,look=player:get_look_dir(),yaw=player:get_look_horizontal(),pitch=player:get_look_vertical(),people=rows},false))
 end)
 -- Optional photo-only orientation. Never changes feet, clock, residents, or world, and is
 -- unreachable outside this separately mounted review mod. Aim is NOT a user-input test.

@@ -8,7 +8,7 @@ const save=()=>writeFile(join(out,'walk.json'),JSON.stringify(r,null,2)+'\n');
 try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});r.browser=b.version();const sys=await b.newBrowserCDPSession();r.gpu=(await sys.send('SystemInfo.getInfo')).gpu.auxAttributes.glRenderer;await sys.detach();
  const c=await b.newContext({viewport:{width:800,height:480},locale:'zh-CN'}),p=await c.newPage(),cd=await c.newCDPSession(p);p.on('pageerror',e=>r.errors.push(String(e)));await p.goto(s.origin+'/world/',{waitUntil:'domcontentloaded'});
  const rows=async()=>p.evaluate(()=>[...(window.output||'').matchAll(/\[life-review\] (\{[^\r\n]*\})/g)].flatMap(m=>{try{return[JSON.parse(m[1])]}catch{return[]}}));
- const latest=async()=>{const a=await rows();return a.at(-1)};const mark=async(label)=>{const a=await latest();r.steps.push({label,...a});await save();console.log(label,JSON.stringify([a?.player,a?.people?.length]));return a};
+ const latest=async()=>{const a=await rows();return a.at(-1)};const mark=async(label)=>{const a=await latest();r.steps.push({label,...a});await save();console.log(label,JSON.stringify([a?.player,a?.people?.length,a?.player_foot]));return a};
  const cap=async(label)=>{const frame=await cd.send('Page.captureScreenshot',{format:'jpeg',quality:89,fromSurface:true,captureBeyondViewport:false});await writeFile(join(out,label+'.jpg'),Buffer.from(frame.data,'base64'));r.capture.push(label);await save()};
  const wait=ms=>p.waitForTimeout(ms);
  const go=async(key,dt)=>{await p.keyboard.down(key);try{await wait(dt)}finally{await p.keyboard.up(key)}await wait(650)};
@@ -34,6 +34,18 @@ try{b=await chromium.launch({executablePath:resolve(E.WORLD_CHROMIUM),args:['--u
  // Real W along Dingxin Avenue, until just south of the alternate service road. The first axial travel stays as authored.
  for(let i=0;i<5;i++){const a=await latest();if(a.player.z>=-790)break;await go('KeyW',1400);}
  const moved=await mark('walk on Dingxin');r.walkMeters=Math.hypot(moved.player.x-first.player.x,moved.player.z-first.player.z);
+
+ if(E.WORLD_STROLL==='1'){
+    // The verified public bend: north on Dingxin, then west on service asphalt, then the narrow sidewalk.
+    // No yaw/feet injection; recheck native pose after every human key pulse.
+    const axis=async(dim,goal,tol)=>{for(let i=0;i<20;i++){await wait(540);const st=await latest(),v=goal-st.player[dim];if(Math.abs(v)<=tol)return;
+       assert.ok(Math.abs(st.yaw)<.02,'refuse an unregistered diagonal');
+       const key=dim==='x'?(v>0?'KeyD':'KeyA'):(v>0?'KeyW':'KeyS');
+       await go(key,Math.max(100,Math.min(1700,Math.abs(v)*(Math.abs(v)>6?185:137))));}
+       throw Error('input could not settle on '+dim+' '+goal);};
+    await axis('z',-782.45,.85);await mark('road center');await axis('x',22.9,.55);const bend=await mark('public bend before turning south');assert.ok(bend.player_foot?.includes('asphalt'),'not on the registered service road');
+    await axis('z',-792.7,1.0);const foot=await mark('on authored pedestrian way 2638');assert.ok(foot.player_foot?.includes('path'),'not on authored walking surface');
+ }
  await p.mouse.click(400,240);await wait(650);r.pointer=await p.evaluate(()=>document.pointerLockElement?.id||null);
  r.walkerInFront=await aim('walker','walkway-neighbor');await mark('turn toward a nearby walker');
  r.cycleInFront=await aim('cycle','passing-bicycle');await mark('turn toward service-road rider');
