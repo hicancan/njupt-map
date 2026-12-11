@@ -1,0 +1,21 @@
+# 仙林的 20 张明信片
+
+[固定清单](postcards.json)给出原场景 ID、地点、顺序和负责地块。只从授权的 `njupt-panorama` 源取对照，不把照片贴进游戏，不替换相近名称的场景。地面由 `bindings` 的通过机位驱动；鼎山是空拍，按已校准的空拍视点输出，不能用体素粗地形的山顶猜一个机位。造景不改位姿。
+
+## 从截图到盲评
+
+1. 以相同视点（眼点而非足点）、方位、俯仰、横竖 FOV 和裁切投影出全景视图和同尺寸 Luanti 截图；记录画面所见与实际引擎相机回读。机位未定、守位失败、遮挡或未出图保持缺证。对地面路线另按正常 W/触屏控制实走，不用自由飞行证明可走。
+2. 生成并排图。评审只看匿名图，不给地块名称、构建改动、胜负或前轮答案；先记自己认出的地点、地标及实质性偏差，再由负责收据的人核对答名。视觉只看辨识度，不比像素误差。重要偏差包括屋顶/轮廓、道路和楼/绿化布局、近景比例、关键材质/色块和地标；可接受的方块简化、不同光照或季节不单独作失败理由。评审不能参与同片搭建。
+3. 签完再加入地点名称与结果。每版输出 20 张并排图及逐张盲评。首轮诊断即使有缺口仍输出 20 个槽位，缺图保留原因、不补假图。视觉过门须 20 张齐、盲评齐、至少 16 张通过，且不可丢掉上一版已经通过的卡。楼体、可走、手机帧率和网页联发另验，不由此脚本代签。
+
+## 构件和证据交付
+
+当前组装入口（当地机位捕获/独立评审后）：
+
+```bash
+uv run --locked python -m src.world.review.postcards \
+  --pack build/world/world.pack --intake build/postcard-intake \
+  --out build/postcards --previous build/last-release/postcard-report.json --require-release
+```
+
+首个无明信片前版可省略 `--previous`；诊断首轮不加 `--require-release`。每个场景的 intake 下准备等尺寸 `game.png` 和 `panorama.png`、以及 `capture.json`，其中保存 `scene`、`eligibility: "aligned"`、`builder`、`pack_sha256`、`game_sha256`、`reference_sha256`、`binding_sha256`、`camera_receipt_sha256`；资格必须由已审的相机收据给出，字段不是证明本身。第一次运行先得到匿名并排图。评审后给同槽 `review.json`（`pair_sha256`、`blind: true`、`reviewer`、`identified_place`、`identity_correct`、`material_mismatches`，后者是任何上述实质偏差，不局限于材质）。最后输出包 SHA 下的图与 `postcard-report.json`，保持与 `world.pack`/`places.json` 同版。发布附这些授权裁切与结果，不附私库原始瓦片、照片、访问凭据或源视频。软件截图不替代实体手机性能。此入口自动组装和检查；调用现有无头相机的批量捕获入口仍需连通注册机位，不把人工喂图叫全自动采集。
