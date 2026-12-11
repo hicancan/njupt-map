@@ -1,0 +1,271 @@
+{
+  "scene": "xl_gro_nmwai",
+  "width": 800,
+  "fit_kind": "levelled_ground",
+  "seed_xyz_m": [
+    60,
+    -832,
+    -15
+  ],
+  "building_ids": [
+    "仙林/圆楼"
+  ],
+  "face_sha256": {
+    "f": "2eebf1ffae0e63740db43ec59df31fbf9d2b81668b975a15a40103a906c58e86",
+    "b": "d142aa83bda6e8aab53b545c0e02be56fc304f4ea51d6d02352d570f641fecc2",
+    "r": "7e4ab36cb52889aade9cd4873eda06c646c75b6412052b33e2da27bb014fb967",
+    "l": "c2208e2eac15435562c299caa732b246aab14ff4074b2dd747a782f0a1692c16"
+  },
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "basis": "Physically inspected highest pyramid cube faces, losslessly tiled; image-centre numeric picks on Lanczos 800x800 thumbnails. face_sha256 hashes the unresized stitched RGB PNG per face. Cubemap F/R/B/L normal to corresponding face. UTM 50N project metres. The two closest lawn and basin corners in the side faces are fitted. Flag masts in the front face and the four columns of the rear-facing canopy are withheld as complete objects. For grade, pick the pavement side of the curb toe, not the upper stone rim.",
+  "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS.",
+  "controls": [
+    {
+      "feature_id": "仙林/greens/020#NW",
+      "group": "仙林/greens/020",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        204,
+        444
+      ],
+      "world_xy_m": [
+        50.72005,
+        -832.89147
+      ]
+    },
+    {
+      "feature_id": "仙林/greens/020#NE",
+      "group": "仙林/greens/020",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        618,
+        440
+      ],
+      "world_xy_m": [
+        66.72697,
+        -832.72732
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SW",
+      "group": "仙林/waters/003",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        641,
+        451
+      ],
+      "world_xy_m": [
+        49.84843,
+        -822.68141
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SE",
+      "group": "仙林/waters/003",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        177,
+        449
+      ],
+      "world_xy_m": [
+        65.71239,
+        -822.44217
+      ]
+    },
+    {
+      "feature_id": "west_mast",
+      "group": "flag_masts",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        419,
+        335
+      ],
+      "world_xy_m": [
+        57.64667,
+        -871.94898
+      ]
+    },
+    {
+      "feature_id": "centre_mast",
+      "group": "flag_masts",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        402,
+        335
+      ],
+      "world_xy_m": [
+        59.42855,
+        -872.11074
+      ]
+    },
+    {
+      "feature_id": "east_mast",
+      "group": "flag_masts",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        387,
+        335
+      ],
+      "world_xy_m": [
+        61.2071,
+        -872.06599
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#0",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        326,
+        357
+      ],
+      "world_xy_m": [
+        32.21513,
+        -726.04704
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#2",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        367,
+        357
+      ],
+      "world_xy_m": [
+        43.20628,
+        -725.75909
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#4",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        448,
+        357
+      ],
+      "world_xy_m": [
+        66.20179,
+        -725.15388
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#6",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        490,
+        357
+      ],
+      "world_xy_m": [
+        78.19399,
+        -724.83966
+      ]
+    }
+  ],
+  "verticals": [
+    {
+      "feature_id": "mast_e",
+      "role": "fit",
+      "face": "f",
+      "pixels": [
+        [
+          387,
+          292
+        ],
+        [
+          387.1,
+          340
+        ]
+      ]
+    },
+    {
+      "feature_id": "west_gatehouse_corner",
+      "role": "fit",
+      "face": "r",
+      "pixels": [
+        [
+          677.4,
+          309
+        ],
+        [
+          672.6,
+          401
+        ]
+      ]
+    },
+    {
+      "feature_id": "mast_w",
+      "role": "holdout",
+      "face": "f",
+      "pixels": [
+        [
+          419,
+          292
+        ],
+        [
+          419.2,
+          340
+        ]
+      ]
+    }
+  ],
+  "surface_height_ties": [
+    {
+      "feature_id": "仙林/greens/020#NW",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        204,
+        447
+      ]
+    },
+    {
+      "feature_id": "仙林/greens/020#NE",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        618,
+        444
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SW",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        641,
+        458
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SE",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        177,
+        456
+      ]
+    }
+  ],
+  "authored_inputs_sha256": {
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/places.geojson": "197e2bd6ca9d7d331593da486f32c1f3e41767e2a9a5eef510fa809ec057ac03",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/waters.geojson": "8f391d14bd1eeff2230c449783aa523886c59cbfcf653a5569b590b4dcc057b3"
+  }
+}

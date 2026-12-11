@@ -4,7 +4,7 @@
     "scenes.json": "0bd0a0ebace950db245c6a7f3f546ab92a6efed24c749d707ffca655279d9ee9",
     "aerial.json": "498d197127081aff33f8c28f8c9e1c413b23480f680f5aa37d58daa333872317",
     "runtime-reference.json": "5b8bd0070389c1a702b641f28ec01c4cba00e5dc36eaea2727c3bffff102aad4",
-    "ground-visual.json": "488d3e57c316c483041c3370c158bff0564ad60f0f9ba8d2a49b5c37b497a583"
+    "ground-visual.json": "c891610c8446dfe187a76bcf26a1fad0664f8801a9b1360e010054c9d242fb2c"
   },
   "coordinates": "Local EPSG:32650 grid metres east/north of map.authored.origin_of; z above world terrain datum; yaw clockwise grid north",
   "ground_eye_above_grade_m_assumed": 1.6,
@@ -75,8 +75,8 @@
     },
     "visual_pose_status": {
       "supported_pose": 1,
-      "unresolved": 53,
-      "visual_diagnostic": 2
+      "unresolved": 52,
+      "visual_diagnostic": 3
     },
     "runtime_ui_links_excluded": 3
   },
@@ -1019,9 +1019,11 @@
           "foot_vs_eye_xy_m": 0.28171
         }
       ],
-      "visual_binding": null,
-      "pose_status": "unresolved",
-      "building_ids": []
+      "visual_binding": "ground-visual.json#xl_gro_nmwai",
+      "pose_status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/圆楼"
+      ]
     },
     "xl_gro_nzqc": {
       "status": "inconsistent_rays",
