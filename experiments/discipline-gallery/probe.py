@@ -37,7 +37,7 @@ def overlay():
     return zstd.ZstdCompressor().compress(out.getvalue())
 
 
-async def shot(url, out, chrome, walk):
+async def shot(url, out, chrome, walk, explore):
     async with async_playwright() as pw:
         b=await pw.chromium.launch(executable_path=str(chrome),headless=True,
               args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
@@ -67,6 +67,19 @@ async def shot(url, out, chrome, walk):
                 return 'no CPU-rendered compositor frame within 45 seconds'
             finally:
                 await cdp.detach()
+        async def wait_for_pose(predicate,count=140):
+            for _ in range(count):
+                fatal()
+                observed=rows('GALLERY_STEP')
+                if observed and predicate(observed[-1]):
+                    return observed[-1]
+                await asyncio.sleep(.25)
+            return None
+        async def command(text):
+            await pg.keyboard.press('t')
+            await asyncio.sleep(.35)
+            await pg.keyboard.type(text,delay=30)
+            await pg.keyboard.press('Enter')
         try:
             await pg.goto(url,wait_until='domcontentloaded')
             for _ in range(360):
@@ -103,10 +116,43 @@ async def shot(url, out, chrome, walk):
                 end_screenshot_error=await screenshot('walk-end.png')
             else:
                 end_screenshot_error=None
+            explorations=None
+            if explore:
+                near=rows('GALLERY_STEP')[-1]
+                await pg.mouse.move(VIEW['width']*.84,VIEW['height']*.48,steps=6)
+                turned=await wait_for_pose(
+                    lambda q: abs(math.remainder(q['yaw']-near['yaw'],2*math.pi))>.17,32)
+                turn_error=await screenshot('turn.png') if turned else 'mouse turn not observed'
+                await command('/gallery_explore reverse')
+                running=await wait_for_pose(lambda q: abs(math.remainder(
+                    q['yaw']-CFG['yaw']-math.pi,2*math.pi))<.05,32)
+                far=air=None
+                roof_error=None
+                if running:
+                    await pg.keyboard.press('j')
+                    await pg.keyboard.down('e'); await pg.keyboard.down('w')
+                    try:
+                        far=await wait_for_pose(lambda q: along(q)<2,105)
+                    finally:
+                        await pg.keyboard.up('w'); await pg.keyboard.up('e')
+                if far:
+                    await pg.keyboard.press('k')
+                    await pg.keyboard.down('Space')
+                    try:
+                        air=await wait_for_pose(lambda q: q['y']-far['y']>=5,65)
+                    finally:
+                        await pg.keyboard.up('Space')
+                    if air:
+                        # Look back towards the roof using actual mouse input.
+                        await pg.mouse.move(VIEW['width']*.44,VIEW['height']*.70,steps=7)
+                        roof_error=await screenshot('roof-explore.png')
+                explorations=dict(turn=turned,turn_capture_error=turn_error,
+                                  run_start=running,run_far=far,flight=air,
+                                  roof_capture_error=roof_error)
             return dict(browser=b.version,view=VIEW,request=CFG,ready=p,rows=trace,
                         walked_m=(along(trace[-1])-3.5) if trace else None,
                         max_lateral_deviation_m=max((abs(lateral(q)) for q in trace),default=None),
-                        page_errors=errors,screenshot_error=screenshot_error,
+                        page_errors=errors,screenshot_error=screenshot_error,exploration=explorations,
                         end_screenshot_error=end_screenshot_error,
                         frame_sha256=sha(out/'game.png') if (out/'game.png').is_file() else None)
         finally:
@@ -126,7 +172,9 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     for k in ('www','pack','out','chrome'): cli.add_argument('--'+k,required=True,type=Path)
     cli.add_argument('--walk',action='store_true')
+    cli.add_argument('--explore',action='store_true')
     a=cli.parse_args(); a.out.mkdir(parents=True,exist_ok=False)
+    if a.explore and not a.walk: cli.error('--explore requires --walk')
     with tempfile.TemporaryDirectory() as t:
         site=Path(t)
         packs,=a.www.glob('*/packs')
@@ -143,7 +191,7 @@ def main():
         with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Serve,directory=site)) as s:
             bg=threading.Thread(target=s.serve_forever,daemon=True);bg.start()
             try:
-                report=asyncio.run(shot(f'http://127.0.0.1:{s.server_port}/?go&packs=world,gallery_probe&world=/luanti/worlds/njupt&name=reviewer&storage=memory&lang=en',a.out,a.chrome,a.walk))
+                report=asyncio.run(shot(f'http://127.0.0.1:{s.server_port}/?go&packs=world,gallery_probe&world=/luanti/worlds/njupt&name=reviewer&storage=memory&lang=en',a.out,a.chrome,a.walk,a.explore))
             finally: s.shutdown();bg.join()
         report.update(world_pack_sha256=sha(a.pack),luanti_wasm_sha256=sha(sub/'luanti.wasm'),
                       overlay_sha256=sha(sub/'packs/gallery_probe.pack'))

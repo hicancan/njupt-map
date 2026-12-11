@@ -53,3 +53,20 @@ core.register_globalstep(function(dt)
         receipt('GALLERY_STEP')
     end
 end)
+
+-- Enable declared exploration capabilities only after the ordinary W route.
+-- All movement and turning still come from client input.
+core.register_chatcommand('gallery_explore',{func=function(name, step)
+    local here=assert(core.get_player_by_name(name))
+    local privileges=core.get_player_privs(name)
+    privileges.fast=true
+    privileges.fly=true
+    core.set_player_privs(name,privileges)
+    if step == 'reverse' then
+        -- Match the marked axis from the opposite end for the speed test.
+        here:set_look_horizontal((c.yaw+math.pi)%(2*math.pi))
+        here:set_look_vertical(0)
+    end
+    receipt('GALLERY_EXPLORE')
+    return true
+end})
