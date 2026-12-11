@@ -154,13 +154,20 @@ def heading_from_links(xy, ties):
 def build(scenes, aerial, terrain, eye=EYE_M):
     records = {s["scene"]: s for s in scenes if s["campus"] == "仙林"}
     grounds = {k:s for k,s in records.items() if s["view"] == "gro"}
+    # krpano scene lookup is case-insensitive; retain the authored spelling as the binding ID.
+    # E.g. one archived hotspot targets xl_gro_WE_LOVE_NJUPT while its binding ID is lower-case.
+    ids = {name.casefold(): name for name in records}
+    if len(ids) != len(records):
+        raise ValueError("ambiguous scene IDs after case folding")
+    def scene_id(name):
+        return ids.get((name or "").casefold())
     hits, evidence = defaultdict(list), defaultdict(list)
     for k,s in records.items():
         if s["view"] != "air":
             continue
         cam = aerial.get(k, {})
         for link in s.get("links", []):
-            target = link.get("name")
+            target = scene_id(link.get("name"))
             if target not in grounds:
                 continue
             ath, atv = float(link["ath"]), float(link["atv"])
@@ -191,9 +198,10 @@ def build(scenes, aerial, terrain, eye=EYE_M):
         if row["xy_m"] is not None:
             targets = []
             for l in grounds[k].get("links",[]):
-                dest = outputs.get(l.get("name"), aerial.get(l.get("name"), {}))
+                target = scene_id(l.get("name"))
+                dest = outputs.get(target, aerial.get(target, {}))
                 if dest.get("status") in ("estimated","position_consistent") and dest.get("xy_m") is not None:
-                    targets.append((l["name"],dest["xy_m"],float(l["ath"])))
+                    targets.append((target,dest["xy_m"],float(l["ath"])))
             row.update(heading_from_links(np.asarray(row["xy_m"]), targets) or {})
     return outputs
 

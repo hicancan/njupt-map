@@ -39,11 +39,11 @@
     "ground_scenes": 56,
     "status_counts": {
       "inconsistent_rays": 15,
-      "single_ray": 20,
-      "unlocated": 21
+      "single_ray": 21,
+      "unlocated": 20
     },
-    "aerial_ground_links": 53,
-    "forward_ground_intersections": 53,
+    "aerial_ground_links": 54,
+    "forward_ground_intersections": 54,
     "ground_headings_estimated": 0,
     "input_ground_reprojection_deg": {
       "n": 33,
@@ -1530,8 +1530,8 @@
       "building_ids": []
     },
     "xl_gro_we_love_njupt": {
-      "status": "unlocated",
-      "reason": "no_incoming_aerial_ray",
+      "status": "single_ray",
+      "reason": "no_independent_source",
       "xy_m": null,
       "z_m": null,
       "heading_deg": null,
@@ -1540,7 +1540,20 @@
       "cross_ray_separations_m": [],
       "source_holdouts": [],
       "title": "WE LOVE NJUPT",
-      "rays": [],
+      "rays": [
+        {
+          "source": "xl_air_jxlq",
+          "ath_deg": -23.73,
+          "atv_deg": 12.88,
+          "status": "hypothesis",
+          "xy_m": [
+            -181.38126,
+            -223.03898
+          ],
+          "z_m": -13.86891,
+          "foot_vs_eye_xy_m": 7.31617
+        }
+      ],
       "visual_binding": null,
       "pose_status": "unresolved",
       "building_ids": []

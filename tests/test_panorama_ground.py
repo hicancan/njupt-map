@@ -55,3 +55,18 @@ class PanoramaGround(unittest.TestCase):
         out=build(catalog,{},flat)
         self.assertEqual(out["b"]["rays"][0]["status"],"aerial_pose_unresolved")
         self.assertIsNone(out["b"]["xy_m"])
+
+    def test_case_insensitive_target_name_preserves_pose_id_and_no_single_ray_signoff(self):
+        catalog = [
+            {"scene": "a", "view": "air", "campus": "仙林", "links": [
+                {"name": "xl_gro_WE_LOVE_NJUPT", "ath": "-23.73", "atv": "12.88"}]},
+            {"scene": "xl_gro_we_love_njupt", "view": "gro", "campus": "仙林", "title": "sign", "links": []},
+        ]
+        cameras = {"a": {"status": "estimated", "heading_deg": 0, "xy_m": [0.,0.], "z_m": 100.}}
+        result = build(catalog, cameras, flat)
+        row = result["xl_gro_we_love_njupt"]
+        self.assertEqual(row["status"], "single_ray")
+        self.assertIsNone(row["xy_m"])
+        self.assertIsNone(row["heading_deg"])
+        self.assertEqual(row["rays"][0]["status"], "hypothesis")
+        self.assertEqual(row["rays"][0]["ath_deg"], -23.73)

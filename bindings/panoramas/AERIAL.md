@@ -84,3 +84,24 @@ on whole unseen buildings. AGL, roll and pitch are not survey ground truth.
 `--overlay build/world/panorama-air-oblique.jpg` draws those independent points and
 the binding predictions on the original photos (captured with the same acquisition
 command as above). The scene's F and R faces are required only for the picture.
+
+### PANO-001: pinned source and independent resection check
+
+The seven Xianlin stations were independently reconstructed from source revision
+`85768499bc303656574d180da65413a133bb1f40`: use BD-09 → GCJ-02 → WGS84 →
+local UTM 50N, project geographic north into that grid, and subtract the source's
+`north` angle for initialization. The 49 building labels are fitted proxies, not
+surveyed point targets. All seven stored positions and headings reproduced to
+within 0.001 m and 0.001°. That is a numerical agreement check, not a position
+accuracy claim.
+
+Five stations have nadir image controls. Their 60 leave-one-feature-out point
+reprojections have a horizontal median of 2.04 m and maximum of 11.26 m. Dingshan's
+14 separately withheld oblique pixels have a median error of 1.80° and maximum
+2.27°. The Sports Venues station (`xl_air_bmlk`) remains label-only. Across all
+seven stations, 33 air-to-air navigation directions excluded from fitting differ
+by a median of 5.03° and maximum of 17.80°. These arrows are not survey tie points.
+
+Verify source registration with `python -m src.acquire.panorama_source --source
+../njupt-panorama --check`. Run `python -m src.bindings.panorama_air --check` to verify the aerial data and
+`python -m src.bindings.panorama_air_holdout --check` for the oblique checks.
