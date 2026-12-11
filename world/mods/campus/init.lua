@@ -47,6 +47,8 @@ local C = {
 }
 local SURF = finishes.ground
 
+local interiors, interior_base = dofile(path .. "/interiors.lua")(path, C.slab, H)
+
 local DOOR = {}
 for _, d in ipairs(H.doors) do
 	for dx = -1, 1 do for dz = -1, 1 do DOOR[(d[1] + dx) .. "," .. (d[2] + dz)] = true end end
@@ -55,6 +57,15 @@ end
 local STOREY = 4
 local TREE = core.get_modpath("default") .. "/schematics/apple_tree.mts"
 local trees = {}
+local crown = core.read_schematic(TREE, {}).size
+local radius = math.floor(math.max(crown.x,crown.z)/2)
+local function tree_fits(x,z)
+    for zz=z-radius,z+radius do for xx=x-radius,x+radius do
+        local i=cell(xx,zz)
+        if i and u16(OFF.bld,i)>0 then return false end
+    end end
+    return true
+end
 
 -- beyond the raster the ground continues at the nearest edge cell's height, as plain grass
 local function column(x, z)
@@ -63,14 +74,14 @@ local function column(x, z)
 		local e = (math.min(math.max(z - Z0, 0), D - 1)) * W + math.min(math.max(x - X0, 0), W - 1)
 		return i16(OFF.ground, e), nil, 0, 0, 0, 0
 	end
-	return i16(OFF.ground, i), i16(OFF.water, i), u8(OFF.surf, i), u16(OFF.bld, i), i16(OFF.base, i), i16(OFF.top, i)
+	return i16(OFF.ground, i), i16(OFF.water, i), u8(OFF.surf, i), u16(OFF.bld, i), interior_base[i] or i16(OFF.base, i), i16(OFF.top, i)
 end
 
 -- is (x,y,z) on the outside of building k? true when a horizontal neighbour is not k at height y
 local function edge(k, x, y, z)
 	for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
 		local i = cell(x + d[1], z + d[2])
-		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or i16(OFF.base, i) > y then return true end
+		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return true end
 	end
 	return false
 end
@@ -102,11 +113,12 @@ core.register_on_generated(function(minp, maxp, seed)
 				data[area:index(x, y, z)] = id
 			end
 			-- sparse trees on authored greens, deterministic per column
-			if s == 1 and k == 0 and g >= minp.y and g < maxp.y - 8 and PcgRandom(x * 65536 + z):next(0, 89) == 0 then
+			if s == 1 and k == 0 and g >= minp.y and g < maxp.y - 8 and PcgRandom(x * 65536 + z):next(0, 89) == 0 and tree_fits(x,z) then
 				trees[#trees + 1] = vector.new(x - 2, g + 1, z - 2)
 			end
 		end
 	end
+	interiors(minp,maxp,area,data)
 	vm:set_data(data)
 	for _, p in ipairs(trees) do core.place_schematic_on_vmanip(vm, p, TREE, "random", nil, false) end
 	trees = {}
