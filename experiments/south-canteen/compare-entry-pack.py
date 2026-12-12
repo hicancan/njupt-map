@@ -24,6 +24,9 @@ def visual_output(path):
 
 def check(old_path, new_path):
     old, new = archive(old_path), archive(new_path)
+    assert old.keys() <= new.keys(), sorted(old.keys() - new.keys())
+    assert all(new[p] == raw for p, raw in old.items() if p != PREFIX + "landmarks.json"), \
+        "entry changed an existing runtime file"
     changed = {p for p in old.keys() | new.keys() if old.get(p) != new.get(p)}
     assert changed and all(visual_output(p) for p in changed), sorted(changed)
     prior, current = (json.loads(a[PREFIX + "landmarks.json"]) for a in (old, new))
