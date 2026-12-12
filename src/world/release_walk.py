@@ -3,7 +3,7 @@ import argparse
 from hashlib import sha256
 import json
 import struct
-from math import hypot, isfinite
+from math import ceil, hypot, isfinite
 from pathlib import Path, PurePosixPath
 import re
 import zipfile
@@ -75,7 +75,8 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
         check(isinstance(row, dict) and type(row.get("frame")) is int and row["frame"] == number,
               prefix + f"out-of-order frame {number}")
         pos, velocity, dt = row.get("pos"), row.get("velocity"), row.get("dt")
-        check(coords(pos, 3) and coords(velocity, 3) and exact_number(dt) and 0 < dt <= 1,
+        check(coords(pos, 3) and coords(velocity, 3) and exact_number(dt)
+              and 0 < dt <= (3 if number == 1 else 1),
               prefix + f"invalid runtime sample {number}")
         support, keys = row.get("support", {}), row.get("controls", {})
         check(isinstance(support.get("material"), str) and support["material"] and
@@ -83,14 +84,33 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
               prefix + f"missing collision-support observation in frame {number}")
         check(all(type(keys.get(k)) is bool for k in (*DIRECTION, *OTHER))
               and not any(keys[k] for k in OTHER), prefix + "non-directional movement input")
-        key_frames += any(keys[k] for k in DIRECTION)
+        moving = any(keys[k] for k in DIRECTION)
+        check(number != 1 or dt <= 1 or not moving, prefix + "movement during initialization gap")
+        key_frames += moving
         check(all(type(row.get(k)) is bool for k in FLAGS),
               prefix + f"malformed runtime flags in frame {number}")
         for flag in FLAGS:
             tallies[flag] += row[flag]
         if previous:
             delta = hypot(pos[0] - previous[0], pos[2] - previous[2])
-            check(delta <= 12 * dt + .6, prefix + f"unphysical displacement in frame {number}")
+            # A browser state can arrive between Lua ticks. Use the recorded
+            # position-update interval, while retaining the 2 m evidence cap.
+            span = row.get("gap_s", dt)
+            check(exact_number(span) and span >= 0 and (delta <= .10 or span <= 1.5),
+                  prefix + "invalid position update interval")
+            check(delta <= 2 and delta <= 8 * max(dt, span) + .6,
+                  prefix + f"unverified displacement in frame {number}")
+            if delta > 1:
+                samples = row.get("sweep")
+                check(isinstance(samples, list) and len(samples) >= ceil(delta/.5)-1
+                      and row.get("sweep_unverified") is False,
+                      prefix + f"missing collision sweep in frame {number}")
+                for probe in samples:
+                    check(probe.get("frame") == number and probe.get("wet") is False
+                          and probe.get("unknown") is False
+                          and bool(probe.get("collision_boxes"))
+                          and exact_number(probe.get("support", {}).get("top")),
+                          prefix + f"unproved collision sweep in frame {number}")
             travel += delta
         previous = pos
     start_pos, end_pos = rows[0]["pos"], rows[-1]["pos"]

@@ -148,3 +148,15 @@ class TestReleaseWalk(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "independently verified endpoint"):
             verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_large_state_gap_cannot_pass_even_at_a_plausible_speed(self):
+        trace = self.work / "axis/trace.jsonl"
+        rows = [json.loads(line) for line in trace.read_bytes().splitlines()]
+        rows[40]["pos"][2] += 2
+        rows[40]["dt"] = .5
+        raw = ("\n".join(map(json.dumps, rows)) + "\n").encode()
+        trace.write_bytes(raw)
+        self.report["routes"]["axis"]["trace"]["sha256"] = digest(raw)
+        self.save()
+        with self.assertRaisesRegex(ValueError, "unverified displacement"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
