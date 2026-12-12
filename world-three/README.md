@@ -165,3 +165,13 @@ south-facing-massing assertion in `9fa72d8`. The new window reveal depth and
 end wall trims are rendered estimates, not surveyed sizes. No reserve or
 other new photo was opened; the r7 images are fixed regression only. This
 does not change the live asset lock, terrain, gate or Round Hall.
+
+### West gate booth
+
+Add `--with-west-booth` to the frozen South Gate stage. The existing west booth
+plan, roof, and collision stay in place; only the finish changes. The blind
+east recess in the main frame carries a wider blue window group and a painted
+kickplate. The frame uses original small ivory ceramic with square joints.
+No façade is made emissive and sun, fill, white balance and exposure stay
+exactly as before; this is not a global color calibration. Use only the
+already-used south reference. The east booth and unused views are unaffected.
