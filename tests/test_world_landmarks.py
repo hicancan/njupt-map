@@ -157,3 +157,24 @@ def test_dining_cantilever_clears_the_actual_raised_landing(source):
     # Exterior finished grade at /01 is one metre above the modal building ground.
     landing = 1 + profile["rises"] * profile["rise_m"]
     assert min(a[:, 2].min() for _, a in roof.surfaces) - landing == pytest.approx(2.75)
+
+
+def test_dining_soffit_lamps_reach_the_canopy_and_leave_the_sign_clear(source):
+    """The oblique reveal moves outward when seated, but the canopy does not."""
+    from shapely.geometry import MultiPoint
+    from src.world.landmarks import portico_subjects
+
+    layers, local, vocab = source
+    relief, = [s for s in portico_subjects(ROOT, layers, local, vocab["materials"])
+               if s.owner == "仙林/一食堂"]
+    canopy = next(s for s in building_subjects(ROOT, *source) if s.name == "canopy/仙林/一食堂")
+    fascia, lower, _ = sorted((xyz for _, xyz in canopy.surfaces), key=lambda a: a[:, 2].min())
+    underside = lower[:, 2].min()
+    slab = MultiPoint(lower[:, :2]).convex_hull
+    board = MultiPoint(fascia[:, :2]).convex_hull
+    metal = dict(relief.surfaces)["alu-grey"].reshape(-1, 36, 3)
+    mounts = [part for part in metal if part[:, 2].min() < underside < part[:, 2].max()]
+    assert mounts
+    for mount in mounts:
+        footprint = MultiPoint(mount[:, :2]).convex_hull
+        assert slab.contains(footprint) and board.disjoint(footprint)
