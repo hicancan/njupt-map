@@ -46,3 +46,41 @@ the route before review.
   emulation is not handset proof. Confirm both WebGPU and WebGL2.
 - Keep place matching, structural hits, and unaided recognition separate.
   Preference tests add two independent questions; see [review protocol](review/README.md).
+
+## Observation and lighting loop
+
+1. Lock the real view, note known camera mismatch, and collect frontal, side,
+   and oblique observations where sources exist. Record measured scale / color
+   / bay spacing, confidence, and the source coordinates. A missing angle is
+   unknown, never an invitation to fill it in from a different building.
+2. Run Blender in background mode with the pinned bpy environment; render a
+   stable camera and lighting setup, compare privately against the real view
+   and current baseline. Pick the single largest supported difference.
+3. Change only that difference, render again, and write what got closer or
+   regressed. The author reports observed differences; fresh P17 reviewers
+   independently score. Stop at the checkpoint if there is no clear gain.
+4. Initial draft budget is 25 minutes. Cap each component at 2–3 hours total
+   across iterations before recording the next decision. Push small verified
+   steps to this branch; store the active hypothesis and next experiment here.
+   Keep original rendered evidence under the build output. May commit a small
+   renderer-only preview for each iteration with file SHA and decision notes;
+   no source-photo comparisons, hidden review material, GLB or KTX2 go into Git.
+
+Adopt the editable-geometry and independent-reference workflow, not the
+external case inputs, from [Realsee's tutorial](https://github.com/realsee-developer/realsee-astra-blender).
+Use existing njupt-panorama observations for camera and scale checks, and do
+not invent a point cloud that we do not have.
+
+The lighting pilot is a second-UV lightmap A/B on the bookshop arcade and
+library overhang. Bake indirect diffuse / occlusion with pinned headless
+Cycles, frozen device, seed, settings, and disconnected UV islands with
+mipmap-safe padding. Do not bake a second direct sun into the scene or count
+ambient darkening twice. Keep PBR albedo separate; the live renderer retains
+dynamic directional shadows and skylight. Verify the actual fallback renderer,
+byte reproducibility, and texture transfer cost before rolling out a bake.
+See [Cycles baking](https://docs.blender.org/manual/en/4.3/render/cycles/baking.html).
+
+Use [Verdant Forest](https://verdant-forest.lexn8.chatgpt.site/) as a visual
+and instancing/LOD reference, not as a promised performance budget for this
+different scene. Do not import its assets or populate the rest of campus before
+the approved checkpoint.
