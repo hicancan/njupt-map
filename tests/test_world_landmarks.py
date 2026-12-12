@@ -104,3 +104,24 @@ def test_hosts_reserve_joined_shells_authored_plates_and_stairs(tmp_path):
     assert not reserved((-1,6,-2))       # untouched neighboring cell
     assert reserved((4,5,4))             # stair headroom
     assert not reserved((4,6,4))
+
+
+def test_west_dining_canopy_is_cantilevered_from_the_mapped_door(source):
+    from shapely.geometry import MultiPoint
+
+    layers, local, _ = source
+    door = next(local(shape(e["geometry"])) for e in layers["entrances"]
+                if e["properties"]["id"] == "仙林/一食堂/entrance/01")
+    wall = next(local(shape(f["geometry"])) for f in layers["building_forms"]
+                if f["properties"]["id"] == "form/仙林/一食堂/0")
+    # Do not promote other entrances with posts to non-colliding trim.
+    roof, = (s for s in building_subjects(ROOT, *source) if s.name.startswith("canopy/"))
+    assert roof.owner == "仙林/一食堂"
+    assert not (roof.blocks or roof.supports)
+    for material, xyz in roof.surfaces:
+        assert material == "lacquer-vermilion"
+        assert xyz[:, 2].min() >= 3
+        plate = MultiPoint(xyz[:, :2]).convex_hull
+        assert plate.distance(door) < .01
+        assert plate.intersection(wall).area < .01
+        assert plate.centroid.x < door.x
