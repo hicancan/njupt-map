@@ -112,3 +112,68 @@ and bridge from the pinned release; only TypeScript syntax and module paths are
 adapted. It exercises a natural spawn. It never opens a place ID and does not
 stage the arrivals index. Do not deploy this fixture or use its elapsed time as
 a production-device performance figure.
+
+## Position gaps and photographs
+
+Use the same QA checkout for the driver, join and validator. The new driver
+pins the validator as well as the runner. Do not re-sign earlier passes with
+a newer checker or fill in missing times. This is a change to evidence, not
+to Luanti, the production bridge, game geometry, route policy or performance
+profiling. The runner observes the real W walk under the same diagnostic
+24-node view, not the production draw-distance profile.
+
+Inside `walk-evidence.zip`, each route's existing `client` reference in
+`walk-gate.json` pins a single `<route>/<route>-client.json` by SHA-256. No
+second unbound sidecar is needed. Inspect e.g.:
+
+```sh
+unzip -p walk-evidence.zip canteen/canteen-client.json | jq '{
+  clock, captures, bridge_audit, messages: (.raw_positions | length)
+}'
+```
+
+- `raw_positions` retains the complete `[studev-position] …` records split
+  from the iframe terminal stream, before parsing, with iframe receipt times.
+  No other terminal text is logged. These are **not** the Lua emission times.
+  `positions` retains the parent page's received messages. Compare epochs as
+  `clock.iframe_origin_ms + raw_positions[i].ms` and
+  `clock.outer_origin_ms + positions[i].ms`. Origin means browser
+  `performance.timeOrigin`; offsets are `performance.now()`. Keys already use
+  the sum in milliseconds. A missing, reordered or unequal stream prevents a
+  seal. No observer polls the game per frame or alters its reporting cadence.
+- `captures` binds the PNG's kind, actual hash and last observed frame to
+  `pause_ms` (begin prescribed settle), `shutter_ms` (begin screenshot call)
+  and `end_ms` (return from that call). These are times since the host
+  monotonic route start; multiply trace `host_clock` and pulse times by 1000
+  for this same scale. They do not prove a particular physical display time.
+  Two `clock.sync` calls bracket each browser epoch sample with host times.
+  Intersect `[epoch_ms-after_ms, epoch_ms-before_ms]` for the offset range;
+  if empty or wider than 50 ms no photographic pause is credited. We do not
+  assume that the engine clock is aligned.
+- `bridge_audit.windows` lists every photo separately. To count stationary
+  time, a real screenshot and both neighbouring positions must exist. Its
+  time must be quiet in both streams, free of W and host presses, and
+  bracketed by stationary simulation reports (including the next batch).
+  Residual movement while settling can disqualify the settle window even
+  when the shutter alone qualifies. Never discount the uncertain clock edges.
+- `bridge_audit.gaps` lists the zero-based earlier message index, both raw
+  intervals, 3D displacement, intersected stationary time and the remaining
+  interval. Includes gaps over 1 s, intervals over 2 m and all credited
+  pauses. Time before the first key is annotated, not silently deducted.
+  `needs_review` flags an interval for inspection, not a diagnosis of a
+  collision or a dropped display frame. Bridge reports are movement-triggered,
+  not heartbeats. The seal independently rechecks these figures after the
+  PNG, trace, keys, pulse and client hashes. No time is removed from the
+  simulation: the 1 s post-initialization sample, 2 m movement and pulse caps,
+  material, support, sweep and ordered corridor requirements are unchanged.
+
+**Historical example.** The reported 4.006 s T3 South Gate gap is
+*unreproduced; cause undetermined*. The original raw attachment was not
+available. A separate diagnostic over 417.6 m recorded 471 W pulses and 760
+matching inner/outer positions. A different 3.829 s interval at the dining
+hall overlapped a 3.624 s settle-and-capture window. This does not explain
+the earlier report. The original signed ZIPs were not altered.
+
+For offline regressions, run `python -m pytest -q tests/test_world_release_walk.py
+tests/test_world_bridge_clock.py` at the repository root. With the runner
+dependencies installed, run `python -m unittest test_probe` in this directory.
