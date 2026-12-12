@@ -41,6 +41,23 @@ class Telemetry(unittest.TestCase):
             trace.record(sample(i))
         self.assertTrue(trace.rows[-1]["stalled"])
 
+    def test_sliding_velocity_cannot_hide_a_pillar_stop(self):
+        for in_contact, along, expected in [(True, 0, True), (False, 0, False), (True, 4, False)]:
+            trace = Trace()
+            for i in range(1, 33):
+                r = sample(i, x=64.353, speed=-0.104)
+                r.update(collision=in_contact, heading=0.026)
+                r["velocity"][2] = along
+                trace.record(r)
+            self.assertEqual(trace.rows[-1]["stalled"], expected)
+
+    def test_single_long_step_is_not_evidence_of_a_sustained_stop(self):
+        trace = Trace()
+        r = sample(1)
+        r["dt"] = 3.5
+        trace.record(r)
+        self.assertFalse(trace.rows[-1]["stalled"])
+
     def test_missing_or_dropped_frame_cannot_clear(self):
         trace = Trace()
         trace.receive(SimpleNamespace(text="WALK_BATCH " + json.dumps([sample(2)])))

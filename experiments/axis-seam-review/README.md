@@ -53,7 +53,9 @@ metre-high wall its near face may be below the bottom of the frame.
 * `collision_boxes` are actual loaded node-local boxes plus node coordinates and
   names. The 10 cm forward feeler records a nearby blocker, not a claim that every
   contact is a stuck player. A stall also requires 3 s on W with under 10 cm
-  movement and reported horizontal speed below 0.1 m/s. `unsupported` includes
+  movement and either horizontal speed below 0.1 m/s or a sustained forward
+  obstruction with forward speed below 0.1 m/s. The latter catches a slide
+  against a pillar without treating a stale moving packet as a stop. `unsupported` includes
   a gap over 17 cm or no resolved supporting top. `flight` combines free-move
   indication with prolonged unsupported hovering, not a client flight API.
 * `sweep` consists of independent collision queries on the segment between

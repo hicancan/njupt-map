@@ -203,9 +203,18 @@ class Trace:
         row["flight"] = bool(row["free_move"] or self.air > 0.75 and abs(row["velocity"][1]) < 0.1)
         row["jump"] = bool(k["jump"] or row["unsupported"] and row["velocity"][1] > 2)
         slow = math.hypot(row["velocity"][0], row["velocity"][2]) < 0.10
-        if self.anchor is None or horizontal(self.anchor, q) > 0.1 or not k["up"] or not slow:
+        # A pillar can zero forward motion while leaving a small reported
+        # lateral velocity. A repeated client position alone is not a contact.
+        vx, _, vz = row["velocity"]
+        yaw = row.get("heading", 0)
+        forward = -math.sin(yaw) * vx + math.cos(yaw) * vz
+        blocked = slow or (row["collision"] and abs(forward) < 0.1)
+        if not k["up"] or not blocked:
+            self.anchor, self.stationary = None, 0
+        elif self.anchor is None or horizontal(self.anchor, q) > 0.1:
             self.anchor, self.stationary = q, 0
-        self.stationary += dt if k["up"] and slow else 0
+        else:
+            self.stationary += dt
         row["stalled"] = self.stationary >= 3
         row["collision_boxes"] = row["collision_boxes"] or []
         self.rows.append(row)
