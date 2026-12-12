@@ -16,14 +16,14 @@
         [-495, -491, 218, 224]
       ],
       "panels": [
-        { "kind": "display", "piers_m": [0.28, 0.31], "recess_m": 1.80, "depth_m": 1.12, "sill_m": 0.42 },
-        { "kind": "doors", "piers_m": [0.90, 0.57], "recess_m": 1.88, "depth_m": 1.00 },
-        { "kind": "display", "piers_m": [0.19, 0.32], "recess_m": 1.76, "depth_m": 1.02, "sill_m": 0.62 },
-        { "kind": "doors", "piers_m": [0.80, 0.72], "recess_m": 1.92, "depth_m": 0.80 },
-        { "kind": "display", "piers_m": [0.22, 0.31], "recess_m": 2.08, "depth_m": 0.81, "sill_m": 0.34 },
-        { "kind": "doors", "piers_m": [0.95, 0.52], "recess_m": 1.92, "depth_m": 1.16 },
-        { "kind": "display", "piers_m": [0.10, 0.24], "recess_m": 2.34, "depth_m": 1.00, "sill_m": 0.22 },
-        { "kind": "doors", "piers_m": [0.74, 1.09], "recess_m": 2.06, "depth_m": 1.10 }
+        { "box_sign": true, "kind": "display", "piers_m": [0.28, 0.31], "recess_m": 1.80, "depth_m": 1.12, "sill_m": 0.42 },
+        { "box_sign": false, "kind": "doors", "piers_m": [0.90, 0.57], "recess_m": 1.88, "depth_m": 1.00 },
+        { "box_sign": true, "kind": "display", "piers_m": [0.19, 0.32], "recess_m": 1.76, "depth_m": 1.02, "sill_m": 0.62 },
+        { "box_sign": true, "kind": "doors", "piers_m": [0.80, 0.72], "recess_m": 1.92, "depth_m": 0.80 },
+        { "box_sign": false, "kind": "display", "piers_m": [0.22, 0.31], "recess_m": 2.08, "depth_m": 0.81, "sill_m": 0.34 },
+        { "box_sign": true, "kind": "doors", "piers_m": [0.95, 0.52], "recess_m": 1.92, "depth_m": 1.16 },
+        { "box_sign": false, "kind": "display", "piers_m": [0.10, 0.24], "recess_m": 2.34, "depth_m": 1.00, "sill_m": 0.22 },
+        { "box_sign": true, "kind": "doors", "piers_m": [0.74, 1.09], "recess_m": 2.06, "depth_m": 1.10 }
       ],
       "outer_columns": [0, 2, 4, 6, 7],
       "materials": {

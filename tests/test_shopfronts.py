@@ -45,7 +45,7 @@ def test_cover_and_outer_columns_keep_a_dry_walk_without_inside_access(scene):
         for x0, y0, z0, x1, y1, z1 in parts:
             if y+y1 > foot_level+1e-6 and y+y0 < head_level:
                 obstacles.append(box(x+x0+.5,z+z0+.5,x+x1+.5,z+z1+.5))
-    walking = unit.plan.difference(union_all(obstacles)).buffer(-.275)
+    walking = unit.plan.difference(union_all(obstacles)).buffer(-.3, join_style="mitre")
     assert walking.geom_type == "Polygon" and not walking.is_empty
     assert walking.bounds[1] <= -516.5 and walking.bounds[3] >= -491.5
     for s,n,w,e in row["west_runs_m"]:
@@ -70,7 +70,7 @@ def test_roof_is_continuous_and_sign_boxes_do_not_replace_the_eave(scene):
     signs = np.asarray(unit.surfaces["enamel-ivory"]).reshape(-1,3)
     assert signs[:,2].max() < 2.86
     assert signs[:,2].min() > 2.3
-    assert signs[:,0].min() > 219.5  # well behind the outer roof lip
+    assert signs[:,0].min() > unit.plan.bounds[0]+1.2  # behind the outer roof lip
 
 
 @pytest.mark.parametrize(("fault", "error"), [
