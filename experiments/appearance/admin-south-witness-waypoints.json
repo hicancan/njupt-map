@@ -1,0 +1,34 @@
+{
+  "purpose": "candidate capture stations for true south only; not a camera binding, route proof or release",
+  "owner": "仙林/行政楼",
+  "form": "form/仙林/行政楼/南翼主体",
+  "diagnostic_baseline": {
+    "game_pack_sha256": "22193c7541836703acdfa859202fc48d644a40eeea787d2ece6bfb916d42a79c",
+    "synthetic_image": "admin-south-v119-game-diagnostic.jpg",
+    "world_eye_x_y_z_m": [-146, -15.03, -928],
+    "look": "north, only to identify both banks and returns",
+    "status": "diagnostic_game_pose_above_green_not_evaluated_as_public_standing_location"
+  },
+  "south_walkway_capture_stations": [
+    {
+      "bank": "45.002m western long face",
+      "map_way": "仙林/way/1057",
+      "plan_E_N_m": [-147.168, -892.914],
+      "wgs84_lat_lon_deg": [32.1077548, 118.9241140],
+      "city_side": "north-facing shot from public-mapped southern path",
+      "packed_column_E_N": [-147, -893],
+      "packed_column": "dry path, ground node -17, no building",
+      "coverage": "west long bank and both protruding ends; use multiple level photographs when too close"
+    },
+    {
+      "bank": "17.102m eastern continuation",
+      "map_way": "仙林/way/1057",
+      "plan_E_N_m": [-112.544, -892.658],
+      "wgs84_lat_lon_deg": [32.1077515, 118.9244809],
+      "city_side": "north-facing shot from same southern path",
+      "packed_column_E_N": [-113, -893],
+      "packed_column": "dry path, ground node -17, no building",
+      "coverage": "east continuation, inward return and overlap with the long bank"
+    }
+  ]
+}
