@@ -146,8 +146,8 @@ class Parts:
             self.collection.objects.link(obj)
 
 
-def outline(runs):
-    """Single perimeter, with the original diagonal apron quantisation."""
+def outline(runs, supports=()):
+    """Keep the tread raster exact. The overhead brow spans the outer piers."""
     east, west = [], []
     for s, n, w, e in runs:
         for side, x in ((east, e), (west, w)):
@@ -156,14 +156,22 @@ def outline(runs):
             else:
                 side.append((x, s))
             side.append((x, n))
+    if supports:
+        # The one-metre steps describe the ground cells, not eight awnings.
+        # Span the fronts of consecutive column stations, retaining the
+        # measured limits at the end returns. Only the upper slab can project
+        # across the paved seam. No new pier or collision on the forecourt.
+        if supports[0] != 0 or supports[-1] != len(runs)-1:
+            raise ValueError("arcade support line no longer reaches both ends")
+        west = [(runs[i][2], runs[i][0]) for i in supports] + [west[-1]]
     return east + west[::-1]
 
 
 def deck(parts, row, crown, soffit, tread):
     runs = row["west_runs_m"]
-    ring = outline(runs)
+    ring = outline(runs, row["outer_columns"])
     box = parts.box
-    parts.slab("base", ring, 0., tread)
+    parts.slab("base", outline(runs), 0., tread)
     # Structural concrete, a narrow shadow reveal, then the continuous coping.
     underside = Parts("MeilanSoffit", parts.mats)
     underside.frame(*parts.basis)

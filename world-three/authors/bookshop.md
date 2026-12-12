@@ -90,3 +90,49 @@ albedos. The materials are drawn procedurally or taken from the vocabulary.
 a2367d67113a4f0bf512b61c249adb27178b4dade931061c8cc0f804edd06c9b  v3-fold.png
 a87fa2ef5429c5043725398b5a218a30f6587f09be86d6109dd878fc5587b51d  v3-walk.png
 ```
+
+## v4: span the outer column stations
+
+The historical approach has a long pale soffit crossing successive piers.
+At W1 the previous row carried every metre-cell change in the ground plan
+up to the top edge, making the connected slab look like eight small roofs.
+The one change is to span the **upper slab, reveal and coping** from one
+outside support station to the next. The lower stepped brows over the
+windows, separate sign, opaque returns, columns, windows, ground, route,
+elevations and materials have not moved.
+
+The grade footprint remains exactly the union of the eight rectangles,
+112.0 m². The top still has the same EN bounds. Its projected area is
+123.5 m²: the extra 11.5 m² cover 8.765 m² of the authored paved apron plus
+2.735 m² of enclosed apron/row seams. No route centre line intersects that
+added cover. The largest projection beyond the stepped tread is 1.143 m,
+a design interpolation between the original supports, **not** a measurement
+from the historical frames. Five outer piers still fall inside the cover.
+
+At W1 the pale outer line now reads continuously; in the close fold, the
+rectangular red-trimmed box is separate below the slab instead of competing
+with a notch in the roof. The lightbox and upper window now lie in deeper
+shade; legibility under this edge remains a concern, especially in the
+daylight diagnostic. No exposure, sun, position or camera override was used
+to compensate. The distant W1 still cannot show the side-window returns as
+clearly as the close oblique historical approach.
+
+The local comparison used the preserved P17 daylight harness, SwiftShader
+WebGL2, Chrome 151.0.7922.34, same sky/sun (2026-09-15 07:15 UTC) and
+bake on. W1-pre reproduced the stored daylight image byte for byte. The
+additional oblique camera uses the lighting diagnostic in tools/lighting.md.
+Two independent 256², 128-sample exports gave identical 347,536-byte files
+(28,540 triangles, two KTX2 images), 3,400 bytes below the corresponding
+v3 baked file. These are isolated author checks, not scores or phone tests.
+
+```text
+3e7d4fab01e4d212c87a9858f7e39052c5521cdae60e37c6ca0f28542fbe295b  v4-W1.png
+cab9cb83977249982d15867563425cdf2eab32dcc4e21b919eef9be11de09e86  v4-R8.png
+46b3d91a256115a8d40071977df698c2fa7db1edefadc12a151d9b3318177104  v4-fold.png
+5a50e53f23b27cb569c9cb8a7495a3e0afc313e79aa1764a2f66308377b0d055  v4-walk.png
+ba4e1d36d69dad4aae0ebd55dd0188e0890cd0455627cef060370c04d439a38c  v4-pre-W1-daylight.png
+45628468edf964c3f3917827ed28b20feaa8eecf8a5b1c9d16a8198df72f1a1a  v4-pre-W1-diag-daylight.png
+9a556b9df1167c915e2dc6137155f73cedc4240eeb8decb5117646884cb8017c  v4-post-W1-daylight.png
+49c21ff40cecb9ac419233b9a1aecde7f977cd59eee23df13c344513db35bc41  v4-post-W1-diag-daylight.png
+208b6e12213dcd13d21bfaeb19874988b15ad39aebbaa8dc47aa9574e0842952  ../p17-v4/post.glb
+```
