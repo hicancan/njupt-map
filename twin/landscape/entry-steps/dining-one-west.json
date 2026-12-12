@@ -1,0 +1,14 @@
+{
+  "entrance": "仙林/一食堂/entrance/01",
+  "apron": "仙林/surfaces/一食堂西门前场",
+  "bearing_deg": 249.8511,
+  "width_m": 10.6,
+  "depth_m": 5.9,
+  "rises": 4,
+  "run_m": 1.0,
+  "rise_m": 0.125,
+  "edge_m": 1.0,
+  "tread": "paving-warm-stone",
+  "face": "granite-grey",
+  "basis": "BV1AM4y1j7FK@00:40–00:45 and BV1j8UsBSEpk@00:00: low, broad stone stairs below the red canopy. Illustrative dimensions, not a measured step count."
+}
