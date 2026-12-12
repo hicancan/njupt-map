@@ -11,6 +11,7 @@
     {
       "entrance": "仙林/一食堂/entrance/01",
       "inward_grid_deg": 69.8511,
+      "opening_m": [2.3, 2.5],
       "clear_aisle_m": [10.4, 1.2],
       "ceiling_m": [-6.6, 2.4, 6.6, 13.5],
       "table_centres_m": [[-4.98, 4.15], [-2.62, 4.15], [2.62, 4.15], [4.98, 4.15],
