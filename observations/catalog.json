@@ -13454,6 +13454,46 @@
         "status": "local_only",
         "reason": "Reference metadata only; no publisher material is redistributed."
       }
+    },
+    "m1-teach2-south-sign": {
+      "id": "m1-teach2-south-sign",
+      "title": "教1西侧全景 · 知行楼标牌",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/r/l3/3/l3_r_3_6.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x r 面 L3 第3行第6列，「知行」清晰，「楼」被树挡。与 L1 候选和 L3 中部为同一光心。",
+      "bytes": 37800,
+      "sha256": "36b1555b44fe14bec7c57ad5c98ff2e88a5a3eeeed6485bdc5a65f427f035f79",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach2-south-notch": {
+      "id": "m1-teach2-south-notch",
+      "title": "教1西侧全景 · 教2南凹中段",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/r/l3/3/l3_r_3_3.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x r 面 L3 第3–4行第3–5列；URL 为锚定瓦片。",
+      "bytes": 38478,
+      "sha256": "b2bfb39fabc15d2d9669778a60b34f3641bb090ad9d23fb2fde8bd1b1b230078",
+      "retrieved_at": "2026-12-12"
     }
   }
 }

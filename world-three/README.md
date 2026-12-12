@@ -192,3 +192,18 @@ continuity and sampled ground support only; do not use it to sign a walking
 run or an open entrance. The photo shows a flat canopy over a recessed blue
 glazed entry and short steps/ramp, but is not yet uniquely tied to a mapped
 door. Keep the portal unplaced instead of cutting a speculative passage.
+
+### M1 teaching court: Zhi Xing south recess diagnostic
+
+The optional `build_south_gate.py --with-teach2-south` swaps only the Teach2
+proxy for the individual author model. It reuses forms 176–181, the registered
+seat and six-level schedule (five levels on the low wings). The roof caps and
+south recess remain inside the mapped profiles; the upper window bay dimensions
+are author estimates and not a resurvey. Only the three visible upper levels of
+the recessed south wall are dressed; the wing returns, lower wall, other faces
+and door /04 are not verified. No door, route, collision or lighting changes.
+
+Comparisons use `teach2-south-notch`, the same diagnostic eye on way 1233 both
+with and without the optional model. It is not the reference panorama's pose.
+The two approved crops in `dc57389` are one capture; use them for author
+reference only, not blind evaluation. The old fixed `nmwai` camera stays frozen.

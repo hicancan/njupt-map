@@ -1,0 +1,60 @@
+"""M1: keep the observed notch separate from unverified entrances and views."""
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+from south_gate import GateScene, build
+from teach2_south import TEACH2, build_teach2
+
+
+@pytest.fixture(scope="module")
+def pack():
+    if not os.getenv("GATE_PACK") or not os.getenv("GATE_PROFILE"):
+        pytest.skip("set the Gate fixtures")
+    return Path(os.environ["GATE_PACK"])
+
+
+def test_teach2_only_observed_recess_has_windows(pack):
+    scene = GateScene(pack)
+    author = build_teach2(scene)
+    assert author["entrances"] == "unplaced"
+    assert author["storeys_m"] == [0,3.8,7.4,11.,14.6,18.2,21.9]
+    assert author["notch"]["levels"] == [4,5,6]
+    assert author["notch"]["bays_per_level"] == 10
+    groups = author["groups"]
+    assert len(groups) == 6
+    assert {k for k,v in groups.items() if any(m["material"].startswith("glass") for m in v)} == {
+        f"form/{TEACH2}/178"}
+    for key, rows in groups.items():
+        src = scene.lookup("building_forms",key)
+        assert author["form_ranges_m"][key.rsplit("/",1)[1]] == (
+            src["properties"]["base"],src["properties"]["top"])
+        assert max(p[2] for row in rows for p in row["positions"]) == pytest.approx(
+            scene.seat(TEACH2)+src["properties"]["top"])
+    centre = scene.polygon(scene.lookup("building_forms",f"form/{TEACH2}/178"))
+    for row in groups[f"form/{TEACH2}/178"]:
+        if row["material"].startswith("glass"):
+            from shapely.geometry import Point
+            assert all(centre.contains(Point(e,n)) for e,n,z in row["positions"])
+
+
+def test_stage_replaces_teach2_proxy_without_mutating_ground_route_or_gate(pack,tmp_path):
+    common = dict(round_hall=True,plaza_paving=True,teach1_south=True,west_booth=True,teach1_west=True)
+    profile = Path(os.environ["GATE_PROFILE"])
+    before, after = tmp_path/"before",tmp_path/"after"
+    build(pack,profile,before,**common)
+    build(pack,profile,after,teach2_south=True,**common)
+    for key in ("camera.json","teach2-camera.json","west-camera.json","collision.json","author.json",
+                "west-route.json","round-hall.json","teach1-south.json"):
+        assert (before/key).read_bytes() == (after/key).read_bytes()
+    b,a = (json.loads((p/"context.json").read_bytes()) for p in (before,after))
+    assert set(b["proxies"])-set(a["proxies"]) == {TEACH2}
+    for key in ("ground_triangles","trees","tree_exclusions","paving_finishes"):
+        assert b[key] == a[key]
+    def ground(data):
+        pts = data["positions_enu"]
+        return {g["id"]:[pts[3*i:3*i+3] for i in g["indices"][:3*g["ground_triangles"]]]
+                for g in data["groups"] if g["ground_triangles"]}
+    assert ground(b) == ground(a)
