@@ -15,7 +15,7 @@ from shapely import coverage_union_all
 from shapely.geometry import Point, box, shape
 from twinview_compile import building, gateways, lettering, site_furniture
 from twinview_compile.academic import mapped_shells
-from twinview_compile.components import pier
+from twinview_compile.components import canopy, pier
 from twinview_compile.entry_transitions import resolve
 from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import Part, flat, walls
@@ -70,7 +70,15 @@ def building_subjects(root, layers, local, vocabulary):
     portals=portal_specs(root)
     specs = [(g, referenced(g, signs)) for p in sorted((root / "twin/buildings").glob("*.json"))
              if (g := read(p))]
-    specs = [(g, r) for g, r in specs if r]
+    components = vocab["components"]
+
+    def suspended(feature):
+        model = components.get(feature.get("c"), {})
+        return (model.get("generator") == "canopy"
+                and feature.get("columns", model["defaults"].get("columns", 2)) == 0)
+
+    specs = [(g, r) for g, r in specs if r or any(suspended(t) for t in g.get("features", []))]
+    doors = {f["properties"]["id"]: f for f in layers["entrances"]}
     requested = {g["id"] for g, _ in specs}
     props = {f["properties"]["id"]: f for f in layers["buildings"]}
     transitions = read(root / "map/terrain-grade.json").get("entry_transitions", [])
@@ -99,8 +107,38 @@ def building_subjects(root, layers, local, vocabulary):
         if g.get("map_clearance"):
             from twinview_compile.public_halls import sheltered_masses
             shells = sheltered_masses(shells, float(f["properties"]["min_height_m"]))
-        built = building.build(g, f["properties"], shells, {}, [], vocab, per_id[owner],
+        entrances = {}
+        for feature in g.get("features", []):
+            if suspended(feature):
+                key = feature["entrance"]
+                if key not in doors or doors[key]["properties"]["parent"] != owner:
+                    raise ValueError(f"{owner}: missing or foreign canopy entrance {key}")
+                entrances[key] = local(shape(doors[key]["geometry"]))
+        built = building.build(g, f["properties"], shells, entrances, [], vocab, per_id[owner],
                                entry_transitions=entries, storey_resolver=storeys)
+        if entrances:
+            # Keep the twin compiler's nearest wall, outward yaw and 5 cm quantisation.
+            # Only overhead pieces: a supported canopy also needs collidable posts.
+            rows = []
+            for p in built.placements:
+                model = components[p.component]
+                if model["generator"] != "canopy":
+                    continue
+                params = building.quantize({**model["defaults"], **p.params})
+                if params.get("columns", 2) != 0:
+                    continue
+                if min(params[k] for k in ("w_m", "d_m", "slab_m")) <= 0:
+                    raise ValueError(f"{owner}: invalid suspended canopy size")
+                if params["h_m"] - params["slab_m"] < 2.5:
+                    raise ValueError(f"{owner}: hanging canopy obstructs headroom")
+                a = np.asarray(canopy(params)["slab"].positions)
+                cs, sn = math.cos(p.yaw), math.sin(p.yaw)
+                xyz = np.column_stack((p.x + a[:, 0]*cs - a[:, 1]*sn,
+                                       p.y + a[:, 0]*sn + a[:, 1]*cs, p.z + a[:, 2]))
+                rows.append((model["materials"]["slab"], xyz))
+            if not rows:
+                raise ValueError(f"{owner}: no suspended canopy at mapped entrance")
+            yield Subject("canopy/" + owner, rows, owner)
         for key in sorted(refs):
             part = built.unique["glyph:" + key]
             yield Subject("glyph/" + key, [(signs[key].material, np.array(part.positions))], owner)

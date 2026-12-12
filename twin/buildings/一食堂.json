@@ -52,11 +52,18 @@
       }
     }
   ],
+  "features": [
+    {"c": "vermilion-canopy", "entrance": "仙林/一食堂/entrance/01", "w_m": 6.8, "d_m": 3.75, "h_m": 4.95, "slab_m": 0.1},
+    {"c": "vermilion-canopy", "entrance": "仙林/一食堂/entrance/01", "w_m": 6.55, "d_m": 3.6, "h_m": 4.85, "slab_m": 0.35}
+  ],
   "basis": {
     "observations": [
-      "bilibili-BV1TL4y1a7nJ@01:40"
+      "bilibili-BV1TL4y1a7nJ@01:40",
+      "bilibili-BV1AM4y1j7FK@00:45",
+      "bilibili-BV1YA1kBnEE7@01:06",
+      "bilibili-BV1j8UsBSEpk@00:00"
     ],
-    "note": "沿用地图分段、外轮廓和层数。2021 年画面确认浅色横向楼板、挑檐、重复柱列；林冠遮挡的底层及背面以简化规则推定。"
+    "note": "沿用地图分段、外轮廓和层数。2021 年画面确认浅色横向楼板、挑檐、重复柱列；林冠遮挡的底层及背面以简化规则推定。西侧 /01 参照 2023 和 2025 年多角度视频：薄红色挑檐略出边，下面收一圈。宽深和标高按图估计，不沿用旧全景的蓝绿玻璃外观；门头牌与筒灯待补。"
   },
   "facade_chord_m": 10.0,
   "bands": [
