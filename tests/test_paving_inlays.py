@@ -20,7 +20,7 @@ class PavingInlayTest(unittest.TestCase):
         origin=origin_of(layers)
         local=lambda g:project_local(g,origin)
         mats=json.loads((ROOT/'twin/vocabulary/materials.json').read_text())
-        spec,=rows['panels']
+        spec, = [p for p in rows['panels'] if p['id'] == '仙林/文苑路口/旗杆前石带']
         out=panel(spec,layers=layers,local=local,materials=mats)
         mats2=['paving-grey','paving-warm-stone','paving-blue-grey-stone']
         self.assertEqual([m for m,_ in out.faces],mats2)
