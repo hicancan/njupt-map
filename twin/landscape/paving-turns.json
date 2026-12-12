@@ -1,0 +1,23 @@
+{
+  "format": "map-paving-turns/1",
+  "turns": [
+    {
+      "id": "仙林/鼎新大道/湖北园路东向路口",
+      "way": "仙林/way/1085",
+      "through": "仙林/way/0469",
+      "facing": "east",
+      "mouth_m": 2.6,
+      "finish_m": 9.8,
+      "paving_half_width_m": 1.5,
+      "opening_half_width_m": 1.65,
+      "edge_m": 0.23,
+      "field_material": "paving-grey",
+      "edge_material": "granite-grey",
+      "source": {
+        "observation": "campus.njupt.edu.cn / xl_gro_huayuan2（园路铺地与植土硬收边作区域参考）",
+        "geometry": "仙林/way/1085 + 仙林/way/0469，方向、接点和落脚不改",
+        "status": "layout-from-map; stone-sections-estimated; curb-height-unverified"
+      }
+    }
+  ]
+}

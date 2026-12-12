@@ -8,7 +8,8 @@ import json
 import math
 
 from shapely.affinity import rotate, translate
-from shapely.geometry import Point, box, shape
+from shapely.geometry import LineString, Point, box, shape
+from shapely.ops import substring
 from shapely.ops import unary_union
 
 
@@ -18,6 +19,8 @@ class Panel:
     surface: str
     footprint: object
     faces: tuple
+    # Turns dress an existing route, not a separately raised curb or slab.
+    route_finish: bool = False
 
 
 def panel(spec, *, layers, local, materials):
@@ -85,3 +88,53 @@ def panels(root, layers, local, materials):
             raise ValueError(f"duplicate paving inlay {result.key}")
         seen.add(result.key)
         yield result
+
+
+def turns(root, layers, local, materials):
+    """Stone field and two edge returns on the already mapped branch.
+
+    The centreline supplies alignment only. Renderers must clip to existing
+    hard support and must never derive collision or grade from these faces.
+    """
+    path = root / "twin/landscape/paving-turns.json"
+    if not path.is_file():
+        return
+    table = json.loads(path.read_bytes())
+    if table.get("format") != "map-paving-turns/1":
+        raise ValueError("unknown paving turn format")
+    ways = {f["properties"]["id"]:f for f in layers["ways"]}
+    seen = set()
+    for spec in table["turns"]:
+        key = spec["id"]
+        if key in seen:
+            raise ValueError(f"{key}: duplicate paving turn")
+        seen.add(key)
+        arm = local(shape(ways[spec["way"]]["geometry"]))
+        trunk = local(shape(ways[spec["through"]]["geometry"]))
+        if arm.geom_type != "LineString" or trunk.geom_type != "LineString":
+            raise ValueError(f"{key}: expected two mapped lines")
+        ends = list(arm.coords)
+        if trunk.distance(Point(ends[-1])) < trunk.distance(Point(ends[0])):
+            ends.reverse()
+        arm = LineString(ends)
+        start, stop, width, flare, edge = (spec[k] for k in (
+            "mouth_m", "finish_m", "paving_half_width_m", "opening_half_width_m", "edge_m"))
+        field, trim = spec["field_material"], spec["edge_material"]
+        if (trunk.distance(Point(ends[0])) > .01 or spec["facing"] != "east"
+                or ends[-1][0] <= ends[0][0]
+                or not all(math.isfinite(v) for v in (start, stop, width, flare, edge))
+                or not 0 < start < stop <= min(30,arm.length)
+                or not 0 < edge < width <= flare < 3
+                or field == trim or not {field,trim} <= materials.keys()):
+            raise ValueError(f"{key}: unbound or invalid paving turn")
+        run = substring(arm,start,stop)
+        wing = substring(arm,start,min(start+1.6,stop))
+        # Only the sides have dressed edges; no bar across the direction of travel.
+        extended = substring(arm,max(0,start-1),min(stop+1,arm.length))
+        whole = run.buffer(width,cap_style="flat").union(wing.buffer(flare,cap_style="flat"))
+        middle = extended.buffer(width-edge,cap_style="flat")
+        band = whole.difference(middle)
+        floor = whole.difference(band)
+        if not whole.is_valid or floor.area <= 0 or band.area <= 0:
+            raise ValueError(f"{key}: degenerate paving turn")
+        yield Panel(key,spec["way"],whole,((field,floor),(trim,band)),route_finish=True)
