@@ -118,3 +118,35 @@ def test_native_probe_rejects_path_trunks_and_low_leaves(tmp_path, slot, height)
     (tmp_path/"vegetation-nodes.raw").write_bytes(bytes([slot]))
     with pytest.raises(ValueError, match="path trunk or canopy"):
         audit(tmp_path, tmp_path, tmp_path/"result")
+
+
+def test_park_exit_has_a_clear_path_and_a_separate_crosswise_footway(planted_world):
+    """Use release walk coordinates, not the surface polygon as its own oracle."""
+    from shapely.geometry import LineString, Point, box
+
+    h, v, (ground, water, surface, building, *_) = planted_world
+    path = LineString([(167.205, -511.376), (178.103, -516.915),
+                       (185.700, -518.931), (198.139, -516.712)])
+    footway = LineString([(191.05, -507.5), (194.225, -517.93),
+                          (195.50, -522.05), (199.10, -533.0)])
+    assert path.crosses(footway)
+    # The park track keeps its own finish through the junction, up to the
+    # asphalt. Tree roots must not force a step off either walking line.
+    for line, radius, allowed in ((path, 1.5, {"concrete", "asphalt"}),
+                                  (footway, 1.2, {"paving", "concrete"})):
+        seen, heights = set(), set()
+        for x in range(165, 203):
+            for z in range(-536, -504):
+                if line.distance(Point(x, z)) <= radius:
+                    j, i = z-h["z0"], x-h["x0"]
+                    assert not building[j, i] and water[j, i] == -32768
+                    seen.add(h["surfaces"][surface[j, i]])
+                    heights.add(int(ground[j, i]))
+        assert seen == allowed and len(heights) == 1
+
+    trees = [row for row in v["anchors"] if row[5].startswith("仙林/公园东口/树位/")]
+    assert len(trees) == 5
+    for x, _, z, _, rule, _ in trees:
+        stem = box(x-.5, z-.5, x+.5, z+.5)
+        assert rule == "authored"
+        assert path.distance(stem) > 3.5 and footway.distance(stem) > 1.5
