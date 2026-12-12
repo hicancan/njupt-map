@@ -74,12 +74,16 @@ def palette(row):
     for role, key in sorted(row["materials"].items()):
         m = src[key]
         add(role, m["base_color"], m["roughness"], m["metallic"],
-            opacity=.46 if role == "screen" else 1., lamp=2.2 if role == "lamp" else 0.)
+            opacity=.29 if role == "screen" else 1., lamp=2.2 if role == "lamp" else 0.)
     # The vermilion rim belongs to one corner, not every panel of the row.
     add("rim", "C93828", .33, .10)
     add("porcelain", "F3F0E7", .54)
     add("blue", "1871A2", .27, .09)
     add("glass-rear", "355466", .23, .15)
+    # A softly lit internal surface, not a sticker on the shop glass.
+    add("inside", "879CAA", .67, lamp=.19)
+    add("paper", "E4D7BA", .62, lamp=.12)
+    add("steel", "B7BCBE", .24, .33)
     add("shadow", "182936", .39)
     add("joinery", "9D714B", .52)
     add("floor", "BBAB97", .72)
@@ -224,17 +228,35 @@ def shop_window(parts, panel, idx, run, tread, soffit):
         box("base", x-.02, lo, tread, x+.20, hi, tread+.19)
     box("shadow", x+.20, s+.063, tread, e-.12, s+.088, soffit)
     box("shadow", x+.20, n-.075, tread, e-.12, n-.050, soffit)
-    box("glass-rear" if not hero else "blue", back, s+.04, tread, back+.038, n-.04, soffit)
+    # The reflective upper transom remains dark while the glass below it
+    # looks through to a separate shaded bay. Model depth follows the panel.
+    box("inside" if not hero else "blue", back, s+.04, tread, back+.038, n-.04, lintel-.46)
+    box("shadow", back, s+.04, lintel-.46, back+.038, n-.04, soffit)
+    box("lamp", back-.30, a+.08, lintel-.095, back-.23, b-.08, lintel-.057)
     box("porcelain", x, a, lintel, x+.17, b, soffit)
     if not doors:
         box("return", x+.024, a, tread, x+.20, b, foot-.04)
         box("edge", x-.046, a, foot-.04, x+.20, b, foot)
         # Broad deep sill, inner counter, reflected light behind the mullion.
         box("floor", x+.13, a, foot-.03, back, b, foot)
-        box("frame", back-.19, a, foot, back, b, foot+.32)
-        box("joinery", back-.21, a, foot+.32, back, b, foot+.36)
-        for pos in (a + .12, b - .15):
-            box("edge", back-.033, pos, foot+.36, back, pos+.03, lintel)
+        ledge = foot + .39
+        box("glass-rear", x+.28, a, foot, back, b, ledge-.046)
+        box("steel", x+.255, a, ledge-.046, back, b, ledge)
+        for pos in (a+.12, b-.15):
+            box("steel", back-.06, pos, ledge, back, pos+.03, lintel)
+        # Shallow stationery display at the bookshop turn. These unmarked
+        # sample objects indicate depth, not a survey of what was for sale.
+        if idx in (2, 4):
+            for z in (ledge+.26, ledge+.62):
+                box("joinery", back-.22, a+.14, z, back, b-.14, z+.032)
+            for j, color in enumerate(("frame", "paper", "blue", "paper", "rim")):
+                y = a+.19 + .09*j
+                box(color, back-.195, y, ledge, back-.015, y+.084,
+                    ledge + (.21, .24, .18, .23, .15)[j])
+            for k, color in enumerate(("frame", "paper", "blue", "paper")):
+                y = b-.31-.008*k
+                box(color, x+.36, y, ledge+.031*k,
+                    x+.57, y+.26, ledge+.031*(k+1))
     # West-facing, single-sided glass. No overlapping transparent back faces.
     parts.face("screen", [(x+.062,b,foot),(x+.062,a,foot),
                           (x+.062,a,lintel),(x+.062,b,lintel)])
@@ -248,10 +270,14 @@ def shop_window(parts, panel, idx, run, tread, soffit):
         for y in (mid-.56, mid, mid+.56):
             box("frame", x-.013, y-.027, foot, x+.12, y+.027, bar)
         for y in (mid-.115, mid+.115):
-            box("edge", x-.06, y-.016, foot+.75, x+.01, y+.016, foot+1.36)
+            box("steel", x-.06, y-.016, foot+.75, x+.01, y+.016, foot+1.36)
         if hero:
             # Blue fixed lights flank a darker, narrow central door pair.
             box("shadow", back-.043, mid-.22, tread, back, mid+.22, bar)
+            box("joinery", back-.12, mid-.218, tread+.15, back-.048, mid+.218, tread+.52)
+            box("paper", back-.12, mid+.12, tread+.52, back-.048, mid+.16, bar)
+            for lo, hi in ((a+.025, mid-.32), (mid+.32, b-.025)):
+                box("blue", x+.125, lo, foot, x+.19, hi, bar)
             for lo, hi in ((s+.19, a-.04), (b+.04, n-.19)):
                 box("blue", x-.024, lo, tread+.14, x, hi, bar+.16)
             for y in (s+.078, n-.16):

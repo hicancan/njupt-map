@@ -61,3 +61,32 @@ fae568d0a1004ffa4c52dd0074ab28e23d2762db595b2cd3cf615980e7fc900b  v2-R8.png
 7841fdc05f800a19a28487a40fb5b36760a94edeba5c9acdb7c4b90d93954503  v2-fold.png
 1e6a2c2690be35bdb40bd01083fed7167a51355e387ca1a91c07aaebcfc16601  v2-walk.png
 ```
+
+## v3: open up the glazing
+
+The visual issue was a dark blue rear plane almost touching the read of the
+pane in W1. The transom now stays dark, with clear glazing, a pale recessed
+counter, a restrained stationery display and a warm internal strip behind it.
+R8 and `fold` now separate the two entrance leaves and short lightbox end;
+the long glass on the approach reads as openings with real sills rather
+than blue shutters. The oblique study still shows the stepped outside edge
+and very little continuity of the undercroft. The neutral studio is not an
+evaluation of foreground ground cover.
+
+Measured colours, **not** texture inputs: manual swatches in the unlabelled
+near historical frame (640×292, [left,top,right,bottom) px) have median RGB
+(215,56,40) at [347,133,379,148) for the lower band, (228,222,210) at
+[320,121,343,136) for the sign face and (0,125,206) at [352,170,365,182)
+for the saturated blue panel. The visible band at column 385 is 23 px;
+the frame cuts off parts of the sign, so its absolute height cannot be
+measured. The approach window at [522,115,592,148) reads (47,54,57) in
+shade, the sill at [342,253,361,265) reads (113,125,134). These are
+compressed colour observations under unknown lighting, not measured PBR
+albedos. The materials are drawn procedurally or taken from the vocabulary.
+
+```text
+45cc4a85918cc5df1b2345b7a1669b208f7cdce03cc1379274bce4d950f2405f  v3-W1.png
+62f2c4863f18cb336f98e1a9f79f95e698292b5b16fa091de4a78e21c0b234a9  v3-R8.png
+a2367d67113a4f0bf512b61c249adb27178b4dade931061c8cc0f804edd06c9b  v3-fold.png
+a87fa2ef5429c5043725398b5a218a30f6587f09be86d6109dd878fc5587b51d  v3-walk.png
+```
