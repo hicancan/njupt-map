@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { shopApronMaterial } from './shop-apron.js';
 
 export function addContext(scene, data, camera) {
   const p = data.positions_enu;
@@ -22,7 +23,7 @@ export function addContext(scene, data, camera) {
     const material = new THREE.MeshStandardMaterial({
       color: group.color, roughness: group.roughness ?? 0.87, flatShading: true,
     });
-    const mesh = new THREE.Mesh(geometry, material);
+    const mesh = new THREE.Mesh(geometry, shopApronMaterial(group, material, data.shop_apron_enu));
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.name = group.id;
