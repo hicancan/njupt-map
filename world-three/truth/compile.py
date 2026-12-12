@@ -73,6 +73,12 @@ def xyz(e, n, u):
     return [round(float(c), 6) for c in (e, n, u)]
 
 
+def entry_lips_enu(entry, seat):
+    """Upper nosing endpoints on the exact support profile, ordered uphill."""
+    return [[xyz(x, y, top) for x, y in edge.coords]
+            for edge, _, top in entry.support_profile(seat)["edges"]]
+
+
 def rings(poly, ground):
     if poly.geom_type != "Polygon" or poly.is_empty or not poly.is_valid:
         raise ValueError("expected one valid authored polygon")
@@ -167,6 +173,9 @@ class Scene:
                                           base_m=props["base"] or 0, top_m=props["top"])
         for entry in self.entries:
             if entry.owner == ident:
+                # Pass the actual upper nosing endpoints to Blender before
+                # dropping the obsolete massing forms. No second width survey.
+                details.setdefault("entry_lips_enu", {})[entry.id] = entry_lips_enu(entry, seat)
                 for key in entry.replace_forms:
                     del forms[key]
         entrances = {}

@@ -13,6 +13,7 @@ from mathutils import Vector, geometry
 
 from library_west import build_west
 from library_west_canopy import FINISHES as CANOPY_FINISHES, build_canopy
+from library_west_rails import FINISHES as RAIL_FINISHES, build_guards
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -136,7 +137,7 @@ class _Fabric:
         mesh = bpy.data.meshes.new("Library SW " + label)
         mesh.from_pydata(self.xyz, [], self.faces)
         mesh.update()
-        lookup = _read("twin/vocabulary/materials.json") | CANOPY_FINISHES
+        lookup = _read("twin/vocabulary/materials.json") | CANOPY_FINISHES | RAIL_FINISHES
         slots = {name: i for i, name in enumerate(sorted(set(self.materials)))}
         for name in slots:
             mesh.materials.append(_material(name, lookup))
@@ -239,6 +240,7 @@ def _outer_wings(fabric, spec, form, east_limit):
     transition, = (t for t in _read("map/terrain-grade.json")["entry_transitions"]
                    if t["id"] == profile["entry_transition"])
     build_west(fabric, spec, form, _bounds, record, transition)
+    build_guards(fabric, spec, profile, transition)
     sill, h = form(76)["top_m"], crown["top_m"]
 
     def run(start, end, plane, *, top=19.9, slot=False):
