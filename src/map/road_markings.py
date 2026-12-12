@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import json
 import math
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Polygon
 
 PAINT = "road-marking-white"
 
@@ -15,6 +15,7 @@ class Crossing:
     grade_radius: float
     joins: tuple
     publish_paint: bool
+    grade_join: Polygon | None = None
 
 
 def crossing(row, anchors):
@@ -43,7 +44,18 @@ def crossing(row, anchors):
     publish_paint = row.get("publish_paint", True)
     if type(publish_paint) is not bool:
         raise ValueError("crossing paint publication must be boolean")
-    return Crossing(row["id"],axis,tuple(bars),radius,ties,publish_paint)
+    grade_join = None
+    if "dry_grade_join_m" in row:
+        ring = row["dry_grade_join_m"]
+        if (not isinstance(ring,list) or not 3 <= len(ring) <= 128 or
+                any(not isinstance(p,list) or len(p)!=2 or
+                    any(type(v) not in (int,float) or not math.isfinite(v) for v in p) for p in ring)):
+            raise ValueError("invalid dry joint footprint")
+        grade_join = Polygon([(x0+x,z0+z) for x,z in ring])
+        if (not grade_join.is_valid or not 1 <= grade_join.area <= 128 or
+                not axis.buffer(radius).covers(grade_join)):
+            raise ValueError("dry joint lies outside evidenced crossing grade")
+    return Crossing(row["id"],axis,tuple(bars),radius,ties,publish_paint,grade_join)
 
 
 def authored_crossings(root, layers, local):

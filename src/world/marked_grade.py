@@ -5,7 +5,7 @@ import math
 import numpy as np
 from PIL import Image, ImageColor
 from shapely import contains_xy, union_all
-from shapely.geometry import shape
+from shapely.geometry import box, shape
 
 from src.map.authored import load_layers, project_local
 from src.map.road_markings import PAINT, authored_crossings
@@ -52,6 +52,29 @@ def settled_tops(cells, surface, asphalt, target, approach=()):
     return tops
 
 
+def settle_dry_join(cells, before, target, limit):
+    """Join two already dry hosts against unchanged surrounding elevations.
+
+    All support is one eighth-metre heightfield and satisfies a one-tick
+    boundary and within-zone limit. Output never changes surface ownership.
+    """
+    seeds=[]
+    for p in cells:
+        h=before(p)
+        seeds.append((p,h,limit(p),p))
+        for n in neighbours(*p):
+            if n not in cells:
+                seeds.append((p,before(n),1,n))
+    hi,_=envelope(cells,[(p,h+d,n) for p,h,d,n in seeds],1,1)
+    lo,_=envelope(cells,[(p,h-d,n) for p,h,d,n in seeds],-1,1)
+    if any(lo[p]>hi[p] for p in cells):
+        raise ValueError("dry join cannot meet unchanged grade at one-eighth metre")
+    out={p:max(lo[p],min(hi[p],target(p))) for p in cells}
+    if any(abs(h-out.get(n,before(n)))>1 for p,h in out.items() for n in neighbours(*p)):
+        raise ValueError("dry join target causes an abrupt edge")
+    return out
+
+
 def ink_mask(stripe, x, z):
     samples = (np.arange(INK_SAMPLES)+.5)/INK_SAMPLES
     inside = contains_xy(stripe, x+samples[None,:], z+samples[:,None])
@@ -88,7 +111,7 @@ def finish_marked_roads(root, mod, header):
         if not (g.x0<=x<g.x0+g.width and g.z0<=z<g.z0+g.height):
             raise ValueError("crossing touches unloaded grade boundary")
         return z-g.z0,x-g.x0
-    road = SURFACES.index("asphalt")
+    road,grass = (SURFACES.index(k) for k in ("asphalt","grass"))
     def asphalt(p):
         j,i=idx(p)
         return (fields["water"][j,i]==MISSING and fields["building"][j,i]==0 and fields["surf"][j,i]==road)
@@ -110,6 +133,11 @@ def finish_marked_roads(root, mod, header):
     ways={f["properties"]["id"]:(f["properties"]["kind"],local(shape(f["geometry"])))
           for f in layers["ways"] if f["geometry"]}
     road_rules=json.loads((root/"twin/landscape/ground.json").read_bytes())["ways"]
+    protected = None
+    if any(spec.grade_join is not None for spec in specs):
+        reserves = load_layers(root,names=("greens","waters","sports","buildings"))
+        protected = union_all([local(shape(f["geometry"])) for rows in reserves.values()
+                               for f in rows if f["geometry"]])
     for item in specs:
         domain=item.axis.buffer(item.grade_radius)
         m=g.mask(domain)
@@ -128,6 +156,23 @@ def finish_marked_roads(root, mod, header):
         approach={(int(i)+g.x0,int(j)+g.z0) for j,i in zip(*np.nonzero(actual_width),strict=True)}
         tops=settled_tops(cells,surface,asphalt,
                           lambda p:int(round((raw[idx(p)]+.5)*8)),approach)
+        if item.grade_join is not None:
+            m=g.mask(item.grade_join)
+            join={(int(i)+g.x0,int(j)+g.z0):0 for j,i in zip(*np.nonzero(m),strict=True)}
+            for x,z in join:
+                p=x,z
+                j,i=idx(p)
+                square=box(x,z,x+1,z+1)
+                if (p in blocked or not item.grade_join.buffer(1e-5).covers(square) or
+                        protected.intersects(square) or fields["water"][j,i]!=MISSING or
+                        fields["building"][j,i] or fields["surf"][j,i] not in (grass,road)):
+                    raise ValueError(f"{item.key}: dry join has a protected/unsupported cell {p}")
+            if not join or not (set(join)&set(cells)):
+                raise ValueError(f"{item.key}: dry join has no existing asphalt tie")
+            make_target=lambda p:int(round((raw[idx(p)]+.5)*8))
+            before=lambda p:tops.get(p,surface(p))
+            updated=settle_dry_join(join,before,make_target,lambda p:1 if asphalt(p) else 2)
+            tops.update(updated)
         paint={}
         for bar in item.stripes if item.publish_paint else ():
             x0,z0,x1,z1=bar.bounds
@@ -146,14 +191,19 @@ def finish_marked_roads(root, mod, header):
             if top==surface(p) and not mask:
                 continue
             y,cap=(top-5)//8+1,(top-5)%8+1
-            key=f"fgr_{road}_{cap}_{mask:016x}" if mask else f"fgr_{road}_{cap}_0000"
+            material=int(fields["surf"][idx(p)])
+            key=f"fgr_{material}_{cap}_{mask:016x}" if mask else f"fgr_{material}_{cap}_0000"
             decal=f"campus_road_paint_{mask:016x}.png" if mask else texture
             if mask and not (mod/"textures"/decal).exists():
                 ink_tile(blank,mask,(*rgb,255)).save(mod/"textures"/decal)
             # Indexed paints share the original asphalt and do not replicate its
             # entire procedural texture for every 8×8 mask.
             top_tile=f"{texture}^{decal}" if mask else texture
-            existing["nodes"][key]=[road,cap,texture,top_tile]
+            if material == grass:
+                existing["nodes"][key]=[grass,cap,"default_dirt.png^default_grass_side.png",
+                                        "default_grass.png","default_dirt.png"]
+            else:
+                existing["nodes"][key]=[road,cap,texture,top_tile]
             existing["columns"].append([x,z,y,key])
             blocked.add(p)
     existing["columns"].sort(key=lambda p:p[:2])
