@@ -7,7 +7,6 @@ import io
 import json
 from pathlib import Path
 import random
-import secrets
 import zipfile
 
 from PIL import Image
@@ -87,6 +86,46 @@ def tally(truth, answers):
     return totals
 
 
+def paired_panel(panel):
+    """Each reviewer sees both versions at every frozen camera."""
+    metrics = (*FIELDS, "correct_match", "structure_hit", "unaided_exact")
+    reviewers, cameras = panel["reviewers"], set(panel["cameras"])
+    if not cameras or len(cameras) != len(panel["cameras"]):
+        raise ValueError("A common ordered camera set is required")
+    if len(reviewers) < 4 or len({r["id"] for r in reviewers}) != len(reviewers):
+        raise ValueError("At least four distinct reviewers are required")
+    leaders = {name: {"candidate": 0, "baseline": 0, "tie": 0} for name in metrics}
+    if any(sum(r["team"] == team for r in reviewers) < 2 for team in ("Default", "P17")):
+        raise ValueError("Default and P17 must each provide at least two reviewers")
+    rows = []
+    for r in reviewers:
+        if r.get("fresh") is not True or r.get("built_scene") is not False:
+            raise ValueError("All reviewers must be new and independent of building")
+        key, votes = r["preference_key"], r["preference_answers"]
+        if {c["camera"] for c in key["cases"].values()} != cameras or len(key["cases"]) != len(cameras):
+            raise ValueError("One preference pair per frozen camera is required")
+        score = tally(key, votes)
+        place = r["recognition"]
+        if set(place) != cameras:
+            raise ValueError("Recognition scores must cover both versions at every camera")
+        for metric in ("correct_match", "structure_hit", "unaided_exact"):
+            values = {"baseline": 0, "candidate": 0}
+            for pp in place.values():
+                for version in values:
+                    v = pp[version][metric]
+                    if type(v) is not int or v < 0 or (metric != "structure_hit" and v > 1):
+                        raise ValueError("Invalid paired recognition score")
+                    values[version] += v
+            score[metric] = values
+        for metric, counts in score.items():
+            delta = counts["candidate"] - counts["baseline"]
+            counts["delta"] = delta
+            leaders[metric]["candidate" if delta > 0 else "baseline" if delta < 0 else "tie"] += 1
+        rows.append({"reviewer": r["id"], "team": r["team"], "n_cameras": len(cameras), "metrics": score})
+    return {"reviewers": rows, "direction_count": leaders,
+            "sum_within_reviewer_delta": {k: sum(r["metrics"][k]["delta"] for r in rows) for k in metrics}}
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cmds = cli.add_subparsers(dest="command", required=True)
@@ -96,8 +135,12 @@ if __name__ == "__main__":
     score = cmds.add_parser("score")
     for field in ("key", "answers"):
         score.add_argument(field, type=Path)
+    full = cmds.add_parser("panel")
+    full.add_argument("input", type=Path)
     a = cli.parse_args()
     if a.command == "prepare":
         prepare(json.loads(a.spec.read_bytes()), a.packet, a.key)
+    elif a.command == "panel":
+        print(encoded(paired_panel(json.loads(a.input.read_bytes()))).decode(), end="")
     else:
         print(encoded(tally(json.loads(a.key.read_bytes()), json.loads(a.answers.read_bytes()))).decode(), end="")
