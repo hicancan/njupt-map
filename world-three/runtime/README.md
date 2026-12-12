@@ -6,12 +6,11 @@ the static output directory; original observations are never texture inputs.
 
 ```sh
 npm ci --prefix world-three/runtime --ignore-scripts --no-fund --no-audit
-python world-three/tools/export.py --author world-three/authors/bookshop.py \
-  --spec build/world-three/truth/bookshop.json --output build/world-three/bookshop.glb
-node world-three/runtime/build.mjs build/world-three
-# After adding manifest.json (see below):
-python world-three/tools/capture.py build/world-three --camera W1 --backend webgl2 \
-  --out build/evidence/W1.png
+# Use the repository's Python environment, with the pinned map dependencies.
+python world-three/tools/build_checkpoint.py --pack /path/to/world-v1.0.26/world.pack \
+  --out build/world-three/checkpoint
+python world-three/tools/capture.py build/world-three/checkpoint/static --camera W1 \
+  --backend webgl2 --out build/world-three/evidence/W1.png
 ```
 
 Blender 4.3.2 (Linux binary SHA-256
@@ -19,7 +18,8 @@ Blender 4.3.2 (Linux binary SHA-256
 distribution revision reported as Unknown, glTF exporter 4.3.47), Node 24.24.0,
 Python 3.12 and Playwright with Chromium (`CHROME_BIN` may override its browser).
 The npm lock pins three r180, gltfpack/meshoptimizer 0.25.0, esbuild 0.25.10
-and the Linux x64 Basis Universal binary in basisu 1.16.3. No npm lifecycle
+and the Linux x64 Basis Universal binary in basisu 1.16.3. The builder requires an empty output directory and writes a byte-count and
+SHA-256 inventory (`files.json`). Only `static/` is served. No npm lifecycle
 scripts required. Author modules expose `build(spec: dict)`, in Blender ENU,
 metres; generate and pack any PNGs in memory. Export writes a static Y-up GLB
 with embedded UASTC KTX2 mipmaps and EXT_meshopt_compression, never an asset in
