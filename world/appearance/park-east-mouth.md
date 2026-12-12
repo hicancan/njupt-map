@@ -39,7 +39,7 @@ python -m src.map.format_geojson --check
 python -m pytest -q tests/test_world_vegetation.py tests/test_east_avenue_trees.py tests/test_roundhall_waterfront.py
 ```
 
-对照 `d2cd96f` 与 `a2e6d2f` 的独立编译列：87 格普通草地改成铺地，
+对照 `d2cd96f` 与仅加入本出口数据的独立编译列：87 格普通草地改成铺地，
 其余地表、高程、水与建筑列无变化；原 2,450 株位置和模板不变，
 新增 5 株复用已有模板。沿上述最后 32.72 m，中心线左右各 1.5 m 以内
 的 105 个格心全是原路面；新增树干最近边离中心线 3.97 m 以上。
