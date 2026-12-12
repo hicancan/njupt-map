@@ -16,7 +16,7 @@ return function(path, ground)
             description="Experimental dry finished surface",
             drawtype="nodebox", walkable=true, pointable=true, diggable=false,
             node_box={type="fixed",fixed=box}, collision_box={type="fixed",fixed=box},
-            paramtype="light", tiles={v[4],v[5] or v[3],v[3],v[3],v[3],v[3]},
+            paramtype="light", tiles={v[4],v[3],v[3],v[3],v[3],v[3]},
             groups={not_in_creative_inventory=1}, is_ground_content=false,
             sounds=v[1]==0 and default.node_sound_dirt_defaults({
                 footstep={name="default_grass_footstep",gain=.25},

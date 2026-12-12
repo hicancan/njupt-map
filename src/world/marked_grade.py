@@ -120,6 +120,7 @@ def finish_marked_roads(root, mod, header):
     raw,_,_=terrain(layers,g,lambda f:local(shape(f["geometry"])))
     mats=json.loads((mod/"materials.json").read_bytes())
     texture=mats["materials"][mats["ground"]["asphalt"]]["texture"]
+    grass_texture=mats["materials"][mats["ground"]["grass"]]["texture"]
     pigment=json.loads((root/"twin/vocabulary/materials.json").read_bytes())[PAINT]["base_color"]
     rgb=ImageColor.getrgb(pigment)
     with Image.open(mod/"textures"/texture) as f:
@@ -200,8 +201,7 @@ def finish_marked_roads(root, mod, header):
             # entire procedural texture for every 8×8 mask.
             top_tile=f"{texture}^{decal}" if mask else texture
             if material == grass:
-                existing["nodes"][key]=[grass,cap,"default_dirt.png^default_grass_side.png",
-                                        "default_grass.png","default_dirt.png"]
+                existing["nodes"][key]=[grass,cap,grass_texture,grass_texture]
             else:
                 existing["nodes"][key]=[road,cap,texture,top_tile]
             existing["columns"].append([x,z,y,key])
