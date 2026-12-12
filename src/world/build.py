@@ -82,6 +82,8 @@ def build(root: Path, output: Path, mtg: Path | None):
         build_landmarks(root, mod, meta, interiors)
         from .passage_grade import write_passages
         write_passages(root, mod, meta)
+        from .marked_grade import finish_marked_roads
+        finish_marked_roads(root, mod, meta)
         require_open_spawn(mod, meta)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
