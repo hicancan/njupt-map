@@ -58,6 +58,7 @@ class Subject:
     sphere: Sphere | None = None
     entry_attachment: bool = False
     relief_uv: dict | None = None
+    upper_attachment: bool = False
 
 
 def referenced(node, keys):
@@ -426,7 +427,8 @@ def portico_subjects(root, layers, local, materials):
 
         yield Subject("portico/" + screen.key,
                       [(mat, seated(part)) for mat, part in screen.parts.items()], screen.owner,
-                      relief_uv={mat: part.uvs for mat, part in screen.parts.items()})
+                      relief_uv={mat: part.uvs for mat, part in screen.parts.items()},
+                      upper_attachment=screen.upper_attachment)
 
 
 def build_landmarks(root, mod, header, interior):
@@ -460,7 +462,8 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                             sphere=q)
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
     subjects.extend(s for s in buildings if s.entry_attachment)
-    subjects.extend(portico_subjects(root, layers, local, vocab["materials"]))
+    porticos_at_site = list(portico_subjects(root, layers, local, vocab["materials"]))
+    subjects.extend(s for s in porticos_at_site if not s.upper_attachment)
     subjects.extend(Subject(f"shopfront/{g.name}", [(m, np.asarray(a)) for m,a in g.surfaces.items()],
                             site_shell=g) for g in shopfronts(root, layers, local, vocab["materials"]))
     # Append high returns and tapered paths: existing meshes and water-wall indices stay fixed.
@@ -475,6 +478,9 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                             [(k, np.asarray(p.positions)) for k, p in shade.parts.items()],
                             owner=shade.owner, relief_uv={k: p.uvs for k, p in shade.parts.items()})
                     for shade in corner_shades(root, layers, local, vocab["materials"], quantized=True))
+    # Upper-wall relief is not an entry attachment. Append it after existing
+    # entry, paving and canopy slots so that it cannot rename their atlases.
+    subjects.extend(s for s in porticos_at_site if s.upper_attachment)
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.site_shell or s.basin_apron or s.relief_uv for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"

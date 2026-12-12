@@ -5,6 +5,7 @@
   "form": "form/仙林/一食堂/0",
   "facing": 178.97,
   "landing_m": 0,
+  "upper_attachment": true,
   "limit_m": 12.2,
   "basis": "xl_gro_nan2a，ath=25°：西北角浅色檐下有连续深横带、凸起宽距石肋与高位透空短格；只补朝窄巷的第一段北墙。",
   "groups": [
