@@ -229,3 +229,20 @@ the centreline and checks a 2.0 m body against known mapped obstructions.
 The receipt is static geometry, not permission to walk service ways, proof
 an unobserved canopy is clear, a product-controller walk, or performance
 sign-off. Do not mix these hashes into the runtime solar A/B stage.
+
+### M1 east teaching corridor (outdoor fork only)
+
+In a **separate** output directory, add `--with-lecture-court` to the fixture
+flags above to extend its context around the recorded outdoor trace.
+`audit_lecture_court.py` uses the same `--pack --profile --build --out` options
+as the Teach2 approach audit. It records the finished asset hashes, known
+ground/obstructions, and the registered low lecture block separately from
+Teach2. The two mapped routes are independent fixtures: the r10 /04 package
+and its checksums do not change.
+
+Start at the 1246/1247/3986 joint, go east on the mapped service approach,
+north on the east sidewalk, then west on 1264/1263 to the 4061 fork. Keep the
+service classification in the receipt; this is not a claim of a
+pedestrian-only path. The stop excludes the /02 entrance spur. The existing
+map proxy is a placeholder, not a survey of the hall, door or interior.
+Both camera frames are diagnostic, not photo-aligned or held out.
