@@ -68,14 +68,16 @@ def ink_tile(base, mask, rgb):
 
 
 def finish_marked_roads(root, mod, header):
+    if not (root/"twin/landscape/road-markings.json").is_file():
+        return
     path = mod/"finished.json"
-    existing = json.loads(path.read_bytes())
     layers = load_layers(root,names=("campuses","terrain","places"))
     o = header["origin_easting_northing"]
     local = lambda geom: project_local(geom,o)
     specs = list(authored_crossings(root,layers,local))
     if not specs:
         return
+    existing = json.loads(path.read_bytes())
     g = Grid(header["x0"],header["z0"],header["w"],header["h"])
     fields = read_planes(mod/"campus.bin",g.width,g.height)
     def idx(p):
