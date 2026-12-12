@@ -30,6 +30,7 @@ def audit(mod, save, out):
     actual = np.frombuffer((save/"vegetation-nodes.raw").read_bytes(), np.uint8).reshape(dims)
     expect = np.zeros(dims,np.uint8)
     palette = {"bark": 1, "foliage": 2, "foliage-autumn-gold": 3}
+    path_index = h["surfaces"].index("path")
     # Bucket visitation is fixed in world coordinates, independent of chunk dimensions.
     for x,g,z,k,*_ in sorted(v["anchors"], key=lambda r: (r[2]//32, r[0]//32)):
         t = v["templates"][k-1]
@@ -40,9 +41,12 @@ def audit(mod, save, out):
             if not (x0 <= xx <= x1 and z0 <= zz <= z1):
                 continue
             i,j = xx-h["x0"],zz-h["z0"]
-            if (building[j,i] or water[j,i] != -32768 or surface[j,i] not in v["clear_surfaces"]):
+            canopy = surface[j,i] == path_index and slot == 2 and t["reach"] >= 5
+            if building[j,i] or water[j,i] != -32768:
                 continue
-            low = max(y0,g+b,int(ground[j,i])+1)
+            if not canopy and surface[j,i] not in v["clear_surfaces"]:
+                continue
+            low = max(y0, g+b, int(ground[j,i])+(6 if canopy else 1))
             high = min(y1,g+e)
             if low <= high:
                 col = expect[low-y0:high-y0+1,zz-z0,xx-x0]
