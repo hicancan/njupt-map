@@ -42,3 +42,15 @@ bake used provisional indirect-light parameters; don't claim it matches
 this measured solar direction until rebuilt with matched inputs. The frozen
 controls do not contain trees; additional authored planting is a separate
 round. Do not transfer private photo pixels out of the review repository.
+
+## Superseding workflow: short independently verifiable segments
+
+The long task ended at p9. Resume from the private `review/m0/xhigh-resume`
+pair and its immutable input hashes, or the fallback p3/p2 against the same
+frozen context. Use Astra 6.3 xhigh directly for every modeling or judgment
+step; high only for mechanical work. Do not use Persistent or Max. Each
+segment makes one diagnostic or visual change, verifies the comparison,
+pushes it, and records done / next / blockers in the appearance board.
+Do not claim the whole replay is byte-identical: two matched bake assets
+and four paired frame renders matched, but the clean whole-replay bundle
+check still needs re-running. The unvalidated scratch script is not shipped.
