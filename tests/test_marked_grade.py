@@ -40,3 +40,14 @@ def test_grade_cannot_invent_an_unanchored_or_unjoinable_envelope():
     assert settled_tops(cols,s,dry,target)=={(0,0):-129,(1,0):-127}
     with pytest.raises(ValueError,match="cannot join"):
         settled_tops({(0,0):0},s,dry,target)
+
+
+def test_approach_envelope_uses_tighter_joins_without_raising_grass():
+    centers={(x,0):0 for x in range(1,6)}
+    road=lambda p:p[1]==0
+    prior=lambda p: 0 if p[0]<=2 else 6
+    ideal=lambda p:prior(p)
+    dry_lanes={(x,0) for x in range(7)}
+    tied=settled_tops(centers,prior,road,ideal,dry_lanes)
+    heights=[0]+[tied[x,0] for x in range(1,6)]+[6]
+    assert heights==list(range(7))
