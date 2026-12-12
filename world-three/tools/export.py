@@ -1,0 +1,142 @@
+"""Compile a static Blender author module into a self-contained Meshopt + KTX2 GLB."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+MODULES = HERE.parent / "runtime" / "node_modules"
+BASIS = MODULES / "basisu/bin/linux/x64/basisu"
+PACK = MODULES / "gltfpack/cli.js"
+KTX = "KHR_texture_basisu"
+MESHOPT = "EXT_meshopt_compression"
+
+
+def read_glb(path: Path) -> tuple[dict, bytes]:
+    data = path.read_bytes()
+    if struct.unpack_from("<4sII", data) != (b"glTF", 2, len(data)):
+        raise ValueError(f"{path.name}: not a complete GLB v2")
+    n, tag = struct.unpack_from("<I4s", data, 12)
+    size, kind = struct.unpack_from("<I4s", data, 20 + n)
+    if tag != b"JSON" or kind != b"BIN\0" or size != len(data) - n - 28:
+        raise ValueError(f"{path.name}: malformed GLB chunks")
+    return json.loads(data[20:20 + n]), data[28 + n:]
+
+
+def write_glb(path: Path, document: dict, payload: bytes) -> None:
+    header = json.dumps(document, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
+    header += b" " * (-len(header) % 4)
+    payload += b"\0" * (-len(payload) % 4)
+    path.write_bytes(
+        struct.pack("<4sIII4s", b"glTF", 2, 28 + len(header) + len(payload), len(header), b"JSON")
+        + header + struct.pack("<I4s", len(payload), b"BIN\0") + payload
+    )
+
+
+def linear_images(doc: dict) -> set[int]:
+    """Refuse a shared color/data texture rather than silently applying the wrong gamma."""
+    channels = {True: set(), False: set()}
+    for mat in doc.get("materials", []):
+        for fields in (mat, mat.get("pbrMetallicRoughness", {})):
+            for key, value in fields.items():
+                if key.endswith("Texture") and isinstance(value, dict) and "index" in value:
+                    idx = doc["textures"][value["index"]]["source"]
+                    channels[key not in ("baseColorTexture", "emissiveTexture")].add(idx)
+    if channels[True] & channels[False]:
+        raise ValueError("Do not reuse color textures as data textures")
+    return channels[True]
+
+
+def encode_textures(path: Path) -> None:
+    # The npm build of gltfpack does not contain a Basis encoder. Convert images
+    # first, before meshopt offsets exist; let gltfpack repack views afterwards.
+    doc, binary = read_glb(path)
+    if not doc.get("images"):
+        return
+    linear = linear_images(doc)
+    replacements = {}
+    for i, image in enumerate(doc["images"]):
+        n = image["bufferView"]
+        view = doc["bufferViews"][n]
+        start = view.get("byteOffset", 0)
+        mime = image["mimeType"]
+        if mime != "image/png":
+            raise ValueError(f"Only original generated PNG input is supported, found {mime}")
+        src, dst = path.parent / f"{i}.png", path.parent / f"{i}.ktx2"
+        src.write_bytes(binary[start:start + view["byteLength"]])
+        subprocess.run([
+            str(BASIS), "-file", str(src), "-output_file", str(dst),
+            "-ktx2", "-uastc", "-uastc_level", "2", "-no_multithreading", "-mipmap",
+            *(["-linear"] if i in linear else []),
+        ], check=True, stdout=subprocess.DEVNULL)
+        image["mimeType"] = "image/ktx2"
+        replacements[n] = dst.read_bytes()
+
+    for texture in doc["textures"]:
+        texture.setdefault("extensions", {})[KTX] = {"source": texture.pop("source")}
+    for field in ("extensionsUsed", "extensionsRequired"):
+        doc.setdefault(field, []).append(KTX)
+    payload = bytearray()
+    for i, view in enumerate(doc["bufferViews"]):
+        start = view.get("byteOffset", 0)
+        block = replacements.get(i, binary[start:start + view["byteLength"]])
+        payload.extend(b"\0" * (-len(payload) % 4))
+        view.update(byteOffset=len(payload), byteLength=len(block))
+        payload.extend(block)
+    doc["buffers"][0]["byteLength"] = len(payload)
+    write_glb(path, doc, bytes(payload))
+
+
+def audit(path: Path) -> dict:
+    doc, data = read_glb(path)
+    if not doc.get("meshes") or MESHOPT not in doc["extensionsRequired"]:
+        raise ValueError("Expected nonempty geometry with required meshopt compression")
+    if any("uri" in b for b in doc["buffers"]):
+        raise ValueError("External buffers are not allowed")
+    for image in doc.get("images", []):
+        if image.get("mimeType") != "image/ktx2" or KTX not in doc["extensionsRequired"]:
+            raise ValueError("Missing KTX2 texture or extension")
+        view = doc["bufferViews"][image["bufferView"]]
+        offset = view.get("byteOffset", 0)
+        if not data[offset:].startswith(b"\xabKTX 20\xbb\r\n\x1a\n"):
+            raise ValueError("Bad KTX2 payload")
+    return {
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size,
+        "meshes": len(doc["meshes"]), "ktx2": len(doc.get("images", [])),
+        "triangles": sum(doc["accessors"][p["indices"]]["count"] // 3
+                         for mesh in doc["meshes"] for p in mesh["primitives"]),
+    }
+
+
+def compile_model(author: Path, spec: Path, output: Path, blender: str = "blender") -> dict:
+    if output.suffix != ".glb":
+        raise ValueError("Output name must end in .glb")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        raw, packed = Path(tmp) / "model.glb", Path(tmp) / "packed.glb"
+        subprocess.run([
+            blender, "--background", "--factory-startup", "--threads", "1",
+            "--python-exit-code", "1", "--python", str(HERE / "blender_export.py"), "--",
+            str(author.resolve()), str(spec.resolve()), str(raw.resolve()),
+        ], env={**os.environ, "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "1",
+                "OPENBLAS_NUM_THREADS": "1", "TZ": "UTC"}, check=True)
+        encode_textures(raw)
+        subprocess.run(["node", str(PACK), "-i", str(raw), "-o", str(packed),
+                        "-cc", "-vp", "16", "-vt", "16", "-vn", "12", "-km", "-mi"], check=True)
+        report = audit(packed)
+        packed.replace(output)
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--author", required=True, type=Path)
+    parser.add_argument("--spec", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--blender", default="blender")
+    print(json.dumps(compile_model(**vars(parser.parse_args())), sort_keys=True))
