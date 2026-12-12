@@ -21,6 +21,7 @@ from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import Part, flat, walls
 
 from src.map.authored import load_layers, project_local
+from src.map.basin_aprons import BasinApron, aprons
 from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from src.map.paving_inlays import Panel, panels
@@ -48,6 +49,7 @@ class Subject:
     soffit: CanopySoffit | None = None
     gatehouse: Gatehouse | None = None
     paving_panel: Panel | None = None
+    basin_apron: BasinApron | None = None
 
 
 def referenced(node, keys):
@@ -257,6 +259,28 @@ def packed_inlay(panel, level, dry_paving):
     return rows
 
 
+def packed_basin_apron(apron, level, dry_grass):
+    """Reskin only existing dry grass cells without adding ground or a rim."""
+    x0,z0,x1,z1 = apron.footprint.bounds
+    cells = [box(x,z,x+1,z+1) for x in range(math.floor(x0),math.ceil(x1))
+             for z in range(math.floor(z0),math.ceil(z1)) if dry_grass(x,z,level)]
+    support = coverage_union_all(cells)
+    parts = {}
+    for material, contour in apron.faces:
+        placed = contour.intersection(support)
+        if placed.area <= 0.5:
+            raise ValueError(f"{apron.key}: no supported area for {material}")
+        part = parts[material] = Part(material)
+        # Bound each visible piece to a small span for mapblock-local meshes.
+        for ex in range(math.floor(x0/4)*4,math.ceil(x1/4)*4,4):
+            for nz in range(math.floor(z0/4)*4,math.ceil(z1/4)*4,4):
+                tile = placed.intersection(box(ex,nz,ex+4,nz+4))
+                for poly in getattr(tile,"geoms",(tile,)):
+                    if poly.geom_type == "Polygon" and poly.area > 0.00001:
+                        flat(part,poly,.008)
+    return parts
+
+
 def write_obj(path, rows, anchor, palette):
     """Twin RH east/north/up -> OBJ RH (-east,up,north). Irrlicht flips OBJ X on load."""
     lines = [f"vt {(i+.5)/len(palette):.8f} .5" for i in range(len(palette))]
@@ -340,10 +364,12 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(canopy_subjects(root, layers, local))
     subjects.extend(Subject(f"gatehouse/{g.name}", [(m,np.asarray(a)) for m,a in g.surfaces.items()],
                             gatehouse=g) for g in gatehouses(root,layers,local))
-    material_tiles = read(mod/"materials.json")["materials"] if any(s.gatehouse for s in subjects) else {}
-
     subjects.extend(Subject(f"paving/{p.key}", [], paving_panel=p)
                     for p in panels(root, layers, local, vocab["materials"]))
+    subjects.extend(Subject(f"apron/{a.key}", [], basin_apron=a)
+                    for a in aprons(root,layers,local,vocab["materials"]))
+    material_tiles = (read(mod/"materials.json")["materials"]
+                      if any(s.gatehouse or s.basin_apron for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -386,9 +412,15 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
         return ((x, z) not in overlay and dry_level(x, z, level)
                 and header["surfaces"][int(planes["surf"][j, i])] == "paving")
 
+    def dry_grass(x,z,level):
+        j,i = ij(x,z)
+        return ((x,z) not in overlay and dry_level(x,z,level)
+                and header["surfaces"][int(planes["surf"][j,i])] == "grass")
+
     for number, subject in enumerate(subjects):
         override=None
-        means = np.concatenate([a for _, a in subject.surfaces]) if not (subject.soffit or subject.paving_panel) else None
+        deferred = subject.soffit or subject.paving_panel or subject.basin_apron
+        means = np.concatenate([a for _, a in subject.surfaces]) if not deferred else None
         if subject.owner:
             ground_sample = np.rint(ground[building_ids == ids.index(subject.owner)]).astype(int)
             elev, frequency = np.unique(ground_sample, return_counts=True)
@@ -396,8 +428,9 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 raise ValueError("no world columns for " + subject.owner)
             level = int(elev[frequency.argmax()])
         else:
-            if subject.paving_panel:
-                spot = subject.paving_panel.footprint.representative_point()
+            if subject.paving_panel or subject.basin_apron:
+                panel = subject.paving_panel or subject.basin_apron
+                spot = panel.footprint.representative_point()
                 x, z = math.floor(spot.x), math.floor(spot.y)
             else:
                 x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
@@ -415,6 +448,11 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             means = np.concatenate([a for _, a in subject.surfaces])
         if subject.paving_panel:
             subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
+        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else {}
+        if subject.basin_apron:
+            parts = packed_basin_apron(subject.basin_apron,level,dry_grass)
+            subject = replace(subject,surfaces=[(m,np.asarray(p.positions)) for m,p in parts.items()])
+            tiled_uv = {m:p.uvs for m,p in parts.items()}
         if (subject.wet_support or subject.covered_supports or subject.soffit
                 or subject.paving_panel):
             # Keep local material projections from touching every other attachment's UVs.
@@ -447,8 +485,8 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
         texcoords = defaultdict(lambda: defaultdict(list))
         for mat, a in subject.surfaces:
             triangles = (a + offset + np.array([-.5, -.5, level+.5])).reshape((-1, 3, 3))
-            uv_m = (np.asarray(subject.gatehouse.uv_m[mat]).reshape((-1,3,2))
-                    if subject.gatehouse else (None for _ in triangles))
+            uv_m = (np.asarray(tiled_uv[mat]).reshape((-1,3,2))
+                    if tiled_uv else (None for _ in triangles))
             for tri, uv in zip(triangles,uv_m,strict=True):
                 # Each small source is mapblock-local so distant mapblocks cannot cull a sign.
                 e, n, u = tri.mean(axis=0)
@@ -458,9 +496,10 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     texcoords[key][mat].append(uv)
         # Visual-only stone must not inherit a shape or reserve a collision cube.
         blocked = ((solid | covered | {tuple(p[0]) for p in shaped})
-                   if subject.paving_panel else ())
+                   if subject.paving_panel or subject.basin_apron else ())
         def free(pos):
-            return pos not in occupied and pos not in blocked and clear(pos)
+            return (pos not in occupied and pos not in blocked and clear(pos)
+                    and (not subject.basin_apron or dry_grass(pos[0],pos[2],level)))
 
         parts = []
         for key, rows in sorted(groups.items()):
@@ -479,7 +518,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             occupied.add(pos)
             model = f"campus_landmark_{len(occupied):03d}"
             destination = mod/"models"/(model+".obj")
-            if subject.gatehouse:
+            if tiled_uv:
                 faces,mats = write_tiled_obj(destination,rows,pos,texcoords[key])
                 # Colour the windows without making new sightlines into the staff volume.
                 tiles = [material_tiles[k]["texture"] + ("^[noalpha" if material_tiles[k]["kind"]=="glass" else "")
