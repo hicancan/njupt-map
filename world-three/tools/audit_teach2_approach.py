@@ -66,8 +66,7 @@ def terrain_triangles(context, band):
                 yield group["id"], overlap, tri[0], normal
 
 
-def audit(scene, context, collision):
-    route, door = approach(scene)
+def audit_walk_strip(scene, context, collision, route):
     band = route.buffer(RADIUS_M,quad_segs=16)
     pieces = list(terrain_triangles(context,band))
     dry = sh.union_all([poly for _,poly,_,_ in pieces])
@@ -133,12 +132,7 @@ def audit(scene, context, collision):
     centerline_materials = {key:round(sh.union_all([poly.intersection(route)
                         for mat,poly,*_ in pieces if key == mat]).length,6) for key in materials}
     clearance, nearest = min((route.distance(plan),key) for key,plan in suspects)
-    return dict(schema="world-three-teach2-exterior-qa/v1", axis="east/up/south", units="m",
-                route_ids=list(WAYS), entrance=ENTRANCE,
-                terminal_state="exterior only; threshold and passage unverified",
-                stop_before_entrance_m=STOP_M, length_m=round(route.length,6),
-                exterior_joint_en=[round(q,6) for q in route.coords[1]],
-                target_only_door_en=[round(door.x,6),round(door.y,6)],
+    return dict(axis="east/up/south", units="m", length_m=round(route.length,6),
                 waypoints_eus=waypoints, audit_radius_m=RADIUS_M, audit_body_m=BODY_M,
                 surface_materials=materials, centerline_material_length_m=centerline_materials,
                 support_triangles=len(pieces), support_uncovered_m2=round(uncovered,9),
@@ -149,6 +143,17 @@ def audit(scene, context, collision):
                 min_plan_clearance_to_modelled_obstruction_m=round(clearance,6),
                 nearest_modelled_obstruction=nearest,
                 analytic_only=True)
+
+
+def audit(scene, context, collision):
+    route, door = approach(scene)
+    return dict(schema="world-three-teach2-exterior-qa/v1",
+                route_ids=list(WAYS), entrance=ENTRANCE,
+                terminal_state="exterior only; threshold and passage unverified",
+                stop_before_entrance_m=STOP_M,
+                exterior_joint_en=[round(q,6) for q in route.coords[1]],
+                target_only_door_en=[round(door.x,6),round(door.y,6)],
+                **audit_walk_strip(scene, context, collision, route))
 
 
 def lock(pack, profile, build, out):
