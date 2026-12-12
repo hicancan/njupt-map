@@ -10,6 +10,7 @@ import json
 import math
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import threading
@@ -21,6 +22,9 @@ from playwright.async_api import Error as BrowserError
 from playwright.async_api import async_playwright
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from src.world.release_walk import bridge_summary
+
 FLAGS = ("wet", "flight", "jump", "teleport", "collision", "stalled", "unsupported")
 ORDER = ("axis", "canteen", "shops", "roundhall", "lakepath")
 PROBE = """<!doctype html><meta charset=utf-8><body style="margin:0">
@@ -88,6 +92,12 @@ def stage(temp, site, pack):
     if text.count(old) != 1:
         raise ValueError("unrecognised launcher; review instrumentation")
     visual = "launcher.overrideConf('viewing_range', '24');"
+    # Observe the original local bridge line before parseState. Do not change
+    # the reporter, its cadence or the bridge pack, and do not log other lines.
+    marker = "const msg = parseState(JSON.parse(line.slice(at + '[studev-position] '.length)));"
+    if text.count(marker) != 1:
+        raise ValueError("review the staged position reporter")
+    text = text.replace(marker, "window.walkRaw.push({ms:performance.now(),line:line.slice(at)}); " + marker)
     text = text.replace("  const packs = [", "  " + visual + "\n  const packs = [")
     runtime.write_text(
         text.replace(old, old[:-2] + ", launcher.addPack('walk', '/world/walk.pack')];"),
@@ -244,20 +254,34 @@ async def walk(browser, url, data, out, name, pilot_only=False):
     page.on("pageerror", lambda err: trace.errors.append(str(err)))
     pressed = False
     reason = "timeout"
-    ticks, positions, keys = [], [], []
+    ticks, positions, keys, pulses = [], [], [], []
+    captures, sync = [], []
+    client = {"captures": captures}
     await page.add_init_script("""
-        window.walkKeys=[];
+        window.walkKeys=[];window.walkRaw=[];
         for (const type of ['keydown','keyup']) addEventListener(type, e=>{
           if(!e.repeat) walkKeys.push({type,code:e.code,ms:performance.timeOrigin+performance.now(),trusted:e.isTrusted});
         },true)
     """)
 
+    def host_ms():
+        return (time.monotonic() - trace.start) * 1000
+
+    async def calibrate():
+        before = host_ms()
+        epoch = await page.evaluate("performance.timeOrigin + performance.now()")
+        sync.append({"before_ms": before, "after_ms": host_ms(), "epoch_ms": epoch})
+
     async def shot(kind):
         path = out / f"{name}-{kind}.png"
+        pause = host_ms()
         await asyncio.sleep(0.6)
-        frame = len(rows)
+        frame, shutter = len(rows), host_ms()
         await page.screenshot(path=path, timeout=30000)
-        screenshots.append({"kind": kind, "path": path.name, "sha256": sha(path), "frame": frame})
+        end = host_ms()
+        pin = {"kind": kind, "sha256": sha(path), "frame": frame}
+        screenshots.append({**pin, "path": path.name})
+        captures.append({**pin, "pause_ms": pause, "shutter_ms": shutter, "end_ms": end})
 
     try:
         await page.goto(url, wait_until="domcontentloaded")
@@ -272,6 +296,7 @@ async def walk(browser, url, data, out, name, pilot_only=False):
         await page.frame_locator("iframe").locator("canvas").focus()
         # Let the first ring of streamed buildings settle before taking the start.
         await asyncio.sleep(13)
+        await calibrate()
         await shot("start")
         start = time.monotonic()
         checkpoint = start
@@ -286,7 +311,6 @@ async def walk(browser, url, data, out, name, pilot_only=False):
             "roundhall": [(84, "waterfront"), (113, "approach"), (124, "west-ramp")],
             "lakepath": [(80, "turn"), (113, "bend"), (148, "canopy"), (181, "east-curve")],
         }.get(name, [])
-        pulses = []
         data["motion_mode"] = "physical-w-pulses-with-release-observation"
         data["nominal_hold_ms"] = 210
         data["settle_at_spawn_s"] = 13
@@ -425,8 +449,18 @@ async def walk(browser, url, data, out, name, pilot_only=False):
         data["prefix_verified"] = pilot
         await asyncio.sleep(1.1)
         await shot("end")
-        ticks, positions = await page.evaluate("[window.renderTicks,window.positions]")
-        keys = await page.frames[1].evaluate("walkKeys")
+        await calibrate()
+        # Both same-origin windows are read in one task, after key-up and the
+        # final screenshot. No extra polling or per-frame browser callbacks.
+        ticks, positions, keys, raw, outer, inner = await page.evaluate("""() => {
+          const game = frames[0];
+          return [renderTicks, positions, game.walkKeys, game.walkRaw,
+                  performance.timeOrigin, game.performance.timeOrigin];
+        }""")
+        client.update(raw_positions=raw, clock={
+            "basis": "performance.timeOrigin+performance.now()/ms",
+            "outer_origin_ms": outer, "iframe_origin_ms": inner, "sync": sync,
+        })
         for event in positions:
             if event["phase"] == "teleport":
                 nearest = min(rows, key=lambda r: math.dist(event["position"], r["pos"]))
@@ -446,7 +480,13 @@ async def walk(browser, url, data, out, name, pilot_only=False):
     tick_path = out / f"{name}-raf.json"
     write(tick_path, ticks)
     client_path = out / f"{name}-client.json"
-    write(client_path, {"positions": positions, "keys": keys})
+    client.update(positions=positions, keys=keys)
+    if reason == "reached":
+        try:
+            client["bridge_audit"] = bridge_summary(rows, client, pulses, screenshots)
+        except (ValueError, KeyError, TypeError, IndexError) as exc:
+            trace.errors.append("bridge audit: " + str(exc)[:220])
+    write(client_path, client)
     motion = [r for r in rows if r["controls"]["up"] and r["delta_m"] > 0.001]
 
     def p95(key):
@@ -622,6 +662,7 @@ if __name__ == "__main__":
             observer_sha256=sha(HERE / "observe.lua"),
             routes_sha256=sha(HERE / "routes.json"),
             runner_sha256=sha(HERE / "walk.py"),
+            validator_sha256=sha(HERE.parents[1] / "src/world/release_walk.py"),
         )
         gate["pass"] = False
         with http.server.ThreadingHTTPServer(

@@ -12,7 +12,7 @@ from src.world.release_walk import ROUTES, check, digest, seal
 PINS = (
     'pack_sha256', 'source_commit', 'wasm_sha256', 'engine', 'bridge_sha256',
     'runtime_sha256', 'launcher_sha256', 'viewport', 'viewing_range',
-    'runner_sha256', 'observer_sha256', 'routes_sha256', 'schema',
+    'runner_sha256', 'validator_sha256', 'observer_sha256', 'routes_sha256', 'schema',
 )
 
 
@@ -31,6 +31,7 @@ def join(inputs, pack, source, site, out):
         bridge_sha256=sha(stage/'assets'/release['bridge']/'bridge.pack'),
         runtime_sha256=sha(stage/'runtime.js'), launcher_sha256=sha(engine/'launcher.js'),
         viewport=[480,270], viewing_range=24, runner_sha256=sha(here/'walk.py'),
+        validator_sha256=sha(root/'src/world/release_walk.py'),
         observer_sha256=sha(here/'observe.lua'), routes_sha256=sha(here/'routes.json'),
     )
     check(release['world'] == common['pack_sha256']
@@ -54,8 +55,8 @@ def join(inputs, pack, source, site, out):
             for entry in [record['trace'], record['raf'], record['pulse_log'], record['client'],
                           *record['shots']]:
                 name = entry['path']
-                check(Path(name).name == name and name.startswith(key+'-')
-                      or name == key+'.jsonl', 'invalid input path')
+                check(Path(name).name == name and '\\' not in name
+                      and (name.startswith(key+'-') or name == key+'.jsonl'), 'invalid input path')
                 path = receipt.parent / name
                 check(not path.is_symlink() and sha(path) == entry['sha256'], 'bad artifact')
                 shutil.copyfile(path, directory / name)

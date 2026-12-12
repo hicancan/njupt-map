@@ -4,11 +4,38 @@ from PIL import Image
 from pathlib import Path
 import tempfile
 import unittest
+from zipfile import ZipFile
 
-from src.world.release_walk import FLAGS, ROUTES, digest, seal, verify
+from src.world import release_walk
+from src.world.release_walk import FLAGS, ROUTES, bridge_summary, digest, seal, verify
 
 
 SOURCE = "c" * 40
+
+
+def fixture_client(rows, pulses, shots):
+    # Deterministic fixture clocks, not a capture or a release receipt.
+    items, keys, raw = [], [], []
+    for n, row in enumerate(rows, 1):
+        row["host_clock"] = n / 10
+        packet = {"type": "position", "phase": "move" if n > 1 else "join", "position": row["pos"]}
+        items.append({"ms": n * 100, "channel": "studev:world:v1", **packet})
+        raw.append({"ms": n * 100 - 11, "line": "[studev-position] " + json.dumps(packet)})
+    for p in pulses:
+        p.update(start_s=p["first"] / 10, settled_s=p["last"] / 10)
+        for action, t in [("keydown", p["first"]), ("keyup", p["last"])]:
+            keys.append({"type": action, "code": "KeyW", "trusted": True, "ms": 1000000 + t * 100})
+    client = {
+        "keys": keys, "positions": items, "raw_positions": raw,
+        "clock": {"basis": "performance.timeOrigin+performance.now()/ms", "outer_origin_ms": 1000000,
+                  "iframe_origin_ms": 1000010, "sync": [
+                      {"before_ms": t, "after_ms": t + 2, "epoch_ms": 1000001 + t} for t in (20, 40000)]},
+        "captures": [dict(kind=s["kind"], sha256=s["sha256"], frame=s["frame"],
+                          pause_ms=s["frame"] * 100 + 1, shutter_ms=s["frame"] * 100 + 5,
+                          end_ms=s["frame"] * 100 + 10) for s in shots],
+    }
+    client["bridge_audit"] = bridge_summary(rows, client, pulses, shots)
+    return client
 
 
 class TestReleaseWalk(unittest.TestCase):
@@ -24,6 +51,7 @@ class TestReleaseWalk(unittest.TestCase):
         identity = {"source_commit": SOURCE, "pack_sha256": digest(self.pack.read_bytes())}
         self.report = {
             "schema": "world-walk/v1", "pass": True, "engine": "engine-version",
+            "validator_sha256": digest(Path(release_walk.__file__).read_bytes()),
             "wasm_sha256": "a" * 64, "bridge_sha256": "b" * 64, "routes": {}, **identity,
         }
         for key, id_ in zip(ROUTES, ("仙林/图书馆", "仙林/店段/末站", "仙林/一食堂/entrance/01",
@@ -51,9 +79,9 @@ class TestReleaseWalk(unittest.TestCase):
             for end in range(5, 202, 4):
                 rows[end-1] = rows[end-1].replace('"up": true', '"up": false')
                 pulses.append({"first": end-3, "last": end, "ack": True, "shift_m": 2})
-            client = {"keys": [{"type": k, "trusted": True, "code": "KeyW"}
-                               for _ in pulses for k in ("keydown", "keyup")],
-                      "positions": [{"phase": "move"}]}
+            samples = list(map(json.loads, rows))
+            client = fixture_client(samples, pulses, shots)
+            rows = list(map(json.dumps, samples))
             self.report["routes"][key] = {
                 "client": artifact("client.json", json.dumps(client).encode()),
                 "pulse_log": artifact("pulses.json", json.dumps(pulses).encode()),
@@ -83,6 +111,58 @@ class TestReleaseWalk(unittest.TestCase):
         self.save()
         result = seal(self.pack, self.report_path, SOURCE, self.work / "walk-evidence.zip", self.policy_path)
         self.assertEqual(result["status"], "passed")
+        with ZipFile(self.work / "walk-evidence.zip") as zip_:
+            for route in ROUTES:
+                client = json.loads(zip_.read(route + "/client.json"))
+                self.assertEqual(client["bridge_audit"]["positions"], 201)
+                self.assertEqual(len(client["raw_positions"]), 201)
+                self.assertEqual(len(client["captures"]), 2)
+
+    def test_bad_capture_reference_or_rewritten_summary_is_rejected(self):
+        walk = self.report["routes"]["axis"]
+        path = self.work / walk["client"]["path"]
+        raw = path.read_bytes()
+        for field, problem in [("clock", "clock origins"), ("raw_positions", "raw bridge"),
+                               ("captures", "capture window"), ("bridge_audit", "position audit")]:
+            with self.subTest(field=field):
+                client = json.loads(raw)
+                del client[field]
+                path.write_bytes(json.dumps(client).encode())
+                walk["client"]["sha256"] = digest(path.read_bytes())
+                self.save()
+                with self.assertRaisesRegex(ValueError, problem):
+                    verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_relative_client_path_and_actual_hash_required(self):
+        record = self.report["routes"]["axis"]["client"]
+        name = record["path"]
+        for wrong in ("../" + name, "axis/../" + name, "canteen/client.json", "/tmp/client.json"):
+            record["path"] = wrong
+            self.save()
+            with self.assertRaisesRegex(ValueError, "unsafe"):
+                verify(self.pack, self.report_path, SOURCE, self.policy_path)
+        record["path"] = name
+        (self.work / name).write_bytes(b"{}")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "wrong evidence bytes"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_no_capture_exception_to_simulation_sample_limit(self):
+        axis = self.report["routes"]["axis"]
+        path = self.work / axis["trace"]["path"]
+        rows = list(map(json.loads, path.read_bytes().splitlines()))
+        rows[-1]["dt"] = 1.001
+        path.write_bytes(("\n".join(map(json.dumps, rows)) + "\n").encode())
+        axis["trace"]["sha256"] = digest(path.read_bytes())
+        self.save()
+        with self.assertRaisesRegex(ValueError, "invalid runtime sample"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_previous_validator_does_not_authorize_a_new_zip(self):
+        self.report["validator_sha256"] = "0" * 64
+        self.save()
+        with self.assertRaisesRegex(ValueError, "pinned validator"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
 
     def test_untrusted_key_is_rejected(self):
         run = self.report["routes"]["roundhall"]
@@ -217,10 +297,13 @@ class TestReleaseWalk(unittest.TestCase):
         for press in presses:
             press["first"] += len(idle)
             press["last"] += len(idle)
-        pulses.write_bytes(json.dumps(presses).encode())
-        walk["pulse_log"]["sha256"] = digest(pulses.read_bytes())
         walk["frames"] = len(rows)
         walk["shots"][-1]["frame"] = len(rows)
+        client = self.work / walk["client"]["path"]
+        client.write_bytes(json.dumps(fixture_client(rows, presses, walk["shots"])).encode())
+        walk["client"]["sha256"] = digest(client.read_bytes())
+        pulses.write_bytes(json.dumps(presses).encode())
+        walk["pulse_log"]["sha256"] = digest(pulses.read_bytes())
         def rewrite():
             raw = ("\n".join(map(json.dumps, rows)) + "\n").encode()
             trace.write_bytes(raw)
