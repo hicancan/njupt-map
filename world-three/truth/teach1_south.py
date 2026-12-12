@@ -79,7 +79,7 @@ def south_wall(mesh, a, b, seat, floors, facade, band, config):
     return openings
 
 
-def build_teach1(scene):
+def build_teach1(scene, *, include_west=False):
     conf = json.loads((ROOT / "world-three/authors/teach1_south.json").read_bytes())
     if conf["owner"] != TEACH1:
         raise ValueError("wrong building in south facade recipe")
@@ -108,10 +108,23 @@ def build_teach1(scene):
     if not south:
         raise ValueError("教1 mapped south wall could not be selected")
     openings, skin, cap = [], {}, {}
+    west_metadata = None
+    west = set()
+    if include_west:
+        from teach1_west import recipe as west_recipe, west_spans
+        cfg = west_recipe()
+        west = west_spans(body, facade["where"]["min_length_m"])
+        if not west or west & set(south):
+            raise ValueError("west teaching wing not distinct from the south facade")
+        west_conf = {**conf, "west_end_wall_m": cfg["near_end_wall_m"], "east_end_wall_m": cfg["far_end_wall_m"]}
+        west_metadata = dict(west_openings=[], west_portal_status=cfg["portal_status"])
     for ix, ring in enumerate((body.exterior, *body.interiors)):
         for a,b in zip(ring.coords,list(ring.coords)[1:]):
             if not ix and (a,b) in south:
                 openings.extend(south_wall(skin, a, b, seat, floors, facade, band, conf))
+            elif not ix and (a,b) in west:
+                west_metadata["west_openings"].extend(
+                    south_wall(skin, a, b, seat, floors, facade, band, west_conf))
             else:
                 wall(skin, recipe["wall"], a, b, seat, seat+low["top"])
     for ring in (roof_plan.exterior, *roof_plan.interiors):
@@ -127,4 +140,4 @@ def build_teach1(scene):
     uses = {m["material"] for group in groups.values() for m in group}
     return dict(schema="world-three-teach1-south/v1", owner=TEACH1, groups=groups,
                 seat_m=seat, storeys_m=floors, openings=openings, evidence_commit=conf["evidence_commit"],
-                materials={k:scene.materials[k] for k in sorted(uses)})
+                materials={k:scene.materials[k] for k in sorted(uses)}, **(west_metadata or {}))

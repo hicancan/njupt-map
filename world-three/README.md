@@ -175,3 +175,20 @@ kickplate. The frame uses original small ivory ceramic with square joints.
 No façade is made emissive and sun, fill, white balance and exposure stay
 exactly as before; this is not a global color calibration. Use only the
 already-used south reference. The east booth and unused views are unaffected.
+
+### Qiu Shi west approach (diagnostic)
+
+Use `--with-teach1-west` together with `--with-teach1-south`. The existing
+west wall spans use the registered five storeys and the authored bay rhythm
+under the same roof; the south-facing windows stay untouched. A diagnostic
+`teach1-west` view has its feet on one registered approach spur. This is not
+the original camera of the already-used panoramic tiles. With the older
+model loaded at this exact diagnostic pose it is a controlled model-only
+comparison, not a photo resection or a blind holdout.
+
+The west approach route joins original ways from the junction at 072 to a
+point 2 m before the registered 教2 endpoint. The receipt checks graph
+continuity and sampled ground support only; do not use it to sign a walking
+run or an open entrance. The photo shows a flat canopy over a recessed blue
+glazed entry and short steps/ramp, but is not yet uniquely tied to a mapped
+door. Keep the portal unplaced instead of cutting a speculative passage.

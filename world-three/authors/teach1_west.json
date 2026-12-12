@@ -1,0 +1,11 @@
+{
+  "owner": "仙林/教1",
+  "evidence_commit": "9fa72d857c267808acdf648585916cc50670fdaa",
+  "reference_ids": ["m1-teach1-qiu-shi-west", "m1-teach1-west-blue-sign", "m1-teach1-west-entry", "m1-teach1-magnolia-portal"],
+  "near_end_wall_m": 1.25,
+  "far_end_wall_m": 1.45,
+  "station_way": "仙林/way/072",
+  "station_from_west_m": 1.8,
+  "portal_status": "unplaced",
+  "portal_observed_features": ["thin flat canopy", "recessed glazed screen", "narrow blue band", "short steps and central ramp"]
+}
