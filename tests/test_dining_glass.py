@@ -45,3 +45,32 @@ def test_two_glass_brick_bays_have_no_lower_mesh_across_the_door():
             assert (abs(width) > 3.7).all()
         if material == "tile-white":
             assert depth.min() < -radius and depth.max() > radius
+
+
+def test_west_sidelights_are_thin_after_seating_and_the_reveal_is_warm():
+    layers = load_layers(ROOT, names=("campuses", "building_forms", "entrances"))
+    origin = origin_of(layers)
+    mats = json.loads((ROOT / "twin/vocabulary/materials.json").read_bytes())
+    key = "仙林/一食堂/西口玻璃砖"
+
+    def local(g):
+        return project_local(g, origin)
+
+    screen, = [p for p in porticos(ROOT, layers, local, mats) if p.key == key]
+    relief, = [p for p in portico_subjects(ROOT, layers, local, mats) if p.name == "portico/" + key]
+    u = np.array(screen.frame.u)
+    materials = dict(relief.surfaces)
+    # Measure installed spans in normal coordinates, not the original JSON.
+    # Negative depths expand across the voxel wall: only the returns, never
+    # the panels beside the open leaves, should become full-depth surfaces.
+    def lower_depths(name):
+        points = materials[name]
+        return screen.wall - points[points[:, 2] < 4, :2] @ u
+
+    glass = lower_depths("glass-dark")
+    lining = lower_depths("facade-oxide-orange")
+    assert 0 < np.ptp(glass) < .10
+    assert lining.min() < 0 < glass.min() < glass.max() < lining.max()
+    # Beyond the door, sight lines back towards the room must not cross
+    # a solid dark tunnel made by the two side panes.
+    assert glass.min() > .5
