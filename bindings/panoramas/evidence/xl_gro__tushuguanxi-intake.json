@@ -1,0 +1,286 @@
+{
+  "format": "library-west-ground-resection-intake/1",
+  "scene": "xl_gro__tushuguanxi",
+  "status": "diagnostic_only",
+  "reference": {
+    "original_face_width_px": 4352,
+    "pick_thumbnail_face_width_px": 1000,
+    "pixel_convention": "0-indexed pixel centres. Source_u = (u + 0.5) * 4352 / 1000 - 0.5, likewise for v."
+  },
+  "grid": "local EPSG:32650 east,north,up relative to campus origin/33.5 m datum",
+  "pose_parameter_order": [
+    "east_m",
+    "north_m",
+    "eye_up_m",
+    "grid_front_yaw_deg",
+    "cube_pitch_deg",
+    "cube_roll_deg"
+  ],
+  "candidate_world_pack_sha256": "1740b25877a7a15bd9ac6f9ded2c4a0de7002fc1c3d95a39cc1979c94acb6e98",
+  "picks": [
+    {
+      "name": "form64_nw_eave",
+      "group": "outer",
+      "face": "f",
+      "pixel": [
+        62,
+        418
+      ],
+      "world": [
+        70.69945,
+        -137.87745,
+        -2.65027
+      ],
+      "description": "identity candidate"
+    },
+    {
+      "name": "form63_sw_eave",
+      "group": "outer",
+      "face": "f",
+      "pixel": [
+        933,
+        409
+      ],
+      "world": [
+        70.1013,
+        -249.06169,
+        -2.65027
+      ],
+      "description": "identity candidate"
+    },
+    {
+      "name": "form69_n_main_roof",
+      "group": "upper",
+      "face": "f",
+      "pixel": [
+        118,
+        364
+      ],
+      "world": [
+        86.3023,
+        -137.8757,
+        6.04973
+      ],
+      "description": "identity candidate"
+    },
+    {
+      "name": "form66_s_main_roof",
+      "group": "upper",
+      "face": "f",
+      "pixel": [
+        876,
+        355
+      ],
+      "world": [
+        87.50596,
+        -248.46209,
+        5.24973
+      ],
+      "description": "identity candidate"
+    },
+    {
+      "name": "form77_n_crown",
+      "group": "crown",
+      "face": "f",
+      "pixel": [
+        362,
+        316
+      ],
+      "world": [
+        64.70615,
+        -173.27535,
+        12.84973
+      ],
+      "description": "identity candidate"
+    },
+    {
+      "name": "form77_s_crown",
+      "group": "crown",
+      "face": "f",
+      "pixel": [
+        627,
+        314
+      ],
+      "world": [
+        64.70141,
+        -213.6568,
+        12.84973
+      ],
+      "description": "identity candidate"
+    },
+    {
+      "name": "form45_n_canopy_outer",
+      "group": "canopy",
+      "face": "f",
+      "pixel": [
+        438,
+        448
+      ],
+      "world": [
+        61.04,
+        -179.28075,
+        -5.25027
+      ],
+      "description": "near fascia apparent edge vs modeled canopy support extent"
+    },
+    {
+      "name": "form45_s_canopy_outer",
+      "group": "canopy",
+      "face": "f",
+      "pixel": [
+        552,
+        447
+      ],
+      "world": [
+        61.04,
+        -207.66205,
+        -5.25027
+      ],
+      "description": "near fascia apparent edge vs modeled canopy support extent"
+    },
+    {
+      "name": "transition_near_toe_n",
+      "group": "toe",
+      "face": "f",
+      "pixel": [
+        434,
+        521
+      ],
+      "world": [
+        50.959,
+        -179.28,
+        -14.90527
+      ],
+      "description": "painted run apparent edge vs modeled whole structurally approximate stair"
+    },
+    {
+      "name": "transition_near_toe_s",
+      "group": "toe",
+      "face": "f",
+      "pixel": [
+        553,
+        521
+      ],
+      "world": [
+        50.959,
+        -207.663,
+        -14.90527
+      ],
+      "description": "painted run apparent edge vs modeled whole structurally approximate stair"
+    }
+  ],
+  "results": [
+    {
+      "groups": [
+        "outer",
+        "upper"
+      ],
+      "free_eye": true,
+      "params": [
+        9.4706,
+        -207.4887,
+        0.1954,
+        83.0226,
+        -12.0175,
+        0.7864
+      ],
+      "above_packed_ground_m": 15.6954,
+      "fit_rms_deg": 1.1255,
+      "held_rms_deg": 11.0589,
+      "holdouts_deg": {
+        "form77_n_crown": 10.5627,
+        "form77_s_crown": 4.9173,
+        "form45_n_canopy_outer": 14.5484,
+        "form45_s_canopy_outer": 1.2521,
+        "transition_near_toe_n": 18.7942,
+        "transition_near_toe_s": 5.6216
+      }
+    },
+    {
+      "groups": [
+        "outer",
+        "crown"
+      ],
+      "free_eye": false,
+      "params": [
+        2.0563,
+        -193.9497,
+        -14.03,
+        89.9418,
+        1.6926,
+        0.5282
+      ],
+      "above_packed_ground_m": 1.47,
+      "fit_rms_deg": 2.6388,
+      "held_rms_deg": 7.3845,
+      "holdouts_deg": {
+        "form69_n_main_roof": 4.6,
+        "form66_s_main_roof": 5.6619,
+        "form45_n_canopy_outer": 6.9042,
+        "form45_s_canopy_outer": 7.0239,
+        "transition_near_toe_n": 9.1795,
+        "transition_near_toe_s": 9.628
+      }
+    },
+    {
+      "groups": [
+        "upper",
+        "crown"
+      ],
+      "free_eye": false,
+      "params": [
+        3.1237,
+        -194.818,
+        -14.03,
+        89.0588,
+        0.8912,
+        0.8756
+      ],
+      "above_packed_ground_m": 1.47,
+      "fit_rms_deg": 4.0166,
+      "held_rms_deg": 7.1224,
+      "holdouts_deg": {
+        "form64_nw_eave": 2.1708,
+        "form63_sw_eave": 1.2047,
+        "form45_n_canopy_outer": 7.2495,
+        "form45_s_canopy_outer": 7.4601,
+        "transition_near_toe_n": 9.58,
+        "transition_near_toe_s": 9.9106
+      }
+    },
+    {
+      "groups": [
+        "crown",
+        "toe"
+      ],
+      "free_eye": false,
+      "params": [
+        -19.6933,
+        -208.2272,
+        -14.03,
+        79.9628,
+        -0.5036,
+        1.5935
+      ],
+      "above_packed_ground_m": 1.47,
+      "fit_rms_deg": 3.9189,
+      "held_rms_deg": 8.8739,
+      "holdouts_deg": {
+        "form64_nw_eave": 13.2012,
+        "form63_sw_eave": 6.4976,
+        "form69_n_main_roof": 13.7449,
+        "form66_s_main_roof": 6.7881,
+        "form45_n_canopy_outer": 2.8358,
+        "form45_s_canopy_outer": 3.5985
+      }
+    }
+  ],
+  "failure": "Every whole-group fit fails residual thresholds. Free-eye fit is physically impossible; fixed-height trials impose eye height and cannot verify it. Stair paint and fascia proxy coordinates are not surveyed or validated 3D correspondences. All 3D controls are library-derived, so there is no independent absolute station.",
+  "dynamic_link": "xl_air_jxlq only links separate dynamic xl_gro_tushuguanxi; do not transfer unless multi-direction parallax or uniquely cross-identified fixed grid features establish co-location.",
+  "new_control_requirements": [
+    "At least four uniquely cross-identified stable ground plan points on non-library objects, with whole objects reserved; prefer both photographed lawn/forecourt edges plus another independent hardscape control.",
+    "Two separated actual verticals and a third withheld.",
+    "Two independently geolocated elevation checks, not held merely against the same plane, and a realistic AGL.",
+    "Library west glass/crown/wing/step features withheld as actual acceptance; confirm registered west door separately from visible glass axis."
+  ]
+}

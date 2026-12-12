@@ -25,6 +25,17 @@ the producer/consumer contract require review before implementation.
 - Four aerial links to missing Xianlin source scenes were not silently
   redirected. Treat proposed aliases as unresolved until the pictures match.
 
+## Huihui follow-up: Library West viewpoint
+
+- [Library West intake](evidence/xl_gro__tushuguanxi-intake.md) and
+  [diagnostic controls and holdouts](evidence/xl_gro__tushuguanxi-intake.json)
+  are Huihui's pending field checks. Use the static
+  `xl_gro__tushuguanxi` scene (double underscore), not the nearby dynamic
+  camera. The constrained fit still has 7.384° independent holdout RMS.
+  Collect independent hardscape and height controls before signing.
+- This is not an accepted camera or a routing/layout change. Do not add it
+  to the renderable views until the independent check passes.
+
 ## Resume without repeating work
 
 1. Start from the published binding hashes and the source pin. Re-run
