@@ -1,6 +1,8 @@
 """Compile a static Blender author module into a self-contained Meshopt + KTX2 GLB."""
 
 import argparse
+import contextlib
+import fcntl
 import hashlib
 import json
 import os
@@ -50,6 +52,48 @@ def linear_images(doc: dict) -> set[int]:
     if channels[True] & channels[False]:
         raise ValueError("Do not reuse color textures as data textures")
     return channels[True]
+
+
+def add_lighting(path: Path, atlas: Path) -> None:
+    """Bind the sole atlas to UV1 on tagged primitives, not to every material."""
+    doc, blob = read_glb(path)
+    if any("occlusionTexture" in mat for mat in doc["materials"]):
+        raise ValueError("Do not overlay existing AO textures with baked AO")
+    used = set()
+    plain = set()
+    for mesh in doc["meshes"]:
+        for primitive in mesh["primitives"]:
+            target = "TEXCOORD_1" in primitive["attributes"]
+            (used if target else plain).add(primitive["material"])
+    if not used or used & plain:
+        raise ValueError("Expected isolated UV1 materials")
+    blob += b"\0" * (-len(blob) % 4)
+    data = atlas.read_bytes()
+    view = {"buffer": 0, "byteOffset": len(blob), "byteLength": len(data)}
+    doc["bufferViews"].append(view)
+    doc["buffers"][0]["byteLength"] = len(blob) + len(data)
+    images = doc.setdefault("images", [])
+    images.append({"name": "IndirectAO", "bufferView": len(doc["bufferViews"]) - 1,
+                   "mimeType": "image/png"})
+    textures = doc.setdefault("textures", [])
+    textures.append({"source": len(images) - 1})
+    for i in sorted(used):
+        mat = doc["materials"][i]
+        if mat.get("alphaMode", "OPAQUE") != "OPAQUE":
+            raise ValueError("Baked receiving surfaces must be opaque and have no prior AO")
+        mat["occlusionTexture"] = {"index": len(textures) - 1, "texCoord": 1}
+    write_glb(path, doc, blob + data)
+
+
+def tag_lighting(path: Path) -> None:
+    """Record the extension-free GBA channel recipe; ordinary glTF still reads AO."""
+    doc, blob = read_glb(path)
+    tagged = [m for m in doc["materials"] if "occlusionTexture" in m]
+    if not tagged or any(m["occlusionTexture"].get("texCoord") != 1 for m in tagged):
+        raise ValueError("Bake atlas missing or no longer bound to UV1")
+    for mat in tagged:
+        mat.setdefault("extras", {})["campusBounce"] = "gba-sqrt-v1"
+    write_glb(path, doc, blob)
 
 
 def encode_textures(path: Path) -> None:
@@ -113,7 +157,10 @@ def audit(path: Path) -> dict:
     }
 
 
-def compile_model(author: Path, spec: Path, output: Path, blender: str = "blender") -> dict:
+def compile_model(author: Path, spec: Path, output: Path, blender: str = "blender",
+                  bake_size: int = 0) -> dict:
+    if bake_size not in (0, 128, 256, 512, 1024):
+        raise ValueError("Unsupported bake resolution")
     if output.suffix != ".glb":
         raise ValueError("Output name must end in .glb")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -122,12 +169,16 @@ def compile_model(author: Path, spec: Path, output: Path, blender: str = "blende
         subprocess.run([
             blender, "--background", "--factory-startup", "--threads", "1",
             "--python-exit-code", "1", "--python", str(HERE / "blender_export.py"), "--",
-            str(author.resolve()), str(spec.resolve()), str(raw.resolve()),
+            str(author.resolve()), str(spec.resolve()), str(raw.resolve()), str(bake_size),
         ], env={**os.environ, "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "1",
                 "OPENBLAS_NUM_THREADS": "1", "TZ": "UTC"}, check=True)
+        if bake_size:
+            add_lighting(raw, Path(tmp) / "lighting.png")
         encode_textures(raw)
         subprocess.run(["node", str(PACK), "-i", str(raw), "-o", str(packed),
                         "-cc", "-vp", "16", "-vt", "16", "-vn", "12", "-km", "-mi"], check=True)
+        if bake_size:
+            tag_lighting(packed)
         report = audit(packed)
         packed.replace(output)
     return report
@@ -139,4 +190,10 @@ if __name__ == "__main__":
     parser.add_argument("--spec", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--blender", default="blender")
-    print(json.dumps(compile_model(**vars(parser.parse_args())), sort_keys=True))
+    parser.add_argument("--bake-size", type=int, default=0, help="Optional CPU AO + bounce atlas side")
+    args = parser.parse_args()
+    with contextlib.ExitStack() as stack:
+        if args.bake_size:
+            lock = stack.enter_context(open("/tmp/p14-world-render.lock", "a"))
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        print(json.dumps(compile_model(**vars(args)), sort_keys=True))
