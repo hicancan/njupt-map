@@ -23,7 +23,9 @@ def forecourt(root):
     protected = []
     for name in ("greens", "waters", "buildings", "sports", "surfaces"):
         for f in layers[name]:
-            if not f["geometry"] or f["properties"]["id"] == SURFACE:
+            # Consume preceding stone patches only. Later edge continuations
+            # clip against this one, not the reverse after coordinate snapping.
+            if not f["geometry"] or (name == "surfaces" and f["properties"]["id"] >= SURFACE):
                 continue
             geom = local(f)
             if not geom.intersects(strip):
