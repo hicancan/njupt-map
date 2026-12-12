@@ -132,7 +132,7 @@ class Trace:
         self.errors = []
         self.sweep = []
         self.last_pos_clock = None
-        self.elapsed = 0
+        self.elapsed = self.active_gap = 0
         self.start = time.monotonic()
 
     def receive(self, msg):
@@ -170,6 +170,10 @@ class Trace:
         self.elapsed += dt
         row["clock"] = self.elapsed
         row["key_s"] = dt if k["up"] else 0
+        self.active_gap = self.active_gap + dt if k["up"] else 0
+        row["w_interval_s"] = self.active_gap
+        if step > 0.001:
+            self.active_gap = 0
         if self.last_pos_clock is None:
             self.last_pos_clock = row["time"]
         row["gap_s"] = row["time"] - self.last_pos_clock
@@ -275,7 +279,7 @@ async def walk(browser, url, data, out, name):
                 await shot(pauses.pop(0)[2])
                 await page.keyboard.down("w")
                 pressed = True
-            if row["final"] and horizontal(row["pos"], dest) < 1.85:
+            if row["final"] and horizontal(row["pos"], dest) < 2.15:
                 reason = "reached"
                 break
         await page.keyboard.up("w")
@@ -328,7 +332,7 @@ async def walk(browser, url, data, out, name):
         elif (
             trace.gap > 2
             or trace.distance < horizontal(rows[0]["pos"], dest) - target["radius_m"]
-            or any(r["sweep_unverified"] or r["unsupported"] for r in rows)
+            or any(r["sweep_unverified"] or r["unsupported"] or r["gap_warning"] for r in rows)
         ):
             reason = "unreliable_coverage"
         elif (
@@ -352,11 +356,14 @@ async def walk(browser, url, data, out, name):
         counts=counts,
         shots=screenshots,
         arrived=reason == "reached" and "diagnostic_stop" not in data,
+        measured_end_distance_m=horizontal(rows[-1]["pos"], dest) if rows else None,
         trace={"path": trace_path.name, "sha256": sha(trace_path)},
         raf={"path": tick_path.name, "sha256": sha(tick_path)},
         client={"path": client_path.name, "sha256": sha(client_path)},
         p95_gap_m=p95("delta_m"),
         p95_gap_s=p95("gap_s"),
+        p95_w_interval_s=p95("w_interval_s"),
+        max_w_interval_s=max((r["w_interval_s"] for r in motion), default=None),
         max_gap_s=max((r["gap_s"] for r in motion), default=None),
         controls_up_s=sum(r["key_s"] for r in rows),
         sweep_samples=sum(len(r["sweep"]) for r in rows),

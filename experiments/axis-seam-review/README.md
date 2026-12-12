@@ -46,7 +46,9 @@ metre-high wall its near face may be below the bottom of the frame.
   seconds, `clock` integrated dt, and `host_clock` the monotonic receipt time
   relative to the start of that line. Multiple events can share one receipt
   timestamp because logs flush in small batches. `delta_m` is horizontal
-  displacement and `key_s` counts simulation time with W down. Repeated positions
+  displacement and `key_s` counts simulation time with W down. `w_interval_s`
+  measures simulation time since the last horizontal update while W was held;
+  unlike `gap_s`, it excludes pauses for screenshots and the initial streaming wait. Repeated positions
   with reported nonzero velocity are not evidence of physical blockage.
 * `collision_boxes` are actual loaded node-local boxes plus node coordinates and
   names. The 10 cm forward feeler records a nearby blocker, not a claim that every

@@ -86,7 +86,9 @@ core.register_globalstep(function(dt)
     stage=stage+1;target=route[stage]
   end
   local yaw=math.atan2(q.x-target[1],target[2]-q.z)
-  if math.abs((yaw-player:get_look_horizontal()+math.pi)%(math.pi*2)-math.pi)>.011 then
+  -- Keep the door ahead after key-up, even when inertial travel carries the
+  -- player's centre slightly beyond the authored anchor. Never move the feet.
+  if (stage<#route or distance()>2.8) and math.abs((yaw-player:get_look_horizontal()+math.pi)%(math.pi*2)-math.pi)>.011 then
     player:set_look_horizontal(yaw)
   end
   local heading=player:get_look_horizontal()

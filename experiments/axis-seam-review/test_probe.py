@@ -50,6 +50,16 @@ class Telemetry(unittest.TestCase):
         with self.assertRaises(ValueError):
             trace.record(r)
 
+    def test_screenshot_pause_does_not_extend_key_interval(self):
+        trace = Trace()
+        r = sample(1)
+        r["dt"] = 8
+        r["controls"]["up"] = False
+        trace.record(r)
+        trace.record(sample(2, speed=4))
+        trace.record(sample(3, x=0.8, speed=4))
+        self.assertAlmostEqual(trace.rows[-1]["w_interval_s"], 0.2)
+
     def test_sweep_is_not_an_extra_frame(self):
         trace = Trace()
         r = sample(1)
