@@ -89,13 +89,27 @@ def walk_columns(root, layers, origin, grid, fields, raw, blocked):
         return {}
     # At most seven intermediate cells between fixed whole-block heights.
     influence = {(x+dx, z+dz) for x, z in seam for dx in range(-7, 8) for dz in range(-7, 8)}
+
+    def shoulder(p, kind):
+        if material(p) != _WALK_EDGES[kind][1] or not dry(p):
+            return False
+        # A green corner abutting a different path belongs to that approach:
+        # leave it flush rather than creating a kerb on the unchanged fork.
+        return kind != "track" or all(q in lanes or material(q) != finishes[kind]
+                                     for q in neighbours(*p))
+
     cells = {p: 0 for kind in walks for p in domain(kind, 2) & influence
-             if p in lanes or (dry(p) and material(p) == _WALK_EDGES[kind][1])}
+             if p in lanes or shoulder(p, kind)}
     # Consent to close a rounding seam is not permission to flatten a
     # neighbouring real kerb or an unrelated dry route.
     if any(abs(raw[index(p)] - raw[index(q)]) >= .125
            for p in cells for q in neighbours(*p) if q in cells):
         raise ValueError("finished walk contains a real grade break")
     tight = lanes | {n for p in lanes for n in neighbours(*p)}
-    tops = settled_tops(cells, before, lambda p: material(p) in finishes.values(), target, tight)
+
+    # Respect fixed green corners and tree bases one tick from the path.
+    def continuity(p):
+        return material(p) in finishes.values() or (p in tight and material(p) == "green")
+
+    tops = settled_tops(cells, before, continuity, target, tight)
     return {p: [h, int(fields["surf"][index(p)])] for p, h in tops.items() if h != before(p)}
