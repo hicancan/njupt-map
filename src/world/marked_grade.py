@@ -129,7 +129,7 @@ def finish_marked_roads(root, mod, header):
         tops=settled_tops(cells,surface,asphalt,
                           lambda p:int(round((raw[idx(p)]+.5)*8)),approach)
         paint={}
-        for bar in item.stripes:
+        for bar in item.stripes if item.publish_paint else ():
             x0,z0,x1,z1=bar.bounds
             hit=False
             for x in range(math.floor(x0),math.ceil(x1)):
