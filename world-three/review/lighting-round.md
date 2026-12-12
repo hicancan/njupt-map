@@ -23,3 +23,22 @@ the separation of P4 eaves, soffits and facade layers before deciding what
 to keep. Report the software browser as such; device performance remains
 unmeasured. Publish the updated three-panel comparisons in the private
 review/m0 directory. Keep only pure synthetic previews in this repository.
+
+## Superseding cadence: two-view refinement
+
+After the first daylight trial, run a 4–5 hour bounded refinement of W1 and
+P4 only. Iterate on whichever visible difference is largest, not light
+alone; don't wait for owner approval between rounds. Archive each paired
+W1-pN/P4-pN in the private review directory with the change, exact camera and
+input versions. The final images go to two fresh P17-controlled reviewers,
+randomized against 1.0.26 for realism and willingness to enter. This is the
+two-view check, not the four-reviewer M1 comparison. Actual device
+performance belongs to Default's follow-up, not this refinement decision.
+
+P17 daylight reference for p1: StuDev `a4ccadf`, 2026-09-15 at 15:15
+China Standard Time, solar azimuth 247.91° and altitude 35.75°. ACES Filmic
+and CSM were already on in the direct-light trial. The separate p1 Cycles
+bake used provisional indirect-light parameters; don't claim it matches
+this measured solar direction until rebuilt with matched inputs. The frozen
+controls do not contain trees; additional authored planting is a separate
+round. Do not transfer private photo pixels out of the review repository.
