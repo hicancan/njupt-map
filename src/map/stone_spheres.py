@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import json
 from math import cos, hypot, isfinite, pi, sin
 
-from shapely.geometry import Point, shape
+from shapely.geometry import LineString, Point, shape
 from twinview_compile.mesh import Part, cylinder
 
 
@@ -78,6 +78,10 @@ def sphere_placements(root, layers, local, materials):
         routes = [project("ways", w) for w in row["protected_ways"]]
         if not routes:
             raise ValueError(f"no protected routes: {key}")
+        walk = LineString(row["walk_east_north_m"])
+        clearance = row["pedestrian_clearance_m"]
+        if not walk.is_valid or not .8 <= clearance <= 1.5:
+            raise ValueError(f"invalid stone sphere sidewalk clearance: {key}")
         stations = row["stations_east_north_m"]
         for i, (x, z) in enumerate(stations, 1):
             if not (isfinite(x) and isfinite(z)):
@@ -85,6 +89,8 @@ def sphere_placements(root, layers, local, materials):
             p = Point(x, z)
             if not paving.covers(p) or min(p.distance(w) for w in routes) < setback:
                 raise ValueError(f"stone sphere outside paving or inside a route: {key}/{i}")
+            if walk.distance(p) < clearance:
+                raise ValueError(f"stone sphere intersects the protected sidewalk: {key}/{i}")
             if any(hypot(x-a, z-b) < diameter+.9 for a, b in stations[:i-1]):
                 raise ValueError(f"stone spheres leave insufficient clear separation: {key}/{i}")
             yield Sphere(f"{key}/{i:02}", x, z, diameter, mat)

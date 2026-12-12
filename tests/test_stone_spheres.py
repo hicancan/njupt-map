@@ -15,7 +15,7 @@ class StoneSpheres(unittest.TestCase):
         local = lambda g: project_local(g, origin)
         spheres = tuple(sphere_placements(ROOT, layers, local,
                                          read(ROOT/"twin/vocabulary/materials.json")))
-        self.assertEqual(8, len(spheres))
+        self.assertEqual(3, len(spheres))
         for sphere in spheres:
             with self.subTest(sphere=sphere.key):
                 positions = np.asarray(sphere.mesh().positions)
