@@ -289,7 +289,11 @@ def compile_context(scene, specs):
                    ground_triangles=ground_counts.get(mat, 0),
                    roughness=scene.materials[mat]["roughness"], indices=indices)
               for mat, indices in sorted(mesh.groups.items())]
-    return dict(schema="world-three-context/v1", positions_enu=[c for v in mesh.positions for c in v],
+    data = dict(schema="world-three-context/v1", positions_enu=[c for v in mesh.positions for c in v],
                 groups=groups, trees=rows, proxies=hosts, ground_triangles=count,
                 shop_apron_enu=shop_apron(scene),
                 attribution=credits + [json.loads((LAND / "vertical-datum.json").read_bytes())])
+    from entries import install
+    for entry in scene.entries:
+        install(data, entry, scene.seat(entry.owner), scene.materials[entry.material])
+    return data

@@ -32,7 +32,7 @@ SITES = {"bookshop": "W1", "library-sw": "P4"}
 def verify_inputs():
     # Permit the pilot branch to advance; only its actual upstream inputs are frozen.
     inputs = [f"map/layers/{name}.geojson" for name in LAYER_NAMES] + [
-        "twin/landscape", "twin/buildings", "src/world/vegetation.py",
+        "map/terrain-grade.json", "twin/landscape", "twin/buildings", "src/world/vegetation.py",
         "twin/vocabulary/materials.json", "src/map/authored.py", "src/map/storey_levels.py",
         "src/map/shopfronts.py", "src/world/format.py", "uv.lock",
     ]
@@ -114,6 +114,8 @@ class Scene:
         self.shop, = shopfronts(ROOT, self.layers, self.local, self.materials)
         self.backdrop = self.lookup("building_forms", self.row["backdrop"])["properties"]["building"]
         self.hosts = {"bookshop": self.backdrop, "library-sw": self.corner["building"]}
+        from entries import resolve_entries
+        self.entries = resolve_entries(self)
 
     def local(self, geom):
         return project_local(geom, self.origin)
@@ -163,6 +165,10 @@ class Scene:
                 poly = self.polygon(row) if row["geometry"] else outline
                 forms[props["id"]] = dict(footprint_enu=rings(poly, seat), ground_m=seat,
                                           base_m=props["base"] or 0, top_m=props["top"])
+        for entry in self.entries:
+            if entry.owner == ident:
+                for key in entry.replace_forms:
+                    del forms[key]
         entrances = {}
         for row in self.layers["entrances"]:
             props = row["properties"]
