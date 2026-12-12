@@ -63,7 +63,7 @@ function sprays() {
   return atlas;
 }
 
-function specimen(close) {
+function specimen(close, verge) {
   const rnd = random(7644);
   const wood = { xyz: [], rgb: [], indices: [] };
   const green = { xyz: [], rgb: [], uv: [], normals: [], indices: [] };
@@ -77,7 +77,10 @@ function specimen(close) {
       wood.xyz.push(...start.clone().addScaledVector(side, r0).toArray(),
                     ...end.clone().addScaledVector(side, r1).toArray());
       const t = .76 + .28*rnd();
-      wood.rgb.push(t,t,t,t,t,t);
+      // Whitewashed foot on the observed street trunks. Keep the bark
+      // material shared; reflectance above 1 offsets its dark base colour.
+      if (verge && start.y < 0) wood.rgb.push(5*t,6*t,7*t,5*t,6*t,7*t);
+      else wood.rgb.push(t,t,t,t,t,t);
       const a = first+i*2, b = first+((i+1)%sides)*2;
       wood.indices.push(a,b,b+1, a,b+1,a+1);
     }
@@ -102,17 +105,19 @@ function specimen(close) {
     green.uv.push(col,row, col+.5,row, col+.5,row+.5, col,row+.5);
     green.indices.push(first,first+1,first+2,first,first+2,first+3);
   }
-  const fork = v(.009,.282,-.017);
+  const fork = v(.009,verge ? .346 : .282,-.017);
   const elbow = v(-.014,.14,.007);
   stem(v(0,-.006,0),elbow,.033,.023,8);
   stem(elbow,fork,.024,.019,8);
   // A few distinct rising limbs, each with its own subordinate branch fans.
   // Keep individual gaps in the silhouette and a clear bole under the canopy.
-  for (let i=0; i<15; i++) {
-    const a = 2.39996*i + .41*rnd(), level = i/14;
-    const h = .48+.302*level+.041*rnd();
-    const reach = (.318 + .072*Math.sin(level*Math.PI) - .106*level**3)*(.86+.19*rnd());
-    const knee = polar(a-.22, reach*.35, .354+.21*level);
+  const limbs = verge ? 24 : 15;
+  for (let i=0; i<limbs; i++) {
+    const a = 2.39996*i + .41*rnd(), level = i/(limbs-1);
+    const h = (verge ? .51+.34*level : .48+.302*level)+.041*rnd();
+    const reach = (verge ? .35 + .06*Math.sin(level*Math.PI) - .21*level**3
+                         : .318 + .072*Math.sin(level*Math.PI) - .106*level**3)*(.86+.19*rnd());
+    const knee = polar(a-.22, reach*.35, (verge ? .394 : .354)+.21*level);
     const end = polar(a, reach*.83, h-.048);
     stem(fork,knee,.014,.009,5);
     stem(knee,end,.009,.004,4);
@@ -120,18 +125,24 @@ function specimen(close) {
       const angle = a+(j-2.5)*.37+.17*rnd();
       const twig = polar(angle, reach*(.72+.33*rnd()), h-.067+.128*rnd());
       if (close) stem(end,twig,.004,.0012,3);
-      const blades = close ? 5 : 3;
+      const blades = verge ? 7 : close ? 5 : 3;
       for (let k=0; k<blades; k++) {
         const dir = angle + k*2.39996;
         const base = twig.clone().add(polar(dir,.036*rnd(),.049*(rnd()-.5)));
         const pitch = -.44 + 1.37*rnd();
-        blade(base,dir,pitch,(close ? .182 : .238)*(.75+.40*rnd()),
-              (1.54 + .75*level) * (.82 + .47*rnd()));
+        blade(base,dir,pitch,(verge ? .157 : close ? .182 : .238)*(.75+.40*rnd()),
+              (verge ? .69+.37*level : 1.54 + .75*level) * (.82 + .47*rnd()));
       }
     }
   }
   // One normalized crown model, scaled at the instance. Preserve the supplied
   // diameter and height, and never shift the origin to the crown centroid.
+  if (verge) {
+    // The mature street trees have a soft cap, not a spiky tip or a flat cut.
+    for (let i=1; i<green.xyz.length; i+=3) {
+      if (green.xyz[i] > .78) green.xyz[i] = .78 + .21*Math.tanh((green.xyz[i]-.78)/.21);
+    }
+  }
   let radius = 0, top = 0;
   for (let i=0; i<green.xyz.length; i+=3) {
     radius = Math.max(radius, Math.hypot(green.xyz[i], green.xyz[i+2]));
@@ -157,11 +168,12 @@ function specimen(close) {
 }
 
 export function plantForecourt(scene, camera, trees) {
-  const cohorts = [[],[]];
+  const cohorts = [[],[],[]];
   for (const [index, t] of trees.entries()) {
     if (t.rule !== 'forecourt') continue;
     const [east, north, up] = t.position_enu;
-    if (t.species !== 'camphor' || !(t.crown_m>0 && t.height_m>1)
+    const verge = t.species === 'broadleaf';
+    if ((!verge && t.species !== 'camphor') || !(t.crown_m>0 && t.height_m>1)
         || ![east,north,up,t.height_m,t.crown_m].every(Number.isFinite)) {
       throw new Error('Unsupported forecourt plant ' + index);
     }
@@ -170,7 +182,7 @@ export function plantForecourt(scene, camera, trees) {
     if (d > camera.far + t.height_m) continue;
     const matrix = new THREE.Matrix4().makeRotationY(east*1.65 - north*.87);
     matrix.scale(v(t.crown_m,t.height_m,t.crown_m)).setPosition(seat);
-    cohorts[d < 65 ? 0 : 1].push({matrix,index});
+    cohorts[verge ? 2 : d < 65 ? 0 : 1].push({matrix,index});
   }
   const materials = [
     new THREE.MeshStandardMaterial({color:bark.base_color, roughness:bark.roughness, vertexColors:true}),
@@ -181,9 +193,9 @@ export function plantForecourt(scene, camera, trees) {
   let triangles = 0;
   for (const [lod, rows] of cohorts.entries()) {
     if (!rows.length) continue;
-    for (const [part, geo] of specimen(lod===0).entries()) {
+    for (const [part, geo] of specimen(lod!==1, lod===2).entries()) {
       const mesh = new THREE.InstancedMesh(geo, materials[part], rows.length);
-      mesh.name = 'forecourt-' + (lod ? 'distal' : 'near') + (part ? '-leaves' : '-wood');
+      mesh.name = 'forecourt-' + ['near','distal','verge'][lod] + (part ? '-leaves' : '-wood');
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.userData.treeIndices = rows.map(row => row.index);
       rows.forEach((row, i) => mesh.setMatrixAt(i,row.matrix));
@@ -191,5 +203,5 @@ export function plantForecourt(scene, camera, trees) {
       scene.add(mesh);
     }
   }
-  return {near:cohorts[0].length, distal:cohorts[1].length, triangles};
+  return {near:cohorts[0].length, distal:cohorts[1].length, verge:cohorts[2].length, triangles};
 }
