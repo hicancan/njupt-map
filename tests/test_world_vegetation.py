@@ -11,7 +11,8 @@ import zstandard
 
 from src.map.authored import project_local
 from src.world.columns import compile_columns
-from src.world.format import ARRAYS
+from src.world.format import ARRAYS, SURFACES
+from src.world.tools.audit_trees import audit
 from src.world.vegetation import crown_spans
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,3 +74,47 @@ def test_species_profiles_are_original_distinct_and_bounded():
     assert len(set(shapes)) == 3
     with pytest.raises(ValueError):
         crown_spans("unrecognized",9,6,1)
+
+
+def test_north_lake_walk_has_a_sunlit_entry_and_high_canopy(planted_world):
+    """Test the compiled spans independently of the Luanti node readback."""
+    h, v, (ground, water, surface, building, *_) = planted_world
+    trees = [row for row in v["anchors"] if row[5].startswith("仙林/中博湖北/树位/")]
+    assert len(trees) == 22
+    paths = h["surfaces"].index("path")
+    shade = set()
+    for x, y, z, k, rule, _ in trees:
+        assert rule == "authored"
+        crown = v["templates"][k-1]
+        if crown["reach"] < 5:
+            continue
+        for dx, dz, bottom, top, slot in crown["spans"]:
+            xx, zz = x+dx, z+dz
+            i, j = xx-h["x0"], zz-h["z0"]
+            if surface[j, i] != paths:
+                continue
+            assert slot == 2 and not building[j, i] and water[j, i] == -32768
+            floor = int(ground[j, i])
+            if y+top >= floor+6:
+                # These actual trees naturally clear the path, not just by Lua clipping.
+                assert y+bottom >= floor+6
+                shade.add((xx, zz))
+    assert all(100 <= x <= 205 and -605 <= z <= -553 for x, z in shade)
+    assert sum(x < 136 for x, _ in shade) >= 60
+    assert sum(x >= 165 for x, _ in shade) >= 200
+
+
+@pytest.mark.parametrize(("slot", "height"), [(1, 6), (2, 5)])
+def test_native_probe_rejects_path_trunks_and_low_leaves(tmp_path, slot, height):
+    """Inject a solid trunk or a leaf only four metres above a dry path."""
+    h = {"x0": 0, "z0": 0, "w": 1, "h": 1, "surfaces": SURFACES}
+    (tmp_path/"campus.json").write_text(json.dumps(h))
+    values = (0, -32768, SURFACES.index("path"), 0, 0, 0, 0)
+    raw = b"".join(np.array([v], dt).tobytes() for v, (_, _, dt) in zip(values, ARRAYS))
+    (tmp_path/"campus.bin").write_bytes(zstandard.ZstdCompressor().compress(raw))
+    (tmp_path/"vegetation.json").write_text('{"anchors":[]}')
+    point = {"x": 0, "y": height, "z": 0}
+    (tmp_path/"vegetation-roi.json").write_text(json.dumps({"lo": point, "hi": point}))
+    (tmp_path/"vegetation-nodes.raw").write_bytes(bytes([slot]))
+    with pytest.raises(ValueError, match="path trunk or canopy"):
+        audit(tmp_path, tmp_path, tmp_path/"result")
