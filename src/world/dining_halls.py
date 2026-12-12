@@ -4,10 +4,10 @@ import json
 import math
 import numpy as np
 from PIL import Image, ImageColor
-from shapely.geometry import LineString, box
+from shapely.geometry import LineString, Polygon, box
 
 from src.map.dining_halls import dining_halls
-from .format import read_planes
+from .format import MISSING, read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
 from .landmarks import anchors, write_obj
@@ -38,6 +38,46 @@ def body_cells(hall, floor):
     return {k: rows[0] if len(rows)==1 else rows for k,rows in cells.items()}
 
 
+def hall_portal(hall, header, fields, base, reserved, occupied, floor, finished):
+    """Open only the existing mapped wall below its second slab.
+
+    Door height in the shell is two metres; 0.5 m of exterior steps would
+    leave the player 1.5 m to squeeze through. Split the drop at the reveal.
+    """
+    x, z = map(math.floor, hall.origin)
+    owner = header["building_ids"].index(hall.building)
+    width, head = hall.opening_m
+    if [x, z] not in header["doors"] or not 1 <= width <= 2*hall.aisle[1]:
+        raise ValueError(f"{hall.entrance}: not a mapped door or wider than the aisle")
+    if not 2.3 <= head <= 3:
+        raise ValueError(f"{hall.entrance}: invalid portal headroom")
+    apron = finished.get((x,z))
+    if apron is None or not 0 <= apron - (floor + .5) <= min(.5, 3 - head):
+        raise ValueError(f"{hall.entrance}: unsupported landing or inadequate door clearance")
+    # Constrain the pass to the two leaves of the named door, not the whole wall.
+    mouth = Polygon([hall.plan(i*width/2, d) for i,d in ((-1,-1),(1,-1),(1,1),(-1,1))])
+    out = []
+    for cx in range(x-1, x+2):
+        for cz in range(z-1, z+2):
+            j, i = cz - header["z0"], cx - header["x0"]
+            if not 1 <= j < header["h"]-1 or not 1 <= i < header["w"]-1:
+                raise ValueError(f"{hall.entrance}: door at raster boundary")
+            if fields["building"][j,i] != owner or not box(cx,cz,cx+1,cz+1).intersects(mouth):
+                continue
+            if all(fields["building"][jj,ii] == owner for jj,ii in
+                   ((j,i+1),(j,i-1),(j+1,i),(j-1,i))):
+                continue
+            if (fields["water"][j,i] != MISSING or fields["ground"][j,i] != floor-1
+                    or base[j,i] > floor or fields["top"][j,i] <= floor+4
+                    or any(reserved((cx,y,cz)) or (cx,y,cz) in occupied
+                           for y in range(floor+1, floor+4))):
+                raise ValueError(f"{hall.entrance}: wet, occupied or unsupported reveal")
+            out.append([cx, cz, owner, (apron - floor - .5) / 2])
+    if not out:
+        raise ValueError(f"{hall.entrance}: no exterior reveal")
+    return out
+
+
 def add_halls(root, mod, header, interior):
     colours, halls = dining_halls(root, header["origin_easting_northing"])
     if not halls:
@@ -56,6 +96,8 @@ def add_halls(root, mod, header, interior):
         image.paste((*ImageColor.getrgb(colours[key]), 58 if key=="pane" else 255),
                     (16*i,0,16*i+16,16))
     image.save(mod/"textures"/tex)
+    finish = json.loads((mod/"finished.json").read_bytes())
+    finished = {(x,z): y-.5+finish["nodes"][node][1]/8 for x,z,y,node in finish["columns"]}
     for hall_index,hall in enumerate(halls):
         index = header["building_ids"].index(hall.building)
         # Match the game's exterior generator: the first slab is at ground + 1.
@@ -75,6 +117,8 @@ def add_halls(root, mod, header, interior):
                     return False
             return pos not in occupied and not reserved(pos)
 
+        reveal = hall_portal(hall, header, planes, base, reserved, occupied, floor, finished)
+        scene.setdefault("entry_reveals", []).extend(reveal)
         cells = body_cells(hall,floor)
         for pos,bounds in sorted(cells.items()):
             if not available(pos):

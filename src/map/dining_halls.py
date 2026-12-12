@@ -16,6 +16,7 @@ class Hall:
     origin: tuple[float, float]
     heading: float
     aisle: tuple[float, float]  # approach depth, clear half-width (m)
+    opening_m: tuple[float, float]  # clear width and minimum headroom from the landing
     # Each element: finish, eight ENU corners, light intensity. Coordinates relative to the entry floor.
     elements: list = field(default_factory=list)
     obstacles: list = field(default_factory=list)
@@ -99,7 +100,7 @@ def furnish(spec, entrance, origin, shell):
     props = entrance["properties"]
     door = project_local(shape(entrance["geometry"]),origin)
     hall = Hall(props["id"], props["parent"], (door.x,door.y), spec["inward_grid_deg"],
-                tuple(spec["clear_aisle_m"]))
+                tuple(spec["clear_aisle_m"]), tuple(spec["opening_m"]))
     left,start,right,end = spec["ceiling_m"]
     w, length = right-left, end-start
     x,d = (left+right)/2, (start+end)/2
