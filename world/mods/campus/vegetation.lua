@@ -15,6 +15,10 @@ return function(path, column)
             profile.nodes[i] = core.get_content_id(name)
         end
     end
+    -- Column v1 surface 5 = path (asserted by campus/init.lua). Only broad
+    -- crowns can span a footpath. Reserve the first five metres for movement;
+    -- a trunk is never permitted to borrow a neighbouring path column.
+    local footpath, crown_reach, headroom = 5, 5, 5
     local side = 32
     local function bucket(x, z) return x .. ":" .. z end
     for _, tree in ipairs(layer.anchors) do
@@ -36,9 +40,10 @@ return function(path, column)
                             local x, z = tx + span[1], tz + span[2]
                             if x >= minp.x and x <= maxp.x and z >= minp.z and z <= maxp.z then
                                 local floor, water, surface, building = column(x, z)
-                                -- A crown may not intrude into a street, water, or an indoor void.
-                                if water == -32768 and clear[surface] and building == 0 then
-                                    local lo = math.max(minp.y, gy + span[3], floor + 1)
+                                local overhang = surface == footpath and span[5] == 2
+                                    and profile.reach >= crown_reach
+                                if water == -32768 and building == 0 and (clear[surface] or overhang) then
+                                    local lo = math.max(minp.y, gy + span[3], floor + 1 + (overhang and headroom or 0))
                                     local hi = math.min(maxp.y, gy + span[4])
                                     for y = lo, hi do
                                         local index = area:index(x, y, z)
