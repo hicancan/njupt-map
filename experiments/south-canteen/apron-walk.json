@@ -1,0 +1,39 @@
+{
+  "status": "goal",
+  "stops_reached": [
+    "食堂西口"
+  ],
+  "controlled_start": {
+    "finished": false,
+    "index": 2,
+    "jump": false,
+    "p": {
+      "x": 213.1899871826172,
+      "y": -14,
+      "z": -561.6799926757812
+    },
+    "sneak": false,
+    "time": 1797053205.804934,
+    "up": false
+  },
+  "start_mode": "single initial placement canteen road, then trusted W under normal collision, auto heading",
+  "last": {
+    "finished": true,
+    "index": 3,
+    "jump": false,
+    "p": {
+      "x": 229.5800018310547,
+      "y": -15.5,
+      "z": -555.3319702148438
+    },
+    "sneak": false,
+    "time": 1797053221.438599,
+    "up": true
+  },
+  "sample_count": 22,
+  "real_w_samples": 12,
+  "jump_or_sneak": false,
+  "pack_sha256": "686e5d30fba76515252a5e793f086e7a5dd793be93cdd539494a0690b80ee3a2",
+  "errors": [],
+  "browser": "149.0.7827.0"
+}
