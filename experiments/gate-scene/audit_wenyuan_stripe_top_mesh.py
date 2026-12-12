@@ -18,7 +18,7 @@ def measure(pack, fixture, cad):
     scene = Scene(pack)
     assert scene.sha == EXPECTED == cad["sha"]
     assert sha256(fixture.read_bytes()).hexdigest() == (
-        "0de408aeefc5f87eabeb58f9cdc9e0e6e52cf10d03923c12ea7260e67fb62d3a"
+        "3a002afdd141d21cda9d4c2793f0529db371ee0f39100bf95001ea2222ba91c1"
     )
     files = read_pack(fixture)
     spec = json.loads(files[CAMPUS + "stripe-fixture.json"])

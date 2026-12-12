@@ -25,7 +25,7 @@ from inspect_routes import Scene
 
 CAMPUS = "luanti/games/njupt/mods/campus/"
 STAMP = "luanti/worlds/njupt/WENYUAN-STRIPE-FIXTURE.txt"
-EXPECTED = "9e17b26a9852f8c59f0ebb3f1028ba5b7dd99843c7a36981187f9629b0a14654"
+EXPECTED = "303c93f8e43435333cc1fba1c79bf713fb11f077e15bca7948c897f3bcb3a4b6"
 R = 64
 
 
