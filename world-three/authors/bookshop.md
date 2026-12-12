@@ -136,3 +136,38 @@ ba4e1d36d69dad4aae0ebd55dd0188e0890cd0455627cef060370c04d439a38c  v4-pre-W1-dayl
 49c21ff40cecb9ac419233b9a1aecde7f977cd59eee23df13c344513db35bc41  v4-post-W1-diag-daylight.png
 208b6e12213dcd13d21bfaeb19874988b15ad39aebbaa8dc47aa9574e0842952  ../p17-v4/post.glb
 ```
+
+## v5: give the single authored apron its stone finish
+
+In the W1 daylight view the wall-to-camera distance was hard to read: most
+of the lower frame was one unbroken swatch. BV11P4y1a7uC (01:07.7, 01:10.2,
+01:11.8 and 01:18.5, around the two observations above) supports a light,
+continuous hard forecourt with faint joints. The footage does **not**
+establish slab dimensions, exact alignment, wear, or an ornament pattern.
+Use the map's paving-grey finish, 600 mm square slabs with 8 mm joints and
+up to 6% aggregate value variation. Align them to the campus EN grid as
+an author choice. No invented stains, damage, signs or sampled imagery.
+
+The shader only colours the intersection of paving-grey and the nine-vertex
+surface 仙林/surfaces/003, from the row's apron link, not all buff ground or
+a bounding rectangle. No geometry, collision, camera, light or vegetation
+changed. Perspective joints now lead to the outer piers and quieten in the
+distance. The ground is still quite clean; the historical view is closer,
+more oblique and more occupied, not a verified frontal match.
+
+Control: v4 post GLB and the same p3 P17 daylight context, injecting only
+shop_apron_enu from the new truth extract. Both WebGL2 controls reproduce p3.
+The full newly compiled terrain is **not** part of this isolated comparison.
+Chrome 151.0.7922.34, SwiftShader, 480 × 270, bake on. W1 repeated identically
+per backend. P4 on/off is byte-identical per backend. The preview JS grows
+1,177 raw bytes, the context 421 bytes, with no additional textures or draw
+calls. This is not a hardware frame-rate test.
+
+```text
+9a556b9df1167c915e2dc6137155f73cedc4240eeb8decb5117646884cb8017c  apron-off-W1-webgl2.png
+d67c95fdff82eefd0439aa63a6db8b3a7f83190429c9215693df578a4777f952  apron-on-W1-webgl2.png
+402001e02eb4dedaa8b998541a9852198d3ad68b397a361ec07ca127378b2d4f  apron-off-W1-webgpu.png
+4a36c4260920899162ddd329028b55e04afa0b1e7e583b1a417e89a0abd126d5  apron-on-W1-webgpu.png
+b104f328bbdda364814d65b76636ce0d37f4f139d6c4bcd6f18d627850f71c22  apron-on-P4-webgl2.png
+33d1fef5d91ded130423f2e0b08c5a3c12a5bf8f422fe7c81cdb978e788341ca  apron-on-P4-webgpu.png
+```

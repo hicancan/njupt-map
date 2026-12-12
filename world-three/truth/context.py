@@ -228,6 +228,24 @@ def trees(scene, area, on_mesh):
     return result, attr
 
 
+def shop_apron(scene):
+    """Appearance mask in the ENU plane; no duplicate grade or road mesh."""
+    key = scene.row["apron"]
+    feature = scene.lookup("surfaces", key)
+    if not feature.get("geometry"):
+        raise ValueError(f"missing shop apron geometry: {key}")
+    poly = scene.polygon(feature)
+    if (not isinstance(poly, Polygon) or not poly.is_valid
+            or poly.is_empty or len(poly.interiors)):
+        raise ValueError(f"expected one simple shop apron ring: {key}")
+    mat = RULES["layers"]["surfaces"]
+    pattern = scene.materials[mat]["pattern"]
+    if pattern["kind"] != "paving":
+        raise ValueError(f"missing shop apron paving profile: {mat}")
+    return dict(source_id=key, material_id=mat, pattern=pattern,
+                ring_en=[[round(e, 6), round(n, 6)] for e, n in list(poly.exterior.coords)[:-1]])
+
+
 def compile_context(scene, specs):
     area = region(specs)
     mesh = Mesh()
@@ -241,4 +259,5 @@ def compile_context(scene, specs):
               for mat, indices in sorted(mesh.groups.items())]
     return dict(schema="world-three-context/v1", positions_enu=[c for v in mesh.positions for c in v],
                 groups=groups, trees=rows, proxies=hosts, ground_triangles=count,
+                shop_apron_enu=shop_apron(scene),
                 attribution=credits + [json.loads((LAND / "vertical-datum.json").read_bytes())])
