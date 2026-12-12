@@ -25,6 +25,7 @@ from src.map.basin_aprons import BasinApron, aprons
 from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from src.map.paving_inlays import Panel, panels
+from src.map.stone_spheres import Sphere, sphere_placements
 from .format import MISSING, read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
@@ -50,6 +51,7 @@ class Subject:
     gatehouse: Gatehouse | None = None
     paving_panel: Panel | None = None
     basin_apron: BasinApron | None = None
+    sphere: Sphere | None = None
 
 
 def referenced(node, keys):
@@ -368,6 +370,9 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     for p in panels(root, layers, local, vocab["materials"]))
     subjects.extend(Subject(f"apron/{a.key}", [], basin_apron=a)
                     for a in aprons(root,layers,local,vocab["materials"]))
+    subjects.extend(Subject(f"sphere/{q.key}", [(q.material, np.asarray(q.mesh().positions))],
+                            sphere=q)
+                    for q in sphere_placements(root, layers, local, vocab["materials"]))
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.gatehouse or s.basin_apron for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
@@ -499,7 +504,8 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                    if subject.paving_panel or subject.basin_apron else ())
         def free(pos):
             return (pos not in occupied and pos not in blocked and clear(pos)
-                    and (not subject.basin_apron or dry_grass(pos[0],pos[2],level)))
+                    and (not subject.basin_apron or dry_grass(pos[0],pos[2],level))
+                    and (not subject.sphere or dry_paving(pos[0],pos[2],level)))
 
         parts = []
         for key, rows in sorted(groups.items()):
@@ -583,6 +589,24 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             if any(tuple(node) in known for node,_ in new_shapes):
                 raise ValueError("gatehouse overlaps another placed landmark")
             shaped.extend(new_shapes)
+        if (sphere := subject.sphere) is not None:
+            r = sphere.radius
+            cx, cz, half = sphere.x, sphere.z, sphere.half_collision
+            known = solid | covered | {tuple(row[0]) for row in shaped}
+            for x in range(math.floor(cx-r), math.ceil(cx+r)):
+                for z in range(math.floor(cz-r), math.ceil(cz+r)):
+                    if not dry_paving(x,z,level):
+                        raise ValueError(f"stone sphere requires continuous dry paving: {sphere.key}")
+                    left, bottom = max(x,cx-half), max(z,cz-half)
+                    right, upper = min(x+1,cx+half), min(z+1,cz+half)
+                    if min(right-left,upper-bottom) <= .001:
+                        continue
+                    node = (x,level+1,z)
+                    if node in known or not clear(node):
+                        raise ValueError(f"stone sphere collision overlap: {sphere.key}")
+                    shape_bounds = [left-x-.5, -.5, bottom-z-.5, right-x-.5,
+                                    min(.5,sphere.height-.5), upper-z-.5]
+                    shaped.append([list(node),[round(t,4) for t in shape_bounds]])
         record = {"subject": subject.name, "parts": parts,
                   "face_offset_m": round(float(np.linalg.norm(offset)), 3)}
         if override:
