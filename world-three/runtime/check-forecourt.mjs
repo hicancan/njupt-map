@@ -21,7 +21,9 @@ camera.position.fromArray(pose.position);
 camera.lookAt(...pose.target);
 
 const terrain = new THREE.Scene();
-addContext(terrain, data, camera);
+// Only the grass batch supports these seats. Do not create unrelated browser
+// resources (e.g. the library's canvas mural) during this Node raycast.
+addContext(terrain, {...data, groups: data.groups.filter(g => g.id === 'grass')}, camera);
 const grass = terrain.getObjectByName('grass');
 const anchors = data.trees.flatMap((t, i) => t.rule === 'forecourt' ? [i] : []);
 assert.equal(anchors.length, 28, 'Changed P4 seat set');
