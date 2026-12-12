@@ -6,7 +6,7 @@ from collections import defaultdict
 from dataclasses import replace
 import hashlib
 import json
-from math import atan, degrees
+from math import atan, degrees, floor
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -139,21 +139,37 @@ def face_groups(scene, floor_at):
             volume(house.name, poly, ground+lo, ground+hi, "solid")
 
     wall, = basin_walls(ROOT, land, scene.local)
-    add(wall.name, wall.surfaces, wall.water_level)
-    volume(wall.name, wall.plan, wall.water_level-.14, wall.water_level+wall.height, "solid")
     water_id = "仙林/waters/003"
-    # Thin pale coping inside the existing pool boundary. Width is an
-    # appearance estimate; the dry approach footprint stays unchanged.
+    lake_point = wall.plan.representative_point()
+    water_cell = scene.water_cell(lake_point.x, lake_point.y)
+    if water_cell != round(wall.water_level):
+        raise ValueError("registered water level and comparison pack disagree")
+    # This fixture's grade is already decoded from the 1.0.26 cell tops
+    # (ground = cell centre + .5). Use the same frame for the pool surface
+    # and wall, matching the legacy wall attachment at level + .5.
+    # The authored level itself is not adjusted.
+    surface = water_cell + .5
+    add(wall.name, wall.surfaces, surface)
+    mesh_bottom, face_top = surface-.14, surface+wall.height
+    volume(wall.name, wall.plan, mesh_bottom, face_top, "solid")
+
     water = wall.basin.buffer(-.20, join_style="mitre")
     coping = wall.basin.difference(water)
-    x = wall.basin.centroid.x
-    rim_spot = Point(x, wall.basin.bounds[1]-.75)
-    rim_top = max(wall.water_level+.18, floor_at(*rim_spot.coords[0])+.08)
-    block(water_id, "shore-masonry", coping, wall.water_level-.10, rim_top, 0)
-    wet[water_id] = dict(plan=wall.basin.__geo_interface__, water_m=wall.water_level)
+    rim_spot = Point(wall.basin.centroid.x, wall.basin.bounds[1]-.75)
+    plaza = floor_at(rim_spot.x, rim_spot.y)
+    rim_top = plaza+.08
+    if not surface < plaza < rim_top < face_top:
+        raise ValueError("pool section must show wall above coping; inspect the common datum")
+    block(water_id, "shore-masonry", coping, surface-.10, rim_top, 0)
+    wet[water_id] = dict(plan=wall.basin.__geo_interface__, water_m=surface)
     part = Part("water")
-    flat(part, water.difference(wall.plan), wall.water_level)
+    flat(part, water.difference(wall.plan), surface)
     parts(water_id, {"water": part}, 0)
+    elevation = dict(
+        authored_water_m=wall.water_level, packed_water_cell=water_cell, water_surface_m=surface,
+        wall_visible_foot_m=surface, wall_mesh_bottom_m=round(mesh_bottom,6),
+        wall_top_m=round(face_top,6), coping_top_m=round(rim_top,6), dry_plaza_m=round(plaza,6),
+        plaza_sample_en=[rim_spot.x,rim_spot.y])
     probe = passage.representative_point()
     depth = min((v["bottom_m"] for v in volumes
                  if v["top_m"] > seat+2 and shape(v["plan"]).covers(probe)), default=seat+roof_low)
@@ -162,12 +178,19 @@ def face_groups(scene, floor_at):
         raise ValueError("centre passage has inadequate vertical clearance")
     return dict(schema="world-three-south-gate/v1", groups=dict(group),
                 materials={m:scene.materials[m] for v in group.values() for m in {p["material"] for p in v}},
-                collision=dict(volumes=volumes, nonwalkable_water=wet, opening=OPENING,
+                collision=dict(volumes=volumes, nonwalkable_water=wet, pool_section=elevation, opening=OPENING,
                                opening_plan=passage.__geo_interface__,
                                centre_preview_clearance_m=round(clearance,6)))
 
 
 class GateScene(Scene):
+    def water_cell(self, east, north):
+        i, j = floor(east)-self.header["x0"], floor(north)-self.header["z0"]
+        value = int(self.planes["water"][j,i])
+        if value == MISSING:
+            raise ValueError("wall reference does not fall inside the comparison pool")
+        return value
+
     def load_openings(self):
         from src.map.authored import load_layers
         return load_layers(ROOT, names=("structure_openings",))["structure_openings"]
