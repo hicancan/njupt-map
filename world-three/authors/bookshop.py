@@ -217,11 +217,13 @@ def shop_window(parts, panel, idx, run, tread, soffit):
     lintel = soffit - .15
     # Thick ceramic piers, a polished plinth and an opaque depth stop behind
     # genuinely transparent panes. The side wall lines are not flat pictures.
-    for lo, hi in ((s, a), (b, n)):
+    # Let each outside corner own its lap. Overlapping planes here occlude
+    # one another in Cycles and leave wide black seams on the tablet view.
+    for lo, hi in ((s+.064, a), (b, n-.051 if idx == 7 else n)):
         box("return", x, lo, tread+.19, x+.20, hi, soffit)
         box("base", x-.02, lo, tread, x+.20, hi, tread+.19)
-    box("shadow", x+.20, s, tread, e-.12, s+.038, soffit)
-    box("shadow", x+.20, n-.038, tread, e-.12, n, soffit)
+    box("shadow", x+.20, s+.063, tread, e-.12, s+.088, soffit)
+    box("shadow", x+.20, n-.075, tread, e-.12, n-.050, soffit)
     box("glass-rear" if not hero else "blue", back, s+.04, tread, back+.038, n-.04, soffit)
     box("porcelain", x, a, lintel, x+.17, b, soffit)
     if not doors:
@@ -285,14 +287,14 @@ def shops(spec, mats):
         previous = runs[i-1][2] + panels[i-1]["recess_m"] if i else e
         if i == 4:
             low = sill + panel["sill_m"]
-            parts.box("return", front, s, sill, previous, s+.06, low)
-            parts.box("glass-rear", front+.02, s+.004, low, previous, s+.06, ceiling)
+            parts.box("return", front, s, sill, previous, s+.064, low)
+            parts.box("glass-rear", front+.02, s+.004, low, previous, s+.064, ceiling)
             parts.box("porcelain", front-.27, s-.05, ceiling-.21, previous, s+.16, ceiling)
             parts.box("rim", front-.03, s-.025, low, front+.035, s+.036, ceiling-.21)
         else:
-            parts.box("return", front, s, sill, previous, s+.052, ceiling)
+            parts.box("return", front, s, sill, previous, s+.064, ceiling)
         if i+1 == len(runs):
-            parts.box("return", front, n-.052, sill, e, n, ceiling)
+            parts.box("return", front, n-.051, sill, e, n, ceiling)
     parts.flush()
 
 

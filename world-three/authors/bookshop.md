@@ -45,3 +45,19 @@ a2858292b105a56f7eaa079524b3ac1fa0c62615f4c76dc7c59fd307009b5567  v1-R8.png
 74efb9c5f316dfbde64abadb062c9287abb1ec603a69485395769505d2cff4a1  v1-fold.png
 ebbc9dbcdba8f9ea1287ea40c967cf996fe1448f0c755e316f509f375bb30f41  v1-walk.png
 ```
+
+## v2: end-cap ownership only
+
+Moved the unseen display cheeks behind the short return at each junction.
+The black cutouts in W1 and R8 have become warm ceramic side walls; in
+`fold` the return now has a pale sill and a dark glazed upper section. In
+`walk` the near side remains shaded without going black. No movement of
+the leading faces, supports or covered tread. The windows still read as
+flat opaque navy, especially at W1; next test is the depth behind the panes.
+
+```text
+fae568d0a1004ffa4c52dd0074ab28e23d2762db595b2cd3cf615980e7fc900b  v2-R8.png
+146498a6438eab4860c222196b367de3f3c82c2c3e6d8906a51c6d400bbdff58  v2-W1.png
+7841fdc05f800a19a28487a40fb5b36760a94edeba5c9acdb7c4b90d93954503  v2-fold.png
+1e6a2c2690be35bdb40bd01083fed7167a51355e387ca1a91c07aaebcfc16601  v2-walk.png
+```
