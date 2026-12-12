@@ -20,8 +20,8 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False, with_west_booth=False):
-    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south, west_booth=with_west_booth)
+def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False, with_west_booth=False, with_teach1_west=False):
+    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south, west_booth=with_west_booth, teach1_west=with_teach1_west)
     glb = out/"south-gate.glb"
     compiled = compile_model(W/"authors/south_gate.py", out/"author.json", glb)
     compiled["file"] = glb.name
@@ -41,9 +41,12 @@ def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, wi
         report["file"] = glb.name
         shutil.copyfile(glb, dest/glb.name)
         models.append(report)
+    cameras = {"nmwai":json.loads((out/"camera.json").read_bytes())}
+    if with_teach1_west:
+        cameras["teach1-west"] = json.loads((out/"west-camera.json").read_bytes())
     save(dest/"manifest.json", dict(source_commit=source, models=models,
          context=dict(file=name,sha256=digest(dest/name)),
-         cameras={"nmwai":json.loads((out/"camera.json").read_bytes())},
+         cameras=cameras,
          # Diagnostic stage retains the existing measured sunlight and shared
          # balanced fill; no appearance-specific sun or exposure change.
          light=dict(sun=[-.751997179205895,.5842485587188282,.30521117951567406],
@@ -60,4 +63,5 @@ if __name__ == "__main__":
     p.add_argument("--with-plaza-paving", action="store_true")
     p.add_argument("--with-teach1-south", action="store_true")
     p.add_argument("--with-west-booth", action="store_true")
+    p.add_argument("--with-teach1-west", action="store_true")
     stage(**vars(p.parse_args()))
