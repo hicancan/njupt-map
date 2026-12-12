@@ -21,7 +21,7 @@ class LocalFiles(SimpleHTTPRequestHandler):
 
 
 def capture(directory: Path, camera: str, out: Path, backend: str, chromium: str | None,
-            software: bool, crop: bool) -> dict:
+            software: bool, crop: bool, bake: str = "on") -> dict:
     manifest = json.loads((directory / "manifest.json").read_bytes())
     cameras = manifest["cameras"]
     pose = cameras[camera] if isinstance(cameras, dict) else next(c for c in cameras if c["id"] == camera)
@@ -50,7 +50,7 @@ def capture(directory: Path, camera: str, out: Path, backend: str, chromium: str
         page.on("request", lambda r: urls.append(r.url[len(origin):]) if r.url.startswith(origin) else None)
         page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(
             (origin, "data:", "blob:" + origin)) else route.abort())
-        response = page.goto(origin + "?" + urlencode({"camera": camera, "backend": backend}))
+        response = page.goto(origin + "?" + urlencode({"camera": camera, "backend": backend, "bake": bake}))
         assert all(key not in response.headers for key in (
             "cross-origin-opener-policy", "cross-origin-embedder-policy", "document-isolation-policy"))
         try:
@@ -83,6 +83,7 @@ if __name__ == "__main__":
     parser.add_argument("--camera", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--backend", choices=["auto", "webgl2", "webgpu"], default="auto")
+    parser.add_argument("--bake", choices=["on", "off", "ao"], default="on")
     parser.add_argument("--chromium", default=os.getenv("CHROME_BIN"))
     parser.add_argument("--software", action="store_true", help="Use testing-only SwiftShader flags")
     parser.add_argument("--crop", action="store_true", help="Use signed crop, without changing the camera")

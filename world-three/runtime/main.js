@@ -4,12 +4,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'meshoptimizer/meshopt_decoder.module.js';
 import { addContext } from './context.js';
+import { bindBakedLight } from './baked-light.js';
 
 const params = new URLSearchParams(location.search);
 const message = document.querySelector('#message');
 const report = window.worldThree = {
   ready: false, isolated: crossOriginIsolated, sharedArrayBuffer: typeof SharedArrayBuffer,
-  phases: {}, models: [], failed: null,
+  phases: {}, models: [], failed: null, bake: params.get('bake') ?? 'on',
 };
 const mark = name => { report.phases[name] = Math.round(performance.now() * 10) / 10; };
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -117,13 +118,15 @@ async function start() {
     const bytes = await asset(ref);
     const gltf = await loader.parseAsync(bytes, new URL('.', manifestURL).href);
     if (ref.position) gltf.scene.position.fromArray(ref.position);
+    let receivers = 0;
     gltf.scene.traverse(node => {
       if (node.isMesh) {
+        if (bindBakedLight(renderer, node, report.bake)) receivers++;
         node.castShadow = !node.material.transparent;
         node.receiveShadow = true;
       }
     });
-    return { scene: gltf.scene, file: ref.file, bytes: bytes.byteLength };
+    return { scene: gltf.scene, file: ref.file, bytes: bytes.byteLength, receivers };
   }))]);
   if (failures.length) throw new Error('Media failed: ' + failures.join(', '));
   if (ground) report.context = addContext(scene, ground, camera);
@@ -140,6 +143,9 @@ async function start() {
   report.textures = renderer.info.memory.textures;
   mark('submitted');
   await nextFrame();
+  // The first WebGPU submission creates the shadow attachment. Wait for a
+  // second draw on both backends before taking either side of the A/B.
+  renderer.render(scene, camera);
   message.hidden = true;
   await nextFrame();
   mark('presented');
