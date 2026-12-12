@@ -56,12 +56,16 @@ def candidates(root, layers, origin):
         return [(pt, {**profile, "id": receipt["source"]["id"]}) for (pt, profile), receipt
                 in zip(rows, report["placements"], strict=True)], report.get("attribution", [])
 
-    mapped_rows, attr = mapped(point_rows, authored)
+    # A clipped hedge is a row of low, solid foliage cells. It is not a tree
+    # exclusion: adding the edging must not reshuffle even inferred trees.
+    trees = [(p, f) for p, f in authored if not f.get("clipped_hedge")]
+    hedges = [(p, f) for p, f in authored if f.get("clipped_hedge")]
+    mapped_rows, attr = mapped(point_rows, trees)
     inferred = plant(layers, local, rules, spec, campus,
-                     fixed=[p for p, _ in authored + mapped_rows], courtyards=gardens,
+                     fixed=[p for p, _ in trees + mapped_rows], courtyards=gardens,
                      front_beds=beds, woodlands=read(landscape / "woodlands.json"), residence_beds=residence)
-    woodland_rows, wood_attr = mapped(woods, authored + mapped_rows + inferred)
-    return authored + mapped_rows + inferred + woodland_rows, attr or wood_attr
+    woodland_rows, wood_attr = mapped(woods, trees + mapped_rows + inferred)
+    return trees + mapped_rows + inferred + woodland_rows + hedges, attr or wood_attr
 
 
 def crown_spans(form, height, diameter, seed):
@@ -139,10 +143,13 @@ def write_vegetation(root, mod, layers, header, planes):
         spec = components[variant]
         if spec["generator"] != "tree":
             raise ValueError(f"{variant} is not a tree component")
-        profile = (variant, round(props["height_m"]), round(props["crown_m"]), int(props.get("seed", 0)))
+        profile = (variant, round(props["height_m"]), round(props["crown_m"]),
+                   int(props.get("seed", 0)), bool(props.get("clipped_hedge")))
         if profile not in keys:
-            _, height, diameter, seed = profile
-            spans = crown_spans(spec["defaults"]["form"], height, diameter, seed)
+            _, height, diameter, seed, clipped = profile
+            if clipped and (height, diameter) != (1, 1):
+                raise ValueError(f"clipped hedge must occupy one foliage cell: {key}")
+            spans = [[0, 0, 1, 1, 2]] if clipped else crown_spans(spec["defaults"]["form"], height, diameter, seed)
             keys[profile] = len(templates) + 1
             templates.append({"component": variant, "height": height, "diameter": diameter,
                               "reach": max(max(abs(dx),abs(dz)) for dx,dz,*_ in spans),

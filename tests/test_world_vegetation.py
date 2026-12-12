@@ -150,3 +150,35 @@ def test_park_exit_has_a_clear_path_and_a_separate_crosswise_footway(planted_wor
         stem = box(x-.5, z-.5, x+.5, z+.5)
         assert rule == "authored"
         assert path.distance(stem) > 3.5 and footway.distance(stem) > 1.5
+
+
+def test_east_exit_across_the_road_retains_dry_paved_strip_and_curved_hedge(planted_world):
+    h, vegetation, (_, water, surface, building, *_) = planted_world
+    hedge = [a for a in vegetation["anchors"] if "/公园东口/弧边绿篱/" in a[-1]]
+    assert len(hedge) == 29
+    edge = [(x, z) for x, _, z, _, _, _ in hedge]
+    assert edge[0] == (205, -529) and edge[-1] == (233, -525)
+    assert all(x1 == x0 + 1 and 0 <= z1 - z0 <= 1
+               for (x0, z0), (x1, z1) in zip(edge, edge[1:]))
+    for x, _, z, index, _, _ in hedge:
+        assert vegetation["templates"][index - 1]["spans"] == [[0, 0, 1, 1, 2]]
+        # At each station, the strip passes between the foliage and the carriageway,
+        # with no planting or building interference.
+        assert any(h["surfaces"][surface[z + step - h["z0"], x - h["x0"]]] == "paving"
+                   for step in (1, 2))
+
+    def walkable(x, z):
+        j, i = z - h["z0"], x - h["x0"]
+        return (not building[j, i] and water[j, i] == -32768
+                and h["surfaces"][surface[j, i]] == "paving")
+
+    pending, seen = [(205, -527)], set()
+    while pending:
+        x, z = pending.pop()
+        if not (203 <= x <= 241 and -528 <= z <= -523):
+            continue
+        if (x, z) in seen or not walkable(x, z):
+            continue
+        seen.add((x, z))
+        pending.extend(((x+1, z), (x-1, z), (x, z+1), (x, z-1)))
+    assert (233, -524) in seen and (241, -524) in seen

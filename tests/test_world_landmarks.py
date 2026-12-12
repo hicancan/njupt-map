@@ -166,7 +166,7 @@ def test_dining_soffit_lamps_reach_the_canopy_and_leave_the_sign_clear(source):
 
     layers, local, vocab = source
     relief, = [s for s in portico_subjects(ROOT, layers, local, vocab["materials"])
-               if s.owner == "仙林/一食堂"]
+               if s.name == "portico/仙林/一食堂/西口玻璃砖"]
     canopy = next(s for s in building_subjects(ROOT, *source) if s.name == "canopy/仙林/一食堂")
     fascia, lower, _ = sorted((xyz for _, xyz in canopy.surfaces), key=lambda a: a[:, 2].min())
     underside = lower[:, 2].min()
