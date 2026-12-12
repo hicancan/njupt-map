@@ -21,6 +21,25 @@
         "ground_control_sha256": "142bff59bedb71412909f4bd198024e457c7b16fa4f3855e2100db969d1a48bd",
         "status": "estimated-local-pattern-not-survey"
       }
+    },
+    {
+      "id": "仙林/圆楼南/树列间方石带",
+      "surface": "仙林/surfaces/圆楼南侧至西桥头",
+      "anchor": "仙林/校史馆",
+      "offset_east_north_m": [-0.3, -40.72],
+      "east_ccw_deg": 1.0,
+      "extent_m": [-4.7, -7.4, 4.7, 7.4],
+      "edge_reserve_m": 1.0,
+      "pitch_m": 3.3,
+      "band_m": 0.20,
+      "band_material": "paving-blue-grey-stone",
+      "cross_material": "stone-dark-grey",
+      "field_material": "paving-grey",
+      "source": {
+        "video": "BV1PqDQB2Epk",
+        "time_s": 70.4,
+        "status": "estimated-local-pattern-not-survey"
+      }
     }
   ]
 }
