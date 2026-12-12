@@ -269,7 +269,8 @@ def build(pack, profile_path, out):
     records = face_groups(scene, floor_at)
     canopy, exclusions = registered_trees(scene, area, floor_at, records["collision"])
     ground_counts = {mat: len(ids)//3 for mat, ids in mesh.groups.items()}
-    hosts = proxies(scene, area, mesh)  # silhouettes diagnostics, not facade handoff
+    # This stage loads Gate attachments, but no full building model.
+    hosts = proxies(scene, area, mesh, authored_hosts=())
     groups = [dict(id=k, color=scene.materials[k]["base_color"],
                    ground_triangles=ground_counts.get(k,0),
                    roughness=scene.materials[k]["roughness"], indices=v)
