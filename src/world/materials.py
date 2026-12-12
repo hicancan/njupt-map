@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+from io import BytesIO
 import json
 import re
 from pathlib import Path
@@ -125,12 +126,31 @@ def appearance(root, building_ids):
             "slab": "concrete-light", "glass": "glass-blue"}, materials
 
 
+def tile_png(image: Image.Image) -> bytes:
+    """Use a lossless indexed PNG when the finished RGBA tile fits its palette."""
+    rgb = BytesIO()
+    image.save(rgb, format="PNG")
+    pixels = np.asarray(image.convert("RGBA")).reshape((-1, 4))
+    colors, indices = np.unique(pixels, axis=0, return_inverse=True)
+    count = len(colors)
+    if count > 256:
+        return rgb.getvalue()
+    indexed = Image.frombytes("P", image.size, indices.astype("u1").tobytes())
+    indexed.putpalette(colors[:, :3].flatten().tolist())
+    if np.any(colors[:, 3] != 255):
+        indexed.info["transparency"] = colors[:, 3].tobytes()
+    compact = BytesIO()
+    bits = next(x for x in (1, 2, 4, 8) if count <= 2**x)
+    indexed.save(compact, format="PNG", optimize=True, bits=bits)
+    return compact.getvalue() if compact.tell() < rgb.tell() else rgb.getvalue()
+
+
 def write_materials(root: Path, mod: Path, building_ids):
     bindings, materials = appearance(root, building_ids)
     dest = mod / "textures"
     dest.mkdir(parents=True, exist_ok=True)
     for key, entry in bindings["materials"].items():
-        tile(key, materials[key]).save(dest / entry["texture"])
+        (dest / entry["texture"]).write_bytes(tile_png(tile(key, materials[key])))
     (mod / "materials.json").write_text(json.dumps(bindings, ensure_ascii=False, sort_keys=True,
                                                   separators=(",", ":")) + "\n", encoding="utf-8")
     return bindings

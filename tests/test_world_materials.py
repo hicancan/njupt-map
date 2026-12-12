@@ -1,12 +1,13 @@
 """Independent checks of material provenance, visual semantics and generation determinism."""
 import json
 import tempfile
+from io import BytesIO
 import unittest
 from pathlib import Path
 
 from PIL import Image
 
-from src.world.materials import KINDS, TILE_SIZE, appearance, contact_sheet, read, tile, write_materials
+from src.world.materials import KINDS, TILE_SIZE, appearance, contact_sheet, read, tile, tile_png, write_materials
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,6 +51,22 @@ class WorldMaterials(unittest.TestCase):
         with self.assertRaises(ValueError):
             tile("sample", dict(spec, pattern={"kind": "not-supported"}))
 
+    def test_indexed_transparency_and_true_color_fallback(self):
+        image = Image.new("RGBA", (64, 64))
+        color = ((50, 70, 100, 0), (50, 70, 100, 128), (50, 70, 100, 255))
+        for y in range(64):
+            for x in range(64):
+                image.putpixel((x, y), color[(x*y+x+y) % 3])
+        with Image.open(BytesIO(tile_png(image))) as packed:
+            self.assertEqual(packed.mode, "P")
+            self.assertEqual(packed.convert("RGBA").tobytes(), image.tobytes())
+        for y in range(64):
+            for x in range(64):
+                image.putpixel((x, y), (x, y, 30, 255))
+        with Image.open(BytesIO(tile_png(image))) as packed:
+            self.assertEqual(packed.mode, "RGBA")
+            self.assertEqual(packed.tobytes(), image.tobytes())
+
     def test_pixels_and_assets_are_reproducible(self):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             a, b = Path(a), Path(b)
@@ -64,7 +81,8 @@ class WorldMaterials(unittest.TestCase):
                     with Image.open(pa) as img:
                         self.assertEqual(img.size, (TILE_SIZE, TILE_SIZE))
                         self.assertGreater(len(img.convert("RGB").getcolors(TILE_SIZE**2)), 1)
-                        self.assertEqual(img.mode, "RGBA" if entry["kind"] in {"glass", "water"} else "RGB")
+                        reference = tile(key, self.vocab[key]).convert("RGBA")
+                        self.assertEqual(img.convert("RGBA").tobytes(), reference.tobytes())
             contact_sheet(a, a / "sheet.png")
             with Image.open(a / "sheet.png") as img:
                 self.assertGreater(img.width * img.height, 500000)
