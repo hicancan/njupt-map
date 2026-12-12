@@ -19,6 +19,26 @@
       {"floor": 6, "band_m": [18.3, 20.5], "look_for": "true crown or terrace; clipped to body top rather than assumed full storey"}
     ]
   },
+  "approach_fallback": {
+    "form": "form/仙林/行政楼/连体门厅",
+    "face": "west court (not the south wing outside wall)",
+    "state": "verified_identity_photo_reference_only",
+    "measure_only_after_pose_is_signed": true,
+    "guarded_existing_entrance": "仙林/行政楼/entrance-04",
+    "levels": [
+      {"zone": "base", "observed": "three vertical banks of tall dark glazing meeting a common shallow stone landing",
+       "existing_materials": ["tile-white", "glass-dark", "alu-grey"], "do_not_infer": "visitable door or landing span"},
+      {"zone": "middle", "observed": "glazing carries on vertically in the outer banks; a dark middle screen appears in this historical view",
+       "existing_materials": ["tile-white", "glass-dark", "alu-grey"], "do_not_infer": "currently active screen, exact side transom spacing"},
+      {"zone": "top", "observed": "three distinct open bays above a pale continuous lintel, with repeated narrow roof fins",
+       "existing_materials": ["tile-white", "concrete-light"], "do_not_infer": "new roof collision, actual open visitor path or exact fin count"}
+    ],
+    "identity_checks": [
+      "Authorised panorama f shows dual parallel wings, central three-bay connector and pale masonry.",
+      "Backward face b shows the eight-character motto stone beside the same paving and dual blue lanterns.",
+      "School's 2017 and 2018 arrival narratives independently identify the westward walk from south gate and the motto stone at Administration."
+    ]
+  },
   "observed_faces_do_not_transfer": [
     {
       "source": "njupt-panorama/xl_gro_xzl/f+r",
