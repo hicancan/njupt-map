@@ -294,6 +294,8 @@ def compile_context(scene, specs):
                 shop_apron_enu=shop_apron(scene),
                 attribution=credits + [json.loads((LAND / "vertical-datum.json").read_bytes())])
     from entries import install
+    from riser_paint import bind_risers
     for entry in scene.entries:
         install(data, entry, scene.seat(entry.owner), scene.materials[entry.material])
+    bind_risers(data, scene.entries, scene.seat)
     return data
