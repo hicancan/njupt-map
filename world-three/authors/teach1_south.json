@@ -1,0 +1,10 @@
+{
+  "owner": "仙林/教1",
+  "evidence_commit": "9fa72d857c267808acdf648585916cc50670fdaa",
+  "source_ids": ["gallery-02", "xl_gro_nmwai/b"],
+  "window_reveal_m": 0.41,
+  "frame_width_m": 0.105,
+  "east_end_wall_m": 3.05,
+  "west_end_wall_m": 1.45,
+  "transom_height_fraction": 0.71
+}
