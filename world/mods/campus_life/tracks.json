@@ -1,8 +1,9 @@
 {
   "fingerprint": {
     "campus.json": "f2cc75e9311843fbb1d795062e6052a5bcf4b5cd",
-    "campus.bin": "b30c0280977901917af058d58cc2e1614483e4e4",
-    "finished.json": "45716d6ce2e607646761746324f5068125f0405e"
+    "campus.bin": "beceb51b721ff8b659f13ab81c912438c2e07ff8",
+    "finished.json": "29ab8b3bc8bc4ea020cc4b687f3b8a897b86ecce",
+    "bridge.json": "ae6545f0ecaf28cb0731affd96934ac921d10a67"
   },
   "spawn": [
     48,

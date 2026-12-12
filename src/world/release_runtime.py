@@ -13,7 +13,7 @@ from .release_diff import CAMPUS, digest
 MODS = "luanti/games/njupt/mods/"
 LIFE = MODS + "campus_life/"
 DEPENDENCIES = {
-    "campus_life": ("campus.json", "campus.bin", "finished.json"),
+    "campus_life": ("campus.json", "campus.bin", "finished.json", "bridge.json"),
 }
 REQUIRED_ACTIVATION = {
     "campus_life": frozenset({
@@ -60,6 +60,9 @@ def inspect(pack):
     if consumers != DEPENDENCIES.keys():
         raise ValueError(f"world fingerprint coverage changed; register or review consumers: {sorted(consumers)}")
     fingerprints = json.loads(data[LIFE+"tracks.json"])["fingerprint"]
+    missing = [k for k in DEPENDENCIES["campus_life"] if CAMPUS + k not in data]
+    if missing:
+        raise ValueError(f"missing protected campus data: {', '.join(missing)}")
     expected = {k: hashlib.sha1(data[CAMPUS+k]).hexdigest() for k in DEPENDENCIES["campus_life"]}
     if fingerprints != expected:
         names = sorted(k for k in fingerprints.keys() | expected.keys() if fingerprints.get(k) != expected.get(k))

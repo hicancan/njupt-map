@@ -14,6 +14,7 @@ import zstandard
 
 from src.map.authored import ROOT
 from .audit import require_massing
+from .bridge import build_bridge
 from .columns import compile_columns
 from .curtain import build_curtain
 from .facades import compile_plan
@@ -86,6 +87,7 @@ def build(root: Path, output: Path, mtg: Path | None):
         write_passages(root, mod, meta)
         from .marked_grade import finish_marked_roads
         finish_marked_roads(root, mod, meta)
+        build_bridge(root, mod, meta)
         require_open_spawn(mod, meta)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()

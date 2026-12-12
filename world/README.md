@@ -141,3 +141,15 @@ uv run --locked python -m src.world.release_runtime \
 活动路线（连续脚底支撑、横向与前进高差、通行空间），再用 `derive_mobility.build`
 重新生成路线及指纹，最后对重新打包的实际内容重跑上述验证。不能靠手改散列或
 关闭检查恢复活动。新增依赖散列的模组须在发布守卫声明依赖及启用证据。
+
+### 世界包发布：三条体验线实走硬门
+
+对即将发布的同一份归档，用实际网页引擎从原南门出生点新开世界，分别走到图书馆外入口、右转后经实景确认的门店末端、南一食堂西侧 `仙林/一食堂/entrance/01`。只允许方向键产生位移，不跳、不飞、不传送、不涉水。每线保留连续的运行碰撞/支撑记录和起终截图；地理预查、直线距离、其他版本的截图和当作捷径的飞行轨迹不能替代。门店末端未签收就记未验证，不能放行；碰撞或短停可记录，没到终点不可通过。修桥需实走两个桥头及桥面，不能只靠绕路证明修好。
+
+```sh
+uv run --locked python -m src.world.release_walk \
+  --pack build/world/world.pack --walk <run-dir>/gate.json \
+  --source "$(git rev-parse HEAD)" --output build/world/walk-evidence.zip
+```
+
+归档、候选提交、网页引擎和桥接包须有运行时凭证，三线的逐帧记录和游戏图均按哈希校验。没有通过的硬门，不建 Release；通过后将 `walk-evidence.zip` 与 `world.pack`、`places.json` 一同附在 Release。截图只包含游戏画面，私库参考图不随包。
