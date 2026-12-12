@@ -19,7 +19,7 @@ from twinview_compile.landmarks import colonnade
 from twinview_compile.mesh import Part, flat, walls
 
 from compile import ROOT, Scene, save, xyz
-from context import Mesh, region, terrain, proxies
+from context import Mesh, region, terrain, proxies, trees
 from src.map.basin_aprons import aprons
 from src.map.gatehouses import gatehouses
 from src.map.gateway_scene import basin_walls, canopy_soffit, portal_mesh, portal_specs
@@ -212,6 +212,38 @@ def perimeter_grade(scene, basin):
     return raw
 
 
+def registered_trees(scene, area, floor_at, collision):
+    """Use the actual registered point, with the legacy acceptance as a baseline."""
+    layer = json.loads((ROOT/"twin/landscape/trees.geojson").read_bytes())
+    ids = {p["id"] for f in layer["features"] if not (p := f["properties"]).get("clipped_hedge")}
+    exclusions = []
+    solids = [(v["entity_id"],shape(v["plan"])) for v in collision["volumes"]
+              if v["role"] == "solid" and v["bottom_m"] < -10]
+    pools = [shape(w["plan"]) for w in collision["nonwalkable_water"].values()]
+
+    def accepts(point, properties):
+        key = properties.get("id")
+        if key not in ids or properties.get("rule", "authored") != "authored":
+            return False
+        if any(p.covers(point) for p in pools):
+            exclusions.append({"source_id": key, "reason": "pool"})
+            return False
+        if match := next((k for k, p in solids if p.covers(point)), None):
+            exclusions.append({"source_id": key, "reason": "solid", "entity_id": match})
+            return False
+        return True
+
+    rows, _ = trees(scene, area, floor_at, accepts=accepts)
+    registered = {f["properties"]["id"] for f in layer["features"] if
+                  f["properties"]["id"] in ids and area.covers(scene.polygon(f))}
+    joined = {row["source_id"] for row in rows}
+    unknown = registered - joined - {row["source_id"] for row in exclusions}
+    exclusions.extend(dict(source_id=k, reason="not in 1.0.26 accepted anchors") for k in sorted(unknown))
+    if len(joined) != len(rows) or not joined <= registered:
+        raise ValueError("tree join is not one-to-one")
+    return rows, sorted(exclusions,key=lambda r:r["source_id"])
+
+
 def build(pack, profile_path, out):
     raw = profile_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
@@ -235,6 +267,7 @@ def build(pack, profile_path, out):
                               foreground=[("@pool", basin.basin), *fixes], omit={"@pool"},
                               grade_source=perimeter_grade(scene, basin.basin))
     records = face_groups(scene, floor_at)
+    canopy, exclusions = registered_trees(scene, area, floor_at, records["collision"])
     ground_counts = {mat: len(ids)//3 for mat, ids in mesh.groups.items()}
     hosts = proxies(scene, area, mesh)  # silhouettes diagnostics, not facade handoff
     groups = [dict(id=k, color=scene.materials[k]["base_color"],
@@ -245,7 +278,8 @@ def build(pack, profile_path, out):
     save(out/"author.json", {k:v for k,v in records.items() if k != "collision"})
     save(out/"collision.json", records["collision"])
     save(out/"context.json", dict(schema="world-three-context/v1",
-         positions_enu=[c for p in mesh.positions for c in p], groups=groups, trees=[],
+         positions_enu=[c for p in mesh.positions for c in p], groups=groups, trees=canopy, tree_style="registered-gate",
+         tree_exclusions=exclusions,
          proxies=hosts, ground_triangles=count, ground_receives_only=True))
     save(out/"camera.json", camera)
 

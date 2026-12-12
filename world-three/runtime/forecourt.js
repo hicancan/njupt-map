@@ -63,7 +63,7 @@ function sprays() {
   return atlas;
 }
 
-function specimen(close, verge) {
+function specimen(close, verge, shape = "round") {
   const rnd = random(7644);
   const wood = { xyz: [], rgb: [], indices: [] };
   const green = { xyz: [], rgb: [], uv: [], normals: [], indices: [] };
@@ -143,6 +143,26 @@ function specimen(close, verge) {
       if (green.xyz[i] > .78) green.xyz[i] = .78 + .21*Math.tanh((green.xyz[i]-.78)/.21);
     }
   }
+  // These are shape variants of the original geometry, not new tree
+  // positions or species assignments. Registered height/diameter are applied
+  // after normalization. Keep the default forecourt geometry byte-stable.
+  if (shape !== "round") {
+    function outline(array, blades) {
+      for (let i=0; i<array.length; i+=3) {
+        const h = array[i+1], reach = Math.hypot(array[i], array[i+2]);
+        if (shape === "ginkgo") {
+          const taper = 1.06-.37*Math.max(0, (h-.48)/.4);
+          array[i] *= taper;
+          array[i+2] *= taper;
+        } else if (shape === "willow" && blades) {
+          const drape = Math.min(.29, reach*.70)*Math.max(0, (1-h)*2);
+          array[i+1] -= drape;
+        }
+      }
+    }
+    outline(wood.xyz, false);
+    outline(green.xyz, true);
+  }
   let radius = 0, top = 0;
   for (let i=0; i<green.xyz.length; i+=3) {
     radius = Math.max(radius, Math.hypot(green.xyz[i], green.xyz[i+2]));
@@ -167,13 +187,16 @@ function specimen(close, verge) {
   return [geometry(wood),geometry(green)];
 }
 
-export function plantForecourt(scene, camera, trees) {
-  const cohorts = [[],[],[]];
+export function plantForecourt(scene, camera, trees, style) {
+  const isGate = style === 'registered-gate';
+  const cohorts = new Map();
+  const species = new Set(isGate ? ['camphor','ginkgo','willow'] : ['camphor','broadleaf']);
+  let near = 0, distal = 0, vergeCount = 0;
   for (const [index, t] of trees.entries()) {
-    if (t.rule !== 'forecourt') continue;
+    if (t.rule !== (isGate ? 'authored' : 'forecourt')) continue;
     const [east, north, up] = t.position_enu;
-    const verge = t.species === 'broadleaf';
-    if ((!verge && t.species !== 'camphor') || !(t.crown_m>0 && t.height_m>1)
+    const verge = !isGate && t.species === 'broadleaf';
+    if (!species.has(t.species) || !(t.crown_m>0 && t.height_m>1)
         || ![east,north,up,t.height_m,t.crown_m].every(Number.isFinite)) {
       throw new Error('Unsupported forecourt plant ' + index);
     }
@@ -182,7 +205,14 @@ export function plantForecourt(scene, camera, trees) {
     if (d > camera.far + t.height_m) continue;
     const matrix = new THREE.Matrix4().makeRotationY(east*1.65 - north*.87);
     matrix.scale(v(t.crown_m,t.height_m,t.crown_m)).setPosition(seat);
-    cohorts[verge ? 2 : d < 65 ? 0 : 1].push({matrix,index});
+    const lod = verge ? 2 : d < 65 ? 0 : 1;
+    const shape = isGate && t.species !== 'camphor' ? t.species : 'round';
+    const key = lod + '/' + shape;
+    if (!cohorts.has(key)) cohorts.set(key, []);
+    cohorts.get(key).push({matrix,index});
+    if (lod === 0) near++;
+    else if (lod === 1) distal++;
+    else vergeCount++;
   }
   const materials = [
     new THREE.MeshStandardMaterial({color:bark.base_color, roughness:bark.roughness, vertexColors:true}),
@@ -190,18 +220,21 @@ export function plantForecourt(scene, camera, trees) {
       vertexColors:true, side:THREE.DoubleSide, map:sprays(), alphaTest:.39}),
   ];
   materials[1].normalNode = THREE.TSL.normalViewGeometry;
-  let triangles = 0;
-  for (const [lod, rows] of cohorts.entries()) {
-    if (!rows.length) continue;
-    for (const [part, geo] of specimen(lod!==1, lod===2).entries()) {
+  let triangles = 0, batches = 0;
+  for (const [key, rows] of [...cohorts].sort(([a],[b]) => a.localeCompare(b, 'en'))) {
+    const [partLod, shape] = key.split('/');
+    const lod = Number(partLod);
+    for (const [part, geo] of specimen(lod!==1, lod===2, shape).entries()) {
       const mesh = new THREE.InstancedMesh(geo, materials[part], rows.length);
-      mesh.name = 'forecourt-' + ['near','distal','verge'][lod] + (part ? '-leaves' : '-wood');
+      mesh.name = 'forecourt-' + ['near','distal','verge'][lod]
+        + (isGate ? '-'+shape : '') + (part ? '-leaves' : '-wood');
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.userData.treeIndices = rows.map(row => row.index);
       rows.forEach((row, i) => mesh.setMatrixAt(i,row.matrix));
       triangles += rows.length * geo.index.count/3;
+      batches++;
       scene.add(mesh);
     }
   }
-  return {near:cohorts[0].length, distal:cohorts[1].length, verge:cohorts[2].length, triangles};
+  return {near, distal, verge:vergeCount, triangles, ...(isGate ? {batches} : {})};
 }
