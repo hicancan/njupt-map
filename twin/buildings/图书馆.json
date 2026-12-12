@@ -32,6 +32,9 @@
       "material": "tile-white"
     }
   },
+  "world_facade": [
+    {"forms": ["form/仙林/图书馆/46"], "range_m": [0, 12.1], "bay_m": 3.0, "pier_m": 1.8, "glass": "glass-dark", "pier": "tile-white", "band": "tile-white", "rim": "tile-white"}
+  ],
   "facade_chord_m": 1.1,
   "bands": [
     {
