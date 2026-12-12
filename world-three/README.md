@@ -201,7 +201,8 @@ seat and six-level schedule (five levels on the low wings). The roof caps and
 south recess remain inside the mapped profiles; the upper window bay dimensions
 are author estimates and not a resurvey. Only the three visible upper levels of
 the recessed south wall are dressed; the wing returns, lower wall, other faces
-and door /04 are not verified. No door, route, collision or lighting changes.
+and door /04 are not verified. The remaining walls keep the shared floor-guide
+style at the registered levels. No door, route, collision or lighting changes.
 
 Comparisons use `teach2-south-notch`, the same diagnostic eye on way 1233 both
 with and without the optional model. It is not the reference panorama's pose.

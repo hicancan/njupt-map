@@ -192,21 +192,23 @@ def floor_band_centres(properties, seat, top):
     return tuple(round(seat + (top - seat)*i/count, 6) for i in range(1, count))
 
 
-def proxy_wall(mesh, wall, a, b, lo, top, centres):
-    # Tessellate the original plane rather than add overlapping strips/decals.
-    def quad(material, low, high):
-        mesh.face(material, (*a, low), (*b, low), (*b, high))
-        mesh.face(material, (*a, low), (*b, high), (*a, high))
-
+def floor_band_segments(material, lo, top, centres):
+    """Tessellate the original plane rather than add overlapping strips or decals."""
     half_width = min(FLOOR_BAND_WIDTH_M/2, (top - centres[-1])/4) if centres else 0
     y = lo
     for centre in centres:
         low, high = (round(centre + offset, 6)
                      for offset in (-half_width, half_width))
-        quad(wall, y, low)
-        quad(FLOOR_BAND, low, high)
+        yield material, y, low
+        yield FLOOR_BAND, low, high
         y = high
-    quad(wall, y, top)
+    yield material, y, top
+
+
+def proxy_wall(mesh, wall, a, b, lo, top, centres):
+    for material, low, high in floor_band_segments(wall, lo, top, centres):
+        mesh.face(material, (*a, low), (*b, low), (*b, high))
+        mesh.face(material, (*a, low), (*b, high), (*a, high))
 
 
 def proxy_features(scene, area, *, authored_hosts=None):
