@@ -209,12 +209,113 @@ def _corner(fabric, spec):
                 course(m["beam"], -.22, 0, 0, .22, low, high)
 
 
+def _outer_wings(fabric, spec, form, east_limit):
+    """Dress only the exposed returns. Repeats on occluded bays are inferred.
+
+    The western elevation (BV1P14y1m7Z2, 05:16–05:21) shows the broad curtain
+    between two bookends with tall lights, paired vertical openings on the
+    masonry wing, and a flat, projecting head above the dark screen. The south
+    junction panorama and the December 2025 south approach photos confirm
+    the returns but not every bay count; use the existing library schedule.
+    """
+    record = _read("twin/buildings/图书馆.json")
+    profile = record["terraced_atrium"]
+    module = record["facades"][0]
+    aperture = module["floors"]["all"]["A"][0]
+    shell = form(49)
+    sx, sy, _, _ = _bounds(shell)
+    edges = shell["footprint_enu"][0]
+    right = max(x for x, y, _ in edges if y < sy+.1)
+    low, high = sorted(y for x, y, _ in edges if x < sx+.1)
+    crown = form(60)
+    cx, cy, _, cY = _bounds(crown)
+    gx, gy, _, gY = _bounds(form(59))
+    back = max(y for x, y, _ in crown["footprint_enu"][0] if y < cy+2.0)
+    # The tall crown is a rim, not a white wall over the real curtain aperture.
+    # Preserve the footprint of the upper band; lift the central part alone.
+    sill = form(76)["top_m"]
+    fabric.shell({**crown, "base_m": sill}, record["wall"])
+    for bound, sign in ((gy, -1), (gY, 1)):
+        ring = crown["footprint_enu"][0]
+        cut = []
+        for a, b in zip(ring, ring[1:]+ring[:1]):
+            inside = sign*(a[1]-bound) >= 0
+            if inside:
+                cut.append(a)
+            if inside != (sign*(b[1]-bound) >= 0):
+                t = (bound-a[1])/(b[1]-a[1])
+                cut.append([a[0]+t*(b[0]-a[0]), bound, a[2]])
+        fabric.shell({**crown, "footprint_enu": [cut], "top_m": sill}, record["wall"])
+
+    # Project only glazing and trim from the registered glass line. The glass
+    # mass remains inset; the thin external grid doesn't require transparency.
+    columns, rows = profile["glass_grid"]
+    for i in range(columns+1):
+        y = gy + (gY-gy-.085)*i/columns
+        fabric.box("paint-navy", gx-.115, y, .25, gx+.06, y+.085, sill)
+    for i in range(rows+1):
+        z = .25 + (sill-.33)*i/rows
+        fabric.box("paint-navy", gx-.08, gy, z, gx+.06, gY, z+.08)
+    h = crown["top_m"]
+    fabric.box("paint-navy", gx-1.12, gy, sill, gx-.90, gY, h-.53)
+    for i in range(12):
+        z = sill+.11+(h-sill-.83)*i/11
+        fabric.box("stone-dark-grey", gx-1.28, gy, z, gx-1.12, gY, z+.085)
+    fabric.box("tile-white", cx-.65, cy, h-.58, cx+.3, cY, h+.15)
+    for y0, y1 in ((cy, gy), (gY, cY)):
+        mid = (y0+y1)*.5
+        for floor in range(5):
+            a = 1.25+floor*(h-1.7)/5
+            fabric.box("glass-dark", cx-.07, mid-1, a, cx+.04, mid+1, a+4.14)
+            for f in (-.35,.35):
+                fabric.box("alu-grey", cx-.15, mid+f, a, cx-.07, mid+f+.065, a+4.14)
+
+    def run(start, end, plane, *, west=False, top=19.9, slot=False):
+        def panel(name, a, b, projection, z, Z):
+            if west:
+                fabric.box(name, plane-projection, a, z, plane+.04, b, Z)
+            else:
+                fabric.box(name, a, plane-projection, z, b, plane+.04, Z)
+
+        margin = module["margin_m"]
+        count = round((end-start-2*margin)/module["bay_m"])
+        step = (end-start-2*margin)/count
+        # Slit pairs run across two storeys, with shallow recessed transoms.
+        for i in range(count):
+            c = start+margin+(i+.5)*step
+            radius = aperture["w_m"]*.5
+            z = 1.25 + aperture["sill_m"]
+            for rise in spec["building"]["storey_heights_m"][:4]:
+                panel("glass-dark", c-radius, c+radius, .059, z, z+aperture["h_m"])
+                panel("concrete-light", c-.057, c+.057, .145, z, z+rise)
+                z += rise
+            panel("concrete-light", c-radius-.08, c+radius+.08, .16, z-.74, z-.63)
+        if slot:
+            return
+        panel("paint-navy", start, end, .105, top-2.1, top-.39)
+        for i in range(7):
+            z = top-2.02 + i*.24
+            panel("stone-dark-grey", start, end, .24, z, z+.079)
+        panel(record["wall"], start, end, profile["wing_louvre_depth_m"], top-.38, top+.38)
+
+    run(east_limit, right, sy, top=shell["top_m"])
+    run(low, high, sx, west=True, top=shell["top_m"])
+    # The rear bookend has a recessed south face bounded by two short returns.
+    a, b = sorted(x for x, y, _ in crown["footprint_enu"][0] if abs(y-back) < .04)
+    run(a, b, back, slot=True)
+    fabric.box("paint-navy", a, back-.10, sill, b, back+.04, h-.55)
+    for i in range(12):
+        z = sill+.11+(h-sill-.83)*i/11
+        fabric.box("stone-dark-grey", a, back-.23, z, b, back-.10, z+.085)
+    fabric.box("tile-white", a, back-1.3, h-.55, b, back+.04, h+.15)
+
+
 def _setbacks(fabric, spec):
     """Only the building behind P4: upper returns and the south glass junction."""
     def form(number):
         return spec["forms"][f"form/{LIBRARY}/{number}"]
 
-    for n in (49, 53, 59, 60, 66, 70, 76, 77):
+    for n in (49, 53, 59, 66, 70, 76, 77):
         fabric.shell(form(n), "glass-blue" if n in (53, 59) else "tile-white")
     # The curtain turns onto the high return immediately east of the low roof.
     # Keep the sawcut to its right, without extending the lower eaves across it.
@@ -242,6 +343,10 @@ def _setbacks(fabric, spec):
             for i in range(count):
                 a, b, c, d, e, f = (v+i*s for v, s in zip(piece["bounds_m"], step*2, strict=True))
                 fabric.box(piece["material"], east+a, south-e, c, east+d, south-b, f)
+
+    east_limit = east + max(part["bounds_m"][3] for group in porch["groups"]
+                            for part in group["members"])
+    _outer_wings(fabric, spec, form, east_limit)
 
     # South face of the upper step, patterned from the shared library rhythm.
     x, y, X, Y = _bounds(form(46))
