@@ -1,0 +1,19 @@
+{
+  "format": "map-entry-stoops/1",
+  "rows": [
+    {
+      "entrance": "仙林/一食堂/entrance/01",
+      "surface": "仙林/surfaces/一食堂西门前场",
+      "bearing": 249.8511,
+      "steps": {"count": 4, "rise_m": 0.125, "run_m": 0.5, "landing_m": 1.75, "width_m": 13.6, "blend_end_m": 14, "tread": "granite-grey", "riser": "stone-dark-grey"},
+      "returns": {
+        "opening_m": 4.2, "outer_m": 7.2, "projection_m": 0.78, "height_m": 7.45,
+        "stack_centres_m": [-5.2, 5.2], "sills_m": [0.36, 4.02],
+        "block_m": 0.21, "columns": 8, "rows": 14,
+        "wall": "tile-white", "trim": "concrete-light", "mortar": "paint-grey",
+        "glass": "glass-blue", "reveal": "alu-grey", "frame": "facade-oxide-orange"
+      },
+      "note": "西门：保留浅色小砖墙、两列上下分段的玻璃砖及深色横腰。近门用宽浅石阶，标高在前场内接回，不动中轴道路和楼内地板。级高、级数、开间与砖格是按画面估算的表现尺度，不是实测。"
+    }
+  ]
+}

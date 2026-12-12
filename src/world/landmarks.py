@@ -22,6 +22,7 @@ from twinview_compile.mesh import Part, flat, walls
 
 from src.map.authored import load_layers, project_local
 from src.map.basin_aprons import BasinApron, aprons
+from src.map.entry_stoops import entry_stoops
 from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from src.map.paving_inlays import Panel, panels
@@ -413,6 +414,12 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(Subject(f"sphere/{q.key}", [(q.material, np.asarray(q.mesh().positions))],
                             sphere=q)
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
+    for stair in entry_stoops(root, layers, local):
+        # The first packed floor stands one metre above the owner's terrain.
+        wings, supports = stair.wings(floor=1.)
+        subjects.append(Subject("stoop/" + stair.key,
+                                [(m,np.asarray(p.positions)) for m,p in wings.items()],
+                                stair.owner, supports=supports, dedicated_atlas=True))
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.gatehouse or s.basin_apron for s in subjects) else {})
     # Additional entry work must not renumber installed assets or change their atlas UVs.

@@ -89,6 +89,8 @@ def build(root: Path, output: Path, mtg: Path | None):
         write_passages(root, mod, meta)
         from .marked_grade import finish_marked_roads
         finish_marked_roads(root, mod, meta)
+        from .entry_stoops import finish_entry_stoops
+        finish_entry_stoops(root, mod, meta)
         build_bridge(root, mod, meta)
         require_open_spawn(mod, meta)
         if files is not None:
