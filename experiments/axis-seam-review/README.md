@@ -94,3 +94,21 @@ metre-high wall its near face may be below the bottom of the frame.
 ## Recheck and package
 
 From the QA checkout run `python experiments/axis-seam-review/join.py --pack "$PACK" --site "$SITE" --source "$SOURCE" --out "$NEW_DIR" RUN/gate.json`. Alternatively pass one full gate.json per separately captured route with no overlaps. A full run starts five independent browser contexts. Partial runs exit nonzero intentionally; a single line counts only when the status is PASS, reason reached, with all other lines not_run. The join compares the exact runtime, launcher, bridge, observer, driver, JSON waypoints, engine, pack and source pins before validating the separately authored corridor policy. Every walk needs a continuous collision trace and trusted W-key events; no historical trail substitution or re-use of a shared prefix. The resulting `walk-evidence.zip` preserves trace, PNG, pulse, client and RAF paths verbatim for offline rechecking. Unzip into a new directory and rerun `src.world.release_walk` with the archived `walk-gate.json`, known independent `world/five-route-policy.json`, and exact matching source/pack. Never trust an arbitrary archive as policy input.
+
+## Local driver recovery
+
+To reproduce the smoke fixture from StuDev v5.1.6, supply a native Git checkout
+with the pinned upstream commit, and an assets root containing the public
+`https://studev.cn/world/assets/<engine-or-bridge>/<filename>` objects listed in
+`stage_browser.py`. All immutable source and engine identities are checked. From
+this folder, use Node 24.24.0, Python with Playwright + zstandard, and zstd CLI:
+
+```sh
+python stage_browser.py --studev "$STUDEV_REPO" --assets "$ASSETS" --pack "$PACK" --site "$FRESH_SITE"
+```
+
+This is an isolated embedded fixture using the runtime, protocol, launch mode
+and bridge from the pinned release; only TypeScript syntax and module paths are
+adapted. It exercises a natural spawn. It never opens a place ID and does not
+stage the arrivals index. Do not deploy this fixture or use its elapsed time as
+a production-device performance figure.
