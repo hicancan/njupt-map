@@ -228,6 +228,37 @@ def trees(scene, area, on_mesh):
     return result, attr
 
 
+def library_row(scene, area, on_mesh, existing):
+    """Resolve the observed bearings on the far verge, not at an arbitrary depth."""
+    source = json.loads((ROOT / "world-three/authors/library_row.json").read_bytes())
+    host = source["support"]
+    green = scene.polygon(scene.lookup("greens", host))
+    (x, y), (end_x, end_y) = [green.exterior.coords[i] for i in source["edge_enu_indices"]]
+    if end_x-x < 30 or abs(end_y-y) > 1:
+        raise ValueError("changed southern planting edge")
+    y += source["inset_north_m"]
+    end_y += source["inset_north_m"]
+    east, north = source["origin_en"]
+    result = []
+    for tree in source["row"]:
+        slope = tree["east_per_north"]
+        k = (east - x + slope*(y - north)) / (end_x - x - slope*(end_y - y))
+        pt = Point(round(x+k*(end_x-x), 6), round(y+k*(end_y-y), 6))
+        if not (0 < k < 1 and pt.y > north and green.contains(pt)):
+            raise ValueError(f"bearing off mapped planting strip: {tree['id']}")
+        if not area.covers(pt):
+            continue
+        for seat in [*existing, *result]:
+            e, n, _ = seat["position_enu"]
+            if hypot(pt.x-e, pt.y-n) < .5*(seat["crown_m"] + tree["crown_m"]):
+                raise ValueError(f"review overlapping planting: {tree['id']} / {seat['source_id']}")
+        result.append(dict(position_enu=[pt.x, pt.y, on_mesh(pt.x, pt.y)],
+                           height_m=tree["height_m"], crown_m=tree["crown_m"],
+                           species="broadleaf", source_id=host+"/south/"+tree["id"],
+                           rule="forecourt"))
+    return result
+
+
 def shop_apron(scene):
     """Appearance mask in the ENU plane; no duplicate grade or road mesh."""
     key = scene.row["apron"]
@@ -253,6 +284,7 @@ def compile_context(scene, specs):
     ground_counts = {mat: len(ids) // 3 for mat, ids in mesh.groups.items()}
     hosts = proxies(scene, area, mesh)
     rows, credits = trees(scene, area, on_mesh)
+    rows.extend(library_row(scene, area, on_mesh, rows))
     groups = [dict(id=mat, color=scene.materials[mat]["base_color"],
                    ground_triangles=ground_counts.get(mat, 0),
                    roughness=scene.materials[mat]["roughness"], indices=indices)

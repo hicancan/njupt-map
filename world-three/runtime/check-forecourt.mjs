@@ -24,8 +24,11 @@ const terrain = new THREE.Scene();
 addContext(terrain, data, camera);
 const grass = terrain.getObjectByName('grass');
 const anchors = data.trees.flatMap((t, i) => t.rule === 'forecourt' ? [i] : []);
-assert.equal(anchors.length, 24, 'Changed P4 seat set');
-assert.equal(anchors.filter(i => data.trees[i].height_m >= 7).length, 20);
+assert.equal(anchors.length, 28, 'Changed P4 seat set');
+const verge = anchors.filter(i => data.trees[i].species === 'broadleaf');
+assert.deepEqual(verge.map(i => data.trees[i].source_id),
+  [...'BCDE'].map(id => '仙林/greens/088/south/' + id));
+assert.equal(anchors.filter(i => data.trees[i].height_m >= 7).length, 24);
 assert.equal(new Set(anchors.map(i => data.trees[i].position_enu.slice(0, 2).join(','))).size, anchors.length,
   'Duplicate forecourt seat');
 const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, -1, 0), 0, 2);
@@ -41,7 +44,8 @@ function audit() {
   const report = plantForecourt(scene, camera, data.trees);
   assert.equal(report.near, 19);
   assert.equal(report.distal, 5);
-  assert.equal(scene.children.length, 4, 'Expected near/distal wood and leaves only');
+  assert.equal(report.verge, 4);
+  assert.equal(scene.children.length, 6, 'Expected near/distal/verge wood and leaves only');
   const model = createHash('sha256'), placements = createHash('sha256');
   const batches = {wood: [], leaves: []};
   const m = new THREE.Matrix4();
