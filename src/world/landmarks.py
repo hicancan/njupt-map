@@ -23,6 +23,7 @@ from twinview_compile.mesh import Part, flat, walls
 from src.map.authored import load_layers, project_local
 from src.map.basin_aprons import BasinApron, aprons
 from src.map.gatehouses import Gatehouse, gatehouses
+from src.map.entry_porticos import porticos
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from src.map.paving_inlays import Panel, panels
 from src.map.stone_spheres import Sphere, sphere_placements
@@ -52,6 +53,7 @@ class Subject:
     paving_panel: Panel | None = None
     basin_apron: BasinApron | None = None
     sphere: Sphere | None = None
+    relief_uv: dict | None = None
 
 
 def referenced(node, keys):
@@ -347,6 +349,17 @@ def anchors(e, n, u):
         yield (x + dx, y + dy, z + dz)
 
 
+def portico_subjects(root, layers, local, materials):
+    """Fit the relief as a unit to the same voxel face, leaving physics intact."""
+    for screen in porticos(root, layers, local, materials):
+        shift = round(screen.wall) - screen.wall
+        correction = np.array([shift * x for x in screen.frame.u] + [0.])
+        yield Subject("portico/" + screen.key,
+                      [(mat, np.asarray(part.positions) + correction)
+                       for mat, part in screen.parts.items()], screen.owner,
+                      relief_uv={mat: part.uvs for mat, part in screen.parts.items()})
+
+
 def build_landmarks(root, mod, header, interior):
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     planes = read_planes(mod/"campus.bin", grid.width, grid.height)
@@ -373,8 +386,9 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(Subject(f"sphere/{q.key}", [(q.material, np.asarray(q.mesh().positions))],
                             sphere=q)
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
+    subjects.extend(portico_subjects(root, layers, local, vocab["materials"]))
     material_tiles = (read(mod/"materials.json")["materials"]
-                      if any(s.gatehouse or s.basin_apron for s in subjects) else {})
+                      if any(s.gatehouse or s.basin_apron or s.relief_uv for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -385,7 +399,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
         atlas.save(path)
         return palette
-    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel)
+    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel or s.relief_uv)
                       for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
     records, occupied, solid, shaped, covered = [], set(), set(), [], set()
@@ -453,7 +467,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             means = np.concatenate([a for _, a in subject.surfaces])
         if subject.paving_panel:
             subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
-        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else {}
+        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else (subject.relief_uv or {})
         if subject.basin_apron:
             parts = packed_basin_apron(subject.basin_apron,level,dry_grass)
             subject = replace(subject,surfaces=[(m,np.asarray(p.positions)) for m,p in parts.items()])
@@ -503,7 +517,10 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
         blocked = ((solid | covered | {tuple(p[0]) for p in shaped})
                    if subject.paving_panel or subject.basin_apron else ())
         def free(pos):
+            # Keep all facade hosts above the walkable landing, even when it
+            # is later filled to a fractional grade by the physical stair pass.
             return (pos not in occupied and pos not in blocked and clear(pos)
+                    and (not subject.relief_uv or pos[1] >= level + 5)
                     and (not subject.basin_apron or dry_grass(pos[0],pos[2],level))
                     and (not subject.sphere or dry_paving(pos[0],pos[2],level)))
 
