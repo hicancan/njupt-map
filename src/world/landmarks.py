@@ -25,7 +25,7 @@ from src.map.basin_aprons import BasinApron, aprons
 from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.entry_porticos import porticos
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
-from src.map.paving_inlays import Panel, panels
+from src.map.paving_inlays import Panel, panels, turns
 from src.map.shopfronts import Shopfront, shopfronts
 from src.map.stone_spheres import Sphere, sphere_placements
 from .format import MISSING, read_planes
@@ -283,6 +283,23 @@ def _obj_point(anchor, vertex):
 def packed_inlay(panel, level, dry_paving):
     """Read every touched support cell before installing nonblocking stone bands."""
     x0, z0, x1, z1 = panel.footprint.bounds
+    if panel.route_finish:
+        support = coverage_union_all([box(x,z,x+1,z+1)
+            for x in range(math.floor(x0),math.ceil(x1))
+            for z in range(math.floor(z0),math.ceil(z1))
+            if dry_paving(x,z,level)])
+        rows = []
+        # Keep the native textured field; only project the stone edges.
+        for material, face in panel.faces[1:]:
+            part = Part(material)
+            supported = face.intersection(support)
+            for poly in getattr(supported,"geoms",(supported,)):
+                if poly.geom_type == "Polygon" and poly.area > .00001:
+                    flat(part, poly, .009)
+            if not part.positions or supported.area < .45*face.area:
+                raise ValueError(f"{panel.key}: insufficient dry paved bearing for {material}")
+            rows.append((material,np.asarray(part.positions)))
+        return rows
     for x in range(math.floor(x0), math.ceil(x1)):
         for z in range(math.floor(z0), math.ceil(z1)):
             if (panel.footprint.intersection(box(x, z, x+1, z+1)).area > 1e-9
@@ -444,6 +461,8 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(portico_subjects(root, layers, local, vocab["materials"]))
     subjects.extend(Subject(f"shopfront/{g.name}", [(m, np.asarray(a)) for m,a in g.surfaces.items()],
                             site_shell=g) for g in shopfronts(root, layers, local, vocab["materials"]))
+    subjects.extend(Subject(f"turn/{p.key}", [], paving_panel=p)
+                    for p in turns(root,layers,local,vocab["materials"]))
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.site_shell or s.basin_apron or s.relief_uv for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
@@ -488,6 +507,11 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
         return ((x, z) not in overlay and dry_level(x, z, level)
                 and header["surfaces"][int(planes["surf"][j, i])] == "paving")
 
+    def dry_turn(x,z,level):
+        j,i = ij(x,z)
+        return ((x,z) not in overlay and dry_level(x,z,level)
+                and header["surfaces"][int(planes["surf"][j,i])] in {"path","paving","concrete"})
+
     def dry_grass(x,z,level):
         j,i = ij(x,z)
         return ((x,z) not in overlay and dry_level(x,z,level)
@@ -523,7 +547,9 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             subject = replace(subject, surfaces=[(m, np.asarray(a)) for m, a in roof.items()])
             means = np.concatenate([a for _, a in subject.surfaces])
         if subject.paving_panel:
-            subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
+            panel = subject.paving_panel
+            subject = replace(subject, surfaces=packed_inlay(panel, level,
+                              dry_turn if panel.route_finish else dry_paving))
         tiled_uv = subject.site_shell.uv_m if subject.site_shell else (subject.relief_uv or {})
         if subject.basin_apron:
             parts = packed_basin_apron(subject.basin_apron,level,dry_grass)
