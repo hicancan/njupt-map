@@ -392,11 +392,20 @@ def anchors(e, n, u):
 def portico_subjects(root, layers, local, materials):
     """Fit the relief as a unit to the same voxel face, leaving physics intact."""
     for screen in porticos(root, layers, local, materials):
-        shift = round(screen.wall) - screen.wall
-        correction = np.array([shift * x for x in screen.frame.u] + [0.])
+        axis = np.array([*screen.frame.u, 0.])
+        def seated(part):
+            points = np.asarray(part.positions)
+            if 0 in screen.frame.u:
+                return points + axis * (round(screen.wall) - screen.wall)
+            # The furthest corner of a metre cell in this direction sets the
+            # safe facing plane. Extend only the buried edge of backing panels
+            # into the sawtooth shell; all visible reveals keep their depth.
+            radius = .5 * np.abs(axis).sum() + .01
+            buried = (points @ axis) > screen.wall + .001
+            return points + np.where(buried, radius, -radius)[:, None] * axis
+
         yield Subject("portico/" + screen.key,
-                      [(mat, np.asarray(part.positions) + correction)
-                       for mat, part in screen.parts.items()], screen.owner,
+                      [(mat, seated(part)) for mat, part in screen.parts.items()], screen.owner,
                       relief_uv={mat: part.uvs for mat, part in screen.parts.items()})
 
 

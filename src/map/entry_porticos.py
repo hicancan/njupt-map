@@ -32,8 +32,6 @@ def dimensions(piece):
 def assemble(spec, door, wall, materials):
     """Use the entrance as the lateral origin; seat depth on its structural form."""
     frame = Basis.for_facing(spec["facing"])
-    if not all(c in (-1, 0, 1) for c in frame.u):
-        raise ValueError("portico requires a cardinal host wall")
     anchor = -(door.x * frame.v[0] + door.y * frame.v[1])
     plane = frame.bounds(wall)[0]
     if not 0 <= wall.distance(door) < 1.5:
