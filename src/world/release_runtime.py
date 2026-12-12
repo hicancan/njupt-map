@@ -15,6 +15,13 @@ LIFE = MODS + "campus_life/"
 DEPENDENCIES = {
     "campus_life": ("campus.json", "campus.bin", "finished.json"),
 }
+REQUIRED_ACTIVATION = {
+    "campus_life": frozenset({
+        "campus_life/mobility",
+        "campus_life/soundscape:actual-engine-call",
+        "campus_life/nature:actual-bird-particle",
+    }),
+}
 HASH_API = re.compile(rb"\b(?:core|minetest)\s*[.]\s*(?:sha1|sha256)\b")
 SHUTDOWN = re.compile(
     r"\b(?:disabled|disabling|switched off|self.check failed|fingerprint mismatch|fingerprint.*invalid)\b",
@@ -74,9 +81,11 @@ def verify(pack, runtime, logs):
     missing = mods - set(runtime["loaded_mods"])
     if missing:
         raise ValueError(f"runtime did not load packaged mods: {sorted(missing)}")
-    missing = DEPENDENCIES.keys() - set(runtime["active_mods"])
-    if missing:
-        raise ValueError(f"runtime did not prove guarded mods active: {sorted(missing)}")
+    observations = set(runtime["active_mods"] or [])
+    for mod, required in REQUIRED_ACTIVATION.items():
+        missing = required - observations
+        if missing:
+            raise ValueError(f"runtime did not prove guarded mods active ({mod}): {sorted(missing)}")
     if not logs:
         raise ValueError("runtime logs are required to check module shutdown")
     bad = disabled_lines(logs, mods)
