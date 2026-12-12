@@ -10,7 +10,8 @@ import math
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import shape
+from shapely.geometry import shape, Polygon
+from twinview_compile import building, components
 
 from src.map.authored import load_layers, project_local
 from src.map.storey_levels import storey_layout
@@ -26,6 +27,90 @@ def finite(value, low=0, high=10000):
     if type(value) not in (int, float) or not math.isfinite(value) or not low <= value <= high:
         raise ValueError(f"invalid facade value {value!r}")
     return value
+
+
+def encode(grid, mask, row):
+    j, i = np.where(mask)
+    origin = [int(i.min()+grid.x0), int(j.min()+grid.z0)]
+    runs = []
+    for z in np.unique(j):
+        edge = np.diff(np.r_[False, mask[z, :], False]).nonzero()[0].reshape(-1, 2)
+        runs.extend([int(z+grid.z0), int(a+grid.x0), int(b+grid.x0)] for a, b in edge)
+    return {**row, "origin": origin, "runs": runs}
+
+
+def facing_columns(grid, polygon, where):
+    """Sample the first metre inside a selected wall, not every cell in its form."""
+    if (not isinstance(polygon, Polygon) or set(where) - {"ring", "facing", "min_length_m"}
+            or where.get("ring") not in ("outer", "inner")
+            or not isinstance(where.get("facing"), list)
+            or not where["facing"] or set(where["facing"]) - set("NESW")):
+        raise ValueError("expected a ring and cardinal facade selector")
+    finite(where.get("min_length_m", 0))
+    selected = np.zeros(grid.shape, dtype=bool)
+    for kind, ring in building.rings(polygon):
+        for run in building.paths(ring):
+            _, _, nx, nz, _ = run.face(run.length/2, run.length)
+            if building.matches(where, kind, building.facing(nx, nz), run.length):
+                a, b = run.points
+                selected |= grid.mask(Polygon([a, b, (b[0]-nx, b[1]-nz), (a[0]-nx, a[1]-nz)]))
+    return selected
+
+
+def vent_finish(mod, wall, definition):
+    """Bake one opaque repeat from the shared vent generator and both palette tiles."""
+    from PIL import Image, ImageDraw
+    registry = mod / "materials.json"
+    data = read(registry)
+    mats = data["materials"]
+    recess = definition["materials"]["recess"]
+    name = f"vent-{wall}-{recess}"
+    if name not in mats:
+        mesh = components.GENERATORS[definition["generator"]](
+            dict(cols=1, rows=1, w_m=1, h_m=1))["recess"]
+        dest = mod / "textures"
+        with Image.open(dest / mats[wall]["texture"]) as face, Image.open(dest / mats[recess]["texture"]) as ink:
+            if face.mode != "RGB" or ink.mode != "RGB":
+                raise ValueError("vent inlay must be opaque")
+            stencil = Image.new("1", face.size)
+            pen = ImageDraw.Draw(stencil)
+            for tri in np.asarray(mesh.positions).reshape(-1,3,3):
+                pen.polygon([((x+.5)*face.width, (1-z)*face.height) for x, _, z in tri], fill=1)
+            node = "campus:mat_" + name.replace("-", "_")
+            texture = node.replace(":", "_") + ".png"
+            Image.composite(ink, face, stencil).save(dest / texture)
+        mats[name] = dict(node=node, texture=texture, kind=mats[wall]["kind"])
+        registry.write_text(json.dumps(data, ensure_ascii=False, sort_keys=True,
+                                       separators=(",", ":"))+"\n", encoding="utf-8")
+    return name
+
+
+def insets(root, mod, grid, spec, spans, polygon, mask, row):
+    """Project only complete metre-pitch reliefs wholly on the selected solid face."""
+    built = building.Built(spec["id"])
+    height = sum(h for _, h in spans)
+    building.facades(built, spec, polygon, 0, height, spans, len(spans), spec["wall"], [])
+    j, i = np.where(mask)
+    xs, zs = grid.xs[i], grid.zs[j]
+    for placement in built.placements:
+        if placement.component != "vent-grid":
+            continue
+        definition = read(root / "twin/vocabulary/components.json")[placement.component]
+        dims = {**definition["defaults"], **placement.params}
+        width, height = dims["w_m"], dims["h_m"]
+        dx, dz = xs-placement.x, zs-placement.y
+        c, s = math.cos(placement.yaw), math.sin(placement.yaw)
+        hit = (abs(c*dx+s*dz) < width/2) & (abs(-s*dx+c*dz) < 1)
+        if not hit.any():
+            continue
+        bottom = math.floor(placement.z+.5)
+        if (width != dims["cols"] or height != dims["rows"] or hit.sum() != width
+                or bottom < row["range"][0] or bottom+height > row["range"][1]):
+            raise ValueError("vent needs a complete metre-pitch panel")
+        panel = np.zeros(grid.shape, dtype=bool)
+        panel[j[hit], i[hit]] = True
+        material = vent_finish(mod, row["solid"], definition)
+        yield encode(grid, panel, {**row, "range": [bottom, bottom+height], "solid": material})
 
 
 def compile_plan(root: Path, mod: Path):
@@ -49,7 +134,7 @@ def compile_plan(root: Path, mod: Path):
                               authored=props.get("storey_heights_m"), profile=spec.get("storeys"))
         available = cells["building"] == k
         for r in rules:
-            if set(r) - {"forms", "range_m", "bay_m", "pier_m", "glass", "pier", "band", "solid", "rim"}:
+            if set(r) - {"where", "forms", "range_m", "bay_m", "pier_m", "glass", "pier", "band", "solid", "rim"}:
                 raise ValueError(f"{bid}: unknown world facade property")
             forms = r.get("forms", [])
             mask = available.copy()
@@ -59,7 +144,8 @@ def compile_plan(root: Path, mod: Path):
                     feature = key[sign]
                     if feature["properties"]["building"] != bid:
                         raise ValueError(f"{bid}: foreign facade form {sign}")
-                    m |= grid.mask(project_local(shape(feature["geometry"]), H["origin_easting_northing"]))
+                    polygon = project_local(shape(feature["geometry"]), H["origin_easting_northing"])
+                    m |= grid.mask(polygon)
                 mask &= m
             low, high = (finite(x) for x in r.get("range_m", (0, 100)))
             if low >= high or not mask.any():
@@ -78,13 +164,15 @@ def compile_plan(root: Path, mod: Path):
                 pier = finite(r["pier_m"], 0, bay - 1)
                 row["bay"] = bay
                 row["post"] = pier
-            j, i = np.where(mask)
-            row["origin"] = [int(i.min()+grid.x0), int(j.min()+grid.z0)]
-            runs = []
-            for z in np.unique(j):
-                edge = np.diff(np.r_[False, mask[z, :], False]).nonzero()[0].reshape(-1, 2)
-                runs.extend([int(z+grid.z0), int(a+grid.x0), int(b+grid.x0)] for a,b in edge)
-            plans.append({**row, "runs": runs})
+            if "where" in r:
+                if len(forms) != 1:
+                    raise ValueError(f"{bid}: directional facade needs one form")
+                mask &= facing_columns(grid, polygon, r["where"])
+                if not mask.any():
+                    raise ValueError(f"{bid}: empty directional facade")
+                if "solid" in row:
+                    plans.extend(insets(root, mod, grid, spec, spans, polygon, mask, row))
+            plans.append(encode(grid, mask, row))
     (mod / "facades.json").write_text(json.dumps({"version": 1, "plans": plans},
                                                 separators=(",", ":"))+"\n", encoding="utf-8")
     return plans
