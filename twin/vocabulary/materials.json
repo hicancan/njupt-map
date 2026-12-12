@@ -11,6 +11,7 @@
   "paint-dusty-blue": { "base_color": "#4C80A2", "roughness": 0.72, "metallic": 0.24, "pattern": { "kind": "metal" }, "emission": null },
   "paint-navy":     { "base_color": "#34404B", "roughness": 0.72, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
   "paint-grey":     { "base_color": "#A9ABAD", "roughness": 0.7,  "metallic": 0,   "pattern": { "kind": "plain" }, "emission": null },
+  "road-marking-white": { "base_color": "#EFEEE3", "roughness": 0.88, "metallic": 0, "pattern": { "kind": "plain" }, "emission": null },
   "paving-grey":    { "base_color": "#B8B3AA", "roughness": 0.8,  "metallic": 0,   "pattern": { "kind": "paving", "size_m": [0.6, 0.6], "joint_m": 0.008, "joint_color": "#8F8A82", "variation": 0.06 }, "emission": null },
   "paving-warm-stone": { "base_color": "#95847B", "roughness": 0.86, "metallic": 0, "pattern": { "kind": "stone", "variation": 0.033 }, "emission": null },
   "paving-blue-grey-stone": { "base_color": "#82888A", "roughness": 0.86, "metallic": 0, "pattern": { "kind": "stone", "variation": 0.033 }, "emission": null },
