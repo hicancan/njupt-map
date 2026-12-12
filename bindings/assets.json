@@ -1020,7 +1020,9 @@
         "plan-xianlin-jiao-2-floor-03-evacuation-plan",
         "plan-xianlin-jiao-2-floor-04-evacuation-plan",
         "plan-xianlin-jiao-2-floor-05-evacuation-plan",
-        "plan-xianlin-jiao-2-floor-06-evacuation-plan"
+        "plan-xianlin-jiao-2-floor-06-evacuation-plan",
+        "m1-teach2-south-notch",
+        "m1-teach2-south-sign"
       ],
       "floorplans": [
         {
@@ -1263,6 +1265,22 @@
           "source_ids": [
             "local-jiao-2"
           ]
+        },
+        {
+          "kind": "observed",
+          "text": "同一教1西侧光心的 L3 连续瓦片读到竖排「知行」（末字被树挡），与校区示意图的教2别名和南北顺序吻合。南向凹口可见中部退进、两侧盖板与深窗浅肢；提升原 L1 无牌候选为这段南面局部证据，不当全幅、独立第二机位或底层门洞实测。",
+          "source_ids": [
+            "m1-teach2-south-notch",
+            "m1-teach2-south-sign"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "south-notch"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
         }
       ],
       "unknowns": [
@@ -1270,7 +1288,8 @@
         "屋顶/背面具体排布仍须推断",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "南凹中段已由同站高分辨率补齐楼名；仍缺两端转角、连续全幅与地面入口近景。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",

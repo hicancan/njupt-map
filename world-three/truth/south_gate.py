@@ -251,7 +251,7 @@ def registered_trees(scene, area, floor_at, collision):
     return rows, sorted(exclusions,key=lambda r:r["source_id"])
 
 
-def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teach1_south=False, west_booth=False, teach1_west=False):
+def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teach1_south=False, west_booth=False, teach1_west=False, teach2_south=False):
     raw = profile_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
         raise ValueError("expected the unchanged observation-signed fixed regression eye")
@@ -287,6 +287,10 @@ def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teac
         from teach1_south import TEACH1, build_teach1
         authored_hosts.append(TEACH1)
         teach = build_teach1(scene, include_west=teach1_west)
+    if teach2_south:
+        from teach2_south import TEACH2, build_teach2
+        authored_hosts.append(TEACH2)
+        teach2 = build_teach2(scene)
     hosts = proxies(scene, area, mesh, authored_hosts=authored_hosts)
     groups = [dict(id=k, color=scene.materials[k]["base_color"],
                    ground_triangles=ground_counts.get(k,0),
@@ -308,6 +312,11 @@ def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teac
         save(out/"round-hall.json", hall)
     if teach1_south:
         save(out/"teach1-south.json", teach)
+    if teach2_south:
+        save(out/"teach2-south.json", teach2)
+    if teach1_west or teach2_south:
+        from teach2_south import south_notch_camera
+        save(out/"teach2-camera.json", south_notch_camera(scene, floor_at))
     if teach1_west:
         from teach1_west import route, west_camera
         save(out/"west-camera.json", west_camera(scene, floor_at))

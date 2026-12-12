@@ -1,0 +1,12 @@
+{
+  "owner": "仙林/教2",
+  "evidence_commit": "dc573898e3ad0c3850782026c866a093f5f21068",
+  "source_ids": ["m1-teach2-south-notch", "m1-teach2-south-sign"],
+  "part": "south-notch",
+  "covered_levels": [4, 5, 6],
+  "upper_reveal_m": 1.45,
+  "upper_rail_setback_m": 0.22,
+  "window_reveal_m": 0.36,
+  "top_rail_above_floor_m": 0.95,
+  "entrances": "unplaced"
+}

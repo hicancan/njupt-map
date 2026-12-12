@@ -20,8 +20,8 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False, with_west_booth=False, with_teach1_west=False):
-    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south, west_booth=with_west_booth, teach1_west=with_teach1_west)
+def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False, with_west_booth=False, with_teach1_west=False, with_teach2_south=False):
+    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south, west_booth=with_west_booth, teach1_west=with_teach1_west, teach2_south=with_teach2_south)
     glb = out/"south-gate.glb"
     compiled = compile_model(W/"authors/south_gate.py", out/"author.json", glb)
     compiled["file"] = glb.name
@@ -33,7 +33,8 @@ def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, wi
     name = "context.json"
     models = [compiled]
     for enabled, owner, script in ((with_round_hall, "round-hall", "round_hall"),
-                                   (with_teach1_south, "teach1-south", "teach1_south")):
+                                   (with_teach1_south, "teach1-south", "teach1_south"),
+                                   (with_teach2_south, "teach2-south", "teach2_south")):
         if not enabled:
             continue
         glb = out/(owner+".glb")
@@ -44,6 +45,8 @@ def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, wi
     cameras = {"nmwai":json.loads((out/"camera.json").read_bytes())}
     if with_teach1_west:
         cameras["teach1-west"] = json.loads((out/"west-camera.json").read_bytes())
+    if with_teach1_west or with_teach2_south:
+        cameras["teach2-south-notch"] = json.loads((out/"teach2-camera.json").read_bytes())
     save(dest/"manifest.json", dict(source_commit=source, models=models,
          context=dict(file=name,sha256=digest(dest/name)),
          cameras=cameras,
@@ -64,4 +67,5 @@ if __name__ == "__main__":
     p.add_argument("--with-teach1-south", action="store_true")
     p.add_argument("--with-west-booth", action="store_true")
     p.add_argument("--with-teach1-west", action="store_true")
+    p.add_argument("--with-teach2-south", action="store_true")
     stage(**vars(p.parse_args()))
