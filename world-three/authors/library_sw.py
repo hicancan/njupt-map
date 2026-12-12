@@ -62,9 +62,9 @@ def _material(key, finishes, *, namespace="Library"):
     mat.use_nodes = True
     node = mat.node_tree.nodes.get("Principled BSDF")
     color = (*_rgb(recipe["base_color"]), 1.)
-    if key == "tile-white":
+    if key == "tile-white" or recipe.get("generated_uv_tile"):
         tex = mat.node_tree.nodes.new("ShaderNodeTexImage")
-        tex.image = _cladding("Library ceramic 960mm", recipe)
+        tex.image = _cladding("Library ceramic 960mm" if key == "tile-white" else key, recipe)
         mat.node_tree.links.new(tex.outputs["Color"], node.inputs["Base Color"])
     else:
         node.inputs["Base Color"].default_value = color

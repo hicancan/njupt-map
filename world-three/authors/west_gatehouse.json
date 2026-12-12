@@ -1,0 +1,15 @@
+{
+  "owner": "仙林/南门/西门房",
+  "reference": "xl_gro_nmwai/b",
+  "glazing": { "from_bottom_m": 0.88, "head_m": 3.50, "columns": 4, "rows": 3 },
+  "finishes": {
+    "booth-ivory-square": {
+      "base_color": "#EEEDE7", "roughness": 0.53, "metallic": 0,
+      "pattern": { "kind": "tile", "size_m": [0.06, 0.06], "joint_m": 0.0035, "joint_color": "#A9ACAB", "variation": 0.035 },
+      "generated_uv_tile": true
+    },
+    "booth-reflecting-blue": { "base_color": "#578BAC", "roughness": 0.27, "metallic": 0 },
+    "booth-painted-panel": { "base_color": "#578DAD", "roughness": 0.71, "metallic": 0 },
+    "booth-window-metal": { "base_color": "#7796A5", "roughness": 0.40, "metallic": 0.10 }
+  }
+}

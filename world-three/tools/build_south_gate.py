@@ -20,8 +20,8 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False):
-    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south)
+def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False, with_west_booth=False):
+    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south, west_booth=with_west_booth)
     glb = out/"south-gate.glb"
     compiled = compile_model(W/"authors/south_gate.py", out/"author.json", glb)
     compiled["file"] = glb.name
@@ -59,4 +59,5 @@ if __name__ == "__main__":
     p.add_argument("--with-round-hall", action="store_true")
     p.add_argument("--with-plaza-paving", action="store_true")
     p.add_argument("--with-teach1-south", action="store_true")
+    p.add_argument("--with-west-booth", action="store_true")
     stage(**vars(p.parse_args()))

@@ -34,7 +34,7 @@ SHAPE_PREFIX = "form/" + HALL + "/"
 LOCKED_PROFILE_SHA256 = "2eea21ab6f19ee0066865d644fcb587bdc868e8420d579850ac7e8ac78dc3a38"
 
 
-def face_groups(scene, floor_at):
+def face_groups(scene, floor_at, *, west_booth=False):
     land = {**scene.layers, "structure_openings": scene.load_openings()}
     finish = portal_specs(ROOT)[(HALL, "south-gate")]
     registry = {}
@@ -132,9 +132,15 @@ def face_groups(scene, floor_at):
     colonnade(lettering_output, feature, solids, {label: replace(roof_sign, material=glyph_only)})
     parts(finish["canopy"], {roof_sign.material: lettering_output.unique[glyph_only]}, seat)
 
+    extra_materials = {}
     for house in gatehouses(ROOT, land, scene.local):
         ground = scene.grade(*house.plan.representative_point().coords[0])
-        add(house.name, house.surfaces, ground, house.uv_m)
+        if west_booth and house.name == GATE+"/西门房":
+            from west_gatehouse import west_gatehouse_finish
+            surfaces, uv, extra_materials = west_gatehouse_finish(scene, house)
+            add(house.name, surfaces, ground, uv)
+        else:
+            add(house.name, house.surfaces, ground, house.uv_m)
         for poly, lo, hi in house.volumes:
             volume(house.name, poly, ground+lo, ground+hi, "solid")
 
@@ -176,8 +182,9 @@ def face_groups(scene, floor_at):
     clearance = depth-floor_at(*probe.coords[0])
     if clearance < 2.5:
         raise ValueError("centre passage has inadequate vertical clearance")
+    finishes = {**scene.materials, **extra_materials}
     return dict(schema="world-three-south-gate/v1", groups=dict(group),
-                materials={m:scene.materials[m] for v in group.values() for m in {p["material"] for p in v}},
+                materials={m:finishes[m] for v in group.values() for m in {p["material"] for p in v}},
                 collision=dict(volumes=volumes, nonwalkable_water=wet, pool_section=elevation, opening=OPENING,
                                opening_plan=passage.__geo_interface__,
                                centre_preview_clearance_m=round(clearance,6)))
@@ -244,7 +251,7 @@ def registered_trees(scene, area, floor_at, collision):
     return rows, sorted(exclusions,key=lambda r:r["source_id"])
 
 
-def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teach1_south=False):
+def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teach1_south=False, west_booth=False):
     raw = profile_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
         raise ValueError("expected the unchanged observation-signed fixed regression eye")
@@ -266,7 +273,7 @@ def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teac
     floor_at, count = terrain(scene, [spec], mesh, area, shop_deck=False,
                               foreground=[("@pool", basin.basin), *fixes], omit={"@pool"},
                               grade_source=perimeter_grade(scene, basin.basin))
-    records = face_groups(scene, floor_at)
+    records = face_groups(scene, floor_at, west_booth=west_booth)
     canopy, exclusions = registered_trees(scene, area, floor_at, records["collision"])
     ground_counts = {mat: len(ids)//3 for mat, ids in mesh.groups.items()}
     # This stage loads Gate attachments, but no full building model.
