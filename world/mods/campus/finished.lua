@@ -8,8 +8,9 @@ return function(path, ground)
     local ids, tops = {}, {}
     for key, v in pairs(h.nodes) do
         assert(v[2]>=1 and v[2]<=8)
-        local box={-.5,-.5,-.5,.5,v[2]/8-.5,.5}
-        local id = v[2] == 8 and v[3] == v[4] and ground[v[1]] or nil
+        -- A cut tread can span several elevations within the same metre.
+        local box=v[5] or {-.5,-.5,-.5,.5,v[2]/8-.5,.5}
+        local id = not v[5] and v[2] == 8 and v[3] == v[4] and ground[v[1]] or nil
         local name="campus:"..key
         if not id then
         core.register_node(name,{
