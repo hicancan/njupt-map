@@ -25,6 +25,9 @@ def test_teach2_only_observed_recess_has_windows(pack):
     assert author["notch"]["bays_per_level"] == 10
     groups = author["groups"]
     assert len(groups) == 6
+    assert author["materials"]["proxy-floor-band"]["metallic"] == 0.0
+    for key in ("176","177","178"):
+        assert any(row["material"] == "proxy-floor-band" for row in groups[f"form/{TEACH2}/{key}"])
     assert {k for k,v in groups.items() if any(m["material"].startswith("glass") for m in v)} == {
         f"form/{TEACH2}/178"}
     for key, rows in groups.items():

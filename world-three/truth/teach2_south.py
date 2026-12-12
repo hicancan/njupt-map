@@ -5,6 +5,7 @@ from math import hypot
 from shapely import get_parts, orient_polygons
 
 from compile import ROOT
+from context import floor_band_segments
 from facade_mesh import lid, patch, wall
 
 
@@ -13,12 +14,17 @@ BODY_IDS = ("176", "177", "178")
 ROOF_IDS = ("179", "180", "181")
 
 
-def _ring(mesh, plan, mat, bottom, top):
+def _plain_wall(mesh, mat, a, b, bottom, top, guides):
+    for material, lo, hi in floor_band_segments(mat, bottom, top, guides):
+        wall(mesh, material, a, b, lo, hi)
+
+
+def _ring(mesh, plan, mat, bottom, top, guides=()):
     for poly in get_parts(plan):
         for ring in (poly.exterior, *poly.interiors):
             path = list(ring.coords)
             for a, b in zip(path, path[1:]):
-                wall(mesh, mat, a, b, bottom, top)
+                _plain_wall(mesh, mat, a, b, bottom, top, guides)
 
 
 def _notch(mesh, a, b, seat, floors, art, conf):
@@ -34,7 +40,9 @@ def _notch(mesh, a, b, seat, floors, art, conf):
     pier = art["piers"]["w_m"]
     if bays < 2 or pier >= pitch or margin < 0:
         raise ValueError("south notch bay recipe does not fit the mapped wall")
-    wall(mesh, "tile-warm-grey", a, b, seat, seat+floors[conf["covered_levels"][0]-1])
+    first = conf["covered_levels"][0]-1
+    _plain_wall(mesh, "tile-warm-grey", a, b, seat, seat+floors[first],
+                [seat+h for h in floors[1:first]])
     for level in conf["covered_levels"]:
         lo, hi = (seat+v for v in floors[level-1:level+1])
         upper = level == len(floors)-1
@@ -108,14 +116,15 @@ def build_teach2(scene):
     for body, roof in zip(BODY_IDS, ROOF_IDS):
         shell, cap = {}, {}
         body_plan = plans[body] if body == "178" else orient_polygons(plans[body].difference(centre))
+        guides = [seat+h for h in floors[1:] if h < extents[body][1]]
         if body == "178":
             for start, end in zip(points,points[1:]):
                 if (start,end) == (a,b):
                     receipt = _notch(shell, a,b,seat,floors,art,conf)
                 else:
-                    wall(shell, "tile-warm-grey", start,end,seat,seat+extents[body][1])
+                    _plain_wall(shell, "tile-warm-grey", start,end,seat,seat+extents[body][1],guides)
         else:
-            _ring(shell, body_plan, "tile-warm-grey", seat, seat+extents[body][1])
+            _ring(shell, body_plan, "tile-warm-grey", seat, seat+extents[body][1], guides)
         lo, hi = (seat+h for h in extents[roof])
         _ring(cap, body_plan, "tile-white", lo, hi)
         for poly in get_parts(body_plan):
