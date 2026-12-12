@@ -20,6 +20,15 @@ class WorldBuildTest(unittest.TestCase):
         )
         self.assertFalse(grid.mask(box(-1.1, -2.1, -0.95, -1.95)).any())
 
+    def test_large_archive_retains_bounded_window_and_checksum(self):
+        files = {"luanti/games/njupt/example.dat": b"0123456789" * 1_000_000}
+        packed = archive_bytes(files)
+        params = zstandard.get_frame_parameters(packed)
+        self.assertLessEqual(params.window_size, 8 * 1024 * 1024)
+        self.assertTrue(params.has_checksum)
+        with tarfile.open(fileobj=BytesIO(zstandard.ZstdDecompressor().decompress(packed))) as archive:
+            self.assertEqual(archive.extractfile(next(iter(files))).read(), next(iter(files.values())))
+
     def test_archive_deterministic_and_rooted(self):
         files = {"luanti/worlds/njupt/world.mt": b"gameid = njupt\n",
                  "luanti/games/njupt/game.conf": b"title = Campus\n"}

@@ -163,7 +163,14 @@ def compile_columns(root: Path, mod: Path):
     planes = (np.rint(ground), water, surf, bld, base, top, colour)
     raw = b"".join(plane.astype(dtype, copy=False).tobytes(order="C")
                    for plane, (_, _, dtype) in zip(planes, ARRAYS, strict=True))
-    (mod / "campus.bin").write_bytes(zstandard.ZstdCompressor(level=19).compress(raw))
+    # Pay the cost at build time, not at download. Keep the decoder history
+    # smaller than the previous level-19 frame while retaining identical planes.
+    compression = zstandard.ZstdCompressionParameters.from_level(
+        22, source_size=len(raw), window_log=22,
+    )
+    (mod / "campus.bin").write_bytes(
+        zstandard.ZstdCompressor(compression_params=compression).compress(raw)
+    )
     header = {
         "format": FORMAT, "version": VERSION,
         "x0": grid.x0, "z0": grid.z0, "w": grid.width, "h": grid.height,

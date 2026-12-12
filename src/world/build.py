@@ -64,7 +64,11 @@ def archive_bytes(files):
                 content = files[name]
                 info.size, info.mode = len(content), 0o644
                 archive.addfile(info, BytesIO(content))
-    return zstandard.ZstdCompressor(level=19, write_checksum=True).compress(buf.getvalue())
+    data = buf.getbuffer()
+    compression = zstandard.ZstdCompressionParameters.from_level(
+        22, source_size=len(data), window_log=23, enable_ldm=True, write_checksum=True,
+    )
+    return zstandard.ZstdCompressor(compression_params=compression).compress(data)
 
 
 def build(root: Path, output: Path, mtg: Path | None):
