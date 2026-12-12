@@ -43,6 +43,20 @@ class SouthGate(TestCase):
                 if basin.intersects(a):
                     self.assertLess(basin.intersection(a).area, .012)
 
+    def test_wall_is_seated_on_water_and_projects_over_the_coping(self):
+        section = self.result["collision"]["pool_section"]
+        self.assertAlmostEqual(section["water_surface_m"], section["packed_water_cell"]+.5)
+        self.assertAlmostEqual(section["wall_visible_foot_m"], section["water_surface_m"])
+        self.assertAlmostEqual(section["coping_top_m"]-section["dry_plaza_m"], .08)
+        self.assertGreater(section["wall_top_m"]-section["coping_top_m"], .45)
+        self.assertGreater(section["water_surface_m"], section["wall_mesh_bottom_m"])
+        groups = self.result["author"]["groups"]
+        water = next(q for q in groups["仙林/waters/003"] if q["material"] == "water")
+        self.assertEqual({p[2] for p in water["positions"]}, {section["water_surface_m"]})
+        wall = [p for q in groups[GATE+"/水幕墙"] for p in q["positions"]]
+        self.assertAlmostEqual(max(p[2] for p in wall), section["wall_top_m"])
+        self.assertAlmostEqual(min(p[2] for p in wall), section["wall_mesh_bottom_m"])
+
     def test_portal_centre_keeps_dry_support_and_headroom(self):
         c = self.result["context"]
         pts = np.asarray(c["positions_enu"]).reshape((-1,3))

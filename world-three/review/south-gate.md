@@ -61,3 +61,33 @@ The 121 gate centreline samples test dry TIN support and clearance for a
 0.24 m radius, not controller walking or full-width route performance. Flat
 pavement receives but needn't cast direct shadows in the Gate diagnostic;
 the default M0 settings and the runtime line's global lighting are unchanged.
+
+## Pool section correction (r2)
+
+The continuous preview ground already consumed `ground + 0.5` (the cell's
+top rather than its centre). The first Three wall and water were placed at
+the unconverted authored water datum, one half metre too low for this
+comparison ground. The Luanti 1.0.26 wall placement uses `level + 0.5` in
+`src/world/landmarks.py`; its packed water cell at the feature is `-18`.
+Fix the adapter at the point where it consumes the packed frame. Do not
+shift the map's physical water datum, alter the front plane, scale the wall,
+or lift the plaza. A non-raster, full-precision runtime must not blindly
+apply this half-cell adjustment to elevation sources.
+
+| Local ENU elevation, metres | r1 | r2 |
+| --- | ---: | ---: |
+| Authored pool datum / packed centre | -18.000 | -18.000 |
+| Presented water and visible wall foot | -18.000 | -17.500 |
+| Hidden wall mesh foot (0.14 m overlap) | -18.140 | -17.640 |
+| Wall cap | -16.406 | -15.906 |
+| Coping top | -16.420 | -16.420 |
+| Adjacent dry plaza at witness sample | -16.500 | -16.500 |
+
+Wall cap over the coping increases from 0.014 to 0.514 m. In the fixed
+outside panorama, the cap is above the near rim, the front face stays visible,
+and the exposed stone is roughly one tenth of the wall width. This supports
+the existing wall aspect ratio and the vertical ordering, not a surveyed
+absolute level; the camera certificate is for shaft bearings, not grading.
+The r2 frame restores a visible strip of water in front of all six letters
+and raises the wall relative to the same coping. It does not reproduce the
+photo's exact ground projection, reflections, trees or flanking facades.
