@@ -49,13 +49,15 @@ class SouthGate(TestCase):
         geometry = self.result["collision"]
         self.assertEqual(geometry["opening"], OPENING)
         p = shape(geometry["opening_plan"])
-        center = p.representative_point()
+        corners = sorted(list(p.exterior.coords)[:-1], key=lambda xy: xy[1])
+        self.assertEqual(len(corners),4)
+        start, end = np.mean(corners[:2],axis=0), np.mean(corners[2:],axis=0)
         t = [v for group in c["groups"]
              for v in np.array(group["indices"][:3*group["ground_triangles"]]).reshape((-1,3))]
         index = STRtree([Polygon(pts[q,:2]) for q in t])
         v = [(shape(row["plan"]),row) for row in geometry["volumes"]]
-        for north in np.linspace(p.bounds[1]+.05,p.bounds[3]-.05,121):
-            pt = Point(center.x,north)
+        for step in np.linspace(.004,.996,121):
+            pt = Point(start+(end-start)*step)
             self.assertTrue(p.covers(pt))
             ids = index.query(pt,predicate="intersects")
             self.assertGreaterEqual(len(ids),1)
