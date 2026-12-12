@@ -244,7 +244,7 @@ def registered_trees(scene, area, floor_at, collision):
     return rows, sorted(exclusions,key=lambda r:r["source_id"])
 
 
-def build(pack, profile_path, out):
+def build(pack, profile_path, out, *, round_hall=False):
     raw = profile_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
         raise ValueError("expected the unchanged observation-signed fixed regression eye")
@@ -270,7 +270,10 @@ def build(pack, profile_path, out):
     canopy, exclusions = registered_trees(scene, area, floor_at, records["collision"])
     ground_counts = {mat: len(ids)//3 for mat, ids in mesh.groups.items()}
     # This stage loads Gate attachments, but no full building model.
-    hosts = proxies(scene, area, mesh, authored_hosts=())
+    if round_hall:
+        from round_hall import build_hall
+        hall = build_hall(scene)
+    hosts = proxies(scene, area, mesh, authored_hosts=(HALL,) if round_hall else ())
     groups = [dict(id=k, color=scene.materials[k]["base_color"],
                    ground_triangles=ground_counts.get(k,0),
                    roughness=scene.materials[k]["roughness"], indices=v)
@@ -283,6 +286,8 @@ def build(pack, profile_path, out):
          tree_exclusions=exclusions,
          proxies=hosts, ground_triangles=count, ground_receives_only=True))
     save(out/"camera.json", camera)
+    if round_hall:
+        save(out/"round-hall.json", hall)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,11 @@ from library_sw import _material
 def build(spec):
     if spec["schema"] != "world-three-south-gate/v1":
         raise ValueError("wrong entrance scene contract")
-    used = {key: _material(key, spec["materials"], namespace="South Gate") for key in sorted(spec["materials"])}
+    emit(spec, "South Gate")
+
+
+def emit(spec, namespace):
+    used = {key: _material(key, spec["materials"], namespace=namespace) for key in sorted(spec["materials"])}
     for entity, parts in sorted(spec["groups"].items()):
         batches = defaultdict(lambda: ([], []))
         for part in parts:
