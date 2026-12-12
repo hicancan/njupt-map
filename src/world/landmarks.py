@@ -26,6 +26,7 @@ from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.entry_porticos import porticos
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
 from src.map.paving_inlays import Panel, panels
+from src.map.shopfronts import Shopfront, shopfronts
 from src.map.stone_spheres import Sphere, sphere_placements
 from .format import MISSING, read_planes
 from .grid import Grid
@@ -49,7 +50,7 @@ class Subject:
     covered_supports: tuple = ()
     original_materials: tuple = ()
     soffit: CanopySoffit | None = None
-    gatehouse: Gatehouse | None = None
+    site_shell: Gatehouse | Shopfront | None = None
     paving_panel: Panel | None = None
     basin_apron: BasinApron | None = None
     sphere: Sphere | None = None
@@ -260,12 +261,12 @@ def shaped_rooms(unit, level, dry_level, clear):
                 if cell.area < .00001:
                     continue
                 if not dry_level(x,z,level):
-                    raise ValueError(f"gatehouse needs a level dry bearing at {(x,z)}")
+                    raise ValueError(f"{unit.name} needs a level dry bearing at {(x,z)}")
                 x0,z0,x1,z1 = cell.bounds
                 for y in range(math.floor(level+1+low), math.ceil(level+1+high)):
                     node = (x,y,z)
                     if not clear(node):
-                        raise ValueError(f"gatehouse intersects an existing packed node at {node}")
+                        raise ValueError(f"{unit.name} intersects an existing packed node at {node}")
                     lo = max(-.5,level+.5+low-y)
                     hi = min(.5,level+.5+high-y)
                     bounds = [x0-x-.5,lo,z0-z-.5,x1-x-.5,hi,z1-z-.5]
@@ -431,7 +432,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                             wet_support=w) for w in basin_walls(root,layers,local))
     subjects.extend(canopy_subjects(root, layers, local))
     subjects.extend(Subject(f"gatehouse/{g.name}", [(m,np.asarray(a)) for m,a in g.surfaces.items()],
-                            gatehouse=g) for g in gatehouses(root,layers,local))
+                            site_shell=g) for g in gatehouses(root,layers,local))
     subjects.extend(Subject(f"paving/{p.key}", [], paving_panel=p)
                     for p in panels(root, layers, local, vocab["materials"]))
     subjects.extend(Subject(f"apron/{a.key}", [], basin_apron=a)
@@ -441,8 +442,10 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
     subjects.extend(s for s in buildings if s.entry_attachment)
     subjects.extend(portico_subjects(root, layers, local, vocab["materials"]))
+    subjects.extend(Subject(f"shopfront/{g.name}", [(m, np.asarray(a)) for m,a in g.surfaces.items()],
+                            site_shell=g) for g in shopfronts(root, layers, local, vocab["materials"]))
     material_tiles = (read(mod/"materials.json")["materials"]
-                      if any(s.gatehouse or s.basin_apron or s.relief_uv for s in subjects) else {})
+                      if any(s.site_shell or s.basin_apron or s.relief_uv for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -453,7 +456,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
         atlas.save(path)
         return palette
-    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel or s.relief_uv)
+    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.site_shell or s.paving_panel or s.relief_uv)
                       for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
     records, occupied, solid, shaped, covered = [], set(), set(), [], set()
@@ -521,7 +524,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             means = np.concatenate([a for _, a in subject.surfaces])
         if subject.paving_panel:
             subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
-        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else (subject.relief_uv or {})
+        tiled_uv = subject.site_shell.uv_m if subject.site_shell else (subject.relief_uv or {})
         if subject.basin_apron:
             parts = packed_basin_apron(subject.basin_apron,level,dry_grass)
             subject = replace(subject,surfaces=[(m,np.asarray(p.positions)) for m,p in parts.items()])
@@ -654,11 +657,12 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                         hi=min(.5,level+.5+wall.height-y)
                         bounds=[left-x-.5,-.5,front-z-.5,right-x-.5,hi,back-z-.5]
                         shaped.append([[x,y,z],[round(t,4) for t in bounds]])
-        if (unit := subject.gatehouse) is not None:
+        if (unit := subject.site_shell) is not None:
             known = solid | covered | {tuple(row[0]) for row in shaped}
-            new_shapes = shaped_rooms(unit, level, dry_level, clear)
+            support = dry_grass if isinstance(unit, Shopfront) else dry_level
+            new_shapes = shaped_rooms(unit, level, support, clear)
             if any(tuple(node) in known for node,_ in new_shapes):
-                raise ValueError("gatehouse overlaps another placed landmark")
+                raise ValueError(f"{unit.name} overlaps another placed landmark")
             shaped.extend(new_shapes)
         if (sphere := subject.sphere) is not None:
             r = sphere.radius
