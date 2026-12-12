@@ -1,0 +1,73 @@
+{
+  "map_commit": "84e6b7a96ea00ffe655516219d68446366c33663",
+  "world_version": "world-v1.0.26",
+  "world_pack_sha256": "ab8dc0e35cd33a131b1f6cb2ad6cb44d9eab1676db806feb4539263198c16ca6",
+  "luanti_engine": "3812bee536439dd4bcf8b9c43d82c2a580782573",
+  "poses_sha256": "0bdc74a868de0ea7730a83f33349262f04f935497a833aa901e617141235d0be",
+  "cameras": [
+    {
+      "id": "W1",
+      "feet": [
+        210.20199584960938,
+        -14.5,
+        -507.375
+      ],
+      "trace_yaw_rad": 4.890936374664307,
+      "pose": {
+        "position": [
+          210.20199584960938,
+          -13.02999997138977,
+          -507.375
+        ],
+        "yaw_deg": 280.23001213528033,
+        "pitch_deg": 0.0,
+        "fov_deg": 72,
+        "view_distance_m": 200,
+        "viewport": [
+          480,
+          270
+        ],
+        "device_pixel_ratio": 1,
+        "fog_start": 0.6
+      },
+      "crop": [
+        0,
+        51,
+        480,
+        211
+      ]
+    },
+    {
+      "id": "P4",
+      "feet": [
+        58.07500076293945,
+        -13.5,
+        -321.34600830078125
+      ],
+      "trace_yaw_rad": 0.022514745593070984,
+      "pose": {
+        "position": [
+          58.07500076293945,
+          -12.02999997138977,
+          -321.34600830078125
+        ],
+        "yaw_deg": 1.2799999687403094,
+        "pitch_deg": 0.0,
+        "fov_deg": 72,
+        "view_distance_m": 200,
+        "viewport": [
+          480,
+          270
+        ],
+        "device_pixel_ratio": 1,
+        "fog_start": 0.6
+      },
+      "crop": [
+        0,
+        51,
+        480,
+        211
+      ]
+    }
+  ]
+}
