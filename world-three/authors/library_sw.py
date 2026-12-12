@@ -11,6 +11,8 @@ from pathlib import Path
 import bpy
 from mathutils import Vector, geometry
 
+from library_west_canopy import FINISHES as CANOPY_FINISHES, build_canopy
+
 
 ROOT = Path(__file__).resolve().parents[2]
 LIBRARY = "仙林/图书馆"
@@ -66,6 +68,10 @@ def _material(key, finishes):
         node.inputs["Base Color"].default_value = color
     node.inputs["Roughness"].default_value = recipe["roughness"]
     node.inputs["Metallic"].default_value = recipe["metallic"]
+    if "opacity" in recipe:
+        mat.surface_render_method = "BLENDED"
+        mat.use_backface_culling = True
+        node.inputs["Alpha"].default_value = recipe["opacity"]
     return mat
 
 
@@ -129,7 +135,7 @@ class _Fabric:
         mesh = bpy.data.meshes.new("Library SW " + label)
         mesh.from_pydata(self.xyz, [], self.faces)
         mesh.update()
-        lookup = _read("twin/vocabulary/materials.json")
+        lookup = _read("twin/vocabulary/materials.json") | CANOPY_FINISHES
         slots = {name: i for i, name in enumerate(sorted(set(self.materials)))}
         for name in slots:
             mesh.materials.append(_material(name, lookup))
@@ -371,4 +377,5 @@ def build(spec: dict) -> None:
     fabric.finish("sun screens", bake=True)
     fabric = _Fabric(spec["ground_m"])
     _setbacks(fabric, spec)
+    build_canopy(fabric, spec)
     fabric.finish("upper returns")

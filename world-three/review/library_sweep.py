@@ -116,6 +116,7 @@ def main(args):
         raise ValueError("Use a plain round label")
     folder.mkdir(parents=True, exist_ok=False)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    sys.path.insert(0, str(args.author.resolve().parent))  # same author-local imports as the GLB exporter
     runpy.run_path(str(args.author))["build"](spec)
     meshes = {}
     for obj in bpy.context.scene.objects:
