@@ -77,3 +77,20 @@ def test_refuse_unsupported_overhang_and_low_clearance(entry):
     for repeat in ([10000, 1, 0, 0], [True, 0, 0, 0], [2, np.nan, 0, 0]):
         with pytest.raises(ValueError, match="dimensions"):
             list(dimensions({"bounds_m": [0, 0, 0, 1, 1, 1], "repeat": repeat}))
+
+
+def test_park_exit_north_eave_has_anchored_wide_bays_without_a_new_wall(entry):
+    layers, local, _, mats, _ = entry
+    spec = json.loads((ROOT / "twin/landscape/porticos/park-east-facing-ribs.json").read_bytes())
+    subject, = (s for s in portico_subjects(ROOT, layers, local, mats)
+                if s.name == "portico/" + spec["id"])
+    assert subject.owner == "仙林/一食堂"
+    assert not subject.blocks and not subject.supports
+    assert set(subject.relief_uv) == {"paint-grey", "concrete-light", "tile-white"}
+    points = np.concatenate([points for _, points in subject.surfaces])
+    assert np.isfinite(points).all()
+    assert points[:, 2].min() > 7.4 and points[:, 2].max() < 12.2
+    wide = list(dimensions(spec["groups"][1]["members"][0]))
+    assert len(wide) == 5
+    assert all(4.0 < following[0] - current[3] < 4.2
+               for current, following in zip(wide, wide[1:]))

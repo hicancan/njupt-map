@@ -1,0 +1,28 @@
+{
+  "id": "仙林/一食堂/北侧檐下宽跨",
+  "building": "仙林/一食堂",
+  "entrance": "仙林/一食堂/entrance/02",
+  "form": "form/仙林/一食堂/0",
+  "facing": 178.97,
+  "landing_m": 0,
+  "limit_m": 12.2,
+  "basis": "xl_gro_nan2a，ath=25°：西北角浅色檐下有连续深横带、凸起宽距石肋与高位透空短格；只补朝窄巷的第一段北墙。",
+  "groups": [
+    {
+      "role": "退后的深横带与抬出的连续挑檐",
+      "members": [
+        {"material":"paint-grey","bounds_m":[-6.99,0.01,8.05,12.45,0.12,11.55]},
+        {"material":"concrete-light","bounds_m":[-6.99,-0.07,9.12,12.45,0.58,9.40]},
+        {"material":"concrete-light","bounds_m":[-6.99,-0.07,10.49,12.45,0.58,10.77]},
+        {"material":"tile-white","bounds_m":[-6.99,-0.07,11.70,12.45,0.85,12.12]}
+      ]
+    },
+    {
+      "role": "宽开间实肋与顶格短肋",
+      "members": [
+        {"material":"concrete-light","bounds_m":[-6.83,-0.07,7.65,-6.29,0.94,12.03],"repeat":[5,4.63,0,0]},
+        {"material":"concrete-light","bounds_m":[-5.03,0.19,10.78,-4.83,0.52,11.72],"repeat":[4,4.63,0,0]}
+      ]
+    }
+  ]
+}
