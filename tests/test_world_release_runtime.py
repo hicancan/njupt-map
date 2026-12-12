@@ -6,7 +6,7 @@ import tarfile
 import pytest
 import zstandard
 
-from src.world.release_runtime import CAMPUS, LIFE, MODS, digest, inspect, verify
+from src.world.release_runtime import CAMPUS, LIFE, MODS, REQUIRED_ACTIVATION, digest, inspect, verify
 
 
 def mock_pack(tmp_path, fingerprint=None, extra=None):
@@ -36,7 +36,7 @@ def test_stale_campus_input_and_new_unreviewed_consumer_fail(tmp_path):
 
 def test_runtime_must_prove_mod_active_and_have_no_self_shutdown(tmp_path):
     pack=mock_pack(tmp_path)
-    runtime={"pack_sha256":digest(pack),"loaded_mods":["campus","campus_life"],"active_mods":["campus_life"]}
+    runtime={"pack_sha256":digest(pack),"loaded_mods":["campus","campus_life"],"active_mods":sorted(REQUIRED_ACTIVATION["campus_life"])}
     assert verify(pack,runtime,["ready"])["status"]=="passed"
     with pytest.raises(ValueError,match="did not prove guarded mods"):
         verify(pack,{**runtime,"active_mods":[]},["ready"])
