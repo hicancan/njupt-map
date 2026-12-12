@@ -142,14 +142,53 @@ uv run --locked python -m src.world.release_runtime \
 重新生成路线及指纹，最后对重新打包的实际内容重跑上述验证。不能靠手改散列或
 关闭检查恢复活动。新增依赖散列的模组须在发布守卫声明依赖及启用证据。
 
-### 世界包发布：三条体验线实走硬门
+### 世界包发布：五线实走与三个附件
 
-对即将发布的同一份归档，用实际网页引擎从原南门出生点新开世界，分别走到图书馆外入口、右转后经实景确认的门店末端、南一食堂西侧 `仙林/一食堂/entrance/01`。只允许方向键产生位移，不跳、不飞、不传送、不涉水。每线保留连续的运行碰撞/支撑记录和起终截图；地理预查、直线距离、其他版本的截图和当作捷径的飞行轨迹不能替代。门店末端未签收就记未验证，不能放行；碰撞或短停可记录，没到终点不可通过。修桥需实走两个桥头及桥面，不能只靠绕路证明修好。
+对即将发布的同一份归档，用实际网页引擎从原南门出生点新开世界，分别走到图书馆南口、右转后经实景确认的最远门店外场、南一食堂西侧 `仙林/一食堂/entrance/01`、圆楼湖边西桥头和湖北林荫小径。门店外场不等于尚未核定的整排末店。只允许方向键产生位移，不跳、不飞、不传送、不涉水。每线保留连续的碰撞/支撑记录、按键和起终截图；地理预查、直线距离、其他版本的截图和飞行轨迹不能替代。修桥需实走两个桥头及桥面，不能只靠绕路证明修好。
 
-```sh
-uv run --locked python -m src.world.release_walk \
-  --pack build/world/world.pack --walk <run-dir>/gate.json \
-  --source "$(git rev-parse HEAD)" --output build/world/walk-evidence.zip
+在发布前冻结 `SOURCE`（候选的完整 Git SHA）、`PACK_SHA256`（已实走的包）和
+`TAG`（例如 `world-v1.0.25`）。不要从最近一次标签、工具所在分支或旧版
+`places.json` 猜版本。`--root` 指向干净的**场景源码**工作树，工具可在另一棵树运行。
+即便包字节相同，变更场景提交也会使走查与发布清单回执失效，须重验。
+只修地名附件可对同一提交和同一包另发四段标签（如 `world-v1.0.24.1`），
+重新生成和验证 `places.json`，不能替换已发布附件。
+
+使用已审定的独立五线验收工作树 `WALK_TOOLS` 和其中的路线策略。仅有三线记录不能发布。
+`QA` 为本次候选的校验目录，`WALK_RUN` 含合格的完整路线记录。以下命令使用 Bash，
+三个发布文件均应位于新建的暂存目录 `OUT`，其中先放入 **原样** 的 `world.pack`。
+
+```bash
+set -euo pipefail
+uv run --locked python "$WALK_TOOLS/src/world/release_walk.py" \
+  --policy "$WALK_TOOLS/world/five-route-policy.json" --source "$SOURCE" \
+  --pack "$OUT/world.pack" --walk "$WALK_RUN/gate.json" \
+  --output "$OUT/walk-evidence.zip" > "$QA/walk-seal.json"
 ```
 
-归档、候选提交、网页引擎和桥接包须有运行时凭证，三线的逐帧记录和游戏图均按哈希校验。没有通过的硬门，不建 Release；通过后将 `walk-evidence.zip` 与 `world.pack`、`places.json` 一同附在 Release。截图只包含游戏画面，私库参考图不随包。
+地名从 `SOURCE:map/layers/places.geojson` 取，网格从最终包读取。`places.json.version`
+须与完整标签**逐字相同**，裸版本 `1.0.25` 会使 StuDev 拒绝部署。
+需要本机命令行 `zstd`，并指定目标 StuDev 提交中经审核的
+`scripts/world/arrivals.py` 原件及其独立固定的 SHA-256。工具在哈希通过后会执行该文件，
+不要从待发布的压缩包或不可信目录取脚本。`generate` 调真实的
+`compile_index(..., with_spawn=True)`，检查出生点、地点覆盖与来源绑定后才创建文件，不覆盖已有文件。
+
+```bash
+places() {
+  local action="$1"; shift
+  uv run --locked python -m src.world.release_places "$action" \
+    --release-tag "$TAG" --source "$SOURCE" --root "$ASSET_ROOT" \
+    --diff "$QA/release-diff.json" --pack "$OUT/world.pack" --pack-sha256 "$PACK_SHA256" \
+    --arrivals "$STUDEV/scripts/world/arrivals.py" --arrivals-sha256 "$ARRIVALS_SHA256" \
+    --places "$OUT/places.json" "$@"
+}
+places generate > "$QA/places-generated.json"
+places verify --places-sha256 "$(jq -er .places_sha256 "$QA/places-generated.json")" \
+  --walk "$OUT/walk-evidence.zip" --walk-sha256 "$(jq -er .attachment_sha256 "$QA/walk-seal.json")" \
+  > "$QA/release-preflight.json"
+```
+
+`generated` 不等于放行。仅当 `verify` 返回 `passed` 且其他硬门通过，才对
+`SOURCE` 打对应标签、上传 `world.pack`、`places.json`、`walk-evidence.zip`。
+核对公开下载的三个 SHA-256 与回执一致。此核验重查三件文件、五条路线、目的地及各项证据
+的散列绑定，不替代独立的逐帧实走验收、模组启用、性能和防回退检查。截图只含游戏画面，
+私库参考图不随包。
