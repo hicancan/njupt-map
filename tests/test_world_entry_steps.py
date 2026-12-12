@@ -64,3 +64,25 @@ def test_entry_steps_follow_outward_bearing_not_an_axis_aligned_bounding_box():
     assert s.height(-2, -2) == 0.25
     assert s.height(-2, 2) == 0
     assert s.height(1, 1) == 0
+
+
+def test_cut_stone_nosings_cover_each_eighth_exactly_once():
+    from src.world.entry_steps import cut_tread
+
+    assert cut_tread(flight(), (91, -253), 1) is None  # unchanged cardinal apron
+    step = replace(flight(), door=Point(0, 0), bearing_deg=225, width_m=7, depth_m=5.9,
+                   rises=4, run_m=1, rise_m=.125, back_m=0)
+    partial = 0
+    for x in range(-7, 1):
+        for z in range(-7, 1):
+            cap = round(8 * step.height(x + .5, z + .5))
+            boxes = cut_tread(step, (x, z), cap) if cap else None
+            if not boxes:
+                continue
+            partial += 1
+            for i in range(8):
+                for j in range(8):
+                    u, v = (i+.5)/8, (j+.5)/8
+                    height, = [e+.5 for a,b,c,d,e,f in boxes if a <= u-.5 < d and c <= v-.5 < f]
+                    assert height == max(.125, step.height(x+u, z+v))
+    assert partial > 10
