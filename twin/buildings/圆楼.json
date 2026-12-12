@@ -11,6 +11,10 @@
       3.9
     ]
   },
+  "world_facade": [
+    {"forms": ["form/仙林/圆楼/82"], "range_m": [21, 24], "solid": "facade-oxide-orange"},
+    {"forms": ["form/仙林/圆楼/80", "form/仙林/圆楼/环廊层"], "range_m": [4, 20], "bay_m": 7.0, "pier_m": 1.0, "glass": "glass-dark", "pier": "tile-white", "band": "tile-white", "rim": "tile-white"}
+  ],
   "facade_chord_m": 5,
   "facades": [
     {

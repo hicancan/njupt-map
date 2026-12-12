@@ -50,6 +50,6 @@ return function(path, H)
             ground[i-1] = cid(semantic)
         end
     end
-    return {ground = ground, wall = wall, roof = roof, slab = node(M.slab), glass = node(M.glass),
+    return {ground = ground, wall = wall, roof = roof, slab = node(M.slab), glass = node(M.glass), material = node,
             water = node(M.ground.water), grass = cid(M.surface_nodes.grass)}
 end

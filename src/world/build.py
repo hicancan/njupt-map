@@ -1,6 +1,5 @@
 """Create the browser Luanti data pack, without network access or copying editor files."""
 import argparse
-import json
 from hashlib import sha256
 from io import BytesIO
 import os
@@ -16,8 +15,11 @@ import zstandard
 from src.map.authored import ROOT
 from .audit import require_massing
 from .columns import compile_columns
+from .curtain import build_curtain
+from .facades import compile_plan
 from .interiors import build_interiors
 from .landmarks import build_landmarks
+from .spawn import require_open_spawn
 
 GAME = "luanti/games/njupt"
 WORLD = "luanti/worlds/njupt"
@@ -64,7 +66,7 @@ def archive_bytes(files):
     return zstandard.ZstdCompressor(level=19, write_checksum=True).compress(buf.getvalue())
 
 
-def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None):
+def build(root: Path, output: Path, mtg: Path | None):
     root, output = Path(root).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = root / "world"
@@ -76,16 +78,28 @@ def build(root: Path, output: Path, mtg: Path | None, *, finished_grade=None):
         shutil.copytree(source / "mods/campus", mod)
         meta = compile_columns(root, mod)
         require_massing(root, mod)
+        compile_plan(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
-        from .finished_grade import plan
-        plan(root, mod, meta, finished_grade)
+        build_curtain(root, mod, meta, interiors)
+        from .passage_grade import write_passages
+        write_passages(root, mod, meta)
+        from .marked_grade import finish_marked_roads
+        finish_marked_roads(root, mod, meta)
+        require_open_spawn(mod, meta)
         if files is not None:
             files[f"{GAME}/game.conf"] = (source / "game.conf").read_bytes()
+            files[f"{GAME}/minetest.conf"] = (source / "minetest.conf").read_bytes()
             files[f"{GAME}/minetest-game.rev"] = (revision + "\n").encode("ascii")
             for file in sorted(mod.rglob("*")):
                 if file.is_file():
                     files[f"{GAME}/mods/campus/{file.relative_to(mod).as_posix()}"] = file.read_bytes()
+            life = source / "mods/campus_life"
+            for file in sorted(life.rglob("*")):
+                rel = file.relative_to(life)
+                if (file.is_file() and rel.parts[0] != "tools"
+                        and file.suffix in {".txt", ".lua", ".conf", ".json", ".glb", ".png", ".ogg"}):
+                    files[f"{GAME}/mods/campus_life/{rel.as_posix()}"] = file.read_bytes()
             for name in ("world.mt", "map_meta.txt"):
                 files[f"{WORLD}/{name}"] = (source / name).read_bytes()
             packed = archive_bytes(files)
@@ -108,13 +122,11 @@ def main():
     p.add_argument("--mtg", type=Path, default=os.getenv("MTG"),
                    help="local checkout containing the commit in world/minetest-game.rev (or $MTG)")
     p.add_argument("--columns-only", action="store_true", help="generate the campus mod without packing MTG")
-    p.add_argument("--finished-grade", type=Path, help="opt-in experimental finished-grade scope JSON")
     args = p.parse_args()
     if not args.columns_only and args.mtg is None:
         p.error("a local Minetest Game checkout (--mtg or MTG) is required; see world/README.md")
     output = args.output or args.root / "build/world"
-    spec = json.loads(args.finished_grade.read_bytes()) if args.finished_grade else None
-    meta = build(args.root, output, None if args.columns_only else args.mtg, finished_grade=spec)
+    meta = build(args.root, output, None if args.columns_only else args.mtg)
     print(f"{meta['w']}×{meta['h']} columns; {len(meta['building_ids']) - 1} buildings")
     if not args.columns_only:
         data = (output / "world.pack").read_bytes()

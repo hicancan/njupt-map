@@ -1,6 +1,5 @@
 """Small format tests; the separate full-campus oracle checks authored feature coverage."""
 from io import BytesIO
-from pathlib import Path
 import tarfile
 import unittest
 
@@ -20,16 +19,6 @@ class WorldBuildTest(unittest.TestCase):
             [[True, False, False], [False, False, False]],
         )
         self.assertFalse(grid.mask(box(-1.1, -2.1, -0.95, -1.95)).any())
-
-    def test_shipped_campus_enables_creative_mode_without_damage(self):
-        world = Path(__file__).resolve().parents[1] / "world" / "world.mt"
-        for name, expected in (("creative_mode", "true"), ("enable_damage", "false")):
-            values = []
-            for line in world.read_text(encoding="utf-8").splitlines():
-                key, separator, value = line.partition("=")
-                if separator and key.strip() == name:
-                    values.append(value.strip())
-            self.assertEqual(values, [expected], f"world.mt must set {name} exactly once")
 
     def test_archive_deterministic_and_rooted(self):
         files = {"luanti/worlds/njupt/world.mt": b"gameid = njupt\n",

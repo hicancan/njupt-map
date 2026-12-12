@@ -11,12 +11,10 @@ import shutil
 import tarfile
 
 from .release_notices import release_notices
-from .release_places import PLACES_FILENAME, PLACES_FORMAT, WORLD_FORMAT, WORLD_PACK, export_places, source_revision
 from twinview_compile.pack import FORMAT, PACK_NAME, read_packed_section, validate_pack
 
 SPACE = Path('space', '仙林')
 TWIN_BASE = SPACE / 'twin'
-WORLD_BASE = SPACE / 'world'
 SPACE_FILES = ('entities.json', 'network.json', 'indoor.json')
 MAP_SOURCE_FILES = ('campus.qgs', 'terrain-grade.json')
 QA_FILES = ('basemap.geojson', 'basemap-preview.png', 'checks.json')
@@ -28,15 +26,13 @@ class ReleaseAssets:
     manifest: Path
     twin_manifest: Path
     twin_pack: Path
-    world_pack: Path
-    places: Path
 
 
 def _receipt(data: bytes):
     return {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
 
 
-def stage_release(root: Path, output: Path, version: str, *, source_commit: str | None = None) -> ReleaseAssets:
+def stage_release(root: Path, output: Path, version: str) -> ReleaseAssets:
     """Package prebuilt data. Does not fetch, create a tag, or contact a release service."""
     if not re.fullmatch(r'map-v[0-9]+\.[0-9]+\.[0-9]+', version):
         raise ValueError('expected release version map-vX.Y.Z')
@@ -56,25 +52,13 @@ def stage_release(root: Path, output: Path, version: str, *, source_commit: str 
     for span in (layout['eager'], layout['palette'], *layout['chunks']):
         read_packed_section(twin_pack, span)
 
-    # The independent full-grid audit must cover the compressed bytes shipped here,
-    # not loose generator columns or a previous successful build.
-    world = root / 'build' / 'world'
-    world_pack = (world / WORLD_PACK).read_bytes()
-    audit = json.loads((world / 'audit' / 'report.json').read_bytes())
-    if audit.get('passed') is not True or audit.get('pack_sha256') != hashlib.sha256(world_pack).hexdigest():
-        raise ValueError('world pack has no passing audit for these bytes')
-    source_commit = source_revision(root) if source_commit is None else source_commit
-    places = export_places(root, version, source_commit, world_pack)
-
     manifest = {
         'map_version': version,
-        'source_commit': source_commit,
         'built_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'crs': 'EPSG:4326',
         'coordinates': '7-decimal WGS84',
-        'formats': {'twin': FORMAT, 'wayfind': graph_format, 'world': WORLD_FORMAT, 'world_places': PLACES_FORMAT},
+        'formats': {'twin': FORMAT, 'wayfind': graph_format},
         'twin': {'base': TWIN_BASE.as_posix()},
-        'world': {'base': WORLD_BASE.as_posix(), 'pack': WORLD_PACK, 'places': PLACES_FILENAME},
         'source_notices': release_notices(root, layout),
         'layers': {},
         'artifacts': {},
@@ -101,9 +85,6 @@ def stage_release(root: Path, output: Path, version: str, *, source_commit: str 
         path = TWIN_BASE / name
         stage_artifact(path, data)
 
-    stage_artifact(WORLD_BASE / WORLD_PACK, world_pack)
-    stage_artifact(WORLD_BASE / PLACES_FILENAME, places)
-
     qa_space = root / 'build' / 'qa' / SPACE.name
     qa_space.mkdir(parents=True, exist_ok=True)
     for name in QA_FILES:
@@ -117,10 +98,6 @@ def stage_release(root: Path, output: Path, version: str, *, source_commit: str 
     twin_manifest_asset, twin_pack_asset = output / 'twin-manifest.json', output / PACK_NAME
     twin_manifest_asset.write_bytes(twin_manifest)
     twin_pack_asset.write_bytes(twin_pack)
-    world_pack_asset = output / WORLD_PACK
-    world_pack_asset.write_bytes(world_pack)
-    places_asset = output / PLACES_FILENAME
-    places_asset.write_bytes(places)
     archive = output / f'njupt-map-{version.removeprefix("map-")}.tar.gz'
     with tarfile.open(archive, 'w:gz') as tar:
         for name in MAP_SOURCE_FILES:
@@ -132,8 +109,5 @@ def stage_release(root: Path, output: Path, version: str, *, source_commit: str 
         for name in ('manifest.json', PACK_NAME):
             path = TWIN_BASE / name
             tar.add(output / path, arcname=path.as_posix())
-        for name in (WORLD_PACK, PLACES_FILENAME):
-            path = WORLD_BASE / name
-            tar.add(output / path, arcname=path.as_posix())
         tar.add(release_manifest, arcname='manifest.json')
-    return ReleaseAssets(archive, release_manifest, twin_manifest_asset, twin_pack_asset, world_pack_asset, places_asset)
+    return ReleaseAssets(archive, release_manifest, twin_manifest_asset, twin_pack_asset)

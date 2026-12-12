@@ -40,7 +40,7 @@ def passage_columns(root: Path, layers, origin, grid, fields, grades, solids, an
         owned = grid.mask(op) & (fields["building"] == owner)
         dry = owned & (fields["water"] == MISSING) & ~sports
         material = fields["surf"]
-        routes = np.isin(material, [SURFACES.index(k) for k in DRY_FINISHES])
+        routes = np.isin(material, [SURFACES.index(k) for k in DRY_FINISHES | {'grass', 'green'}])
         cover_materials = DRY_FINISHES | {"grass", "green"}
         shoulder = dry & np.isin(material, [SURFACES.index(k) for k in cover_materials])
         J,I = np.where(shoulder)
@@ -122,3 +122,43 @@ def passage_columns(root: Path, layers, origin, grid, fields, grades, solids, an
             if abs(ny-y)>max(3,abs(surface[index(q)]-surface[j,i])) and dry_clear(q,y) and dry_clear(n,ny):
                 raise ValueError(f"new walkable passage seam exceeds 3/8 m at {q} and {n}")
     return result
+
+
+def write_passages(root, mod, header):
+    """Write only production passage tops, with original materials untouched."""
+    import json
+    from src.map.authored import load_layers, origin_of
+    from .columns import terrain
+    from .format import read_planes
+    from .grid import Grid
+
+    layers = load_layers(root, names=("campuses", "terrain", "sports", "buildings", "building_forms"))
+    origin = origin_of(layers)
+    grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
+    fields = read_planes(mod / "campus.bin", grid.width, grid.height)
+    landmark = json.loads((mod / "landmarks.json").read_bytes())
+    mounts = [part["pos"] for subject in landmark["subjects"] for part in subject["parts"]]
+    shell = fields["base"].copy()
+    for z, x0, x1, y in json.loads((mod / "interiors.json").read_bytes())["bases"]:
+        shell[z-grid.z0, x0-grid.x0:x1-grid.x0+1] = y
+    raw, _, _ = terrain(layers, grid, lambda f:project_local(geometry(f["geometry"]), origin))
+    cells = passage_columns(root, layers, origin, grid, {**fields, "base": shell, "ids": header["building_ids"]},
+                            raw, landmark["solid"], mounts)
+    trees = json.loads((mod / "vegetation.json").read_bytes())["anchors"]
+    if any((x, z) in cells for x, _, z, *_ in trees):
+        raise ValueError("declared passage overlaps tree support")
+    mats = json.loads((mod / "materials.json").read_bytes())
+    entries, nodes = [], {}
+    for (x, z), (top, s) in sorted(cells.items()):
+        y = (top - 5) // 8 + 1
+        height = (top - 5) % 8 + 1
+        key = f"fgr_{s}_{height}_0000"
+        if y == fields["ground"][z-grid.z0, x-grid.x0] and height == 8:
+            continue
+        texture = mats["materials"][mats["ground"][SURFACES[s]]]["texture"]
+        nodes[key] = [s, height, texture, texture]
+        entries.append([x, z, y, key])
+    data = dict(schema="finished-grade-feasibility/1", units_per_m=8, nodes=nodes, columns=entries)
+    with (mod / "finished.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, separators=(",", ":")) + "\n")
+    return data

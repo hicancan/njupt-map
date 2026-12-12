@@ -24,9 +24,7 @@ luanti/
   worlds/njupt/{world.mt,map_meta.txt}
 ```
 
-游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生于南门最近的干燥、无建筑节点。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
-
-校园世界包在 `world.mt` 声明创造模式和禁用伤害。Luanti 5.18 的网页快捷启动（`--go`）不会经过从该文件同步这两个值的本地菜单，宿主必须在启动前同时设置 `overrideConf("creative_mode", "true")` 与 `overrideConf("enable_damage", "false")`。联发验收要求运行中的引擎实际启用创造并禁用伤害；只藏血条不算通过。生成器不修改宿主菜单或 HUD。
+游戏 ID 为 `njupt`；基础数据不含已玩存档。地图生成器是 singlenode，seed=1；首次进入或重生在南门外水池西侧的已验证铺路节点。从那里向北直走可通过门廊，起始视野包含右前方暗石金字；地图中的「南门」地点不移动。浏览器 luanti-wasm 将包放到当前版本的 `packs/world.pack`，用 `?go&packs=world&world=/luanti/worlds/njupt&name=Visitor` 加载。原生 Luanti 可解包后将 games 和 worlds 装入独立的 user directory。不要在已有玩家存档中覆盖节点。
 
 ## 列数据契约 v1
 
@@ -46,9 +44,9 @@ luanti/
 | top | i16 | 9N | 获胜体块的终止 y，不含；无楼为 −32768 |
 | colour | u8 | 11N | 旧版量化外墙预览色（palette 的零基索引），用于兼容；游戏实际外观以 materials.json 为准 |
 
-- `surfaces` 固定顺序：grass, green, paving, concrete, asphalt, path, steps, water。先铺背景草地、显式绿地/铺装/场地和按类排序的道路，再将统一硬铺装分区内的默认草地/普通步道归为铺装，最后取水面。分区调用同版 twin 的道路、出入口和广场规划，不另存一套顶点。它扣除车道、绿水、楼体、运动场、物理楼梯与坡道；一米取样不改沥青、现有台阶、楼体或地形高差。细嵌缝和大面积地表在本列数组中都属于 paving，不能据此认定细嵌缝已按实景渲染。河湖以 water 平面判定水位，不以水底材质猜测；绿地与背景草地即使同色，在游戏中的节点 ID 也不同。
+- `surfaces` 固定顺序：grass, green, paving, concrete, asphalt, path, steps, water。覆盖顺序从低至高为背景草地、绿地、铺装、场地、按道路类排序的道路、水域。河湖以 water 平面判定水位，不以水底材质猜测；绿地与背景草地即使同色，在游戏中的节点 ID 也不同。
 - `building_ids[0] = names[0] = ""`（此处为零基数组记法）；稳定身份取来自原图层的 building ID，不取可重复的显示名。编号是本包局部的，不跨版本缓存。最高的体块决定楼号、top 和预览色，同高仍保留先读记录。base 沿同一列同一栋楼相接或相叠的体块落到这一连续体段的最低点，不让薄屋面替换其下的墙，不连接其他建筑，也不跨越可由体素表示的真实挑空。一列仍只记录最上方的连续体段：同落在一个整数界面上的亚米空缝不能保真，例如圆楼源高度 19.70–20.34 m 的 0.64 m 缝。正厚度体块取整后至少保留一格，保证真实薄板不消失。
-- `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
+- `spawn=[x,z]` 是采样中心；Lua 向下取整后将玩家放在地表上方。西侧入场点源米制中心为 (48.5, -828.5)，与地图原来的「南门」地点独立。建包检查铺路、无水、无建筑及完整的桥接返回净空；不在不安全时偷偷改选别的点。 `places=[[x,z,name],...]` 用于就近提示，`doors=[[x,z],...]` 是地图出入口所在整数格。底面、屋顶、室内及光照由 Lua 生成，不把运行后世界数据库当真相源。
 
 `build/world/mods/campus/` 保留与包内一致的生成模组供逐格检查。俯视数据比对衡量列的地表类和建筑编号；它不能替代在 Luanti 中实际生成节点和进入游戏的验证。
 
@@ -103,27 +101,43 @@ uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --ren
 
 植栽的数据来源、树位区分和原生 Luanti 读回流程见 [植被契约](vegetation.md)。
 
-### 路面标线和场地设施
+### 可选外立面饰面
 
-`facilities.json` v1 是 **装饰层**，不更改七个列平面。按 16×16 米（x,z 向下取整）
-分桶；记录为 `[x,y,z,kind]`，kind 是 `names` 的 **一基**索引；y 是绝对节点高度。
-`ink_XXXX` 的 16 位掩码按 `4*北向子格+东向子格` 编号；每格 0.25 m，薄涂层在地表之上
-0.001–0.013 m。加载时只写空气，全部节点无碰撞，不改门、路网或水面。
+楼语法中的 `world_facade` 按顺序在现有外壳节点上选择饰面。可用既有体量 ID
+限定平面范围，`range_m: [low,high]` 按相对首层地坪标高限定垂直范围。用
+`bay_m`/ `pier_m` 控制整米的开间和竖墩，`glass`、`pier`、`band`、
+`rim` 只引用已有材质；也可用一个 `solid` 饰面代替开间。优先保留屋顶和
+地图门。未匹配处仍用旧版外墙规则。饰面不会新建墙或路线；`facades.json`
+只记录已经占有的列段，包的格网几何仍源自 map 的建筑体量。
 
-- 斑马线沿 `ways.kind=crossing` 合并后的步行线，垂直于行走方向，限校园内实有沥青路面；疏密、宽度为示意。只有 `secondary/tertiary` 才推断虚线，当前校内五米 `service` 路不强加中心线。
-- 运动场地复用固定版本 twin 编译器的 `sports.layout`，按地块和 `sports.json` 生成跑道分道、球场线、球门、篮球架、球网和灯；为了四分之一米采样给细线两侧各加 7 cm。未复制整座看台和围栏，设施不是碰撞或测绘依据。
-- 图书馆依 `site-furniture.json` 以及共享 `forecourt/site_furniture` 计算车位线、自行车停放位置与过道。灯位用 `ground-life.lamps` 的路线、间距、侧别和路缘避让；植被存在时避开成活树位。灯与自行车为原创简化节点，不代表实时占用。树、建筑等先生成的实物优先。同格冲突按输入稳定顺序保留，不另造位置。
+## 发布清单核对
 
-自行车和篮球架从同一组件词汇的原创建模器、材质和配色生成 OBJ，同朝向同配色共用同一模型。朝向量化为八向。原生验收可在无存档的新临时世界复跑（不会修改指定 pack）：
+发包以最后公开签发的 world 版本为底座；候选必须在其源码提交之上构建。
+从该 Release 下载 `world.pack`，用已核对的发布 SHA 固定底包，然后在候选提交的干净工作树运行：
+
 ```sh
-uv run python -m src.world.tools.facility_probe --pack build/world/world.pack --server /path/to/luantiserver --output build/world/facility-check
+uv run --locked python -m src.world.release_diff \
+  --base-ref "$PUBLISHED_COMMIT" --base "$PUBLISHED_PACK" --base-sha256 "$PUBLISHED_SHA256" \
+  --candidate build/world/world.pack --receipt build/world/release-diff.json
 ```
-输出为四个 16 m 机位的实际节点与无碰撞读回、逐节点掩码联系表；不是 GPU 帧率测试。
 
-### 两条独立的回归线
+发布人核对回执中的源码与包内文件新增、修改、删除清单。确需删除时，用
+`--deletion-reasons` 传入 `{"source":{"旧路径":"原因"},"archive":{"旧路径":"原因"}}`，
+并在 Release 说明里交代。重命名也要说明旧路径为何消失。包内既有
+`campus.bin`、`facades.json`、`landmarks.json`、`curtain.json` 必须保留为非空普通文件。
+清单核对不替代实际画面、行走或性能复验。
 
-`python -m src.world.audit --pack build/world/world.pack`：重新按作者多边形与格心交点计数，在 `build/world/audit/` 导出北朝上的地表、16 位楼号、俯视图与差异图。单元测试故意损坏一个非边缘像元和交换楼号表，均应失败。
+此外，必须核验同一个最终包的模组启用状态。启动实际 Luanti 会话，记录
+包 SHA-256、已加载模组清单（`loaded_mods`）和有指纹守卫的实际启用清单
+（`active_mods`），保留原生和网页运行日志，然后运行：
 
-安装 Luanti 原生服务端后，运行 `python -m src.world.engine_top --server /usr/games/luantiserver`。工具将发布包解到临时隔离目录，在回环地址启动新世界，一个只读测试模组等待生成后取回每格的真实地表、顶端与屋顶节点，另取游戏与 HUD 共用的楼栋查询结果 `campus_world.building_at(x,z)`（整数节点坐标，返回稳定 ID，无楼为 nil）。这些结果分别与作者图层和屋面材质逐格核对；不拿灰色屋面猜楼号。可用 `--window X Z WIDTH DEPTH` 复跑小片段。 `build/world/engine/engine-top.png` 按可见节点顶部贴图的平均色绘制，是正射节点投影，不是三维渲染截图；复杂网格的实际外形仍以游戏画面为准。`engine-diff.png` 中红为地面差、绿为屋面差、蓝为楼号差。JSON 记录精确包的 SHA-256；两个命令任一出现差异都非零退出。
+```sh
+uv run --locked python -m src.world.release_runtime \
+  --pack build/world/world.pack --runtime build/qa/runtime.json \
+  --log build/qa/native.log --log build/qa/browser.log --receipt build/qa/release-runtime.json
+```
 
-照片同机位、光学校准、逐地标拒绝回退的证据约定见 [实景同机位验收](panorama-review.md)。
+凡修改 `campus.bin`、`campus.json` 或 `finished.json`，先在最终地面逐条复验
+活动路线（连续脚底支撑、横向与前进高差、通行空间），再用 `derive_mobility.build`
+重新生成路线及指纹，最后对重新打包的实际内容重跑上述验证。不能靠手改散列或
+关闭检查恢复活动。新增依赖散列的模组须在发布守卫声明依赖及启用证据。

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "仙林/南门/水幕墙",
+    "basin": "仙林/waters/003",
+    "front_from_south": 0.57,
+    "depth_m": 1.4,
+    "end_inset_m": 0.24,
+    "width_h_ratio": 9.65,
+    "cap_m": 0.075,
+    "body_material": "granite-charcoal-polished",
+    "cap_material": "stone-dark-grey",
+    "sign": {
+      "glyphs": "university-name",
+      "fraction_of_width": 0.65,
+      "fraction_of_height": 0.60,
+      "base_fraction": 0.20,
+      "projection_m": 0.016
+    },
+    "basis": {
+      "observed": "原池内一横墙，南面为暗色宽石板和六字鎏金校名，顶部较浅。背面字样不同，不抄正面的字。",
+      "inferred": "沿现有水池按空地标的相对位置设前沿；深度和端部为保守平面估计，可见高按地面照的宽高比推导，不是实测绝对高。两侧陆路与水位不改。",
+      "references": ["xl_gro_nmwai/b", "xl_gro_nmgc/b", "xl_air_nanmen/d", "bilibili-BV1PqDQB2Epk@10"]
+    }
+  }
+]

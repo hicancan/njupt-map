@@ -27,7 +27,6 @@ Thumbs.db
 
 # Original observation videos stay local; retain source metadata and selected frames separately.
 /observations/videos/
-/observations/panoramas/*/
 /observations/spatial/cop-dem/
 
 # BEGIN observation permissions (generated from observations/catalog.json)

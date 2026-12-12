@@ -22,7 +22,6 @@ from shapely import buffer, contains_xy
 import zstandard
 
 from src.map.authored import ROOT, load_layers, origin_of, project_local
-from src.map.twin_paving import from_layers as read_paving
 
 MEMBER = "luanti/games/njupt/mods/campus/"
 SURF = ("grass", "green", "paving", "concrete", "asphalt", "path", "steps", "water")
@@ -31,7 +30,7 @@ COLORS = ((112, 154, 83), (77, 132, 66), (190, 186, 174), (193, 194, 188),
 ROADS = ("path", "curated_path", "footway", "track", "steps", "pedestrian",
          "living_street", "service", "unclassified", "residential", "tertiary", "secondary")
 KINDS = ("campuses", "greens", "surfaces", "sports", "waters", "ways", "buildings",
-         "building_forms", "terrain", "places", "entrances")
+         "building_forms", "terrain")
 DTYPES = {"i16": "<i2", "u16": "<u2", "u8": "u1", "i8": "i1", "i32": "<i4", "u32": "<u4"}
 
 
@@ -166,15 +165,6 @@ def source_reference(root, *, with_massing=False):
         for f in layers["ways"]:
             if f["geometry"] and f["properties"]["kind"] == kind:
                 paint(buffer(local(f), spec["width_m"] / 2, cap_style="flat"), surface, SURF.index(mat))
-    # Independently scan-convert each disjoint selected material face, not the
-    # generator's footprint, centre predicate or raster. The source owns the dry
-    # partition; exact field/inlay boundaries intentionally share a surface class.
-    paving = read_paving(root, layers, lambda geom: project_local(geom, origin),
-                         local(layers["campuses"][0]))
-    dry_mask = np.zeros(size, dtype=bool)
-    for _, face, _ in paving.faces:
-        paint(face, dry_mask, True)
-    surface[dry_mask & np.isin(surface, [SURF.index("grass"), SURF.index("path")])] = SURF.index("paving")
     # Surface precedence and building heights are separate: water also lowers the bed.
     terrain = [(local(f), f["properties"]) for f in layers["terrain"]]
     datum = next(p["height_m"] for _, p in terrain if p["kind"] == "datum")

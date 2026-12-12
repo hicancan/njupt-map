@@ -1,0 +1,2 @@
+campus_life_enabled (Show nearby ambient campus movement) bool true
+campus_life_reduced (Use the lowest ambient movement budget) bool false

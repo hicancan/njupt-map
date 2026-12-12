@@ -11,16 +11,22 @@ import math
 
 import numpy as np
 from PIL import Image, ImageColor
-from shapely.geometry import Point, shape
+from shapely import coverage_union_all
+from shapely.geometry import Point, box, shape
 from twinview_compile import building, gateways, lettering, site_furniture
 from twinview_compile.academic import mapped_shells
 from twinview_compile.components import pier
 from twinview_compile.entry_transitions import resolve
 from twinview_compile.landmarks import colonnade
-from twinview_compile.mesh import flat, walls
+from twinview_compile.mesh import Part, flat, walls
 
 from src.map.authored import load_layers, project_local
-from .format import read_planes
+from src.map.basin_aprons import BasinApron, aprons
+from src.map.gatehouses import Gatehouse, gatehouses
+from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
+from src.map.paving_inlays import Panel, panels
+from src.map.stone_spheres import Sphere, sphere_placements
+from .format import MISSING, read_planes
 from .grid import Grid
 from .interiors import reserve_hosts
 from src.map.storey_levels import storey_layout
@@ -38,6 +44,14 @@ class Subject:
     owner: str = ""
     blocks: tuple = ()  # Collidable filled bodies, separate from decorative surfaces.
     supports: tuple = ()
+    wet_support: object | None = None
+    covered_supports: tuple = ()
+    original_materials: tuple = ()
+    soffit: CanopySoffit | None = None
+    gatehouse: Gatehouse | None = None
+    paving_panel: Panel | None = None
+    basin_apron: BasinApron | None = None
+    sphere: Sphere | None = None
 
 
 def referenced(node, keys):
@@ -53,6 +67,7 @@ def building_subjects(root, layers, local, vocabulary):
     # Role tags preserve separation even when a facade and a sign use the same paint.
     tagged = {k: replace(s, material="glyph:" + k) for k, s in signs.items()}
     vocab = {**vocabulary, "glyphs": tagged}
+    portals=portal_specs(root)
     specs = [(g, referenced(g, signs)) for p in sorted((root / "twin/buildings").glob("*.json"))
              if (g := read(p))]
     specs = [(g, r) for g, r in specs if r]
@@ -98,6 +113,8 @@ def building_subjects(root, layers, local, vocabulary):
                 # even when there are no parametric support stations in the grammar.
                 support = []
                 group = feature.get("observation_part")
+                portal=portals.get((owner,group))
+                original_materials=set(k for k,p in gate.unique.items() if p.positions and not k.startswith('glyph:'))
                 soffit = feature.get("slab_interval_m", [feature.get("soffit_m", 0)])[0]
                 for fid in g.get("observation_parts", {}).get(group, []):
                     for poly, low, high in per_id[owner][fid]:
@@ -105,14 +122,19 @@ def building_subjects(root, layers, local, vocabulary):
                             continue
                         finish = building.volume_finish(g, low, high) or {}
                         side = finish.get("wall", g.get("wall", "concrete-light"))
+                        support.append((poly, low, high))
+                        original_materials.update((side,finish.get("top",side)))
+                        if portal and fid==portal['shafts']:
+                            continue  # exact old support retained; original shafts now have circular cladding
                         walls(gate.part(side), poly, low, high)
                         flat(gate.part(finish.get("top", side)), poly, high)
                         if low > 0:
                             flat(gate.part(side), poly, low, up=False)
-                        support.append((poly, low, high))
+                covered=tuple(portal_mesh(gate,owner,portal,per_id[owner])) if portal else ()
                 yield Subject(f"colonnade/{owner}/{n}", [(k, np.array(p.positions))
                               for k, p in gate.unique.items() if p.positions and not k.startswith("glyph:")],
-                              owner, supports=tuple(support))
+                              owner, supports=tuple(support), covered_supports=covered,
+                              original_materials=tuple(sorted(original_materials)) if portal else ())
 
 
 def landscape_subjects(root, layers, local, vocab):
@@ -154,6 +176,113 @@ def landscape_subjects(root, layers, local, vocab):
         yield Subject(key, rows, blocks=tuple((p.x, p.y, p.yaw, *b) for b in boxes))
 
 
+def canopy_subjects(root, layers, local):
+    for (owner, _), spec in portal_specs(root).items():
+        if "underside" not in spec:
+            continue
+        forms = {}
+        for row in layers["building_forms"]:
+            p = row["properties"]
+            if p["building"] != owner or p["id"] not in (spec["shafts"], spec["canopy"]):
+                continue
+            geom = local(shape(row["geometry"]))
+            forms[p["id"]] = [(g, p["base"], p["top"]) for g in getattr(geom, "geoms", (geom,))]
+        yield Subject(f"soffit/{spec['id']}", [], owner, soffit=canopy_soffit(spec, forms))
+
+
+def packed_soffit(soffit, grid, building_ids, base, top, owner, level):
+    """Seat decorative surfaces just below the same packed roof, not a second roof or collider."""
+    mask = grid.mask(soffit.host)
+    lower = level+1+round(soffit.low)
+    upper = max(lower+1, level+1+max(3, round(soffit.high)))
+    matched = mask & (building_ids == owner) & (base == lower) & (top == upper)
+    if 2*np.count_nonzero(matched) <= np.count_nonzero(mask):
+        raise ValueError("soffit needs a dominant authored packed canopy underneath its framing")
+    # A higher span can replace this span in the single-interval raster.
+    # Do not hang trim in the lower air where there is no packed bearing.
+    rows, cols = np.nonzero(mask & (building_ids == owner) & (base <= lower) & (lower < top))
+    bearing = coverage_union_all([box(x, z, x+1, z+1)
+                                 for x,z in zip(cols+grid.x0, rows+grid.z0, strict=True)])
+    # Packed centre y, minus its half voxel, relative to the mesh's level+.5 origin.
+    return soffit.surfaces(seat_adjustment=lower-.5-(level+.5+soffit.low), bearing=bearing)
+
+
+def shaped_rooms(unit, level, dry_level, clear):
+    """Use clipped strips so the high rim does not make the lower roof walkable at rim height."""
+    out = defaultdict(list)
+    for plan, low, high in unit.volumes:
+        west,south,east,north = plan.bounds
+        for x in range(math.floor(west),math.ceil(east)):
+            for z in range(math.floor(south),math.ceil(north)):
+                cell = plan.intersection(box(x,z,x+1,z+1))
+                if cell.area < .00001:
+                    continue
+                if not dry_level(x,z,level):
+                    raise ValueError(f"gatehouse needs a level dry bearing at {(x,z)}")
+                x0,z0,x1,z1 = cell.bounds
+                for y in range(math.floor(level+1+low), math.ceil(level+1+high)):
+                    node = (x,y,z)
+                    if not clear(node):
+                        raise ValueError(f"gatehouse intersects an existing packed node at {node}")
+                    lo = max(-.5,level+.5+low-y)
+                    hi = min(.5,level+.5+high-y)
+                    bounds = [x0-x-.5,lo,z0-z-.5,x1-x-.5,hi,z1-z-.5]
+                    bounds = [round(t,4) for t in bounds]
+                    if all(a<b for a,b in zip(bounds[:3], bounds[3:],strict=True)):
+                        out[node].append(bounds)
+    return [[list(node), boxes] for node, boxes in sorted(out.items())]
+
+
+def _obj_point(anchor, vertex):
+    e,n,u = vertex
+    return tuple(round(float(v),4) for v in (anchor[0]-e,u-anchor[1],n-anchor[2]))
+
+def packed_inlay(panel, level, dry_paving):
+    """Read every touched support cell before installing nonblocking stone bands."""
+    x0, z0, x1, z1 = panel.footprint.bounds
+    for x in range(math.floor(x0), math.ceil(x1)):
+        for z in range(math.floor(z0), math.ceil(z1)):
+            if (panel.footprint.intersection(box(x, z, x+1, z+1)).area > 1e-9
+                    and not dry_paving(x, z, level)):
+                raise ValueError(f"{panel.key}: inlay lacks uniform dry packed stone at {(x, z)}")
+    rows = []
+    # The existing grey field keeps its original texture. Draw only the precisely
+    # positioned warm bands and stone crosses, 8 mm above the existing rendered top
+    # to avoid depth fighting. This has no effect on support or collision.
+    for material, geom in panel.faces[1:]:
+        part = Part(material)
+        for poly in getattr(geom, "geoms", (geom,)):
+            if poly.geom_type == "Polygon" and not poly.is_empty:
+                flat(part, poly, .008)
+        if part.positions:
+            rows.append((material, np.asarray(part.positions)))
+    if len(rows) != 2:
+        raise ValueError(f"{panel.key}: inlay needs both decorative stone roles")
+    return rows
+
+
+def packed_basin_apron(apron, level, dry_grass):
+    """Reskin only existing dry grass cells without adding ground or a rim."""
+    x0,z0,x1,z1 = apron.footprint.bounds
+    cells = [box(x,z,x+1,z+1) for x in range(math.floor(x0),math.ceil(x1))
+             for z in range(math.floor(z0),math.ceil(z1)) if dry_grass(x,z,level)]
+    support = coverage_union_all(cells)
+    parts = {}
+    for material, contour in apron.faces:
+        placed = contour.intersection(support)
+        if placed.area <= 0.5:
+            raise ValueError(f"{apron.key}: no supported area for {material}")
+        part = parts[material] = Part(material)
+        # Bound each visible piece to a small span for mapblock-local meshes.
+        for ex in range(math.floor(x0/4)*4,math.ceil(x1/4)*4,4):
+            for nz in range(math.floor(z0/4)*4,math.ceil(z1/4)*4,4):
+                tile = placed.intersection(box(ex,nz,ex+4,nz+4))
+                for poly in getattr(tile,"geoms",(tile,)):
+                    if poly.geom_type == "Polygon" and poly.area > 0.00001:
+                        flat(part,poly,.008)
+    return parts
+
+
 def write_obj(path, rows, anchor, palette):
     """Twin RH east/north/up -> OBJ RH (-east,up,north). Irrlicht flips OBJ X on load."""
     lines = [f"vt {(i+.5)/len(palette):.8f} .5" for i in range(len(palette))]
@@ -163,8 +292,8 @@ def write_obj(path, rows, anchor, palette):
         uv = palette.index(mat) + 1
         for triangle in triangles:
             indices = []
-            for e, n, u in triangle:
-                point = tuple(round(float(v), 4) for v in (anchor[0]-e, u-anchor[1], n-anchor[2]))
+            for vertex in triangle:
+                point = _obj_point(anchor,vertex)
                 if point not in vertices:
                     vertices[point] = len(vertices) + 1
                     lines.append("v %.4f %.4f %.4f" % point)
@@ -173,6 +302,41 @@ def write_obj(path, rows, anchor, palette):
                 faces.append("f " + " ".join(f"{i}/{uv}" for i in indices))
     path.write_text("\n".join(lines + faces) + "\n", encoding="ascii")
     return len(faces)
+
+
+def write_tiled_obj(path, rows, anchor, uv_m):
+    """One material buffer per shared tile. Face normals keep voxel-like hard edges."""
+    vertices, uvs, normals = {}, {}, {}
+    faces, count = [], 0
+
+    def index(table, value):
+        return table.setdefault(value,len(table)+1)
+
+    # Luanti assigns tiles in first OBJ group order (no MTL file is needed).
+    tiles = []
+    for mat, triangles in rows.items():
+        first = True
+        for tri, tex in zip(triangles,uv_m[mat],strict=True):
+            a,b,c = xyz = np.array([_obj_point(anchor,p) for p in tri])
+            normal = np.cross(b-a,c-a)
+            length = np.linalg.norm(normal)
+            if not length:
+                continue
+            if first:
+                faces.append(f"g {mat}")
+                tiles.append(mat)
+                first = False
+            ni = index(normals,tuple(np.round(normal/length,6)))
+            faces.append("f " + " ".join(
+                f"{index(vertices,tuple(p))}/{index(uvs,tuple(np.round(uv,5)))}/{ni}"
+                for p,uv in zip(xyz,tex,strict=True)))
+            count += 1
+    if not 1 <= len(tiles) <= 6:
+        raise ValueError("a Luanti mesh node requires one to six populated material groups")
+    header = [*("v %.4f %.4f %.4f" % p for p in vertices),
+              *("vt %.5f %.5f" % p for p in uvs), *("vn %.6f %.6f %.6f" % p for p in normals)]
+    path.write_text("\n".join(header+faces)+"\n",encoding="ascii")
+    return count,tiles
 
 
 def anchors(e, n, u):
@@ -186,7 +350,7 @@ def anchors(e, n, u):
 def build_landmarks(root, mod, header, interior):
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     planes = read_planes(mod/"campus.bin", grid.width, grid.height)
-    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens"))
+    layers = load_layers(root, names=("buildings", "building_forms", "ways", "places", "entrances", "greens", "waters", "surfaces", "terrain"))
     bases, reserved = reserve_hosts(mod, interior, grid, planes["base"])
     return write_landmarks(root, mod, layers, header, grid, planes, bases, reserved)
 
@@ -197,16 +361,34 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     local = lambda geom: project_local(geom, origin)
     vocab = {key: read(root / f"twin/vocabulary/{key}.json") for key in ("materials", "components")}
     subjects = [*building_subjects(root, layers, local, vocab), *landscape_subjects(root, layers, local, vocab)]
-    palette = sorted({mat for s in subjects for mat, _ in s.surfaces})
+    subjects.extend(Subject(w.name, [(m,np.asarray(a)) for m,a in w.surfaces.items()],
+                            wet_support=w) for w in basin_walls(root,layers,local))
+    subjects.extend(canopy_subjects(root, layers, local))
+    subjects.extend(Subject(f"gatehouse/{g.name}", [(m,np.asarray(a)) for m,a in g.surfaces.items()],
+                            gatehouse=g) for g in gatehouses(root,layers,local))
+    subjects.extend(Subject(f"paving/{p.key}", [], paving_panel=p)
+                    for p in panels(root, layers, local, vocab["materials"]))
+    subjects.extend(Subject(f"apron/{a.key}", [], basin_apron=a)
+                    for a in aprons(root,layers,local,vocab["materials"]))
+    subjects.extend(Subject(f"sphere/{q.key}", [(q.material, np.asarray(q.mesh().positions))],
+                            sphere=q)
+                    for q in sphere_placements(root, layers, local, vocab["materials"]))
+    material_tiles = (read(mod/"materials.json")["materials"]
+                      if any(s.gatehouse or s.basin_apron for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
-    # Each colour gets 16 texels to survive filtering and mip selection.
-    atlas = Image.new("RGB", (16*len(palette), 16))
-    for i, mat in enumerate(palette):
-        atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
-    atlas.save(path)
+    def atlas_for(materials, path):
+        palette=sorted(materials)
+        # Each colour gets 16 texels to survive filtering and mip selection.
+        atlas = Image.new("RGB", (16*len(palette), 16))
+        for i, mat in enumerate(palette):
+            atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
+        atlas.save(path)
+        return palette
+    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel)
+                      for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
-    records, occupied, solid = [], set(), set()
+    records, occupied, solid, shaped, covered = [], set(), set(), [], set()
 
     def ij(x, z):
         a, b = z-grid.z0, x-grid.x0
@@ -221,10 +403,29 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 and not (building_ids[j, i] and shell_bases[j, i] <= y < top[j, i])
                 and not reserved(pos))
 
-    for subject in subjects:
-        means = np.concatenate([a for _, a in subject.surfaces])
-        x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
+    def dry_level(x, z, level):
+        j,i = ij(x,z)
+        return ground[j,i] == level and water[j,i] == MISSING and building_ids[j,i] == 0
+
+    # Partial floors may be drawn over the base arrays; never add a second finish
+    # to those columns even when the original support was classified as paving.
+    finished = mod / "finished.json"
+    overlay = {(x, z) for x, z, *_ in read(finished)["columns"]} if finished.is_file() else set()
+
+    def dry_paving(x, z, level):
         j, i = ij(x, z)
+        return ((x, z) not in overlay and dry_level(x, z, level)
+                and header["surfaces"][int(planes["surf"][j, i])] == "paving")
+
+    def dry_grass(x,z,level):
+        j,i = ij(x,z)
+        return ((x,z) not in overlay and dry_level(x,z,level)
+                and header["surfaces"][int(planes["surf"][j,i])] == "grass")
+
+    for number, subject in enumerate(subjects):
+        override=None
+        deferred = subject.soffit or subject.paving_panel or subject.basin_apron
+        means = np.concatenate([a for _, a in subject.surfaces]) if not deferred else None
         if subject.owner:
             ground_sample = np.rint(ground[building_ids == ids.index(subject.owner)]).astype(int)
             elev, frequency = np.unique(ground_sample, return_counts=True)
@@ -232,7 +433,38 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 raise ValueError("no world columns for " + subject.owner)
             level = int(elev[frequency.argmax()])
         else:
-            level = int(round(ground[j, i]))
+            if subject.paving_panel or subject.basin_apron:
+                panel = subject.paving_panel or subject.basin_apron
+                spot = panel.footprint.representative_point()
+                x, z = math.floor(spot.x), math.floor(spot.y)
+            else:
+                x, z = np.floor(means[:, :2].mean(axis=0)).astype(int)
+            j, i = ij(x, z)
+            if subject.wet_support:
+                level=int(round(subject.wet_support.water_level))
+                if water[j,i] != level:
+                    raise ValueError(f"landmark is not on the packed basin datum: {subject.name}")
+            else:
+                level = int(round(ground[j, i]))
+        if subject.soffit:
+            roof = packed_soffit(subject.soffit, grid, building_ids, base, top,
+                                 ids.index(subject.owner), level)
+            subject = replace(subject, surfaces=[(m, np.asarray(a)) for m, a in roof.items()])
+            means = np.concatenate([a for _, a in subject.surfaces])
+        if subject.paving_panel:
+            subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
+        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else {}
+        if subject.basin_apron:
+            parts = packed_basin_apron(subject.basin_apron,level,dry_grass)
+            subject = replace(subject,surfaces=[(m,np.asarray(p.positions)) for m,p in parts.items()])
+            tiled_uv = {m:p.uvs for m,p in parts.items()}
+        if (subject.wet_support or subject.covered_supports or subject.soffit
+                or subject.paving_panel):
+            # Keep local material projections from touching every other attachment's UVs.
+            override=f"campus_landmark_palette_{number+1}.png"
+            subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
+        else:
+            subject_palette=palette
         offset = np.zeros(3)
         if subject.name.startswith("glyph/"):
             # The first face of lettering.extrude is the readable front. Push only along
@@ -255,15 +487,30 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             else:
                 raise ValueError("sign cannot clear its voxel facade within 3 m: " + subject.name)
         groups = defaultdict(lambda: defaultdict(list))
+        texcoords = defaultdict(lambda: defaultdict(list))
         for mat, a in subject.surfaces:
-            for tri in (a + offset + np.array([-.5, -.5, level+.5])).reshape((-1, 3, 3)):
+            triangles = (a + offset + np.array([-.5, -.5, level+.5])).reshape((-1, 3, 3))
+            uv_m = (np.asarray(tiled_uv[mat]).reshape((-1,3,2))
+                    if tiled_uv else (None for _ in triangles))
+            for tri, uv in zip(triangles,uv_m,strict=True):
                 # Each small source is mapblock-local so distant mapblocks cannot cull a sign.
                 e, n, u = tri.mean(axis=0)
-                groups[math.floor(e/8), math.floor(n/8), math.floor(u/8)][mat].append(tri)
+                key = math.floor(e/8),math.floor(n/8),math.floor(u/8)
+                groups[key][mat].append(tri)
+                if uv is not None:
+                    texcoords[key][mat].append(uv)
+        # Visual-only stone must not inherit a shape or reserve a collision cube.
+        blocked = ((solid | covered | {tuple(p[0]) for p in shaped})
+                   if subject.paving_panel or subject.basin_apron else ())
+        def free(pos):
+            return (pos not in occupied and pos not in blocked and clear(pos)
+                    and (not subject.basin_apron or dry_grass(pos[0],pos[2],level))
+                    and (not subject.sphere or dry_paving(pos[0],pos[2],level)))
+
         parts = []
         for key, rows in sorted(groups.items()):
             points = np.concatenate([t for seq in rows.values() for t in seq])
-            pos = next((p for p in anchors(*points.mean(axis=0)) if p not in occupied and clear(p)), None)
+            pos = next((p for p in anchors(*points.mean(axis=0)) if free(p)), None)
             if pos is None:
                 # A decorative support may be inside a solid authored voxel body; its mesh
                 # can be anchored outside it without replacing the original node.
@@ -271,13 +518,21 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 px, pz = round(px), round(pz)
                 j, i = ij(px, pz)
                 pos = next((p for p in anchors(px, pz, max(float(top[j, i]), pu))
-                            if p not in occupied and clear(p)), None)
+                            if free(p)), None)
             if pos is None:
                 raise ValueError("no empty anchor for " + subject.name)
             occupied.add(pos)
             model = f"campus_landmark_{len(occupied):03d}"
-            faces = write_obj(mod / "models" / (model+".obj"), rows, pos, palette)
-            parts.append({"model": model, "pos": list(pos), "triangles": faces})
+            destination = mod/"models"/(model+".obj")
+            if tiled_uv:
+                faces,mats = write_tiled_obj(destination,rows,pos,texcoords[key])
+                # Colour the windows without making new sightlines into the staff volume.
+                tiles = [material_tiles[k]["texture"] + ("^[noalpha" if material_tiles[k]["kind"]=="glass" else "")
+                         for k in mats]
+                parts.append({"model":model,"pos":list(pos),"triangles":faces,"tiles":tiles})
+            else:
+                faces = write_obj(destination,rows,pos,subject_palette)
+                parts.append({"model": model, "pos": list(pos), "triangles": faces})
         for ex, no, angle, dx, dz, w, d, h in subject.blocks:
             c, s = math.cos(angle), math.sin(angle)
             ex, no = ex+dx*c-dz*s, no+dx*s+dz*c
@@ -304,13 +559,67 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     pos = x, y, z
                     if clear(pos):
                         solid.add(pos)
+                    elif (poly,low,high) in subject.covered_supports:
+                        j,i=ij(x,z)
+                        if (building_ids[j,i] == ids.index(subject.owner)
+                                and shell_bases[j,i] <= y < top[j,i]
+                                and y > max(ground[j,i],water[j,i])):
+                            covered.add(pos)
+        if (wall := subject.wet_support) is not None:
+            xmin,zmin,xmax,zmax=wall.plan.bounds
+            for x in range(math.floor(xmin),math.ceil(xmax)):
+                for z in range(math.floor(zmin),math.ceil(zmax)):
+                    hit=wall.plan.intersection(box(x,z,x+1,z+1))
+                    if hit.area<.005:
+                        continue
+                    j,i=ij(x,z)
+                    # Never turn a dry footway into part of an estimated basin wall.
+                    if water[j,i] != level:
+                        continue
+                    left,front,right,back=hit.bounds
+                    for y in range(level+1,math.ceil(level+1+wall.height)):
+                        if not clear((x,y,z)):
+                            raise ValueError(f"basin relief intersects a packed structure: {subject.name}")
+                        hi=min(.5,level+.5+wall.height-y)
+                        bounds=[left-x-.5,-.5,front-z-.5,right-x-.5,hi,back-z-.5]
+                        shaped.append([[x,y,z],[round(t,4) for t in bounds]])
+        if (unit := subject.gatehouse) is not None:
+            known = solid | covered | {tuple(row[0]) for row in shaped}
+            new_shapes = shaped_rooms(unit, level, dry_level, clear)
+            if any(tuple(node) in known for node,_ in new_shapes):
+                raise ValueError("gatehouse overlaps another placed landmark")
+            shaped.extend(new_shapes)
+        if (sphere := subject.sphere) is not None:
+            r = sphere.radius
+            cx, cz, half = sphere.x, sphere.z, sphere.half_collision
+            known = solid | covered | {tuple(row[0]) for row in shaped}
+            for x in range(math.floor(cx-r), math.ceil(cx+r)):
+                for z in range(math.floor(cz-r), math.ceil(cz+r)):
+                    if not dry_paving(x,z,level):
+                        raise ValueError(f"stone sphere requires continuous dry paving: {sphere.key}")
+                    left, bottom = max(x,cx-half), max(z,cz-half)
+                    right, upper = min(x+1,cx+half), min(z+1,cz+half)
+                    if min(right-left,upper-bottom) <= .001:
+                        continue
+                    node = (x,level+1,z)
+                    if node in known or not clear(node):
+                        raise ValueError(f"stone sphere collision overlap: {sphere.key}")
+                    shape_bounds = [left-x-.5, -.5, bottom-z-.5, right-x-.5,
+                                    min(.5,sphere.height-.5), upper-z-.5]
+                    shaped.append([list(node),[round(t,4) for t in shape_bounds]])
         record = {"subject": subject.name, "parts": parts,
                   "face_offset_m": round(float(np.linalg.norm(offset)), 3)}
+        if override:
+            record["texture"]=override
         if subject.name.startswith("glyph/"):
             record["front"] = normal[:2].tolist()
         records.append(record)
     # A visual anchor may itself be in the collision volume; retain both there.
     body = {"schema": 1, "subjects": records, "solid": sorted(solid)}
+    if shaped:
+        body["shaped"]=shaped
+    if covered:
+        body["covered"]=sorted(covered)
     (mod / "landmarks.json").write_text(json.dumps(body, separators=(",", ":"), ensure_ascii=False)+"\n",
                                         encoding="utf8")
     return body

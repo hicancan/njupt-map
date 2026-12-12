@@ -12,10 +12,10 @@ from shapely.ops import unary_union
 import zstandard
 
 from src.map.authored import load_layers, origin_of, project_local
-from src.map.twin_paving import from_layers as read_paving
 from .format import ARRAYS, FORMAT, MISSING, SURFACES, VERSION
 from .grid import Grid
 from .materials import way_surface, write_materials
+from .spawn import west_approach_indices
 from .vegetation import write_vegetation
 
 LAYERS = ("campuses", "terrain", "greens", "surfaces", "sports", "ways", "waters",
@@ -44,7 +44,7 @@ def terrain(layers, grid, local):
     return g, datum, levels
 
 
-def surfaces(root, layers, grid, local, ground, levels, origin):
+def surfaces(root, layers, grid, local, ground, levels):
     surf = np.zeros(grid.shape, dtype=np.uint8)
     water = np.full(grid.shape, MISSING, dtype="<i2")
     for layer, material in (("greens", "green"), ("surfaces", "paving"), ("sports", "concrete")):
@@ -62,14 +62,6 @@ def surfaces(root, layers, grid, local, ground, levels, origin):
         spec = ways[kind]
         road = unary_union([buffer(g, spec["width_m"] / 2, cap_style="flat") for g in by_kind[kind]])
         surf[grid.mask(road)] = SURFACES.index(way_surface(kind, spec))
-    # One geographic footprint, the same one used by the detailed twin. Zone
-    # inlays and seams are finish, not another ground level. Keep any existing
-    # asphalt / steps etc. if this one-metre grid rounds an edge differently.
-    partition = read_paving(root, layers, lambda geom: project_local(geom, origin),
-                            local(layers["campuses"][0]))
-    hit = grid.mask(partition.footprint)
-    replaceable = np.isin(surf, [SURFACES.index(k) for k in ("grass", "path")])
-    surf[hit & replaceable] = SURFACES.index("paving")
     for f in layers["waters"]:
         hit = grid.mask(local(f))
         level = levels[f["properties"]["id"]]
@@ -154,7 +146,7 @@ def compile_columns(root: Path, mod: Path):
 
     grid = Grid.around(local(layers["campuses"][0]))
     ground, datum, levels = terrain(layers, grid, local)
-    surf, water = surfaces(root, layers, grid, local, ground, levels, origin)
+    surf, water = surfaces(root, layers, grid, local, ground, levels)
     bld, base, top, colour, ids, names, palette = buildings(root, layers, grid, local, ground)
     places, doors = [], []
     for layer, out in (("places", places), ("entrances", doors)):
@@ -165,14 +157,9 @@ def compile_columns(root: Path, mod: Path):
                     out.append([round(pt.x, 1), round(pt.y, 1), f["properties"].get("name", "")])
                 else:
                     out.append([int(np.floor(pt.x)), int(np.floor(pt.y))])
-    gate = next(([x, z] for x, z, name in places if name == "南门"), None)
-    if gate is None:
+    if not any(name == "南门" for _, _, name in places):
         raise ValueError("the authored south gate is missing")
-    dry = (surf != SURFACES.index("water")) & (bld == 0)
-    if not dry.any():
-        raise ValueError("the south gate has no dry spawn column")
-    d2 = (grid.xs[None, :] - gate[0]) ** 2 + (grid.zs[:, None] - gate[1]) ** 2
-    j, i = np.unravel_index(np.argmin(np.where(dry, d2, np.inf)), grid.shape)
+    j, i = west_approach_indices(grid, surf, water, bld)
     planes = (np.rint(ground), water, surf, bld, base, top, colour)
     raw = b"".join(plane.astype(dtype, copy=False).tobytes(order="C")
                    for plane, (_, _, dtype) in zip(planes, ARRAYS, strict=True))
@@ -189,6 +176,4 @@ def compile_columns(root: Path, mod: Path):
                                     encoding="utf-8", newline="\n")
     write_materials(root, mod, ids)
     write_vegetation(root, mod, layers, header, planes)
-    from .facilities import build_facilities
-    build_facilities(root, mod, layers, origin, grid, ground, surf, bld)
     return header

@@ -1,11 +1,11 @@
 -- NJUPT Xianlin campus, one node per metre, generated from njupt-map's authored layers.
 -- campus.json is the header, campus.bin the zstd column arrays written by src/world/columns.py.
 local path = core.get_modpath("campus")
+dofile(path .. "/sky.lua")
 local place_landmarks = dofile(path .. "/landmarks.lua")
 local function slurp(name)
 	local f = assert(io.open(path .. "/" .. name, "rb")); local s = f:read("*a"); f:close(); return s
 end
-local stamp_facilities = dofile(path .. "/facilities.lua")(slurp)
 local H = core.parse_json(slurp("campus.json"))
 assert(type(H) == "table" and H.format == "njupt-campus-columns" and H.version == 1, "unsupported campus column contract")
 local function exact(values, expected)
@@ -40,18 +40,6 @@ local function cell(x, z)
 	return j * W + i
 end
 
--- Stable IDs, not local array offsets or nonunique translated names. Used by
--- mapgen, the HUD, and a read-only query for consumers that need identity.
-local function building_number(i)
-    return i and u16(OFF.bld, i) or 0
-end
-campus_world = {}
-function campus_world.building_at(x, z)
-    assert(integer(x) and integer(z), "expected integer world node coordinates")
-    local k = building_number(cell(x, z))
-    return k ~= 0 and H.building_ids[k + 1] or nil
-end
-
 -- Bind appearance to stable building IDs without changing column geometry.
 local finishes = dofile(path .. "/materials.lua")(path, H)
 local C = {
@@ -59,8 +47,10 @@ local C = {
     dirt = core.get_content_id("default:dirt"), grass = finishes.grass,
     water = finishes.water, glass = finishes.glass, slab = finishes.slab,
 }
+local curtain = assert(loadfile(path .. "/curtain.lua"))(path, finishes, C.glass, C.slab, C.air)
 local SURF = finishes.ground
 local finished = dofile(path .. "/finished.lua")(path, SURF)
+local facade = dofile(path .. "/facades.lua")(path, finishes.material)
 
 local interiors, interior_base = dofile(path .. "/interiors.lua")(path, C.slab, H)
 
@@ -78,21 +68,14 @@ local function column(x, z)
 		local e = (math.min(math.max(z - Z0, 0), D - 1)) * W + math.min(math.max(x - X0, 0), W - 1)
 		return i16(OFF.ground, e), nil, 0, 0, 0, 0
 	end
-	return i16(OFF.ground, i), i16(OFF.water, i), u8(OFF.surf, i), building_number(i), interior_base[i] or i16(OFF.base, i), i16(OFF.top, i)
+	return i16(OFF.ground, i), i16(OFF.water, i), u8(OFF.surf, i), u16(OFF.bld, i), interior_base[i] or i16(OFF.base, i), i16(OFF.top, i)
 end
 
 -- is (x,y,z) on the outside of building k? true when a horizontal neighbour is not k at height y
-function campus_world.finished_top(x, z)
-    local f=finished(x,z)
-    if f then return f[3] end
-    local g,wl=column(x,z)
-    return math.max(g,wl or g)+.5
-end
-
 local function edge(k, x, y, z)
-	for _, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+	for n, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
 		local i = cell(x + d[1], z + d[2])
-		if not i or building_number(i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return true end
+		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return n <= 2 and "z" or "x" end
 	end
 	return false
 end
@@ -106,8 +89,9 @@ core.register_on_generated(function(minp, maxp, seed)
 	for z = minp.z, maxp.z do
 		for x = minp.x, maxp.x do
 			local g, wl, s, k, base, top = column(x, z)
-			local f=finished(x,z)
-			if f then g=f[1] end
+			local f = finished(x,z)
+			local profile = facade(k, x, z)
+			if f then g = f[1] end
 			local floor = g + 1
 			for y = minp.y, maxp.y do
 				local id = C.air
@@ -118,11 +102,22 @@ core.register_on_generated(function(minp, maxp, seed)
 				elseif k > 0 and y >= base and y < top then
 					local h = y - floor
 					if y == top - 1 then id = finishes.roof[k]
-					elseif y >= floor and h % STOREY == 0 then id = C.slab
-					elseif edge(k, x, y, z) then
-						if h >= 0 and h < 3 and DOOR[x .. "," .. z] then id = C.air
-						elseif h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
-						else id = finishes.wall[k] end
+					else
+						local has_slab = y >= floor and h % STOREY == 0
+						local outside
+						if profile or not has_slab then outside = edge(k, x, y, z) end
+						local is_door = outside and h >= 0 and h < 3 and DOOR[x .. "," .. z]
+						local veneer
+						if profile and outside and not is_door then
+							veneer = profile(h, top - y, outside, x, z, finishes.wall[k])
+						end
+						if veneer then id = veneer
+						elseif has_slab then id = C.slab
+						elseif is_door then id = C.air
+						elseif outside then
+							if h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
+							else id = finishes.wall[k] end
+						end
 					end
 				end
 				data[area:index(x, y, z)] = id
@@ -132,7 +127,7 @@ core.register_on_generated(function(minp, maxp, seed)
 	interiors(minp,maxp,area,data)
 	place_landmarks(data, area, minp, maxp, C.air)
 	draw_trees(data, area, minp, maxp)
-    stamp_facilities(minp,maxp,data,area,C.air)
+	curtain(minp,maxp,area,data)
 	vm:set_data(data)
 	vm:set_lighting({ day = 0, night = 0 })
 	vm:calc_lighting()
@@ -154,7 +149,7 @@ local function where(pos)
 	local x, z = math.floor(pos.x + 0.5), math.floor(pos.z + 0.5)
 	local i = cell(x, z)
 	if i then
-		local k = building_number(i)
+		local k = u16(OFF.bld, i)
 		if k > 0 then return NAMES[k + 1] end
 	end
 	local best, bd = nil, 40 * 40
