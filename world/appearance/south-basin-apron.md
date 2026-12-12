@@ -18,6 +18,11 @@ Luanti 从叠层下面读取实际的干草格与地表高程。最后一排仍�
 分开但不给任何脚高或路网变化，也不添加碰撞。Twinview 并未在本次
 单独发一个视图版本，后续可读同一作者面和材料键。
 
+池前二次校色：大面改为共用材质 `paving-weathered-warm-grey` 的暗哑
+米灰，保留原有石坪的分缝密度、UV、横向赤褐条和全部边界。只用同一
+原创石板生成器生成一张 64×64 色版，不将全校铺地统一改色。照片里
+紧靠池缘的阴影、压边立面和斑驳不作为贴图或假路坎；它们不是本轮增量。
+
 ```sh
 python -m src.world --mtg "$MINETEST_GAME" --output build/basin-apron
 python -m pytest -q tests/test_basin_aprons.py tests/test_paving_inlays.py tests/test_gateway_scene.py
