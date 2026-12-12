@@ -91,3 +91,32 @@ absolute level; the camera certificate is for shaft bearings, not grading.
 The r2 frame restores a visible strip of water in front of all six letters
 and raises the wall relative to the same coping. It does not reproduce the
 photo's exact ground projection, reflections, trees or flanking facades.
+
+## Registered trees (r3)
+
+Use the 50 registered point IDs in the same outside-fixture wedge and verify
+them against the published 1.0.26 accepted anchors. Each original point
+keeps its projected east/north, author height and crown diameter. Feet are
+seated by the existing triangulated dry surface, not the cell centre, and
+the pool and Gate solids are excluded before instancing. A fixture receipt
+reports any skipped IDs and the cause. The crop includes a safety buffer;
+50 is an instance count, not a claim that all are visible in the screenshot.
+This pass does not add the 46 other legacy placements in the area derived
+from road, shore, courtyard or green rules. Nor does it reidentify existing
+trees from a species count for a different avenue. Tower proxies and their
+materials, the terrain, both pool heights and the fixed eye are unchanged.
+
+South Gate reuses the existing instanced twig and leaf atlas with
+shape variations for registered ginkgo and willow. This does not promise
+photographic species identification. The visual intent is to recover a
+readable row of trees either side of the axis, keeping all gold characters
+visible. The whole scene is still not signed: the flanking buildings still
+need floor-line proxies and later an authored facade.
+
+```sh
+node world-three/runtime/check-gate-trees.mjs build/world-three/gate-a/stage
+```
+
+The runtime check confirms one wood and one leafy instance per registered
+ID, every trunk seat against the dry triangles, and deterministic matrix and
+geometry bytes. It is not a full route or phone-performance test.

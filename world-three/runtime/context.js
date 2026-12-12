@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { shopApronMaterial } from './shop-apron.js';
 import { paintRisers } from './riser-paint.js';
+import { plantForecourt } from './forecourt.js';
 
 export function addContext(scene, data, camera) {
   const p = data.positions_enu;
@@ -41,5 +42,7 @@ export function addContext(scene, data, camera) {
       triangles += indices.length / 3;
     }
   }
-  return { triangles };
+  const planted = data.tree_style === 'registered-gate'
+    ? plantForecourt(scene, camera, data.trees, data.tree_style) : null;
+  return { triangles, ...(planted ? { planted } : {}) };
 }

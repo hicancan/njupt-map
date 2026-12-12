@@ -212,7 +212,7 @@ def proxies(scene, area, mesh):
     return out
 
 
-def trees(scene, area, on_mesh):
+def trees(scene, area, on_mesh, *, accepts=None):
     # Use unsnapped source locations, but require the corresponding approved .26 anchor.
     points, attr = candidates(ROOT, scene.layers, tuple(scene.origin))
     records = defaultdict(list)
@@ -221,7 +221,7 @@ def trees(scene, area, on_mesh):
     result = []
     for e, _, n, index, rule, key in scene.vegetation["anchors"]:
         (point, props), = records[e, n, rule, key]
-        if not area.covers(point):
+        if not area.covers(point) or (accepts is not None and not accepts(point, props)):
             continue
         template = scene.vegetation["templates"][index - 1]
         if template["height"] != round(props["height_m"]) or template["diameter"] != round(props["crown_m"]):
