@@ -149,3 +149,11 @@ def test_dining_sign_fits_the_underside_and_bears_on_the_fascia(source):
     assert any(abs(plate[:, 2].max() - xyz[:, 2].min()) < .001 for xyz in faces)
     glyph = json.loads((ROOT / "twin/vocabulary/glyphs/dining-one-entry.json").read_bytes())
     assert glyph["text"] == "第一食堂"
+
+
+def test_dining_cantilever_clears_the_actual_raised_landing(source):
+    roof = next(s for s in building_subjects(ROOT, *source) if s.name == "canopy/仙林/一食堂")
+    profile = json.loads((ROOT / "twin/landscape/entry-steps/dining-one-west.json").read_bytes())
+    # Exterior finished grade at /01 is one metre above the modal building ground.
+    landing = 1 + profile["rises"] * profile["rise_m"]
+    assert min(a[:, 2].min() for _, a in roof.surfaces) - landing == pytest.approx(2.75)
