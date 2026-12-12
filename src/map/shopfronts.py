@@ -95,7 +95,8 @@ def _render(row, apron, backdrop, height, materials):
     # The pavement's last column stays free even at every turn in the wall.
     previous = None
     for (south, north, west, east),panel in zip(runs,row["panels"],strict=True):
-        if not isinstance(panel,dict) or panel.get("kind") not in {"display","doors"}:
+        if (not isinstance(panel,dict) or panel.get("kind") not in {"display","doors"}
+                or type(panel.get("box_sign")) is not bool):
             raise ValueError("invalid shopfront panel type")
         doors = panel["kind"] == "doors"
         a,b = panel["piers_m"]
@@ -147,13 +148,18 @@ def _render(row, apron, backdrop, height, materials):
 
         # Blank projecting sign boxes have exposed ends and a narrow trim,
         # and are behind the eave instead of replacing the eave face.
-        a, b = panel["piers_m"]
-        lo, hi = s+a+.13, n-b-.13
-        sign_x, sign_bottom = front-.19, soffit-.22
-        cuboid(part("board"), sign_x, lo, sign_bottom, front+.025, hi, soffit-.035, bottom=True)
-        cuboid(part("edge"), sign_x-.013, lo, sign_bottom-.042, front+.026, hi,
-               sign_bottom, bottom=True)
-        volumes.append((box(sign_x-.013,lo,front,hi),sign_bottom-.042,soffit))
+        if panel["box_sign"]:
+            a, b = panel["piers_m"]
+            lo, hi = s+a+.13, n-b-.13
+            sign_x, sign_bottom = front-.73, soffit-.34
+            sign_back = front-.43
+            cuboid(part("board"), sign_x, lo, sign_bottom, sign_back, hi,
+                   soffit-.06, bottom=True)
+            cuboid(part("edge"), sign_x-.013, lo, sign_bottom-.047,
+                   sign_back+.012, hi, sign_bottom, bottom=True)
+            for y0,y1 in ((lo+.12,lo+.19),(hi-.19,hi-.12)):
+                cuboid(part("edge"),sign_x+.09,y0,soffit-.07,sign_x+.16,y1,soffit)
+            volumes.append((box(sign_x-.013,lo,sign_back+.012,hi),sign_bottom-.047,soffit))
 
     # Close only opaque returns and backs, including the stepped
     # corner where a narrow door face meets the side glazing.
@@ -180,8 +186,8 @@ def _render(row, apron, backdrop, height, materials):
         volumes.append((columns[-1],sill,soffit))
 
     # A single metre-scale walkway must exist underneath the connected roof.
-    # Erode by a 0.28 m walking radius; no loose shortcuts around the columns.
-    clear_walk = plan.difference(union_all([inner,*columns])).buffer(-.28)
+    # Erode by the 0.30 m avatar half-width; no loose shortcuts around the columns.
+    clear_walk = plan.difference(union_all([inner,*columns])).buffer(-.3, join_style="mitre")
     if (clear_walk.geom_type != "Polygon" or clear_walk.is_empty
             or clear_walk.bounds[1] > plan.bounds[1]+.6
             or clear_walk.bounds[3] < plan.bounds[3]-.6):
