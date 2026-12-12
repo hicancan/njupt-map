@@ -25,15 +25,14 @@ from src.world.format import ARRAYS, FORMAT, VERSION
 LOCK = json.loads((HERE / "sources.json").read_bytes())
 LANDSCAPE = ROOT / "twin/landscape"
 LAYER_NAMES = ("campuses", "buildings", "building_forms", "entrances", "surfaces",
-               "ways", "waters", "greens", "sports", "terrain")
+               "ways", "waters", "greens", "sports", "terrain", "places")
 SITES = {"bookshop": "W1", "library-sw": "P4"}
 
 
 def verify_inputs():
     # Permit the pilot branch to advance; only its actual upstream inputs are frozen.
     inputs = [f"map/layers/{name}.geojson" for name in LAYER_NAMES] + [
-        "twin/landscape/ground.json", "twin/landscape/shopfronts.json",
-        "twin/landscape/corner-shades/library-southwest.json",
+        "twin/landscape", "twin/buildings", "src/world/vegetation.py",
         "twin/vocabulary/materials.json", "src/map/authored.py", "src/map/storey_levels.py",
         "src/map/shopfronts.py", "src/world/format.py", "uv.lock",
     ]
@@ -51,14 +50,14 @@ def packed_terrain(path):
         with zstandard.ZstdDecompressor().stream_reader(src) as stream:
             with tarfile.open(fileobj=stream, mode="r|") as tar:
                 for entry in tar:
-                    if entry.name in ("luanti/games/njupt/mods/campus/campus.json",
-                                      "luanti/games/njupt/mods/campus/campus.bin"):
-                        data[Path(entry.name).suffix] = tar.extractfile(entry).read()
-    h = json.loads(data[".json"])
+                    folder = "luanti/games/njupt/mods/campus/"
+                    if entry.name in [folder + f for f in ("campus.json", "campus.bin", "vegetation.json")]:
+                        data[Path(entry.name).name] = tar.extractfile(entry).read()
+    h = json.loads(data["campus.json"])
     if (h["format"], h["version"], h["crs"], h["arrays"]) != (
             FORMAT, VERSION, "EPSG:32650", [f"{name}:{kind}" for name, kind, _ in ARRAYS]):
         raise ValueError("unexpected published grid")
-    raw = zstandard.ZstdDecompressor().decompress(data[".bin"])
+    raw = zstandard.ZstdDecompressor().decompress(data["campus.bin"])
     count, offset = h["h"] * h["w"], 0
     planes = {}
     for name, _, dtype in ARRAYS:
@@ -67,7 +66,7 @@ def packed_terrain(path):
         offset += a.nbytes
     if offset != len(raw):
         raise ValueError("packed grid length mismatch")
-    return h, planes
+    return h, planes, json.loads(data["vegetation.json"])
 
 
 def xyz(e, n, u):
@@ -101,7 +100,7 @@ def camera(source, ground):
 
 class Scene:
     def __init__(self, pack):
-        self.header, self.planes = packed_terrain(pack)
+        self.header, self.planes, self.vegetation = packed_terrain(pack)
         self.layers = load_layers(ROOT, names=LAYER_NAMES)
         self.origin = origin_of(self.layers)
         datum, = [f["properties"]["height_m"] for f in self.layers["terrain"]
@@ -191,6 +190,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--pack", required=True, type=Path)
     p.add_argument("--out", default=ROOT / "build/world-three/truth", type=Path)
+    p.add_argument("--specs-only", action="store_true", help="skip the surrounding mesh")
     args = p.parse_args()
     verify_inputs()
     scene = Scene(args.pack)
@@ -198,6 +198,9 @@ def main():
     specs = [scene.spec(site) for site in SITES]
     for spec in specs:
         save(args.out / (spec["site_id"] + ".json"), spec)
+    if not args.specs_only:
+        from context import compile_context
+        save(args.out / "context.json", compile_context(scene, specs))
 
 
 if __name__ == "__main__":
