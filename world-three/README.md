@@ -148,3 +148,20 @@ No ground triangles, grading, collision, models, or camera change. Only the
 existing dry material faces receive the optional finish; the multipart clip
 preserves cutouts. The comparison renderer uses the same anti-aliased paving
 code as the M0 shop, with no photographic pixels or new texture requests.
+
+### Qiu Shi south study
+
+Add `--with-teach1-south` to replace the teaching wing placeholder in the
+same frozen South Gate stage. The teaching wing uses the five storey heights
+on the original building record and the existing south window sizes and bay
+rhythm from `twin/buildings/教1.json`. It has real recessed glass, horizontal
+spandrels and slender pane separators. The registered roof outline holds the
+projecting eave and an open courtyard. The scene does not add gates, stairs,
+the west magnolia entrance, an exhibition pavilion or a new collider. Untested
+sides retain the mapped neutral wall planes.
+
+Evidence: the already-used South Gate image and the already registered
+south-facing-massing assertion in `9fa72d8`. The new window reveal depth and
+end wall trims are rendered estimates, not surveyed sizes. No reserve or
+other new photo was opened; the r7 images are fixed regression only. This
+does not change the live asset lock, terrain, gate or Round Hall.

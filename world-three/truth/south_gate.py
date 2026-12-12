@@ -244,7 +244,7 @@ def registered_trees(scene, area, floor_at, collision):
     return rows, sorted(exclusions,key=lambda r:r["source_id"])
 
 
-def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False):
+def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False, teach1_south=False):
     raw = profile_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
         raise ValueError("expected the unchanged observation-signed fixed regression eye")
@@ -273,7 +273,12 @@ def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False):
     if round_hall:
         from round_hall import build_hall
         hall = build_hall(scene)
-    hosts = proxies(scene, area, mesh, authored_hosts=(HALL,) if round_hall else ())
+    authored_hosts = [HALL] if round_hall else []
+    if teach1_south:
+        from teach1_south import TEACH1, build_teach1
+        authored_hosts.append(TEACH1)
+        teach = build_teach1(scene)
+    hosts = proxies(scene, area, mesh, authored_hosts=authored_hosts)
     groups = [dict(id=k, color=scene.materials[k]["base_color"],
                    ground_triangles=ground_counts.get(k,0),
                    roughness=scene.materials[k]["roughness"], indices=v)
@@ -292,6 +297,8 @@ def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False):
     save(out/"camera.json", camera)
     if round_hall:
         save(out/"round-hall.json", hall)
+    if teach1_south:
+        save(out/"teach1-south.json", teach)
 
 
 if __name__ == "__main__":

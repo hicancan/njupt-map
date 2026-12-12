@@ -20,8 +20,8 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False):
-    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving)
+def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False, with_teach1_south=False):
+    build(pack, profile, out, round_hall=with_round_hall, plaza_paving=with_plaza_paving, teach1_south=with_teach1_south)
     glb = out/"south-gate.glb"
     compiled = compile_model(W/"authors/south_gate.py", out/"author.json", glb)
     compiled["file"] = glb.name
@@ -32,11 +32,14 @@ def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False):
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=W, text=True).strip()
     name = "context.json"
     models = [compiled]
-    if with_round_hall:
-        hall = out/"round-hall.glb"
-        report = compile_model(W/"authors/round_hall.py", out/"round-hall.json", hall)
-        report["file"] = hall.name
-        shutil.copyfile(hall, dest/hall.name)
+    for enabled, owner, script in ((with_round_hall, "round-hall", "round_hall"),
+                                   (with_teach1_south, "teach1-south", "teach1_south")):
+        if not enabled:
+            continue
+        glb = out/(owner+".glb")
+        report = compile_model(W/"authors"/(script+".py"), out/(owner+".json"), glb)
+        report["file"] = glb.name
+        shutil.copyfile(glb, dest/glb.name)
         models.append(report)
     save(dest/"manifest.json", dict(source_commit=source, models=models,
          context=dict(file=name,sha256=digest(dest/name)),
@@ -46,7 +49,7 @@ def stage(pack, profile, out, with_round_hall=False, with_plaza_paving=False):
          light=dict(sun=[-.751997179205895,.5842485587188282,.30521117951567406],
                     sunIntensity=4.4,skyIntensity=.43,
                     shadowTarget=[56,-12,773],shadowRadius=86)))
-    print(json.dumps(models if with_round_hall else compiled,sort_keys=True))
+    print(json.dumps(models if len(models)>1 else compiled,sort_keys=True))
 
 
 if __name__ == "__main__":
@@ -55,4 +58,5 @@ if __name__ == "__main__":
         p.add_argument("--"+name, required=True, type=Path)
     p.add_argument("--with-round-hall", action="store_true")
     p.add_argument("--with-plaza-paving", action="store_true")
+    p.add_argument("--with-teach1-south", action="store_true")
     stage(**vars(p.parse_args()))
