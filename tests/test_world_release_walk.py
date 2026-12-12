@@ -26,7 +26,8 @@ class TestReleaseWalk(unittest.TestCase):
             "schema": "world-walk/v1", "pass": True, "engine": "engine-version",
             "wasm_sha256": "a" * 64, "bridge_sha256": "b" * 64, "routes": {}, **identity,
         }
-        for key, id_ in zip(ROUTES, ("仙林/图书馆", "仙林/店段/末站", "仙林/一食堂/entrance/01")):
+        for key, id_ in zip(ROUTES, ("仙林/图书馆", "仙林/店段/末站", "仙林/一食堂/entrance/01",
+                                    "仙林/way/1405/西桥头北侧", "仙林/way/1073/东曲接2897")):
             def artifact(name, raw):
                 relative = f"{key}/{name}"
                 file = self.work / relative
@@ -45,7 +46,18 @@ class TestReleaseWalk(unittest.TestCase):
                                 **dict.fromkeys(FLAGS, False)})
                     for n, pos in enumerate(positions, 1)]
 
+            rows[-1] = rows[-1].replace('"up": true', '"up": false')
+            pulses = []
+            for end in range(5, 202, 4):
+                rows[end-1] = rows[end-1].replace('"up": true', '"up": false')
+                pulses.append({"first": end-3, "last": end, "ack": True, "shift_m": 2})
+            client = {"keys": [{"type": k, "trusted": True, "code": "KeyW"}
+                               for _ in pulses for k in ("keydown", "keyup")],
+                      "positions": [{"phase": "move"}]}
             self.report["routes"][key] = {
+                "client": artifact("client.json", json.dumps(client).encode()),
+                "pulse_log": artifact("pulses.json", json.dumps(pulses).encode()),
+                "raf": artifact("raf.json", b"[0]"),
                 **identity, "status": "PASS", "spawn": [48, -16.5, -829],
                 "target": {"id": id_, "evidence": "confirmed field reference",
                            "x": 48, "z": -729, "radius_m": 1.5},
@@ -67,10 +79,36 @@ class TestReleaseWalk(unittest.TestCase):
         self.report_path.write_text(json.dumps(self.report))
         self.policy_path.write_text(json.dumps(self.policy))
 
-    def test_seals_three_routes(self):
+    def test_seals_five_routes(self):
         self.save()
         result = seal(self.pack, self.report_path, SOURCE, self.work / "walk-evidence.zip", self.policy_path)
         self.assertEqual(result["status"], "passed")
+
+    def test_untrusted_key_is_rejected(self):
+        run = self.report["routes"]["roundhall"]
+        path = self.work / run["client"]["path"]
+        path.write_bytes(path.read_bytes().replace(b'"trusted": true', b'"trusted": false', 1))
+        run["client"]["sha256"] = digest(path.read_bytes())
+        self.save()
+        with self.assertRaisesRegex(ValueError, "missing trusted key"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_three_original_routes_no_longer_qualify(self):
+        for key in ("lakepath", "roundhall"):
+            self.report["routes"].pop(key)
+        self.save()
+        with self.assertRaisesRegex(ValueError, "all five named"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_both_new_routes_require_observed_corridors(self):
+        for key in ("lakepath", "roundhall"):
+            with self.subTest(route=key):
+                row = self.policy["routes"][key]
+                row["witnesses"].reverse()
+                self.save()
+                with self.assertRaisesRegex(ValueError, key + ": ordered corridor"):
+                    verify(self.pack, self.report_path, SOURCE, self.policy_path)
+                row["witnesses"].reverse()
 
     def test_missing_or_unsigned_shops_blocks_all_output(self):
         self.report["routes"]["shops"]["status"] = "UNVERIFIED"
@@ -174,6 +212,13 @@ class TestReleaseWalk(unittest.TestCase):
         resume["gap_s"] = 10.5
         resume["w_interval_s"] = .1
         walk = self.report["routes"]["axis"]
+        pulses = self.work / walk["pulse_log"]["path"]
+        presses = json.loads(pulses.read_bytes())
+        for press in presses:
+            press["first"] += len(idle)
+            press["last"] += len(idle)
+        pulses.write_bytes(json.dumps(presses).encode())
+        walk["pulse_log"]["sha256"] = digest(pulses.read_bytes())
         walk["frames"] = len(rows)
         walk["shots"][-1]["frame"] = len(rows)
         def rewrite():

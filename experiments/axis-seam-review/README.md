@@ -28,7 +28,12 @@ per line, local origin, actual W key events; the observer points the camera only
   approximate, independently approved front-of-store stop. It is neither the
   last shop nor a survey of the doorway. No POI or store sign is substituted.
 
-Use `--only axis`, `--only shops` or `--only canteen` to collect one route.
+- D / roundhall: natural South Gate approach → Round Hall waterfront → west
+  bridgehead; the final position on the approach is **not** a bridge crossing.
+- E / lakepath: south entrance → museum route → shaded north shore → eastern
+  curve at the 1073/2897 junction; this is a new session, not a canteen excerpt.
+
+Use `--only axis`, `--only shops`, `--only canteen`, `--only roundhall` or `--only lakepath` to collect one route.
 Use `--pilot-only` to stop after the first 37 m. Neither can seal a release:
 nonzero overall exit is deliberate even on a clean pilot or partial run.
 The complete walker also checks the initial segment in the same session.
@@ -52,7 +57,7 @@ No screenshot or private observation is committed here.
 
 ## Reading gate.json
 
-Exit zero only for all three PASS on one pack. Incomplete, unresolved, motion
+Exit zero only for all five PASS on one pack. Incomplete, unresolved, motion
 violations and ambiguous coverage fail closed. Do not combine route results
 from different candidate builds. Verify PNGs, JSONL and client logs by SHA-256.
 For each line, inspect the view before a stop too: with the camera against a
@@ -84,3 +89,8 @@ metre-high wall its near face may be below the bottom of the frame.
   A bridge teleport is counted as such. Unknown motion provenance is not a
   successful walk. RAF timestamps are separate from both position sources.
   Their count is **not** a measured gameplay frame rate.
+
+
+## Recheck and package
+
+From the QA checkout run `python experiments/axis-seam-review/join.py --pack "$PACK" --site "$SITE" --source "$SOURCE" --out "$NEW_DIR" RUN/gate.json`. Alternatively pass one full gate.json per separately captured route with no overlaps. A full run starts five independent browser contexts. Partial runs exit nonzero intentionally; a single line counts only when the status is PASS, reason reached, with all other lines not_run. The join compares the exact runtime, launcher, bridge, observer, driver, JSON waypoints, engine, pack and source pins before validating the separately authored corridor policy. Every walk needs a continuous collision trace and trusted W-key events; no historical trail substitution or re-use of a shared prefix. The resulting `walk-evidence.zip` preserves trace, PNG, pulse, client and RAF paths verbatim for offline rechecking. Unzip into a new directory and rerun `src.world.release_walk` with the archived `walk-gate.json`, known independent `world/five-route-policy.json`, and exact matching source/pack. Never trust an arbitrary archive as policy input.

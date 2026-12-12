@@ -22,7 +22,7 @@ from playwright.async_api import async_playwright
 
 HERE = Path(__file__).resolve().parent
 FLAGS = ("wet", "flight", "jump", "teleport", "collision", "stalled", "unsupported")
-ORDER = ("axis", "canteen", "shops")
+ORDER = ("axis", "canteen", "shops", "roundhall", "lakepath")
 PROBE = """<!doctype html><meta charset=utf-8><body style="margin:0">
 <iframe src="runtime.html" style="width:100vw;height:100vh;border:none"></iframe>
 <script>
@@ -282,6 +282,10 @@ async def walk(browser, url, data, out, name, pilot_only=False):
             )
         elif name == "shops":
             pauses.extend([(-543, -532, "grade-2"), (-513, -506, "turn"), (-501, -494, "park")])
+        landmarks = {
+            "roundhall": [(84, "waterfront"), (113, "approach"), (124, "west-ramp")],
+            "lakepath": [(80, "turn"), (113, "bend"), (148, "canopy"), (181, "east-curve")],
+        }.get(name, [])
         pulses = []
         data["motion_mode"] = "physical-w-pulses-with-release-observation"
         data["nominal_hold_ms"] = 235
@@ -304,7 +308,7 @@ async def walk(browser, url, data, out, name, pilot_only=False):
                     flush=True,
                 )
                 checkpoint = time.monotonic()
-            if row["final"] and horizontal(row["pos"], dest) < 2.15:
+            if row["final"] and horizontal(row["pos"], dest) < min(2.15, target["radius_m"] - .25):
                 reason = "reached"
                 break
             if (
@@ -313,6 +317,8 @@ async def walk(browser, url, data, out, name, pilot_only=False):
                 and not any(sc["kind"] == "park-exit" for sc in screenshots)
             ):
                 await shot("park-exit")
+            if landmarks and row["pos"][0] > landmarks[0][0]:
+                await shot(landmarks.pop(0)[1])
             if pauses and pauses[0][0] < row["pos"][2] < pauses[0][1]:
                 await shot(pauses.pop(0)[2])
             if (
@@ -558,9 +564,12 @@ async def run(args, temp, srv, gate):
                         "official_mapped_forecourt",
                     } or not target.get("evidence"):
                         raise ValueError("unconfirmed shopfront or forecourt")
+                elif name in ("roundhall", "lakepath"):
+                    if not target.get("evidence") or spec["points"][-1] != [target["x"], target["z"]]:
+                        raise ValueError("unsigned path end or endpoint mismatch")
                 elif doors[target["id"]] != target["lnglat"]:
                     raise ValueError("target moved; recheck route against authored entrance")
-                pts = routes["common"] + spec["points"]
+                pts = routes["common"][:spec.get("common_points")] + spec["points"]
                 if not 0 < target["radius_m"] <= 3 or not pts:
                     raise ValueError("missing verified route or excessive radius")
                 report.update(ways=spec["ways"], waypoints=pts)

@@ -1,4 +1,4 @@
-"""Seal the three mandatory keyboard-only runtime walks for an exact world pack."""
+"""Seal the five mandatory keyboard-only runtime walks for an exact world pack."""
 import argparse
 from hashlib import sha256
 import json
@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 import re
 import zipfile
 
-ROUTES = ("axis", "shops", "canteen")
+ROUTES = ("axis", "shops", "canteen", "roundhall", "lakepath")
 FORBIDDEN = ("wet", "flight", "jump", "teleport", "unsupported")
 FLAGS = (*FORBIDDEN, "collision", "stalled")
 DIRECTION = ("up", "down", "left", "right")
@@ -19,6 +19,8 @@ SPAWN = (48.0, -829.0)  # published South Gate start, in world-engine coordinate
 TARGETS = {
     "axis": {"仙林/图书馆", *[f"仙林/图书馆/entrance/{n:02d}" for n in (1, 2, 3)]},
     "canteen": {"仙林/一食堂/entrance/01"},
+    "roundhall": {"仙林/way/1405/西桥头北侧"},
+    "lakepath": {"仙林/way/1073/东曲接2897"},
 }
 
 
@@ -96,6 +98,8 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
             reported = row["w_interval_s"]
             check(exact_number(reported) and abs(reported - forward_run) < 1e-5,
                   prefix + f"input-time total differs in frame {number}")
+        check(not any(row.get(k) for k in ("unknown", "gap_warning", "sweep_unverified")),
+              prefix + f"unreliable support or motion in frame {number}")
         check(all(type(row.get(k)) is bool for k in FLAGS),
               prefix + f"malformed runtime flags in frame {number}")
         for flag in FLAGS:
@@ -137,19 +141,46 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
           prefix + "reported distance was not traced from walking input")
     check(tallies == {k: counts[k] for k in FLAGS}, prefix + "trace and collision totals disagree")
     witness_trace(rows, gates, prefix)
+    return rows
+
+
+def verify_pulses(rows, client, pulses, prefix):
+    keys, positions = client.get("keys"), client.get("positions")
+    check(isinstance(pulses, list) and bool(pulses)
+          and isinstance(keys, list) and len(keys) == 2 * len(pulses)
+          and all(k.get("type") == ("keydown", "keyup")[i % 2]
+                  and k.get("code") == "KeyW" and k.get("trusted") is True
+                  for i, k in enumerate(keys)), prefix + "missing trusted key events")
+    check(isinstance(positions, list) and any(p.get("phase") == "move" for p in positions)
+          and all(p.get("phase") != "teleport" for p in positions),
+          prefix + "invalid client motion")
+    previous = 0
+    for press in pulses:
+        first, last = press.get("first"), press.get("last")
+        check(type(first) is int and type(last) is int and 1 < first <= last <= len(rows)
+              and first > previous and press.get("ack") is True,
+              prefix + "incomplete keyboard evidence")
+        start, end = rows[first-2]["pos"], rows[last-1]["pos"]
+        shift = hypot(start[0]-end[0], start[2]-end[2])
+        check(shift <= 2 and exact_number(press.get("shift_m"))
+              and abs(press["shift_m"] - shift) < 1e-5
+              and not rows[last-1]["controls"]["up"]
+              and any(row["controls"]["up"] or row.get("delta_m", 0) > .001
+                      for row in rows[first-1:last]), prefix + "pulse displacement mismatch")
+        previous = last
 
 
 def verify(pack, receipt, source, policy):
     plan_raw = policy.read_bytes()
     plan = json.loads(plan_raw)
     check(plan.get("schema") == "world-walk-policy/v1" and set(plan.get("routes", {})) == set(ROUTES),
-          "independently reviewed three-route policy is required")
+          "independently reviewed five-route policy is required")
     check(plan["routes"]["shops"].get("target") is not None,
           "shops: independently verified endpoint is not configured")
     pack_hash = digest(pack.read_bytes())
     report = json.loads(receipt.read_bytes())
     check(report.get("schema") == "world-walk/v1" and report.get("pass") is True,
-          "all three runtime walks must pass")
+          "all five runtime walks must pass")
     check(report.get("pack_sha256") == pack_hash and report.get("source_commit") == source,
           "walks were not run on the exact pack and source")
     check(re.fullmatch(r"[0-9a-f]{40}", source), "full source commit required")
@@ -157,7 +188,7 @@ def verify(pack, receipt, source, policy):
         check(re.fullmatch(SHA, report.get(pin, "")), f"missing runtime pin: {pin}")
     check(isinstance(report.get("engine"), str) and report["engine"].strip(), "engine pin absent")
     routes = report.get("routes", {})
-    check(set(routes) == set(ROUTES), "exactly the axis, shops and canteen walks are required")
+    check(set(routes) == set(ROUTES), "all five named walks are required")
     evidence = {"walk-gate.json": receipt.read_bytes(), "walk-policy.json": plan_raw}
     for key in ROUTES:
         walk = routes[key]
@@ -197,9 +228,17 @@ def verify(pack, receipt, source, policy):
               prefix + "entered water, flew, jumped, teleported, or lost solid support")
         check(all(type(counts.get(k)) is int and 0 <= counts[k] <= frames
                   for k in ("collision", "stalled")), prefix + "collision/stall record missing")
+        check(counts["stalled"] == 0, prefix + "sustained stop")
         _, trace = capture(receipt.parent, walk.get("trace", {}), ".jsonl")
-        verify_trace(trace, frames, start, end, counts, distance, prefix, approved["witnesses"])
-        evidence[f"{key}/collision.jsonl"] = trace
+        rows = verify_trace(trace, frames, start, end, counts, distance, prefix, approved["witnesses"])
+        evidence[walk["trace"]["path"]] = trace
+        logs = {}
+        for kind in ("client", "pulse_log", "raf"):
+            _, raw = capture(receipt.parent, walk.get(kind, {}), ".json")
+            logs[kind] = json.loads(raw)
+            evidence[walk[kind]["path"]] = raw
+        check(isinstance(logs["raf"], list) and bool(logs["raf"]), prefix + "empty RAF log")
+        verify_pulses(rows, logs["client"], logs["pulse_log"], prefix)
         kinds = set()
         for shot in walk.get("shots", []):
             kind = shot.get("kind", "")
@@ -211,7 +250,7 @@ def verify(pack, receipt, source, policy):
             check(len(raw) >= 33 and raw.startswith(PNG + b"\x00\x00\x00\x0dIHDR")
                   and min(struct.unpack(">II", raw[16:24])) >= 180
                   and b"IEND" in raw[-12:-4], prefix + "invalid runtime PNG")
-            evidence[f"{key}/{kind}.png"] = raw
+            evidence[shot["path"]] = raw
             kinds.add(kind)
         check({"start", "end"} <= kinds, prefix + "spawn and arrival screenshots required")
     return evidence
