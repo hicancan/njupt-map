@@ -31,7 +31,7 @@ def apron(root):
                      for f in layers[name] if f["geometry"] and local(f).intersects(field))
     # Keep the earlier witnessed islands at their original survey boundary.
     protected.extend(local(f).buffer(.91) for f in layers["surfaces"]
-                     if f["properties"]["id"]!=SURFACE and f["geometry"] and local(f).intersects(field))
+                     if f["properties"]["id"]=="仙林/surfaces/036" and f["geometry"] and local(f).intersects(field))
     candidate=field.intersection(box(25,-899,93,-871)).difference(union_all(protected))
     if candidate.geom_type not in {"Polygon","MultiPolygon"} or not 285 < candidate.area < 520:
         raise ValueError(f"unrecognized near plaza boundary: {candidate.geom_type} {candidate.area:.3f}")
