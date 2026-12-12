@@ -61,3 +61,34 @@ def test_outward_entrance_rejected():
     spec["inward_grid_deg"] += 180
     with pytest.raises(ValueError, match="outside its building"):
         furnish(spec, door, origin, project_local(shape(building["geometry"]), origin))
+
+
+def test_reveal_is_local_to_mapped_dry_first_storey_door_and_splits_the_drop(hall):
+    from src.world.dining_halls import hall_portal
+    from src.world.format import MISSING
+
+    # Centred on the mapped /01 cell; this is the packed, oblique voxel wall.
+    rows = np.zeros((7, 7), dtype=int)
+    rows[:, 4:] = 1
+    rows[4:, 3] = 1
+    fields = dict(building=rows, water=np.full_like(rows, MISSING),
+                  ground=np.full_like(rows, -17), top=np.full_like(rows, -3))
+    header = dict(x0=230, z0=-557, w=7, h=7, building_ids=["", hall.building],
+                  doors=[[233, -554]])
+
+    def derive(landing=-15., taken=()):
+        return hall_portal(hall, header, fields, np.full_like(rows, -16),
+                           lambda pos: False, taken, -16, {(233, -554): landing})
+
+    assert derive() == [[233, -553, 1, .25], [234, -555, 1, .25], [234, -554, 1, .25]]
+    assert -12.5 - (-15.) == hall.opening_m[1]
+    with pytest.raises(ValueError, match="landing"):
+        derive(-14.875)
+    with pytest.raises(ValueError, match="occupied"):
+        derive(taken={(234, -13, -554)})
+    fields["water"][3, 4] = -15
+    with pytest.raises(ValueError, match="wet"):
+        derive()
+    header["doors"] = []
+    with pytest.raises(ValueError, match="mapped door"):
+        derive()

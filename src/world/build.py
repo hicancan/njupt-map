@@ -87,7 +87,6 @@ def build(root: Path, output: Path, mtg: Path | None):
         compile_plan(root, mod)
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
-        add_halls(root, mod, meta, interiors)
         build_curtain(root, mod, meta, interiors)
         from .passage_grade import write_passages
         write_passages(root, mod, meta)
@@ -95,6 +94,7 @@ def build(root: Path, output: Path, mtg: Path | None):
         finish_marked_roads(root, mod, meta)
         from .entry_steps import finish_entries
         finish_entries(root, mod, meta)
+        add_halls(root, mod, meta, interiors)
         build_bridge(root, mod, meta)
         require_open_spawn(mod, meta)
         if files is not None:

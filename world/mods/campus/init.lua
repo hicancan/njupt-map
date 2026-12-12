@@ -2,7 +2,7 @@
 -- campus.json is the header, campus.bin the zstd column arrays written by src/world/columns.py.
 local path = core.get_modpath("campus")
 dofile(path .. "/sky.lua")
-local place_landmarks = dofile(path .. "/landmarks.lua")
+local place_landmarks, entry_reveals = dofile(path .. "/landmarks.lua")
 local function slurp(name)
 	local f = assert(io.open(path .. "/" .. name, "rb")); local s = f:read("*a"); f:close(); return s
 end
@@ -107,14 +107,17 @@ core.register_on_generated(function(minp, maxp, seed)
 						local has_slab = y >= floor and h % STOREY == 0
 						local outside
 						if profile or not has_slab then outside = edge(k, x, y, z) end
-						local is_door = outside and h >= 0 and h < 3 and DOOR[x .. "," .. z]
+						local key = outside and h >= 0 and h <= 3 and (x .. "," .. z)
+						local portal = key and DOOR[key] and entry_reveals[key]
+						local raised = portal and portal.owner == k
+						local is_door = key and DOOR[key] and (h < 3 or raised)
 						local veneer
 						if profile and outside and not is_door then
 							veneer = profile(h, top - y, outside, x, z, finishes.wall[k])
 						end
 						if veneer then id = veneer
 						elseif has_slab then id = C.slab
-						elseif is_door then id = C.air
+						elseif is_door then id = (raised and h == 1 and portal.sill) or C.air
 						elseif outside then
 							if h % STOREY >= 1 and h % STOREY <= 2 and (x + z) % 3 ~= 0 then id = C.glass
 							else id = finishes.wall[k] end

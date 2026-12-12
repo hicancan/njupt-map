@@ -55,7 +55,27 @@ for _, q in pairs(shaped) do
     })
     insert(q[2], core.get_content_id(name))
 end
-return function(data, area, lo, hi, air)
+local reveals, sills = {}, {}
+for _, row in ipairs(h.entry_reveals or {}) do
+    local x, z, owner, rise = row[1], row[2], row[3], row[4]
+    local where = x .. "," .. z
+    assert(not reveals[where] and rise >= 0 and rise <= .25, "invalid entrance sill")
+    if rise > 0 and not sills[rise] then
+        local name = "campus:entry_sill_" .. math.floor(16*rise+.5)
+        local box = {-.5,-.5,-.5,.5,rise-.5,.5}
+        core.register_node(name, {
+            description="Stone entry sill", tiles={"campus_mat_paving_warm_stone.png"},
+            drawtype="nodebox", node_box={type="fixed",fixed=box},
+            walkable=true, collision_box={type="fixed",fixed=box},
+            pointable=false, diggable=false, paramtype="light",
+            groups={not_in_creative_inventory=1}, is_ground_content=false,
+            sounds=default.node_sound_stone_defaults(),
+        })
+        sills[rise] = core.get_content_id(name)
+    end
+    reveals[where] = {owner=owner, sill=sills[rise]}
+end
+local function apply(data, area, lo, hi, air)
 	for bz = math.floor(lo.z/16), math.floor(hi.z/16) do
 		for by = math.floor(lo.y/16), math.floor(hi.y/16) do
 			for bx = math.floor(lo.x/16), math.floor(hi.x/16) do
@@ -74,3 +94,4 @@ return function(data, area, lo, hi, air)
 		end
 	end
 end
+return apply, reveals
