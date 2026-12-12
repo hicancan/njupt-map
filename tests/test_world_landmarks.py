@@ -115,8 +115,8 @@ def test_west_dining_canopy_is_cantilevered_from_the_mapped_door(source):
     wall = next(local(shape(f["geometry"])) for f in layers["building_forms"]
                 if f["properties"]["id"] == "form/仙林/一食堂/0")
     # Do not promote other entrances with posts to non-colliding trim.
-    roof, = (s for s in building_subjects(ROOT, *source) if s.name.startswith("canopy/"))
-    assert roof.owner == "仙林/一食堂"
+    roof, = (s for s in building_subjects(ROOT, *source) if s.name == "canopy/仙林/一食堂")
+    assert roof.owner == "仙林/一食堂" and roof.entry_attachment
     assert not (roof.blocks or roof.supports)
     for material, xyz in roof.surfaces:
         assert material == "lacquer-vermilion"
@@ -133,6 +133,7 @@ def test_dining_sign_fits_the_underside_and_bears_on_the_fascia(source):
     items = {s.name: s for s in building_subjects(ROOT, *source)}
     roof = items["canopy/仙林/一食堂"]
     sign = items["glyph/dining-one-entry"]
+    assert sign.entry_attachment
     ((_, letters),) = sign.surfaces
     a, b, c = letters[:3]
     normal = np.cross(b - a, c - a)

@@ -52,6 +52,7 @@ class Subject:
     paving_panel: Panel | None = None
     basin_apron: BasinApron | None = None
     sphere: Sphere | None = None
+    entry_attachment: bool = False
 
 
 def referenced(node, keys):
@@ -138,10 +139,11 @@ def building_subjects(root, layers, local, vocabulary):
                 rows.append((model["materials"]["slab"], xyz))
             if not rows:
                 raise ValueError(f"{owner}: no suspended canopy at mapped entrance")
-            yield Subject("canopy/" + owner, rows, owner)
+            yield Subject("canopy/" + owner, rows, owner, entry_attachment=True)
         for key in sorted(refs):
             part = built.unique["glyph:" + key]
-            yield Subject("glyph/" + key, [(signs[key].material, np.array(part.positions))], owner)
+            yield Subject("glyph/" + key, [(signs[key].material, np.array(part.positions))], owner,
+                          entry_attachment=bool(entrances))
         for n, feature in enumerate(g.get("features", [])):
             if feature.get("kind") == "colonnade" and feature.get("roof_sign"):
                 gate = building.Built(owner)
@@ -398,7 +400,11 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     ground, water, building_ids, base, top = (planes[k] for k in ("ground","water","building","base","top"))
     local = lambda geom: project_local(geom, origin)
     vocab = {key: read(root / f"twin/vocabulary/{key}.json") for key in ("materials", "components")}
-    subjects = [*building_subjects(root, layers, local, vocab), *landscape_subjects(root, layers, local, vocab)]
+    # Keep the existing mesh and palette indices stable. A new portico in
+    # a building sorting before the gates must not rename their packed assets.
+    buildings = list(building_subjects(root, layers, local, vocab))
+    subjects = [s for s in buildings if not s.entry_attachment]
+    subjects.extend(landscape_subjects(root, layers, local, vocab))
     subjects.extend(Subject(w.name, [(m,np.asarray(a)) for m,a in w.surfaces.items()],
                             wet_support=w) for w in basin_walls(root,layers,local))
     subjects.extend(canopy_subjects(root, layers, local))
@@ -411,6 +417,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(Subject(f"sphere/{q.key}", [(q.material, np.asarray(q.mesh().positions))],
                             sphere=q)
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
+    subjects.extend(s for s in buildings if s.entry_attachment)
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.gatehouse or s.basin_apron for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
