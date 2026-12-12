@@ -208,3 +208,24 @@ Comparisons use `teach2-south-notch`, the same diagnostic eye on way 1233 both
 with and without the optional model. It is not the reference panorama's pose.
 The two approved crops in `dc57389` are one capture; use them for author
 reference only, not blind evaluation. The old fixed `nmwai` camera stays frozen.
+
+### Teach2 /04 exterior controller handoff
+
+Build `2a1da50` with the gate flags above **and**
+`--with-teach1-west --with-teach2-south`. Then run the route audit from the
+handoff source against that build directory, using the exact same pack and
+profile:
+
+```sh
+python world-three/tools/audit_teach2_approach.py --pack "$PACK" --profile "$PROFILE" \
+  --build "$GATE_STAGE_BUILD" --out build/world-three/teach2-exterior.json
+```
+
+The receipt locks each stage file, the source commit, input hashes and exact
+waypoints. Coordinates are east/up/south metres; waypoint Y is the support
+surface, not eye height. The stop is 2 m **before** door /04. The route check
+clips dry emitted triangles to a 0.35 m radius strip, tests continuity along
+the centreline and checks a 2.0 m body against known mapped obstructions.
+The receipt is static geometry, not permission to walk service ways, proof
+an unobserved canopy is clear, a product-controller walk, or performance
+sign-off. Do not mix these hashes into the runtime solar A/B stage.
