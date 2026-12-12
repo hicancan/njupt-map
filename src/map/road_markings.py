@@ -13,6 +13,7 @@ class Crossing:
     axis: LineString
     stripes: tuple
     grade_radius: float
+    joins: tuple
 
 
 def crossing(row, anchors):
@@ -35,7 +36,10 @@ def crossing(row, anchors):
     for f in m:
         p = axis.interpolate(f, normalized=True)
         bars.append(LineString([(p.x-sx,p.y-sz),(p.x+sx,p.y+sz)]).buffer(paint/2,cap_style="flat"))
-    return Crossing(row["id"],axis,tuple(bars),radius)
+    ties = tuple(row.get("dry_tie_ways", ()))
+    if len(ties) != len(set(ties)):
+        raise ValueError("crossing has duplicate approach ties")
+    return Crossing(row["id"],axis,tuple(bars),radius,ties)
 
 
 def authored_crossings(root, layers, local):

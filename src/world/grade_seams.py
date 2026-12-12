@@ -6,8 +6,8 @@ def neighbours(x,z):
     return ((x-1,z),(x+1,z),(x,z-1),(x,z+1))
 
 
-def envelope(cells, seeds, direction, step):
-    """Min or max cone propagated in Manhattan length over same-class cells."""
+def envelope(cells, seeds, direction, step, *, edge_cost=None):
+    """Min or max cone over same-class cells; optional tighter edge weights."""
     q, pending, causes = {}, [], {}
     for point,bound,outside in seeds:
         b=direction*bound
@@ -20,7 +20,7 @@ def envelope(cells, seeds, direction, step):
         if value!=q[p]:continue
         for other in neighbours(*p):
             if cells.get(other)!=cells[p]:continue
-            d=value+step
+            d=value+(edge_cost(p,other) if edge_cost else step)
             if d<q.get(other,float('inf')):
                 q[other]=d
                 causes[other]=causes[p]

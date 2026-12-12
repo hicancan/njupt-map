@@ -104,6 +104,7 @@
       ],
       "id": "仙林/南门车行口/斑马线",
       "dry_grade_radius_m": 11,
+      "dry_tie_ways": ["仙林/way/0853", "仙林/way/1781", "仙林/way/1780"],
       "basis": {
         "panorama": "xl_air_nanmen/d",
         "ground": "xl_gro_nm/b",

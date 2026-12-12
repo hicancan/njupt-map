@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 from PIL import Image, ImageColor
-from shapely import contains_xy
+from shapely import contains_xy, union_all
 from shapely.geometry import shape
 
 from src.map.authored import load_layers, project_local
@@ -19,7 +19,7 @@ MAX_EDGE = 3   # globally at snapped fixed boundaries; separately verify swept r
 INK_SAMPLES = 8
 
 
-def settled_tops(cells, surface, asphalt, target):
+def settled_tops(cells, surface, asphalt, target, approach=()):
     """Nearest raw grade under immutable outside anchors and strict dry edge bounds.
 
     Grade is in eighth-metres. The min/max Lipschitz envelopes include every
@@ -27,23 +27,26 @@ def settled_tops(cells, surface, asphalt, target):
     """
     if not cells:
         raise ValueError("marking has no dry asphalt domain")
+    def road_edge(p,n):
+        return 1 if p in approach and n in approach else MAX_EDGE
+
     seeds = []
     for p in cells:
         old = surface(p)
         for n in neighbours(*p):
             if n not in cells:
                 other = surface(n)
-                edge = MAX_EDGE if asphalt(n) else max(MAX_EDGE, abs(old-other))
+                edge = road_edge(p,n) if asphalt(n) else max(MAX_EDGE, abs(old-other))
                 seeds.append((p, other, edge, n))
-    hi, _ = envelope(cells, [(p,h+d,n) for p,h,d,n in seeds], 1, MAX_EDGE)
-    lo, _ = envelope(cells, [(p,h-d,n) for p,h,d,n in seeds], -1, MAX_EDGE)
+    hi, _ = envelope(cells, [(p,h+d,n) for p,h,d,n in seeds], 1, MAX_EDGE, edge_cost=road_edge)
+    lo, _ = envelope(cells, [(p,h-d,n) for p,h,d,n in seeds], -1, MAX_EDGE, edge_cost=road_edge)
     if len(lo)!=len(cells) or any(lo[p]>hi[p] for p in cells):
         raise ValueError("crossing support cannot join its unchanged outside grade")
     tops = {p: max(lo[p],min(hi[p],target(p))) for p in cells}
     for p,h in tops.items():
         for n in neighbours(*p):
             ny = tops.get(n, surface(n))
-            allowed = MAX_EDGE if asphalt(n) else max(MAX_EDGE, abs(surface(p)-surface(n)))
+            allowed = road_edge(p,n) if asphalt(n) else max(MAX_EDGE, abs(surface(p)-surface(n)))
             if abs(h-ny)>allowed:
                 raise ValueError("crossing creates a new abrupt edge")
     return tops
@@ -71,7 +74,7 @@ def finish_marked_roads(root, mod, header):
     if not (root/"twin/landscape/road-markings.json").is_file():
         return
     path = mod/"finished.json"
-    layers = load_layers(root,names=("campuses","terrain","places"))
+    layers = load_layers(root,names=("campuses","terrain","places","ways"))
     o = header["origin_easting_northing"]
     local = lambda geom: project_local(geom,o)
     specs = list(authored_crossings(root,layers,local))
@@ -104,6 +107,9 @@ def finish_marked_roads(root, mod, header):
     blocked.update((p["pos"][0],p["pos"][2]) for s in landmarks["subjects"] for p in s["parts"])
     blocked.update((x,z) for x,_,z,*_ in json.loads((mod/"vegetation.json").read_bytes())["anchors"])
     blocked.update((x,z) for x,z,_,_ in existing["columns"])
+    ways={f["properties"]["id"]:(f["properties"]["kind"],local(shape(f["geometry"])))
+          for f in layers["ways"] if f["geometry"]}
+    road_rules=json.loads((root/"twin/landscape/ground.json").read_bytes())["ways"]
     for item in specs:
         domain=item.axis.buffer(item.grade_radius)
         m=g.mask(domain)
@@ -111,7 +117,17 @@ def finish_marked_roads(root, mod, header):
                if asphalt((i+g.x0,j+g.z0))}
         if any(p in blocked for p in cells):
             raise ValueError(f"{item.key}: marked road overlaps earlier finished ground or structure")
-        tops=settled_tops(cells,surface,asphalt,lambda p:int(round((raw[idx(p)]+.5)*8)))
+        ties=[]
+        for key in item.joins:
+            kind, way = ways[key]
+            rule=road_rules[kind]
+            if rule["material"]!="asphalt" or not way.intersects(domain):
+                raise ValueError(f"{item.key}: approach {key} is not a current authored road tie")
+            ties.append(way.buffer(min(1.5, rule["width_m"]/2), cap_style="flat"))
+        actual_width=g.mask(union_all(ties).intersection(domain.buffer(2)))
+        approach={(int(i)+g.x0,int(j)+g.z0) for j,i in zip(*np.nonzero(actual_width),strict=True)}
+        tops=settled_tops(cells,surface,asphalt,
+                          lambda p:int(round((raw[idx(p)]+.5)*8)),approach)
         paint={}
         for bar in item.stripes:
             x0,z0,x1,z1=bar.bounds
