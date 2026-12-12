@@ -126,3 +126,18 @@ uv run --locked python -m src.world.release_diff \
 并在 Release 说明里交代。重命名也要说明旧路径为何消失。包内既有
 `campus.bin`、`facades.json`、`landmarks.json`、`curtain.json` 必须保留为非空普通文件。
 清单核对不替代实际画面、行走或性能复验。
+
+此外，必须核验同一个最终包的模组启用状态。启动实际 Luanti 会话，记录
+包 SHA-256、已加载模组清单（`loaded_mods`）和有指纹守卫的实际启用清单
+（`active_mods`），保留原生和网页运行日志，然后运行：
+
+```sh
+uv run --locked python -m src.world.release_runtime \
+  --pack build/world/world.pack --runtime build/qa/runtime.json \
+  --log build/qa/native.log --log build/qa/browser.log --receipt build/qa/release-runtime.json
+```
+
+凡修改 `campus.bin`、`campus.json` 或 `finished.json`，先在最终地面逐条复验
+活动路线（连续脚底支撑、横向与前进高差、通行空间），再用 `derive_mobility.build`
+重新生成路线及指纹，最后对重新打包的实际内容重跑上述验证。不能靠手改散列或
+关闭检查恢复活动。新增依赖散列的模组须在发布守卫声明依赖及启用证据。
