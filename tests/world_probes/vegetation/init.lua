@@ -1,6 +1,10 @@
 -- Install ONLY in a new test world's worldmods/vegetation_probe. Exits after writing a node dump.
 local lo = {x=40,y=-24,z=-472}
 local hi = {x=149,y=17,z=-352}
+if core.settings:get_bool("north_lakepath_probe") then
+    lo = {x=69,y=-20,z=-624}
+    hi = {x=212,y=4,z=-548}
+end
 local slot = {}
 for i, name in ipairs({"campus:mat_bark", "campus:mat_foliage", "campus:mat_foliage_autumn_gold"}) do
     slot[core.get_content_id(name)] = i

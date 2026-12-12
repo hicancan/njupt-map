@@ -52,12 +52,20 @@ def audit(mod, save, out):
                 col = expect[low-y0:high-y0+1,zz-z0,xx-x0]
                 col[col == 0] = palette[t["materials"][slot-1]]
     diff = np.count_nonzero(expect != actual)
+    # Inspect the native nodes independently. Leaves are solid for movement:
+    # even matching geometry must not introduce a path trunk or a low canopy.
+    s = np.s_[z0-h["z0"]:z1-h["z0"]+1, x0-h["x0"]:x1-h["x0"]+1]
+    iy, iz, ix = np.nonzero((actual != 0) & (surface[s] == path_index))
+    clearance = y0 + iy - ground[s][iz, ix] - 1
+    if np.any(actual[iy, iz, ix] == 1) or np.any(clearance < 5):
+        raise ValueError("vegetation probe: path trunk or canopy below five metres")
     stats = {"roi":roi, "tested_voxels":actual.size, "tree_voxels":int(np.count_nonzero(actual)),
+             "path_canopy_voxels":len(iy), "path_canopy_columns":len(set(zip(ix, iz))),
+             "path_headroom_min_m":int(clearance.min()) if len(iy) else None,
              "mismatches":int(diff), "nodes":dict(sorted(Counter(actual.ravel().tolist()).items()))}
     out.mkdir(parents=True, exist_ok=True)
     (out/"vegetation-native.json").write_text(json.dumps(stats,indent=2)+"\n",encoding="utf-8")
     # The ground is context from the archive; tree colours and heights here are engine readback.
-    s = np.s_[z0-h["z0"]:z1-h["z0"]+1,x0-h["x0"]:x1-h["x0"]+1]
     base = np.array([[172,183,150],[159,179,142],[194,187,171],[168,165,156],
                      [115,118,113],[182,175,154],[153,148,137],[118,160,177]], dtype=np.uint8)[surface[s]].copy()
     base[building[s]>0] = [205,196,178]
@@ -72,7 +80,7 @@ def audit(mod, save, out):
     plate = Image.new("RGB",(image.width,image.height+52),"#FAFAF5")
     plate.paste(image,(0,52))
     d = ImageDraw.Draw(plate)
-    d.text((10,5),"XIANLIN  /  EAST TEACHING GARDEN",fill="#243D31")
+    d.text((10,5),f"XIANLIN  /  X {x0}..{x1}   Z {z0}..{z1}",fill="#243D31")
     d.text((10,20),f"Luanti node readback   |   {stats['tree_voxels']:,} tree voxels   |   {diff} mismatches",fill="#344B40")
     d.text((10,34),"North up   /   one cell = 1 m   /   ground from authored layers",fill="#536459")
     plate.save(out/"vegetation-native.png")
