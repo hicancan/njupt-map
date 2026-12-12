@@ -491,6 +491,13 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                 raise ValueError("sign cannot clear its voxel facade within 3 m: " + subject.name)
         groups = defaultdict(lambda: defaultdict(list))
         texcoords = defaultdict(lambda: defaultdict(list))
+        # Alpha and light emission are node-wide in the engine. Keep the
+        # transparent pane separate from the six opaque shell finishes and
+        # from the warm lamp, so neither the trim nor the roof becomes lit.
+        passes = {}
+        if isinstance(subject.site_shell, Shopfront):
+            shop = subject.site_shell
+            passes = {shop.glazing: "glass", shop.lamp: "lamp", shop.lining: "lining"}
         for mat, a in subject.surfaces:
             triangles = (a + offset + np.array([-.5, -.5, level+.5])).reshape((-1, 3, 3))
             uv_m = (np.asarray(tiled_uv[mat]).reshape((-1,3,2))
@@ -498,7 +505,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             for tri, uv in zip(triangles,uv_m,strict=True):
                 # Each small source is mapblock-local so distant mapblocks cannot cull a sign.
                 e, n, u = tri.mean(axis=0)
-                key = math.floor(e/8),math.floor(n/8),math.floor(u/8)
+                key = math.floor(e/8),math.floor(n/8),math.floor(u/8),passes.get(mat, "")
                 groups[key][mat].append(tri)
                 if uv is not None:
                     texcoords[key][mat].append(uv)
@@ -529,10 +536,18 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             destination = mod/"models"/(model+".obj")
             if tiled_uv:
                 faces,mats = write_tiled_obj(destination,rows,pos,texcoords[key])
-                # Colour the windows without making new sightlines into the staff volume.
-                tiles = [material_tiles[k]["texture"] + ("^[noalpha" if material_tiles[k]["kind"]=="glass" else "")
-                         for k in mats]
-                parts.append({"model":model,"pos":list(pos),"triangles":faces,"tiles":tiles})
+                # All previously opaque glazing stays opaque. The shop glass
+                # has an actual closed display behind it, not an empty shell.
+                options = {}
+                if key[-1] == "glass":
+                    tiles = [material_tiles[k]["texture"] + "^[opacity:115" for k in mats]
+                    options["blend"] = True
+                else:
+                    tiles = [material_tiles[k]["texture"] +
+                             ("^[noalpha" if material_tiles[k]["kind"]=="glass" else "") for k in mats]
+                    if key[-1] == "lamp":
+                        options["light"] = 13
+                parts.append({"model":model,"pos":list(pos),"triangles":faces,"tiles":tiles,**options})
             else:
                 faces = write_obj(destination,rows,pos,subject_palette)
                 parts.append({"model": model, "pos": list(pos), "triangles": faces})
