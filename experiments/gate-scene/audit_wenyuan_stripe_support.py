@@ -22,6 +22,7 @@ cli.add_argument('--receipt',type=Path,default=Path('build/wenyuan-stripe-feasib
 cli.add_argument('--trace',nargs=2,action='append',default=[],metavar=('NAME','TRACE_JSON'),
                  help='optional exact historical Playwright walk trace; may be repeated')
 cli.add_argument('--setback',type=float,action='append',help='repeat to test different end insets')
+cli.add_argument('--cad',type=Path,help='optional diagnostic boxes for one feasible design; not a release input')
 args=cli.parse_args()
 pack=args.pack
 scene=Scene(pack)
@@ -183,6 +184,13 @@ def evaluate(N,radius,side_cap,setback=0.0):
   geometry.append([x,z,boxes])
  # Diagnostic sparse integer estimate only: lookup tables, texture and runtime costs are excluded.
  blob=json.dumps(geometry,separators=(',',':')).encode('ascii')
+ if args.cad:
+  if len(args.setback or [.32])!=1:
+   raise ValueError("one aperture/inset is required for a CAD fixture")
+  args.cad.parent.mkdir(parents=True,exist_ok=True)
+  args.cad.write_text(json.dumps({"schema":"diagnostic-wenyuan-cad/1","sha":scene.sha,
+      "horizontal_ticks_per_m":N,"vertical_ticks_per_m":U,"datum_y_m":-16.5,"setback":setback,
+      "columns":geometry},separators=(",",":"))+"\n",encoding="utf-8")
  sizes={'cad_preview_json':len(blob),'cad_preview_zstd19':len(zstandard.ZstdCompressor(level=19).compress(blob))}
  replay=compare_paths(sample,composed,N)
  return info|{'possible':True,'new_top_levels':len(set(fixed.values())),'changed_subcells':len(diff),'part_count_cuboids':sum(len(v) for _,_,v in geometry),'estimated_payload_only':sizes,'route_replay':replay,
