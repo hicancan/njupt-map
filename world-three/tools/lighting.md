@@ -37,3 +37,26 @@ precede the first readable shadow map.
 * Timing and noise on the 32-sample subset are diagnostic. A visible change
   in the soffit is not proof of overall image quality, mobile performance,
   or compliance with the final lighting specification.
+
+## W1 sample-count isolation
+
+For the same 256² atlas, pass `--bake-samples 128` on **W1 only**. Omitting
+it retains 32 samples. P4 is unchanged. The two 128-sample trials spent
+15.145 / 15.059 s in Cycles and produced identical 350,936-byte GLBs
+(`98550cefbfcf85f49ab324a939e441c2c6edc3089084ab2d74d5bc8e5a3cc520`).
+This is 632 bytes *less* than 32 samples: noise also costs texture bytes.
+
+Fixed diagnostic (not the scored W1): position [220.3,-12.98,508.5],
+target [223.65,-12.85,504.04], vertical FOV 49°, 960×540, near .1, far
+200, crop [410,57,495,98] with exclusive maxima. On displayed 8-bit RGB,
+compute luminance `.2126 R + .7152 G + .0722 B`, remove a least-squares
+plane in x, y and take RMS. Chrome 151.0.7922.34 SwiftShader WebGPU and
+WebGL2 gave the same readings at two decimals:
+
+| spp | off | AO | AO and bounce | mean with both |
+| --- | ---: | ---: | ---: | ---: |
+| 32 | 0 | 3.09 | 3.85 | 104.71 |
+| 128 | 0 | 1.83 | 1.73 | 105.18 |
+
+Both off captures were byte-identical across sample counts on each
+backend. The diagnostic only tests this ceiling patch, not the whole scene.

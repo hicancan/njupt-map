@@ -158,7 +158,9 @@ def audit(path: Path) -> dict:
 
 
 def compile_model(author: Path, spec: Path, output: Path, blender: str = "blender",
-                  bake_size: int = 0) -> dict:
+                  bake_size: int = 0, bake_samples: int = 32) -> dict:
+    if bake_samples not in (32, 128):
+        raise ValueError("Unsupported fixed sample count")
     if bake_size not in (0, 128, 256, 512, 1024):
         raise ValueError("Unsupported bake resolution")
     if output.suffix != ".glb":
@@ -169,7 +171,7 @@ def compile_model(author: Path, spec: Path, output: Path, blender: str = "blende
         subprocess.run([
             blender, "--background", "--factory-startup", "--threads", "1",
             "--python-exit-code", "1", "--python", str(HERE / "blender_export.py"), "--",
-            str(author.resolve()), str(spec.resolve()), str(raw.resolve()), str(bake_size),
+            str(author.resolve()), str(spec.resolve()), str(raw.resolve()), str(bake_size), str(bake_samples),
         ], env={**os.environ, "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "1",
                 "OPENBLAS_NUM_THREADS": "1", "TZ": "UTC"}, check=True)
         if bake_size:
@@ -191,6 +193,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--blender", default="blender")
     parser.add_argument("--bake-size", type=int, default=0, help="Optional CPU AO + bounce atlas side")
+    parser.add_argument("--bake-samples", type=int, choices=(32, 128), default=32)
     args = parser.parse_args()
     with contextlib.ExitStack() as stack:
         if args.bake_size:

@@ -31,13 +31,13 @@ def png(payload: np.ndarray, path: Path) -> None:
         + chunk(b"IDAT", zlib.compress(rows, level=6)) + chunk(b"IEND", b""))
 
 
-def configure(scene) -> None:
+def configure(scene, samples: int) -> None:
     scene.render.engine = "CYCLES"
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 1
     cycles = scene.cycles
     cycles.device = "CPU"
-    cycles.samples = 32
+    cycles.samples = samples
     cycles.seed = 20261212
     cycles.use_animated_seed = False
     cycles.use_adaptive_sampling = False
@@ -90,7 +90,7 @@ def unwrap(objects, size: int) -> None:
             raise ValueError("Lightmap unwrap outside atlas")
 
 
-def bake(output: Path, size: int) -> None:
+def bake(output: Path, size: int, samples: int) -> None:
     start = time.monotonic()
     scene = bpy.context.scene
     objects = sorted((o for o in scene.objects if o.type == "MESH" and o.get("pilot_bake")),
@@ -99,7 +99,7 @@ def bake(output: Path, size: int) -> None:
         raise ValueError("No tagged opaque pilot_bake mesh")
     if any(o.type == "MESH" and len(o.data.uv_layers) > 1 for o in scene.objects):
         raise ValueError("UV1 is reserved exclusively for the opt-in pilot atlas")
-    configure(scene)
+    configure(scene, samples)
     unwrap(objects, size)
     mats = []
     for obj in objects:
