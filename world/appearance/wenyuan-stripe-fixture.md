@@ -28,3 +28,19 @@ PYTHONPATH=. uv run --locked pytest experiments/gate-scene/test_wenyuan_stripe_f
 PYTHONPATH=. uv run --locked python experiments/gate-scene/audit_wenyuan_stripe_top_mesh.py \
   "$WORLD_V122_PACK" build/caps/nodebox/fixture.pack build/caps/wenyuan-cad.json
 ```
+
+### .22 单白材质诊断试件，暂停，不进入正式包
+
+真景近侧道路是一整片平顺的路面，白条斜入，画面上沿有连续树线。上一轮节点盒图里近端白条能读出，远端仍呈梯状交错；路缘前的绿地、对岸空天际线和原地形高差不是换材质能解决的。本轮只回答能否减少切分和贴图、不另加第二层。未上机比较的新试件不算视觉改进。
+
+在上面 .22 节点盒命令后执行：
+
+```sh
+PYTHONPATH=. uv run --locked python experiments/gate-scene/export_wenyuan_stripe_mesh.py \
+  "$WORLD_V122_PACK" build/caps/nodebox/fixture.pack build/caps/wenyuan-cad.json build/caps/native-fixture
+PYTHONPATH=. uv run --locked pytest experiments/gate-scene/test_wenyuan_stripe_{fixture,mesh}.py tests/test_marked_grade.py
+```
+
+- 对同一地图块内最多 4×4 格合并等高面，白漆与沥青互补，只有露出的级差侧面使用沥青。原支撑 392 列、1,515 盒不变。反读实际 OBJ，逐高程核对全部 392 m² 顶面与碰撞投影；缺面、叠面、侧面白漆都拒收。量化后 85 条 135.73215 m²，与干地裁短轮廓的对称差 0.01057 m²。只共用 1 个新白漆纹理名，不拿图集裁片数冒充材质数。44 个网格，158 个节点种类，3,792 顶面三角形与 3,084 侧面三角形。不是 GPU 实测批次数。
+- 试件 `95b3328de6cb2a6b810da51a749372fe7f40bd57da83cb77fe233e0020591df4`，3,026,501 B（比 .22 +79,046 B，按 .22 首次下载 28,792,746 B 推算共 28,871,792 B，未实测）。保留原有贴图和触屏图标。11 项筛查通过。七条活动路线由原始数据重派生与装载文件一致，与全部侧表列的最近距离 63.58 m，原有三文件指纹和七路离线复核均通过。试件另对侧表、载入代码、三个原地面文件及活动文件做启动校验；**这并非生产 campus_life 指纹扩展**，正式生成器、运行时和原包未改。未跑启动负测，不能视作运行时签收。
+- **暂停 / NO-GO**：等共用路段硬断点修复及三线走查过关，再按新基线重新生成和检查支撑；不得移植既有试件哈希。继续时先配对实测 .22 对照/新基线与共面实体的近景、远景、反向、脚下视角和过街往返帧时，验证 392 列实际碰撞、可见与选择范围、光照和移动遮挡，以及移动触屏、冷启动和下载。生产化仍须将新支撑纳入正式活动指纹并做强制失败验证，不能靠附带校验放行。

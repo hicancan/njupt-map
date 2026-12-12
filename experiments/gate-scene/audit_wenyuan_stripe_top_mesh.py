@@ -14,7 +14,7 @@ from src.map.authored import load_layers, origin_of, project_local
 from src.map.road_markings import authored_crossings
 
 
-def measure(pack, fixture, cad):
+def inputs(pack, fixture, cad):
     scene = Scene(pack)
     assert scene.sha == EXPECTED == cad["sha"]
     assert sha256(fixture.read_bytes()).hexdigest() == (
@@ -41,6 +41,11 @@ def measure(pack, fixture, cad):
                      for z in range(math.floor(so)-1, math.ceil(no)+1)
                      if scene.cell(x,z)[1:] == ("asphalt", 0) and (x,z) not in blocked])
     paint = union_all(crossing.stripes).intersection(dry.buffer(-cad["setback"],join_style="mitre"))
+    return scene, base, files, spec, crossing, paint
+
+
+def measure(pack, fixture, cad):
+    _, _, _, spec, crossing, paint = inputs(pack, fixture, cad)
     tops = defaultdict(int)
     covered = 0.
     nodes = 0
