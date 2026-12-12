@@ -14,6 +14,7 @@ class Crossing:
     stripes: tuple
     grade_radius: float
     joins: tuple
+    publish_paint: bool
 
 
 def crossing(row, anchors):
@@ -39,7 +40,10 @@ def crossing(row, anchors):
     ties = tuple(row.get("dry_tie_ways", ()))
     if len(ties) != len(set(ties)):
         raise ValueError("crossing has duplicate approach ties")
-    return Crossing(row["id"],axis,tuple(bars),radius,ties)
+    publish_paint = row.get("publish_paint", True)
+    if type(publish_paint) is not bool:
+        raise ValueError("crossing paint publication must be boolean")
+    return Crossing(row["id"],axis,tuple(bars),radius,ties,publish_paint)
 
 
 def authored_crossings(root, layers, local):

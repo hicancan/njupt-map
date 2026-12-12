@@ -14,6 +14,7 @@
         ]
       ],
       "span_m": 4.02,
+      "publish_paint": false,
       "paint_m": 0.45,
       "fraction": [
         0.0,
