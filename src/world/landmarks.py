@@ -247,7 +247,8 @@ def packed_inlay(panel, level, dry_paving):
             for z in range(math.floor(z0),math.ceil(z1))
             if dry_paving(x,z,level)])
         rows = []
-        for material, face in panel.faces:
+        # Keep the native textured field; only project the stone edges.
+        for material, face in panel.faces[1:]:
             part = Part(material)
             supported = face.intersection(support)
             for poly in getattr(supported,"geoms",(supported,)):

@@ -30,7 +30,7 @@ def test_turn_surfaces_leave_through_route_and_fork_center_open():
 def test_turn_only_dresses_existing_support_no_vertical_faces_or_collision():
     turn, = turns(ROOT,*scene())
     result = packed_inlay(turn,-15,lambda x,z,h:h == -15)
-    assert [k for k,_ in result] == ["paving-grey","granite-grey"]
+    assert [k for k,_ in result] == ["granite-grey"]
     assert all(np.allclose(a[:,2],.009) for _,a in result)
     with pytest.raises(ValueError,match="insufficient dry paved bearing"):
         packed_inlay(turn,-15,lambda *_:False)

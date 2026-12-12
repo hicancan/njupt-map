@@ -8,7 +8,7 @@ import json
 import math
 
 from shapely.affinity import rotate, translate
-from shapely.geometry import LineString, Point, box, shape
+from shapely.geometry import LineString, Point, Polygon, box, shape
 from shapely.ops import substring
 from shapely.ops import unary_union
 
@@ -120,8 +120,7 @@ def turns(root, layers, local, materials):
         start, stop, width, flare, edge = (spec[k] for k in (
             "mouth_m", "finish_m", "paving_half_width_m", "opening_half_width_m", "edge_m"))
         field, trim = spec["field_material"], spec["edge_material"]
-        if (trunk.distance(Point(ends[0])) > .01 or spec["facing"] != "east"
-                or ends[-1][0] <= ends[0][0]
+        if (trunk.distance(Point(ends[0])) > .01
                 or not all(math.isfinite(v) for v in (start, stop, width, flare, edge))
                 or not 0 < start < stop <= min(30,arm.length)
                 or not 0 < edge < width <= flare < 3
@@ -133,6 +132,20 @@ def turns(root, layers, local, materials):
         extended = substring(arm,max(0,start-1),min(stop+1,arm.length))
         whole = run.buffer(width,cap_style="flat").union(wing.buffer(flare,cap_style="flat"))
         middle = extended.buffer(width-edge,cap_style="flat")
+        # Feather the stone returns into the existing park walk, rather than
+        # putting a rectangular paving patch across it. The underlying path
+        # keeps its native surface texture and collision for the entire strip.
+        tip = arm.interpolate(stop)
+        root_pt = arm.interpolate(max(start,stop-1.4))
+        dx,dz = tip.x-root_pt.x,tip.y-root_pt.y
+        ln = math.hypot(dx,dz)
+        nx,nz = -dz/ln,dx/ln
+        middle = middle.union(Polygon([
+            (root_pt.x+nx*(width-edge),root_pt.y+nz*(width-edge)),
+            (tip.x+nx*width,tip.y+nz*width),
+            (tip.x-nx*width,tip.y-nz*width),
+            (root_pt.x-nx*(width-edge),root_pt.y-nz*(width-edge)),
+        ]))
         band = whole.difference(middle)
         floor = whole.difference(band)
         if not whole.is_valid or floor.area <= 0 or band.area <= 0:

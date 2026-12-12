@@ -5,7 +5,6 @@
       "id": "仙林/鼎新大道/湖北园路东向路口",
       "way": "仙林/way/1085",
       "through": "仙林/way/0469",
-      "facing": "east",
       "mouth_m": 2.6,
       "finish_m": 9.8,
       "paving_half_width_m": 1.5,
