@@ -28,9 +28,9 @@ for _, s in ipairs(h.subjects) do
 		local p = part.pos
 		local where = key(p[1], p[2], p[3])
 		local name = "campus:" .. part.model
-		assert(part.blend == nil or part.blend == true)
+		assert(part.blend == nil or type(part.blend) == "boolean")
 		assert(part.light == nil or (type(part.light) == "number" and part.light % 1 == 0
-			and part.light >= 1 and part.light <= 14 and not part.blend))
+			and part.light >= 0 and part.light <= 14 and (part.light == 0 or not part.blend)))
 		core.register_node(name, {
 			description = s.subject, drawtype = "mesh", mesh = part.model .. ".obj",
             tiles = part.tiles or {s.texture or "campus_landmark_palette.png"}, walkable = solids[where] ~= nil or shaped[where] ~= nil,
