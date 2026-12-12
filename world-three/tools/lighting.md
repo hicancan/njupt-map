@@ -60,3 +60,40 @@ WebGL2 gave the same readings at two decimals:
 
 Both off captures were byte-identical across sample counts on each
 backend. The diagnostic only tests this ceiling patch, not the whole scene.
+
+## Match the offline input to a recorded solar key
+
+The first private iteration used a **provisional** bake and the real-time P17
+profile at a4ccadf. To isolate the offline correction, use the optional
+`--bake-light world-three/tools/daylight-a4ccadf.json`. No runtime edits,
+new meshes or material values. Omit this option to reproduce the provisional
+bake while diagnosis is in progress.
+
+The profile reads the position, linear RGB and intensity of the actual
+three.js lights from the fixed P17 validation harness (15 September 2026
+15:15, UTC+08:00, **not** the photo timestamp). It is not an artist's
+estimate. An independent check compares the sun vector with a browser
+receipt. This records an offline bake for one fixed pair of views; neither
+this atlas nor its sun is a dynamic time-of-day solution.
+
+```sh
+# Regenerate the checked-in measured profile from a trusted, pinned checkout.
+node world-three/tools/read_daylight.mjs /path/to/studev /path/to/daylight/W1.json /tmp/profile.json
+cmp /tmp/profile.json world-three/tools/daylight-a4ccadf.json
+
+# Verify the energy and coordinate conversion separately on four white cards.
+blender -b --factory-startup -t 1 --python-exit-code 1 \
+  -P world-three/tools/check_light.py -- world-three/tools/daylight-a4ccadf.json
+python world-three/tools/export.py --author world-three/authors/bookshop.py \
+  --spec build/world-three/truth/bookshop.json --output build/world-three/shop.glb \
+  --bake-size 256 --bake-samples 128 --bake-light world-three/tools/daylight-a4ccadf.json
+python world-three/tools/export.py --author world-three/authors/library_sw.py \
+  --spec build/world-three/truth/library-sw.json --output build/world-three/library.glb \
+  --bake-size 512 --bake-samples 32 --bake-light world-three/tools/daylight-a4ccadf.json
+```
+
+The hemisphere light supplies irradiance, not radiance. The linear dome
+is fitted analytically to its diffuse response; see `daylight.py`.
+All eight key/fill probes (up/down/east/west) stayed within a maximum
+linear-channel error of 0.000017 on the pinned CPU test. This checks
+units, direction and color; it is not a visual quality or device claim.

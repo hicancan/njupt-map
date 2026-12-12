@@ -31,7 +31,7 @@ def png(payload: np.ndarray, path: Path) -> None:
         + chunk(b"IDAT", zlib.compress(rows, level=6)) + chunk(b"IEND", b""))
 
 
-def configure(scene, samples: int) -> None:
+def configure(scene, samples: int, light: Path | None = None) -> None:
     scene.render.engine = "CYCLES"
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 1
@@ -55,8 +55,31 @@ def configure(scene, samples: int) -> None:
     source.angle = math.radians(1)
     key = bpy.data.objects.new(source.name, source)
     scene.collection.objects.link(key)
-    # Same direction as the physical key in the viewer: [-.45, .86, .38].
-    key.rotation_euler = Vector((0.45, 0.38, -0.86)).to_track_quat("-Z", "Y").to_euler()
+    # The original diagnostic key stays available for reproducing the first pass.
+    direction = (0.45, 0.38, -0.86)
+    if light:
+        from daylight import read_light
+        rig, direction, lower, upper = read_light(light)
+        source.energy = rig["sun"]["intensity"]
+        source.color = rig["sun"]["rgb"]
+        graph = scene.world.node_tree
+        coords = graph.nodes.new("ShaderNodeTexCoord")
+        split = graph.nodes.new("ShaderNodeSeparateXYZ")
+        graph.links.new(coords.outputs["Generated"], split.inputs[0])
+        weight = graph.nodes.new("ShaderNodeMath")
+        weight.operation = "MULTIPLY_ADD"
+        graph.links.new(split.outputs["Z"], weight.inputs[0])
+        weight.inputs[1].default_value = 0.5
+        weight.inputs[2].default_value = 0.5
+        sky = graph.nodes.new("ShaderNodeMixRGB")
+        sky.blend_type = "MIX"
+        graph.links.new(weight.outputs[0], sky.inputs[0])
+        sky.inputs[1].default_value = (*lower, 1.0)
+        sky.inputs[2].default_value = (*upper, 1.0)
+        graph.links.new(sky.outputs[0], background.inputs["Color"])
+        background.inputs["Strength"].default_value = 1.0
+        print("Bake profile:", rig["commit"], rig["report"]["instant"])
+    key.rotation_euler = Vector(direction).to_track_quat("-Z", "Y").to_euler()
 
 
 def unwrap(objects, size: int) -> None:
@@ -90,7 +113,7 @@ def unwrap(objects, size: int) -> None:
             raise ValueError("Lightmap unwrap outside atlas")
 
 
-def bake(output: Path, size: int, samples: int) -> None:
+def bake(output: Path, size: int, samples: int, light: Path | None = None) -> None:
     start = time.monotonic()
     scene = bpy.context.scene
     objects = sorted((o for o in scene.objects if o.type == "MESH" and o.get("pilot_bake")),
@@ -99,7 +122,7 @@ def bake(output: Path, size: int, samples: int) -> None:
         raise ValueError("No tagged opaque pilot_bake mesh")
     if any(o.type == "MESH" and len(o.data.uv_layers) > 1 for o in scene.objects):
         raise ValueError("UV1 is reserved exclusively for the opt-in pilot atlas")
-    configure(scene, samples)
+    configure(scene, samples, light)
     unwrap(objects, size)
     mats = []
     for obj in objects:
