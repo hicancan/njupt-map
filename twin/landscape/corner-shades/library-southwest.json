@@ -1,0 +1,20 @@
+{
+  "id": "仙林/图书馆/西南角双檐",
+  "building": "仙林/图书馆",
+  "wall": "form/仙林/图书馆/46",
+  "cap": "form/仙林/图书馆/63",
+  "corner": "SW",
+  "depth_m": 2.42,
+  "beam_m": 0.62,
+  "rib_m": 0.51,
+  "drop_m": 3.32,
+  "blade_count": 5,
+  "bays": [9, 12],
+  "finishes": {
+    "beam": "tile-white",
+    "rib": "concrete-light",
+    "recess": "paint-navy",
+    "blade": "stone-dark-grey",
+    "pane": "glass-dark"
+  }
+}
