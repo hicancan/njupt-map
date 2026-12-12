@@ -7,9 +7,9 @@ end
 local tracks=assert(core.parse_json(read(path..'/tracks.json')))
 local campus=core.get_modpath('campus')
 -- The runtime only owns activity, never world truth. A changed ground pack fails closed.
-for _,name in ipairs({'campus.json','campus.bin','finished.json'}) do
+for _,name in ipairs({'campus.json','campus.bin','finished.json','bridge.json'}) do
     local data=read(campus..'/'..name,true)
-    if (data and core.sha1(data) or nil)~=tracks.fingerprint[name] then
+    if not data or core.sha1(data)~=tracks.fingerprint[name] then
         core.log('warning','[campus_life] Unreviewed local surface data; ambient activity disabled');return
     end
 end

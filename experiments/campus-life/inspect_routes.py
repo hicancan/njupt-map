@@ -3,20 +3,37 @@ import hashlib, io, json, tarfile
 from pathlib import Path
 import numpy as np
 import zstandard
-from shapely.geometry import Point, shape
+from shapely.geometry import Point, box, shape
+from shapely import union_all
 from src.map.authored import load_layers,origin_of,project_local
 
 ROOT=Path(__file__).resolve().parents[2]
 PREFIX='luanti/games/njupt/mods/campus/'
+def bridge_footprint(spec):
+    if spec["version"] != 1 or not spec["columns"]:
+        raise ValueError("unreviewed campus bridge collision contract")
+    size = len(spec["columns"])
+    cells = {}
+    for x,z,t,d,asphalt,edges,post,bed in spec["columns"]:
+        if not all(type(n) is int for n in (x,z,t,d,asphalt,edges,post,bed)) or (x,z) in cells:
+            raise ValueError("unreviewed campus bridge column")
+        # Whole worst-case horizontal collision envelope including the low rail.
+        cells[x,z] = box(x-.645,z-.645,x+.645,z+.645)
+    if len(cells) != size:
+        raise ValueError("missing bridge coverage")
+    return union_all(list(cells.values()))
+
 class Scene:
     def __init__(self,pack):
         data=Path(pack).read_bytes()
         self.sha=hashlib.sha256(data).hexdigest()
         zstd=zstandard.ZstdDecompressor()
         with tarfile.open(fileobj=zstd.stream_reader(data),mode='r|') as t:
-            wanted={'campus.json','campus.bin','finished.json','materials.json','landmarks.json','facilities.json','vegetation.json'}
+            wanted={'campus.json','campus.bin','finished.json','materials.json','landmarks.json','facilities.json','vegetation.json','bridge.json'}
             files={m.name[len(PREFIX):]:t.extractfile(m).read() for m in t if m.name.startswith(PREFIX) and m.name[len(PREFIX):] in wanted}
-        self.hashes={k:hashlib.sha1(files[k]).hexdigest() for k in ('campus.json','campus.bin','finished.json') if k in files}
+        self.hashes={k:hashlib.sha1(files[k]).hexdigest() for k in ('campus.json','campus.bin','finished.json','bridge.json') if k in files}
+        bridge=json.loads(files["bridge.json"]) if "bridge.json" in files else None
+        self.bridge_footprint=bridge_footprint(bridge) if bridge is not None else None
         self.h=h=json.loads(files['campus.json']);self.surf=h['surfaces']
         self.materials=json.loads(files['materials.json'])['surface_nodes']
         self.planes={}

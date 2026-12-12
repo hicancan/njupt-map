@@ -1,6 +1,6 @@
 """Regenerate views of existing projected ways; no hand-drawn X/Z or terrain."""
 import argparse, json, math
-from shapely.geometry import Point
+from shapely.geometry import LineString, Point
 from inspect_routes import ROOT, Scene
 
 # Presentation only: select a short stretch of each original way, avoid junctions.
@@ -11,6 +11,14 @@ CHOICES=[
  ('cycle','0838',2.6,3.0,-1.02,.37,2.75), ('cycle','0841',3.0,3.1,-1.02,.82,2.98),
  ('walker','0536',2.0,31.0,0,.41,1.09)]
 DATA=ROOT/'world/mods/campus_life/tracks.json'
+def require_bridge_clear(footprint, route, kind):
+    if footprint is None:  # Read-only replay of archived packs before bridge support.
+        return
+    margin = 1.0 if kind == "cycle" else .42
+    # Round swept body bounds contain the cycle half-length/radius .88/.36.
+    if LineString(route).distance(footprint) <= margin:
+        raise ValueError("ambient route conflicts with bridge collision envelope")
+
 def build(s):
     h=s.h
     gate=[math.floor(v) for v in h['spawn']]
@@ -39,9 +47,10 @@ def build(s):
             assert not samples or abs(top-samples[-1][2])<=.126,(way,n,'step')
             samples.append((x,z,top))
         # Preserve bends: simplify the already sampled centreline by at most 1 cm.
-        from shapely.geometry import LineString
         pts=LineString([(x,z) for x,z,_ in samples]).simplify(.01)
-        tracks.append(dict(kind=kind,way=p['id'],nodes=sorted(nodes),search_y=[math.floor(min(y for _,_,y in samples)),math.ceil(max(y for _,_,y in samples))],xz=[[round(x,3),round(z,3)] for x,z in pts.coords],phase=phase,speed=speed))
+        serialized=[[round(x,3),round(z,3)] for x,z in pts.coords]
+        require_bridge_clear(s.bridge_footprint, serialized, kind)
+        tracks.append(dict(kind=kind,way=p['id'],nodes=sorted(nodes),search_y=[math.floor(min(y for _,_,y in samples)),math.ceil(max(y for _,_,y in samples))],xz=serialized,phase=phase,speed=speed))
         if way=='0536':
             # Only apply this building's class-change band on its local, separately verified path.
             d,ref=min((pts.distance(g),key) for key,(_,g) in s.geo['entrances'].items())
