@@ -2,34 +2,68 @@
   {
     "id": "仙林/南门/西门房",
     "anchor_basin": "仙林/waters/003",
-    "wall": "tile-warm-grey",
+    "wall": "tile-white",
     "trim": "tile-white",
     "roof": "stone-dark-grey",
     "glazing": "glass-blue",
     "rooms": [
       {
-        "bounds_m": [-26.45, -2.70, -19.10, 5.95],
+        "bounds_m": [-26.45, -2.7, -19.1, 5.95],
         "deck_m": 4.32,
-        "rim_m": 0.30,
-        "roof_dividers_from_west_m": [0.64, 1.25]
+        "rim_m": 0.3,
+        "roof_dividers_from_west_m": [0.64, 1.25],
+        "rim_width_m": 0.27,
+        "recesses": [
+          {
+            "face": "east",
+            "span_m": [-2.24, 1.1],
+            "depth_m": 0.52,
+            "height_m": [0, 3.56]
+          }
+        ]
       },
       {
-        "bounds_m": [-19.65, 0.45, -15.50, 4.30],
+        "bounds_m": [-19.65, 0.45, -15.5, 4.3],
         "deck_m": 2.96,
         "rim_m": 0.19,
-        "window_faces": ["east", "south"]
+        "rim_width_m": 0.24,
+        "recesses": [
+          {
+            "face": "east",
+            "span_m": [1.63, 3.02],
+            "depth_m": 0.31,
+            "height_m": [0.14, 2.18]
+          }
+        ]
       },
       {
-        "bounds_m": [-19.50, -1.98, -17.20, -0.10],
-        "deck_m": 2.64,
+        "bounds_m": [-19.5, -1.98, -17.2, -0.1],
+        "deck_m": 2.99,
         "rim_m": 0.16,
-        "window_faces": ["east"]
+        "window_faces": [
+          "east",
+          "south"
+        ],
+        "glazed_panel": {
+          "jamb_m": 0.21,
+          "depth_m": 0.16,
+          "toe_m": 0.07,
+          "glass_m": [1.0, 2.51],
+          "columns": 3
+        }
       }
     ],
     "basis": {
-      "observed": "西侧独立低门房，浅灰大墙、低平暗屋面、外侧两条浅色屋脊条，水池一侧有低蓝灰玻璃值班间。不接远处高门廊。",
-      "inferred": "使用已登记的空拍仅约束门房在水池框架下的相对位置和宽深，宽深、高差与内侧玻璃为保守估计。门房内部、门禁栏杆和东门房不推断。",
-      "references": ["xl_air_nanmen/d", "xl_gro_nmwai/b", "xl_gro_qizi/b", "bilibili-BV1PqDQB2Epk@10"]
-    }
+      "observed": "西门房平顶浅砖主框、暗屋顶内缘；朝水池的东面南半是收在阴影内的蓝板和两面细格玻璃，北半小的方形阴影只作封闭凹龛。水池另一侧的东门房不作参考。",
+      "inferred": "保留空拍支持的锚点和近方形轮廓。以校方 xl_gro_nmwai 的 r/b 交界确认蓝窗和厚门楣；凹深、各窗格尺寸是保守外观估计。不推断室内，不开放访客通路。",
+      "references": [
+        "xl_air_nanmen/d",
+        "xl_gro_nmwai/r",
+        "xl_gro_nmwai/b",
+        "bilibili-BV1PqDQB2Epk@10"
+      ]
+    },
+    "panel": "paint-dusty-blue",
+    "mullion": "alu-grey"
   }
 ]
