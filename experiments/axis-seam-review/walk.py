@@ -87,7 +87,7 @@ def stage(temp, site, pack):
     text = runtime.read_text(encoding="utf-8")
     if text.count(old) != 1:
         raise ValueError("unrecognised launcher; review instrumentation")
-    visual = "launcher.overrideConf('viewing_range', '42');"
+    visual = "launcher.overrideConf('viewing_range', '24');"
     text = text.replace("  const packs = [", "  " + visual + "\n  const packs = [")
     runtime.write_text(
         text.replace(old, old[:-2] + ", launcher.addPack('walk', '/world/walk.pack')];"),
@@ -102,7 +102,7 @@ def stage(temp, site, pack):
         "runtime_sha256": sha(src / "runtime.js"),
         "launcher_sha256": sha(w / "assets" / release["engine"] / "launcher.js"),
         "viewport": [480, 270],
-        "viewing_range": 42,
+        "viewing_range": 24,
     }
 
 
@@ -220,12 +220,24 @@ class Trace:
         self.rows.append(row)
 
 
-async def walk(browser, url, data, out, name):
+def valid_keys(keys, pulses):
+    return (
+        bool(pulses)
+        and len(keys) == 2 * len(pulses)
+        and all(
+            k["trusted"] and k["code"] == "KeyW" and k["type"] == ("keydown", "keyup")[i % 2]
+            for i, k in enumerate(keys)
+        )
+        and all(p["ack"] and p["shift_m"] <= 2 for p in pulses)
+    )
+
+
+async def walk(browser, url, data, out, name, pilot_only=False):
     ctx = await browser.new_context(viewport={"width": 480, "height": 270}, locale="zh-CN")
     trace = Trace()
     rows = trace.rows
     screenshots = []
-    target = data.get("diagnostic_stop", data["target"])
+    target = data["target"]
     dest = [target["x"], 0, target["z"]]
     page = await ctx.new_page()
     page.on("console", trace.receive)
@@ -259,10 +271,8 @@ async def walk(browser, url, data, out, name):
             raise ValueError("missing natural spawn")
         await page.frame_locator("iframe").locator("canvas").focus()
         # Let the first ring of streamed buildings settle before taking the start.
-        await asyncio.sleep(8)
+        await asyncio.sleep(13)
         await shot("start")
-        await page.keyboard.down("w")
-        pressed = True
         start = time.monotonic()
         checkpoint = start
         pauses = [(-654, -643, "approach")]
@@ -270,29 +280,143 @@ async def walk(browser, url, data, out, name):
             pauses.extend(
                 [(-544, -532, "grade-2"), (-482, -471, "grade-3"), (-322, -312, "grade-4")]
             )
-        while time.monotonic() - start < 650:
-            await asyncio.sleep(0.06)
+        elif name == "shops":
+            pauses.extend([(-543, -532, "grade-2"), (-513, -506, "turn"), (-501, -494, "park")])
+        pulses = []
+        data["motion_mode"] = "physical-w-pulses-with-release-observation"
+        data["nominal_hold_ms"] = 235
+        data["settle_at_spawn_s"] = 13
+        pilot = False
+        immobile = 0
+        while time.monotonic() - start < 720:
             row = rows[-1]
-            if time.monotonic() - checkpoint > 5:
-                print(name, len(rows), row["pos"], row["phase"], round(trace.gap, 2), flush=True)
-                checkpoint = time.monotonic()
             if trace.errors:
                 reason = "engine_error"
                 break
-            if row["wet"] or row["stalled"] or row["unknown"]:
-                reason = "wet" if row["wet"] else "stalled" if row["stalled"] else "unloaded"
-                break
-            if pauses and name != "shops" and pauses[0][0] < row["pos"][2] < pauses[0][1]:
-                await page.keyboard.up("w")
-                pressed = False
-                await shot(pauses.pop(0)[2])
-                await page.keyboard.down("w")
-                pressed = True
+            if time.monotonic() - checkpoint > 5:
+                print(
+                    name,
+                    len(rows),
+                    row["pos"],
+                    row["phase"],
+                    round(trace.gap, 3),
+                    len(pulses),
+                    flush=True,
+                )
+                checkpoint = time.monotonic()
             if row["final"] and horizontal(row["pos"], dest) < 2.15:
                 reason = "reached"
                 break
-        await page.keyboard.up("w")
-        pressed = False
+            if (
+                name == "shops"
+                and row["pos"][0] > 170
+                and not any(sc["kind"] == "park-exit" for sc in screenshots)
+            ):
+                await shot("park-exit")
+            if pauses and pauses[0][0] < row["pos"][2] < pauses[0][1]:
+                await shot(pauses.pop(0)[2])
+            if (
+                row["final"]
+                and horizontal(row["pos"], dest) < 10
+                and not any(sc["kind"] == "doorway" for sc in screenshots)
+            ):
+                await shot("doorway")
+            anchor = rows[-1]
+            st = len(rows)
+            begin = time.monotonic()
+            # Schedule release independently. Waiting for the key-down response
+            # before starting the timer can keep W down across a worker stall.
+            down = asyncio.create_task(page.keyboard.down("w"))
+            pressed = True
+            await asyncio.sleep(0.235)
+            await asyncio.gather(down, page.keyboard.up("w"))
+            pressed = False
+            release = time.monotonic()
+            # Require a fresh *observed* support report after releasing W.
+            # This is not a delay-based estimate of collision or position.
+            post = len(rows)
+            ack = False
+            while time.monotonic() - release < 3.0:
+                await asyncio.sleep(0.012)
+                new = rows[st:]
+                if trace.errors:
+                    break
+                if len(rows) <= post or rows[-1]["controls"]["up"]:
+                    continue
+                if (
+                    rows[-1]["unknown"]
+                    or rows[-1]["unsupported"]
+                    or not rows[-1]["support"]["material"]
+                ):
+                    continue
+                if any(r["controls"]["up"] or r["delta_m"] > 0.001 for r in new):
+                    ack = True
+                    break
+            current = rows[-1]
+            shift = horizontal(current["pos"], anchor["pos"])
+            new = rows[st:]
+            pulses.append(
+                {
+                    "first": st + 1,
+                    "last": len(rows),
+                    "before_keyup": post,
+                    "ack": ack,
+                    "start_s": begin - trace.start,
+                    "keyup_s": release - trace.start,
+                    "settled_s": time.monotonic() - trace.start,
+                    "shift_m": shift,
+                    "material": current["support"]["material"],
+                }
+            )
+            if not ack:
+                reason = "evidence_incomplete"
+                break
+            if any(r["wet"] or r["unknown"] or r["jump"] or r["flight"] for r in new):
+                reason = "invalid_motion"
+                break
+            immobile = immobile + release - begin if shift < 0.05 else 0
+            if immobile >= 3:
+                reason = "sustained_block"
+                break
+            if trace.gap > 2 or shift > 2 or any(r["gap_warning"] for r in new):
+                data["observed_gap_violation"] = True
+            if not pilot and trace.distance > 37:
+                await shot("pilot")
+                active = [r for r in rows if r["controls"]["up"]]
+                verified = (
+                    bool(active)
+                    and trace.gap <= 2
+                    and not data.get("observed_gap_violation", False)
+                    and not any(
+                        r["unknown"] or r["unsupported"] or r["wet"] or r["sweep_unverified"]
+                        for r in rows
+                    )
+                )
+                diagnostic = {
+                    "verified": verified,
+                    "frames": len(rows),
+                    "max_position_gap_m": trace.gap,
+                    "max_stroke_m": max(p["shift_m"] for p in pulses),
+                    "distance_m": trace.distance,
+                    "held_frames": len(active),
+                    "pulses": len(pulses),
+                    "simulation_only": True,
+                    "at": rows[-1]["pos"],
+                }
+                write(out / (name + "-pilot.json"), diagnostic)
+                print("prefix", diagnostic, flush=True)
+                if not verified or any(p["shift_m"] > 2 for p in pulses):
+                    reason = "unreliable_coverage"
+                    break
+                pilot = True
+                if pilot_only:
+                    reason = "prefix_only"
+                    break
+
+        pulse_path = out / (name + "-pulses.json")
+        write(pulse_path, pulses)
+        data["pulse_log"] = {"path": pulse_path.name, "sha256": sha(pulse_path)}
+        data["prefix_verified"] = pilot
         await asyncio.sleep(1.1)
         await shot("end")
         ticks, positions = await page.evaluate("[window.renderTicks,window.positions]")
@@ -340,6 +464,7 @@ async def walk(browser, url, data, out, name):
             reason = "end_outside_or_unsettled"
         elif (
             trace.gap > 2
+            or data.get("observed_gap_violation", False)
             or trace.distance < horizontal(rows[0]["pos"], dest) - target["radius_m"]
             or any(r["sweep_unverified"] or r["unsupported"] or r["gap_warning"] for r in rows)
         ):
@@ -348,8 +473,8 @@ async def walk(browser, url, data, out, name):
             not ticks
             or not positions
             or not keys
+            or not valid_keys(keys, pulses)
             or not any(e["phase"] == "move" for e in positions)
-            or any(not k["trusted"] or k["code"] != "KeyW" for k in keys)
             or not {"start", "end"}.issubset(shot["kind"] for shot in screenshots)
         ):
             reason = "evidence_incomplete"
@@ -364,7 +489,7 @@ async def walk(browser, url, data, out, name):
         max_gap_m=trace.gap,
         counts=counts,
         shots=screenshots,
-        arrived=reason == "reached" and "diagnostic_stop" not in data,
+        arrived=reason == "reached",
         measured_end_distance_m=horizontal(rows[-1]["pos"], dest) if rows else None,
         trace={"path": trace_path.name, "sha256": sha(trace_path)},
         raf={"path": tick_path.name, "sha256": sha(tick_path)},
@@ -378,6 +503,7 @@ async def walk(browser, url, data, out, name):
         sweep_samples=sum(len(r["sweep"]) for r in rows),
     )
     if reason in (
+        "prefix_only",
         "unreliable_coverage",
         "evidence_incomplete",
         "unloaded",
@@ -422,28 +548,21 @@ async def run(args, temp, srv, gate):
                     "shots": [],
                 }
                 gate["routes"][name] = report
-                if name == "shops" and target["id"] == "B1-01":
-                    report["diagnostic_stop"] = spec["diagnostic_stop"]
-                    pts = routes["common"][:2] + spec["points"]
-                    if not args.shops_prefix:
-                        write(args.out / "gate.json", gate)
-                        continue
-                else:
-                    if name == "shops":
-                        if (
-                            target["confirmed_by"] not in {"user", "verified_photo"}
-                            or not target["evidence"]
-                        ):
-                            raise ValueError("unconfirmed shopfront")
-                        pts = spec["points"]
-                    else:
-                        if doors[target["id"]] != target["lnglat"]:
-                            raise ValueError(
-                                "target moved; recheck route against authored entrance"
-                            )
-                        pts = routes["common"] + spec["points"]
-                    if not 0 < target["radius_m"] <= 3 or not pts:
-                        raise ValueError("missing verified route or excessive radius")
+                if args.only and args.only != name:
+                    report["reason"] = "not_run"
+                    continue
+                if name == "shops":
+                    if target.get("confirmed_by") not in {
+                        "user",
+                        "verified_photo",
+                        "official_mapped_forecourt",
+                    } or not target.get("evidence"):
+                        raise ValueError("unconfirmed shopfront or forecourt")
+                elif doors[target["id"]] != target["lnglat"]:
+                    raise ValueError("target moved; recheck route against authored entrance")
+                pts = routes["common"] + spec["points"]
+                if not 0 < target["radius_m"] <= 3 or not pts:
+                    raise ValueError("missing verified route or excessive radius")
                 report.update(ways=spec["ways"], waypoints=pts)
                 mount(temp / "world", pts)
                 await walk(
@@ -452,13 +571,8 @@ async def run(args, temp, srv, gate):
                     report,
                     args.out,
                     name,
+                    args.pilot_only,
                 )
-                if "diagnostic_stop" in report:
-                    report.update(
-                        status="UNVERIFIED",
-                        prefix_result=report["reason"],
-                        reason="target_not_signed",
-                    )
                 write(args.out / "gate.json", gate)
         finally:
             await browser.close()
@@ -471,8 +585,9 @@ if __name__ == "__main__":
     for arg in ("site", "chrome", "pack", "out"):
         ap.add_argument("--" + arg, type=Path, required=True)
     ap.add_argument("--source-commit", required=True)
+    ap.add_argument("--only", choices=ORDER, help="single route; cannot sign the complete gate")
     ap.add_argument(
-        "--shops-prefix", action="store_true", help="diagnostic only, never signs the shops line"
+        "--pilot-only", action="store_true", help="stop after the first 37 m; never a full walk"
     )
     ap.add_argument("--engine", required=True)
     ap.add_argument("--wasm-sha256", required=True)
@@ -497,6 +612,7 @@ if __name__ == "__main__":
             routes={},
             observer_sha256=sha(HERE / "observe.lua"),
             routes_sha256=sha(HERE / "routes.json"),
+            runner_sha256=sha(HERE / "walk.py"),
         )
         gate["pass"] = False
         with http.server.ThreadingHTTPServer(

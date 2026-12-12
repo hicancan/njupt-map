@@ -16,17 +16,34 @@ The site argument is the parent of `world/release.json`. Pack, bridge and engine
 bytes are verified before loading. Keep the builder's separate source-to-pack
 receipt; supplying an arbitrary source name is not a proof of reproducibility.
 The runner copies staged assets into a temporary tree, mounts a separate observer
-and reduces *visual* load to 480×270, viewing range 42. These frames do not
+and reduces *visual* load to 480×270, viewing range 24. These frames do not
 measure default quality or phone performance. No changes to the game archive,
 physics, speed, storage, collision geometry or initial position. Clean context
 per line, local origin, actual W key events; the observer points the camera only.
 
 - A / axis: west approach spawn → 鼎新大道 → 图书馆南向 02 外门.
 - C / canteen: same prefix past the colonnade → 公园步道 → 一食堂西侧 01 外门.
-- B / shops: B1-01 is a photo request, **not** an endpoint. A diagnostic
-  `--shops-prefix` run can only show the right turn. Do not mark the route ready
-  until a real frontage has been identified and a verified endpoint and full
-  waypoint list replace that pending record. No merchant POI substitutes.
+- B / shops: right turn inside the gate, museum east side, 0468 to the
+  lakeside park path and the exterior paving in front of 邮苑书店. This is an
+  approximate, independently approved front-of-store stop. It is neither the
+  last shop nor a survey of the doorway. No POI or store sign is substituted.
+
+Use `--only axis`, `--only shops` or `--only canteen` to collect one route.
+Use `--pilot-only` to stop after the first 37 m. Neither can seal a release:
+nonzero overall exit is deliberate even on a clean pilot or partial run.
+The complete walker also checks the initial segment in the same session.
+
+The high-density check waits at spawn for 13 s without moving, then gives
+short W presses (nominally 235 ms). Key release is scheduled independently
+of key-down acknowledgement. The browser's actual keyboard events, not the
+nominal time, are authoritative. After release, wait for a fresh key-up
+observation with known support and evidence of the press or actual movement.
+Do not fill missed updates: an observed position gap **or** a press spanning
+more than 2 m disqualifies the walk. Multiple stationary presses against a
+wall are counted separately from a deliberate pause while keys are up.
+The pulse file records 1-based inclusive telemetry bounds for each press.
+`before_keyup` is the latest observed frame when key-up was acknowledged by
+the browser, not an inferred input timestamp. This is not a speed benchmark.
 
 Coordinates in routes.json are native Luanti x/z (source metres minus 0.5 on
 each axis). An entrance radius measures outdoor arrival, not entry or visual

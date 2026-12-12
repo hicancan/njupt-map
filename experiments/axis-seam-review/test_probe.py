@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from walk import Trace
+from walk import Trace, valid_keys
 
 
 def sample(seq, x=0, speed=0, foot=-16.5):
@@ -57,6 +57,26 @@ class Telemetry(unittest.TestCase):
         r["dt"] = 3.5
         trace.record(r)
         self.assertFalse(trace.rows[-1]["stalled"])
+
+    def test_physical_pulses_need_keys_in_order_receipts_and_bounded_reach(self):
+        keys = [{"type": name, "code": "KeyW", "trusted": True} for name in ("keydown", "keyup")]
+        pulses = [{"ack": True, "shift_m": 1.2}]
+        self.assertTrue(valid_keys(keys, pulses))
+        self.assertFalse(valid_keys([], []))
+        self.assertFalse(valid_keys(keys[::-1], pulses))
+        self.assertFalse(valid_keys([dict(keys[0], trusted=False), keys[1]], pulses))
+        self.assertFalse(valid_keys(keys, [{"ack": False, "shift_m": 1.2}]))
+        self.assertFalse(valid_keys(keys, [{"ack": True, "shift_m": 2.001}]))
+
+    def test_street_and_door_anchors_are_distinct(self):
+        plan = json.loads((Path(__file__).parent / "routes.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["shops"]["points"][-1], [218, -506])
+        self.assertEqual(plan["shops"]["points"][-2], [210, -506])
+        self.assertEqual(plan["shops"]["target"]["id"], "仙林/邮苑书店/临梅兰西街外场")
+        for name in ("axis", "shops", "canteen"):
+            self.assertEqual(
+                plan[name]["points"][-1], [plan[name]["target"][k] for k in ("x", "z")]
+            )
 
     def test_missing_or_dropped_frame_cannot_clear(self):
         trace = Trace()
