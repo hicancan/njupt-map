@@ -115,6 +115,10 @@ class Scene:
                 or datum != self.header["datum_height_m"]):
             raise ValueError("world and authored coordinate frames diverge")
         self.materials = json.loads((ROOT / "twin/vocabulary/materials.json").read_bytes())
+        proxy_materials = json.loads((ROOT / "world-three/authors/proxy-materials.json").read_bytes())
+        if self.materials.keys() & proxy_materials.keys():
+            raise ValueError("duplicate proxy material in map vocabulary")
+        self.materials.update(proxy_materials)
         self.corner = json.loads((LANDSCAPE / "corner-shades/library-southwest.json").read_bytes())
         self.row, = json.loads((LANDSCAPE / "shopfronts.json").read_bytes())["rows"]
         self.shop, = shopfronts(ROOT, self.layers, self.local, self.materials)

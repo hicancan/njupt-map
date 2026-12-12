@@ -180,25 +180,62 @@ def terrain(scene, specs, mesh, area, *, shop_deck=True, foreground=(), omit=(),
     return on_mesh, len(tris)
 
 
-def proxies(scene, area, mesh):
-    """Background massing only. The two Blender hosts never get a duplicate proxy."""
+FLOOR_BAND = "proxy-floor-band"
+FLOOR_BAND_WIDTH_M = .18
+
+
+def floor_band_centres(properties, seat, top):
+    """Use the raw map count only; these evenly spaced guides are not surveyed slabs."""
+    count = properties.get("levels")
+    if type(count) is not int or count < 2:
+        return ()
+    return tuple(round(seat + (top - seat)*i/count, 6) for i in range(1, count))
+
+
+def proxy_wall(mesh, wall, a, b, lo, top, centres):
+    # Tessellate the original plane rather than add overlapping strips/decals.
+    def quad(material, low, high):
+        mesh.face(material, (*a, low), (*b, low), (*b, high))
+        mesh.face(material, (*a, low), (*b, high), (*a, high))
+
+    half_width = min(FLOOR_BAND_WIDTH_M/2, (top - centres[-1])/4) if centres else 0
+    y = lo
+    for centre in centres:
+        low, high = (round(centre + offset, 6)
+                     for offset in (-half_width, half_width))
+        quad(wall, y, low)
+        quad(FLOOR_BAND, low, high)
+        y = high
+    quad(wall, y, top)
+
+
+def proxy_features(scene, area, *, authored_hosts=None):
+    """Select only placed map shells, independent of optional legacy colors."""
+    owners = set(scene.hosts.values() if authored_hosts is None else authored_hosts)
+    for feature in scene.layers["buildings"]:
+        if feature["properties"]["id"] in owners or not feature.get("geometry"):
+            continue
+        footprint = scene.polygon(feature)
+        if footprint.intersects(area):
+            yield feature, footprint
+
+
+def proxies(scene, area, mesh, *, authored_hosts=None):
+    """Build all intersecting campus shells not replaced by full Three models."""
     profiles = json.loads((ROOT / "twin/buildings/_profiles/residences.json").read_bytes())
     out = []
-    for f in scene.layers["buildings"]:
+    for f, shape_ in proxy_features(scene, area, authored_hosts=authored_hosts):
         p = f["properties"]
         key = p["id"]
-        if key in scene.hosts.values():
-            continue
-        shape_ = scene.polygon(f)
-        if not shape_.intersects(area):
-            continue
         out.append(key)
-        record = json.loads((ROOT / "twin/buildings" / (key.split("/", 1)[1] + ".json")).read_bytes())
+        record_path = ROOT / "twin/buildings" / (key.split("/", 1)[1] + ".json")
+        record = json.loads(record_path.read_bytes()) if record_path.is_file() else {}
         profile = profiles.get(record.get("residence_profile"), {})
         wall = record.get("wall", profile.get("wall", "concrete-light"))
         roof = record.get("roof", {}).get("material", profile.get("roof_material", "roof-membrane"))
         seat = scene.seat(key)
         top = round(seat + p["height_m"], 5)
+        centres = floor_band_centres(p, seat, top)
         for poly in sh.get_parts(sh.orient_polygons(shape_)):
             for tri in triangulate(poly):
                 mesh.face(roof, *((round(x, 6), round(y, 6), top) for x, y in tri))
@@ -207,8 +244,7 @@ def proxies(scene, area, mesh):
                 for a, b in zip(path, path[1:]):
                     # A buried skirt prevents a visible gap where the smoothed grade falls away.
                     lo = min(seat, scene.grade(*a), scene.grade(*b)) - 1.
-                    mesh.face(wall, (*a, lo), (*b, lo), (*b, top))
-                    mesh.face(wall, (*a, lo), (*b, top), (*a, top))
+                    proxy_wall(mesh, wall, a, b, lo, top, centres)
     return out
 
 

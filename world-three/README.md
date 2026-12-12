@@ -84,3 +84,20 @@ Use [Verdant Forest](https://verdant-forest.lexn8.chatgpt.site/) as a visual
 and instancing/LOD reference, not as a promised performance budget for this
 different scene. Do not import its assets or populate the rest of campus before
 the approved checkpoint.
+
+### Pending building shells
+
+The scene builder takes the footprint and height from `map/layers/buildings.geojson`.
+For unmodeled campus buildings it splits the original wall plane into bands using
+the raw registered `levels`: an explicit count of N yields N−1 internal guides.
+The guides are evenly spaced above the building seat; they are not measured floor
+heights. One floor or no count produces an unmarked wall. The district-context
+layer outside campus is not part of this policy. A gate or canopy attached to a
+building is not a replacement for its shell.
+
+Use `truth/context.py:proxy_features` to select full footprints before bucketing
+them into streaming chunks, then `proxies` to emit the existing indexed geometry
+and material groups. Pass the full building IDs actually replaced by authored
+models; legacy `twin/buildings` wall/roof color records are optional and never
+exclude a footprint. The ordinary renderer uses the serialized groups; no
+runtime floor-line shader, extra draw per floor, terrain change, or collider.
