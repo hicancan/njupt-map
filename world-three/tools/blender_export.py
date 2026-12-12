@@ -9,7 +9,7 @@ import sys
 import bpy
 
 
-def main(author: Path, spec: Path, output: Path, bake_size: int, samples: int) -> None:
+def main(author: Path, spec: Path, output: Path, bake_size: int, samples: int, light: Path | None) -> None:
     if bpy.app.version != (4, 3, 2):
         raise RuntimeError(f"Expected Blender 4.3.2, found {bpy.app.version_string}")
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -30,7 +30,7 @@ def main(author: Path, spec: Path, output: Path, bake_size: int, samples: int) -
     if bake_size:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from bake import bake
-        bake(output.parent, bake_size, samples)
+        bake(output.parent, bake_size, samples, light)
     result = bpy.ops.export_scene.gltf(
         filepath=str(output), check_existing=False, export_format="GLB",
         export_yup=True, export_apply=True, export_normals=True,
@@ -44,5 +44,6 @@ def main(author: Path, spec: Path, output: Path, bake_size: int, samples: int) -
 
 
 if __name__ == "__main__":
-    author, spec, output, size, samples = sys.argv[sys.argv.index("--") + 1:]
-    main(Path(author), Path(spec), Path(output), int(size), int(samples))
+    author, spec, output, size, samples, *light = sys.argv[sys.argv.index("--") + 1:]
+    main(Path(author), Path(spec), Path(output), int(size), int(samples),
+         Path(light[0]) if light and light[0] else None)

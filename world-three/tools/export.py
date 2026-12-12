@@ -158,7 +158,9 @@ def audit(path: Path) -> dict:
 
 
 def compile_model(author: Path, spec: Path, output: Path, blender: str = "blender",
-                  bake_size: int = 0, bake_samples: int = 32) -> dict:
+                  bake_size: int = 0, bake_samples: int = 32, bake_light: Path | None = None) -> dict:
+    if bake_light and not bake_size:
+        raise ValueError("--bake-light needs a nonzero --bake-size")
     if bake_samples not in (32, 128):
         raise ValueError("Unsupported fixed sample count")
     if bake_size not in (0, 128, 256, 512, 1024):
@@ -172,6 +174,7 @@ def compile_model(author: Path, spec: Path, output: Path, blender: str = "blende
             blender, "--background", "--factory-startup", "--threads", "1",
             "--python-exit-code", "1", "--python", str(HERE / "blender_export.py"), "--",
             str(author.resolve()), str(spec.resolve()), str(raw.resolve()), str(bake_size), str(bake_samples),
+            str(bake_light.resolve()) if bake_light else "",
         ], env={**os.environ, "PYTHONHASHSEED": "0", "OMP_NUM_THREADS": "1",
                 "OPENBLAS_NUM_THREADS": "1", "TZ": "UTC"}, check=True)
         if bake_size:
@@ -194,6 +197,7 @@ if __name__ == "__main__":
     parser.add_argument("--blender", default="blender")
     parser.add_argument("--bake-size", type=int, default=0, help="Optional CPU AO + bounce atlas side")
     parser.add_argument("--bake-samples", type=int, choices=(32, 128), default=32)
+    parser.add_argument("--bake-light", type=Path, help="Measured campus-daylight/v1 profile for the bake")
     args = parser.parse_args()
     with contextlib.ExitStack() as stack:
         if args.bake_size:
