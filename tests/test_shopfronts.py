@@ -70,7 +70,7 @@ def test_projection_rejects_unbound_or_malformed_frontage(scene, fault, error):
     elif fault == "dark":
         row["materials"]["lamp"] = "tile-warm-grey"
     elif fault == "deep":
-        row["section_m"]["display_depth"] = 5
+        row["west_runs_m"][0][-1] = row["west_runs_m"][0][-2] + 1
     elif fault == "door":
         row["panels"][0] = "through"
     else:
@@ -92,3 +92,19 @@ def test_warm_display_sits_behind_glass_and_ends_at_opaque_back(scene):
             return tris[(s < y) & (y < n), :, 0]
         assert w < depth(unit.glazing).min() < depth(unit.lamp).min()
         assert depth(unit.lamp).max() < depth(unit.lining).min() < e
+
+
+def test_street_elevation_varies_piers_sills_and_window_setbacks(scene):
+    row, = json.loads((ROOT/"twin/landscape/shopfronts.json").read_bytes())["rows"]
+    displays = [p for p in row["panels"] if p["kind"] == "display"]
+    assert len({tuple(p["piers_m"]) for p in displays}) == len(displays)
+    assert len({p["sill_m"] for p in displays}) == len(displays)
+    assert len({p["depth_m"] for p in displays}) == len(displays)
+    unit, = shopfronts(ROOT,*scene)
+    verts = np.asarray(unit.surfaces[unit.glazing]).reshape(-1,3,3)
+    for (s,n,_,_),panel in zip(row["west_runs_m"],row["panels"],strict=True):
+        mask = (s < verts[:,:,1].mean(axis=1)) & (verts[:,:,1].mean(axis=1) < n)
+        face = verts[mask]
+        a,b = panel["piers_m"]
+        assert face[:,:,1].min() == pytest.approx(s+a)
+        assert face[:,:,1].max() == pytest.approx(n-b)

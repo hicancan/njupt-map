@@ -28,8 +28,16 @@ def _front(part, x, s, n, low, high):
               (0,low), (n-s,low), (n-s,high), (0,high))
 
 
-def _window(part, mode, s, n, front, sill, lintel, depth):
+def _window(part, panel, s, n, front, sill, lintel):
     """A shallow closed display behind real glass, never an accessible interior."""
+    depth = panel["depth_m"]
+    a, b = panel["piers_m"]
+    for lo, hi in ((s, s+a), (n-b, n)):
+        # The jamb occupies the same plane as the existing glazing return, so
+        # the variation does not widen the collision shell toward the footway.
+        cuboid(part("return"),front,lo,sill,front+.15,hi,lintel)
+        cuboid(part("base"),front-.035,lo,sill,front+.17,hi,sill+.18)
+    s, n = s+a, n-b
     back = front + depth
     mid = (s+n)/2
     inner = box(front, s, back, n)
@@ -46,8 +54,8 @@ def _window(part, mode, s, n, front, sill, lintel, depth):
            front+depth*.72, n-.26, lintel-.04, bottom=True)
     # Recessed double leaves and fixed showcases are graphic modules, not
     # mapped entries or evidence for how many businesses share the street.
-    doors = mode == "doors"
-    bottom = sill + (.075 if doors else .34)
+    doors = panel["kind"] == "doors"
+    bottom = sill + (.075 if doors else panel["sill_m"])
     _front(part("screen"), front+.055, s, n, bottom, lintel)
     cuboid(part("frame"), front, s, sill, front+.12, n, bottom)
     cuboid(part("frame"), front, s, lintel-.055, front+.12, n, lintel, bottom=True)
@@ -72,22 +80,32 @@ def _render(row, apron, backdrop, height, materials):
     if (not runs or set(palette) != roles or len(set(palette.values())) != len(roles)
             or not set(palette.values()) <= set(materials)):
         raise ValueError("invalid shopfront runs or finishes")
-    if (len(row["panels"]) != len(runs) or set(row["panels"]) - {"display", "doors"}
+    if (len(row["panels"]) != len(runs)
             or materials[palette["screen"]]["pattern"]["kind"] != "glass"
             or not materials[palette["lamp"]]["emission"]):
         raise ValueError("invalid shopfront panel or optics")
     profile = row["section_m"]
-    depth = profile["display_depth"]
     sill, inset, head, edge = (profile[k] for k in ("base", "reveal", "head", "edge"))
-    if not (all(isfinite(n) for n in (sill, inset, head, edge, height, depth))
-            and .6 <= inset < 1 and .4 < depth and 0 < edge < sill <= .18
+    if not (all(isfinite(n) for n in (sill, inset, head, edge, height))
+            and .6 <= inset < 1 and 0 < edge < sill <= .18
             and sill+2.2 < height-head < height-edge-.14):
         raise ValueError("invalid shopfront section")
 
     # Runs are metre-grid returns along an oblique kerb, *not* lease boundaries.
     # The pavement's last column stays free even at every turn in the wall.
     previous = None
-    for south, north, west, east in runs:
+    for (south, north, west, east),panel in zip(runs,row["panels"],strict=True):
+        if not isinstance(panel,dict) or panel.get("kind") not in {"display","doors"}:
+            raise ValueError("invalid shopfront panel type")
+        doors = panel["kind"] == "doors"
+        a,b = panel["piers_m"]
+        depth = panel["depth_m"]
+        window_sill = .075 if doors else panel["sill_m"]
+        if (not all(isfinite(x) for x in (a,b,depth,window_sill))
+                or not .05 <= a <= .75 or not .05 <= b <= .75 or not .6 <= depth <= 2
+                or not .07 <= window_sill <= .8
+                or north-south-a-b < (2.02 if doors else 1.4)):
+            raise ValueError("invalid shopfront panel section")
         if (not all(type(n) is int for n in (south, north, west, east))
                 or north-south < 3 or west+inset+depth >= east
                 or (previous is not None and south != previous)):
@@ -129,7 +147,7 @@ def _render(row, apron, backdrop, height, materials):
             cuboid(part("edge"), w, s, low, w+.07, n, high, bottom=True)
         for a, b in ((s, s+.045), (n-.045, n)):
             cuboid(part("edge"), w, a, lintel+.04, w+.07, b, height-edge-.04)
-        _window(part, row["panels"][i], s, n, front, sill, lintel, depth)
+        _window(part, row["panels"][i], s, n, front, sill, lintel)
     # Only the exposed opaque returns and the back remain; never draw inside seams.
     for face, low, high in ((inner,sill,lintel), (plan,lintel,height-edge)):
         for _, ring in rings(face):
