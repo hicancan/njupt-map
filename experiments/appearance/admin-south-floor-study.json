@@ -1,0 +1,45 @@
+{
+  "kind": "observation-intake-not-rendered",
+  "baseline": {
+    "source": "cc34afe8922da10d1c07437c1cc2b49c294836a0",
+    "world_sha256": "22193c7541836703acdfa859202fc48d644a40eeea787d2ece6bfb916d42a79c"
+  },
+  "owner": "仙林/行政楼",
+  "physical_south": {
+    "form": "form/仙林/行政楼/南翼主体",
+    "bank_widths_m": [45.002, 17.102],
+    "datum": "existing building-local storey layout; not a site measurement",
+    "release_state": "held_for_direct_south_observation",
+    "floors": [
+      {"floor": 1, "band_m": [0.0, 3.9], "look_for": "plinth, truly glazed bays and sill; no new entrance inferred"},
+      {"floor": 2, "band_m": [3.9, 7.5], "look_for": "location and grouping of vertical lights; test glass-to-stone ratio"},
+      {"floor": 3, "band_m": [7.5, 11.1], "look_for": "whether the band matches the second floor or steps at vertical returns"},
+      {"floor": 4, "band_m": [11.1, 14.7], "look_for": "bay grouping, concrete band depth and any actual wing-specific break"},
+      {"floor": 5, "band_m": [14.7, 18.3], "look_for": "whether this bank remains a regular enclosed row or becomes inset"},
+      {"floor": 6, "band_m": [18.3, 20.5], "look_for": "true crown or terrace; clipped to body top rather than assumed full storey"}
+    ]
+  },
+  "observed_faces_do_not_transfer": [
+    {
+      "source": "njupt-panorama/xl_gro_xzl/f+r",
+      "scope": "west court, court-facing parts of the two wings and their glass connector",
+      "features": ["long bands separating distinct horizontal strips of glazing", "near corner shows three glazed bands below an open upper arcade", "glass connector has tall vertical divisions"],
+      "limit": "no surveyed ground pose and no outside south wall"
+    },
+    {
+      "source": "njupt-panorama/xl_air_jxlq/b",
+      "scope": "view from ~359 m north toward building; foreground is the high north wing",
+      "limit": "not a south facade; no metre-level window fit"
+    },
+    {
+      "source": "njupt-panorama/xl_air_nanmen/b",
+      "scope": "oblique camera northeast of south wing",
+      "limit": "backs up volume/wing relationships only"
+    },
+    {
+      "source": "bilibili-BV15M411d7go@443.5,456",
+      "scope": "catalogued historical road shot of the low rounded annex and surrounding road",
+      "limit": "not fresh; this pass could not re-open video; not used to infer upper south-wing windows"
+    }
+  ]
+}
