@@ -16,6 +16,11 @@
       "piers": {"c": "pier", "w_m": 0.6, "depth_m": 0.3}
     },
     {
+      "where": {"ring": "outer", "facing": ["S"], "min_length_m": 6},
+      "bay_m": 6.5,
+      "floors": {"2-": {"A": [{"c": "vent-grid", "sill_m": 0.5, "w_m": 3, "h_m": 3}]}}
+    },
+    {
       "where": {"ring": "inner", "min_length_m": 6},
       "bay_m": 3.75,
       "margin_m": 0.3,
@@ -74,6 +79,11 @@
     ]
   },
   "world_facade": [
+    {"forms": ["form/仙林/教1/174"], "where": {"ring": "outer", "facing": ["S"], "min_length_m": 11},
+     "range_m": [14.55, 100], "bay_m": 8, "pier_m": 1, "glass": "glass-dark", "pier": "tile-white", "band": "tile-warm-grey"},
+    {"forms": ["form/仙林/教1/174"], "where": {"ring": "outer", "facing": ["S"], "min_length_m": 11},
+     "bay_m": 4, "pier_m": 1, "glass": "glass-dark", "pier": "tile-white", "band": "tile-warm-grey"},
+    {"forms": ["form/仙林/教1/174"], "where": {"ring": "outer", "facing": ["S"], "min_length_m": 6}, "solid": "tile-warm-grey"},
     {"bay_m": 4.0, "pier_m": 1.2, "glass": "glass-dark", "pier": "tile-white", "band": "tile-white", "rim": "tile-white"}
   ],
   "wall_tone": 0,
