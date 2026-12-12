@@ -1,0 +1,41 @@
+{
+  "id": "仙林/一食堂/西口玻璃砖",
+  "building": "仙林/一食堂",
+  "entrance": "仙林/一食堂/entrance/01",
+  "form": "form/仙林/一食堂/0",
+  "facing": 69.8511,
+  "landing_m": 1.5,
+  "limit_m": 12.2,
+  "basis": "BV1AM4y1j7FK@00:40–00:50 两侧浅灰玻璃砖、红檐下的深色门框与浅色压边；BV1YA1kBnEE7@01:06 上亮窗、橙色门套、横向压梁；BV1j8UsBSEpk@00:00 一层浅砖与内退门头。2023 绿色临时侧板和广告不沿用。仅复原入口与相邻两跨，砖的尺寸、开间及分格按比例估计，不推断室内或其他立面。",
+  "groups": [
+    {
+      "role": "西门两侧的浅砖壁和框内玻璃砖，外框屏蔽砖缝收头",
+      "members": [
+        {"material":"tile-white","bounds_m":[-6.42,-0.05,0,-2.1,0.025,9.34],"repeat":[2,8.52,0,0]},
+        {"material":"concrete-light","bounds_m":[-5.96,0.02,1.43,-3.57,0.07,4.46],"repeat":[2,9.53,0,0]},
+        {"material":"glass-block-grey","bounds_m":[-5.82,0.06,1.58,-3.72,0.095,4.31],"repeat":[2,9.54,0,0]},
+        {"material":"concrete-light","bounds_m":[-5.96,0.02,5.23,-3.57,0.07,8.36],"repeat":[2,9.53,0,0]},
+        {"material":"glass-block-grey","bounds_m":[-5.82,0.06,5.38,-3.72,0.095,8.21],"repeat":[2,9.54,0,0]},
+        {"material":"tile-white","bounds_m":[-6.45,0.02,0,-6.15,0.215,9.45],"repeat":[2,12.60,0,0]},
+        {"material":"tile-white","bounds_m":[-3.35,0.02,0,-3.07,0.215,9.45],"repeat":[2,6.42,0,0]},
+        {"material":"concrete-light","bounds_m":[-6.15,0.025,4.56,-3.35,0.21,4.81],"repeat":[2,9.50,0,0]},
+        {"material":"concrete-light","bounds_m":[-6.15,0.025,8.65,-3.35,0.21,8.9],"repeat":[2,9.50,0,0]}
+      ]
+    },
+    {
+      "role": "门套围住挑檐，金属窄边和深色侧扇留出中央通道",
+      "members": [
+        {"material":"glass-dark","bounds_m":[-2.1,-0.02,1.32,-1.17,0.07,4.26],"repeat":[2,3.27,0,0]},
+        {"material":"alu-grey","bounds_m":[-1.25,0.07,1.43,-1.15,0.12,4.25],"repeat":[2,2.40,0,0]},
+        {"material":"alu-grey","bounds_m":[-2.1,0.07,1.45,-1.18,0.12,1.56],"repeat":[2,3.28,0,0]},
+        {"material":"facade-oxide-orange","bounds_m":[-2.32,0.02,1.20,-2.10,0.17,8.32],"repeat":[2,4.42,0,0]},
+        {"material":"glass-dark","bounds_m":[-2.10,-0.04,6.17,2.10,0.07,8.30]},
+        {"material":"alu-grey","bounds_m":[-1.07,0.07,6.2,-1.02,0.13,8.27],"repeat":[3,1.045,0,0]},
+        {"material":"alu-grey","bounds_m":[-2.10,0.07,6.84,2.10,0.136,6.90],"repeat":[2,0,0,0.7]},
+        {"material":"facade-oxide-orange","bounds_m":[-2.32,0.02,8.32,2.32,0.17,8.53]},
+        {"material":"tile-white","bounds_m":[-2.10,-0.05,8.30,2.10,0.02,9.34]},
+        {"material":"concrete-light","bounds_m":[-3.07,0.025,8.65,3.07,0.21,8.9]}
+      ]
+    }
+  ]
+}

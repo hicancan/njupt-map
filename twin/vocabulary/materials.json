@@ -3,6 +3,7 @@
   "asphalt":        { "base_color": "#3A3C3F", "roughness": 0.9,  "metallic": 0,   "pattern": { "kind": "asphalt", "variation": 0.08 }, "emission": null },
   "concrete-light": { "base_color": "#C9C6BF", "roughness": 0.85, "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.05 }, "emission": null },
   "glass-dark":     { "base_color": "#2E3A44", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
+  "glass-block-grey": { "base_color": "#AFB6B2", "roughness": 0.32, "metallic": 0, "pattern": { "kind": "tile", "size_m": [0.20, 0.20], "joint_m": 0.027, "joint_color": "#737A75", "variation": 0.012 }, "emission": null },
   "glass-blue":     { "base_color": "#3F5E78", "roughness": 0.05, "metallic": 0,   "pattern": { "kind": "glass" }, "emission": "room" },
   "stone-dark-grey": { "base_color": "#565452", "roughness": 0.72, "metallic": 0, "pattern": { "kind": "stone", "variation": 0.08 }, "emission": null },
   "granite-grey":   { "base_color": "#8A8986", "roughness": 0.6,  "metallic": 0,   "pattern": { "kind": "stone", "variation": 0.12 }, "emission": null },
