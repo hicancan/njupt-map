@@ -109,3 +109,20 @@ uv run --locked python -m src.world.tools.interior_probe work/worlds/njupt --ren
 `rim` 只引用已有材质；也可用一个 `solid` 饰面代替开间。优先保留屋顶和
 地图门。未匹配处仍用旧版外墙规则。饰面不会新建墙或路线；`facades.json`
 只记录已经占有的列段，包的格网几何仍源自 map 的建筑体量。
+
+## 发布清单核对
+
+发包以最后公开签发的 world 版本为底座；候选必须在其源码提交之上构建。
+从该 Release 下载 `world.pack`，用已核对的发布 SHA 固定底包，然后在候选提交的干净工作树运行：
+
+```sh
+uv run --locked python -m src.world.release_diff \
+  --base-ref "$PUBLISHED_COMMIT" --base "$PUBLISHED_PACK" --base-sha256 "$PUBLISHED_SHA256" \
+  --candidate build/world/world.pack --receipt build/world/release-diff.json
+```
+
+发布人核对回执中的源码与包内文件新增、修改、删除清单。确需删除时，用
+`--deletion-reasons` 传入 `{"source":{"旧路径":"原因"},"archive":{"旧路径":"原因"}}`，
+并在 Release 说明里交代。重命名也要说明旧路径为何消失。包内既有
+`campus.bin`、`facades.json`、`landmarks.json`、`curtain.json` 必须保留为非空普通文件。
+清单核对不替代实际画面、行走或性能复验。
