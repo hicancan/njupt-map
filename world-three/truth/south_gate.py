@@ -223,7 +223,7 @@ def build(pack, profile_path, out):
     save(out/"collision.json", records["collision"])
     save(out/"context.json", dict(schema="world-three-context/v1",
          positions_enu=[c for p in mesh.positions for c in p], groups=groups, trees=[],
-         proxies=hosts, ground_triangles=count))
+         proxies=hosts, ground_triangles=count, ground_receives_only=True))
     save(out/"camera.json", camera)
 
 

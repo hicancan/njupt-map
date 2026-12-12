@@ -17,20 +17,29 @@ export function addContext(scene, data, camera) {
     if (!group.indices.length) continue;
     if (group.indices.length % 3 || group.indices.some(i => !Number.isInteger(i)
       || i < 0 || i >= position.count)) throw new Error('Invalid indices: ' + group.id);
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', position);
-    geometry.setIndex(group.indices);
-    geometry.computeVertexNormals();
     const material = new THREE.MeshStandardMaterial({
       color: group.color, roughness: group.roughness ?? 0.87, flatShading: true,
     });
     const base = shopApronMaterial(group, material, data.shop_apron_enu);
-    const mesh = new THREE.Mesh(geometry, paintRisers(geometry, group, base, data.riser_paint));
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.name = group.id;
-    scene.add(mesh);
-    triangles += group.indices.length / 3;
+    const split = data.ground_receives_only ? (group.ground_triangles ?? 0) * 3 : 0;
+    if (!Number.isInteger(split) || split < 0 || split > group.indices.length) {
+      throw new Error('Invalid dry ground range: ' + group.id);
+    }
+    for (const [indices, casts] of [
+      [group.indices.slice(0, split), false], [group.indices.slice(split), true],
+    ]) {
+      if (!indices.length) continue;
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', position);
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      const mesh = new THREE.Mesh(geometry, paintRisers(geometry, group, base, data.riser_paint));
+      mesh.castShadow = casts;
+      mesh.receiveShadow = true;
+      mesh.name = group.id;
+      scene.add(mesh);
+      triangles += indices.length / 3;
+    }
   }
   return { triangles };
 }
