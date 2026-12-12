@@ -1,0 +1,72 @@
+{
+  "format": "map-paving-inlay/1",
+  "panels": [
+    {
+      "id": "仙林/文苑路口/旗杆前石带",
+      "surface": "仙林/surfaces/036",
+      "anchor": "仙林/南门",
+      "offset_east_north_m": [4.15, -72.78],
+      "east_ccw_deg": 0.48,
+      "extent_m": [-3.65, -2.92, 3.65, 2.92],
+      "edge_reserve_m": 0.75,
+      "pitch_m": 1.46,
+      "band_m": 0.21,
+      "band_material": "paving-warm-stone",
+      "cross_material": "paving-blue-grey-stone",
+      "field_material": "paving-grey",
+      "source": {
+        "scene": "xl_gro_nm",
+        "face": "d",
+        "face_sha256": "52e1e21966181afa84aa90f8bf95abb1ba5a7c71c9b8fffd9b4eaa88177dd21e",
+        "ground_control_sha256": "142bff59bedb71412909f4bd198024e457c7b16fa4f3855e2100db969d1a48bd",
+        "status": "estimated-local-pattern-not-survey"
+      }
+    },
+    {
+      "id": "仙林/圆楼南/树列间方石带",
+      "surface": "仙林/surfaces/圆楼南侧至西桥头",
+      "anchor": "仙林/校史馆",
+      "offset_east_north_m": [-0.3, -40.72],
+      "east_ccw_deg": 1.0,
+      "extent_m": [-4.7, -7.4, 4.7, 7.4],
+      "edge_reserve_m": 1.0,
+      "pitch_m": 3.3,
+      "band_m": 0.20,
+      "band_material": "paving-blue-grey-stone",
+      "cross_material": "stone-dark-grey",
+      "field_material": "paving-grey",
+      "source": {
+        "video": "BV1PqDQB2Epk",
+        "time_s": 70.4,
+        "status": "estimated-local-pattern-not-survey"
+      }
+    },
+    {
+      "id": "仙林/图书馆/鼎新大道南交叉口长缝",
+      "surface": "仙林/surfaces/鼎新大道北段南交叉口",
+      "anchor": "仙林/图书馆南侧停车场",
+      "offset_east_north_m": [
+        -44.027,
+        -35.128
+      ],
+      "east_ccw_deg": 1.22,
+      "extent_m": [
+        -5.1,
+        -10.12,
+        5.1,
+        10.12
+      ],
+      "edge_reserve_m": 0.6,
+      "pitch_m": 4.8,
+      "band_m": 0.18,
+      "band_material": "granite-grey",
+      "cross_material": "stone-dark-grey",
+      "field_material": "paving-grey",
+      "source": {
+        "video": "BV1YA1kBnEE7",
+        "time_s": 84,
+        "status": "estimated-local-pattern-not-survey"
+      }
+    }
+  ]
+}

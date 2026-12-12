@@ -1,0 +1,93 @@
+{
+  "id": "仙林/图书馆/南侧门廊",
+  "building": "仙林/图书馆",
+  "entrance": "仙林/图书馆/entrance/02",
+  "form": "form/仙林/图书馆/49",
+  "facing": "S",
+  "landing_m": 1.25,
+  "limit_m": 19.9,
+  "groups": [
+    {
+      "role": "轻石门套与深色上亮",
+      "members": [
+        {"material":"concrete-light","bounds_m":[-3.65,-0.02,0,3.65,0.035,5.32]},
+        {"material":"glass-dark","bounds_m":[-3.15,0.03,1.18,3.15,0.075,4.46]},
+        {"material":"glass-blue","bounds_m":[-2.82,0.07,1.24,2.82,0.09,3.98]},
+        {"material":"alu-grey","bounds_m":[-2.85,0.09,1.25,-2.77,0.13,4.37],"repeat":[7,0.937,0,0]},
+        {"material":"alu-grey","bounds_m":[-2.85,0.09,3.77,2.85,0.14,3.85]},
+        {"material":"glass-dark","bounds_m":[-0.88,0.09,1.28,0.88,0.109,3.77]},
+        {"material":"alu-grey","bounds_m":[-0.19,0.11,1.99,-0.136,0.208,2.82],"repeat":[2,0.33,0,0]},
+        {"material":"tread-painted-cyan","bounds_m":[-2.77,0.111,2.38,2.77,0.119,2.46]},
+        {"material":"tile-white","bounds_m":[-3.56,0.03,0,-3.15,0.2,5.08],"repeat":[2,6.71,0,0]},
+        {"material":"glass-dark","bounds_m":[-3.15,0.05,4.48,3.15,0.15,5.02]},
+        {"material":"alu-grey","bounds_m":[-3.15,0.15,4.5,3.15,0.182,4.538],"repeat":[4,0,0,0.135]}
+      ]
+    },
+    {
+      "role": "平挑檐、檐下矩肋和青灰压边",
+      "members": [
+        {"material":"concrete-light","bounds_m":[-3.7,-0.04,4.52,3.7,2.94,4.77]},
+        {"material":"glass-dark","bounds_m":[-3.63,0.19,4.45,3.63,2.83,4.52]},
+        {"material":"alu-grey","bounds_m":[-3.62,0.16,4.31,-3.5,2.88,4.46],"repeat":[8,1.018,0,0]},
+        {"material":"tile-white","bounds_m":[-3.71,2.82,4.37,3.71,3.02,4.83]},
+        {"material":"tread-painted-cyan","bounds_m":[-3.71,3.02,4.41,3.71,3.04,4.49]}
+      ]
+    },
+    {
+      "role": "中缝的通高竖格玻璃",
+      "members": [
+        {"material":"glass-blue","bounds_m":[6.62,-0.025,4.2,18.98,0.05,19.82]},
+        {"material":"glass-dark","bounds_m":[6.62,0.05,4.2,6.708,0.14,19.82],"repeat":[10,1.36,0,0]},
+        {"material":"alu-grey","bounds_m":[6.62,0.05,4.2,18.98,0.088,4.268],"repeat":[8,0,0,1.95]},
+        {"material":"glass-dark","bounds_m":[6.6,0.01,4.02,19.0,0.21,4.20]},
+        {"material":"concrete-light","bounds_m":[6.58,-0.04,4.2,19.03,1.68,4.38]}
+      ]
+    },
+    {
+      "role": "南翼长窗、横梃与外挑窗台",
+      "members": [
+        {"material":"tile-white","bounds_m":[-3.7,-0.026,5.12,6.6,0.06,17.78]},
+        {"material":"glass-dark","bounds_m":[-2.0,0.061,5.5,-0.8,0.103,8.5],"repeat":[3,2.85,0,0]},
+        {"material":"alu-grey","bounds_m":[-2.0,0.102,7.71,-0.8,0.152,7.78],"repeat":[3,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[-2.16,0.045,5.37,-0.64,0.29,5.5],"repeat":[3,2.85,0,0]},
+        {"material":"glass-dark","bounds_m":[-2.0,0.061,9.48,-0.8,0.103,12.48],"repeat":[3,2.85,0,0]},
+        {"material":"alu-grey","bounds_m":[-2.0,0.102,11.69,-0.8,0.152,11.76],"repeat":[3,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[-2.16,0.045,9.35,-0.64,0.29,9.48],"repeat":[3,2.85,0,0]},
+        {"material":"glass-dark","bounds_m":[-2.0,0.061,13.38,-0.8,0.103,16.38],"repeat":[3,2.85,0,0]},
+        {"material":"alu-grey","bounds_m":[-2.0,0.102,15.59,-0.8,0.152,15.66],"repeat":[3,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[-2.16,0.045,13.25,-0.64,0.29,13.38],"repeat":[3,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[-3.7,0.052,4.96,-3.44,0.33,17.78]},
+        {"material":"concrete-light","bounds_m":[6.34,0.052,4.96,6.6,0.33,17.78]},
+        {"material":"concrete-light","bounds_m":[-3.7,-0.01,4.98,6.6,0.36,5.21]},
+        {"material":"concrete-light","bounds_m":[-3.7,0.04,17.51,6.6,0.35,17.78]},
+        {"material":"tile-white","bounds_m":[19.04,-0.026,5.12,31.1,0.06,17.78]},
+        {"material":"glass-dark","bounds_m":[20.2,0.061,5.5,21.4,0.103,8.5],"repeat":[4,2.85,0,0]},
+        {"material":"alu-grey","bounds_m":[20.2,0.102,7.71,21.4,0.152,7.78],"repeat":[4,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[20.04,0.045,5.37,21.56,0.29,5.5],"repeat":[4,2.85,0,0]},
+        {"material":"glass-dark","bounds_m":[20.2,0.061,9.48,21.4,0.103,12.48],"repeat":[4,2.85,0,0]},
+        {"material":"alu-grey","bounds_m":[20.2,0.102,11.69,21.4,0.152,11.76],"repeat":[4,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[20.04,0.045,9.35,21.56,0.29,9.48],"repeat":[4,2.85,0,0]},
+        {"material":"glass-dark","bounds_m":[20.2,0.061,13.38,21.4,0.103,16.38],"repeat":[4,2.85,0,0]},
+        {"material":"alu-grey","bounds_m":[20.2,0.102,15.59,21.4,0.152,15.66],"repeat":[4,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[20.04,0.045,13.25,21.56,0.29,13.38],"repeat":[4,2.85,0,0]},
+        {"material":"concrete-light","bounds_m":[19.04,0.052,4.96,19.3,0.33,17.78]},
+        {"material":"concrete-light","bounds_m":[30.84,0.052,4.96,31.1,0.33,17.78]},
+        {"material":"concrete-light","bounds_m":[19.04,-0.01,4.98,31.1,0.36,5.21]},
+        {"material":"concrete-light","bounds_m":[19.04,0.04,17.51,31.1,0.35,17.78]}
+      ]
+    },
+    {
+      "role": "高位百叶及两翼透空檐",
+      "members": [
+        {"material":"glass-dark","bounds_m":[-3.7,0.01,17.78,6.62,0.115,19.5]},
+        {"material":"glass-dark","bounds_m":[19.01,0.01,17.78,31.1,0.115,19.5]},
+        {"material":"alu-grey","bounds_m":[-3.7,0.115,17.92,6.62,0.31,18.0],"repeat":[6,0,0,0.25]},
+        {"material":"alu-grey","bounds_m":[19.01,0.115,17.92,31.1,0.31,18.0],"repeat":[6,0,0,0.25]},
+        {"material":"concrete-light","bounds_m":[-3.7,2.2,19.4,6.62,2.42,19.89]},
+        {"material":"concrete-light","bounds_m":[19.01,2.2,19.4,31.1,2.42,19.89]},
+        {"material":"tile-white","bounds_m":[-3.7,-0.03,19.43,-3.43,2.21,19.86],"repeat":[7,1.67,0,0]},
+        {"material":"tile-white","bounds_m":[19.01,-0.03,19.43,19.28,2.21,19.86],"repeat":[8,1.688,0,0]}
+      ]
+    }
+  ]
+}

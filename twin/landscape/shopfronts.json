@@ -1,0 +1,52 @@
+{
+  "format": "map-shopfronts/3",
+  "rows": [
+    {
+      "id": "仙林/梅苑/梅兰西街南段",
+      "apron": "仙林/surfaces/003",
+      "backdrop": "form/仙林/梅苑1栋/327",
+      "west_runs_m": [
+        [-517, -513, 225, 229],
+        [-513, -510, 224, 228],
+        [-510, -507, 223, 227],
+        [-507, -504, 222, 226],
+        [-504, -501, 221, 224],
+        [-501, -498, 220, 224],
+        [-498, -495, 219, 224],
+        [-495, -491, 218, 224]
+      ],
+      "panels": [
+        { "box_sign": true, "kind": "display", "piers_m": [0.28, 0.31], "recess_m": 1.80, "depth_m": 1.12, "sill_m": 0.42 },
+        { "box_sign": false, "kind": "doors", "piers_m": [0.90, 0.57], "recess_m": 1.88, "depth_m": 1.00 },
+        { "box_sign": true, "kind": "display", "piers_m": [0.19, 0.32], "recess_m": 1.76, "depth_m": 1.02, "sill_m": 0.62 },
+        { "box_sign": true, "kind": "doors", "piers_m": [0.80, 0.72], "recess_m": 1.92, "depth_m": 0.80 },
+        { "box_sign": false, "kind": "display", "piers_m": [0.22, 0.31], "recess_m": 2.08, "depth_m": 0.81, "sill_m": 0.34 },
+        { "box_sign": true, "kind": "doors", "piers_m": [0.95, 0.52], "recess_m": 1.92, "depth_m": 1.16 },
+        { "box_sign": false, "kind": "display", "piers_m": [0.10, 0.24], "recess_m": 2.34, "depth_m": 1.00, "sill_m": 0.22 },
+        { "box_sign": true, "kind": "doors", "piers_m": [0.74, 1.09], "recess_m": 2.06, "depth_m": 1.10 }
+      ],
+      "outer_columns": [0, 2, 4, 6, 7],
+      "materials": {
+        "return": "tile-white",
+        "base": "granite-grey",
+        "screen": "glass-blue",
+        "frame": "paint-navy",
+        "board": "enamel-ivory",
+        "lining": "plaster-apricot",
+        "lamp": "opal-warm",
+        "edge": "alu-grey",
+        "roof": "roof-membrane"
+      },
+      "section_m": {
+        "base": 0.15,
+        "head": 0.34,
+        "edge": 0.08
+      },
+      "basis": {
+        "observed": "梅苑南端在南一北侧支路以北，临街低屋面位于宿舍西侧，沿铺地斜向延伸。仅做第一段街面，不把宿舍改成店屋。",
+        "inferred": "沿原西缘、背界与一层标高运行；有盖通行面不越出原店铺包络或侵占公共铺地。窄门、宽橱窗、折角、柱列和退进邻间按形态重建，不是实测租户或门位。不绘店名、不导入室内路网。",
+        "assembly": "同一顶板下有连续可行廊带，前列方柱不贴橱窗；窄门落在宽玻璃之间，框和横向盒形空板从连续檐下单独挂出。具体开间和退距是模型值，不代表实测。"
+      }
+    }
+  ]
+}

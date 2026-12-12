@@ -1,0 +1,14 @@
+{
+  "observation": "xl_gro_tushuguanlukou/r",
+  "support": "仙林/greens/088",
+  "edge_enu_indices": [4, 5],
+  "inset_north_m": 0.6,
+  "origin_en": [53.60660215, -273.20540738],
+  "confidence": "single-view estimate; not survey coordinates or a species identification",
+  "row": [
+    {"id":"B", "east_per_north":0.55858248842, "height_m":7.5, "crown_m":5.75, "confidence":"trunk visible, foot behind car"},
+    {"id":"C", "east_per_north":1.08691545366, "height_m":8.75, "crown_m":6.25, "confidence":"visible trunk, crown and foot"},
+    {"id":"D", "east_per_north":1.38927143301, "height_m":8, "crown_m":4, "confidence":"visible trunk, overlapping crowns"},
+    {"id":"E", "east_per_north":1.73608399488, "height_m":8, "crown_m":5, "confidence":"visible trunk, overlapping crowns"}
+  ]
+}
