@@ -63,7 +63,7 @@ def _window(part, panel, s, n, front, sill, lintel):
         cuboid(part("frame"), front, low, bottom, front+.12, high, lintel-.055)
     if doors:
         # Central pair, narrow fixed sidelights, two brushed handles.
-        for y in (mid-.91, mid, mid+.91):
+        for y in (mid-.6, mid, mid+.6):
             cuboid(part("frame"), front, y-.034, bottom, front+.11, y+.034, lintel-.055)
         cuboid(part("edge"), front-.01, s+.065, sill+2.05, front+.09, n-.065, sill+2.11, bottom=True)
         for y in (mid-.135, mid+.135):
@@ -85,10 +85,10 @@ def _render(row, apron, backdrop, height, materials):
             or not materials[palette["lamp"]]["emission"]):
         raise ValueError("invalid shopfront panel or optics")
     profile = row["section_m"]
-    sill, inset, head, edge = (profile[k] for k in ("base", "reveal", "head", "edge"))
-    if not (all(isfinite(n) for n in (sill, inset, head, edge, height))
-            and .6 <= inset < 1 and 0 < edge < sill <= .18
-            and sill+2.2 < height-head < height-edge-.14):
+    sill, head, edge = (profile[k] for k in ("base", "head", "edge"))
+    if not (all(isfinite(n) for n in (sill, head, edge, height))
+            and 0 < edge < sill <= .18 and .22 <= head <= .45
+            and sill+2.2 < height-head):
         raise ValueError("invalid shopfront section")
 
     # Runs are metre-grid returns along an oblique kerb, *not* lease boundaries.
@@ -100,11 +100,12 @@ def _render(row, apron, backdrop, height, materials):
         doors = panel["kind"] == "doors"
         a,b = panel["piers_m"]
         depth = panel["depth_m"]
+        inset = panel["recess_m"]
         window_sill = .075 if doors else panel["sill_m"]
-        if (not all(isfinite(x) for x in (a,b,depth,window_sill))
-                or not .05 <= a <= .75 or not .05 <= b <= .75 or not .6 <= depth <= 2
-                or not .07 <= window_sill <= .8
-                or north-south-a-b < (2.02 if doors else 1.4)):
+        if (not all(isfinite(x) for x in (a,b,depth,inset,window_sill))
+                or not .05 <= a <= 1.1 or not .05 <= b <= 1.1 or not .6 <= depth <= 2
+                or not 1.7 <= inset <= 2.5 or not .07 <= window_sill <= .8
+                or north-south-a-b < (1.4 if doors else 1.65)):
             raise ValueError("invalid shopfront panel section")
         if (not all(type(n) is int for n in (south, north, west, east))
                 or north-south < 3 or west+inset+depth >= east
@@ -115,10 +116,9 @@ def _render(row, apron, backdrop, height, materials):
                 raise ValueError("shopfront does not follow its mapped paving edge")
         previous = north
 
-    def strips(offset):
-        return [box(w+offset, s, e, n) for s, n, w, e in runs]
-
-    body, recess = strips(0), strips(inset)
+    body = [box(w, s, e, n) for s, n, w, e in runs]
+    recess = [box(w+p["recess_m"], s, e, n)
+              for (s,n,w,e),p in zip(runs,row["panels"],strict=True)]
     plan, inner = union_all(body), union_all(recess)
     if (any(p.geom_type != "Polygon" or p.interiors for p in (plan, inner))
             or not plan.disjoint(backdrop)):
@@ -128,35 +128,64 @@ def _render(row, apron, backdrop, height, materials):
         return parts[palette[role]]
 
     volumes = []
-    lintel = height-head
-    for group, low, high in ((body, 0, sill), (recess, sill, lintel), (body, lintel, height)):
+    soffit = height-head
+    for group, low, high in ((body, 0, sill), (recess, sill, soffit), (body, soffit, height)):
         volumes.extend((p, low, high) for p in group)
+
+    # The roof shares the full plan, not one suspended fascia per tenancy.
+    # Partition only its horizontal triangles for the game spatial batcher.
     walls(part("base"), plan, 0, sill)
+    walls(part("return"), plan, soffit, height-edge, occlude_foot=False)
     walls(part("edge"), plan, height-edge, height, occlude_foot=False)
-    for i, (s, n, w, _) in enumerate(runs):
-        front = w+inset
-        # Carve one tread out of the original volume. No object or collision
-        # reaches into the paving on the west side of the authored footprint.
-        lip = box(w, s, front, n)
-        flat(part("base"), lip, sill)
-        flat(part("return"), lip, lintel, up=False)
+    for i, ((s, n, w, _), panel) in enumerate(zip(runs,row["panels"],strict=True)):
+        front = w+panel["recess_m"]
+        walk = box(w, s, front, n)
+        flat(part("base"), walk, sill)
+        flat(part("return"), walk, soffit, up=False)
         flat(part("roof"), body[i], height)
-        # Recessed, unlettered enamel board in a narrow metal channel.
-        _front(part("board"), w+.025, s, n, lintel, height-edge)
-        for low, high in ((lintel, lintel+.04), (height-edge-.04, height-edge)):
-            cuboid(part("edge"), w, s, low, w+.07, n, high, bottom=True)
-        for a, b in ((s, s+.045), (n-.045, n)):
-            cuboid(part("edge"), w, a, lintel+.04, w+.07, b, height-edge-.04)
-        _window(part, row["panels"][i], s, n, front, sill, lintel)
-    # Only the exposed opaque returns and the back remain; never draw inside seams.
-    for face, low, high in ((inner,sill,lintel), (plan,lintel,height-edge)):
-        for _, ring in rings(face):
-            for (x,y),(u,v) in zip(ring, ring[1:]):
-                if v < y:  # already closed by the glazing and board
-                    continue
-                length = abs(x-u) + abs(y-v)
-                part("return").quad((x,y,low), (u,v,low), (u,v,high), (x,y,high),
-                                    (0,low), (length,low), (length,high), (0,high))
+        _window(part, panel, s, n, front, sill, soffit)
+
+        # Blank projecting sign boxes have exposed ends and a narrow trim,
+        # and are behind the eave instead of replacing the eave face.
+        a, b = panel["piers_m"]
+        lo, hi = s+a+.13, n-b-.13
+        sign_x, sign_bottom = front-.19, soffit-.22
+        cuboid(part("board"), sign_x, lo, sign_bottom, front+.025, hi, soffit-.035, bottom=True)
+        cuboid(part("edge"), sign_x-.013, lo, sign_bottom-.042, front+.026, hi,
+               sign_bottom, bottom=True)
+        volumes.append((box(sign_x-.013,lo,front,hi),sign_bottom-.042,soffit))
+
+    # Close only opaque returns and backs, including the stepped
+    # corner where a narrow door face meets the side glazing.
+    for _, ring in rings(inner):
+        for (x,y),(u,v) in zip(ring, ring[1:]):
+            if v < y:  # closed by a window assembly
+                continue
+            length = abs(x-u) + abs(y-v)
+            part("return").quad((x,y,sill), (u,v,sill), (u,v,soffit), (x,y,soffit),
+                                (0,sill), (length,sill), (length,soffit), (0,soffit))
+
+    # A sparse outer column line sets the depth of a public covered walk.
+    # Columns are clear of the apron and over 1.35 m from the glazing line.
+    columns = []
+    indexes = row["outer_columns"]
+    if sorted(set(indexes)) != indexes or not indexes or indexes[-1] >= len(runs) or indexes[0] < 0:
+        raise ValueError("invalid shopfront column stations")
+    for i in indexes:
+        s, _, w, _ = runs[i]
+        x0,x1,z0,z1 = w+.07,w+.41,s+.28,s+.65
+        columns.append(box(x0,z0,x1,z1))
+        cuboid(part("return"),x0,z0,sill+.21,x1,z1,soffit)
+        cuboid(part("base"),x0,z0,sill,x1,z1,sill+.21)
+        volumes.append((columns[-1],sill,soffit))
+
+    # A single metre-scale walkway must exist underneath the connected roof.
+    # Erode by a 0.28 m walking radius; no loose shortcuts around the columns.
+    clear_walk = plan.difference(union_all([inner,*columns])).buffer(-.28)
+    if (clear_walk.geom_type != "Polygon" or clear_walk.is_empty
+            or clear_walk.bounds[1] > plan.bounds[1]+.6
+            or clear_walk.bounds[3] < plan.bounds[3]-.6):
+        raise ValueError("shopfront covered walk lacks continuous clearance")
     return Shopfront(row["id"], plan, {m:p.positions for m,p in parts.items()}, tuple(volumes),
                      {m:p.uvs for m,p in parts.items()}, palette["screen"], palette["lamp"], palette["lining"])
 
@@ -166,7 +195,7 @@ def shopfronts(root, layers, local, materials):
     if not src.is_file():
         return
     spec = json.loads(src.read_bytes())
-    if spec["format"] != "map-shopfronts/2":
+    if spec["format"] != "map-shopfronts/3":
         raise ValueError("unknown shopfront format")
     def lookup(layer, key):
         found, = (f for f in layers[layer] if f["properties"]["id"] == key)
