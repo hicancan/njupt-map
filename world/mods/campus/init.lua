@@ -48,6 +48,7 @@ local C = {
     water = finishes.water, glass = finishes.glass, slab = finishes.slab,
 }
 local curtain = assert(loadfile(path .. "/curtain.lua"))(path, finishes, C.glass, C.slab, C.air)
+local bridge = dofile(path .. "/bridge.lua")(path, finishes.material, C.air, C.water)
 local SURF = finishes.ground
 local finished = dofile(path .. "/finished.lua")(path, SURF)
 local facade = dofile(path .. "/facades.lua")(path, finishes.material)
@@ -126,6 +127,7 @@ core.register_on_generated(function(minp, maxp, seed)
 	end
 	interiors(minp,maxp,area,data)
 	place_landmarks(data, area, minp, maxp, C.air)
+	bridge(data, area, minp, maxp)
 	draw_trees(data, area, minp, maxp)
 	curtain(minp,maxp,area,data)
 	vm:set_data(data)
