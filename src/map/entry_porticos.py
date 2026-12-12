@@ -15,6 +15,7 @@ class Portico:
     parts: dict
     wall: float
     frame: Basis
+    upper_attachment: bool = False
 
 
 def dimensions(piece):
@@ -54,7 +55,10 @@ def assemble(spec, door, wall, materials):
                 frame.slab(part, plane-d1, left, h0, plane-d0, right, h1, underside=True)
     if not mats or len(mats) > 6:
         raise ValueError("portico requires one to six shared finishes")
-    return Portico(spec["id"], spec["building"], mats, plane, frame)
+    upper = spec.get("upper_attachment", False)
+    if type(upper) is not bool:
+        raise ValueError("upper_attachment must be boolean")
+    return Portico(spec["id"], spec["building"], mats, plane, frame, upper)
 
 
 def porticos(root, layers, local, materials):
