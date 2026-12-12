@@ -1,0 +1,14 @@
+{
+  "owner": "仙林/圆楼",
+  "evidence_commit": "0ebb01ef30f055ff9dde342dc8e01399d141a15f",
+  "source_ids": ["gallery-02", "m1-roundhall-meipian-south-link", "m1-roundhall-official-aerial"],
+  "wall_inset_m": 0.24,
+  "main_window_sill_m": 0.55,
+  "main_window_head_m": 0.38,
+  "top_window_sill_m": 1.12,
+  "top_window_head_m": 0.58,
+  "vertical_mullion_m": 0.065,
+  "upper_pier_m": 0.26,
+  "transom_m": 0.072,
+  "lip_m": 0.22
+}

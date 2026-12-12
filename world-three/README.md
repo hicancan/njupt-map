@@ -101,3 +101,36 @@ and material groups. Pass the full building IDs actually replaced by authored
 models; legacy `twin/buildings` wall/roof color records are optional and never
 exclude a footprint. The ordinary renderer uses the serialized groups; no
 runtime floor-line shader, extra draw per floor, terrain change, or collider.
+
+### Round Hall south study
+
+The isolated South Gate stage accepts `--with-round-hall` to replace only the
+Round Hall proxy with its own Blender GLB. It reads the existing height
+intervals and footprints of 13 mapped forms, retaining the chord vertices of
+the south arc. The registered storey schedule sets the elevations of the
+three main window belts and the upper window course. Window heads, transoms,
+recesses and piers are modeled depth, not pixels painted onto the shell;
+their sizes are appearance estimates stored in the author recipe, not survey
+or collision data. The parapet and roof box use the existing rust-red
+material on the two registered top forms. The gate portal, its supports and
+the old high canopy keep their own model.
+
+Evidence: linked South facade, junction and roof context in
+`m1-south-corridor-evidence@0ebb01e`; the fixed south frame and the official
+gallery's south oblique show alternating pale edges and dark blue bands.
+The official lake-oblique frame confirms the separate red rooftop box and
+the exposed, ungated lake-side portico; it is not used to copy the same
+window pattern around the entire building. The unpublished opposite sides
+remain neutral registered massing. Neither a historic entrance alignment,
+lake-side eye nor the still-blocked left white wing is signed by this build.
+
+```sh
+python world-three/tools/build_south_gate.py --with-round-hall \
+  --pack /path/to/1.0.26/world.pack \
+  --profile /path/to/nmwai-p17-framing.json \
+  --out build/world-three/south-gate/r5
+```
+
+Build with the pilot's Blender 4.3.2 and locked runtime/asset dependencies.
+The stage is a fixed-eye comparison: it does not change collisions, lighting,
+the deployed scene or any photographic textures.

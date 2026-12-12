@@ -20,8 +20,8 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def stage(pack, profile, out):
-    build(pack, profile, out)
+def stage(pack, profile, out, with_round_hall=False):
+    build(pack, profile, out, round_hall=with_round_hall)
     glb = out/"south-gate.glb"
     compiled = compile_model(W/"authors/south_gate.py", out/"author.json", glb)
     compiled["file"] = glb.name
@@ -31,7 +31,14 @@ def stage(pack, profile, out):
         shutil.copyfile(path, dest/path.name)
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=W, text=True).strip()
     name = "context.json"
-    save(dest/"manifest.json", dict(source_commit=source, models=[compiled],
+    models = [compiled]
+    if with_round_hall:
+        hall = out/"round-hall.glb"
+        report = compile_model(W/"authors/round_hall.py", out/"round-hall.json", hall)
+        report["file"] = hall.name
+        shutil.copyfile(hall, dest/hall.name)
+        models.append(report)
+    save(dest/"manifest.json", dict(source_commit=source, models=models,
          context=dict(file=name,sha256=digest(dest/name)),
          cameras={"nmwai":json.loads((out/"camera.json").read_bytes())},
          # Diagnostic stage retains the existing measured sunlight and shared
@@ -39,11 +46,12 @@ def stage(pack, profile, out):
          light=dict(sun=[-.751997179205895,.5842485587188282,.30521117951567406],
                     sunIntensity=4.4,skyIntensity=.43,
                     shadowTarget=[56,-12,773],shadowRadius=86)))
-    print(json.dumps(compiled,sort_keys=True))
+    print(json.dumps(models if with_round_hall else compiled,sort_keys=True))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("pack","profile","out"):
         p.add_argument("--"+name, required=True, type=Path)
+    p.add_argument("--with-round-hall", action="store_true")
     stage(**vars(p.parse_args()))
