@@ -56,9 +56,9 @@ def _cladding(name, finish):
     return image
 
 
-def _material(key, finishes):
+def _material(key, finishes, *, namespace="Library"):
     recipe = finishes[key]
-    mat = bpy.data.materials.new("Library / " + key)
+    mat = bpy.data.materials.new(namespace + " / " + key)
     mat.use_nodes = True
     node = mat.node_tree.nodes.get("Principled BSDF")
     color = (*_rgb(recipe["base_color"]), 1.)

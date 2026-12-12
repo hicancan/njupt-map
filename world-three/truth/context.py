@@ -71,14 +71,14 @@ def coverages(scene, area):
     return result
 
 
-def controls(area, layers, scene):
+def controls(area, layers, pads):
     """Node all road, building-pad and tile boundaries before triangulation."""
     lines = [area.boundary]
     for _, patch in layers:
         for part in sh.get_parts(patch):
             if part.geom_type == "Polygon":
                 lines.append(part.boundary)
-    lines.append(scene.shop.plan.boundary)
+    lines.extend(pad.boundary for pad in pads)
     # Drape a sparse grid, not a one-metre voxel contour, over the shared street layout.
     for component in sh.get_parts(area):
         w, s, e, n = component.bounds
@@ -117,17 +117,18 @@ class Mesh:
             indices.append(self.positions.setdefault(v, len(self.positions)))
 
 
-def terrain(scene, specs, mesh, area):
+def terrain(scene, specs, mesh, area, *, shop_deck=True, foreground=(), omit=(), grade_source=None):
     # The 1.0.26 grade is already derived from map/layers/terrain and paved
     # support. Filter the one-metre quantization before draping the vector TIN.
-    grade = gaussian_filter(scene.planes["ground"].astype(float), sigma=2.0)
+    raw_grade = scene.planes["ground"] if grade_source is None else grade_source
+    grade = gaussian_filter(raw_grade.astype(float), sigma=2.0)
     circles = []
     for spec in specs:
         e, _, s = spec["cameras"][0]["position"]
         circles.append((e, -s, scene.grade(e, -s)))
 
-    deck = scene.shop.plan.buffer(PITCH * 2**.5)
-    street = next(s["ground_m"] for s in specs if s["site_id"] == "bookshop")
+    deck = scene.shop.plan.buffer(PITCH * 2**.5) if shop_deck else None
+    street = next(s["ground_m"] for s in specs if s["site_id"] == "bookshop") if shop_deck else None
 
     @cache
     def sample(e, n):
@@ -138,7 +139,7 @@ def terrain(scene, specs, mesh, area):
         for x, y, floor_m in circles:
             if hypot(e-x, n-y) <= PITCH * 2**.5:
                 return floor_m
-        if deck.covers(Point(e, n)):
+        if deck is not None and deck.covers(Point(e, n)):
             return street
         return float(grade[j-1:j+1, i-1:i+1].mean()) + .5
 
@@ -152,7 +153,11 @@ def terrain(scene, specs, mesh, area):
         return round(h, 6)
 
     polygons, tris = [], []
-    for mat, part in controls(area, coverages(scene, area), scene):
+    pads = (scene.shop.plan,) if shop_deck else ()
+    masks = [*foreground, *coverages(scene, area)]
+    for mat, part in controls(area, masks, pads):
+        if mat in omit:
+            continue
         for tri in triangulate(part):
             points = [(x, y, height(x, y)) for x, y in tri]
             mesh.face(mat, *points)
