@@ -24,7 +24,25 @@
     "basis": {
       "observed": "南向高门廊是独立细平顶，八根银灰圆柱下为连续通路，薄亮台口下沿有一道内收的暗缝。不是低门卫亭和两侧教学楼。",
       "inferred": "沿用作者柱心和屋板标高。中腹的两侧梁与内侧柱列对齐，翼带横肋的节奏是地面与俯视照片共同支持的估计。不增高门梁，不移通过中轴；翼带保留既有连续屋盖，不把明暗条纹当作已确认的实体孔洞。",
-      "references": ["xl_gro_nmwai/b", "xl_gro_nmgc/f", "xl_air_nanmen/d", "njup-official-gate-2021", "njup-official-gate-2026", "bilibili-BV1PqDQB2Epk@10"]
+      "references": ["xl_gro_nmwai/b", "xl_gro_nmgc/f", "xl_air_nanmen/d", "xl_air_nanmen/l", "njup-official-gate-2021", "njup-official-gate-2026", "bilibili-BV1PqDQB2Epk@10"],
+      "wing_evidence": "2026 迎新首图、BV1PqDQB2Epk 00:10–00:17 与 xl_air_nanmen 的 l、d 面：中跨低檐之上两翼各有升起的薄平顶，端部短柱成对，西侧顶面两组长条栅。xl_gro_nmgc/f 中银柱有横向板缝、两旁分带有深色纵梁。东翼承用已有高廊板，西翼尺度相对它估计；不改中跨八个已定位柱心，不据此定位纵深中间两排。"
+    },
+    "wings": {
+      "upper_plate": "form/仙林/圆楼/高层敞廊板",
+      "adjacent_roof": "form/仙林/教1/175",
+      "west_over_plate_m": 2.1,
+      "west_width_m": 22.4,
+      "pair_spacing_m": 2.0,
+      "radius_m": 0.56,
+      "roof_column_inset_m": 4.5,
+      "spine_width_m": 0.64,
+      "shaft_courses": 8,
+      "shaft_joint_m": 0.047,
+      "skin": "tile-white",
+      "shade": "stone-dark-grey",
+      "slats": "paint-grey",
+      "cap": "roof-membrane",
+      "posts": "alu-grey"
     }
   }
 ]

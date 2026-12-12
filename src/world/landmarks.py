@@ -25,6 +25,7 @@ from src.map.basin_aprons import BasinApron, aprons
 from src.map.gatehouses import Gatehouse, gatehouses
 from src.map.entry_porticos import porticos
 from src.map.gateway_scene import CanopySoffit, basin_walls, canopy_soffit, portal_mesh, portal_specs
+from src.map.portal_wings import wing_frames
 from src.map.paving_inlays import Panel, panels
 from src.map.shopfronts import Shopfront, shopfronts
 from src.map.stone_spheres import Sphere, sphere_placements
@@ -444,6 +445,12 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(portico_subjects(root, layers, local, vocab["materials"]))
     subjects.extend(Subject(f"shopfront/{g.name}", [(m, np.asarray(a)) for m,a in g.surfaces.items()],
                             site_shell=g) for g in shopfronts(root, layers, local, vocab["materials"]))
+    # Append high returns last: existing meshes and water-wall indices stay fixed.
+    subjects.extend(Subject("upper-eaves/" + wing.name,
+                            [(k, np.asarray(p.positions)) for k, p in wing.parts.items()],
+                            owner=wing.owner, supports=tuple(wing.bodies),
+                            relief_uv={k: p.uvs for k, p in wing.parts.items()})
+                    for wing in wing_frames(root, layers, local, quantized=True))
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.site_shell or s.basin_apron or s.relief_uv for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
