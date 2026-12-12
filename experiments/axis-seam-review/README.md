@@ -39,7 +39,7 @@ nonzero overall exit is deliberate even on a clean pilot or partial run.
 The complete walker also checks the initial segment in the same session.
 
 The high-density check waits at spawn for 13 s without moving, then gives
-short W presses (nominally 235 ms). Key release is scheduled independently
+short W presses (nominally 210 ms). Key release is scheduled independently
 of key-down acknowledgement. The browser's actual keyboard events, not the
 nominal time, are authoritative. After release, wait for a fresh key-up
 observation with known support and evidence of the press or actual movement.

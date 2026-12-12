@@ -288,7 +288,7 @@ async def walk(browser, url, data, out, name, pilot_only=False):
         }.get(name, [])
         pulses = []
         data["motion_mode"] = "physical-w-pulses-with-release-observation"
-        data["nominal_hold_ms"] = 235
+        data["nominal_hold_ms"] = 210
         data["settle_at_spawn_s"] = 13
         pilot = False
         immobile = 0
@@ -334,7 +334,7 @@ async def walk(browser, url, data, out, name, pilot_only=False):
             # before starting the timer can keep W down across a worker stall.
             down = asyncio.create_task(page.keyboard.down("w"))
             pressed = True
-            await asyncio.sleep(0.235)
+            await asyncio.sleep(data["nominal_hold_ms"] / 1000)
             await asyncio.gather(down, page.keyboard.up("w"))
             pressed = False
             release = time.monotonic()
