@@ -19,6 +19,8 @@
                        "defaults": { "h_m": 0.1, "depth_m": 0.05 } },
   "entrance-canopy": { "generator": "canopy", "materials": { "slab": "paint-grey", "column": "paint-grey" },
                        "defaults": { "w_m": 6, "d_m": 3, "h_m": 3.6, "slab_m": 0.3, "columns": 2 } },
+  "vermilion-canopy": { "generator": "canopy", "materials": { "slab": "lacquer-vermilion", "column": "paint-grey" },
+                       "defaults": { "w_m": 6, "d_m": 3, "h_m": 4.5, "slab_m": 0.3, "columns": 0 } },
   "skylight":        { "generator": "skylight", "materials": { "frame": "alu-grey", "glass": "glass-blue" },
                        "defaults": { "w_m": 6, "d_m": 6, "h_m": 0.8, "grid_m": [1.5, 1.5] } },
   "roof-stair-box":  { "generator": "box", "materials": { "body": "@wall" },

@@ -1,0 +1,66 @@
+{
+  "schema": "campus-daylight/v1",
+  "commit": "a4ccadfc525fba35d4e2366285f95cdcfa578699",
+  "sources": {
+    "scripts/world/lighting-harness.mjs": "8f923db6bd96af9d33873ead693a766f2feaa7488c355033dc51b61283395177",
+    "src/campus/game-next/lighting.ts": "2e6c19686278e6fca7150b95cad126ff5035a15798e3ccfcf84c96321af98150",
+    "src/campus/game-next/sun.ts": "568bc5ad5a8408e257bfc471ff189aad2bd26a2b3578c2cdd695401511bec528"
+  },
+  "options": {
+    "moment": "2026-09-15T15:15:00+08:00",
+    "latitude": 32.1136,
+    "longitude": 118.9283
+  },
+  "report": {
+    "instant": "2026-09-15T07:15:00.000Z",
+    "lightSource": {
+      "eus": [
+        -0.751997179205895,
+        0.5842485587188282,
+        0.30521117951567406
+      ],
+      "altitude": 35.74992185341734,
+      "azimuth": 247.90936756841023
+    },
+    "cascadesM": [
+      13,
+      46,
+      160
+    ],
+    "shadowEdgePx": 1536,
+    "fogDensity": 0.00165,
+    "toneMapping": "ACES Filmic"
+  },
+  "exposure": 1.12,
+  "sun": {
+    "towards_eus": [
+      -0.7519971792058948,
+      0.5842485587188281,
+      0.305211179515674
+    ],
+    "rgb": [
+      1,
+      0.8307698767709715,
+      0.6172065624120635
+    ],
+    "intensity": 2.95
+  },
+  "sky": {
+    "up_eus": [
+      0,
+      1,
+      0
+    ],
+    "top": [
+      0.6795424696265424,
+      0.7991027380100881,
+      0.9734452903978066
+    ],
+    "bottom": [
+      0.450785782828426,
+      0.3712376804636741,
+      0.2663556047920505
+    ],
+    "intensity": 0.6
+  }
+}
