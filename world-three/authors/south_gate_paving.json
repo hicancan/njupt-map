@@ -1,0 +1,9 @@
+{
+  "source_id": "仙林/南门/水池南侧石坪",
+  "reference": "xl_gro_nmwai/b",
+  "main_stone": "#92948F",
+  "main_joint": "#5C5D57",
+  "dark_inlay": { "centre_m": 0.30, "width_m": 0.18, "color": "#595751" },
+  "band_stone": "#826C64",
+  "band_joint": "#655550"
+}
