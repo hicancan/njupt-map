@@ -34,10 +34,30 @@
   "features": [
     {"c": "entrance-canopy", "entrance": "仙林/行政楼/entrance-01", "w_m": 7.2, "d_m": 2.8, "h_m": 3.45, "columns": 2}
   ],
+  "public_hall_details": [
+    {
+      "kind": "stone-screen",
+      "source_form": "form/仙林/行政楼/连体门厅",
+      "bearing": 270,
+      "slide_m": -0.122,
+      "width_m": 15.5,
+      "sill_m": 3.85,
+      "head_setback_m": 4.15,
+      "grid": [3, 1],
+      "material": "tile-white",
+      "jamb_m": 0.36,
+      "fin_m": 0.34,
+      "spandrel_m": 0.42,
+      "crown_m": 0.52,
+      "projection_m": 0.26,
+      "panel_m": 0.6,
+      "joint_m": 0.012
+    }
+  ],
   "basis": {
     "observations": ["njupt-panorama/xl_gro_xzl", "njupt-panorama/xl_air_nanmen", "njupt-panorama/xl_air_jxlq", "bilibili-BV15M411d7go@443.5"],
-    "observed": "西侧开放院前向东，两条东西轴楼翼在东端附近经低门厅相连；长条深窗和浅色横带；主翼东头低圆角两层报告厅，空拍可分辨其低平屋面。门厅玻璃与屋顶敞框，楼翼平屋顶可见。",
-    "inferred": "楼翼分段锚定在既有两块地图轮廓；短连体、窗格尺寸和低体量高度是按尺度估测，未作测绘。门厅敞框、屋顶玻璃板的准确边界及机位未测，不用块面冒充实测构件。保留地图入口，不推断室内通道。"
+    "observed": "西侧开放院前向东，两条东西轴楼翼在东端附近经低门厅相连；长条深窗和浅色横带；主翼东头低圆角两层报告厅，空拍可分辨其低平屋面。西院连厅有三跨浅色竖框分开的深玻璃，上方为敞框，楼翼平屋顶可见。",
+    "inferred": "楼翼分段锚定在既有两块地图轮廓；短连体、窗格尺寸和低体量高度是按尺度估测，未作测绘。先按庭院所见建西向连厅二层三跨，框宽、进深和窗带高低为比例估计，不外推到南翼。门厅敞框、屋顶玻璃板的准确边界及机位未测，不用块面冒充实测构件。保留地图入口，不推断室内通道。"
   },
   "wall_tone": 1
 }

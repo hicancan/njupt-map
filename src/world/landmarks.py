@@ -28,6 +28,7 @@ from src.map.paving_inlays import Panel, panels
 from src.map.stone_spheres import Sphere, sphere_placements
 from .format import MISSING, read_planes
 from .grid import Grid
+from .hall_screens import screens
 from .interiors import reserve_hosts
 from src.map.storey_levels import storey_layout
 
@@ -52,6 +53,7 @@ class Subject:
     paving_panel: Panel | None = None
     basin_apron: BasinApron | None = None
     sphere: Sphere | None = None
+    screen_uv: dict | None = None
 
 
 def referenced(node, keys):
@@ -373,8 +375,11 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
     subjects.extend(Subject(f"sphere/{q.key}", [(q.material, np.asarray(q.mesh().positions))],
                             sphere=q)
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
+    for owner, form, parts in screens(root, layers, local, ids, grid, planes, shell_bases):
+        subjects.append(Subject("screen/" + form, [(m, np.asarray(p.positions)) for m, p in parts.items()],
+                                owner=owner, screen_uv={m: p.uvs for m, p in parts.items()}))
     material_tiles = (read(mod/"materials.json")["materials"]
-                      if any(s.gatehouse or s.basin_apron for s in subjects) else {})
+                      if any(s.gatehouse or s.basin_apron or s.screen_uv for s in subjects) else {})
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -385,7 +390,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
         atlas.save(path)
         return palette
-    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel)
+    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel or s.screen_uv)
                       for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
     records, occupied, solid, shaped, covered = [], set(), set(), [], set()
@@ -453,7 +458,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             means = np.concatenate([a for _, a in subject.surfaces])
         if subject.paving_panel:
             subject = replace(subject, surfaces=packed_inlay(subject.paving_panel, level, dry_paving))
-        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else {}
+        tiled_uv = subject.gatehouse.uv_m if subject.gatehouse else subject.screen_uv or {}
         if subject.basin_apron:
             parts = packed_basin_apron(subject.basin_apron,level,dry_grass)
             subject = replace(subject,surfaces=[(m,np.asarray(p.positions)) for m,p in parts.items()])
@@ -501,7 +506,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     texcoords[key][mat].append(uv)
         # Visual-only stone must not inherit a shape or reserve a collision cube.
         blocked = ((solid | covered | {tuple(p[0]) for p in shaped})
-                   if subject.paving_panel or subject.basin_apron else ())
+                   if subject.paving_panel or subject.basin_apron or subject.screen_uv else ())
         def free(pos):
             return (pos not in occupied and pos not in blocked and clear(pos)
                     and (not subject.basin_apron or dry_grass(pos[0],pos[2],level))
