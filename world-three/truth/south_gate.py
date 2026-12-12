@@ -244,7 +244,7 @@ def registered_trees(scene, area, floor_at, collision):
     return rows, sorted(exclusions,key=lambda r:r["source_id"])
 
 
-def build(pack, profile_path, out, *, round_hall=False):
+def build(pack, profile_path, out, *, round_hall=False, plaza_paving=False):
     raw = profile_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
         raise ValueError("expected the unchanged observation-signed fixed regression eye")
@@ -260,8 +260,8 @@ def build(pack, profile_path, out, *, round_hall=False):
     spec = dict(site_id="south-gate", cameras=[camera])
     area = region([spec])
     mesh = Mesh()
-    fixes = [(mat, poly) for patch in aprons(ROOT, scene.layers, scene.local, scene.materials)
-             for mat, poly in patch.faces]
+    patches = tuple(aprons(ROOT, scene.layers, scene.local, scene.materials))
+    fixes = [(mat, poly) for patch in patches for mat, poly in patch.faces]
     basin, = basin_walls(ROOT, scene.layers, scene.local)
     floor_at, count = terrain(scene, [spec], mesh, area, shop_deck=False,
                               foreground=[("@pool", basin.basin), *fixes], omit={"@pool"},
@@ -281,10 +281,14 @@ def build(pack, profile_path, out, *, round_hall=False):
     out.mkdir(parents=True, exist_ok=True)
     save(out/"author.json", {k:v for k,v in records.items() if k != "collision"})
     save(out/"collision.json", records["collision"])
-    save(out/"context.json", dict(schema="world-three-context/v1",
+    data = dict(schema="world-three-context/v1",
          positions_enu=[c for p in mesh.positions for c in p], groups=groups, trees=canopy, tree_style="registered-gate",
          tree_exclusions=exclusions,
-         proxies=hosts, ground_triangles=count, ground_receives_only=True))
+         proxies=hosts, ground_triangles=count, ground_receives_only=True)
+    if plaza_paving:
+        from plaza import plaza_finishes
+        data["paving_finishes"] = plaza_finishes(scene, patches, basin.basin)
+    save(out/"context.json", data)
     save(out/"camera.json", camera)
     if round_hall:
         save(out/"round-hall.json", hall)

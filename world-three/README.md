@@ -134,3 +134,17 @@ python world-three/tools/build_south_gate.py --with-round-hall \
 Build with the pilot's Blender 4.3.2 and locked runtime/asset dependencies.
 The stage is a fixed-eye comparison: it does not change collisions, lighting,
 the deployed scene or any photographic textures.
+
+### South forecourt finish
+
+Add `--with-plaza-paving` to the South Gate stage command for the foreground
+stone treatment. It selects the existing protected basin apron and adjoining
+through-path, uses the shared 0.60 m square paving pattern and 8 mm joints, and
+projects the appearance in the basin's east/north plan frame. The longitudinal
+dark inlay placement and gray finish are visual estimates from the already used
+`xl_gro_nmwai/b` frame, not surveyed geometry. The existing transverse strip
+remains a separate warm material; the coping is neither of those bands.
+No ground triangles, grading, collision, models, or camera change. Only the
+existing dry material faces receive the optional finish; the multipart clip
+preserves cutouts. The comparison renderer uses the same anti-aliased paving
+code as the M0 shop, with no photographic pixels or new texture requests.

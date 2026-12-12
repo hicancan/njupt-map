@@ -34,7 +34,9 @@ export function addContext(scene, data, camera) {
       geometry.setAttribute('position', position);
       geometry.setIndex(indices);
       geometry.computeVertexNormals();
-      const mesh = new THREE.Mesh(geometry, paintRisers(geometry, group, base, data.riser_paint));
+      const finish = !casts && data.paving_finishes?.find(row => row.material_id === group.id);
+      const mesh = new THREE.Mesh(geometry, paintRisers(geometry, group,
+        finish ? shopApronMaterial(group, base, finish) : base, data.riser_paint));
       mesh.castShadow = casts;
       mesh.receiveShadow = true;
       mesh.name = group.id;
