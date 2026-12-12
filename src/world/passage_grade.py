@@ -131,8 +131,9 @@ def write_passages(root, mod, header):
     from .columns import terrain
     from .format import read_planes
     from .grid import Grid
+    from .walk_grade import walk_columns
 
-    layers = load_layers(root, names=("campuses", "terrain", "sports", "buildings", "building_forms"))
+    layers = load_layers(root, names=("campuses", "terrain", "sports", "buildings", "building_forms", "ways"))
     origin = origin_of(layers)
     grid = Grid(header["x0"], header["z0"], header["w"], header["h"])
     fields = read_planes(mod / "campus.bin", grid.width, grid.height)
@@ -147,6 +148,10 @@ def write_passages(root, mod, header):
     trees = json.loads((mod / "vegetation.json").read_bytes())["anchors"]
     if any((x, z) in cells for x, _, z, *_ in trees):
         raise ValueError("declared passage overlaps tree support")
+    blocked = {(x, z) for x, _, z, *_ in trees}
+    blocked.update((x, z) for x, _, z in mounts + landmark["solid"] + landmark.get("covered", []))
+    blocked.update((x, z) for (x, _, z), _ in landmark.get("shaped", []))
+    cells.update(walk_columns(root, layers, origin, grid, fields, raw, blocked | cells.keys()))
     mats = json.loads((mod / "materials.json").read_bytes())
     entries, nodes = [], {}
     for (x, z), (top, s) in sorted(cells.items()):
