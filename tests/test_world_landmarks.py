@@ -125,3 +125,26 @@ def test_west_dining_canopy_is_cantilevered_from_the_mapped_door(source):
         assert plate.distance(door) < .01
         assert plate.intersection(wall).area < .01
         assert plate.centroid.x < door.x
+
+
+def test_dining_sign_fits_the_underside_and_bears_on_the_fascia(source):
+    # Check the assembled solids, not the authored numbers. A shifted entrance
+    # or a yaw reversal must not leave the lettering floating in front of the sign.
+    items = {s.name: s for s in building_subjects(ROOT, *source)}
+    roof = items["canopy/仙林/一食堂"]
+    sign = items["glyph/dining-one-entry"]
+    ((_, letters),) = sign.surfaces
+    a, b, c = letters[:3]
+    normal = np.cross(b - a, c - a)
+    normal /= np.linalg.norm(normal)
+    assert normal[0] < -.9 and abs(normal[2]) < 1e-6
+    along = np.array([-normal[1], normal[0], 0])
+    faces = [xyz for _, xyz in roof.surfaces]
+    plate = min(faces, key=lambda xyz: xyz[:, 2].min())
+    assert -0.002 <= (letters @ normal).min() - (plate @ normal).max() <= 0
+    for axis in (along, np.array([0, 0, 1])):
+        assert (plate @ axis).min() + .20 < (letters @ axis).min()
+        assert (plate @ axis).max() - .20 > (letters @ axis).max()
+    assert any(abs(plate[:, 2].max() - xyz[:, 2].min()) < .001 for xyz in faces)
+    glyph = json.loads((ROOT / "twin/vocabulary/glyphs/dining-one-entry.json").read_bytes())
+    assert glyph["text"] == "第一食堂"
