@@ -1,0 +1,15 @@
+{
+  "entrance": "仙林/图书馆/entrance/02",
+  "apron": "仙林/surfaces/图书馆南二门前场",
+  "bearing_deg": 180,
+  "width_m": 6,
+  "depth_m": 4,
+  "back_m": 1,
+  "rises": 2,
+  "run_m": 1.0,
+  "rise_m": 0.125,
+  "edge_m": 4.5,
+  "tread": "paving-warm-stone",
+  "face": "paving-blue-grey-stone",
+  "basis": "South approach observations: shallow blue-grey edge and warm stone forecourt. The two game risers are an unmeasured scale approximation, not a surveyed count."
+}
