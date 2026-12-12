@@ -149,7 +149,10 @@ uv run --locked python -m src.world.release_runtime \
 ```sh
 uv run --locked python -m src.world.release_walk \
   --pack build/world/world.pack --walk <run-dir>/gate.json \
-  --source "$(git rev-parse HEAD)" --output build/world/walk-evidence.zip
+  --source "$(git rev-parse HEAD)" --policy world/three-route-policy.json \
+  --output build/world/walk-evidence.zip
 ```
 
 归档、候选提交、网页引擎和桥接包须有运行时凭证，三线的逐帧记录和游戏图均按哈希校验。没有通过的硬门，不建 Release；通过后将 `walk-evidence.zip` 与 `world.pack`、`places.json` 一同附在 Release。截图只包含游戏画面，私库参考图不随包。
+
+按独立维护的三线验收路线核对门位与必经点，不能让某次运行自己定义门的位置或抄近路跳过修复段。门店段末端未实景核定前，策略里的目标保持空，正式包必定拒收。桥有独立的桥头到桥头实走证据；南一绕湖北侧若可走，不能拿它声称已走过桥。

@@ -52,7 +52,21 @@ def capture(root, data, suffix):
     return relative.name, raw
 
 
-def verify_trace(raw, frames, start, end, counts, distance, prefix):
+def witness_trace(rows, gates, prefix):
+    next_frame = 0
+    for gate in gates:
+        center, radius = gate.get("xz"), gate.get("radius_m")
+        check(coords(center, 2) and exact_number(radius) and 0 < radius <= 8
+              and isinstance(gate.get("name"), str) and gate["name"].strip(),
+              prefix + "invalid corridor witness specification")
+        found = next((i for i in range(next_frame, len(rows))
+                      if hypot(rows[i]["pos"][0]-center[0], rows[i]["pos"][2]-center[1])
+                      <= radius and any(rows[i]["controls"][k] for k in DIRECTION)), None)
+        check(found is not None, prefix + "ordered corridor witness not observed: " + gate["name"])
+        next_frame = found + 1
+
+
+def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
     rows = [json.loads(line) for line in raw.splitlines()]
     check(len(rows) == frames, prefix + "runtime trace does not contain every reported frame")
     tallies = dict.fromkeys(FLAGS, 0)
@@ -85,9 +99,16 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix):
     check(key_frames >= 40 and abs(travel - distance) <= max(.8, distance * .03),
           prefix + "reported distance was not traced from walking input")
     check(tallies == {k: counts[k] for k in FLAGS}, prefix + "trace and collision totals disagree")
+    witness_trace(rows, gates, prefix)
 
 
-def verify(pack, receipt, source):
+def verify(pack, receipt, source, policy):
+    plan_raw = policy.read_bytes()
+    plan = json.loads(plan_raw)
+    check(plan.get("schema") == "world-walk-policy/v1" and set(plan.get("routes", {})) == set(ROUTES),
+          "independently reviewed three-route policy is required")
+    check(plan["routes"]["shops"].get("target") is not None,
+          "shops: independently verified endpoint is not configured")
     pack_hash = digest(pack.read_bytes())
     report = json.loads(receipt.read_bytes())
     check(report.get("schema") == "world-walk/v1" and report.get("pass") is True,
@@ -100,7 +121,7 @@ def verify(pack, receipt, source):
     check(isinstance(report.get("engine"), str) and report["engine"].strip(), "engine pin absent")
     routes = report.get("routes", {})
     check(set(routes) == set(ROUTES), "exactly the axis, shops and canteen walks are required")
-    evidence = {"walk-gate.json": receipt.read_bytes()}
+    evidence = {"walk-gate.json": receipt.read_bytes(), "walk-policy.json": plan_raw}
     for key in ROUTES:
         walk = routes[key]
         prefix = f"{key}: "
@@ -112,7 +133,13 @@ def verify(pack, receipt, source):
               prefix + "run did not start at the original South Gate spawn")
         check(coords(end, 3), prefix + "invalid end position")
         t = walk.get("target", {})
-        radius = t.get("radius_m")
+        approved = plan["routes"][key]
+        target = approved["target"]
+        check(isinstance(target, dict) and isinstance(approved.get("witnesses"), list)
+              and bool(approved["witnesses"]), prefix + "reviewed endpoint/corridor missing")
+        check(all(target.get(k) == t.get(k) for k in ("id", "x", "z", "radius_m")),
+              prefix + "endpoint differs from reviewed policy")
+        radius = target.get("radius_m")
         check(isinstance(t.get("id"), str) and t["id"].strip() and
               isinstance(t.get("evidence"), str) and t["evidence"].strip(),
               prefix + "endpoint has no map ID or field evidence")
@@ -134,7 +161,7 @@ def verify(pack, receipt, source):
         check(all(type(counts.get(k)) is int and 0 <= counts[k] <= frames
                   for k in ("collision", "stalled")), prefix + "collision/stall record missing")
         _, trace = capture(receipt.parent, walk.get("trace", {}), ".jsonl")
-        verify_trace(trace, frames, start, end, counts, distance, prefix)
+        verify_trace(trace, frames, start, end, counts, distance, prefix, approved["witnesses"])
         evidence[f"{key}/collision.jsonl"] = trace
         kinds = set()
         for shot in walk.get("shots", []):
@@ -153,8 +180,8 @@ def verify(pack, receipt, source):
     return evidence
 
 
-def seal(pack, receipt, source, output):
-    evidence = verify(pack, receipt, source)
+def seal(pack, receipt, source, output, policy):
+    evidence = verify(pack, receipt, source, policy)
     with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED,
                          compresslevel=9) as archive:
         for name, raw in sorted(evidence.items()):
@@ -171,8 +198,9 @@ def main(argv=None):
     p.add_argument("--walk", required=True, type=Path)
     p.add_argument("--source", required=True)
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--policy", required=True, type=Path)
     args = p.parse_args(argv)
-    print(json.dumps(seal(args.pack, args.walk, args.source, args.output), ensure_ascii=False))
+    print(json.dumps(seal(args.pack, args.walk, args.source, args.output, args.policy), ensure_ascii=False))
 
 
 if __name__ == "__main__":

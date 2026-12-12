@@ -19,6 +19,8 @@ class TestReleaseWalk(unittest.TestCase):
         self.pack = self.work / "world.pack"
         self.pack.write_bytes(b"release fixture")
         self.report_path = self.work / "gate.json"
+        self.policy_path = self.work / "policy.json"
+        self.policy = {"schema": "world-walk-policy/v1", "routes": {}}
         identity = {"source_commit": SOURCE, "pack_sha256": digest(self.pack.read_bytes())}
         self.report = {
             "schema": "world-walk/v1", "pass": True, "engine": "engine-version",
@@ -53,13 +55,21 @@ class TestReleaseWalk(unittest.TestCase):
                 "trace": artifact("trace.jsonl", ("\n".join(rows) + "\n").encode()),
                 "shots": shots,
             }
+            self.policy["routes"][key] = {
+                "target": self.report["routes"][key]["target"].copy(),
+                "witnesses": [
+                    {"name": "fork", "xz": [48, -805], "radius_m": 3},
+                    {"name": "original seam", "xz": [48, -760], "radius_m": 3},
+                ],
+            }
 
     def save(self):
         self.report_path.write_text(json.dumps(self.report))
+        self.policy_path.write_text(json.dumps(self.policy))
 
     def test_seals_three_routes(self):
         self.save()
-        result = seal(self.pack, self.report_path, SOURCE, self.work / "walk-evidence.zip")
+        result = seal(self.pack, self.report_path, SOURCE, self.work / "walk-evidence.zip", self.policy_path)
         self.assertEqual(result["status"], "passed")
 
     def test_missing_or_unsigned_shops_blocks_all_output(self):
@@ -67,14 +77,14 @@ class TestReleaseWalk(unittest.TestCase):
         self.save()
         output = self.work / "walk-evidence.zip"
         with self.assertRaisesRegex(ValueError, "shops:"):
-            seal(self.pack, self.report_path, SOURCE, output)
+            seal(self.pack, self.report_path, SOURCE, output, self.policy_path)
         self.assertFalse(output.exists())
 
     def test_wrong_door_not_equivalent(self):
         self.report["routes"]["canteen"]["target"]["id"] = "仙林/一食堂/entrance/02"
         self.save()
-        with self.assertRaisesRegex(ValueError, "wrong destination"):
-            verify(self.pack, self.report_path, SOURCE)
+        with self.assertRaisesRegex(ValueError, "differs from reviewed"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
 
     def test_wet_or_teleport_fails(self):
         for flag in ("wet", "teleport"):
@@ -82,20 +92,20 @@ class TestReleaseWalk(unittest.TestCase):
                 self.report["routes"]["axis"]["counts"][flag] = 1
                 self.save()
                 with self.assertRaisesRegex(ValueError, "entered water"):
-                    verify(self.pack, self.report_path, SOURCE)
+                    verify(self.pack, self.report_path, SOURCE, self.policy_path)
                 self.report["routes"]["axis"]["counts"][flag] = 0
 
     def test_no_reusing_old_screenshots_after_pack_change(self):
         self.save()
         self.pack.write_bytes(b"not observed by runtime")
         with self.assertRaisesRegex(ValueError, "exact pack"):
-            verify(self.pack, self.report_path, SOURCE)
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
 
     def test_screenshot_or_trace_tampering_fails(self):
         self.save()
         (self.work / "axis/trace.jsonl").write_bytes(b'{}\n')
         with self.assertRaisesRegex(ValueError, "wrong evidence bytes"):
-            verify(self.pack, self.report_path, SOURCE)
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
 
     def test_route_with_spawn_shortcut_or_wrong_arrival_fails(self):
         for field, value, message in (
@@ -108,7 +118,7 @@ class TestReleaseWalk(unittest.TestCase):
                 row[field] = value
                 self.save()
                 with self.assertRaisesRegex(ValueError, message):
-                    verify(self.pack, self.report_path, SOURCE)
+                    verify(self.pack, self.report_path, SOURCE, self.policy_path)
                 row[field] = before
 
     def test_trace_report_cannot_hide_jump_or_teleport(self):
@@ -118,4 +128,23 @@ class TestReleaseWalk(unittest.TestCase):
         self.report["routes"]["axis"]["trace"]["sha256"] = digest(raw)
         self.save()
         with self.assertRaisesRegex(ValueError, "collision totals disagree"):
-            verify(self.pack, self.report_path, SOURCE)
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_route_cannot_choose_its_own_endpoint(self):
+        self.report["routes"]["axis"]["target"]["x"] = 49.7
+        self.save()
+        with self.assertRaisesRegex(ValueError, "endpoint differs"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_route_cannot_skip_or_reorder_a_known_bottleneck(self):
+        witnesses = self.policy["routes"]["axis"]["witnesses"]
+        witnesses.reverse()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "ordered corridor witness not observed: fork"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_portable_receipt_does_not_supply_unconfirmed_shop_target(self):
+        self.policy["routes"]["shops"]["target"] = None
+        self.save()
+        with self.assertRaisesRegex(ValueError, "independently verified endpoint"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
