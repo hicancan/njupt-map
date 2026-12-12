@@ -52,6 +52,7 @@ class Subject:
     paving_panel: Panel | None = None
     basin_apron: BasinApron | None = None
     sphere: Sphere | None = None
+    dedicated_atlas: bool = False
 
 
 def referenced(node, keys):
@@ -138,10 +139,11 @@ def building_subjects(root, layers, local, vocabulary):
                 rows.append((model["materials"]["slab"], xyz))
             if not rows:
                 raise ValueError(f"{owner}: no suspended canopy at mapped entrance")
-            yield Subject("canopy/" + owner, rows, owner)
+            yield Subject("canopy/" + owner, rows, owner, dedicated_atlas=True)
         for key in sorted(refs):
             part = built.unique["glyph:" + key]
-            yield Subject("glyph/" + key, [(signs[key].material, np.array(part.positions))], owner)
+            yield Subject("glyph/" + key, [(signs[key].material, np.array(part.positions))], owner,
+                          dedicated_atlas=bool(entrances))
         for n, feature in enumerate(g.get("features", [])):
             if feature.get("kind") == "colonnade" and feature.get("roof_sign"):
                 gate = building.Built(owner)
@@ -413,6 +415,8 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
                     for q in sphere_placements(root, layers, local, vocab["materials"]))
     material_tiles = (read(mod/"materials.json")["materials"]
                       if any(s.gatehouse or s.basin_apron for s in subjects) else {})
+    # Additional entry work must not renumber installed assets or change their atlas UVs.
+    subjects.sort(key=lambda s: s.dedicated_atlas)
     path = mod / "textures/campus_landmark_palette.png"
     path.parent.mkdir(parents=True, exist_ok=True)
     def atlas_for(materials, path):
@@ -423,7 +427,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             atlas.paste(ImageColor.getrgb(vocab["materials"][mat]["base_color"]), (16*i, 0, 16*i+16, 16))
         atlas.save(path)
         return palette
-    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel)
+    palette=atlas_for({mat for s in subjects if not (s.wet_support or s.gatehouse or s.paving_panel or s.dedicated_atlas)
                       for mat in (s.original_materials or tuple(k for k,_ in s.surfaces))}, path)
     (mod / "models").mkdir(exist_ok=True)
     records, occupied, solid, shaped, covered = [], set(), set(), [], set()
@@ -497,7 +501,7 @@ def write_landmarks(root, mod, layers, header, grid, planes, shell_bases, reserv
             subject = replace(subject,surfaces=[(m,np.asarray(p.positions)) for m,p in parts.items()])
             tiled_uv = {m:p.uvs for m,p in parts.items()}
         if (subject.wet_support or subject.covered_supports or subject.soffit
-                or subject.paving_panel):
+                or subject.paving_panel or subject.dedicated_atlas):
             # Keep local material projections from touching every other attachment's UVs.
             override=f"campus_landmark_palette_{number+1}.png"
             subject_palette=atlas_for({mat for mat,_ in subject.surfaces},path.with_name(override))
