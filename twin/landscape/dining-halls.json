@@ -1,0 +1,26 @@
+{
+  "format": "map-dining-halls/1",
+  "finishes": {
+    "oak": "#D1A673", "honey": "#E4C399", "slat": "#574035", "trim": "#372D2B",
+    "tile": "tile-white", "line": "granite-charcoal-polished", "metal": "alu-grey",
+    "counter": "facade-oxide-orange", "ceramic": "tile-warm-grey", "pane": "#A3D6DB",
+    "lamp": "#FFFDEE", "panel": "#EFF9FF", "gold": "lettering-brass",
+    "mint": "sport-apron", "rose": "lacquer-vermilion", "cyan": "tread-painted-cyan"
+  },
+  "halls": [
+    {
+      "entrance": "仙林/一食堂/entrance/01",
+      "inward_grid_deg": 69.8511,
+      "clear_aisle_m": [10.4, 1.2],
+      "ceiling_m": [-6.6, 2.4, 6.6, 13.5],
+      "table_centres_m": [[-4.98, 4.15], [-2.62, 4.15], [2.62, 4.15], [4.98, 4.15],
+                          [-4.98, 7.6], [-2.62, 7.6], [2.62, 7.6], [4.98, 7.6]],
+      "pillar_centres_m": [[-3.8, 5.95], [3.8, 5.95], [-3.8, 9.2], [3.8, 9.2]],
+      "strip_rows_m": [3.5, 6.4, 9.3, 12.2],
+      "strip_centres_m": [-5.25, -2.5, 0, 2.5, 5.25],
+      "service_front_m": [-6.4, 6.4, 11.95],
+      "fascia_accents": ["cyan", "rose", "gold", "mint", "rose", "cyan"],
+      "basis": "西门透过玻璃向内：橙台在通道对面、木桌椅分列两侧。仅取入口正对的一段，长度、间距和分格为画面比例近似，不表示档口数量、商户、后厨或整层平面。"
+    }
+  ]
+}

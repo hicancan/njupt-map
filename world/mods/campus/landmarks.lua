@@ -32,6 +32,7 @@ for _, s in ipairs(h.subjects) do
 			description = s.subject, drawtype = "mesh", mesh = part.model .. ".obj",
             tiles = part.tiles or {s.texture or "campus_landmark_palette.png"}, walkable = solids[where] ~= nil or shaped[where] ~= nil,
             collision_box = shaped[where] and shaped[where][3] or nil,
+            light_source = part.light, use_texture_alpha = part.blend and "blend" or nil,
 			pointable = false, diggable = false, paramtype = "light", sunlight_propagates = true,
 			groups = {not_in_creative_inventory=1},
 		})
