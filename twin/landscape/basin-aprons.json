@@ -1,0 +1,19 @@
+[
+  {
+    "id": "仙林/南门/水池南侧石坪",
+    "basin": "仙林/waters/003",
+    "foreground_verge": "仙林/greens/020",
+    "south_depth_m": 10.15,
+    "side_inset_m": 0.12,
+    "coping_setback_m": 0.0,
+    "verge_setback_m": 0.28,
+    "field_material": "paving-grey",
+    "band_material": "paving-warm-stone",
+    "band_from_basin_south_m": [1.47, 1.95],
+    "basis": {
+      "observed": "南岸深色低压边外是暖灰石板，靠水一道较浅的赤褐横带；板面延续到已有学典路人行通条及旗杆草坪边。不是池水、车道人行路改线或铺满旗杆草坪。",
+      "inferred": "边界从已有水池和草地推导；赤褐条带仅取与压边的相对距离量级，不声称测绘砖缝或修改挡水边高度。",
+      "references": ["xl_gro_nmwai/b", "xl_air_nanmen/d", "bilibili-BV1PqDQB2Epk@10"]
+    }
+  }
+]
