@@ -73,8 +73,9 @@ local function column(x, z)
 end
 
 -- is (x,y,z) on the outside of building k? true when a horizontal neighbour is not k at height y
+local CARDINAL = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 local function edge(k, x, y, z)
-	for n, d in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
+	for n, d in ipairs(CARDINAL) do
 		local i = cell(x + d[1], z + d[2])
 		if not i or u16(OFF.bld, i) ~= k or i16(OFF.top, i) <= y or (interior_base[i] or i16(OFF.base, i)) > y then return n <= 2 and "z" or "x" end
 	end
@@ -87,6 +88,7 @@ core.register_on_generated(function(minp, maxp, seed)
 	local vm, emin, emax = core.get_mapgen_object("voxelmanip")
 	local area = VoxelArea:new({ MinEdge = emin, MaxEdge = emax })
 	local data = vm:get_data()
+	local ystride = area.ystride
 	for z = minp.z, maxp.z do
 		for x = minp.x, maxp.x do
 			local g, wl, s, k, base, top = column(x, z)
@@ -94,6 +96,8 @@ core.register_on_generated(function(minp, maxp, seed)
 			local profile = facade(k, x, z)
 			if f then g = f[1] end
 			local floor = g + 1
+			-- The integer voxel column intersects a single X/Z; only its Y index advances.
+			local index = area:index(x, minp.y, z)
 			for y = minp.y, maxp.y do
 				local id = C.air
 				if y < g - 3 then id = C.stone
@@ -124,7 +128,8 @@ core.register_on_generated(function(minp, maxp, seed)
 						end
 					end
 				end
-				data[area:index(x, y, z)] = id
+				data[index] = id
+				index = index + ystride
 			end
 		end
 	end
