@@ -1,6 +1,7 @@
 import json
 
 import pytest
+from PIL import ImageColor
 from shapely.geometry import box, shape
 
 from src.map.authored import ROOT, load_layers, origin_of, project_local
@@ -14,7 +15,7 @@ def test_apron_shape_excludes_water_named_verge_and_existing_path_width():
     local=lambda f:project_local(f,origin)
     mats=json.loads((ROOT/"twin/vocabulary/materials.json").read_bytes())
     panel,=aprons(ROOT,layers,local,mats)
-    assert [name for name,_ in panel.faces] == ["paving-grey","paving-warm-stone"]
+    assert [name for name,_ in panel.faces] == ["paving-weathered-warm-grey","paving-warm-stone"]
     assert panel.faces[0][1].intersection(panel.faces[1][1]).area < 1e-8
     assert 70 < panel.footprint.area < 145
     assert sum(g.area for _,g in panel.faces) == pytest.approx(panel.footprint.area)
@@ -25,6 +26,19 @@ def test_apron_shape_excludes_water_named_verge_and_existing_path_width():
     assert panel.footprint.distance(bodies["仙林/greens/020"]) >= .279
     for ident in ("仙林/way/3057","仙林/way/3058","仙林/way/3059"):
         assert panel.footprint.intersection(bodies[ident].buffer(1,cap_style="flat")).area < 1e-8
+
+
+def test_apron_tone_is_local_and_keeps_paving_grid():
+    mats=json.loads((ROOT/"twin/vocabulary/materials.json").read_bytes())
+    base,apron,band=(mats[k] for k in ("paving-grey","paving-weathered-warm-grey","paving-warm-stone"))
+    pattern=lambda m:{k:v for k,v in m["pattern"].items() if k != "joint_color"}
+    assert pattern(base) == pattern(apron)
+    tone=lambda m:ImageColor.getrgb(m["base_color"])
+    assert all(10 <= normal-local <= 25 and local-dark >= 15
+               for normal,local,dark in zip(tone(base),tone(apron),tone(band),strict=True))
+    ground=json.loads((ROOT/"twin/landscape/ground.json").read_bytes())
+    assert ground["layers"]["surfaces"] == "paving-grey"
+    assert "paving-weathered-warm-grey" not in json.dumps(ground)
 
 
 def test_mesh_stays_on_supported_dry_cells_without_inventing_a_raised_edge():
