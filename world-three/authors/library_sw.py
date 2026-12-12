@@ -11,6 +11,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector, geometry
 
+from library_west import build_west
 from library_west_canopy import FINISHES as CANOPY_FINISHES, build_canopy
 
 
@@ -229,59 +230,20 @@ def _outer_wings(fabric, spec, form, east_limit):
     module = record["facades"][0]
     aperture = module["floors"]["all"]["A"][0]
     shell = form(49)
-    sx, sy, _, _ = _bounds(shell)
+    _, sy, _, _ = _bounds(shell)
     edges = shell["footprint_enu"][0]
     right = max(x for x, y, _ in edges if y < sy+.1)
-    low, high = sorted(y for x, y, _ in edges if x < sx+.1)
     crown = form(60)
-    cx, cy, _, cY = _bounds(crown)
-    gx, gy, _, gY = _bounds(form(59))
+    _, cy, _, _ = _bounds(crown)
     back = max(y for x, y, _ in crown["footprint_enu"][0] if y < cy+2.0)
-    # The tall crown is a rim, not a white wall over the real curtain aperture.
-    # Preserve the footprint of the upper band; lift the central part alone.
-    sill = form(76)["top_m"]
-    fabric.shell({**crown, "base_m": sill}, record["wall"])
-    for bound, sign in ((gy, -1), (gY, 1)):
-        ring = crown["footprint_enu"][0]
-        cut = []
-        for a, b in zip(ring, ring[1:]+ring[:1]):
-            inside = sign*(a[1]-bound) >= 0
-            if inside:
-                cut.append(a)
-            if inside != (sign*(b[1]-bound) >= 0):
-                t = (bound-a[1])/(b[1]-a[1])
-                cut.append([a[0]+t*(b[0]-a[0]), bound, a[2]])
-        fabric.shell({**crown, "footprint_enu": [cut], "top_m": sill}, record["wall"])
+    transition, = (t for t in _read("map/terrain-grade.json")["entry_transitions"]
+                   if t["id"] == profile["entry_transition"])
+    build_west(fabric, spec, form, _bounds, record, transition)
+    sill, h = form(76)["top_m"], crown["top_m"]
 
-    # Project only glazing and trim from the registered glass line. The glass
-    # mass remains inset; the thin external grid doesn't require transparency.
-    columns, rows = profile["glass_grid"]
-    for i in range(columns+1):
-        y = gy + (gY-gy-.085)*i/columns
-        fabric.box("paint-navy", gx-.115, y, .25, gx+.06, y+.085, sill)
-    for i in range(rows+1):
-        z = .25 + (sill-.33)*i/rows
-        fabric.box("paint-navy", gx-.08, gy, z, gx+.06, gY, z+.08)
-    h = crown["top_m"]
-    fabric.box("paint-navy", gx-1.12, gy, sill, gx-.90, gY, h-.53)
-    for i in range(12):
-        z = sill+.11+(h-sill-.83)*i/11
-        fabric.box("stone-dark-grey", gx-1.28, gy, z, gx-1.12, gY, z+.085)
-    fabric.box("tile-white", cx-.65, cy, h-.58, cx+.3, cY, h+.15)
-    for y0, y1 in ((cy, gy), (gY, cY)):
-        mid = (y0+y1)*.5
-        for floor in range(5):
-            a = 1.25+floor*(h-1.7)/5
-            fabric.box("glass-dark", cx-.07, mid-1, a, cx+.04, mid+1, a+4.14)
-            for f in (-.35,.35):
-                fabric.box("alu-grey", cx-.15, mid+f, a, cx-.07, mid+f+.065, a+4.14)
-
-    def run(start, end, plane, *, west=False, top=19.9, slot=False):
+    def run(start, end, plane, *, top=19.9, slot=False):
         def panel(name, a, b, projection, z, Z):
-            if west:
-                fabric.box(name, plane-projection, a, z, plane+.04, b, Z)
-            else:
-                fabric.box(name, a, plane-projection, z, b, plane+.04, Z)
+            fabric.box(name, a, plane-projection, z, b, plane+.04, Z)
 
         margin = module["margin_m"]
         count = round((end-start-2*margin)/module["bay_m"])
@@ -305,7 +267,6 @@ def _outer_wings(fabric, spec, form, east_limit):
         panel(record["wall"], start, end, profile["wing_louvre_depth_m"], top-.38, top+.38)
 
     run(east_limit, right, sy, top=shell["top_m"])
-    run(low, high, sx, west=True, top=shell["top_m"])
     # The rear bookend has a recessed south face bounded by two short returns.
     a, b = sorted(x for x, y, _ in crown["footprint_enu"][0] if abs(y-back) < .04)
     run(a, b, back, slot=True)
