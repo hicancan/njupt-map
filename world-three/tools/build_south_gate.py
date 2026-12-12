@@ -1,0 +1,49 @@
+"""Build an isolated, deterministic South Gate regression stage (not a release)."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from export import compile_model
+
+W = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(W/"truth"))
+from south_gate import build
+from compile import save
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def stage(pack, profile, out):
+    build(pack, profile, out)
+    glb = out/"south-gate.glb"
+    compiled = compile_model(W/"authors/south_gate.py", out/"author.json", glb)
+    compiled["file"] = glb.name
+    dest = out/"stage"
+    subprocess.run(["node", str(W/"runtime/build.mjs"), str(dest.resolve())], check=True)
+    for path in (glb, out/"context.json"):
+        shutil.copyfile(path, dest/path.name)
+    source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=W, text=True).strip()
+    name = "context.json"
+    save(dest/"manifest.json", dict(source_commit=source, models=[compiled],
+         context=dict(file=name,sha256=digest(dest/name)),
+         cameras={"nmwai":json.loads((out/"camera.json").read_bytes())},
+         # Diagnostic stage retains the existing measured sunlight and shared
+         # balanced fill; no appearance-specific sun or exposure change.
+         light=dict(sun=[-.751997179205895,.5842485587188282,.30521117951567406],
+                    sunIntensity=4.4,skyIntensity=.43,
+                    shadowTarget=[56,-12,773],shadowRadius=86)))
+    print(json.dumps(compiled,sort_keys=True))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("pack","profile","out"):
+        p.add_argument("--"+name, required=True, type=Path)
+    stage(**vars(p.parse_args()))

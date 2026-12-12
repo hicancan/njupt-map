@@ -1,0 +1,235 @@
+"""South entrance Three author inputs: adapt registered shapes, never re-survey them."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from dataclasses import replace
+import hashlib
+import json
+from math import atan, degrees
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+from scipy.ndimage import distance_transform_edt
+
+from shapely.geometry import Point, shape
+from twinview_compile import building, lettering
+from twinview_compile.landmarks import colonnade
+from twinview_compile.mesh import Part, flat, walls
+
+from compile import ROOT, Scene, save, xyz
+from context import Mesh, region, terrain, proxies
+from src.map.basin_aprons import aprons
+from src.map.gatehouses import gatehouses
+from src.map.gateway_scene import basin_walls, canopy_soffit, portal_mesh, portal_specs
+from src.map.portal_wings import wing_frames
+from src.world.format import MISSING
+
+
+GATE = "仙林/南门"
+HALL = "仙林/圆楼"
+OPENING = HALL + "/南门门廊中跨"
+SHAPE_PREFIX = "form/" + HALL + "/"
+LOCKED_PROFILE_SHA256 = "2eea21ab6f19ee0066865d644fcb587bdc868e8420d579850ac7e8ac78dc3a38"
+
+
+def face_groups(scene, floor_at):
+    land = {**scene.layers, "structure_openings": scene.load_openings()}
+    finish = portal_specs(ROOT)[(HALL, "south-gate")]
+    registry = {}
+    ids = (finish["shafts"], finish["canopy"], SHAPE_PREFIX + "南门柱头",
+           finish["wings"]["upper_plate"])
+    opened, = [f for f in land["structure_openings"] if f["properties"]["id"] == OPENING]
+    passage = scene.polygon(opened)
+    for row in land["building_forms"]:
+        p = row["properties"]
+        if p["id"] in ids:
+            parts = scene.polygon(row)
+            registry[p["id"]] = [(g, p["base"], p["top"]) for g in getattr(parts, "geoms", (parts,))]
+    roof, roof_low, roof_top = registry[finish["canopy"]][0]
+    if opened["properties"]["footprint"] != finish["canopy"] or not roof.buffer(.02).covers(passage):
+        raise ValueError("the open centre no longer matches its mapped canopy")
+    rooms, volumes, wet = {}, [], {}
+    group = defaultdict(list)
+
+    def add(entity, result, seat, uv=None):
+        for material, vertices in sorted(result.items()):
+            if not vertices:
+                continue
+            coords = uv[material] if uv else [(x, z) for x, _, z in vertices]
+            if len(coords) != len(vertices):
+                raise ValueError("material coordinates no longer match its triangles")
+            group[entity].append(dict(material=material, positions=[xyz(x,y,z+seat)
+                                       for x,y,z in vertices], uv=coords))
+
+    def parts(entity, p, seat):
+        add(entity, {k: v.positions for k, v in p.items()}, seat, {k: v.uvs for k, v in p.items()})
+
+    def block(entity, mat, poly, lo, hi, seat, *, underside=False):
+        if not lo < hi or not poly.is_valid:
+            raise ValueError(f"Invalid source solid {entity}")
+        part = Part(mat)
+        walls(part, poly, lo, hi, occlude_foot=False)
+        flat(part, poly, hi)
+        if underside:
+            flat(part, poly, lo, up=False)
+        parts(entity, {mat: part}, seat)
+        volume(entity, poly, lo+seat, hi+seat, "solid")
+
+    def volume(entity, poly, bottom, top, role):
+        volumes.append(dict(entity_id=entity, plan=poly.__geo_interface__,
+                            bottom_m=round(bottom,6), top_m=round(top,6), role=role))
+
+    # This seat is taken from the existing comparison grade (not a new survey
+    # or a copy of the standalone Twin physical heightfield's absolute seat).
+    # The local cross-road model keeps exactly the heights/rank centres from map.
+    shafts = registry[finish["shafts"]]
+    elevations = {scene.grade(*p.centroid.coords[0]) for p, _, _ in shafts}
+    if len(shafts) != 8 or len(elevations) != 1:
+        raise ValueError("mapped portal support heights need independent review")
+    seat, = elevations
+    output = SimpleNamespace(part=lambda key: rooms.setdefault(key, Part(key)))
+    if shafts != portal_mesh(output, HALL, finish, registry):
+        raise ValueError("portal did not reuse its mapped supports")
+    # Geometry is circular cladding, but publish the unchanged authored support prisms
+    # to collision; silhouette is not a revision to the registered footprint.
+    parts(finish["shafts"], {finish["shaft_material"]: rooms[finish["shaft_material"]]}, seat)
+    parts(finish["canopy"], {finish["reveal_material"]: rooms[finish["reveal_material"]]}, seat)
+    for poly, lo, hi in shafts:
+        if poly.intersects(passage.buffer(-.04)):
+            raise ValueError("column footprint closes the registered passage")
+        x, y = poly.centroid.coords[0]
+        ground = floor_at(x, y)
+        if ground < seat-.05:
+            # Invisible through the grade, same physical column footprint; preserve the overhead datum.
+            block(finish["shafts"], finish["shaft_material"], poly, ground-seat-.04, 0, seat)
+        volume(finish["shafts"], poly, min(ground-.04, seat), seat+hi, "solid")
+    for entity in ids[1:]:
+        for poly, lo, hi in registry[entity]:
+            block(entity, "tile-white" if entity != ids[2] else "alu-grey",
+                  poly, lo, hi, seat, underside=True)
+    soffit = canopy_soffit(finish, registry)
+    add(finish["canopy"], soffit.surfaces(), seat)
+    for m in soffit.members:
+        volume(finish["canopy"], m.plan, seat+roof_low-m.depth, seat+roof_low, "overhead")
+    wing, = [v for v in wing_frames(ROOT, land, scene.local) if v.name == finish["id"]]
+    parts(wing.name, wing.parts, seat)
+    for poly, lo, hi in wing.bodies:
+        volume(wing.name, poly, seat+lo, seat+hi, "overhead")
+
+    # The high sign is distinct from the low gold wall. Use the existing
+    # author placement and vector contours; don't bring in the legacy slab.
+    hall = json.loads((ROOT/"twin/buildings/圆楼.json").read_bytes())
+    feature, = [p for p in hall["features"] if p.get("observation_part") == "south-gate"]
+    label = feature["roof_sign"]["sign"]
+    roof_sign = lettering.get(lettering.load(ROOT/"twin/vocabulary/glyphs", scene.materials), label)
+    glyph_only = "roof-sign-isolation"
+    solids = [(poly, row["properties"]["base"], row["properties"]["top"])
+              for row in land["building_forms"] if row["properties"]["building"] == HALL
+              for poly in (lambda g: getattr(g, "geoms", (g,)))(scene.polygon(row))]
+    lettering_output = building.Built(HALL)
+    colonnade(lettering_output, feature, solids, {label: replace(roof_sign, material=glyph_only)})
+    parts(finish["canopy"], {roof_sign.material: lettering_output.unique[glyph_only]}, seat)
+
+    for house in gatehouses(ROOT, land, scene.local):
+        ground = scene.grade(*house.plan.representative_point().coords[0])
+        add(house.name, house.surfaces, ground, house.uv_m)
+        for poly, lo, hi in house.volumes:
+            volume(house.name, poly, ground+lo, ground+hi, "solid")
+
+    wall, = basin_walls(ROOT, land, scene.local)
+    add(wall.name, wall.surfaces, wall.water_level)
+    volume(wall.name, wall.plan, wall.water_level-.14, wall.water_level+wall.height, "solid")
+    water_id = "仙林/waters/003"
+    # Thin pale coping inside the existing pool boundary. Width is an
+    # appearance estimate; the dry approach footprint stays unchanged.
+    water = wall.basin.buffer(-.20, join_style="mitre")
+    coping = wall.basin.difference(water)
+    x = wall.basin.centroid.x
+    rim_spot = Point(x, wall.basin.bounds[1]-.75)
+    rim_top = max(wall.water_level+.18, floor_at(*rim_spot.coords[0])+.08)
+    block(water_id, "shore-masonry", coping, wall.water_level-.10, rim_top, 0)
+    wet[water_id] = dict(plan=wall.basin.__geo_interface__, water_m=wall.water_level)
+    part = Part("water")
+    flat(part, water.difference(wall.plan), wall.water_level)
+    parts(water_id, {"water": part}, 0)
+    probe = passage.representative_point()
+    depth = min((v["bottom_m"] for v in volumes
+                 if v["top_m"] > seat+2 and shape(v["plan"]).covers(probe)), default=seat+roof_low)
+    clearance = depth-floor_at(*probe.coords[0])
+    if clearance < 2.5:
+        raise ValueError("centre passage has inadequate vertical clearance")
+    return dict(schema="world-three-south-gate/v1", groups=dict(group),
+                materials={m:scene.materials[m] for v in group.values() for m in {p["material"] for p in v}},
+                collision=dict(volumes=volumes, nonwalkable_water=wet, opening=OPENING,
+                               opening_plan=passage.__geo_interface__,
+                               centre_preview_clearance_m=round(clearance,6)))
+
+
+class GateScene(Scene):
+    def load_openings(self):
+        from src.map.authored import load_layers
+        return load_layers(ROOT, names=("structure_openings",))["structure_openings"]
+
+
+def perimeter_grade(scene, basin):
+    """The submerged depression must not pull the neighbouring dry TIN into a pit."""
+    raw = scene.planes["ground"].copy()
+    x0, z0 = scene.header["x0"], scene.header["z0"]
+    l,b,r,t = basin.bounds
+    ix = slice(max(0,int(l)-x0-10), min(raw.shape[1],int(r)-x0+11))
+    jx = slice(max(0,int(b)-z0-10), min(raw.shape[0],int(t)-z0+11))
+    water = scene.planes["water"][jx,ix] != MISSING
+    if not water.any() or water.all():
+        raise ValueError("mapped basin has no mixed packed boundary")
+    _, indices = distance_transform_edt(water, return_indices=True)
+    a = raw[jx,ix]
+    a[water] = a[tuple(indices[:,water])]
+    return raw
+
+
+def build(pack, profile_path, out):
+    raw = profile_path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != LOCKED_PROFILE_SHA256:
+        raise ValueError("expected the unchanged observation-signed fixed regression eye")
+    profile = json.loads(raw)
+    pos, direction = profile["eye_eus"], profile["forward_eus"]
+    extent = 205
+    camera = dict(id="nmwai", position=pos, target=[a+b for a,b in zip(pos,direction)],
+                  near=.1, far=extent, viewport=profile["viewport"],
+                  vfov=degrees(2*atan(profile["viewport"][1]/2/profile["K"][1][1])),
+                  crop=[0,0,*profile["viewport"]])
+    scene = GateScene(pack)
+    # Only an isolated diagnostic, leaving the W1/P4 and shipped package unchanged.
+    spec = dict(site_id="south-gate", cameras=[camera])
+    area = region([spec])
+    mesh = Mesh()
+    fixes = [(mat, poly) for patch in aprons(ROOT, scene.layers, scene.local, scene.materials)
+             for mat, poly in patch.faces]
+    basin, = basin_walls(ROOT, scene.layers, scene.local)
+    floor_at, count = terrain(scene, [spec], mesh, area, shop_deck=False,
+                              foreground=[("@pool", basin.basin), *fixes], omit={"@pool"},
+                              grade_source=perimeter_grade(scene, basin.basin))
+    records = face_groups(scene, floor_at)
+    ground_counts = {mat: len(ids)//3 for mat, ids in mesh.groups.items()}
+    hosts = proxies(scene, area, mesh)  # silhouettes diagnostics, not facade handoff
+    groups = [dict(id=k, color=scene.materials[k]["base_color"],
+                   ground_triangles=ground_counts.get(k,0),
+                   roughness=scene.materials[k]["roughness"], indices=v)
+              for k,v in sorted(mesh.groups.items())]
+    out.mkdir(parents=True, exist_ok=True)
+    save(out/"author.json", {k:v for k,v in records.items() if k != "collision"})
+    save(out/"collision.json", records["collision"])
+    save(out/"context.json", dict(schema="world-three-context/v1",
+         positions_enu=[c for p in mesh.positions for c in p], groups=groups, trees=[],
+         proxies=hosts, ground_triangles=count))
+    save(out/"camera.json", camera)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ("pack", "profile", "out"):
+        p.add_argument("--"+key, required=True, type=Path)
+    q = p.parse_args()
+    build(q.pack, q.profile, q.out)
