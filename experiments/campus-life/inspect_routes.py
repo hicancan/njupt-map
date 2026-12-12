@@ -14,7 +14,7 @@ class Scene:
         self.sha=hashlib.sha256(data).hexdigest()
         zstd=zstandard.ZstdDecompressor()
         with tarfile.open(fileobj=zstd.stream_reader(data),mode='r|') as t:
-            wanted={'campus.json','campus.bin','finished.json','materials.json','landmarks.json','facilities.json','vegetation.json'}
+            wanted={'campus.json','campus.bin','finished.json','materials.json','landmarks.json','facilities.json','vegetation.json','entry_steps.json'}
             files={m.name[len(PREFIX):]:t.extractfile(m).read() for m in t if m.name.startswith(PREFIX) and m.name[len(PREFIX):] in wanted}
         self.hashes={k:hashlib.sha1(files[k]).hexdigest() for k in ('campus.json','campus.bin','finished.json') if k in files}
         self.h=h=json.loads(files['campus.json']);self.surf=h['surfaces']
@@ -24,11 +24,18 @@ class Scene:
         for name,code in (('ground','<i2'),('water','<i2'),('surf','u1'),('building','<u2'),('base','<i2'),('top','<i2'),('colour','u1')):
             d=np.frombuffer(raw,dtype=code,count=h['w']*h['h'],offset=i).reshape(h['h'],h['w']);i+=d.nbytes;self.planes[name]=d
         f=json.loads(files.get('finished.json', b'{"columns":[],"nodes":{}}')); self.finish={(x,z):(y-.5+f['nodes'][k][1]/8,f['nodes'][k][0]) for x,z,y,k in f['columns']}
+        # A cell-centre, single-level probe cannot certify a route on subcell
+        # tread boxes or a sloped mesh: require a swept support check there.
+        self.complex_support={(x,z) for x,z,_,k in f['columns'] if len(f['nodes'][k])>4}
+        for x,z,*_ in json.loads(files.get('entry_steps.json', b'{"clearance":[]}'))['clearance']:
+            self.complex_support.add((x,z))
         self.finished_node={(x,z):'campus:'+k for x,z,y,k in f['columns']}
         L=load_layers(ROOT,names=['campuses','places','buildings','entrances','ways','waters','surfaces','greens'])
         o=origin_of(L);assert o==h['origin_easting_northing']
         self.geo={layer:{f['properties']['id']:(f['properties'],project_local(shape(f['geometry']),o)) for f in rows if f.get('geometry')} for layer,rows in L.items()}
     def cell(self,x,z):
+        if (x,z) in self.complex_support:
+            raise ValueError(f"motion route requires a subcell support audit at {(x,z)}")
         c=lambda k:int(self.planes[k][z-self.h['z0'],x-self.h['x0']])
         top,surf=self.finish.get((x,z),(c('ground')+.5,c('surf')))
         return top,self.surf[surf], c('building') or c('water')!=-32768

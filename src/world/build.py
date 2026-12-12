@@ -82,6 +82,8 @@ def build(root: Path, output: Path, mtg: Path | None):
         interiors = build_interiors(root, mod)
         build_landmarks(root, mod, meta, interiors)
         build_curtain(root, mod, meta, interiors)
+        from .exterior_steps import compile_steps
+        compile_steps(root, mod, meta)
         from .passage_grade import write_passages
         write_passages(root, mod, meta)
         from .marked_grade import finish_marked_roads

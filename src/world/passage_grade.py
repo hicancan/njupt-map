@@ -125,7 +125,9 @@ def passage_columns(root: Path, layers, origin, grid, fields, grades, solids, an
 
 
 def write_passages(root, mod, header):
-    """Write only production passage tops, with original materials untouched."""
+    """Write dry passage tops and the mapped exterior stair approaches."""
+    from .entry_approach import entrance_columns
+    from .grade_mesh import mesh_shape, write_mesh
     import json
     from src.map.authored import load_layers, origin_of
     from .columns import terrain
@@ -147,16 +149,34 @@ def write_passages(root, mod, header):
     trees = json.loads((mod / "vegetation.json").read_bytes())["anchors"]
     if any((x, z) in cells for x, _, z, *_ in trees):
         raise ValueError("declared passage overlaps tree support")
+    frozen = {(x,z) for x,_,z,*_ in trees + mounts + landmark["solid"]}
+    approaches, ramps = entrance_columns(root, mod, layers, origin, grid, fields, raw, frozen)
+    if approaches.keys() & cells.keys():
+        raise ValueError("covered passage overlaps an exterior stair approach")
+    cells.update(approaches)
     mats = json.loads((mod / "materials.json").read_bytes())
     entries, nodes = [], {}
     for (x, z), (top, s) in sorted(cells.items()):
-        y = (top - 5) // 8 + 1
-        height = (top - 5) % 8 + 1
-        key = f"fgr_{s}_{height}_0000"
-        if y == fields["ground"][z-grid.z0, x-grid.x0] and height == 8:
-            continue
         texture = mats["materials"][mats["ground"][SURFACES[s]]]["texture"]
-        nodes[key] = [s, height, texture, texture]
+        ramp = ramps.get((x,z))
+        if ramp:
+            values, sides = ramp
+            if len(set(values)) == 1 and values[0] % 4 == 0:
+                top, ramp = values[0] // 4, None
+        if ramp:
+            y, rel, mesh = mesh_shape(values, sides)
+            key = f"fgrm_{s}_{mesh.removeprefix('campus_grade_')}"
+            if key not in nodes:
+                write_mesh(mod/"models"/f"{mesh}.obj", rel, sides)
+                nodes[key] = [s, 8, texture, texture, mesh, rel]
+        else:
+            y = (top - 5) // 8 + 1
+            height = (top - 5) % 8 + 1
+            key = f"fgr_{s}_{height}_0000"
+            ji = z-grid.z0, x-grid.x0
+            if y == fields["ground"][ji] and height == 8 and s == fields["surf"][ji]:
+                continue
+            nodes[key] = [s, height, texture, texture]
         entries.append([x, z, y, key])
     data = dict(schema="finished-grade-feasibility/1", units_per_m=8, nodes=nodes, columns=entries)
     with (mod / "finished.json").open("w", encoding="utf-8", newline="\n") as f:
