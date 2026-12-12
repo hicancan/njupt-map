@@ -2,6 +2,7 @@ import json
 
 import numpy as np
 import pytest
+from shapely import union_all
 from shapely.geometry import box, shape
 
 from src.map.authored import ROOT, load_layers, origin_of, project_local
@@ -29,24 +30,47 @@ def test_closed_shopfront_preserves_public_apron_and_dormitory(scene):
     normals = np.cross(screen[:, 1] - screen[:, 0], screen[:, 2] - screen[:, 0])
     assert np.all(normals[:, 0] < 0) and np.allclose(normals[:, 1:], 0)
     assert screen[:, :, 2].min() == pytest.approx(.225)
-    assert screen[:, :, 2].max() == pytest.approx(2.6)
+    assert screen[:, :, 2].max() == pytest.approx(2.86)
 
 
-def test_packed_shopfront_has_recess_but_no_passage(scene):
+def test_cover_and_outer_columns_keep_a_dry_walk_without_inside_access(scene):
     unit, = shopfronts(ROOT, *scene)
+    row, = json.loads((ROOT / "twin/landscape/shopfronts.json").read_bytes())["rows"]
     cells = {tuple(cell): shapes for cell, shapes in
              shaped_rooms(unit, -15, lambda *_: True, lambda _: True)}
-    assert len(cells) == 448
-    assert cells[222, -13, -506] == [[.18, -.5, -.5, .5, .5, .5]]
-    # The front 68 cm inside every original station now carries a single
-    # 15 cm tread. No collision or nominal stepped access on the shared path.
-    for s, n, w, _ in json.loads((ROOT / "twin/landscape/shopfronts.json").read_bytes())["rows"][0]["west_runs_m"]:
+    foot_level = -15 + .5 + .15
+    head_level = foot_level + 2.12
+    obstacles = []
+    for (x, y, z), parts in cells.items():
+        for x0, y0, z0, x1, y1, z1 in parts:
+            if y+y1 > foot_level+1e-6 and y+y0 < head_level:
+                obstacles.append(box(x+x0+.5,z+z0+.5,x+x1+.5,z+z1+.5))
+    walking = unit.plan.difference(union_all(obstacles)).buffer(-.275)
+    assert walking.geom_type == "Polygon" and not walking.is_empty
+    assert walking.bounds[1] <= -516.5 and walking.bounds[3] >= -491.5
+    for s,n,w,e in row["west_runs_m"]:
         for z in range(s,n):
-            assert cells[w, -14, z] == [[-.5, -.5, -.5, .5, -.35, .5], [.18, -.35, -.5, .5, .5, .5]]
-            assert (w-1, -14, z) not in cells
-    assert not any(x < 222 and z == -506 for x, _, z in cells)
+            assert cells[w,-14,z][0] == [-.5,-.5,-.5,.5,-.35,.5]
+            assert (w-1,-14,z) not in cells  # no encroachment into the public apron
+            assert any(b[4] > -.35 for b in cells[e-1,-14,z])  # no route into the display
+    assert all(s <= z < n and w <= x < e
+               for x,_,z in cells for s,n,w,e in row["west_runs_m"] if s <= z < n)
     with pytest.raises(ValueError, match="level dry bearing"):
-        shaped_rooms(unit, -15, lambda x, z, _: (x, z) != (222, -506), lambda _: True)
+        shaped_rooms(unit, -15, lambda x, z, _: (x,z) != (222,-506), lambda _: True)
+
+
+def test_roof_is_continuous_and_sign_boxes_do_not_replace_the_eave(scene):
+    unit, = shopfronts(ROOT,*scene)
+    rows = np.asarray(unit.surfaces["roof-membrane"]).reshape(-1,3,3)
+    assert np.allclose(rows[:,:,2],3.2)
+    from shapely.geometry import Polygon
+    actual = union_all([Polygon(t[:,:2]) for t in rows])
+    assert actual.equals(unit.plan)
+    assert sum(Polygon(t[:,:2]).area for t in rows) == pytest.approx(112)
+    signs = np.asarray(unit.surfaces["enamel-ivory"]).reshape(-1,3)
+    assert signs[:,2].max() < 2.86
+    assert signs[:,2].min() > 2.3
+    assert signs[:,0].min() > 219.5  # well behind the outer roof lip
 
 
 @pytest.mark.parametrize(("fault", "error"), [
@@ -74,7 +98,7 @@ def test_projection_rejects_unbound_or_malformed_frontage(scene, fault, error):
     elif fault == "door":
         row["panels"][0] = "through"
     else:
-        row["section_m"]["reveal"] = 1
+        row["section_m"]["head"] = 1
     with pytest.raises(ValueError, match=error):
         _render(row, polygon("surfaces", row["apron"]),
                 polygon("building_forms", row["backdrop"]), 3.2, materials)
