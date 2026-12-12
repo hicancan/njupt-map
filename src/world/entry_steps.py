@@ -1,6 +1,8 @@
 """Apply real low treads through the same finished node boxes as physical grade."""
 
 import json
+from hashlib import sha256
+from itertools import groupby
 from math import ceil, floor, isclose
 
 from shapely.geometry import Point
@@ -78,6 +80,40 @@ def step_tops(s, ground, occupied, usable):
     return {p: h for p, h in result.items() if h != ground(p)}
 
 
+def cut_tread(s, p, full_ticks):
+    """Clip a slant nosing at 1/8 m, preserving its datum and lateral ties.
+
+    Based on the west entry study e0dc0fe. The authored stair rises from the
+    existing approach, not down through that surface. Never hide a dirt hole
+    behind a zero-height slice or cut the backing of a repaired depression.
+    """
+    if s.bearing_deg % 90 == 0:
+        return None
+    x, z = p
+    w, d = s.local(x + .5, z + .5)
+    if (w + .75 > s.width_m / 2 or d < .75 or
+            full_ticks != round(s.height(x + .5, z + .5) * 8)):
+        return None
+    boxes, active = [], {}
+    for j in range(8):
+        line = [max(1, round(8 * s.height(x + (i + .5) / 8, z + (j + .5) / 8)))
+                for i in range(8)]
+        start, previous, active = 0, active, {}
+        for cap, group in groupby(line):
+            end = start + len(list(group))
+            key = start, end, cap
+            if key in previous:
+                bounds = previous[key]
+                bounds[5] = (j + 1) / 8 - .5
+            else:
+                bounds = [start / 8 - .5, -.5, j / 8 - .5, end / 8 - .5, cap / 8 - .5,
+                          (j + 1) / 8 - .5]
+                boxes.append(bounds)
+            active[key] = bounds
+            start = end
+    return boxes if len(boxes) > 1 else None
+
+
 def finish_entries(root, mod, header):
     if not (root / "twin/landscape/entry-steps").is_dir():
         return
@@ -127,6 +163,13 @@ def finish_entries(root, mod, header):
             face, tread = (mats[k]["texture"] for k in (s.face, s.tread))
             key = f"tread_{cap}_{s.face}_{s.tread}".replace("-", "_")
             node = [SURFACES.index("steps"), cap, face, tread]
+            boxes = cut_tread(s, (x,z), top - ground((x,z)))
+            if boxes:
+                if any(b[4] > .5 for b in boxes) or top - ground((x,z)) != cap:
+                    raise ValueError(f"{s.entrance}: slant tread leaves the layer")
+                node[1] = round((max(b[4] for b in boxes) + .5) * 8)
+                node.append(boxes)
+                key = "tread_cut_" + sha256(json.dumps(node).encode()).hexdigest()[:16]
             if data["nodes"].setdefault(key, node) != node:
                 raise ValueError("ambiguous step finish")
             data["columns"].append([x, z, y, key])
