@@ -40,6 +40,33 @@
         "time_s": 70.4,
         "status": "estimated-local-pattern-not-survey"
       }
+    },
+    {
+      "id": "仙林/图书馆/鼎新大道南交叉口长缝",
+      "surface": "仙林/surfaces/鼎新大道北段南交叉口",
+      "anchor": "仙林/图书馆南侧停车场",
+      "offset_east_north_m": [
+        -44.027,
+        -35.128
+      ],
+      "east_ccw_deg": 1.22,
+      "extent_m": [
+        -5.1,
+        -10.12,
+        5.1,
+        10.12
+      ],
+      "edge_reserve_m": 0.6,
+      "pitch_m": 4.8,
+      "band_m": 0.18,
+      "band_material": "granite-grey",
+      "cross_material": "stone-dark-grey",
+      "field_material": "paving-grey",
+      "source": {
+        "video": "BV1YA1kBnEE7",
+        "time_s": 84,
+        "status": "estimated-local-pattern-not-survey"
+      }
     }
   ]
 }
