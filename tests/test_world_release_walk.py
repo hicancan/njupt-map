@@ -160,3 +160,35 @@ class TestReleaseWalk(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "unverified displacement"):
             verify(self.pack, self.report_path, SOURCE, self.policy_path)
+
+    def test_idle_restart_requires_fresh_key_timing(self):
+        trace = self.work / "axis/trace.jsonl"
+        rows = [json.loads(line) for line in trace.read_bytes().splitlines()]
+        rows[0]["controls"]["up"] = False
+        rows[0]["dt"] = 1.4
+        idle = [dict(rows[0], dt=.1) for _ in range(90)]
+        rows[1:1] = idle
+        for n, r in enumerate(rows, 1):
+            r["frame"] = n
+        resume = rows[91]
+        resume["gap_s"] = 10.5
+        resume["w_interval_s"] = .1
+        walk = self.report["routes"]["axis"]
+        walk["frames"] = len(rows)
+        walk["shots"][-1]["frame"] = len(rows)
+        def rewrite():
+            raw = ("\n".join(map(json.dumps, rows)) + "\n").encode()
+            trace.write_bytes(raw)
+            walk["trace"]["sha256"] = digest(raw)
+            self.save()
+        rewrite()
+        verify(self.pack, self.report_path, SOURCE, self.policy_path)
+        resume["w_interval_s"] = .5
+        rewrite()
+        with self.assertRaisesRegex(ValueError, "input-time total differs"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)
+        resume["controls"]["up"] = False
+        resume["w_interval_s"] = 0
+        rewrite()
+        with self.assertRaisesRegex(ValueError, "without fresh directional input"):
+            verify(self.pack, self.report_path, SOURCE, self.policy_path)

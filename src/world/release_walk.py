@@ -71,6 +71,8 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
     check(len(rows) == frames, prefix + "runtime trace does not contain every reported frame")
     tallies = dict.fromkeys(FLAGS, 0)
     key_frames, travel, previous = 0, 0., None
+    forward_run = drive_since_move = 0.
+    inactive_age = float("inf")
     for number, row in enumerate(rows, 1):
         check(isinstance(row, dict) and type(row.get("frame")) is int and row["frame"] == number,
               prefix + f"out-of-order frame {number}")
@@ -87,6 +89,13 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
         moving = any(keys[k] for k in DIRECTION)
         check(number != 1 or dt <= 1 or not moving, prefix + "movement during initialization gap")
         key_frames += moving
+        forward_run = forward_run + dt if keys["up"] else 0.
+        drive_since_move += dt if moving else 0.
+        inactive_age = 0. if moving else inactive_age + dt
+        if "w_interval_s" in row:
+            reported = row["w_interval_s"]
+            check(exact_number(reported) and abs(reported - forward_run) < 1e-5,
+                  prefix + f"input-time total differs in frame {number}")
         check(all(type(row.get(k)) is bool for k in FLAGS),
               prefix + f"malformed runtime flags in frame {number}")
         for flag in FLAGS:
@@ -96,10 +105,18 @@ def verify_trace(raw, frames, start, end, counts, distance, prefix, gates):
             # A browser state can arrive between Lua ticks. Use the recorded
             # position-update interval, while retaining the 2 m evidence cap.
             span = row.get("gap_s", dt)
-            check(exact_number(span) and span >= 0 and (delta <= .10 or span <= 1.5),
-                  prefix + "invalid position update interval")
-            check(delta <= 2 and delta <= 8 * max(dt, span) + .6,
+            check(exact_number(span) and span >= 0, prefix + "invalid position update interval")
+            # A deliberately idle camera is not a telemetry gap while walking.
+            # When the last observed position was long ago, only allow a fresh
+            # direction pulse independently verified in the per-step controls.
+            if span > 1.5 and delta > .10:
+                check(0 < drive_since_move <= 1.5 and inactive_age < .45,
+                      prefix + "long update gap without fresh directional input")
+            evidence_time = max(dt, span) if span <= 1.5 else drive_since_move
+            check(delta <= 2 and delta <= 8 * evidence_time + .6,
                   prefix + f"unverified displacement in frame {number}")
+            if delta > .001:
+                drive_since_move = forward_run = 0.
             if delta > 1:
                 samples = row.get("sweep")
                 check(isinstance(samples, list) and len(samples) >= ceil(delta/.5)-1
