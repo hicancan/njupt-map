@@ -521,5 +521,10 @@
 {"type":"Feature","properties":{"id":"仙林/圆楼南/树位/02","species":"camphor","height_m":9,"crown_m":6,"seed":1},"geometry":{"type":"Point","coordinates":[118.9265093,32.1089487]}},
 {"type":"Feature","properties":{"id":"仙林/圆楼南/树位/03","species":"camphor","height_m":9,"crown_m":6,"seed":1},"geometry":{"type":"Point","coordinates":[118.92672,32.1088914]}},
 {"type":"Feature","properties":{"id":"仙林/圆楼南/树位/04","species":"willow","height_m":8,"crown_m":7,"seed":1},"geometry":{"type":"Point","coordinates":[118.926815,32.1088719]}},
-{"type":"Feature","properties":{"id":"仙林/圆楼南/树位/05","species":"willow","height_m":9,"crown_m":8,"seed":2},"geometry":{"type":"Point","coordinates":[118.9268895,32.1088888]}}
+{"type":"Feature","properties":{"id":"仙林/圆楼南/树位/05","species":"willow","height_m":9,"crown_m":8,"seed":2},"geometry":{"type":"Point","coordinates":[118.9268895,32.1088888]}},
+{"type":"Feature","properties":{"id":"仙林/公园东口/树位/01","species":"camphor","height_m":10,"crown_m":7,"seed":2},"geometry":{"type":"Point","coordinates":[118.9276472,32.1111592]}},
+{"type":"Feature","properties":{"id":"仙林/公园东口/树位/02","species":"ginkgo","height_m":11,"crown_m":6,"seed":2},"geometry":{"type":"Point","coordinates":[118.92771,32.1111222]}},
+{"type":"Feature","properties":{"id":"仙林/公园东口/树位/03","species":"camphor","height_m":9,"crown_m":6,"seed":1},"geometry":{"type":"Point","coordinates":[118.9277219,32.1111851]}},
+{"type":"Feature","properties":{"id":"仙林/公园东口/树位/04","species":"camphor","height_m":9,"crown_m":6,"seed":1},"geometry":{"type":"Point","coordinates":[118.9277613,32.1110402]}},
+{"type":"Feature","properties":{"id":"仙林/公园东口/树位/05","species":"camphor","height_m":8,"crown_m":5,"seed":0},"geometry":{"type":"Point","coordinates":[118.9278124,32.1109492]}}
 ]}
