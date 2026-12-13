@@ -4,6 +4,12 @@
   "source_ids": ["m1-teach2-south-notch", "m1-teach2-south-sign"],
   "part": "south-notch",
   "covered_levels": [4, 5, 6],
+  "upper_gallery": {
+    "group_span_fractions": [0.35, 0.30, 0.35],
+    "inner_post_m": 0.44,
+    "group_post_m": 0.90,
+    "basis": "The cleared south view shows paired wide openings at the top, a narrower central pair, and larger separators between the three groups. This sets the rhythm only, not measured dimensions."
+  },
   "upper_reveal_m": 1.45,
   "upper_rail_setback_m": 0.22,
   "window_reveal_m": 0.36,

@@ -1,6 +1,6 @@
 """Build the registered Zhi Xing massing; only the observed south recess is dressed."""
 import json
-from math import hypot
+from math import hypot, isclose
 
 from shapely import get_parts, orient_polygons
 
@@ -27,6 +27,27 @@ def _ring(mesh, plan, mat, bottom, top, guides=()):
                 _plain_wall(mesh, mat, a, b, bottom, top, guides)
 
 
+def _gallery_pairs(width, margin, spec):
+    fractions = spec["group_span_fractions"]
+    inner = spec["inner_post_m"]
+    boundary = spec["group_post_m"]
+    if len(fractions) != 3 or min(fractions) <= 0 or not isclose(sum(fractions), 1):
+        raise ValueError("gallery groups must partition the south wall")
+    if not 0 < inner < boundary:
+        raise ValueError("gallery group separators must be wider than their inner posts")
+    x = margin
+    openings = []
+    for fraction in fractions:
+        span = (width-2*margin)*fraction
+        mid, end = x+span/2, x+span
+        pair = [(x+boundary/2, mid-inner/2), (mid+inner/2, end-boundary/2)]
+        if any(right <= left for left,right in pair):
+            raise ValueError("gallery openings do not fit the mapped recess")
+        openings.extend(pair)
+        x = end
+    return openings
+
+
 def _notch(mesh, a, b, seat, floors, art, conf):
     dx, dn = b[0] - a[0], b[1] - a[1]
     width = hypot(dx, dn)
@@ -40,6 +61,7 @@ def _notch(mesh, a, b, seat, floors, art, conf):
     pier = art["piers"]["w_m"]
     if bays < 2 or pier >= pitch or margin < 0:
         raise ValueError("south notch bay recipe does not fit the mapped wall")
+    gallery = _gallery_pairs(width, margin, conf["upper_gallery"])
     first = conf["covered_levels"][0]-1
     _plain_wall(mesh, "tile-warm-grey", a, b, seat, seat+floors[first],
                 [seat+h for h in floors[1:first]])
@@ -50,13 +72,16 @@ def _notch(mesh, a, b, seat, floors, art, conf):
         sill = lo + (conf["top_rail_above_floor_m"] if upper else opening["sill_m"])
         head = hi - .42 if upper else sill + opening["h_m"]
         depth = conf["upper_reveal_m"] if upper else conf["window_reveal_m"]
-        span = pitch-pier if upper else min(pitch-pier, opening["w_m"])
+        span = min(pitch-pier, opening["w_m"])
         if not (lo < sill < head < hi and depth > 0):
             raise ValueError("south recess does not fit the registered floors")
         cursor = 0.
-        for i in range(bays):
-            centre = margin+pitch*(i+.5)
-            left, right = centre-span/2, centre+span/2
+        openings = gallery if upper else [
+            (margin+pitch*(i+.5)-span/2, margin+pitch*(i+.5)+span/2)
+            for i in range(bays)
+        ]
+        for left, right in openings:
+            centre = (left+right)/2
             wall(mesh, "tile-white", point(cursor), point(left), lo, hi)
             wall(mesh, "tile-warm-grey", point(left), point(right), lo, sill)
             wall(mesh, "tile-white", point(left), point(right), head, hi)
@@ -79,7 +104,8 @@ def _notch(mesh, a, b, seat, floors, art, conf):
             wall(mesh, "glass-blue", point(mid+.04,depth), point(right,depth), sill, head)
             cursor = right
         wall(mesh, "tile-white", point(cursor), b, lo, hi)
-    return dict(span_m=round(width,3), bays_per_level=bays, levels=conf["covered_levels"])
+    return dict(span_m=round(width,3), bays_per_level=bays, gallery_bays=len(gallery),
+                levels=conf["covered_levels"])
 
 
 def build_teach2(scene):
