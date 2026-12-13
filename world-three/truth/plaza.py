@@ -36,11 +36,12 @@ def plaza_finishes(scene, patches, basin):
                     pattern={**pattern, "joint_color": joint}, stone_color=stone,
                     inlay=inlay)
 
+    longitudinal = author.get("dark_inlay")
     return [
         spec(field, "field", faces[0][1], base, author["main_stone"],
-             author["main_joint"], author["dark_inlay"]),
+             author["main_joint"], longitudinal),
         spec("paving-grey", "cross-path", envelope, transverse, author["main_stone"],
-             author["main_joint"], author["dark_inlay"]),
+             author["main_joint"], longitudinal),
         spec(band, "transverse-band", faces[1][1], base, author["band_stone"],
              author["band_joint"]),
     ]

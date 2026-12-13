@@ -305,3 +305,12 @@ Floor heights, roof outline, ground-floor windows and west face stay
 registered. Widths are appearance estimates; no sign, doorway or east
 return vents are inferred from the photograph. Capture the existing
 `nmwai` camera with the same fixture flags as Round Hall.
+
+### M1 South Gate fixed eye: pool-south longitudinal inlay
+
+The center stripe running toward the exterior camera was a 0.18 m color
+inlay on the stone field and cross-path of the same registered apron.
+The fixed reference does not show that continuous broad stripe. Remove
+the inlay from this author input only. Keep the original 8 mm slab
+joints, the distinct warm transverse band, the pool coping and the same
+terrain/collision surface. This does not restyle the inner plaza.

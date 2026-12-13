@@ -21,7 +21,9 @@ def test_paving_uses_existing_faces_and_preserves_dry_cuts():
     assert {r["source_id"] for r in (field, crossing, band)} == {selected.key}
     assert [r["pattern"]["size_m"] for r in (field, crossing, band)] == [[.6, .6]] * 3
     assert [r["pattern"]["joint_m"] for r in (field, crossing, band)] == [.008] * 3
-    assert field["inlay"] == crossing["inlay"] and band["inlay"] is None
+    # The pool-south apron has ordinary joints, not a broad longitudinal inlay.
+    assert field["inlay"] is crossing["inlay"] is band["inlay"] is None
+    assert band["kind"] == "transverse-band" and band["stone_color"] != field["stone_color"]
 
     def mask(row):
         return union_all([Polygon(r["outer"], r["holes"]) for r in row["rings_en"]])
