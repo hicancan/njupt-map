@@ -255,3 +255,27 @@ spurs do not establish a connection. The report separately tries a 070-only
 projection (up to 1 cm) as an audit, not a route change. The shared-service-strip
 measurement uses the authored 5 m flat-capped service width. A route returned
 in that second check does not establish a separate walkway or legal access.
+
+### M1 Teach3 southeast junction (map-only diagnosis)
+
+Reuse the unchanged lecture-court stage and its receipt. Replay 1263 in
+reverse from the 4061 fork to its exact join with 1264. It is not extra route
+mileage. The diagnostic stops at that outdoor node; neither entry spur 3968
+nor registered entrance 01 is a target. The two camera views add no assets
+or field evidence. Existing proxy floor bands are floor guides, not windows;
+the map's six storey heights and the four formed volumes are reported
+separately, without assuming the higher inset block applies at the corner.
+
+```bash
+python world-three/tools/audit_teach3_corner.py \
+  --pack "$PACK" --build "$LECTURE" --receipt "$LECTURE/receipt.json" \
+  --view-stage "$CORNER/stage" --out "$CORNER/receipt.json"
+```
+
+Create the output parent first and use an empty stage destination. The tool
+requires the passed lecture-court receipt and stage file hashes to match.
+Only the camera manifest of the copy changes; capture using
+`teach3-from-court` and `teach3-from-east`. These are diagnostic views, not
+photo alignment, held-out reviews, proof of field paving, or controller
+sign-off. The spur enters a mapped building form; do not cut an opening
+or include it in a formal walk until the door and ground evidence is cleared.
