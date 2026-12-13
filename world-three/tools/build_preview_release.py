@@ -109,12 +109,18 @@ def stage(source, pack, checkpoint, out):
     # Pool is modeled once at its physical waterline by south-gate.glb.
     # The ground has a hole there; draping an extra water surface at the
     # neighboring dry grade would hide the gold wall and duplicate the water.
-    if not isclose(area2 / 2, area.difference(pool).area, rel_tol=0, abs_tol=.02) or any(
-        count != (1 if on_same_border(vertices[a], vertices[b])
-                  or on_pool_border(vertices[a], vertices[b]) else 2)
-        for (a, b), count in edges.items()
-    ):
-        raise ValueError("ground fails welded area and edge-incidence checks")
+    expected_area = area.difference(pool).area
+    bad_edges = [(a,b,count) for (a,b),count in edges.items()
+                 if count not in (1,2)
+                 or (count == 1 and not (on_same_border(vertices[a], vertices[b])
+                                         or on_pool_border(vertices[a], vertices[b])))
+                 or (count == 2 and on_same_border(vertices[a], vertices[b]))]
+    if not isclose(area2 / 2, expected_area, rel_tol=0, abs_tol=.02) or bad_edges:
+        raise ValueError(f"ground fails welded area and edge-incidence checks: "
+                         f"area delta {area2 / 2 - expected_area}; "
+                         f"{len(bad_edges)} edges: "
+                         f"{[(vertices[a],vertices[b],c) for a,b,c in bad_edges[:4]]}")
+
 
     data = mesh_data(ground, True)
     data["trees"] = [*legacy_trees, *canopy]
