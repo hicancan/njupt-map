@@ -74,3 +74,50 @@ def test_gallery_pairs_have_wider_separators_and_narrower_central_pair():
     assert widths[:2] == pytest.approx(widths[-2:])
     assert widths[2] == pytest.approx(widths[3])
     assert widths[2] < widths[1]
+
+
+def test_teaching_wings_respect_registered_extent_and_approach(pack):
+    from shapely.geometry import Point
+
+    scene = GateScene(pack)
+    before = build_teach2(scene)
+    after = build_teach2(scene, teaching_wings=True)
+    for key in ("seat_m", "storeys_m", "form_ranges_m", "notch", "entrances"):
+        assert before[key] == after[key]
+    for key in ("178", "179", "180", "181"):
+        part = f"form/{TEACH2}/{key}"
+        assert before["groups"][part] == after["groups"][part]
+
+    for key in ("176", "177"):
+        part = f"form/{TEACH2}/{key}"
+        shell = scene.polygon(scene.lookup("building_forms", part)).buffer(.00001)
+        rows = after["groups"][part]
+        assert after["wings"][key]["classroom_bays"] > 0
+        assert any(m["material"] == "glass-blue" for m in rows)
+        for row in rows:
+            for x, y, z in row["positions"]:
+                h = z - after["seat_m"]
+                assert -.00001 <= h <= 18.20001
+                if not shell.covers(Point(x, y)):
+                    # No approach obstructions or panes floating off the wall.
+                    assert key == "177" and not row["material"].startswith("glass")
+                    assert 3.09999 <= h <= 3.40001
+    east = after["wings"]["177"]
+    assert set(east["stair_bays"]) == {f"{TEACH2}/1/楼梯9", f"{TEACH2}/1/楼梯10"}
+    assert east["canopy"]["entrance"] == f"{TEACH2}/entrance/04"
+    assert east["canopy"]["offset_m"] < 1.5
+    assert east["canopy"]["overhang_m"] == 2.6
+    assert east["end_screens"] == 1
+    screen, = [m for m in after["groups"][f"form/{TEACH2}/177"] if m["material"] == "paint-navy"]
+    assert len(screen["positions"]) == 5*3*3*6
+    assert after["wing_basis"]["east-piers-and-square-recesses"]["status"] == "有证据"
+    for part in ("wing-bays", "east-stair-slots", "entry-04"):
+        assert after["wing_basis"][part]["status"] == "推断"
+
+
+def test_teaching_wings_reject_unregistered_canopy(pack):
+    scene = GateScene(pack)
+    door = scene.lookup("entrances", f"{TEACH2}/entrance/04")
+    door["geometry"] = scene.lookup("entrances", f"{TEACH2}/entrance/01")["geometry"]
+    with pytest.raises(ValueError, match="one entrance"):
+        build_teach2(scene, teaching_wings=True)

@@ -1,4 +1,4 @@
-"""Build the registered Zhi Xing massing; only the observed south recess is dressed."""
+"""Build the registered Zhi Xing massing; separate observed and inferred finishes."""
 import json
 from math import hypot, isclose
 
@@ -7,6 +7,7 @@ from shapely import get_parts, orient_polygons
 from compile import ROOT
 from context import floor_band_segments
 from facade_mesh import lid, patch, wall
+from teach2_wings import exterior
 
 
 TEACH2 = "仙林/教2"
@@ -108,12 +109,13 @@ def _notch(mesh, a, b, seat, floors, art, conf):
                 levels=conf["covered_levels"])
 
 
-def build_teach2(scene):
+def build_teach2(scene, *, teaching_wings=False):
     conf = json.loads((ROOT/"world-three/authors/teach2_south.json").read_bytes())
     if conf["owner"] != TEACH2 or conf["part"] != "south-notch" or conf["entrances"] != "unplaced":
         raise ValueError("unapproved Zhi Xing author scope")
     house = scene.lookup("buildings", TEACH2)["properties"]
-    art = json.loads((ROOT/"twin/buildings/教2.json").read_bytes())["facades"][1]
+    recipe = json.loads((ROOT/"twin/buildings/教2.json").read_bytes())
+    art = recipe["facades"][1]
     floors = [0.]
     for height in house["storey_heights_m"]:
         floors.append(round(floors[-1]+height, 6))
@@ -133,12 +135,12 @@ def build_teach2(scene):
     centre = plans["178"]
     points = list(centre.exterior.coords)
     # The longest eastward edge on the southern step is the observed recessed
-    # wall of the connector. The mapped return walls and end wings are left plain.
+    # wall of the connector, distinct from the authored wings.
     a, b = max(((a,b) for a,b in zip(points,points[1:]) if b[0] > a[0]
                 and min(a[1],b[1]) < centre.bounds[1]+1), key=lambda edge: edge[1][0]-edge[0][0])
     if b[0]-a[0] < 25:
         raise ValueError("mapped south notch could not be matched")
-    groups = {}
+    groups, wings = {}, {}
     for body, roof in zip(BODY_IDS, ROOF_IDS):
         shell, cap = {}, {}
         body_plan = plans[body] if body == "178" else orient_polygons(plans[body].difference(centre))
@@ -149,6 +151,9 @@ def build_teach2(scene):
                     receipt = _notch(shell, a,b,seat,floors,art,conf)
                 else:
                     _plain_wall(shell, "tile-warm-grey", start,end,seat,seat+extents[body][1],guides)
+        elif teaching_wings:
+            wings[body] = exterior(shell,body_plan,centre,scene,[seat+h for h in floors[:-1]],
+                                    recipe,conf["wings"],_plain_wall,east=body=="177")
         else:
             _ring(shell, body_plan, "tile-warm-grey", seat, seat+extents[body][1], guides)
         lo, hi = (seat+h for h in extents[roof])
@@ -161,6 +166,7 @@ def build_teach2(scene):
     used = {m["material"] for group in groups.values() for m in group}
     return dict(schema="world-three-teach2-south/v1", owner=TEACH2, groups=groups, seat_m=seat,
                 storeys_m=floors, form_ranges_m=extents, notch=receipt, entrances=conf["entrances"],
+                **(dict(wings=wings, wing_basis=conf["wings"]["classification"]) if wings else {}),
                 evidence_commit=conf["evidence_commit"], source_ids=conf["source_ids"],
                 materials={k:scene.materials[k] for k in sorted(used)})
 
