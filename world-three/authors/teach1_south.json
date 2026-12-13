@@ -1,10 +1,30 @@
 {
   "owner": "仙林/教1",
   "evidence_commit": "9fa72d857c267808acdf648585916cc50670fdaa",
-  "source_ids": ["gallery-02", "xl_gro_nmwai/b"],
+  "source_ids": [
+    "gallery-02",
+    "xl_gro_nmwai/b"
+  ],
   "window_reveal_m": 0.41,
   "frame_width_m": 0.105,
   "east_end_wall_m": 3.05,
   "west_end_wall_m": 1.45,
-  "transom_height_fraction": 0.71
+  "transom_height_fraction": 0.71,
+  "south_openings": {
+    "every_primary_pier": 2,
+    "primary_pier_half_m": 0.58,
+    "secondary_pier_half_m": 0.2,
+    "gallery_pier_half_m": 0.25,
+    "gallery_reveal_m": 0.62,
+    "gallery_sill_m": 0.52,
+    "gallery_height_m": 2.46,
+    "main_reveal_m": 0.49,
+    "subdivisions": 3,
+    "rows": [
+      2,
+      3,
+      4
+    ],
+    "basis": "Existing South Gate outside eye: larger paired classroom bays and a continuous shaded gallery recessed under the top slab. Ratios are authored, not measured."
+  }
 }

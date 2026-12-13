@@ -26,7 +26,9 @@ def test_windows_use_each_of_five_registered_storeys(scene_data):
     assert np.diff(levels) == pytest.approx(props["storey_heights_m"])
     openings = data["openings"]
     assert {r["storey"] for r in openings} == set(range(1,6))
-    assert len(openings) == 5 * len({tuple(r["centre_en"]) for r in openings})
+    rows = [[r for r in openings if r["storey"] == k] for k in range(1,6)]
+    assert all(len(row) == len(rows[0]) for row in rows)
+    assert all(len({tuple(r["centre_en"]) for r in row}) == len(row) for row in rows)
     seat = data["seat_m"]
     for row in openings:
         index = row["storey"] - 1
@@ -63,3 +65,20 @@ def test_registered_roof_footprint_and_open_courtyard(scene_data):
     assert triangles
     from shapely.geometry import Polygon
     assert sum(Polygon(t[:,:2]).area for t in triangles) == pytest.approx(plan.area)
+
+
+def test_south_openings_read_as_pairs_below_a_recessed_gallery(scene_data):
+    _, data = scene_data
+    middle = [r for r in data["openings"] if r["storey"] == 3]
+    top = [r for r in data["openings"] if r["storey"] == 5]
+    def gaps(row):
+        return [b["span_m"][0]-a["span_m"][1] for a,b in zip(row,row[1:])
+                if b["span_m"][0] > a["span_m"][1]]
+
+    assert len(middle) > 5 and all(r["panes"] == 3 for r in middle + top)
+    lower = gaps(middle)
+    # Wider piers separate pairs; narrow members split each pair.
+    assert min(lower) == pytest.approx(.40, abs=2e-6)
+    assert max(lower) == pytest.approx(1.16, abs=2e-6)
+    assert lower[:4] == pytest.approx([.40, 1.16, .40, 1.16], abs=2e-6)
+    assert gaps(top) == pytest.approx([.50]*len(gaps(top)), abs=2e-6)
