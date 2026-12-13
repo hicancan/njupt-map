@@ -52,7 +52,7 @@ def _sections(low, high, seat, bands):
         yield WALL, round(seat + z, 3), round(seat + high, 3)
 
 
-def _emit(mesh, scene, shape, low, high, seat, bands, primary=False):
+def _emit(mesh, scene, shape, low, high, seat, bands, primary=False, *, elevation=None, form_id=None):
     cuts = tuple(_sections(low, high, seat, bands))
     plain = tuple(_sections(low, high, seat, ()))
     for poly in sh.get_parts(sh.orient_polygons(shape)):
@@ -74,6 +74,9 @@ def _emit(mesh, scene, shape, low, high, seat, bands, primary=False):
                                     if rank < 4 or dist(*edges[i]) >= 4)
             for i, (a, b) in enumerate(edges):
                 sections = cuts if selected is None or i in selected else plain
+                if elevation and ix == 0 and low == 0 and elevation.draw(
+                        mesh, a, b, form_id, seat, high, poly.bounds[2]):
+                    sections = ()
                 for material, bottom, top in sections:
                     if bottom < top:
                         mesh.face(material, (*a, bottom), (*b, bottom), (*b, top))
@@ -128,10 +131,15 @@ def _claims(scene, authored_hosts, forms):
     return claims
 
 
-def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, bands=False):
+def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, bands=False,
+                  teaching_identity=False):
     """Return (loadable context refs, provenance ledger). Never mutate scene.layers."""
     if bands not in (False, True, "primary"):
         raise ValueError("bands must be False, True, or 'primary'")
+    if teaching_identity:
+        if not bands:
+            raise ValueError("teaching identity needs the window-band pass")
+        from teaching_street import Elevation, STREET
     forms = scene.layers["building_forms"] if forms is None else forms
     owners = {f["properties"]["id"]: f for f in scene.layers["buildings"]}
     batches = defaultdict(list)
@@ -170,6 +178,8 @@ def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, ban
             seat = scene.seat(key)
             finishes = _stripes(owners[key]["properties"]) if bands else ()
             ledger[key]["file"] = name
+            elevation = (Elevation(scene, owners[key]["properties"], batches[key])
+                         if teaching_identity and finishes and key in STREET["buildings"] else None)
             for f in batches[key]:
                 p = f["properties"]
                 if p["id"] in claims:
@@ -181,7 +191,10 @@ def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, ban
                 shape = sh.set_precision(source, .001)
                 if shape.is_empty:
                     raise ValueError(f"campus form lost at millimetre precision: {p['id']}")
-                _emit(mesh, scene, shape, low, high, seat, finishes, primary=bands == "primary")
+                _emit(mesh, scene, shape, low, high, seat, finishes, primary=bands == "primary",
+                      elevation=elevation, form_id=p["id"])
+            if elevation:
+                ledger[key]["street_elevation"] = elevation.receipt()
         payload = {
             "schema": "world-three-context/v1",
             "positions_enu": [c for xyz in mesh.positions for c in xyz],
