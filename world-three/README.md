@@ -246,3 +246,12 @@ service classification in the receipt; this is not a claim of a
 pedestrian-only path. The stop excludes the /02 entrance spur. The existing
 map proxy is a placeholder, not a survey of the hall, door or interior.
 Both camera frames are diagnostic, not photo-aligned or held out.
+
+To compare the existing lecture-court route with the *labels* in the pedestrian
+network, run `audit_pedestrian_join.py --pack "$PACK" --out path.json`. Strict
+means joins at exact stored vertices of outdoor footpath-like ways (including
+steps and crossings); near lines, intersections without a node, and entrance
+spurs do not establish a connection. The report separately tries a 070-only
+projection (up to 1 cm) as an audit, not a route change. The shared-service-strip
+measurement uses the authored 5 m flat-capped service width. A route returned
+in that second check does not establish a separate walkway or legal access.
