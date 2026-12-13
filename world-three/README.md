@@ -314,3 +314,40 @@ The fixed reference does not show that continuous broad stripe. Remove
 the inlay from this author input only. Keep the original 8 mm slab
 joints, the distinct warm transverse band, the pool coping and the same
 terrain/collision surface. This does not restyle the inner plaza.
+
+### Reproducible South Gate preview archive
+
+This build keeps the W1 and P4 entries and adds South Gate / Round Hall /
+Qiu Shi / Zhi Xing models to one contiguous terrain extent. The public play
+entry for South Gate is derived from the published dry west-approach spawn,
+not the private panorama camera. Water does not enter the ground collider.
+
+Use the Linux x86-64 Blender 4.3.2 hash enforced by the checkpoint builder,
+the repo-pinned Python environment and runtime npm lock (Node 22), and
+the unchanged world-v1.0.26 world.pack (the compile gate verifies its digest).
+From the release-tag checkout, after installing dependencies as above:
+
+```sh
+PYTHON=python
+BITS=/absolute/path/to/verified/world.pack
+OUT=/absolute/path/to/new/build
+"$PYTHON" world-three/tools/build_checkpoint.py --pack "$BITS" --out "$OUT/checkpoint"
+"$PYTHON" world-three/tools/build_preview_release.py --source . --pack "$BITS" \
+  --checkpoint "$OUT/checkpoint/static" --out "$OUT/stage" \
+  --archive "$OUT/world-three-pilot.tar.gz"
+sha256sum "$OUT/world-three-pilot.tar.gz"
+```
+
+Rerun in two empty directories and compare the gzip bytes. Only the
+manifest-listed ground, chunks, GLBs and Basis decoders go into the archive.
+The source lock in the StuDev pin is the branch commit written as
+`ground_source`; the existing `source_commit` field still records map input.
+
+The current StuDev stager admits exactly W1/P4 in `cameras`, so the named
+South Gate location is additive in `preview_starts`. Existing players can
+walk into the expanded extent; exposing the separate start, render-ground
+finishes, trees and the authored blockers requires the runtime to consume
+those fields. In the existing runtime the GLB mesh collider and the primary
+ground support remain the fallback, not a certification of the authored
+collision or the five M1 routes. P17 checks South Gate and library with the
+same pinned build before any web cutover.
