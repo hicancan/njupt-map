@@ -315,7 +315,7 @@ def main():
     args = parser.parse_args()
     build(args.base.resolve(), args.pack.resolve(), args.out.resolve(),
           args.archive.resolve(), args.receipt.resolve(), primary_bands=args.primary_bands,
-          campus_trees=args.campus_trees)
+          campus_trees=args.campus_trees, teaching_identity=args.teaching_identity)
 
 
 if __name__ == "__main__":
