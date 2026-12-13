@@ -6,16 +6,28 @@ A hand-built asset takes precedence only over the particular forms it covers.
 The South Gate portal itself is registered under Round Hall.
 """
 from collections import defaultdict
+import json
 from math import dist, floor, isfinite
 
 import shapely as sh
 
 from context import Mesh, FLOOR_BAND, FLOOR_BAND_WIDTH_M, triangulate
+from src.map.authored import ROOT
 from src.map.storey_levels import storey_layout
 
 WALL = "concrete-light"
 GLASS = "glass-blue"
 CAP = "roof-membrane"
+
+
+def _external_aprons():
+    """Only explicit apron bindings suppress inferred storeys, never a height guess."""
+    aprons = set()
+    for path in (ROOT / "twin/buildings").glob("*.json"):
+        record = json.loads(path.read_bytes())
+        for form in record.get("observation_parts", {}).get("external-apron", ()):
+            aprons.add((record["id"], form))
+    return aprons
 
 
 def _stripes(props):
@@ -156,6 +168,7 @@ def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, ban
     claims = _claims(scene, authored_hosts, forms)
     if set(claims) - seen:
         raise ValueError(f"hand-built forms missing from source: {sorted(set(claims)-seen)}")
+    aprons = _external_aprons() if bands else set()
     bins = defaultdict(list)
     ledger = {}
     for key in sorted(batches):
@@ -191,8 +204,10 @@ def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, ban
                 shape = sh.set_precision(source, .001)
                 if shape.is_empty:
                     raise ValueError(f"campus form lost at millimetre precision: {p['id']}")
-                _emit(mesh, scene, shape, low, high, seat, finishes, primary=bands == "primary",
-                      elevation=elevation, form_id=p["id"])
+                apron = (key, p["id"]) in aprons
+                _emit(mesh, scene, shape, low, high, seat, () if apron else finishes,
+                      primary=bands == "primary", elevation=None if apron else elevation,
+                      form_id=p["id"])
             if elevation:
                 ledger[key]["street_elevation"] = elevation.receipt()
         payload = {
