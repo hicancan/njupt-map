@@ -106,7 +106,7 @@ def model_bounds(data):
     high = lambda axis: ceil(max(p["max"][axis] for p in position)*ds[axis]*1000 + ts[axis]*1000)/1000
     return [low(0), low(2), high(0), high(2)]
 
-def preview_starts(manifest, ground):
+def preview_starts(manifest, ground, *, library_approach=False):
     """Find dry support for public approach points inside the unchanged starter TIN."""
     import numpy as np
     from shapely.geometry import Point, Polygon
@@ -138,9 +138,14 @@ def preview_starts(manifest, ground):
                 "vfov": 65}
 
     meilan = manifest["cameras"]["W1"]["position"]
+    if library_approach:
+        from library_approach import west_start
+        library = west_start(ground, start)
+    else:
+        library = start(56.16, -193.0, 1.0, 0.0)
     return {**manifest["preview_starts"],
-            # 0490 (west library pedestrian spine); 0531 (Teaching 2 east spine).
-            "library": start(56.16, -193.0, 1.0, 0.0),
+            # 0531 (Teaching 2 east spine).
+            "library": library,
             "teaching-area": start(44.19, -630.01, -.81, .59),
             # Public W1 forecourt, not a private observation eye.
             "meiyuan": start(meilan[0], -meilan[2], 1.0, 0.0)}
@@ -176,7 +181,7 @@ def rebuild_teach2(scene, out):
 
 
 def build(base, packed_world, out, archive, receipt, *, primary_bands=False, campus_trees=False,
-          teaching_identity=False):
+          teaching_identity=False, library_approach=False):
     if teaching_identity and not primary_bands:
         raise ValueError("the teaching appearance candidate requires primary window bands")
     sys.path[:0] = [str(ROOT / "world-three/truth"), str(ROOT)]
@@ -237,7 +242,7 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False, cam
     if not ground_refs or not refs or any(ref["kind"] != "skeleton" for ref in refs):
         raise ValueError("missing campus terrain or building tiles")
 
-    manifest["preview_starts"] = preview_starts(manifest, old_context)
+    manifest["preview_starts"] = preview_starts(manifest, old_context, library_approach=library_approach)
     manifest["models"] = [
         {**model, "kind": "authored", "bounds": model_bounds(data), "bytes": len(data), "sha256": sha(data)}
         for model in manifest["models"] for data in [files[model["file"]]]
@@ -312,10 +317,13 @@ def main():
                         help="stage the nonduplicate map-derived instances as optional distance tiles")
     parser.add_argument("--teaching-identity", action="store_true",
                         help="build the three building-specific teaching street elevations")
+    parser.add_argument("--library-approach", action="store_true",
+                        help="start below the west stair on the mapped approach path")
     args = parser.parse_args()
     build(args.base.resolve(), args.pack.resolve(), args.out.resolve(),
           args.archive.resolve(), args.receipt.resolve(), primary_bands=args.primary_bands,
-          campus_trees=args.campus_trees, teaching_identity=args.teaching_identity)
+          campus_trees=args.campus_trees, teaching_identity=args.teaching_identity,
+          library_approach=args.library_approach)
 
 
 if __name__ == "__main__":

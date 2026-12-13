@@ -115,3 +115,19 @@ corresponding per-building receipt. The roofs, ground, trees, gameplay
 support and room circulation are outside this change. Use the same
 fixed online views to compare after deployment; geometry checks and
 local staging do not sign off the rendered result or device performance.
+
+## Library approach and lake-side platform candidate
+
+Use `--primary-bands --campus-trees --teaching-identity --library-approach`
+to include the teaching-detail baseline and revised public Library start.
+It looks from the paved approach toward the west entrance from below
+the first riser. W1 and P4 remain fixed.
+
+The original 36 risers already have paint metadata in the startup ground.
+The runtime must apply it to the indicated riser faces, without painting
+the stone treads or changing physical support. Check that the library
+model arrives promptly from the farther public start.
+
+Generic window bands do not apply to explicitly authored
+`external-apron` forms. This preserves mapped footprints,
+roof/slab elevations and water edges, and does not add collision.
