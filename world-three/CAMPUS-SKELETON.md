@@ -94,7 +94,7 @@ must never delay the mandatory startup-terrain request.
 
 Add `--primary-bands --campus-trees --teaching-identity` to the campus
 build command above. Use the exact candidate commit and pinned Blender
-4.3.2 (executable digest in `tools/build_checkpoint.py`). Do not swap in
+4.3.2 (executable digest in `tools/build_checkpoint.py`) and locked runtime tools (`npm ci --prefix world-three/runtime`). Do not swap in
 an externally produced GLB: the campus builder compiles Teaching 2
 from its author inputs, then writes the actual bounds, length and hash
 to the manifest. It continues to use the same six model names and the
