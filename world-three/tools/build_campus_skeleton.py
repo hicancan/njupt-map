@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import json
 import re
+import struct
 import subprocess
 import sys
 import tarfile
@@ -82,6 +83,26 @@ def form_layer():
         raise ValueError("expected all 477 distinct map forms")
     return forms
 
+
+def model_bounds(data):
+    """Manifest culling must follow the frozen geometry, not the old camera fan."""
+    from math import ceil, floor
+
+    magic, version, total, size, kind = struct.unpack_from("<4sIIII", data)
+    if (magic, version, total, kind) != (b"glTF", 2, len(data), 0x4E4F534A):
+        raise ValueError("invalid frozen model")
+    d = json.loads(data[20:20+size])
+    node, = d["nodes"]
+    if set(node) != {"mesh", "scale", "translation"}:
+        raise ValueError("the frozen mesh transform no longer has known axes")
+    position = [d["accessors"][p["attributes"]["POSITION"]]
+                for p in d["meshes"][node["mesh"]]["primitives"]]
+    ds, ts = node["scale"], node["translation"]
+    if min(ds) <= 0:
+        raise ValueError("unexpected frozen model scale")
+    low = lambda axis: floor(min(p["min"][axis] for p in position)*ds[axis]*1000 + ts[axis]*1000)/1000
+    high = lambda axis: ceil(max(p["max"][axis] for p in position)*ds[axis]*1000 + ts[axis]*1000)/1000
+    return [low(0), low(2), high(0), high(2)]
 
 def preview_starts(manifest, ground):
     """Find dry support for public approach points inside the unchanged starter TIN."""
@@ -186,7 +207,8 @@ def build(base, packed_world, out, archive, receipt):
         raise ValueError("missing campus terrain or building tiles")
 
     manifest["preview_starts"] = preview_starts(manifest, old_context)
-    manifest["models"] = [{**model, "kind": "authored"} for model in manifest["models"]]
+    manifest["models"] = [{**model, "kind": "authored", "bounds": model_bounds(files[model["file"]])}
+                          for model in manifest["models"]]
     coarse = {**write(out, "overview/campus.json", overview(scene, full_bounds)),
               "kind": "overview", "bounds": full_bounds}
     manifest["chunks"] = sorted(ground_refs + refs + [coarse], key=lambda ref: ref["file"])
