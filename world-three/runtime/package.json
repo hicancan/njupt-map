@@ -1,0 +1,21 @@
+{
+  "name": "njupt-world-three",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "meshoptimizer": "0.25.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "basisu": "1.16.3",
+    "esbuild": "0.25.10",
+    "gltfpack": "0.25.0"
+  }
+}
