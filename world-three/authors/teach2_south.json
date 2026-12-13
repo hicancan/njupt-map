@@ -14,5 +14,36 @@
   "upper_rail_setback_m": 0.22,
   "window_reveal_m": 0.36,
   "top_rail_above_floor_m": 0.95,
-  "entrances": "unplaced"
+  "entrances": "unplaced",
+  "wings": {
+    "cores_sha256": "1c4c52dadfac105ae343be9b900edd3d2f38f706a3847c227c47c8601136df6f",
+    "east_stairs": [
+      "仙林/教2/1/楼梯9",
+      "仙林/教2/1/楼梯10"
+    ],
+    "vent_end_min_m": 4.5,
+    "vent_setback_m": 0.13,
+    "stair_slot_m": 1.85,
+    "stair_reveal_m": 0.42,
+    "mullion_m": 0.095,
+    "entry_reveal_m": 0.78,
+    "classification": {
+      "east-piers-and-square-recesses": {
+        "status": "有证据",
+        "basis": "twin/buildings/教2.json basis.observed: light projecting piers and dark 3-by-3 square pockets on the east elevation. Opening size, pitch, and choice of individual short end are inferred below."
+      },
+      "wing-bays": {
+        "status": "推断",
+        "basis": "Fit the existing Zhi Xing opening families to the outer edges of forms 176 and 177. Match the campus blue glass, neutral spandrels and white tile of the south recess; no repeated upper gallery on the wings."
+      },
+      "east-stair-slots": {
+        "status": "推断",
+        "basis": "The nearest east-facing bays to stairs 9 and 10 use narrow, vertically divided glazing. The cores, not the exterior openings, are registered. End pocket location and setback are inferred."
+      },
+      "entry-04": {
+        "status": "推断",
+        "basis": "Project the mapped entrance onto its nearest south facade. The flat cantilever draws width, depth and height from the existing canopy recipe; inset jambs rather than freestanding obstacles, no traversable door or sign."
+      }
+    }
+  }
 }
