@@ -68,3 +68,14 @@ The receipt is build evidence, not a shipped asset. The consumer stages
 only the named files with sizes and hashes matching the manifest, with
 current limits of 512 members and 24,000,000 raw bytes. No reference
 images, review items or evaluation cameras are introduced here.
+
+On the independent detail branch, opt in to `--primary-bands`. It uses
+authored storey heights when present and the existing storey layout
+otherwise. Missing levels have no band. Longer exterior runs and at most
+four leading edges where necessary get horizontal window bands and floor
+lines; roof slabs, courtyards, exact footprints and all authored GLBs
+are unchanged. These are generic skeleton guides, not observed windows.
+The flag must not change startup ground, the coarse overview, or any
+terrain tile. Local output is build evidence; the official fixed views
+must be reproduced on the live /world/next consumer before appearance
+sign-off.

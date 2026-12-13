@@ -154,7 +154,7 @@ def pack_archive(out, archive, names):
                     tar.addfile(member, payload)
 
 
-def build(base, packed_world, out, archive, receipt):
+def build(base, packed_world, out, archive, receipt, *, primary_bands=False):
     sys.path[:0] = [str(ROOT / "world-three/truth"), str(ROOT)]
     from compile import verify_inputs, LOCK
     from campus_forms import campus_chunks
@@ -202,7 +202,8 @@ def build(base, packed_world, out, archive, receipt):
         ground_refs.append({**write(out, f"terrain/{col}_{row}.json", data),
                             "kind": "terrain", "bounds": bounds})
     hosts = {GATE, HALL, TEACH1, TEACH2, *scene.hosts.values()}
-    refs, cover = campus_chunks(scene, out, write, authored_hosts=hosts, forms=form_layer(), bands=False)
+    refs, cover = campus_chunks(scene, out, write, authored_hosts=hosts, forms=form_layer(),
+                                bands="primary" if primary_bands else False)
     if not ground_refs or not refs or any(ref["kind"] != "skeleton" for ref in refs):
         raise ValueError("missing campus terrain or building tiles")
 
@@ -223,6 +224,7 @@ def build(base, packed_world, out, archive, receipt):
         "skeleton_chunks": len(refs),
         "authored_models": len(MODELS),
         "overview": coarse["file"],
+        "primary_window_bands": primary_bands,
         "coverage": {"buildings": cover["buildings"], "authored_forms": cover["authored_forms"],
                      "skeleton_forms": cover["skeleton_forms"]},
         "requires_streamed_support": True,
@@ -254,9 +256,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for argument in ("base", "pack", "out", "archive", "receipt"):
         parser.add_argument(f"--{argument}", type=Path, required=True)
+    parser.add_argument("--primary-bands", action="store_true",
+                        help="add authored storey guide lines and generic window bands to long exterior runs")
     args = parser.parse_args()
     build(args.base.resolve(), args.pack.resolve(), args.out.resolve(),
-          args.archive.resolve(), args.receipt.resolve())
+          args.archive.resolve(), args.receipt.resolve(), primary_bands=args.primary_bands)
 
 
 if __name__ == "__main__":
