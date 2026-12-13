@@ -320,10 +320,10 @@ terrain/collision surface. This does not restyle the inner plaza.
 This build keeps the W1 and P4 entries and adds South Gate / Round Hall /
 Qiu Shi / Zhi Xing models to one contiguous terrain extent. The public play
 entry for South Gate is derived from the published dry west-approach spawn,
-not the private panorama camera. Water does not enter the ground collider.
+not the private panorama camera. The basin is omitted from the terrain; the authored model owns the waterline. Other water does not enter the ground collider.
 
 Use the Linux x86-64 Blender 4.3.2 hash enforced by the checkpoint builder,
-the repo-pinned Python environment and runtime npm lock (Node 22), and
+the repo-pinned Python environment and runtime npm lock (Node 24.24.0), and
 the unchanged world-v1.0.26 world.pack (the compile gate verifies its digest).
 From the release-tag checkout, after installing dependencies as above:
 
