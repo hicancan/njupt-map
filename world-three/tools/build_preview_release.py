@@ -40,7 +40,8 @@ def stage(source, pack, checkpoint, out):
     from entries import install
     from riser_paint import bind_risers
     from export import compile_model
-    from shapely.geometry import box, Point
+    from shapely import set_precision
+    from shapely.geometry import box, LineString, Point
 
     if out.exists() and any(out.iterdir()):
         raise ValueError("stage in a new directory")
@@ -63,8 +64,8 @@ def stage(source, pack, checkpoint, out):
     ground = Mesh()
     basin, = basin_walls(ROOT, scene.layers, scene.local)
     patches = tuple(aprons(ROOT, scene.layers, scene.local, scene.materials))
-    overlays = [("water", basin.basin), *((mat, poly) for patch in patches for mat,poly in patch.faces)]
-    height, triangles = terrain(scene, specs, ground, area, foreground=overlays,
+    overlays = [("@pool", basin.basin), *((mat, poly) for patch in patches for mat,poly in patch.faces)]
+    height, triangles = terrain(scene, specs, ground, area, foreground=overlays, omit={"@pool"},
                                 grade_source=perimeter_grade(scene, basin.basin))
     if basin.basin.covers(Point(x,n)):
         raise ValueError("camera starts in the South Gate basin")
@@ -101,15 +102,23 @@ def stage(source, pack, checkpoint, out):
     def on_same_border(p, q):
         return any(p[axis] == q[axis] == area.bounds[k] for k, axis in enumerate((0, 1, 0, 1)))
 
-    if not isclose(area2 / 2, area.area, abs_tol=0.00001) or any(
-        count != (1 if on_same_border(vertices[a], vertices[b]) else 2)
+    pool = set_precision(basin.basin, .001)
+    pool_border = pool.boundary.buffer(.0015)
+    def on_pool_border(a, b):
+        return pool_border.covers(LineString([a[:2], b[:2]]))
+    # Pool is modeled once at its physical waterline by south-gate.glb.
+    # The ground has a hole there; draping an extra water surface at the
+    # neighboring dry grade would hide the gold wall and duplicate the water.
+    if not isclose(area2 / 2, area.difference(pool).area, rel_tol=0, abs_tol=.02) or any(
+        count != (1 if on_same_border(vertices[a], vertices[b])
+                  or on_pool_border(vertices[a], vertices[b]) else 2)
         for (a, b), count in edges.items()
     ):
         raise ValueError("ground fails welded area and edge-incidence checks")
 
     data = mesh_data(ground, True)
     data["trees"] = [*legacy_trees, *canopy]
-    data["tree_style"] = "registered-gate"
+    data["tree_style"] = "mixed-campus"
     data["tree_exclusions"] = exclusions
     data["paving_finishes"] = plaza_finishes(scene, patches, basin.basin)
     for g in data["groups"]:
