@@ -6,11 +6,13 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
 import struct
 import subprocess
 import sys
 import tarfile
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE_SHA = "fe352273b20c950cb748162d3abbf6dd56db92a5e9dc5b6fb4616d3634b04414"
@@ -154,7 +156,29 @@ def pack_archive(out, archive, names):
                     tar.addfile(member, payload)
 
 
-def build(base, packed_world, out, archive, receipt, *, primary_bands=False, campus_trees=False):
+def rebuild_teach2(scene, out):
+    from build_checkpoint import BLENDER
+    from compile import save
+    from export import compile_model
+    from teach2_south import build_teach2
+
+    blender = shutil.which("blender")
+    if not blender or sha(Path(blender).read_bytes()) != BLENDER:
+        raise ValueError("expected the pinned Blender 4.3.2 executable")
+    with TemporaryDirectory() as temp:
+        spec = Path(temp) / "teach2-south.json"
+        save(spec, build_teach2(scene, teaching_wings=True))
+        glb = Path(temp) / "teach2-south.glb"
+        compile_model(ROOT / "world-three/authors/teach2_south.py", spec, glb, blender)
+        data = glb.read_bytes()
+    (out / "teach2-south.glb").write_bytes(data)
+    return data
+
+
+def build(base, packed_world, out, archive, receipt, *, primary_bands=False, campus_trees=False,
+          teaching_identity=False):
+    if teaching_identity and not primary_bands:
+        raise ValueError("the teaching appearance candidate requires primary window bands")
     sys.path[:0] = [str(ROOT / "world-three/truth"), str(ROOT)]
     from compile import verify_inputs, LOCK
     from campus_forms import campus_chunks
@@ -166,6 +190,8 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False, cam
 
     producer = git("rev-parse", "HEAD").decode().strip()
     git("diff", "--exit-code", "HEAD", "--", "world-three/tools", "world-three/truth")
+    if teaching_identity:
+        git("diff", "--exit-code", "HEAD", "--", "world-three/authors")
     verify_inputs()
     manifest, files = read_base(base)
     if manifest["source_commit"] != LOCK["map_commit"]:
@@ -203,14 +229,19 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False, cam
                             "kind": "terrain", "bounds": bounds})
     hosts = {GATE, HALL, TEACH1, TEACH2, *scene.hosts.values()}
     forms = form_layer()
+    appearance = {"teaching_identity": True} if teaching_identity else {}
     refs, cover = campus_chunks(scene, out, write, authored_hosts=hosts, forms=forms,
-                                bands="primary" if primary_bands else False)
+                                bands="primary" if primary_bands else False, **appearance)
+    if teaching_identity:
+        files["teach2-south.glb"] = rebuild_teach2(scene, out)
     if not ground_refs or not refs or any(ref["kind"] != "skeleton" for ref in refs):
         raise ValueError("missing campus terrain or building tiles")
 
     manifest["preview_starts"] = preview_starts(manifest, old_context)
-    manifest["models"] = [{**model, "kind": "authored", "bounds": model_bounds(files[model["file"]])}
-                          for model in manifest["models"]]
+    manifest["models"] = [
+        {**model, "kind": "authored", "bounds": model_bounds(data), "bytes": len(data), "sha256": sha(data)}
+        for model in manifest["models"] for data in [files[model["file"]]]
+    ]
     coarse = {**write(out, "overview/campus.json", overview(scene, full_bounds)),
               "kind": "overview", "bounds": full_bounds}
     tree_refs, tree_audit = [], None
@@ -243,6 +274,8 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False, cam
                      "skeleton_forms": cover["skeleton_forms"]},
         "requires_streamed_support": True,
     }
+    if teaching_identity:
+        manifest["campus_skeleton"]["teaching_identity"] = True
     write(out, "manifest.json", manifest)
     expected = {"manifest.json", *BASIS, manifest["context"]["file"],
                 *(m["file"] for m in manifest["models"]), *(c["file"] for c in manifest["chunks"])}
@@ -277,6 +310,8 @@ def main():
                         help="add authored storey guide lines and generic window bands to long exterior runs")
     parser.add_argument("--campus-trees", action="store_true",
                         help="stage the nonduplicate map-derived instances as optional distance tiles")
+    parser.add_argument("--teaching-identity", action="store_true",
+                        help="build the three building-specific teaching street elevations")
     args = parser.parse_args()
     build(args.base.resolve(), args.pack.resolve(), args.out.resolve(),
           args.archive.resolve(), args.receipt.resolve(), primary_bands=args.primary_bands,
