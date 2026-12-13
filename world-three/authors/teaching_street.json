@@ -1,0 +1,35 @@
+{
+  "cores_sha256": "1c4c52dadfac105ae343be9b900edd3d2f38f706a3847c227c47c8601136df6f",
+  "buildings": {
+    "仙林/教3": {
+      "street_form": "182",
+      "link_form": "183",
+      "stair": "楼梯8",
+      "bay_group": 1,
+      "reveal_m": 0.19,
+      "stair_span_m": 2.8,
+      "stair_glass": "glass-block-grey",
+      "pier": "tile-white",
+      "link_glass": "glass-dark",
+      "evidence": {
+        "有证据": "楼体、楼层、东侧梯核及南入口点来自地图。twin/buildings/教3 的 basis 支持双院、较高连接体、高侧窗和深色屋面压顶的类别。",
+        "推断": "东翼逐间窄白柱、梯间浅玻璃砖、连廊暗面后退及/06雨棚的实际外观和尺度为作者拟合。入口和梯间以相应地图实体为锚，不作现场测量或室内通行声明。"
+      }
+    },
+    "仙林/教4": {
+      "street_form": "187",
+      "link_form": "188",
+      "stair": "楼梯10",
+      "bay_group": 2,
+      "reveal_m": 0.34,
+      "stair_span_m": 3.2,
+      "stair_glass": "glass-blue",
+      "pier": "granite-grey",
+      "link_glass": "glass-blue",
+      "evidence": {
+        "有证据": "两翼与北侧高连接体、层高、东侧梯核及北入口点来自地图。已登记的平屋面和窗模数取自 twin/buildings/教4，不代表已有对应照片。",
+        "推断": "东翼双开间组合、宽灰柱、深蓝竖梯窗、连接体窗和/03雨棚按同区教学楼及旧作者参数类比；非测绘，不推断门牌或通行。"
+      }
+    }
+  }
+}
