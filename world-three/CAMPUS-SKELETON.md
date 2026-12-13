@@ -1,0 +1,70 @@
+# Campus skeleton, v0.2.0 first delivery
+
+This is the geometry-first campus preview, not a hand-modelled campus.
+It preserves the six appearance GLBs and the startup ground / pool
+collision from v0.1.2 by exact member hash. Outside that core, use
+the locked World grid and authored map layers for the whole Xianlin
+campus; use the 477 building forms in the separately pinned map-main
+snapshot. The five extra administrative forms in the old preview's
+branch are not extra campus buildings. A map form is not a building count.
+
+## Sequence
+
+1. Full campus ground and streamed building skeleton. Mark hand-modelled
+   GLBs separately; carry the old appearance intact where it replaces
+   a form. This is the first-loadable package.
+2. Validate floor/window band readability and add/validate the full
+   vegetation instances and material passes, independently of first load.
+3. Replace individual skeletons with observed authored buildings, without
+   changing unrelated tiles. Keep hand-model review and map geometry
+   provenance separate.
+
+## Runtime handoff
+
+`manifest.context` remains the original startup terrain and is the only
+required terrain request before first frame. `terrain.bounds` is the
+outer world extent and `terrain.starterBounds` is the original support
+extent. The existing `chunks` index has these roles:
+
+| kind | payload | contract |
+| --- | --- | --- |
+| `terrain` | Existing mesh JSON, 128 m base grid | Fetch by distance. Only `support: true` faces contribute to player support; water does not. Never walk into a not-yet-resident tile. |
+| `skeleton` | Existing mesh JSON for truth-derived forms | The v0.2.0 first pass is scenery, not a new navigation or room/collision contract. |
+| `overview` | Visual-only coarse terrain and 117 simplified footprint silhouettes | Fetch only on entry to full-campus overview. Do not render together with overlapping near meshes in that view. Cannot support walking. |
+| `authored` (in `models`) | The six original GLBs | Existing model and declared physical support rules; do not derive gate collision from its source SHA. |
+
+The four public route starts are `south-gate`, `library`, `teaching-area` and
+`meiyuan`. All are on the original support mesh; the new points were
+checked for local dry and nearly level mesh support. They are not
+calibrated photo or blind-review poses.
+
+Use the existing digest check, nearest-first bounded requests and
+incremental attach. Treat full-scene extent as framing, not as a request
+to prefetch the campus. A runtime with the old monolithic-ground-only
+collider is not a valid walking consumer beyond the starter rectangle.
+Do not deploy this pack by itself with a runtime that binds gate collision
+to the previous source SHA. A derived ground tile can be visually ready
+before its walking collider is active. Verify the latter on a boundary.
+
+## Deterministic packaging
+
+From the exact pushed producer commit, use the pinned preview archive
+and separately pinned `world-v1.0.26` release pack and dependencies:
+
+```sh
+python world-three/tools/build_campus_skeleton.py \
+  --base world-three-pilot-v0.1.2.tar.gz --pack world.pack \
+  --out build/world-three/campus/stage \
+  --archive build/world-three/campus/world-three-pilot.tar.gz \
+  --receipt build/world-three/campus/receipt.json
+```
+
+The source check also needs the map-main commit referenced by
+`forms_source`. The builder verifies the source geometry snapshot,
+the exact original archive, the exact World raster and the exact
+building-form file; archive order, timestamps and metadata are fixed.
+Run in two separate empty output directories and compare gzip bytes.
+The receipt is build evidence, not a shipped asset. The consumer stages
+only the named files with sizes and hashes matching the manifest, with
+current limits of 512 members and 24,000,000 raw bytes. No reference
+images, review items or evaluation cameras are introduced here.
