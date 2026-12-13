@@ -6,7 +6,7 @@ A hand-built asset takes precedence only over the particular forms it covers.
 The South Gate portal itself is registered under Round Hall.
 """
 from collections import defaultdict
-from math import floor, isfinite
+from math import dist, floor, isfinite
 
 import shapely as sh
 
@@ -52,16 +52,29 @@ def _sections(low, high, seat, bands):
         yield WALL, round(seat + z, 3), round(seat + high, 3)
 
 
-def _emit(mesh, scene, shape, low, high, seat, bands):
+def _emit(mesh, scene, shape, low, high, seat, bands, primary=False):
     cuts = tuple(_sections(low, high, seat, bands))
+    plain = tuple(_sections(low, high, seat, ()))
     for poly in sh.get_parts(sh.orient_polygons(shape)):
         if poly.geom_type != "Polygon" or not poly.is_valid or not poly.area:
             raise ValueError("invalid campus building form")
         for tri in triangulate(poly):
             mesh.face(CAP, *((x, y, round(seat + high, 3)) for x, y in tri))
-        for ring in (poly.exterior, *poly.interiors):
-            for a, b in zip(ring.coords, list(ring.coords)[1:]):
-                for material, bottom, top in cuts:
+        for ix, ring in enumerate((poly.exterior, *poly.interiors)):
+            edges = list(zip(ring.coords, list(ring.coords)[1:]))
+            # Recesses and courtyard returns account for most map edges. In
+            # compact mode batch the long exterior runs, with four leading
+            # spans for faceted fronts that have no four-metre straight.
+            selected = None
+            if primary and bands:
+                selected = set()
+                if ix == 0:
+                    ordered = sorted(range(len(edges)), key=lambda i: -dist(*edges[i]))
+                    selected.update(i for rank, i in enumerate(ordered)
+                                    if rank < 4 or dist(*edges[i]) >= 4)
+            for i, (a, b) in enumerate(edges):
+                sections = cuts if selected is None or i in selected else plain
+                for material, bottom, top in sections:
                     if bottom < top:
                         mesh.face(material, (*a, bottom), (*b, bottom), (*b, top))
                         mesh.face(material, (*a, bottom), (*b, top), (*a, top))
@@ -86,6 +99,7 @@ def _claims(scene, authored_hosts, forms):
 
     claims = {}
     owners = set(authored_hosts)
+
     def claim(owner, label, ids):
         if owner in owners:
             for i in ids:
@@ -116,6 +130,8 @@ def _claims(scene, authored_hosts, forms):
 
 def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, bands=False):
     """Return (loadable context refs, provenance ledger). Never mutate scene.layers."""
+    if bands not in (False, True, "primary"):
+        raise ValueError("bands must be False, True, or 'primary'")
     forms = scene.layers["building_forms"] if forms is None else forms
     owners = {f["properties"]["id"]: f for f in scene.layers["buildings"]}
     batches = defaultdict(list)
@@ -136,7 +152,7 @@ def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, ban
     ledger = {}
     for key in sorted(batches):
         props = owners[key]["properties"]
-        rows = sorted(batches[key], key=lambda f:f["properties"]["id"])
+        rows = sorted(batches[key], key=lambda f: f["properties"]["id"])
         ids = [f["properties"]["id"] for f in rows]
         replaced = {k: claims[k] for k in ids if k in claims}
         kind = "authored" if len(replaced) == len(ids) else ("mixed" if replaced else "skeleton")
@@ -165,7 +181,7 @@ def campus_chunks(scene, out, write, *, authored_hosts, forms=None, size=64, ban
                 shape = sh.set_precision(source, .001)
                 if shape.is_empty:
                     raise ValueError(f"campus form lost at millimetre precision: {p['id']}")
-                _emit(mesh, scene, shape, low, high, seat, finishes)
+                _emit(mesh, scene, shape, low, high, seat, finishes, primary=bands == "primary")
         payload = {
             "schema": "world-three-context/v1",
             "positions_enu": [c for xyz in mesh.positions for c in xyz],
