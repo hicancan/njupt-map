@@ -55,3 +55,27 @@ def test_extension_supports_outdoor_path_without_updating_the_fixed_stage(scenes
     assert result["max_centerline_seam_step_m"] < .001
     assert result["min_plan_clearance_to_modelled_obstruction_m"] > result["audit_radius_m"]
     assert audit(scene,base,collisions) == audit(scene,new,collisions)
+
+
+def test_teach3_corner_reuses_the_last_leg_and_stays_outdoors(scenes):
+    from audit_teach3_corner import corner, TEACH3
+
+    scene, root = scenes
+    walk, _, _, _ = trace(scene)
+    route, junction, spur, door, east = corner(scene)
+    assert list(route.coords) == list(walk.coords)[-1:-3:-1]
+    assert junction.distance(door) == pytest.approx(5.722531, abs=1e-6)
+    assert scene.polygon(scene.lookup("buildings", TEACH3)).distance(junction) > 2.8
+    shell = scene.polygon(scene.lookup("building_forms", f"form/{TEACH3}/182"))
+    assert shell.distance(junction) == pytest.approx(1.993367, abs=1e-6)
+    assert shell.intersects(spur)
+    assert not shell.intersects(route)
+    base = root / "extended"
+    context, collisions = [json.loads((base / f"{name}.json").read_bytes())
+                           for name in ("context", "collision")]
+    for segment in (route, east):
+        result = audit_walk_strip(scene, context, collisions, segment)
+        assert result["support_uncovered_m2"] == 0
+        assert result["max_centerline_seam_step_m"] == 0
+        assert set(result["centerline_material_length_m"]) == {"paving-grey"}
+        assert result["min_plan_clearance_to_modelled_obstruction_m"] > .35
