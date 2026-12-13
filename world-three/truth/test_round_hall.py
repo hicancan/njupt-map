@@ -42,8 +42,16 @@ def test_three_main_ribbons_are_recessed_and_south_only(hall):
     key = f"form/{HALL}/80"
     plan = scene.polygon(scene.lookup("building_forms", key))
     wall = {row["material"]: row["positions"] for row in data["groups"][key]}
-    glass = wall["glass-dark"]
-    assert len({z for _,_,z in glass}) == 6
+    glass = wall["round-hall-pane"]
+    # Three mapped main storeys, each partitioned into three glass rows.
+    assert len({z for _,_,z in glass}) == 18
+    trim = wall["round-hall-frame"]
+    assert min(z for _,_,z in trim) == min(z for _,_,z in glass)
+    assert max(z for _,_,z in trim) == max(z for _,_,z in glass)
+    # The visible rails protrude slightly from the glass into the modeled inset.
+    low, high = min(z for _,_,z in glass), max(z for _,_,z in glass)
+    assert any(.19 < plan.boundary.distance(Point(e,n)) < .219
+               for e,n,z in trim if low < z < high)
     assert max(n for _,n,_ in glass) < plan.centroid.y
     # At the southwest corner the neighboring chord can be nearer than the panel normal.
     assert all(plan.boundary.distance(Point(e,n)) >= .21 for e,n,_ in glass)

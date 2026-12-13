@@ -28,7 +28,7 @@ SHELLS = {
 }
 
 
-def glazing(actor, a, b, low, high, along, config, upper):
+def glazing(actor, a, b, low, high, along, config, upper, bay):
     dx, dy = b[0]-a[0], b[1]-a[1]
     length = hypot(dx, dy)
 
@@ -47,25 +47,38 @@ def glazing(actor, a, b, low, high, along, config, upper):
     wall(actor, "tile-warm-grey", a, b, h0, sill, along)
     wall(actor, "tile-white", a, b, head, high, along)
     inset = config["wall_inset_m"]
-    bar = (config["upper_pier_m"] if upper else config["vertical_mullion_m"])/2
-    l, r = bar, length-bar
-    trim = "tile-white" if upper else "alu-grey"
-    wall(actor, trim, a, at(l), sill, head, along)
-    wall(actor, trim, at(r), b, sill, head, along+r)
+    regular, pier = config["vertical_mullion_m"], config["upper_pier_m"]
+    every = config["gallery_pier_every"]
+    left = upper and bay % every == 0
+    right = upper and (bay + 1) % every == 0
+    l, r = (pier if left else regular)/2, length-(pier if right else regular)/2
+    trim = "round-hall-frame"
+    wall(actor, "tile-white" if left else trim, a, at(l), sill, head, along)
+    wall(actor, "tile-white" if right else trim, at(r), b, sill, head, along+r)
     wall(actor, trim, at(l), at(l, inset), sill, head)
     wall(actor, trim, at(r, inset), at(r), sill, head)
     for z, rev in ((sill, False), (head, True)):
         patch(actor, "tile-white", [(*at(l), z), (*at(r), z), (*at(r, inset), z), (*at(l, inset), z)],
               [(l, 0), (r, 0), (r, inset), (l, inset)], rev)
-    middle = sill + (head-sill)*.32
-    transom = config["transom_m"]/2
-    if upper:
-        wall(actor, "glass-blue", at(l, inset), at(r, inset), sill, head, along+l)
-    else:
-        for material, u, v in (("glass-blue", sill, middle-transom),
-                               ("alu-grey", middle-transom, middle+transom),
-                               ("glass-dark", middle+transom, head)):
-            wall(actor, material, at(l, inset), at(r, inset), u, v, along+l)
+    # Place the joined rail slightly forward of the glazing, still deep inside
+    # the reveal. Segment at the map chords; no decal or extra layer on glass.
+    band_depth = inset - .024
+    ratios = [config["gallery_rail_height_ratio"]] if upper else config["rail_height_ratios"]
+    half = config["transom_m"]/2
+    lower = sill
+    for factor in ratios:
+        height = sill + (head-sill)*factor
+        wall(actor, "round-hall-pane", at(l, inset), at(r, inset),
+             lower, height-half, along+l)
+        wall(actor, trim, at(l, band_depth), at(r, band_depth),
+             height-half, height+half, along+l)
+        # Thin top/bottom faces fill the change of plane at each rail.
+        for z, rev in ((height-half, True), (height+half, False)):
+            patch(actor, trim, [(*at(l, band_depth), z), (*at(r, band_depth), z),
+                                (*at(r, inset), z), (*at(l, inset), z)],
+                  [(l, 0), (r, 0), (r, .024), (l, .024)], rev)
+        lower = height+half
+    wall(actor, "round-hall-pane", at(l, inset), at(r, inset), lower, head, along+l)
 
 
 def build_hall(scene):
@@ -92,6 +105,7 @@ def build_hall(scene):
         mats = {}
         for ix, ring in enumerate((poly.exterior, *poly.interiors)):
             along = 0.
+            bay = 0
             for a, b in zip(ring.coords, list(ring.coords)[1:]):
                 length = hypot(a[0]-b[0], a[1]-b[1])
                 # Local East/North, oriented CCW: +east tangent faces south.
@@ -99,9 +113,11 @@ def build_hall(scene):
                 south = not ix and length > .1 and (b[0]-a[0])/length > .20
                 for lo, hi in zip(cuts, cuts[1:]):
                     if loft and south and hi-lo > 2.6:
-                        glazing(mats, a, b, lo+seat, hi+seat, along, config, suffix=="环廊层")
+                        glazing(mats, a, b, lo+seat, hi+seat, along, config, suffix=="环廊层", bay)
                     else:
                         wall(mats, material, a, b, lo+seat, hi+seat, along)
+                if south and length >= .4:
+                    bay += 1
                 along += length
         # Ground body seats and intervals stay registered. Caps keep the upper lip and
         # terraced changes in plan; no extra shell or coplanar ribbon decal is emitted.
@@ -111,6 +127,7 @@ def build_hall(scene):
         groups[entity] = [dict(material=k, positions=ps, uv=uv) for k, (ps, uv) in sorted(mats.items())]
         volumes.append(dict(source_id=entity, base_m=bottom+seat, top_m=top+seat))
     uses = {m["material"] for groups_ in groups.values() for m in groups_}
+    materials = {**scene.materials, **config["finishes"]}
     return dict(schema="world-three-round-hall/v1", groups=groups, owner=owner, seat_m=seat,
                 evidence_commit=config["evidence_commit"], volumes=volumes,
-                materials={k: scene.materials[k] for k in sorted(uses)})
+                materials={k: materials[k] for k in sorted(uses)})

@@ -1,14 +1,45 @@
 {
   "owner": "仙林/圆楼",
   "evidence_commit": "0ebb01ef30f055ff9dde342dc8e01399d141a15f",
-  "source_ids": ["gallery-02", "m1-roundhall-meipian-south-link", "m1-roundhall-official-aerial"],
+  "source_ids": [
+    "gallery-02",
+    "m1-roundhall-meipian-south-link",
+    "m1-roundhall-official-aerial"
+  ],
   "wall_inset_m": 0.24,
   "main_window_sill_m": 0.55,
   "main_window_head_m": 0.38,
-  "top_window_sill_m": 1.12,
-  "top_window_head_m": 0.58,
-  "vertical_mullion_m": 0.065,
+  "top_window_sill_m": 0.8,
+  "top_window_head_m": 0.55,
+  "vertical_mullion_m": 0.092,
   "upper_pier_m": 0.26,
-  "transom_m": 0.072,
-  "lip_m": 0.22
+  "transom_m": 0.09,
+  "lip_m": 0.31,
+  "evidence_notes": "South outside fixed reference nanmen1/b: three stacked wraparound window ribbons with pale rails and thin mullions, upper gallery alternates deep posts with thin frames. Existing aerial only checks separation of the upper gallery, roof and lake porch. Values are authored proportions, not survey dimensions.",
+  "gallery_pier_every": 3,
+  "rail_height_ratios": [
+    0.28,
+    0.62
+  ],
+  "gallery_rail_height_ratio": 0.27,
+  "finishes": {
+    "round-hall-frame": {
+      "base_color": "#ABB6BA",
+      "roughness": 0.45,
+      "metallic": 0.23,
+      "pattern": {
+        "kind": "metal"
+      },
+      "emission": null
+    },
+    "round-hall-pane": {
+      "base_color": "#516A77",
+      "roughness": 0.21,
+      "metallic": 0,
+      "pattern": {
+        "kind": "glass"
+      },
+      "emission": null
+    }
+  }
 }

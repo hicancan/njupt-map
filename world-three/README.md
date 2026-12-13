@@ -279,3 +279,18 @@ Only the camera manifest of the copy changes; capture using
 photo alignment, held-out reviews, proof of field paving, or controller
 sign-off. The spur enters a mapped building form; do not cut an opening
 or include it in a formal walk until the door and ground evidence is cleared.
+
+### M1 South Gate fixed eye: Round Hall glazing
+
+At the used South Gate exterior eye (not a held-out view), the south arc
+has three stacked blue-gray window bands. Hand-author two silver rails
+and adjacent thin mullions in each band. The upper gallery has a lower
+rail with wider pale piers spaced among thinner frames. The parameters in
+`authors/round_hall.json` approximate visible ratios, not field dimensions.
+The window assembly stays inside its map outline and existing reveals.
+No photo pixels, silhouettes, collision, vegetation, paving or lighting
+change. The glazed model does not imply a remodeled lake-facing facade.
+
+Build the same fixture with `--with-round-hall --with-plaza-paving
+--with-teach1-south --with-west-booth --with-teach1-west --with-teach2-south`;
+capture `nmwai` with the existing 1.0.26 framing for side-by-side review.
