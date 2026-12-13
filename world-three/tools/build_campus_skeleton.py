@@ -154,7 +154,7 @@ def pack_archive(out, archive, names):
                     tar.addfile(member, payload)
 
 
-def build(base, packed_world, out, archive, receipt, *, primary_bands=False):
+def build(base, packed_world, out, archive, receipt, *, primary_bands=False, campus_trees=False):
     sys.path[:0] = [str(ROOT / "world-three/truth"), str(ROOT)]
     from compile import verify_inputs, LOCK
     from campus_forms import campus_chunks
@@ -202,7 +202,8 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False):
         ground_refs.append({**write(out, f"terrain/{col}_{row}.json", data),
                             "kind": "terrain", "bounds": bounds})
     hosts = {GATE, HALL, TEACH1, TEACH2, *scene.hosts.values()}
-    refs, cover = campus_chunks(scene, out, write, authored_hosts=hosts, forms=form_layer(),
+    forms = form_layer()
+    refs, cover = campus_chunks(scene, out, write, authored_hosts=hosts, forms=forms,
                                 bands="primary" if primary_bands else False)
     if not ground_refs or not refs or any(ref["kind"] != "skeleton" for ref in refs):
         raise ValueError("missing campus terrain or building tiles")
@@ -212,9 +213,21 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False):
                           for model in manifest["models"]]
     coarse = {**write(out, "overview/campus.json", overview(scene, full_bounds)),
               "kind": "overview", "bounds": full_bounds}
-    manifest["chunks"] = sorted(ground_refs + refs + [coarse], key=lambda ref: ref["file"])
+    tree_refs, tree_audit = [], None
+    if campus_trees:
+        from campus_trees import tree_chunks
+        tree_refs, tree_audit = tree_chunks(scene, old_context, ground_refs, out, write,
+                                            size=128, forms=forms)
+        if not tree_refs or any(ref.get("kind") != "trees" for ref in tree_refs):
+            raise ValueError("missing deferred campus tree tiles")
+    manifest["chunks"] = sorted(ground_refs + refs + tree_refs + [coarse], key=lambda ref: ref["file"])
     manifest["terrain"].update(bounds=full_bounds, starterBounds=old_bounds, minimumUp=minimum)
     manifest["ground_source"] = producer
+    if campus_trees:
+        manifest["tree_materials"] = {
+            k: {f: scene.materials[k][f] for f in ("base_color", "roughness")}
+            for k in ("bark", "foliage")
+        }
     manifest["campus_skeleton"] = {
         "schema": 1,
         "forms_source": FORM_SOURCE,
@@ -225,6 +238,7 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False):
         "authored_models": len(MODELS),
         "overview": coarse["file"],
         "primary_window_bands": primary_bands,
+        "tree_chunks": len(tree_refs),
         "coverage": {"buildings": cover["buildings"], "authored_forms": cover["authored_forms"],
                      "skeleton_forms": cover["skeleton_forms"]},
         "requires_streamed_support": True,
@@ -248,8 +262,11 @@ def build(base, packed_world, out, archive, receipt, *, primary_bands=False):
         "manifest_bytes": (out / "manifest.json").stat().st_size,
         "extent_eus": full_bounds, "campus": manifest["campus_skeleton"], "form_coverage": cover,
     }
+    if tree_audit is not None:
+        result["tree_coverage"] = tree_audit
     receipt.write_bytes(json_bytes(result))
-    print(json_bytes({key: value for key, value in result.items() if key != "form_coverage"}).decode())
+    print(json_bytes({key: value for key, value in result.items()
+                      if key not in {"form_coverage", "tree_coverage"}}).decode())
 
 
 def main():
@@ -258,9 +275,12 @@ def main():
         parser.add_argument(f"--{argument}", type=Path, required=True)
     parser.add_argument("--primary-bands", action="store_true",
                         help="add authored storey guide lines and generic window bands to long exterior runs")
+    parser.add_argument("--campus-trees", action="store_true",
+                        help="stage the nonduplicate map-derived instances as optional distance tiles")
     args = parser.parse_args()
     build(args.base.resolve(), args.pack.resolve(), args.out.resolve(),
-          args.archive.resolve(), args.receipt.resolve(), primary_bands=args.primary_bands)
+          args.archive.resolve(), args.receipt.resolve(), primary_bands=args.primary_bands,
+          campus_trees=args.campus_trees)
 
 
 if __name__ == "__main__":

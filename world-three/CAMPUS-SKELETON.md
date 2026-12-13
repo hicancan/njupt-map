@@ -79,3 +79,13 @@ The flag must not change startup ground, the coarse overview, or any
 terrain tile. Local output is build evidence; the official fixed views
 must be reproduced on the live /world/next consumer before appearance
 sign-off.
+
+The detail build's `--campus-trees` adds streamed `kind: "trees"` carriers
+under `trees/`. Each is the same context envelope with no mesh groups or
+positions, plus `tree_instances` containing a tile-local species dictionary
+and `[east, north, up, height_m, crown_m, species_index]` rows. The height
+uses the actual emitted terrain triangles. The starter's existing tree
+records stay in its context; absent records are not redrawn by both routes.
+Use the shared authored bark and foliage palette in `tree_materials`;
+instance batches are visual only. Trees are separate from support and
+must never delay the mandatory startup-terrain request.
