@@ -89,3 +89,29 @@ records stay in its context; absent records are not redrawn by both routes.
 Use the shared authored bark and foliage palette in `tree_materials`;
 instance batches are visual only. Trees are separate from support and
 must never delay the mandatory startup-terrain request.
+
+## Teaching-area identity candidate
+
+Add `--primary-bands --campus-trees --teaching-identity` to the campus
+build command above. Use the exact candidate commit and pinned Blender
+4.3.2 (executable digest in `tools/build_checkpoint.py`). Do not swap in
+an externally produced GLB: the campus builder compiles Teaching 2
+from its author inputs, then writes the actual bounds, length and hash
+to the manifest. It continues to use the same six model names and the
+existing streaming contract.
+
+- Teaching 2: retains the observed south recess, and extends the wing
+  treatment from the mapped five storeys, stair cores and registered
+  entrance. The added design marks which visible details are inferred.
+- Teaching 3: single bays, pale piers and a lighter stair-glazing stack,
+  with a canopy anchored to the mapped south entrance.
+- Teaching 4: paired bays, broader grey piers and a dark blue
+  stair-glazing stack, with a canopy anchored to the mapped north entrance.
+
+The new wing elevations and recess details are not photo measurements.
+For Teaching 3 and 4, see the existing source-backed attributes and
+bounded design inferences in `authors/teaching_street.json` and the
+corresponding per-building receipt. The roofs, ground, trees, gameplay
+support and room circulation are outside this change. Use the same
+fixed online views to compare after deployment; geometry checks and
+local staging do not sign off the rendered result or device performance.
