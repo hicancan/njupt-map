@@ -10,6 +10,13 @@
   "east_end_wall_m": 3.05,
   "west_end_wall_m": 1.45,
   "transom_height_fraction": 0.71,
+  "south_end_vent": {
+    "east_corner_en": [28.755, -749.006],
+    "corner_tolerance_m": 0.025,
+    "reveal_m": 0.10,
+    "source_id": "xl_gro_nmwai/b",
+    "basis": "The three-by-three groups sit on the pale south-facing end strip between the final window bay and the outer vertical corner, before the receding east return. The photo supports placement and repetition, not survey dimensions or an entrance."
+  },
   "south_openings": {
     "every_primary_pier": 2,
     "primary_pier_half_m": 0.58,
