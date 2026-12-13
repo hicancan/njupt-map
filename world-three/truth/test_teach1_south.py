@@ -82,3 +82,21 @@ def test_south_openings_read_as_pairs_below_a_recessed_gallery(scene_data):
     assert max(lower) == pytest.approx(1.16, abs=2e-6)
     assert lower[:4] == pytest.approx([.40, 1.16, .40, 1.16], abs=2e-6)
     assert gaps(top) == pytest.approx([.50]*len(gaps(top)), abs=2e-6)
+
+
+def test_end_wall_grid_is_recessed_on_the_east_end_of_the_south_facade(scene_data):
+    scene, data = scene_data
+    key = f"form/{TEACH1}/174"
+    face, = [m for m in data["groups"][key] if m["material"] == "paint-navy"]
+    vertices = np.asarray(face["positions"]).reshape(-1,6,3)
+    assert len(vertices) == 5*3*3
+    a = np.array([-26.173, -750.686])
+    b = np.array([28.755, -749.006])
+    u = (b-a)/np.linalg.norm(b-a)
+    v = np.array([-u[1], u[0]])
+    assert ((vertices[..., :2]-b) @ v) == pytest.approx(np.full((45,6), .10), abs=.001)
+    assert np.max((vertices[..., :2]-b) @ u) < 0
+    assert np.min((vertices[..., :2]-b) @ u) > -3.05
+    assert np.diff(np.sort(np.unique(np.round(vertices[...,2],5)))).min() > .19
+    for row, floor in zip(vertices.reshape(5,9,6,3), data["storeys_m"]):
+        assert np.min(row[...,2])-data["seat_m"]-floor == pytest.approx(1.20,abs=2e-6)

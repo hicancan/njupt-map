@@ -53,7 +53,40 @@ def pane_row(mesh, at, left, right, bottom, top, opening, config, level, band, *
                 wall(mesh, mat, at(l, depth), at(r, depth), y, z)
 
 
-def south_wall(mesh, a, b, seat, floors, facade, band, config, *, paired=False):
+def vent_band(mesh, at, lo, hi, bottom, top, vent):
+    """Back opaque pockets with tile reveals; the exterior collision stays solid."""
+    w, h = vent["w_m"], vent["h_m"]
+    cols, rows = vent["cols"], vent["rows"]
+    depth = vent["reveal_m"]
+    left = (lo+hi-w)/2
+    sill = bottom+vent["sill_m"]
+    if not lo < left < left+w < hi or not bottom < sill < sill+h < top or depth <= 0:
+        raise ValueError("vent grid does not fit the mapped end wall")
+    opaque = "tile-white"
+    z0 = bottom
+    for j in range(rows):
+        centre = sill+(j+.5)*h/rows
+        low, high = centre-.30*h/rows, centre+.30*h/rows
+        wall(mesh, opaque, at(lo), at(hi), z0, low)
+        x0 = lo
+        for i in range(cols):
+            centre = left+(i+.5)*w/cols
+            l, r = centre-.25*w/cols, centre+.25*w/cols
+            wall(mesh, opaque, at(x0), at(l), low, high)
+            wall(mesh, vent["recess"], at(l, depth), at(r, depth), low, high)
+            wall(mesh, opaque, at(l), at(l, depth), low, high)
+            wall(mesh, opaque, at(r, depth), at(r), low, high)
+            for z, reverse in ((low, False), (high, True)):
+                patch(mesh, opaque, [(*at(l), z), (*at(r), z), (*at(r, depth), z),
+                                     (*at(l, depth), z)],
+                      [(l, 0), (r, 0), (r, depth), (l, depth)], reverse)
+            x0 = r
+        wall(mesh, opaque, at(x0), at(hi), low, high)
+        z0 = high
+    wall(mesh, opaque, at(lo), at(hi), z0, top)
+
+
+def south_wall(mesh, a, b, seat, floors, facade, band, config, *, paired=False, vent=None):
     dx, dy = b[0]-a[0], b[1]-a[1]
     width = hypot(dx, dy)
 
@@ -101,7 +134,11 @@ def south_wall(mesh, a, b, seat, floors, facade, band, config, *, paired=False):
                                  **(dict(span_m=[round(l,6),round(r,6)], panes=panes)
                                     if style else {})))
             start = r
-        wall(mesh, "tile-white", at(start), b, bottom, top)
+        if vent:
+            wall(mesh, "tile-white", at(start), at(hi), bottom, top)
+            vent_band(mesh, at, hi, width, bottom, top, vent)
+        else:
+            wall(mesh, "tile-white", at(start), b, bottom, top)
     return openings
 
 
@@ -133,6 +170,21 @@ def build_teach1(scene, *, include_west=False):
              min(a[1],b[1]) < body.bounds[1]+2]
     if not south:
         raise ValueError("教1 mapped south wall could not be selected")
+    vent_config = conf["south_end_vent"]
+    v = vent_config["east_corner_en"]
+    vent_hosts = [(a,b) for a,b in south if hypot(b[0]-v[0], b[1]-v[1])
+                  < vent_config["corner_tolerance_m"]]
+    if len(vent_hosts) != 1:
+        raise ValueError("教1 south end-wall evidence no longer identifies a unique host")
+    vent_span, = vent_hosts
+    east_rule, = [row for row in recipe["facades"] if row["where"].get("facing") == ["E"]]
+    vent_rule, = east_rule["floors"]["all"]["A"]
+    if vent_rule["c"] != "vent-grid":
+        raise ValueError("教1 no longer uses the shared vent grid")
+    components = json.loads((ROOT/"twin/vocabulary/components.json").read_bytes())
+    shared = components["vent-grid"]
+    vent = {**shared["defaults"], **vent_rule, **shared["materials"],
+            "reveal_m": vent_config["reveal_m"]}
     openings, skin, cap = [], {}, {}
     west_metadata = None
     west = set()
@@ -147,7 +199,8 @@ def build_teach1(scene, *, include_west=False):
     for ix, ring in enumerate((body.exterior, *body.interiors)):
         for a,b in zip(ring.coords,list(ring.coords)[1:]):
             if not ix and (a,b) in south:
-                openings.extend(south_wall(skin, a, b, seat, floors, facade, band, conf, paired=True))
+                openings.extend(south_wall(skin, a, b, seat, floors, facade, band, conf, paired=True,
+                                           vent=vent if (a,b) == vent_span else None))
             elif not ix and (a,b) in west:
                 west_metadata["west_openings"].extend(
                     south_wall(skin, a, b, seat, floors, facade, band, west_conf))
