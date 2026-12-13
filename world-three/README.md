@@ -294,3 +294,14 @@ change. The glazed model does not imply a remodeled lake-facing facade.
 Build the same fixture with `--with-round-hall --with-plaza-paving
 --with-teach1-south --with-west-booth --with-teach1-west --with-teach2-south`;
 capture `nmwai` with the existing 1.0.26 framing for side-by-side review.
+
+### M1 South Gate fixed eye: Qiu Shi south-facing bays
+
+The previously used South Gate view shows larger grouped classroom bays
+and a separate narrow-post gallery in shadow under the roof. The
+`south_openings` recipe in `authors/teach1_south.json` scopes the paired
+classroom windows and deeper gallery to the mapped south segment only.
+Floor heights, roof outline, ground-floor windows and west face stay
+registered. Widths are appearance estimates; no sign, doorway or east
+return vents are inferred from the photograph. Capture the existing
+`nmwai` camera with the same fixture flags as Round Hall.

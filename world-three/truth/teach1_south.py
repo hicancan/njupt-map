@@ -11,7 +11,7 @@ from facade_mesh import lid, patch, wall
 TEACH1 = "仙林/教1"
 
 
-def pane_row(mesh, at, left, right, bottom, top, opening, config, level, band):
+def pane_row(mesh, at, left, right, bottom, top, opening, config, level, band, *, panes=2):
     sill = bottom + opening["sill_m"]
     head = sill + opening["h_m"]
     if not bottom < sill < head < top:
@@ -32,14 +32,18 @@ def pane_row(mesh, at, left, right, bottom, top, opening, config, level, band):
     wall(mesh, "tile-white", at(right, depth), at(right), sill, head)
 
     # Frame the panes inside each recess; light mullions punctuate a dark belt.
-    mid = (left + right) / 2
     zsplit = sill + (head-sill)*config["transom_height_fraction"]
-    splits = ((left, left+bore, "tile-white"), (left+bore, mid-bore/2, None),
-              (mid-bore/2, mid+bore/2, "tile-white"), (mid+bore/2, right-bore, None),
-              (right-bore, right, "tile-white"))
+    splits = [(left, left+bore, True)]
+    edge = left+bore
+    for index in range(1, panes):
+        mullion = left+(right-left)*index/panes
+        splits += [(edge, mullion-bore/2, False),
+                   (mullion-bore/2, mullion+bore/2, True)]
+        edge = mullion+bore/2
+    splits += [(edge, right-bore, False), (right-bore, right, True)]
     for l, r, frame in splits:
         if frame:
-            wall(mesh, frame, at(l, depth), at(r, depth), sill, head)
+            wall(mesh, "tile-white", at(l, depth), at(r, depth), sill, head)
         else:
             for y, z, mat in [(sill, sill+bore, "tile-white"),
                               (sill+bore, zsplit-bore/2, "glass-blue"),
@@ -49,7 +53,7 @@ def pane_row(mesh, at, left, right, bottom, top, opening, config, level, band):
                 wall(mesh, mat, at(l, depth), at(r, depth), y, z)
 
 
-def south_wall(mesh, a, b, seat, floors, facade, band, config):
+def south_wall(mesh, a, b, seat, floors, facade, band, config, *, paired=False):
     dx, dy = b[0]-a[0], b[1]-a[1]
     width = hypot(dx, dy)
 
@@ -60,6 +64,7 @@ def south_wall(mesh, a, b, seat, floors, facade, band, config):
     bays = max(1, round((hi-lo)/facade["bay_m"]))
     pitch = (hi-lo)/bays
     openings = []
+    style = config.get("south_openings") if paired else None
     for i, (floor0, floor1) in enumerate(zip(floors, floors[1:]), 1):
         pattern = str(i) if i == 1 else ("2-4" if i < 5 else "5-")
         opening, = facade["floors"][pattern]["A"]
@@ -69,11 +74,32 @@ def south_wall(mesh, a, b, seat, floors, facade, band, config):
         for j in range(bays):
             x = lo + pitch*(.5 + j)
             l, r = x-span/2, x+span/2
+            row, pane_style, panes = opening, config, 2
+            if style and i in style["rows"]:
+                def half_pier(k):
+                    key = "primary" if k % style["every_primary_pier"] == 0 else "secondary"
+                    return style[f"{key}_pier_half_m"]
+
+                l, r = lo+pitch*j+half_pier(j), lo+pitch*(j+1)-half_pier(j+1)
+                pane_style = {**config, "window_reveal_m": style["main_reveal_m"]}
+                panes = style["subdivisions"]
+            elif style and i == len(floors)-1:
+                pad = style["gallery_pier_half_m"]
+                l, r = lo+pitch*j+pad, lo+pitch*(j+1)-pad
+                row = {**opening, "sill_m": style["gallery_sill_m"],
+                       "h_m": style["gallery_height_m"]}
+                pane_style = {**config, "window_reveal_m": style["gallery_reveal_m"]}
+                panes = style["subdivisions"]
+            if not l < r:
+                raise ValueError("authored pilasters close the teaching window")
+            x = (l+r)/2
             wall(mesh, "tile-white", at(start), at(l), bottom, top)
-            pane_row(mesh, at, l, r, bottom, top, opening, config, i, band)
-            openings.append(dict(storey=i, sill_m=round(bottom+opening["sill_m"],6),
-                                 head_m=round(bottom+opening["sill_m"]+opening["h_m"],6),
-                                 centre_en=[round(q,6) for q in at(x)]))
+            pane_row(mesh, at, l, r, bottom, top, row, pane_style, i, band, panes=panes)
+            openings.append(dict(storey=i, sill_m=round(bottom+row["sill_m"],6),
+                                 head_m=round(bottom+row["sill_m"]+row["h_m"],6),
+                                 centre_en=[round(q,6) for q in at(x)],
+                                 **(dict(span_m=[round(l,6),round(r,6)], panes=panes)
+                                    if style else {})))
             start = r
         wall(mesh, "tile-white", at(start), b, bottom, top)
     return openings
@@ -121,7 +147,7 @@ def build_teach1(scene, *, include_west=False):
     for ix, ring in enumerate((body.exterior, *body.interiors)):
         for a,b in zip(ring.coords,list(ring.coords)[1:]):
             if not ix and (a,b) in south:
-                openings.extend(south_wall(skin, a, b, seat, floors, facade, band, conf))
+                openings.extend(south_wall(skin, a, b, seat, floors, facade, band, conf, paired=True))
             elif not ix and (a,b) in west:
                 west_metadata["west_openings"].extend(
                     south_wall(skin, a, b, seat, floors, facade, band, west_conf))
