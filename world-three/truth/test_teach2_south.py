@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from south_gate import GateScene, build
-from teach2_south import TEACH2, build_teach2
+from teach2_south import TEACH2, _gallery_pairs, build_teach2
 
 
 @pytest.fixture(scope="module")
@@ -23,6 +23,7 @@ def test_teach2_only_observed_recess_has_windows(pack):
     assert author["storeys_m"] == [0,3.8,7.4,11.,14.6,18.2,21.9]
     assert author["notch"]["levels"] == [4,5,6]
     assert author["notch"]["bays_per_level"] == 10
+    assert author["notch"]["gallery_bays"] == 6
     groups = author["groups"]
     assert len(groups) == 6
     assert author["materials"]["proxy-floor-band"]["metallic"] == 0.0
@@ -61,3 +62,15 @@ def test_stage_replaces_teach2_proxy_without_mutating_ground_route_or_gate(pack,
         return {g["id"]:[pts[3*i:3*i+3] for i in g["indices"][:3*g["ground_triangles"]]]
                 for g in data["groups"] if g["ground_triangles"]}
     assert ground(b) == ground(a)
+
+
+def test_gallery_pairs_have_wider_separators_and_narrower_central_pair():
+    pairs = _gallery_pairs(40, .9, {"group_span_fractions": [.35,.30,.35],
+                                    "inner_post_m": .44, "group_post_m": .90})
+    gaps = [left-right for (_,right),(left,_) in zip(pairs,pairs[1:])]
+    assert gaps == pytest.approx([.44,.90,.44,.90,.44])
+    widths = [r-l for l,r in pairs]
+    assert widths[0] == pytest.approx(widths[1])
+    assert widths[:2] == pytest.approx(widths[-2:])
+    assert widths[2] == pytest.approx(widths[3])
+    assert widths[2] < widths[1]
