@@ -10,7 +10,7 @@ from shapely.geometry import LineString, Point, shape
 from shapely.ops import transform
 from wayfind_graph import IndoorPolicy, with_indoor
 
-from .authored import M_TO_WGS, WGS_TO_M, _local, origin_of
+from .authored import M_TO_WGS, WGS_TO_M, project_local, origin_of
 from .openings import opening, room_access_points
 from .storey_levels import floor_index, storey_layout
 from ..twin.ground import mapped_terrain
@@ -111,7 +111,7 @@ def plan_inputs(layers, outdoor, map_dir):
     door_groups = room_access_points(layers['room_doors'], rooms)
 
     origin = origin_of(layers)
-    local = lambda geom: _local(geom, origin)
+    local = lambda geom: project_local(geom, origin)
     campus = local(shape(layers['campuses'][0]['geometry']))
     terrain, _ = mapped_terrain(map_dir, layers, local, campus.buffer(250.))
     if not terrain.active:

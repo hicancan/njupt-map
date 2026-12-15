@@ -10,7 +10,7 @@ from shapely.geometry import shape
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from twinview_compile.forecourt import layout
 from twinview_compile.landmarks import surface_details
 from twinview_compile.paving import build_paving
@@ -19,7 +19,7 @@ from twinview_compile.paving import build_paving
 def audit():
     layers=load_layers(ROOT)
     origin=origin_of(layers)
-    local=lambda g:_local(g,origin)
+    local=lambda g:project_local(g,origin)
     landscape=ROOT/'twin/landscape'
     rules=json.loads((landscape/'ground.json').read_bytes())
     entries=json.loads((landscape/'forecourts.json').read_bytes())

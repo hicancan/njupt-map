@@ -1,7 +1,7 @@
 import json
 import unittest
 from src.bindings import amap
-from src.map import build_authored
+from src.map.authored import SOURCE
 
 
 class AmapBindingTest(unittest.TestCase):
@@ -24,8 +24,9 @@ class AmapBindingTest(unittest.TestCase):
             if 'same_as' in record: self.assertIn(record['same_as'], pois)
 
     def test_authored_layers_carry_no_provider_fields(self):
-        for name in build_authored.LAYER_NAMES:
-            text = (build_authored.AUTHOR / f'{name}.geojson').read_text(encoding='utf-8')
+        for path in SOURCE.glob('*.geojson'):
+            name = path.stem
+            text = path.read_text(encoding='utf-8')
             for field in ('poi_id', 'amap', 'typecode', 'gcj'):
                 self.assertNotIn(f'"{field}', text, f'{name} carries the provider field {field}')
 

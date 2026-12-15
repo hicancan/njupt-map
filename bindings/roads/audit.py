@@ -19,7 +19,7 @@ from shapely.geometry import LineString, shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 
 
 def report(root):
@@ -30,9 +30,9 @@ def report(root):
         if w['type']!='way' or not w.get('tags',{}).get('highway') or not w.get('geometry'):
             continue
         line=LineString([(p['lon'],p['lat']) for p in w['geometry']])
-        ways.append((w['tags'],_local(line,origin)))
+        ways.append((w['tags'],project_local(line,origin)))
     author=layers['ways']
-    named=[_local(shape(f['geometry']),origin) for f in author if f['properties'].get('name')=='鼎新大道']
+    named=[project_local(shape(f['geometry']),origin) for f in author if f['properties'].get('name')=='鼎新大道']
     merged=line_merge(union_all(named))
     edges=[merged] if merged.geom_type=='LineString' else list(merged.geoms)
     # The line merger retains branches; sample every <=5 metres on each

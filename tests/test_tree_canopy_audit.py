@@ -7,7 +7,7 @@ from pathlib import Path
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from twinview_compile.planting import planting_zones
 
 
@@ -30,7 +30,7 @@ def test_remaining_canopy_audit_has_one_safe_independent_point_per_row():
     origin = origin_of(layers)
 
     def local(geometry):
-        return _local(geometry, origin)
+        return project_local(geometry, origin)
 
     campus = unary_union([local(shape(f["geometry"])) for f in layers["campuses"]])
     rules = json.loads((landscape / "ground.json").read_bytes())

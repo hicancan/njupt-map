@@ -8,7 +8,7 @@ import numpy as np
 from shapely import union_all
 from shapely.geometry import Point, Polygon, box, shape
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.building import Built
 from twinview_compile.sports import Frame, Layout, axes, court, layout, tiled_faces
@@ -24,7 +24,7 @@ class SportsTests(unittest.TestCase):
     def setUpClass(cls):
         cls.layers=load_layers(ROOT)
         origin=origin_of(cls.layers)
-        cls.local=staticmethod(lambda g:_local(g,origin))
+        cls.local=staticmethod(lambda g:project_local(g,origin))
         cls.rules=read('twin/landscape/ground.json')
         cls.layout=layout(cls.layers,cls.local,cls.rules,read('twin/landscape/sports.json'))
         cls.pitches={f['properties']['id']:cls.local(shape(f['geometry'])) for f in cls.layers['sports']}

@@ -5,13 +5,13 @@ import numpy as np
 from shapely.geometry import Point,shape
 
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];sys.path.insert(0,str(ROOT))
-from src.map.authored import load_layers,origin_of,_local,M_TO_WGS
+from src.map.authored import load_layers,origin_of,project_local,M_TO_WGS
 from regional_viewshed import mosaic
 
 
 def check(root,cache,prog):
     spec=json.loads((root/'map/terrain-region/index.json').read_bytes()); setting=spec['visibility'];t=spec['tile_m'];h=spec['step_m']
-    layers=load_layers(root);o=origin_of(layers);camp=_local(shape(layers['campuses'][0]['geometry']),o)
+    layers=load_layers(root);o=origin_of(layers);camp=project_local(shape(layers['campuses'][0]['geometry']),o)
     l,b,r,top=camp.bounds;R=setting['frustum_corner_radius_m']+2*t
     a,d=math.floor((l-R)/t)*t,math.floor((b-R)/t)*t
     c,e=math.ceil((r+R)/t)*t,math.ceil((top+R)/t)*t

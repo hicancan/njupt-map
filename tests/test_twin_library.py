@@ -7,7 +7,7 @@ import pytest
 from shapely.geometry import LineString, Point, box, shape
 from shapely.ops import unary_union
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.atrium import Frame, assemble, mapped_shells
 from twinview_compile.building import Built
@@ -27,7 +27,7 @@ def read(path):
 def maps():
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    local = lambda g:_local(g,origin)
+    local = lambda g:project_local(g,origin)
     records = {}
     for entry in read('map/layers/building_forms.geojson')['features']:
         p = entry['properties']

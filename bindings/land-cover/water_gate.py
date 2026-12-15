@@ -17,21 +17,21 @@ from surface_roles import surface_role
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from src.twin.pack import load_pack, read_packed_section
 
 
 def audit(pack):
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    site = _local(shape(layers["campuses"][0]["geometry"]), origin).buffer(250)
+    site = project_local(shape(layers["campuses"][0]["geometry"]), origin).buffer(250)
     controls = json.loads((ROOT / "map/layers/terrain.geojson").read_bytes())["features"]
     datum, = [f["properties"]["height_m"] for f in controls if f["properties"]["kind"] == "datum"]
     levels = {f["properties"]["water"]: f["properties"]["water_level_m"] - datum for f in controls
               if f["properties"]["kind"] == "water-level"}
     bodies = {}
     for f in layers["waters"]:
-        water = _local(shape(f["geometry"]), origin).intersection(site)
+        water = project_local(shape(f["geometry"]), origin).intersection(site)
         if water.area > 0:
             bodies[f["properties"]["id"]] = water
     source = list(bodies.values())

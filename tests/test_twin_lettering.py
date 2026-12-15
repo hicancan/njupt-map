@@ -10,7 +10,7 @@ import pytest
 from shapely.geometry import Point, Polygon, shape
 from shapely.ops import unary_union
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.academic import _edge
 from twinview_compile.building import Built
@@ -90,7 +90,7 @@ def test_same_gate_and_observation_geometry_with_or_without_roof_sign(signs):
         if prop['building'] == '仙林/圆楼':
             g = shape(entry['geometry'])
             for p in getattr(g,'geoms',[g]):
-                solids.append((_local(p,origin),prop['base'],prop['top']))
+                solids.append((project_local(p,origin),prop['base'],prop['top']))
     feature = next(spec for spec in read(ROOT/'twin/buildings/圆楼.json')['features']
                    if 'roof_sign' in spec)
     before = Built('仙林/圆楼',observation_part='south-gate')
@@ -110,7 +110,7 @@ def test_observed_vertical_signs_are_on_their_mapped_wall(signs):
     for slug in ('文科楼','计算机学院、软件学院、网络空间安全学院','地理与生物信息学院'):
         grammar = read(ROOT/'twin/buildings'/f'{slug}.json')
         data, = [f for f in layers['buildings'] if f['properties']['id']==grammar['id']]
-        wall = _local(shape(data['geometry']),origin)
+        wall = project_local(shape(data['geometry']),origin)
         spec, = grammar['academic_detail']['titles']
         sign = signs[spec['sign']]
         _, _, width = _edge(wall,spec['near_m'],'outer')

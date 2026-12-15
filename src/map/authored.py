@@ -3,8 +3,7 @@ from __future__ import annotations
 import hashlib,json
 from pathlib import Path
 from shapely.geometry import shape,Polygon,LineString,Point
-from shapely import constrained_delaunay_triangles
-from shapely.ops import transform
+from shapely import constrained_delaunay_triangles, transform
 from pyproj import Transformer
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/'map'/'layers'
@@ -15,21 +14,38 @@ def source_digest(path:Path=SOURCE):
     path=Path(path); files=sorted(path.rglob('*.geojson')) if path.is_dir() else [path]; h=hashlib.sha256()
     for f in files: h.update((f.relative_to(path) if path.is_dir() else f.name).as_posix().encode()); h.update(f.read_bytes())
     return h.hexdigest()
-def load_layers(root=ROOT):
-    base=Path(root)/'map'/'layers'; out={}
-    for name in LAYER_NAMES:
-        d=json.loads((base/f'{name}.geojson').read_text(encoding='utf-8'))
-        if d.get('type')!='FeatureCollection': raise ValueError(f'{name} is not FeatureCollection')
-        out[name]=sorted(d['features'],key=lambda f:f['properties']['id'])
-    return out
-def _local(geom,origin): return transform(lambda x,y,z=None:(WGS_TO_M(x,y)[0]-origin[0],WGS_TO_M(x,y)[1]-origin[1]),geom)
+def load_layers(root=ROOT, names=LAYER_NAMES):
+    """Read the requested author files, retaining caller order and stable feature IDs."""
+    base = Path(root) / 'map' / 'layers'
+    layers = {}
+    for name in names:
+        if name not in LAYER_NAMES and name not in ('building_forms', 'structure_openings', 'terrain'):
+            raise ValueError(f'Unknown authored layer: {name!r}')
+        path = base / f'{name}.geojson'
+        collection = json.loads(path.read_bytes())
+        if collection.get('type') != 'FeatureCollection':
+            raise ValueError(f'{path} is not a FeatureCollection')
+        features = collection['features']
+        for feature in features:
+            if 'id' in feature or 'id' not in (feature.get('properties') or {}):
+                raise ValueError(f'{path}: id must live only in properties')
+        layers[name] = sorted(features, key=lambda f: f['properties']['id'])
+    return layers
+
+def project_local(geom,origin):
+    """Project the authored longitude and latitude to campus east/north metres."""
+    def relative(lon,lat):
+        x,y = WGS_TO_M(lon,lat)
+        return x-origin[0],y-origin[1]
+    return transform(geom,relative,interleaved=False)
+
 def origin_of(layers):
-    c = _local(shape(layers['campuses'][0]['geometry']), [0, 0]).centroid.coords[0]
+    c = project_local(shape(layers['campuses'][0]['geometry']), [0, 0]).centroid.coords[0]
     return [round(c[0], 3), round(c[1], 3)]
 
 
 def _poly_record(feature,origin):
-    g=_local(shape(feature['geometry']),origin); p=feature['properties']
+    g=project_local(shape(feature['geometry']),origin); p=feature['properties']
     if g.geom_type == 'MultiPolygon': g=max(g.geoms,key=lambda part: part.area)
     if not isinstance(g,Polygon) or g.is_empty or not g.is_valid: raise ValueError(f"Invalid polygon {p['id']}")
     cx,cy=g.centroid.coords[0]
@@ -49,11 +65,11 @@ def load_authored(root=ROOT):
     data['roads']=[]
     for f in layers['ways']:
         if not f.get('geometry'): continue
-        g=_local(shape(f['geometry']),origin)
+        g=project_local(shape(f['geometry']),origin)
         if isinstance(g,LineString): data['roads'].append({'asset_id':f['properties']['id'],'name':f['properties'].get('name',f['properties']['id']),'points':[[round(x,6),round(y,6)] for x,y in g.coords],'width':float(f['properties'].get('width_m',4) or 4)})
     data['pois']=[]
     for f in layers['places']:
         if not f.get('geometry'): continue
-        g=_local(shape(f['geometry']),origin)
+        g=project_local(shape(f['geometry']),origin)
         if isinstance(g,Point): data['pois'].append({'asset_id':f['properties']['id'],'name':f['properties'].get('name',f['properties']['id']),'point':[round(g.x,6),round(g.y,6)]})
     data['trees']=[]; data['metadata']['counts']={k:len(v) for k,v in data.items() if isinstance(v,list)}; data['metadata']['dataset_sha256']=hashlib.sha256(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest(); return data

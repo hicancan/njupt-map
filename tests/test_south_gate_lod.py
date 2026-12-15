@@ -5,7 +5,7 @@ from pathlib import Path
 from shapely import union_all
 from shapely.geometry import shape
 
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from twinview_compile.building import Built
 from twinview_compile.landmarks import colonnade
 from twinview_compile.lettering import load
@@ -28,7 +28,7 @@ def model():
     forms = {}
     for f in features:
         p = f['properties']
-        forms[p['id']] = (_local(shape(f['geometry']), origin), p['base'], p['top'])
+        forms[p['id']] = (project_local(shape(f['geometry']), origin), p['base'], p['top'])
     return layers, origin, grammar, forms
 
 
@@ -71,7 +71,7 @@ def test_west_avenue_remains_open_beneath_the_shared_roof():
     layers, origin, _, forms = model()
     slab, sill, _ = forms[PREFIX+'门廊板']
     shafts, _, _ = forms[PREFIX+'方柱']
-    ways = {f['properties']['id']: _local(shape(f['geometry']), origin)
+    ways = {f['properties']['id']: project_local(shape(f['geometry']), origin)
             for f in layers['ways'] if f['properties'].get('name') == '鼎新大道'}
     center = ways['仙林/way/0536'].intersection(slab)
     assert 12.95 < center.length < 13.05

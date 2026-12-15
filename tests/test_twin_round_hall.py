@@ -4,7 +4,7 @@ from pathlib import Path
 
 from shapely.geometry import Point, shape
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.building import Built
 from twinview_compile.landmarks import colonnade
@@ -18,10 +18,10 @@ def round_forms():
     origin = origin_of(layers)
     fn = ROOT / 'map' / 'layers' / 'building_forms.geojson'
     forms = {f['properties']['id'].split('/')[-1]:
-             (_local(shape(f['geometry']), origin), f['properties']['base'], f['properties']['top'])
+             (project_local(shape(f['geometry']), origin), f['properties']['base'], f['properties']['top'])
              for f in json.loads(fn.read_bytes())['features']
              if f['properties']['building'] == '仙林/圆楼'}
-    lake = next(_local(shape(f['geometry']), origin) for f in layers['waters']
+    lake = next(project_local(shape(f['geometry']), origin) for f in layers['waters']
                 if f['properties']['id'] == '仙林/waters/001')
     return forms, lake
 

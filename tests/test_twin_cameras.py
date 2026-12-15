@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 from shapely.geometry import shape
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.camera_profile import excluded_material_ids, load as load_camera
 from twinview_compile.compare import _project, measure, read_mask, reference_masks
@@ -37,7 +37,7 @@ class RegisteredCameras(unittest.TestCase):
                 self.assertGreaterEqual(len(ctrl), 7)
                 for a in ctrl:
                     f = forms[a['form']]
-                    geom = _local(shape(f['geometry']), origin)
+                    geom = project_local(shape(f['geometry']), origin)
                     if geom.geom_type == 'MultiPolygon':
                         geom = geom.geoms[a.get('part_index', 0)]
                     x, y = geom.exterior.coords[a['vertex_index']]

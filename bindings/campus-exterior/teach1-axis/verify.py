@@ -23,7 +23,7 @@ from twinview_compile.pack import COARSE, load_pack, read_packed_section
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from src.twin.ground import mapped_terrain
 
 BID = '仙林/教1'
@@ -98,7 +98,7 @@ def main():
     args.out.mkdir(exist_ok=True,parents=True)
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    local = lambda geom: _local(geom,origin)
+    local = lambda geom: project_local(geom,origin)
     loc = lambda f: local(shape(f['geometry']))
     terrain,_ = mapped_terrain(ROOT/'map',layers,local,loc(layers['campuses'][0]).buffer(250.),
                                datum_info=data(ROOT/'twin/landscape/vertical-datum.json'))

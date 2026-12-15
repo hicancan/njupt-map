@@ -18,10 +18,10 @@ def make(root):
     # Probe the requested author's source tree paired with the caller's
     # explicitly selected compiler revision, not a different local adapter.
     sys.path.insert(0,str(root.resolve()))
-    from src.map.authored import load_layers,origin_of,_local
+    from src.map.authored import load_layers,origin_of,project_local
     from src.twin.ground import mapped_terrain
     from twinview_compile.terrain_physics import terrain_support
-    layers=load_layers(root);ori=origin_of(layers);local=lambda g:_local(g,ori)
+    layers=load_layers(root);ori=origin_of(layers);local=lambda g:project_local(g,ori)
     campus=local(shape(layers['campuses'][0]['geometry']));area=campus.buffer(250)
     rule=json.loads((root/'twin/landscape/ground.json').read_bytes())
     t,near=mapped_terrain(root/'map',layers,local,area,water_styles=rule['lake_relief'])

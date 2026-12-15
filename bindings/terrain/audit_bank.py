@@ -9,7 +9,7 @@ from shapely.geometry import Point, Polygon, shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from src.twin.ground import mapped_terrain
 from src.twin.pack import COARSE, load_pack, read_packed_section
@@ -20,7 +20,7 @@ def audit(pack):
     meshes,verts,indices,instances = read_packed_section(blob,manifest['eager'])
     materials = [m['id'] for m in manifest['materials']]
     local_origin = origin_of(load_layers(ROOT))
-    local = lambda g:_local(g,local_origin)
+    local = lambda g:project_local(g,local_origin)
     layers = load_layers(ROOT)
     area = local(shape(layers['campuses'][0]['geometry'])).buffer(250.)
     rules = json.loads((ROOT/'twin/landscape/ground.json').read_bytes())

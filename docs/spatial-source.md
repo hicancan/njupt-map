@@ -53,7 +53,7 @@ is read by the authored build. Delete both directories and this still works
 
 ```powershell
 uv run python src/map/format_geojson.py --check
-uv run python src/map/build_authored.py
+uv run python -m src.map.build_authored
 ```
 
 The build reads authored layers and grade settings under `map/` and emits `build/space/仙林/entities.json`,

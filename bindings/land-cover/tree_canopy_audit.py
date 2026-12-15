@@ -38,7 +38,7 @@ def compiler_masks(map_root, mask_file, out):
     from twinview_compile.planting import planting_zones
 
     sys.path.insert(0, str(map_root))
-    from src.map.authored import _local, load_layers, origin_of
+    from src.map.authored import project_local, load_layers, origin_of
     from src.twin.__main__ import main as build
 
     layers = load_layers(map_root)
@@ -47,7 +47,7 @@ def compiler_masks(map_root, mask_file, out):
     rules, spec = (load(landscape / name) for name in ("ground.json", "planting.json"))
 
     def local(geometry):
-        return _local(geometry, origin)
+        return project_local(geometry, origin)
 
     campus = unary_union([local(shape(f["geometry"])) for f in layers["campuses"]])
     allowed, _ = planting_zones(layers, local, rules, spec, campus)

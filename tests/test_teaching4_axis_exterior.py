@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from shapely.geometry import shape
-from src.map.authored import ROOT, _local, load_layers, origin_of
+from src.map.authored import ROOT, project_local, load_layers, origin_of
 
 
 def module(file):
@@ -34,7 +34,7 @@ class Teaching4Review(unittest.TestCase):
 
     def test_trial_keeps_support_without_rewriting_rings_or_stairs(self):
         audit=module('check.py');hyp=module('hypotheses.py')
-        layers=load_layers(ROOT);o=origin_of(layers);local=lambda f:_local(shape(f['geometry']),o)
+        layers=load_layers(ROOT);o=origin_of(layers);local=lambda f:project_local(shape(f['geometry']),o)
         features=json.loads((ROOT/'map/layers/building_forms.geojson').read_bytes())['features']
         forms={f['properties']['id']:(f['properties'],local(f)) for f in features}
         cores={f['properties']['id']:local(f) for f in layers['cores']}

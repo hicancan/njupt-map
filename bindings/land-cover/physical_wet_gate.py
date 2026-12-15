@@ -15,7 +15,7 @@ import shapely
 from shapely import STRtree, union_all
 from shapely.geometry import Point, shape
 
-from regional_pack_gate import BAND,Body,ROOT,_local,decode,load_layers,origin_of,partition,physical_refs
+from regional_pack_gate import BAND,Body,ROOT,project_local,decode,load_layers,origin_of,partition,physical_refs
 from bridge_support_gate import registered_bridge,inspect_overwater
 from regional_walk_gate import fixtures,sha
 
@@ -66,7 +66,7 @@ def check(driver,source,site,pack,visual_only):
     bridge=None; deck_motion=None
     if spec:
         layers=load_layers(ROOT); origin=origin_of(layers)
-        ways={f['properties']['id']:_local(shape(f['geometry']),origin) for f in layers['ways']
+        ways={f['properties']['id']:project_local(shape(f['geometry']),origin) for f in layers['ways']
               if f['properties']['id'] in (spec['way'],spec['approach_check_way'])}
         bridge=registered_bridge(ways[spec['way']],ways[spec['approach_check_way']],original[spec['water']],spec)
         bridge.update(water=spec['water'],way=spec['way'],thickness_m=spec['deck_thickness_m'],

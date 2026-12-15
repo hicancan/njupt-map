@@ -8,7 +8,7 @@ import numpy as np
 from shapely import affinity
 from shapely.geometry import Point, Polygon, box, shape
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.academic import duct_bank, facade_panel, glass_hood, mapped_shells, wall_relief
 from twinview_compile.building import Built
@@ -46,7 +46,7 @@ class AcademicGeometry(unittest.TestCase):
         camera=read('bindings/cameras/'+observation['oblique_camera']+'.json')
         layers=load_layers(ROOT);origin=origin_of(layers)
         feature=next(f for f in layers['buildings'] if f['properties']['id']==grammar['id'])
-        poly=_local(shape(feature['geometry']),origin)
+        poly=project_local(shape(feature['geometry']),origin)
         corrected=mapped_shells(grammar['id'],poly,[(poly,0.,22.3)],grammar['courtyard_override'])[0][0]
         # Fit only the nine real overhead exterior corners, not a single oblique holdout.
         image=np.array(observation['source_exterior_px'],float)
@@ -83,7 +83,7 @@ class AcademicGeometry(unittest.TestCase):
     def test_gateways_bracket_existing_approaches_not_the_offset_place(self):
         items = read('twin/landscape/gates.json')
         layers = load_layers(ROOT); origin = origin_of(layers)
-        local = lambda g: _local(g, origin)
+        local = lambda g: project_local(g, origin)
         places = {f['properties']['id']:local(shape(f['geometry'])) for f in layers['places']}
         ways = {f['properties']['id']:local(shape(f['geometry'])) for f in layers['ways']}
         footprints = [local(shape(f['geometry'])) for f in layers['buildings']]
@@ -138,7 +138,7 @@ class AcademicGeometry(unittest.TestCase):
             pts = cam[name]
             for p in pts:
                 f = features[p['building']]
-                xy = _local(shape(f['geometry']), origin).exterior.coords[p['vertex_index']]
+                xy = project_local(shape(f['geometry']), origin).exterior.coords[p['vertex_index']]
                 z = f['properties']['height_m'] if p['height'] == 'top' else 0.
                 np.testing.assert_allclose([*xy,z],p['world_m'],atol=1.e-5,rtol=0)
             pixels, depths = _project(cam,[p['world_m'] for p in pts])

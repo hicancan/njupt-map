@@ -100,10 +100,10 @@ def check(root,pack,native,world):
     # A check of a separate candidate tree must also use *that* tree's site
     # terrain adapter, not the installation in which this frozen test lives.
     sys.path.insert(0,str(root.resolve()))
-    from src.map.authored import _local, load_layers, origin_of
+    from src.map.authored import project_local, load_layers, origin_of
     from src.twin.ground import mapped_terrain
     m,blob=load_pack(pack)
-    layers=load_layers(root);origin=origin_of(layers);local=lambda g:_local(g,origin)
+    layers=load_layers(root);origin=origin_of(layers);local=lambda g:project_local(g,origin)
     campus=local(shape(layers['campuses'][0]['geometry'])).buffer(250)
     styles=json.loads((root/'twin/landscape/ground.json').read_bytes())
     terrain,_=mapped_terrain(root/'map',layers,local,campus,water_styles=styles['lake_relief'])

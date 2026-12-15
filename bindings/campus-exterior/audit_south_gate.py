@@ -15,7 +15,7 @@ from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from src.twin.ground import mapped_terrain
 from twinview_compile.compare import measure, packed_silhouette, reference_masks
 from twinview_compile.pack import COARSE, load_pack, read_packed_section
@@ -43,7 +43,7 @@ def dist(adj, a, targets):
 def audit(pack, network, png=None):
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    local = lambda g: _local(g, origin)
+    local = lambda g: project_local(g, origin)
     bid = '仙林/圆楼'
     forms = {f['properties']['id']: (local(shape(f['geometry'])), f['properties'])
              for f in read(ROOT/'map/layers/building_forms.geojson')['features']

@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 from shapely.geometry import shape
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from twinview_compile.compare import _project
 
@@ -19,7 +19,7 @@ class CampusCamera(unittest.TestCase):
         self.assertEqual(camera['source']['sha256'], catalog[camera['source']['id']]['sha256'])
         features = json.loads((ROOT/'map/layers/sports.geojson').read_bytes())['features']
         pitch = next(s for s in features if s['properties']['id'] == camera['map_geometry'])
-        turf = _local(shape(pitch['geometry']), origin_of(load_layers(ROOT)))
+        turf = project_local(shape(pitch['geometry']), origin_of(load_layers(ROOT)))
         self.assertEqual(len(camera['controls']), 4)
         self.assertEqual(len(camera['holdouts']), 7)
         for point in camera['controls']:
@@ -44,7 +44,7 @@ class CampusCamera(unittest.TestCase):
             pts=c[key]
             for point in pts:
                 feature=fg[point['form']]
-                xy=_local(shape(feature['geometry']),orig).exterior.coords[point['vertex_index']]
+                xy=project_local(shape(feature['geometry']),orig).exterior.coords[point['vertex_index']]
                 np.testing.assert_allclose(point['world_m'],[*xy,0 if point['height']=='ground' else feature['properties']['top']],rtol=0,atol=1.e-5)
             uv,z=_project(c,[p['world_m'] for p in pts])
             self.assertTrue((z>0).all())
@@ -60,7 +60,7 @@ class CampusCamera(unittest.TestCase):
         features = json.loads((ROOT/'map/layers/building_forms.geojson').read_bytes())['features']
         form_id = 'form/仙林/材料科学与工程学院-新大楼/287'
         feature = next(f for f in features if f['properties']['id'] == form_id)
-        polygon = _local(shape(feature['geometry']), origin_of(load_layers(ROOT)))
+        polygon = project_local(shape(feature['geometry']), origin_of(load_layers(ROOT)))
         rings = [polygon.exterior, *polygon.interiors]
         self.assertEqual(len(camera['controls']), 8)
         self.assertEqual(len(camera['holdouts']), 6)
