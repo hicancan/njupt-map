@@ -41,8 +41,12 @@ def main(root):
     old={v['legacy_asset_id']:norm(v['map_id']) for v in ids if v.get('legacy_asset_id')}
     grouped=defaultdict(list)
     for b in load(root/'bindings/assets.json')['bindings']:
-        k=old.get(b['asset_id'])
-        if k: grouped[k].append(b)
+        entities = {item['target']['entity_id'] for item in b['assertions']
+                    if item.get('target', {}).get('entity_id')}
+        if b['asset_id'] in old:
+            entities.add(old[b['asset_id']])
+        for entity in entities:
+            grouped[entity].append(b)
     buildings={i['properties']['id']:i['properties'].get('category') for i in load(root/'map/layers/buildings.geojson')['features']}
     xplaces={i['properties']['id'] for i in load(root/'map/layers/places.geojson')['features']}
     eplaces={'仙林/'+n:z for n,z in EXTRA.items() if '仙林/'+n in xplaces}
@@ -56,7 +60,7 @@ def main(root):
             if any(t in local for t in ('indoor','interior','map_insert','graphic')):continue
             ex=s.get('eligibility','')
             if ex in ('excluded_other_campus','not_relevant'):continue
-            linked=sorted({old.get(x,norm(x)) for x in s.get('asset_ids',[])} & ({norm(k) for k in buildings}|set(eplaces)))
+            linked=sorted(set(s.get('map_ids',[])) & ({norm(k) for k in buildings}|set(eplaces)))
             examined=[(t,role,labels.split('|')) for t,role,labels in MANUAL.get(v,[]) if s['start_seconds']<=t<s['end_seconds']]
             recorded=s.get('checked_exterior_frames', [])
             scoped=s.get('campus_exterior_roles', {})
@@ -67,7 +71,7 @@ def main(root):
             if "图书馆学生事务服务大厅" in s.get("place_label",""):place_context.append(("仙林/学生事务服务中心","historic_site_only"))
             if not examined and not linked and not place_context:continue
             key=f"{v}@{s['start_seconds']}"
-            clip={'source_id':d['source_id'],'annotation_id':s['id'],'public_url':src.get('url'),'interval_s':[s['start_seconds'],s['end_seconds']],'location':s['place_label'],'eligibility':ex,'annotation_confidence':s.get('confidence'),'published':src.get('published_at'),'filming_date':src.get('photo_taken_at'),'prior_asset_links':linked}
+            clip={'source_id':d['source_id'],'annotation_id':s['id'],'public_url':src.get('url'),'interval_s':[s['start_seconds'],s['end_seconds']],'location':s['place_label'],'eligibility':ex,'annotation_confidence':s.get('confidence'),'published':src.get('published_at'),'filming_date':src.get('photo_taken_at'),'map_ids':linked}
             if examined or recorded:
                 clip['checked_frames']=sorted([dict(seconds=t,role=role,labels=names) for t,role,names in examined] + recorded,key=lambda r:r['seconds'])
             all_refs[key]=clip
@@ -89,7 +93,7 @@ def main(root):
         ext=sorted(set(t for a in g for t in a['source_ids'] if t in cat and not (cat[t].get('platform')=='bilibili') and not t.startswith('bilibili-') and not t.startswith('plan-') and 'floor' not in t))
         entries[k]={'zone':z,'map_layer':'buildings' if k in buildings else 'places','known_binding_scope':sorted(set(a['reference_scope'] for a in g)), 'other_catalog_sources':ext,'clips':dict(refs)}
     record={'schema':'campus-exterior-references/1','purpose':'Exterior selection metadata, not pose, current appearance or dimensions. Source/camera pixels are not included.','clip_role':{'direction_only':'Camera points toward this gate. Its facade is not identified.','historic_site_only':'Historic service desk at library entrance; does not establish the current location or the standalone service building.','exterior':'Frame inspected: named external building or feature clearly visible; date applies only to publication.','partial':'Only a marked facade or local detail validated.','group':'Collective or roof group only, no single-building attribution.','family':'Shared typology only, never a numbered-building identification.','context':'Nearby relation or distant mass only.','construction':'Earlier construction or pre-handover; not the completed facade.','prior_segment_link':'Existing review link only, not a newly observed building facade.'},'catalog_map':entries,'clips':all_refs}
-    (browse/'references.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+    (browse/'references.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
     print(len(entries),len(all_refs),Counter(x['zone'] for x in entries.values()))
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,default=Path('.'));main(ap.parse_args().root)

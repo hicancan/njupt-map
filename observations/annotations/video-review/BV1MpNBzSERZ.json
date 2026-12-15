@@ -34,8 +34,7 @@
       "place_label": "剧情开场及路途；不作为校内建筑定位",
       "space_type": "graphic",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "剧情开场及路途；不作为校内建筑定位"
@@ -57,13 +56,10 @@
       "eligibility": "current_candidate",
       "place_label": "有南门名墙、主门廊及两侧建筑；演员遮部分前景",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "有南门名墙、主门廊及两侧建筑；演员遮部分前景"
@@ -109,8 +105,7 @@
       "place_label": "室内蒙太奇与课堂，不作外部观测",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内蒙太奇与课堂，不作外部观测"
@@ -133,8 +128,7 @@
       "place_label": "校园人物场景，背后建筑局部不赋单体",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "校园人物场景，背后建筑局部不赋单体"
@@ -160,13 +154,10 @@
       "eligibility": "current_candidate",
       "place_label": "南门校名主跨和两侧柱，正轴取景，含影视布景",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南门校名主跨和两侧柱，正轴取景，含影视布景"
@@ -204,8 +195,7 @@
       "place_label": "校史馆/湖边/校内教学组团外景穿插，不从剪辑推导位置关系",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "校史馆/湖边/校内教学组团外景穿插，不从剪辑推导位置关系"
@@ -234,8 +224,7 @@
       "place_label": "组团通道中对称柱列及连廊，未能从此段单独定位栋号",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "组团通道中对称柱列及连廊，未能从此段单独定位栋号"
@@ -263,8 +252,7 @@
       "place_label": "室内课业和短场景；未取得可定位外墙",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内课业和短场景；未取得可定位外墙"
@@ -287,8 +275,7 @@
       "place_label": "夜间活动、远处窗灯；未获独立场地定位",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "夜间活动、远处窗灯；未获独立场地定位"
@@ -315,8 +302,7 @@
       "place_label": "室内剧情、会场、实验和片尾图卡",
       "space_type": "graphic",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内剧情、会场、实验和片尾图卡"

@@ -33,13 +33,10 @@
       "eligibility": "excluded_historical",
       "place_label": "二食堂前自拍，建筑本体部分遮挡",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/二食堂"
       ],
-      "map_object_ids": [
-        "仙林/二食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "二食堂前自拍，建筑本体部分遮挡"
@@ -77,13 +74,10 @@
       "eligibility": "excluded_historical",
       "place_label": "二食堂门前广场到玻璃门；浅灰门框、连续幕墙及进深",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/二食堂"
       ],
-      "map_object_ids": [
-        "仙林/二食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "二食堂门前广场到玻璃门；浅灰门框、连续幕墙及进深"
@@ -138,8 +132,7 @@
       "place_label": "食堂内部、楼层与窗口，不用作外装",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "食堂内部、楼层与窗口，不用作外装"

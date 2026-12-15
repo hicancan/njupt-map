@@ -74,7 +74,7 @@ def promote(annotation: dict, catalog: dict, bindings: dict) -> int:
                 raise ValueError("Existing curated image was changed; preserve authored source work")
             expected_path = f"observations/annotations/video-review/{bvid}.json"
             expected_parents = {field: set(segment.get(field, [])) for field in
-                                ("asset_ids", "map_feature_ids", "map_object_ids", "place_ids")}
+                                ("asset_ids", "map_ids", "place_ids")}
             spatial = existing.get("spatial_binding", {})
             if (existing.get("annotation_path") != expected_path
                     or existing.get("annotation_segment_id") != segment["id"]
@@ -129,8 +129,7 @@ def promote(annotation: dict, catalog: dict, bindings: dict) -> int:
                               temporal_status="current_candidate", annotation_segment_id=segment["id"],
                               annotation_path=f"observations/annotations/video-review/{bvid}.json",
                               spatial_binding={"status": "semantic_only", "asset_ids": segment.get("asset_ids", []),
-                                               "map_feature_ids": segment.get("map_feature_ids", []),
-                                               "map_object_ids": segment.get("map_object_ids", []),
+                                               "map_ids": segment.get("map_ids", []),
                                                "place_ids": segment.get("place_ids", []),
                                                "coordinate_frame": "campus_local_m", "camera_pose": None,
                                                "control_points": [], "precision": "unregistered"},
@@ -157,16 +156,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-id", help="Otherwise promote all formal annotations")
     args = parser.parse_args()
+    from src.map.authored import load_authored
+    from .video_review import map_ids, validate_annotation
+
     catalog, bindings = read(CATALOG), read(BINDINGS)
+    assets = {b["asset_id"] for b in bindings["bindings"]}
+    locations = map_ids(load_authored(ROOT))
+    places = set(read(ROOT / "bindings/topology.json")["places"])
     count = 0
     for annotation_path in sorted(ANNOTATIONS.glob("*.json")):
         annotation = read(annotation_path)
         if args.source_id and annotation["source_id"] != args.source_id:
             continue
-        from .video_review import validate_annotation, _map_ids
-        topology = read(ROOT / "bindings/topology.json")
-        errors = validate_annotation(annotation, catalog["sources"],
-                                     _map_ids("asset_id"), _map_ids("map_feature_id"), set(topology["places"]))
+
+        errors = validate_annotation(annotation, catalog["sources"], assets, locations, places)
         if errors:
             raise ValueError("Formal annotation is invalid: " + "; ".join(errors))
         count += promote(annotation, catalog, bindings)

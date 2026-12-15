@@ -33,13 +33,10 @@
       "eligibility": "current_candidate",
       "place_label": "2025日期蒙太奇、主路及鼎山草地，画面日期标题不等于拍摄日",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "2025日期蒙太奇、主路及鼎山草地，画面日期标题不等于拍摄日"
@@ -85,8 +82,7 @@
       "place_label": "学习者采访、街道与草坪；楼体识别不足",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "学习者采访、街道与草坪；楼体识别不足"
@@ -113,8 +109,7 @@
       "place_label": "室内与手机、教室，不作外装",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内与手机、教室，不作外装"
@@ -137,8 +132,7 @@
       "place_label": "校内道路和树木远景，未识别校门",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "校内道路和树木远景，未识别校门"
@@ -165,8 +159,7 @@
       "place_label": "楼梯、室内和多处跨切；不能推定外墙归属",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "楼梯、室内和多处跨切；不能推定外墙归属"
@@ -188,13 +181,10 @@
       "eligibility": "current_candidate",
       "place_label": "鼎山开阔草地 I♥NJUPT 装置背面，背景树带和建筑",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "鼎山开阔草地 I♥NJUPT 装置背面，背景树带和建筑"
@@ -232,8 +222,7 @@
       "place_label": "寝教室与人物、道路，主体不可唯一识别",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "寝教室与人物、道路，主体不可唯一识别"
@@ -258,13 +247,10 @@
       "eligibility": "current_candidate",
       "place_label": "鼎山日落，孤树与周边草坪",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "鼎山日落，孤树与周边草坪"
@@ -310,8 +296,7 @@
       "place_label": "车厢、人物、校园局部与片尾，未能确认新大门立面",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "车厢、人物、校园局部与片尾，未能确认新大门立面"

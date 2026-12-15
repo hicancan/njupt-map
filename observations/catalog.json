@@ -8008,15 +8008,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8053,15 +8052,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8098,15 +8096,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8143,7 +8140,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a",
           "xianlin.k_group.entry_a.steps",
@@ -8152,8 +8149,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8190,7 +8186,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a",
           "xianlin.k_group.entry_a.steps",
@@ -8199,8 +8195,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8237,7 +8232,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a",
           "xianlin.k_group.walk_b"
@@ -8245,8 +8240,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8283,7 +8277,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_a",
           "xianlin.k_group.walk_b"
@@ -8291,8 +8285,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8329,7 +8322,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_b",
           "xianlin.k_group.courtyard_b"
@@ -8337,8 +8330,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8375,7 +8367,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_b",
           "xianlin.k_group.courtyard_b"
@@ -8383,8 +8375,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8421,7 +8412,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_b",
           "xianlin.k_group.courtyard_b"
@@ -8429,8 +8420,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8467,7 +8457,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_b",
           "xianlin.k_group.courtyard_b"
@@ -8475,8 +8465,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8513,7 +8502,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.k_group.walk_b",
           "xianlin.k_group.courtyard_b"
@@ -8521,8 +8510,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8565,12 +8553,10 @@
           "osm_way_223699451",
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-5d691c59864f954a13e9",
-          "map-feature-b4588aad94959c7ab88f",
-          "map-feature-c0c46fab7fac5ffdbae1",
-          "map-feature-dcac9df84777f251049f",
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/南门",
+          "仙林/教1",
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.south_gate.forecourt",
@@ -8579,14 +8565,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_1454085437",
-          "osm_way_223699451",
-          "osm_way_224938858",
-          "osm_way_224938894",
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8629,12 +8608,10 @@
           "osm_way_223699451",
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-5d691c59864f954a13e9",
-          "map-feature-b4588aad94959c7ab88f",
-          "map-feature-c0c46fab7fac5ffdbae1",
-          "map-feature-dcac9df84777f251049f",
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/南门",
+          "仙林/教1",
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.south_gate.forecourt",
@@ -8643,14 +8620,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_1454085437",
-          "osm_way_223699451",
-          "osm_way_224938858",
-          "osm_way_224938894",
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8693,12 +8663,10 @@
           "osm_way_223699451",
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-5d691c59864f954a13e9",
-          "map-feature-b4588aad94959c7ab88f",
-          "map-feature-c0c46fab7fac5ffdbae1",
-          "map-feature-dcac9df84777f251049f",
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/南门",
+          "仙林/教1",
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.south_gate.forecourt",
@@ -8707,14 +8675,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_1454085437",
-          "osm_way_223699451",
-          "osm_way_224938858",
-          "osm_way_224938894",
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8757,12 +8718,12 @@
           "osm_way_223699452",
           "osm_way_223699454"
         ],
-        "map_feature_ids": [
-          "map-feature-249122c09b02c295b06c",
-          "map-feature-2d5449f0be4d933ec523",
-          "map-feature-5545b5b75d4497faa106",
-          "map-feature-5d691c59864f954a13e9",
-          "map-feature-7d9e7021cfc3bc8fcc95"
+        "map_ids": [
+          "仙林/教1",
+          "仙林/教2",
+          "仙林/教3",
+          "仙林/教4",
+          "仙林/教5"
         ],
         "place_ids": [
           "xianlin.dingxin_avenue.teaching"
@@ -8770,14 +8731,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_155434036",
-          "osm_way_223699451",
-          "osm_way_223699452",
-          "osm_way_223699454",
-          "osm_way_223699456"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8820,12 +8774,12 @@
           "osm_way_223699452",
           "osm_way_223699454"
         ],
-        "map_feature_ids": [
-          "map-feature-249122c09b02c295b06c",
-          "map-feature-2d5449f0be4d933ec523",
-          "map-feature-5545b5b75d4497faa106",
-          "map-feature-5d691c59864f954a13e9",
-          "map-feature-7d9e7021cfc3bc8fcc95"
+        "map_ids": [
+          "仙林/教1",
+          "仙林/教2",
+          "仙林/教3",
+          "仙林/教4",
+          "仙林/教5"
         ],
         "place_ids": [
           "xianlin.dingxin_avenue.teaching"
@@ -8833,14 +8787,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_155434036",
-          "osm_way_223699451",
-          "osm_way_223699452",
-          "osm_way_223699454",
-          "osm_way_223699456"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8881,10 +8828,10 @@
           "osm_way_155434036",
           "osm_way_223699452"
         ],
-        "map_feature_ids": [
-          "map-feature-2d5449f0be4d933ec523",
-          "map-feature-5545b5b75d4497faa106",
-          "map-feature-7d9e7021cfc3bc8fcc95"
+        "map_ids": [
+          "仙林/教2",
+          "仙林/教3",
+          "仙林/教4"
         ],
         "place_ids": [
           "xianlin.dingxin_avenue.teaching"
@@ -8892,12 +8839,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_155434036",
-          "osm_way_223699452",
-          "osm_way_223699456"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8938,10 +8880,10 @@
           "osm_way_155434036",
           "osm_way_223699452"
         ],
-        "map_feature_ids": [
-          "map-feature-2d5449f0be4d933ec523",
-          "map-feature-5545b5b75d4497faa106",
-          "map-feature-7d9e7021cfc3bc8fcc95"
+        "map_ids": [
+          "仙林/教2",
+          "仙林/教3",
+          "仙林/教4"
         ],
         "place_ids": [
           "xianlin.dingxin_avenue.teaching"
@@ -8949,12 +8891,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_155434036",
-          "osm_way_223699452",
-          "osm_way_223699456"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -8991,7 +8928,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.teaching_east.shortcut",
           "xianlin.dining1.approach"
@@ -8999,8 +8936,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9037,7 +8973,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.teaching_east.shortcut",
           "xianlin.dining1.approach"
@@ -9045,8 +8981,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9085,8 +9020,8 @@
         "asset_ids": [
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.round_hall.lake_road"
@@ -9094,10 +9029,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9136,8 +9068,8 @@
         "asset_ids": [
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.round_hall.lake_road"
@@ -9145,10 +9077,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9187,8 +9116,8 @@
         "asset_ids": [
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.round_hall.lake_road",
@@ -9197,10 +9126,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9239,8 +9165,8 @@
         "asset_ids": [
           "osm_way_224950590"
         ],
-        "map_feature_ids": [
-          "map-feature-dd9300c159622a9d089e"
+        "map_ids": [
+          "仙林/圆楼"
         ],
         "place_ids": [
           "xianlin.round_hall.lake_road",
@@ -9249,10 +9175,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_224950590"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9291,8 +9214,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s011"
@@ -9300,10 +9223,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9342,8 +9262,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s011"
@@ -9351,10 +9271,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9394,9 +9311,9 @@
           "osm_way_223859810",
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450",
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/图书馆",
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.library_dining2.junction",
@@ -9405,11 +9322,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784",
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9449,9 +9362,9 @@
           "osm_way_223859810",
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450",
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/图书馆",
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.library_dining2.junction",
@@ -9460,11 +9373,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784",
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9501,7 +9410,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.east_road.south_track",
           "xianlin.zhanyou_square"
@@ -9509,8 +9418,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9547,7 +9455,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.east_road.south_track",
           "xianlin.zhanyou_square"
@@ -9555,8 +9463,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9593,7 +9500,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.east_road.south_track",
           "xianlin.zhanyou_square",
@@ -9602,8 +9509,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9640,7 +9546,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.east_road.south_track",
           "xianlin.zhanyou_square",
@@ -9649,8 +9555,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9687,7 +9592,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.zhanyou_square",
           "xianlin.east_gate.road"
@@ -9695,8 +9600,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9733,7 +9637,7 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.zhanyou_square",
           "xianlin.east_gate.road"
@@ -9741,8 +9645,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9782,9 +9685,9 @@
           "osm_way_223944209",
           "osm_way_223944205"
         ],
-        "map_feature_ids": [
-          "map-feature-0074058d3d7e5c4ddef9",
-          "map-feature-433b548aeb426d69c991"
+        "map_ids": [
+          "仙林/大学生活动中心",
+          "仙林/青春剧场"
         ],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s017"
@@ -9792,11 +9695,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223944205",
-          "osm_way_223944209"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9836,9 +9735,9 @@
           "osm_way_223944209",
           "osm_way_223944205"
         ],
-        "map_feature_ids": [
-          "map-feature-0074058d3d7e5c4ddef9",
-          "map-feature-433b548aeb426d69c991"
+        "map_ids": [
+          "仙林/大学生活动中心",
+          "仙林/青春剧场"
         ],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s017"
@@ -9846,11 +9745,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223944205",
-          "osm_way_223944209"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9889,8 +9784,8 @@
         "asset_ids": [
           "osm_way_224896131"
         ],
-        "map_feature_ids": [
-          "map-feature-1c96a4a422b89c0f4f83"
+        "map_ids": [
+          "仙林/三食堂"
         ],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s018"
@@ -9898,10 +9793,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_224896131"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9940,8 +9832,8 @@
         "asset_ids": [
           "osm_way_224896131"
         ],
-        "map_feature_ids": [
-          "map-feature-1c96a4a422b89c0f4f83"
+        "map_ids": [
+          "仙林/三食堂"
         ],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s018"
@@ -9949,10 +9841,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_224896131"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -9989,15 +9878,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.north_lotus.roundabout"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10034,15 +9922,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "xianlin.north_lotus.roundabout"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10082,9 +9969,9 @@
           "osm_way_1281082570",
           "osm_way_1173059720"
         ],
-        "map_feature_ids": [
-          "map-feature-66e464a36e411b02c0c4",
-          "map-feature-b9659bf61142504b2823"
+        "map_ids": [
+          "仙林/新体育馆",
+          "仙林/材料科学与工程学院-新大楼"
         ],
         "place_ids": [
           "xianlin.north_gate.roundabout"
@@ -10092,11 +9979,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_1173059720",
-          "osm_way_1281082570"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10136,9 +10019,9 @@
           "osm_way_1281082570",
           "osm_way_1173059720"
         ],
-        "map_feature_ids": [
-          "map-feature-66e464a36e411b02c0c4",
-          "map-feature-b9659bf61142504b2823"
+        "map_ids": [
+          "仙林/新体育馆",
+          "仙林/材料科学与工程学院-新大楼"
         ],
         "place_ids": [
           "xianlin.north_gate.roundabout"
@@ -10146,11 +10029,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_1173059720",
-          "osm_way_1281082570"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10187,15 +10066,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s025"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10232,15 +10110,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s025"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10277,15 +10154,14 @@
       "spatial_binding": {
         "status": "semantic_only",
         "asset_ids": [],
-        "map_feature_ids": [],
+        "map_ids": [],
         "place_ids": [
           "observed.BV1PqDQB2Epk.s025"
         ],
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": []
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10324,8 +10200,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.new_entrance"
@@ -10333,10 +10209,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10375,8 +10248,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.new_entrance"
@@ -10384,10 +10257,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10426,8 +10296,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.new_entrance",
@@ -10437,10 +10307,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10479,8 +10346,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.new_entrance",
@@ -10490,10 +10357,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10532,8 +10396,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.new_entrance",
@@ -10543,10 +10407,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10585,8 +10446,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.open_study",
@@ -10595,10 +10456,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10637,8 +10495,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.open_study",
@@ -10647,10 +10505,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10689,8 +10544,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.open_study",
@@ -10699,10 +10554,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10741,8 +10593,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_threshold",
@@ -10752,10 +10604,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10794,8 +10643,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_threshold",
@@ -10805,10 +10654,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10851,8 +10697,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_threshold",
@@ -10862,10 +10708,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10904,8 +10747,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_threshold",
@@ -10915,10 +10758,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -10957,8 +10797,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_room",
@@ -10968,10 +10808,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11010,8 +10847,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_room",
@@ -11021,10 +10858,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11063,8 +10897,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.lounge",
@@ -11073,10 +10907,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11115,8 +10946,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.lounge",
@@ -11125,10 +10956,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11167,8 +10995,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.lounge",
@@ -11177,10 +11005,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11219,8 +11044,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.refreshments",
@@ -11229,10 +11054,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11271,8 +11093,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.refreshments",
@@ -11281,10 +11103,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859810"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11323,8 +11142,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.forecourt"
@@ -11332,10 +11151,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11374,8 +11190,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.forecourt"
@@ -11383,10 +11199,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11425,8 +11238,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.hall",
@@ -11435,10 +11248,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11477,8 +11287,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.hall",
@@ -11487,10 +11297,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11529,8 +11336,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.hall",
@@ -11539,10 +11346,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11581,8 +11385,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.hall",
@@ -11591,10 +11395,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11633,8 +11434,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.hall",
@@ -11643,10 +11444,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11685,8 +11483,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.counter_row"
@@ -11694,10 +11492,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11736,8 +11531,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.counter_row"
@@ -11745,10 +11540,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11787,8 +11579,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.counter_row"
@@ -11796,10 +11588,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11838,8 +11627,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.counter_row"
@@ -11847,10 +11636,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11889,8 +11675,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.drinks",
@@ -11899,10 +11685,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11941,8 +11724,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.market",
@@ -11951,10 +11734,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -11993,8 +11773,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor1.market",
@@ -12003,10 +11783,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12045,8 +11822,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.hall",
@@ -12056,10 +11833,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12098,8 +11872,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.hall",
@@ -12109,10 +11883,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12151,8 +11922,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.hall",
@@ -12162,10 +11933,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12204,8 +11972,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.drinks",
@@ -12214,10 +11982,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12256,8 +12021,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.counter_row",
@@ -12266,10 +12031,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12308,8 +12070,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.counter_row",
@@ -12318,10 +12080,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12360,8 +12119,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.counter_row"
@@ -12369,10 +12128,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12411,8 +12167,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.counter_row"
@@ -12420,10 +12176,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12462,8 +12215,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.hall",
@@ -12472,10 +12225,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12514,8 +12264,8 @@
         "asset_ids": [
           "osm_way_223859784"
         ],
-        "map_feature_ids": [
-          "map-feature-aee2202d3ffe84bd2faf"
+        "map_ids": [
+          "仙林/二食堂"
         ],
         "place_ids": [
           "xianlin.dining2.floor2.hall",
@@ -12524,10 +12274,7 @@
         "coordinate_frame": "campus_local_m",
         "camera_pose": null,
         "control_points": [],
-        "precision": "unregistered",
-        "map_object_ids": [
-          "osm_way_223859784"
-        ]
+        "precision": "unregistered"
       },
       "derived_from": {
         "source_ids": [
@@ -12566,11 +12313,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
-        ],
-        "map_object_ids": [
-          "osm_way_223859810"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_threshold",
@@ -12619,11 +12363,8 @@
         "asset_ids": [
           "osm_way_223859810"
         ],
-        "map_feature_ids": [
-          "map-feature-7259862f1bce66ca6450"
-        ],
-        "map_object_ids": [
-          "osm_way_223859810"
+        "map_ids": [
+          "仙林/图书馆"
         ],
         "place_ids": [
           "xianlin.library.study_threshold",
@@ -12791,7 +12532,7 @@
       "facts": "手绘风格校内地形简图：道路名称、楼栋与苑区布局、食堂、运动场、门、景观点名称",
       "redistribution": {
         "license": "owner's club work",
-        "status": "public",
+        "status": "allowed",
         "reason": "Provided by the club lead (repository owner)"
       }
     },

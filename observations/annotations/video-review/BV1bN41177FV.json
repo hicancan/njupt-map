@@ -77,8 +77,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -128,9 +128,6 @@
         14.0,
         15.0,
         16.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -148,8 +145,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -194,9 +191,6 @@
         25.0,
         26.0,
         27.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -212,8 +206,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
+      "map_ids": [
+        "仙林/南门"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -254,9 +248,6 @@
         40.0,
         41.0,
         42.0
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
       ]
     },
     {
@@ -274,8 +265,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -341,10 +333,6 @@
         65.0,
         66.0,
         67.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
       ]
     },
     {
@@ -358,7 +346,7 @@
         "observed.BV1bN41177FV.s005"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -398,8 +386,7 @@
         81.0,
         82.0,
         83.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 84.0,
@@ -414,7 +401,10 @@
         "observed.BV1bN41177FV.label.457241a755b5"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/sports/008"
+      ],
       "space_type": "outdoor",
       "observed_connections": [
         {
@@ -479,10 +469,6 @@
         102.0,
         103.0,
         104.0
-      ],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_way_223859839"
       ]
     },
     {
@@ -496,7 +482,7 @@
         "observed.BV1bN41177FV.s007"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -535,8 +521,7 @@
         117.0,
         118.0,
         119.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 120.0,
@@ -554,9 +539,10 @@
         "osm_way_1281082570",
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4",
-        "map-feature-650746df0a966446b8ac"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -606,11 +592,6 @@
         127.0,
         128.0,
         129.0
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_223859802",
-        "osm_way_225104362"
       ]
     },
     {
@@ -624,7 +605,7 @@
         "observed.BV1bN41177FV.s009"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -669,8 +650,7 @@
         148.0,
         149.0,
         150.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 151.0,
@@ -687,8 +667,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -745,9 +725,6 @@
         171.0,
         172.0,
         173.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -761,7 +738,7 @@
         "observed.BV1bN41177FV.s011"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -805,8 +782,7 @@
         193.0,
         194.0,
         195.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 196.0,
@@ -824,9 +800,10 @@
         "osm_way_1454085437",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -888,11 +865,6 @@
         215.0,
         216.0,
         217.0
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_223859823",
-        "osm_way_224950590"
       ]
     },
     {
@@ -908,8 +880,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -949,9 +921,6 @@
         230.4,
         230.433,
         230.467
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -963,7 +932,7 @@
       "place_label": "片尾署名/黑场",
       "place_ids": [],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "non_spatial",
       "observed_connections": [],
       "observed_features": [
@@ -994,8 +963,7 @@
         232.0,
         233.0,
         234.0
-      ],
-      "map_object_ids": []
+      ]
     }
   ],
   "validation": {

@@ -52,7 +52,7 @@
       "place_label": "仙林校园道路片头，具体路口未定位",
       "space_type": "outdoor_road",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s001"
       ],
@@ -67,7 +67,6 @@
       "uncertainties": [
         "具体道路未知"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         1.0
       ],
@@ -108,12 +107,10 @@
         "osm_way_223699451",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-5d691c59864f954a13e9",
-        "map-feature-b4588aad94959c7ab88f",
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dcac9df84777f251049f",
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/教1",
+        "仙林/圆楼"
       ],
       "place_ids": [
         "xianlin.south_gate.forecourt",
@@ -146,13 +143,6 @@
       "uncertainties": [
         "门牌水景没有单独GeoPackage建筑ID，不能误用高门廊ID作为门头位置",
         "航拍拍摄时间未知"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_223699451",
-        "osm_way_224938858",
-        "osm_way_224938894",
-        "osm_way_224950590"
       ],
       "reference_frame_pts_seconds": [
         8.0,
@@ -201,7 +191,7 @@
       "place_label": "校园南部道路/教学区/行政楼地图插图",
       "space_type": "map_insert",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s003"
       ],
@@ -217,7 +207,6 @@
         "不能直接写入当前空间几何",
         "标注导览信息待与当前工程交叉核验"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         23.0,
         29.0
@@ -320,12 +309,12 @@
         "osm_way_223699452",
         "osm_way_223699454"
       ],
-      "map_feature_ids": [
-        "map-feature-249122c09b02c295b06c",
-        "map-feature-2d5449f0be4d933ec523",
-        "map-feature-5545b5b75d4497faa106",
-        "map-feature-5d691c59864f954a13e9",
-        "map-feature-7d9e7021cfc3bc8fcc95"
+      "map_ids": [
+        "仙林/教1",
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4",
+        "仙林/教5"
       ],
       "place_ids": [
         "xianlin.dingxin_avenue.teaching"
@@ -344,13 +333,6 @@
       "observed_connections": [],
       "uncertainties": [
         "只能证明可见相邻/排列，未证明所有庭院通行"
-      ],
-      "map_object_ids": [
-        "osm_way_155434036",
-        "osm_way_223699451",
-        "osm_way_223699452",
-        "osm_way_223699454",
-        "osm_way_223699456"
       ],
       "reference_frame_pts_seconds": [
         36.0,
@@ -392,10 +374,10 @@
         "osm_way_155434036",
         "osm_way_223699452"
       ],
-      "map_feature_ids": [
-        "map-feature-2d5449f0be4d933ec523",
-        "map-feature-5545b5b75d4497faa106",
-        "map-feature-7d9e7021cfc3bc8fcc95"
+      "map_ids": [
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4"
       ],
       "place_ids": [
         "xianlin.dingxin_avenue.teaching"
@@ -412,11 +394,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_155434036",
-        "osm_way_223699452",
-        "osm_way_223699456"
-      ],
       "reference_frame_pts_seconds": [
         41.0,
         42.0
@@ -447,7 +424,7 @@
       "place_label": "教学区东侧至南一食堂侧的绿地穿行小径",
       "space_type": "outdoor_footpath",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "xianlin.teaching_east.shortcut",
         "xianlin.dining1.approach"
@@ -476,7 +453,6 @@
       "uncertainties": [
         "南一食堂有3个模型ID，本片未显示足够建筑形态指定单体"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         46.0,
         51.0
@@ -515,7 +491,7 @@
       "place_label": "南门—圆楼—中博湖地图插图",
       "space_type": "map_insert",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s007"
       ],
@@ -526,7 +502,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         55.0,
         59.0
@@ -561,8 +536,8 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/圆楼"
       ],
       "place_ids": [
         "xianlin.round_hall.lake_road"
@@ -580,9 +555,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_224950590"
-      ],
       "reference_frame_pts_seconds": [
         63.0,
         65.0
@@ -619,8 +591,8 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/圆楼"
       ],
       "place_ids": [
         "xianlin.round_hall.lake_road",
@@ -648,9 +620,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_224950590"
-      ],
       "reference_frame_pts_seconds": [
         68.0,
         70.0
@@ -684,7 +653,7 @@
       "place_label": "中博湖桥和圆楼地图插图",
       "space_type": "map_insert",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s010"
       ],
@@ -695,7 +664,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         74.0
       ],
@@ -725,8 +693,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s011"
@@ -745,9 +713,6 @@
       "observed_connections": [],
       "uncertainties": [
         "苑是组团，未将组团标签猜配到每栋宿舍ID"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ],
       "reference_frame_pts_seconds": [
         80.0,
@@ -787,9 +752,9 @@
         "osm_way_223859810",
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450",
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/图书馆",
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.library_dining2.junction",
@@ -818,10 +783,6 @@
       ],
       "uncertainties": [
         "宿舍单体未定位"
-      ],
-      "map_object_ids": [
-        "osm_way_223859784",
-        "osm_way_223859810"
       ],
       "reference_frame_pts_seconds": [
         86.0,
@@ -855,7 +816,7 @@
       "place_label": "东侧菊苑和南操场旁道路至战邮广场方向",
       "space_type": "outdoor_road",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "xianlin.east_road.south_track",
         "xianlin.zhanyou_square"
@@ -882,7 +843,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         91.0,
         95.0
@@ -919,7 +879,7 @@
       "place_label": "东側道路与战邮广场地图插图",
       "space_type": "map_insert",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s014"
       ],
@@ -930,7 +890,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         99.0
       ],
@@ -958,7 +917,7 @@
       "place_label": "战邮广场南侧道路、东门方向与南操场",
       "space_type": "outdoor_aerial",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "xianlin.east_road.south_track",
         "xianlin.zhanyou_square",
@@ -986,7 +945,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         103.0,
         105.0
@@ -1019,7 +977,7 @@
       "place_label": "战邮广场红色纪念柱、弧形台阶和路口",
       "space_type": "outdoor_square",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "xianlin.zhanyou_square",
         "xianlin.east_gate.road"
@@ -1049,7 +1007,6 @@
       "uncertainties": [
         "纪念柱尺寸、红色标志精确轮廓尚未测量"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         108.0,
         112.0
@@ -1090,9 +1047,9 @@
         "osm_way_223944209",
         "osm_way_223944205"
       ],
-      "map_feature_ids": [
-        "map-feature-0074058d3d7e5c4ddef9",
-        "map-feature-433b548aeb426d69c991"
+      "map_ids": [
+        "仙林/大学生活动中心",
+        "仙林/青春剧场"
       ],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s017"
@@ -1111,10 +1068,6 @@
       "observed_connections": [],
       "uncertainties": [
         "未直接看见室内；未将运营机构标签自动当成建筑名"
-      ],
-      "map_object_ids": [
-        "osm_way_223944205",
-        "osm_way_223944209"
       ],
       "reference_frame_pts_seconds": [
         116.0,
@@ -1153,8 +1106,8 @@
       "asset_ids": [
         "osm_way_224896131"
       ],
-      "map_feature_ids": [
-        "map-feature-1c96a4a422b89c0f4f83"
+      "map_ids": [
+        "仙林/三食堂"
       ],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s018"
@@ -1173,9 +1126,6 @@
       "observed_connections": [],
       "uncertainties": [
         "各苑单体楼号不可读，未按标题猜定建筑ID"
-      ],
-      "map_object_ids": [
-        "osm_way_224896131"
       ],
       "reference_frame_pts_seconds": [
         124.0,
@@ -1214,7 +1164,7 @@
       "place_label": "北操场/南北荷附近地图插图",
       "space_type": "map_insert",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s019"
       ],
@@ -1225,7 +1175,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         133.0
       ],
@@ -1253,7 +1202,7 @@
       "place_label": "南荷北荷和北操场旁转盘",
       "space_type": "outdoor_junction",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "xianlin.north_lotus.roundabout"
       ],
@@ -1272,7 +1221,6 @@
       "uncertainties": [
         "道路各支路具体map_feature_id待配准"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         137.0,
         139.0
@@ -1306,7 +1254,7 @@
       "place_label": "大学生活动中心/青春剧场附近外部连廊与铺装",
       "space_type": "outdoor_building",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s021"
       ],
@@ -1322,7 +1270,6 @@
       "uncertainties": [
         "具体建筑未确认，保留候选待匹配"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         142.0,
         144.0
@@ -1351,7 +1298,7 @@
       "place_label": "入口2宽大楼梯及两侧玻璃门，具体建筑待定位",
       "space_type": "outdoor_stair",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "xianlin.entrance_2.stair_unresolved"
       ],
@@ -1369,7 +1316,6 @@
         "不能按上下文直接绑定活动中心或体育馆",
         "楼层、室内去向未确认"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         147.0,
         148.0
@@ -1399,7 +1345,7 @@
       "place_label": "校园西北体育馆/材料楼附近地图插图",
       "space_type": "map_insert",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s023"
       ],
@@ -1410,7 +1356,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         151.0
       ],
@@ -1440,9 +1385,9 @@
         "osm_way_1281082570",
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4",
-        "map-feature-b9659bf61142504b2823"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "place_ids": [
         "xianlin.north_gate.roundabout"
@@ -1462,10 +1407,6 @@
       "observed_connections": [],
       "uncertainties": [
         "北门本身未在镜头里穿越确认"
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720",
-        "osm_way_1281082570"
       ],
       "reference_frame_pts_seconds": [
         153.0,
@@ -1499,7 +1440,7 @@
       "place_label": "樱苑与青教公寓俯视外观",
       "space_type": "outdoor_aerial",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV1PqDQB2Epk.s025"
       ],
@@ -1520,7 +1461,6 @@
         "不能仅凭此视角把樱苑50–55栋逐一确定",
         "拍摄年代未知，屋顶设备现状需复核"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         158.0,
         160.0,

@@ -34,8 +34,7 @@
       "place_label": "房内设施和室内门窗",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "房内设施和室内门窗"
@@ -58,8 +57,7 @@
       "place_label": "室内窗向未识别的外部高楼，无法通过平面或门牌唯一配对",
       "space_type": "interior_crop",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内窗向未识别的外部高楼，无法通过平面或门牌唯一配对"
@@ -82,8 +80,7 @@
       "place_label": "房内家具、厨房和卫浴",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "房内家具、厨房和卫浴"

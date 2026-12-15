@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
-from src.observations.review_export import inputs, map_records
-from src.observations.video_review import validate_annotation
+from src.observations.review_export import inputs
+from src.observations.video_review import map_ids, validate_annotation
 
 ROOT = Path(__file__).resolve().parents[1]
 COHORT = "arrival_batch_exterior_semantic_timeline"
@@ -13,12 +13,10 @@ COHORT = "arrival_batch_exterior_semantic_timeline"
 class CampusExteriorArrival(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog, annotations, topology, campus = inputs(ROOT)
+        cls.catalog, annotations, topology, campus, cls.asset_ids = inputs(ROOT)
         cls.sources = cls.catalog["sources"]
         cls.entries = [d for d in annotations if d["review"]["method"] == COHORT]
-        records = map_records(campus)
-        cls.asset_ids = {r["asset_id"] for r in records}
-        cls.feature_ids = {r["map_feature_id"] for r in records if r.get("map_feature_id")}
+        cls.locations = map_ids(campus)
         cls.place_ids = set(topology.get("places", {}))
         cls.index = json.loads((ROOT / "bindings/campus-exterior/references.json").read_bytes())
 
@@ -32,7 +30,7 @@ class CampusExteriorArrival(unittest.TestCase):
                 self.assertEqual(self.sources[sid]["redistribution"]["status"], "local_only")
                 self.assertEqual(self.sources[sid]["selection_status"], "timeline_screened")
                 self.assertEqual(validate_annotation(a, self.sources, self.asset_ids,
-                                                     self.feature_ids, self.place_ids), [])
+                                                     self.locations, self.place_ids), [])
                 for s in a["segments"]:
                     self.assertFalse(s["selected_frame_pts_seconds"])
                     for p in s.get("review_seek_seconds", []):

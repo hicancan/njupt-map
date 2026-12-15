@@ -50,8 +50,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.forecourt"
@@ -70,9 +70,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         1.0,
         3.0
@@ -108,8 +105,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.hall",
@@ -138,9 +135,6 @@
       "uncertainties": [
         "没有拍摄从前场进入一楼的过程，不能跨cut建立该路线",
         "品牌只作时态观测"
-      ],
-      "map_object_ids": [
-        "osm_way_223859784"
       ],
       "reference_frame_pts_seconds": [
         6.0
@@ -173,8 +167,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.hall",
@@ -201,9 +195,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         9.0,
         11.0
@@ -239,8 +230,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.hall",
@@ -267,9 +258,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         16.0
       ],
@@ -305,8 +293,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.hall",
@@ -323,9 +311,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         19.0
       ],
@@ -357,8 +342,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.counter_row"
@@ -375,9 +360,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         22.0,
         25.0
@@ -422,8 +404,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.counter_row"
@@ -441,9 +423,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         29.0,
         31.0
@@ -480,8 +459,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.drinks",
@@ -507,9 +486,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         33.0
       ],
@@ -554,7 +530,7 @@
       "place_label": "字幕过渡黑帧",
       "space_type": "non_spatial",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [],
       "basis": "画面完全黑，保留时间线但不形成地点观测",
@@ -563,7 +539,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         35.0
       ],
@@ -586,8 +561,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor1.market",
@@ -614,9 +589,6 @@
         }
       ],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         36.0,
         38.0
@@ -665,8 +637,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor2.hall",
@@ -707,9 +679,6 @@
       "uncertainties": [
         "一楼到二楼通过cut切换，不能断言拍摄者走哪一部楼梯",
         "没有两层平面配准"
-      ],
-      "map_object_ids": [
-        "osm_way_223859784"
       ],
       "reference_frame_pts_seconds": [
         40.0,
@@ -843,8 +812,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor2.drinks",
@@ -871,9 +840,6 @@
       ],
       "uncertainties": [
         "字幕称楼梯口，本段未拍楼梯，不能新增精确楼梯相对坐标"
-      ],
-      "map_object_ids": [
-        "osm_way_223859784"
       ],
       "reference_frame_pts_seconds": [
         49.0
@@ -906,8 +872,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor2.counter_row",
@@ -926,9 +892,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         52.0,
         54.0
@@ -964,8 +927,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor2.counter_row"
@@ -983,9 +946,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         57.0,
         59.0
@@ -1029,8 +989,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "place_ids": [
         "xianlin.dining2.floor2.hall",
@@ -1048,9 +1008,6 @@
       ],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": [
         61.0,
         63.0
@@ -1122,7 +1079,7 @@
       "place_label": "结束黑帧",
       "space_type": "non_spatial",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [],
       "basis": "黑色结束画面仅有字幕，无新空间",
@@ -1131,7 +1088,6 @@
       "selected_frame_pts_seconds": [],
       "observed_connections": [],
       "uncertainties": [],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         63.7
       ],

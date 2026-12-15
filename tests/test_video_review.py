@@ -24,7 +24,7 @@ class AnnotationTests(unittest.TestCase):
                            "segments": [
                                {"start_seconds": 0, "end_seconds": 1.5, "campus": "xianlin",
                                 "status": "accepted", "asset_ids": ["building"],
-                                "map_feature_ids": ["feature"], "place_ids": ["entrance"],
+                                "map_ids": ["feature"], "place_ids": ["entrance"],
                                 "selected_frame_pts_seconds": [.5],
                                 "observed_connections": [{"from_place_id": "entrance", "to_place_id": "hall",
                                                           "basis": "continuous_shot"}]},

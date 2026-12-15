@@ -34,7 +34,7 @@ uv run python -m src.observations.video_review --source-id bilibili-BV1aj411m7PU
 
 每段使用 `start_seconds`、`end_seconds`、`campus`、`status`。校区为 `xianlin/sanpailou/other/unknown`，状态为 `accepted/excluded/unknown`。只有确认属于仙林的片段可以进入当前建模集合。未知段必须说明限制，排除段必须说明原因。`eligibility` 进一步区分当前候选、历史排除、其他校区排除与待核验。原片保留，因此排除不代表删除来源。
 
-`asset_ids` 引用 GeoPackage 的共同对象 ID；`map_object_ids` 引用各地图层的共同对象 ID，适用于道路、POI 等尚无 Blender 单体的对象；`map_feature_ids` 只引用 GeoPackage 中实际存在的第三方地图 ID，该字段为空时不可临时编造；`place_ids` 引用空间关系图中的位置。`selected_frame_pts_seconds` 记录精选点的实际解码时间，`review_frame_pts_seconds` 记录审查过的候选源 PTS。室内楼层、房间和路段可以拥有位置 ID，即使尚无三维模型。每段可以保留 `place_label`、`observed_features`、`uncertainties`、`basis` 与 `confidence`。
+`asset_ids` 指向 `bindings/assets.json` 中的模型资产，`map_ids` 指向作者地图里的空间对象，`place_ids` 指向观测拓扑中的语义位置。一个地点可以对应多个模型部件。南门的东西门卫房和门廊在地图上都属于南门，北区看台属于北区运动场。父级位置只供定位，不能用作入口坐标或拍摄位置。`selected_frame_pts_seconds` 记录精选点的实际解码时间，`review_frame_pts_seconds` 记录审查过的候选源 PTS。室内楼层、房间和路段可以拥有位置 ID，即使尚无三维模型。每段可以保留 `place_label`、`observed_features`、`uncertainties`、`basis` 与 `confidence`。
 
 `observed_connections` 使用 `{from_place_id, to_place_id, relation, basis, confidence, notes}`。依据可以是 `continuous_shot/plan/cross_reference/inferred`。剪辑切换不能单独证明空间连接，`inferred` 关系不能当作已核验连接。相邻、可见和实际可通行是不同关系。
 

@@ -34,8 +34,7 @@
       "place_label": "樱苑题名下的房间家具与窗内剪辑",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "樱苑题名下的房间家具与窗内剪辑"
@@ -58,8 +57,7 @@
       "place_label": "片尾图卡",
       "space_type": "graphic",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "片尾图卡"

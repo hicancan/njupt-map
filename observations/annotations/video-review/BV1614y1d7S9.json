@@ -33,13 +33,10 @@
       "eligibility": "excluded_historical",
       "place_label": "南三食堂附近道路和自行车停放，树遮立面",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/三食堂"
       ],
-      "map_object_ids": [
-        "仙林/三食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南三食堂附近道路和自行车停放，树遮立面"
@@ -77,13 +74,10 @@
       "eligibility": "excluded_historical",
       "place_label": "南三食堂街侧：逐渐靠近白灰砖柱、下层玻璃店面、梯级与铺地",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/三食堂"
       ],
-      "map_object_ids": [
-        "仙林/三食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南三食堂街侧：逐渐靠近白灰砖柱、下层玻璃店面、梯级与铺地"
@@ -138,8 +132,7 @@
       "place_label": "食堂内部窗口与走廊",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "食堂内部窗口与走廊"
@@ -161,13 +154,10 @@
       "eligibility": "excluded_historical",
       "place_label": "同楼外扶梯、绿带/绿檐与侧楼层入口",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/三食堂"
       ],
-      "map_object_ids": [
-        "仙林/三食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "同楼外扶梯、绿带/绿檐与侧楼层入口"
@@ -230,8 +220,7 @@
       "place_label": "后续食堂内部和片尾；不作外观",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "后续食堂内部和片尾；不作外观"
