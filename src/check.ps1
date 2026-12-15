@@ -35,9 +35,11 @@ try {
         Invoke-Check 'venv' 'uv' @('venv', '--python', '3.12')
     }
     Invoke-Check 'dependencies' 'uv' @('sync', '--locked')
-    Invoke-Check 'tests' 'uv' @('run', 'python', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_*.py', '-v')
     Invoke-Check 'geojson-format' 'uv' @('run', 'python', 'src/map/format_geojson.py', '--check')
     Invoke-Check 'authored-map-build' 'uv' @('run', 'python', '-m', 'src.map.build_authored')
+    Invoke-Check 'campus-scene' 'uv' @('run', '--locked', 'python', '-m', 'src.twin')
+    Invoke-Check 'indoor-links' 'uv' @('run', '--locked', 'python', '-m', 'src.twin.room_link_audit', '--pack-dir', 'build/twin')
+    Invoke-Check 'tests' 'uv' @('run', '--locked', '--extra', 'cameras', '--with', 'pytest==9.2.0', 'python', '-m', 'pytest', '-ra', '-q')
     Invoke-Check 'public-observations' 'uv' @('run', 'python', '-m', 'src.observations.validate', '--public')
     Invoke-Check 'scene-sync' 'uv' @('run', 'python', '-m', 'src.blender.sync', '--blender', $Blender)
     $nativeArgs = @('--background', '--factory-startup', '--python-exit-code', '1', '--python', 'src/blender/checks/validate_native.py')

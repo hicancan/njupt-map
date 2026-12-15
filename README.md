@@ -40,7 +40,7 @@
 
 以上为当前 Blender 工程的原生渲染。[下载 13 张 4K 渲染图](https://github.com/hicancan/njupt-map/releases/download/v0.2.0/njupt-map-4k-renders.zip)。
 
-两个工程使用共同对象 ID。GeoPackage 保存投影坐标，Blender 使用校园局部米制坐标；位置变化通过显式转换同步，轮廓变化先检查差异，保留精修模型。
+地图使用 WGS84 经纬度。Blender 以校园为原点，向东、向北以米计。位置由同一套投影换算，轮廓发生变化时先对照已精修的模型。
 
 ## 实时模型
 
@@ -92,7 +92,7 @@ njupt-map/
 
 **Architecture as ontology. Invariants over ceremony.** 每类成果只有一个正式维护位置；Git/LFS 承担历史，工作目录只保留当前实现。
 
-`projects/blender/design/` 保存当前三维设计输入：已审阅的房间轮廓、特定空间的解释和细节尺寸。共同的建筑位置、基底、楼层与高度仍由 GeoPackage 维护。代码负责应用与检查这些输入，已保存的网格可以继续在 Blender 中独立精修。
+`projects/blender/design/` 保存当前三维设计输入：已审阅的房间轮廓、特定空间的解释和细节尺寸。校园的建筑位置、基底、楼层与高度由 `map/layers/` 维护。模型素材和校园对象的对应关系见 `bindings/`。代码负责应用与检查这些输入，已保存的网格可以继续在 Blender 中独立精修。
 
 ## 检查与继续完善
 
@@ -103,20 +103,24 @@ uv venv --python 3.12
 uv sync --locked
 uv run python src/map/format_geojson.py --check
 uv run python -m src.map.build_authored
+uv run --locked python -m src.twin
+uv run --locked python -m src.twin.room_link_audit --pack-dir build/twin
 uv run python -m src.observations.validate --public
-uv run python -m unittest discover -s tests -p 'test_*.py'
+uv run --locked --extra cameras --with pytest==9.2.0 python -m pytest -ra -q
 uv run python -m src.blender.sync
 ```
 
-地图导出写入 `build/map/`，检查写入 `build/checks/`。`src.blender.sync` 调用 Blender，只读检查校园和影片两个原生场景；确认差异后以 `--apply` 同步位置与名称。轮廓或高度变化会阻止自动应用，留给原生模型精修。已有资产、灯光、相机和动画不会被默认重新生成覆盖。
+地图与导航导出到 `build/space/仙林/`，三维场景导出到 `build/twin/`。`src.blender.sync` 调用 Blender，只读检查校园和影片两个原生场景；确认差异后以 `--apply` 同步位置与名称。轮廓或高度变化会阻止自动应用，留给原生模型精修。已有资产、灯光、相机和动画不会被默认重新生成覆盖。
 
 新照片、视频、平面图和已发布地图进入观测目录。精选视频帧是正式观测，保留原视频来源、时间点、筛选原因与对象绑定；候选帧属于临时处理输出。
 
 [架构与不变量](docs/architecture.md) · [编辑、同步与导出](docs/workflow.md) · [观测采集与来源](docs/observations.md) · [Blender 与影片](docs/blender.md)
 
+[全景机位](bindings/panoramas/README.md) 将方向和标注对应到作者地图。[学科楼的公共空间](bindings/6hao/README.md) 记录楼层、楼梯和电梯的图面依据。两类资料都保留未验证的部分。
+
 ## 视频观测审查
 
-已完成本地 16 个 Bilibili 视频的全时长审查：81 分 46 秒，7,108 个候选帧、118 页时间线，整理为 373 个连续地点片段。短视频采用 1 秒网格，长导览采用 2 秒网格，并复查画面变化邻帧及重要原分辨率细节；这不代表每个原始视频帧都经过人工识别。
+目前共整理 30 个视频、466 个片段。以下为首批 16 个 Bilibili 视频的全时长审查结果。81 分 46 秒，7,108 个候选帧、118 页时间线，整理为 373 个连续地点片段。短视频采用 1 秒网格，长导览采用 2 秒网格，并复查画面变化邻帧及重要原分辨率细节；这不代表每个原始视频帧都经过人工识别。
 
 | 本批结果 | 数量 |
 | --- | ---: |

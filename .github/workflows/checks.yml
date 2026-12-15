@@ -36,4 +36,4 @@ jobs:
           uv run --locked python -m src.map.build_authored
           uv run --locked python -m src.twin
           uv run --locked python -m src.twin.room_link_audit --pack-dir build/twin
-          uv run --locked --with pytest==9.2.0 python -m pytest -ra -q
+          uv run --locked --extra cameras --with pytest==9.2.0 python -m pytest -ra -q

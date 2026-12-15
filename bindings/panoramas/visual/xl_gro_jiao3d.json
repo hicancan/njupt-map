@@ -1,0 +1,157 @@
+{
+  "scene": "xl_gro_jiao3d",
+  "face_sha256": {
+    "f": "9a9b55141ed2aa6d20515ed27bb79594b07938b8e4bf07fe879b451f855fe30f",
+    "r": "bf9c6fe9b6d45ffa0de134e5d3eb5b01d35ecc6347ff0a2a1abc69480b4fee35",
+    "b": "b2a35d9c9936250efe4bade133ea877d92390e263df0a73aaeaef12bd6660b7f",
+    "l": "6223d61e17d892feea17f7edaeb23cc2ef281d808501f5e1e14d43bed8ac07ee"
+  },
+  "width": 3328,
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "fit_kind": "bearing_xy",
+  "seed_xyz_m": [
+    50,
+    -520,
+    -13.9
+  ],
+  "building_ids": [
+    "仙林/教2",
+    "仙林/教3",
+    "仙林/教4",
+    "仙林/圆楼"
+  ],
+  "basis": "Prior checks using only the south gate and a single facade were geometrically weak. This alternative fits the four near/far east corners of teaching-2 and teaching-3, and withholds both the four south gate shaft centrelines and all of teaching-4. Pixel coordinates sampled on vertical walls adjacent to the eave, not projecting lips. Forward face looks south; right face is signed 教3. This variant was developed after inspecting gate consistency; its residual is diagnostic, not blind acceptance. Height is unknown.",
+  "limit": "A shaft or model-block corner is a physical proxy, not a cadastral survey reference. Test only horizontal bearings; no height or supported_pose. Ground feet of teaching-2/3/4 are obscured at several vertices. Do not transfer roof height into an eye-height tie.",
+  "authored_inputs_sha256": {
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066"
+  },
+  "controls": [
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#7",
+      "group": "south_gate",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        1458.0,
+        1520.0
+      ],
+      "world_xy_m": [
+        77.9289,
+        -714.68332
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#5",
+      "group": "south_gate",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        1560.0,
+        1520.0
+      ],
+      "world_xy_m": [
+        65.93432,
+        -714.9968
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#3",
+      "group": "south_gate",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        1770.0,
+        1520.0
+      ],
+      "world_xy_m": [
+        42.94155,
+        -715.59915
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#1",
+      "group": "south_gate",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        1871.0,
+        1520.0
+      ],
+      "world_xy_m": [
+        31.9477,
+        -715.88996
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教2/180#11",
+      "group": "teach2",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2751.34,
+        1257.9
+      ],
+      "world_xy_m": [
+        24.66298,
+        -614.59271
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教3/184#42",
+      "group": "teach3",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        1253.74,
+        667.18
+      ],
+      "world_xy_m": [
+        25.39052,
+        -584.00257
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教3/184#35",
+      "group": "teach3",
+      "role": "fit",
+      "face": "b",
+      "pixel": [
+        504.94,
+        1133.1
+      ],
+      "world_xy_m": [
+        23.59196,
+        -525.63095
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教4/190#16",
+      "group": "teach4",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        1012.46,
+        1287.02
+      ],
+      "world_xy_m": [
+        21.7726,
+        -493.55582
+      ]
+    },
+    {
+      "feature_id": "form/仙林/教2/180#22",
+      "group": "teach2",
+      "role": "fit",
+      "face": "f",
+      "pixel": [
+        2160.62,
+        1287.02
+      ],
+      "world_xy_m": [
+        26.46133,
+        -677.1788
+      ]
+    }
+  ]
+}

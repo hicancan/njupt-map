@@ -1,0 +1,152 @@
+{
+  "schema": "njupt-gate-road-control/1",
+  "scene": "xl_air_nanmen",
+  "face": "d",
+  "pixels": "centres in 1000 x 1000 reference; source centre=(coordinate+0.5)*source_size/1000-0.5",
+  "fit": [
+    "仙林/waters/003",
+    "仙林/greens/020"
+  ],
+  "holdout": [
+    "仙林/greens/021",
+    "仙林/greens/022"
+  ],
+  "landmarks": [
+    {
+      "feature": "仙林/waters/003",
+      "sequence": [
+        "NE",
+        "NW",
+        "SW",
+        "SE"
+      ],
+      "xy": [
+        [
+          464,
+          455
+        ],
+        [
+          450,
+          537
+        ],
+        [
+          557,
+          558
+        ],
+        [
+          570,
+          476
+        ]
+      ]
+    },
+    {
+      "feature": "仙林/greens/020",
+      "sequence": [
+        "NE",
+        "NW",
+        "SW",
+        "SE"
+      ],
+      "xy": [
+        [
+          620,
+          484
+        ],
+        [
+          604,
+          565
+        ],
+        [
+          803,
+          606
+        ],
+        [
+          818,
+          522
+        ]
+      ]
+    },
+    {
+      "feature": "仙林/greens/021",
+      "sequence": [
+        "NE",
+        "NW",
+        "SW",
+        "SE"
+      ],
+      "xy": [
+        [
+          591,
+          633
+        ],
+        [
+          585,
+          667
+        ],
+        [
+          888,
+          721
+        ],
+        [
+          883,
+          688
+        ]
+      ]
+    },
+    {
+      "feature": "仙林/greens/022",
+      "sequence": [
+        "NE",
+        "NW",
+        "SW",
+        "SE"
+      ],
+      "xy": [
+        [
+          641,
+          389
+        ],
+        [
+          632,
+          421
+        ],
+        [
+          848,
+          460
+        ],
+        [
+          839,
+          423
+        ]
+      ]
+    }
+  ],
+  "derived_witnesses": {
+    "flag_lawn_east_near_corner": [
+      818,
+      522
+    ],
+    "flag_lawn_west_near_corner": [
+      803,
+      606
+    ],
+    "road_parallel_zebra_east_inner": [
+      849,
+      356
+    ],
+    "road_parallel_zebra_east_outer": [
+      870,
+      353
+    ],
+    "road_parallel_zebra_west_inner": [
+      919,
+      781
+    ],
+    "road_parallel_zebra_west_outer": [
+      941,
+      778
+    ]
+  },
+  "limit": "Horizontal pavement/planting-boundary registration around the south entrance only; paths are not surveyed and outer band edges may vary between epochs. Never use a planar transform to position rooftops, or by itself as a six-axis ground camera pose.",
+  "face_sha256": "4827ce2782fd91a90099c5bbea503054e3e41259171695055704a2c4ba22db17"
+}

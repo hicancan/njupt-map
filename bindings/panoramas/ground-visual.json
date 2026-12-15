@@ -1,0 +1,918 @@
+{
+  "schema": "campus-ground-resection/1",
+  "scenes": {
+    "xl_gro_jiao1x": {
+      "xy_m": [
+        -57.06005,
+        -720.17788
+      ],
+      "z_m": null,
+      "heading_deg": 271.75785,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_jiao1x",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/教1",
+        "仙林/教2",
+        "仙林/行政楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 1.09651,
+        "rms": 1.54324,
+        "p90": 2.25587,
+        "max": 2.50381
+      },
+      "holdout_angle_deg": {
+        "n": 3,
+        "median": 4.55415,
+        "rms": 5.51781,
+        "p90": 7.35803,
+        "max": 8.059
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/教2/179#27",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 0.51568
+        },
+        {
+          "feature": "form/仙林/教2/180#27",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 0.42174
+        },
+        {
+          "feature": "form/仙林/教2/181#15",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 2.50381
+        },
+        {
+          "feature": "form/仙林/教2/181#8",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 1.67735
+        },
+        {
+          "feature": "form/仙林/教1/175#4",
+          "role": "holdout",
+          "group": "teach1",
+          "deg": 2.3772
+        },
+        {
+          "feature": "form/仙林/教1/175#29",
+          "role": "holdout",
+          "group": "teach1",
+          "deg": 4.55415
+        },
+        {
+          "feature": "form/仙林/行政楼/455#17",
+          "role": "holdout",
+          "group": "administration",
+          "deg": 8.059
+        }
+      ],
+      "rank": 3,
+      "limit": "Perspective eaves and six-sided simplified volumes are proxies; not all measured physical facade breaks are individually represented. Holdouts never used in the fit. Heights have no independent ground ties. Horizontal result diagnostic only.",
+      "input_sha256": "455e1ec78adf8562b56855fd01cd65beae0e36fcfc3f4c4382665c34a211ac38"
+    },
+    "xl_gro_jiao3d": {
+      "xy_m": [
+        56.61004,
+        -577.08516
+      ],
+      "z_m": null,
+      "heading_deg": 181.82678,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_jiao3d",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4",
+        "仙林/圆楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 1.09202,
+        "rms": 2.85567,
+        "p90": 4.3042,
+        "max": 5.42126
+      },
+      "holdout_angle_deg": {
+        "n": 5,
+        "median": 2.13551,
+        "rms": 2.38311,
+        "p90": 3.39554,
+        "max": 3.59367
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/圆楼/南门方柱#7",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 3.59367
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#5",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 2.13551
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#3",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 0.14682
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#1",
+          "role": "holdout",
+          "group": "south_gate",
+          "deg": 1.14012
+        },
+        {
+          "feature": "form/仙林/教2/180#11",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 5.42126
+        },
+        {
+          "feature": "form/仙林/教3/184#42",
+          "role": "fit",
+          "group": "teach3",
+          "deg": 0.48631
+        },
+        {
+          "feature": "form/仙林/教3/184#35",
+          "role": "fit",
+          "group": "teach3",
+          "deg": 0.33256
+        },
+        {
+          "feature": "form/仙林/教4/190#16",
+          "role": "holdout",
+          "group": "teach4",
+          "deg": 3.09833
+        },
+        {
+          "feature": "form/仙林/教2/180#22",
+          "role": "fit",
+          "group": "teach2",
+          "deg": 1.69773
+        }
+      ],
+      "rank": 3,
+      "limit": "A shaft or model-block corner is a physical proxy, not a cadastral survey reference. Test only horizontal bearings; no height or supported_pose. Ground feet of teaching-2/3/4 are obscured at several vertices. Do not transfer roof height into an eye-height tie.",
+      "input_sha256": "30414b0fea451255d80bea79d4fb8f6ae807f8c3eabf0ce7d3f888dd2d140100"
+    },
+    "xl_gro_nm": {
+      "xy_m": [
+        59.64092,
+        -883.24933
+      ],
+      "z_m": -15.57983,
+      "heading_deg": 0.15165,
+      "cube_rdf_to_enu": [
+        [
+          0.99998,
+          0.00597,
+          0.00265
+        ],
+        [
+          -0.00268,
+          0.00635,
+          0.99998
+        ],
+        [
+          0.00595,
+          -0.99996,
+          0.00637
+        ]
+      ],
+      "eye_height_above_world_grade_m": 1.00319,
+      "eye_elevation_ties": {
+        "west_verge": {
+          "role": "fit",
+          "z_estimate_m": -15.57983,
+          "delta_m": 0.0
+        },
+        "east_verge": {
+          "role": "holdout",
+          "z_estimate_m": -15.72335,
+          "delta_m": -0.14352
+        },
+        "仙林/腾飞石": {
+          "role": "holdout",
+          "z_estimate_m": -15.55806,
+          "delta_m": 0.02177
+        }
+      },
+      "plumb_holdout_deg": [
+        0.10218
+      ],
+      "scene": "xl_gro_nm",
+      "fit_kind": "levelled_ground",
+      "status": "supported_pose",
+      "building_ids": [
+        "仙林/圆楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 5,
+        "median": 0.15033,
+        "rms": 0.30184,
+        "p90": 0.45961,
+        "max": 0.48449
+      },
+      "holdout_angle_deg": {
+        "n": 5,
+        "median": 1.15822,
+        "rms": 1.87322,
+        "p90": 2.77252,
+        "max": 3.79212
+      },
+      "residuals": [
+        {
+          "feature": "west_mast",
+          "role": "fit",
+          "group": "flag_plinths",
+          "deg": 0.48449
+        },
+        {
+          "feature": "centre_mast",
+          "role": "fit",
+          "group": "flag_plinths",
+          "deg": 0.08196
+        },
+        {
+          "feature": "east_mast",
+          "role": "fit",
+          "group": "flag_plinths",
+          "deg": 0.42228
+        },
+        {
+          "feature": "west_verge",
+          "role": "fit",
+          "group": "greens/021",
+          "deg": 0.11472
+        },
+        {
+          "feature": "east_verge",
+          "role": "fit",
+          "group": "greens/022",
+          "deg": 0.15033
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#0",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 1.15822
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#2",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 1.24313
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#4",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 0.52629
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#6",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 0.02927
+        },
+        {
+          "feature": "仙林/腾飞石",
+          "role": "holdout",
+          "group": "rock",
+          "deg": 3.79212
+        }
+      ],
+      "rank": 3,
+      "limit": "Approximate pose for a same-view render, not a field survey: nadir registration ~1.53m held-out RMS; local grade rather than a surveyed curb/rock base. Eye height and orientation are estimated from the actual image, not a 1.6m prior. No guarantee of the game geometry/appearance.",
+      "input_sha256": "ba7f5bae16f23525a1856e223cd4f1e6a03c3a14f0b9c8eed57fcafa39f2c704"
+    },
+    "xl_gro_nmgc": {
+      "xy_m": [
+        51.9378,
+        -755.27797
+      ],
+      "z_m": null,
+      "heading_deg": 5.26402,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_nmgc",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/圆楼",
+        "仙林/教1"
+      ],
+      "holdout_independence": "same_object_points",
+      "fit_angle_deg": {
+        "n": 6,
+        "median": 0.90387,
+        "rms": 2.16105,
+        "p90": 3.24782,
+        "max": 4.84537
+      },
+      "holdout_angle_deg": {
+        "n": 3,
+        "median": 3.61517,
+        "rms": 4.85329,
+        "p90": 6.12576,
+        "max": 6.75341
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/圆楼/南门方柱#0",
+          "role": "fit",
+          "group": "gate_columns",
+          "deg": 0.2427
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#1",
+          "role": "fit",
+          "group": "gate_columns",
+          "deg": 4.84537
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#2",
+          "role": "fit",
+          "group": "gate_columns",
+          "deg": 0.7507
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#3",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 3.46198
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#4",
+          "role": "fit",
+          "group": "gate_columns",
+          "deg": 1.65027
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#5",
+          "role": "fit",
+          "group": "gate_columns",
+          "deg": 0.2826
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#6",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 3.61517
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#7",
+          "role": "fit",
+          "group": "gate_columns",
+          "deg": 1.05705
+        },
+        {
+          "feature": "form/仙林/教1/175#vertex22",
+          "role": "holdout",
+          "group": "teaching_1_roof",
+          "deg": 6.75341
+        }
+      ],
+      "rank": 3,
+      "limit": "Eight collinear-file shaft centres belong to one estimated gate body; separate roof holdout from 教1 checks this body, but discrepancies remain; no image-based z/tilt.",
+      "input_sha256": "ecbc589d3f34f37874d984e9f42c64bd2e7a02fb196d4ce538e0b59c6cc91acf"
+    },
+    "xl_gro_nmwai": {
+      "xy_m": [
+        58.22738,
+        -828.47118
+      ],
+      "z_m": -15.96136,
+      "heading_deg": 176.74158,
+      "cube_rdf_to_enu": [
+        [
+          -0.99838,
+          -0.00245,
+          0.05676
+        ],
+        [
+          -0.05681,
+          0.05171,
+          -0.99704
+        ],
+        [
+          -0.00049,
+          -0.99866,
+          -0.05177
+        ]
+      ],
+      "eye_height_above_world_grade_m": 1.07421,
+      "eye_elevation_ties": {
+        "仙林/greens/020#NW": {
+          "role": "holdout",
+          "z_estimate_m": -15.84468,
+          "delta_m": 0.11668
+        },
+        "仙林/greens/020#NE": {
+          "role": "holdout",
+          "z_estimate_m": -15.862,
+          "delta_m": 0.09936
+        },
+        "仙林/waters/003#SW": {
+          "role": "holdout",
+          "z_estimate_m": -16.05832,
+          "delta_m": -0.09696
+        },
+        "仙林/waters/003#SE": {
+          "role": "holdout",
+          "z_estimate_m": -16.17047,
+          "delta_m": -0.20911
+        },
+        "west_bollard_lawn_1": {
+          "role": "fit",
+          "z_estimate_m": -15.89572,
+          "delta_m": 0.06564
+        },
+        "west_bollard_lawn_2": {
+          "role": "fit",
+          "z_estimate_m": -15.96136,
+          "delta_m": 0.0
+        },
+        "west_bollard_lawn_3": {
+          "role": "fit",
+          "z_estimate_m": -16.01866,
+          "delta_m": -0.0573
+        },
+        "east_bollard_lawn_1": {
+          "role": "holdout",
+          "z_estimate_m": -15.97133,
+          "delta_m": -0.00997
+        },
+        "east_bollard_lawn_2": {
+          "role": "holdout",
+          "z_estimate_m": -16.04716,
+          "delta_m": -0.0858
+        },
+        "east_bollard_lawn_3": {
+          "role": "holdout",
+          "z_estimate_m": -16.13123,
+          "delta_m": -0.16987
+        }
+      },
+      "plumb_holdout_deg": [
+        0.35771
+      ],
+      "scene": "xl_gro_nmwai",
+      "fit_kind": "levelled_ground",
+      "status": "supported_pose",
+      "building_ids": [
+        "仙林/圆楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 3.87203,
+        "rms": 4.6443,
+        "p90": 6.45202,
+        "max": 6.53313
+      },
+      "holdout_angle_deg": {
+        "n": 13,
+        "median": 1.33327,
+        "rms": 1.73535,
+        "p90": 2.46279,
+        "max": 2.57443
+      },
+      "residuals": [
+        {
+          "feature": "仙林/greens/020#NW",
+          "role": "fit",
+          "group": "仙林/greens/020",
+          "deg": 1.48129
+        },
+        {
+          "feature": "仙林/greens/020#NE",
+          "role": "fit",
+          "group": "仙林/greens/020",
+          "deg": 1.47642
+        },
+        {
+          "feature": "仙林/waters/003#SW",
+          "role": "fit",
+          "group": "仙林/waters/003",
+          "deg": 6.53313
+        },
+        {
+          "feature": "仙林/waters/003#SE",
+          "role": "fit",
+          "group": "仙林/waters/003",
+          "deg": 6.26277
+        },
+        {
+          "feature": "west_mast",
+          "role": "holdout",
+          "group": "flag_masts",
+          "deg": 1.24756
+        },
+        {
+          "feature": "centre_mast",
+          "role": "holdout",
+          "group": "flag_masts",
+          "deg": 1.32164
+        },
+        {
+          "feature": "east_mast",
+          "role": "holdout",
+          "group": "flag_masts",
+          "deg": 1.12126
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#0",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 0.50653
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#2",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 0.38188
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#4",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 0.7144
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#6",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 1.33327
+        },
+        {
+          "feature": "west_bollard_lawn_1",
+          "role": "holdout",
+          "group": "west_bollards",
+          "deg": 1.8703
+        },
+        {
+          "feature": "west_bollard_lawn_2",
+          "role": "holdout",
+          "group": "west_bollards",
+          "deg": 2.36577
+        },
+        {
+          "feature": "west_bollard_lawn_3",
+          "role": "holdout",
+          "group": "west_bollards",
+          "deg": 2.17815
+        },
+        {
+          "feature": "east_bollard_lawn_1",
+          "role": "holdout",
+          "group": "east_bollards",
+          "deg": 2.48705
+        },
+        {
+          "feature": "east_bollard_lawn_2",
+          "role": "holdout",
+          "group": "east_bollards",
+          "deg": 2.57443
+        },
+        {
+          "feature": "east_bollard_lawn_3",
+          "role": "holdout",
+          "group": "east_bollards",
+          "deg": 2.29033
+        }
+      ],
+      "rank": 3,
+      "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS. These matched five-west/four-east rows have the same counts, ordering and basin/verge relationships in the tour photographs. Filming timestamps are unknown; mirror acquisition date is not a capture date. Position/elevation are suitable for coarse same-view rendering only; grass/pond residuals in the original XY fit reach 6.53 degrees. The nadir registration and all local-height checks share the same authored datum, not an independent absolute survey.",
+      "input_sha256": "f73cd9b9307072005951b897f8b7e3fd593d8c556a414910783e873b383da7c5"
+    },
+    "xl_gro_qizi": {
+      "xy_m": [
+        61.42367,
+        -859.14658
+      ],
+      "z_m": -15.53513,
+      "heading_deg": 189.95785,
+      "cube_rdf_to_enu": [
+        [
+          -0.98493,
+          0.00219,
+          -0.17291
+        ],
+        [
+          0.17293,
+          0.00987,
+          -0.98488
+        ],
+        [
+          -0.00045,
+          -0.99995,
+          -0.0101
+        ]
+      ],
+      "eye_height_above_world_grade_m": 1.2537,
+      "eye_elevation_ties": {
+        "仙林/greens/020#SE": {
+          "role": "fit",
+          "z_estimate_m": -15.53513,
+          "delta_m": 0.0
+        },
+        "east_verge": {
+          "role": "holdout",
+          "z_estimate_m": -15.97532,
+          "delta_m": -0.44019
+        },
+        "仙林/腾飞石": {
+          "role": "holdout",
+          "z_estimate_m": -16.26915,
+          "delta_m": -0.73402
+        }
+      },
+      "plumb_holdout_deg": [
+        0.55204
+      ],
+      "scene": "xl_gro_qizi",
+      "fit_kind": "levelled_ground",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/圆楼"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 0.00173,
+        "rms": 0.00209,
+        "p90": 0.00292,
+        "max": 0.0034
+      },
+      "holdout_angle_deg": {
+        "n": 6,
+        "median": 2.97162,
+        "rms": 3.14865,
+        "p90": 4.19068,
+        "max": 4.23502
+      },
+      "residuals": [
+        {
+          "feature": "west_mast",
+          "role": "fit",
+          "group": "flag_masts",
+          "deg": 0.0018
+        },
+        {
+          "feature": "centre_mast",
+          "role": "fit",
+          "group": "flag_masts",
+          "deg": 0.0034
+        },
+        {
+          "feature": "east_mast",
+          "role": "fit",
+          "group": "flag_masts",
+          "deg": 0.00165
+        },
+        {
+          "feature": "仙林/腾飞石",
+          "role": "fit",
+          "group": "rock",
+          "deg": 5e-05
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#0",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 4.23502
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#2",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 4.14634
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#4",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 2.93127
+        },
+        {
+          "feature": "form/仙林/圆楼/南门方柱#6",
+          "role": "holdout",
+          "group": "gate_columns",
+          "deg": 2.30553
+        },
+        {
+          "feature": "仙林/greens/020#SE",
+          "role": "holdout",
+          "group": "仙林/greens/020",
+          "deg": 1.17324
+        },
+        {
+          "feature": "east_verge",
+          "role": "holdout",
+          "group": "east_verge",
+          "deg": 3.01198
+        }
+      ],
+      "rank": 3,
+      "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS.",
+      "input_sha256": "2f0f76eec7a0cb8539bcf50b46e133ff30da0a5bebedb13c6bbeca5a87836ece"
+    },
+    "xl_gro_tusuguan": {
+      "xy_m": [
+        25.30509,
+        -191.2313
+      ],
+      "z_m": 0.63063,
+      "heading_deg": 93.53679,
+      "cube_rdf_to_enu": [
+        [
+          -0.06053,
+          -0.417,
+          0.90689
+        ],
+        [
+          -0.99816,
+          0.023,
+          -0.05605
+        ],
+        [
+          0.00252,
+          -0.90862,
+          -0.41763
+        ]
+      ],
+      "eye_height_above_world_grade_m": 16.16903,
+      "scene": "xl_gro_tusuguan",
+      "fit_kind": "full_pose",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/图书馆"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 4,
+        "median": 0.8161,
+        "rms": 0.94638,
+        "p90": 1.31955,
+        "max": 1.44127
+      },
+      "holdout_angle_deg": {
+        "n": 4,
+        "median": 10.00777,
+        "rms": 10.61761,
+        "p90": 13.84782,
+        "max": 14.03921
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/图书馆/77#0",
+          "role": "fit",
+          "group": "crown",
+          "deg": 1.03555
+        },
+        {
+          "feature": "form/仙林/图书馆/77#75",
+          "role": "fit",
+          "group": "crown",
+          "deg": 1.44127
+        },
+        {
+          "feature": "仙林/图书馆/西入口台阶#north-toe",
+          "role": "fit",
+          "group": "first_riser",
+          "deg": 0.27738
+        },
+        {
+          "feature": "仙林/图书馆/西入口台阶#south-toe",
+          "role": "fit",
+          "group": "first_riser",
+          "deg": 0.59665
+        },
+        {
+          "feature": "form/仙林/图书馆/45#north",
+          "role": "holdout",
+          "group": "canopy",
+          "deg": 5.52201
+        },
+        {
+          "feature": "form/仙林/图书馆/45#south",
+          "role": "holdout",
+          "group": "canopy",
+          "deg": 6.61431
+        },
+        {
+          "feature": "form/仙林/图书馆/47",
+          "role": "holdout",
+          "group": "outer_wing_47",
+          "deg": 13.40123
+        },
+        {
+          "feature": "form/仙林/图书馆/46",
+          "role": "holdout",
+          "group": "outer_wing_46",
+          "deg": 14.03921
+        }
+      ],
+      "rank": 6,
+      "limit": "Four point fit on two structures; three complete held-out objects, including both wings. Inferred orientation, height and scale must survive physical ground-height and held-out projections. Failure is not a verified pose.",
+      "input_sha256": "33580f03e12e6fc3885fa709e40332ed71290921fd23f5719e169641fcdda108"
+    },
+    "xl_gro_we_love_njupt": {
+      "xy_m": [
+        -191.41853,
+        -154.22394
+      ],
+      "z_m": null,
+      "heading_deg": 90.84437,
+      "cube_rdf_to_enu": null,
+      "scene": "xl_gro_we_love_njupt",
+      "fit_kind": "bearing_xy",
+      "status": "visual_diagnostic",
+      "building_ids": [
+        "仙林/图书馆",
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+        "仙林/教5"
+      ],
+      "holdout_independence": "whole_objects",
+      "fit_angle_deg": {
+        "n": 5,
+        "median": 0.37183,
+        "rms": 0.42398,
+        "p90": 0.56152,
+        "max": 0.66622
+      },
+      "holdout_angle_deg": {
+        "n": 2,
+        "median": 1.23426,
+        "rms": 1.27286,
+        "p90": 1.48314,
+        "max": 1.54536
+      },
+      "residuals": [
+        {
+          "feature": "form/仙林/图书馆/77#0",
+          "role": "fit",
+          "group": "library_crown",
+          "deg": 0.31099
+        },
+        {
+          "feature": "form/仙林/图书馆/77#75",
+          "role": "fit",
+          "group": "library_crown",
+          "deg": 0.37183
+        },
+        {
+          "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[1]",
+          "role": "fit",
+          "group": "electro_optical_south_facade",
+          "deg": 0.40447
+        },
+        {
+          "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[2]",
+          "role": "fit",
+          "group": "electro_optical_south_facade",
+          "deg": 0.66622
+        },
+        {
+          "feature": "building/仙林/电子与光学工程学院、柔性材料(未来技术)学院#outer[3]",
+          "role": "fit",
+          "group": "electro_optical_south_facade",
+          "deg": 0.23746
+        },
+        {
+          "feature": "building/仙林/教5#outer[13]",
+          "role": "holdout",
+          "group": "teaching_five",
+          "deg": 1.54536
+        },
+        {
+          "feature": "building/仙林/教5#outer[1]",
+          "role": "holdout",
+          "group": "teaching_five",
+          "deg": 0.92316
+        }
+      ],
+      "rank": 3,
+      "limit": "Bearing-only diagnostic. Foliage obscures the ground contact lines; no independent eye elevation, roll or pitch. Teaching 5 roof-line silhouette to mapped footprint is approximate. The frontal lettering reads WE / LOVE / NJUPT in three white rows; not the red-heart letter sculpture. Do not use the latter, terrain eye-height priors, or aerial nav icon as measured image controls.",
+      "input_sha256": "48a5c30bc03cbbd29514d32c92cf5c773c4bd55f4c349171683f4a7573cbaeab"
+    }
+  }
+}

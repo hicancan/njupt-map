@@ -15,6 +15,7 @@ dependencies = [
 
 [project.optional-dependencies]
 observations = ["pymupdf==1.28.2"]
+cameras = ["scipy>=1.16,<2", "opencv-python-headless>=4.10"]
 
 [project.urls]
 Repository = "https://github.com/hicancan/njupt-map"
