@@ -202,8 +202,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.new_entrance"
@@ -237,9 +237,6 @@
         5.0463125,
         6.045625
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000032776",
         "bilibili-BV1T3RaBqE7c-frame-pts-000000096730"
@@ -257,8 +254,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.new_entrance",
@@ -312,9 +309,6 @@
         13.0405,
         14.03975
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000144695",
         "bilibili-BV1T3RaBqE7c-frame-pts-000000192660",
@@ -333,8 +327,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.open_study",
@@ -382,9 +376,6 @@
         22.0339375,
         23.03325
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000272601",
         "bilibili-BV1T3RaBqE7c-frame-pts-000000320567",
@@ -403,8 +394,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.study_threshold",
@@ -473,9 +464,6 @@
         34.02525,
         35.0245
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000384520",
         "bilibili-BV1T3RaBqE7c-frame-pts-000000432485",
@@ -497,8 +485,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.study_room",
@@ -567,9 +555,6 @@
         39.4213125,
         39.47125
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000576380",
         "bilibili-BV1T3RaBqE7c-frame-pts-000000608357"
@@ -587,8 +572,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.lounge",
@@ -690,9 +675,6 @@
         43.418375,
         43.468375
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000640334",
         "bilibili-BV1T3RaBqE7c-frame-pts-000000656322",
@@ -711,8 +693,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "place_ids": [
         "xianlin.library.refreshments",
@@ -786,9 +768,6 @@
         45.317,
         45.3669375,
         45.4169375
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ],
       "selected_frame_source_ids": [
         "bilibili-BV1T3RaBqE7c-frame-pts-000000704287",

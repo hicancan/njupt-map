@@ -16,55 +16,43 @@ from urllib.parse import quote
 from src.map.authored import load_authored
 
 from .common import ROOT, read, write
-from .video_review import validate_annotation
+from .video_review import map_ids, map_records, validate_annotation
 
 ANNOTATIONS = "observations/annotations/video-review"
 TOPOLOGY = "bindings/topology.json"
 
 
-def map_records(campus: dict) -> list[dict]:
-    records = [campus["boundary"]]
-    for value in campus.values():
-        if isinstance(value, list):
-            records.extend(value)
-    for building in campus.get("buildings", []):
-        records.extend(building.get("upper_volumes", []))
-    return records
-
-
-def inputs(root: Path = ROOT) -> tuple[dict, list[dict], dict, dict]:
+def inputs(root: Path = ROOT) -> tuple[dict, list[dict], dict, dict, set[str]]:
     catalog = read(root / "observations/catalog.json")
     annotations = [read(path) for path in sorted((root / ANNOTATIONS).glob("*.json"))]
     topology_path = root / TOPOLOGY
     topology = read(topology_path) if topology_path.is_file() else {"places": {}, "edges": []}
     campus = load_authored(root)
-    return catalog, annotations, topology, campus
+    assets = {b["asset_id"] for b in read(root / "bindings/assets.json")["bindings"]}
+    return catalog, annotations, topology, campus, assets
 
 
 def validate_review_sources(root: Path = ROOT) -> list[str]:
     """Return annotation/topology identity and reference errors, without outputs."""
-    catalog, annotations, topology, campus = inputs(root)
-    errors = validate_data(catalog, annotations, topology, campus)
+    catalog, annotations, topology, campus, assets = inputs(root)
+    errors = validate_data(catalog, annotations, topology, campus, assets)
     findings_path = root / "observations/annotations/model-findings.json"
     if findings_path.is_file():
         reviewed = {(a["source_id"], s["id"]) for a in annotations for s in a["segments"]}
-        objects = {record["asset_id"] for record in map_records(campus)}
         for finding in read(findings_path).get("findings", []):
             if not finding.get("source_refs"):
                 errors.append(f"Model finding {finding.get('id')}: Missing observation provenance")
             for ref in finding.get("source_refs", []):
                 if (ref.get("source_id"), ref.get("segment_id")) not in reviewed:
                     errors.append(f"Model finding {finding.get('id')}: Unknown source segment")
-            if set(finding.get("asset_ids", [])) - objects:
+            if set(finding.get("asset_ids", [])) - assets:
                 errors.append(f"Model finding {finding.get('id')}: Unknown object identity")
     return errors
 
 
-def validate_data(catalog: dict, annotations: list[dict], topology: dict, campus: dict) -> list[str]:
+def validate_data(catalog: dict, annotations: list[dict], topology: dict, campus: dict, asset_ids: set[str]) -> list[str]:
     sources = catalog["sources"]
-    records = map_records(campus)
-    asset_ids = {record["asset_id"] for record in records}
-    feature_ids = {record.get("map_feature_id") for record in records if record.get("map_feature_id")}
+    locations = map_ids(campus)
     places = topology.get("places", {})
     errors = []
     segments = {}
@@ -74,7 +62,7 @@ def validate_data(catalog: dict, annotations: list[dict], topology: dict, campus
         if sid in videos:
             errors.append(f"Duplicate video review: {sid}")
         videos[sid] = annotation
-        errors.extend(f"{sid}: {error}" for error in validate_annotation(annotation, sources, asset_ids, feature_ids, set(places)))
+        errors.extend(f"{sid}: {error}" for error in validate_annotation(annotation, sources, asset_ids, locations, set(places)))
         for segment in annotation.get("segments", []):
             identifier = segment.get("id")
             key = (sid, identifier)
@@ -116,12 +104,10 @@ def validate_data(catalog: dict, annotations: list[dict], topology: dict, campus
             errors.append(f"Place {pid}: Unknown campus")
         if place.get("spatial_binding", {}).get("status") not in {"semantic_parent_only", "unregistered"}:
             errors.append(f"Place {pid}: Missing explicit unmeasured spatial binding")
-        for aid in place.get("asset_ids", []) + place.get("map_object_ids", []):
-            if aid not in asset_ids:
-                errors.append(f"Place {pid}: Unknown common object ID {aid}")
-        for fid in place.get("map_feature_ids", []):
-            if fid not in feature_ids:
-                errors.append(f"Place {pid}: Unknown map feature ID {fid}")
+        for field, known in (("asset_ids", asset_ids), ("map_ids", locations)):
+            for item in place.get(field, []):
+                if item not in known:
+                    errors.append(f"Place {pid}: Unknown {field} reference: {item}")
         references(place.get("source_refs"), f"Place {pid}")
     seen_edges = set()
     for edge in topology.get("edges", []):
@@ -203,7 +189,7 @@ def validate_data(catalog: dict, annotations: list[dict], topology: dict, campus
                     errors.append(f"Selected frame {sid}: Inherited source SHA differs from parent video")
                 if source.get("redistribution") != sources[pid].get("redistribution"):
                     errors.append(f"Selected frame {sid}: Media permissions differ from parent video")
-                for field in ("asset_ids", "map_object_ids", "map_feature_ids", "place_ids"):
+                for field in ("asset_ids", "map_ids", "place_ids"):
                     if set(source.get("spatial_binding", {}).get(field, [])) != set(segment.get(field, [])):
                         errors.append(f"Selected frame {sid}: Semantic {field} differs from reviewed segment")
     for key, segment in segments.items():
@@ -250,7 +236,7 @@ def build_payload(catalog: dict, annotations: list[dict], topology: dict, campus
     records = map_records(campus)
     feature_records = []
     for record in records:
-        feature_records.append({key: record[key] for key in ("asset_id", "map_feature_id", "name", "outer", "points", "point", "center") if key in record})
+        feature_records.append({key: record[key] for key in ("asset_id", "name", "outer", "points", "point", "center") if key in record})
     bounds = campus["boundary"]["outer"]
     xs, ys = [p[0] for p in bounds], [p[1] for p in bounds]
     seconds_by_eligibility = {}
@@ -264,7 +250,7 @@ def build_payload(catalog: dict, annotations: list[dict], topology: dict, campus
                                    (seconds_by_space_type, "space_type")):
                 key = segment.get(field, "unknown")
                 counter[key] = counter.get(key, 0) + length
-            for aid in segment.get("asset_ids", []):
+            for aid in segment.get("map_ids", []):
                 source_refs.setdefault(aid, []).append({"source_id": video["source_id"], "segment_id": segment["id"],
                                                        "eligibility": segment["eligibility"], "confidence": segment.get("confidence"),
                                                        "space_type": segment.get("space_type", "unknown")})
@@ -297,19 +283,19 @@ $('#stats').innerHTML=[['视频',D.summary.videos],['时间段',D.summary.segmen
 const [xmin,ymin,xmax,ymax]=D.map.bounds;$('#map').setAttribute('viewBox',`${xmin-30} ${-ymax-30} ${xmax-xmin+60} ${ymax-ymin+60}`);
 function geometry(r){const pts=r.outer||r.points;if(pts)return `<path data-asset="${escape(r.asset_id)}" d="M${pts.map(p=>`${p[0]},${-p[1]}`).join('L')}${r.outer?'Z':''}" ${r.points?'style="fill:none;stroke:#4d8b8b"':''}><title>${escape(r.name)} | ${escape(r.asset_id)}</title></path>`;if(r.point)return `<circle data-asset="${escape(r.asset_id)}" cx="${r.point[0]}" cy="${-r.point[1]}" r="2"><title>${escape(r.name)}</title></circle>`;return ''}
 $('#map').innerHTML=D.map.records.map(geometry).join('');function highlight(aids){document.querySelectorAll('#map [data-asset]').forEach(e=>e.classList.toggle('active',aids.includes(e.dataset.asset)))}
-document.querySelectorAll('#map [data-asset]').forEach(e=>e.addEventListener('click',()=>{const r=D.map.records.find(r=>r.asset_id===e.dataset.asset);highlight([r.asset_id]);$('#detail').textContent=`地图对象：${r.name}\n共同 ID：${r.asset_id}\n地图 ID：${r.map_feature_id||'未提供'}\n这里只展示权威地图几何，不等于视频相机配准。`}));
+document.querySelectorAll('#map [data-asset]').forEach(e=>e.addEventListener('click',()=>{const r=D.map.records.find(r=>r.asset_id===e.dataset.asset);highlight([r.asset_id]);$('#detail').textContent=`地图对象：${r.name}\n地图 ID：${r.asset_id}\n地图标明了对象的位置，拍摄机位仍需单独核实。`}));
 function matches(s){return ['campus','status','eligibility'].every(k=>!$('#'+k).value||s[k]===$('#'+k).value)}
 function render(){const container=$('#videos');container.innerHTML='';for(const v of D.videos){const filtered=v.segments.filter(matches);if(!filtered.length)continue;const card=document.createElement('div');card.className='card';card.innerHTML=`<b>${escape(v.title)}</b><div class="muted">${escape(v.source_id)} · 发表 ${escape(v.published_at)} · ${time(v.duration_seconds)}</div><div class="timeline"></div><div class="segment-list"></div><div class="photos"></div><a href="${escape(v.url)}" target="_blank" rel="noreferrer">Bilibili 原页面</a>`;for(const s of v.segments){const btn=document.createElement('button');btn.className='segment '+s.status+(matches(s)?'':' dimmed');btn.style.flexGrow=s.end_seconds-s.start_seconds;btn.title=`${time(s.start_seconds)}–${time(s.end_seconds)} ${s.place_label} ${s.eligibility}`;btn.onclick=()=>choose(v,s);card.querySelector('.timeline').append(btn)}for(const s of filtered){const row=document.createElement('div');row.className='row';row.innerHTML=`<b>${time(s.start_seconds)}–${time(s.end_seconds)}</b> ${escape(s.place_label)}<br><small class="${s.status}">${escape(s.campus)} · ${escape(s.status)} · ${escape(s.eligibility)}</small>`;row.onclick=()=>choose(v,s);card.querySelector('.segment-list').append(row)}for(const f of v.selected_frames){const a=document.createElement('a');a.href=f.url;a.target='_blank';a.title=`${time(f.pts_seconds)} ${f.reason||''}`;const im=document.createElement('img');im.src=f.url;im.loading='lazy';im.alt=f.id;a.append(im);card.querySelector('.photos').append(a)}container.append(card)}}
-function choose(v,s){highlight([...(s.asset_ids||[]),...(s.map_object_ids||[])]);const player=$('#player');if(player.dataset.source!==v.source_id){player.src=v.local_url;player.dataset.source=v.source_id;player.addEventListener('loadedmetadata',()=>{player.currentTime=s.start_seconds},{once:true})}else player.currentTime=s.start_seconds;$('#detail').textContent=`${v.title}\n${time(s.start_seconds)}–${time(s.end_seconds)}  ${s.place_label}\n${s.campus} · ${s.status} · ${s.eligibility}\n\n观察：${(s.observed_features||[]).join('；')}\n依据：${s.basis||''}\n置信度：${s.confidence||''}\n排除原因：${s.exclusion_reason||''}\n未知：${(s.uncertainties||[]).join('；')}\n位置：${(s.place_ids||[]).join(', ')}\n对象：${(s.asset_ids||[]).join(', ')}\n\n${(v.review.limitations||[]).join('\n')}`}
-$('#places').innerHTML=Object.entries(D.topology.places).map(([id,p])=>`<button class="tag" data-place="${escape(id)}">${escape(p.label)} · ${escape(p.campus)}</button>`).join('');document.querySelectorAll('[data-place]').forEach(e=>e.onclick=()=>{const p=D.topology.places[e.dataset.place];highlight([...(p.asset_ids||[]),...(p.map_object_ids||[])]);$('#detail').textContent=`地点：${p.label}\n${p.kind} · ${p.campus}\n绑定：${p.spatial_binding.status}（父对象对应，具体入口位置未测量）\n来源：${JSON.stringify(p.source_refs,null,2)}`});
+function choose(v,s){highlight(s.map_ids||[]);const player=$('#player');if(player.dataset.source!==v.source_id){player.src=v.local_url;player.dataset.source=v.source_id;player.addEventListener('loadedmetadata',()=>{player.currentTime=s.start_seconds},{once:true})}else player.currentTime=s.start_seconds;$('#detail').textContent=`${v.title}\n${time(s.start_seconds)}–${time(s.end_seconds)}  ${s.place_label}\n${s.campus} · ${s.status} · ${s.eligibility}\n\n观察：${(s.observed_features||[]).join('；')}\n依据：${s.basis||''}\n置信度：${s.confidence||''}\n排除原因：${s.exclusion_reason||''}\n未知：${(s.uncertainties||[]).join('；')}\n位置：${(s.place_ids||[]).join(', ')}\n对象：${(s.asset_ids||[]).join(', ')}\n\n${(v.review.limitations||[]).join('\n')}`}
+$('#places').innerHTML=Object.entries(D.topology.places).map(([id,p])=>`<button class="tag" data-place="${escape(id)}">${escape(p.label)} · ${escape(p.campus)}</button>`).join('');document.querySelectorAll('[data-place]').forEach(e=>e.onclick=()=>{const p=D.topology.places[e.dataset.place];highlight(p.map_ids||[]);$('#detail').textContent=`地点：${p.label}\n${p.kind} · ${p.campus}\n绑定：${p.spatial_binding.status}（父对象对应，具体入口位置未测量）\n来源：${JSON.stringify(p.source_refs,null,2)}`});
 $('#relations').innerHTML=['current_candidate','excluded_historical','excluded_other_campus','unresolved'].map(kind=>`<h4>${escape(kind==='current_candidate'?'当前候选关系':kind==='excluded_historical'?'历史关系（排除当前）':kind==='unresolved'?'待核验关系':kind)}</h4>`+D.topology.edges.filter(e=>e.temporal_status===kind).map(e=>`<div class="row"><b>${escape(D.topology.places[e.from_place_id]?.label||e.from_place_id)} → ${escape(D.topology.places[e.to_place_id]?.label||e.to_place_id)}</b><br>${escape(e.relation)} · ${escape(e.basis)} · ${escape(e.temporal_status||'')}<br><small>${escape(JSON.stringify(e.source_refs))}</small></div>`).join('')).join('');['campus','status','eligibility'].forEach(k=>$('#'+k).onchange=render);render();
 </script></html>'''
 
 
 def export(root: Path = ROOT) -> dict:
     root = root.resolve()
-    catalog, annotations, topology, campus = inputs(root)
-    errors = validate_data(catalog, annotations, topology, campus)
+    catalog, annotations, topology, campus, assets = inputs(root)
+    errors = validate_data(catalog, annotations, topology, campus, assets)
     if errors:
         raise ValueError("Formal review validation failed:\n" + "\n".join(errors))
     output = root / "build/review"

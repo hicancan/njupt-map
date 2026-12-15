@@ -8,8 +8,7 @@
       "kind": "outdoor_road",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -35,8 +34,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "outdoor_entrance",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -59,10 +57,9 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road",
-      "map_object_ids": [
-        "osm_way_155412175_s0"
+      "map_ids": [
+        "仙林/way/004"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "coordinate_frame": "campus_local_m",
@@ -83,8 +80,7 @@
       "kind": "map_insert",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -111,10 +107,9 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road",
-      "map_object_ids": [
-        "osm_way_155412175_s0"
+      "map_ids": [
+        "仙林/way/004"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "coordinate_frame": "campus_local_m",
@@ -142,8 +137,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "footpath",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -166,8 +160,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -187,8 +180,7 @@
       "kind": "map_insert",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -214,11 +206,8 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road",
-      "map_object_ids": [
-        "osm_way_224950590"
-      ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/圆楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -246,8 +235,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "bridge",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -267,8 +255,7 @@
       "kind": "map_insert",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -291,11 +278,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -322,8 +306,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road_junction",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -348,11 +331,8 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "outdoor_entrance",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -376,8 +356,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -404,10 +383,9 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "square",
-      "map_object_ids": [
-        "osm_node_10899412245"
+      "map_ids": [
+        "仙林/战邮广场"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "coordinate_frame": "campus_local_m",
@@ -436,8 +414,7 @@
       "kind": "map_insert",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -461,8 +438,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -489,13 +465,9 @@
         "osm_way_223944209",
         "osm_way_223944205"
       ],
-      "map_feature_ids": [
-        "map-feature-0074058d3d7e5c4ddef9",
-        "map-feature-433b548aeb426d69c991"
-      ],
-      "map_object_ids": [
-        "osm_way_223944205",
-        "osm_way_223944209"
+      "map_ids": [
+        "仙林/大学生活动中心",
+        "仙林/青春剧场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -521,11 +493,8 @@
       "asset_ids": [
         "osm_way_224896131"
       ],
-      "map_feature_ids": [
-        "map-feature-1c96a4a422b89c0f4f83"
-      ],
-      "map_object_ids": [
-        "osm_way_224896131"
+      "map_ids": [
+        "仙林/三食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -549,8 +518,7 @@
       "kind": "map_insert",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -574,8 +542,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road_junction",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -595,8 +562,7 @@
       "kind": "outdoor_building",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -624,8 +590,7 @@
         "观测区域已识别，具体楼号/地图坐标待配准"
       ],
       "kind": "outdoor_stair",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -645,8 +610,7 @@
       "kind": "map_insert",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -670,8 +634,7 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "road_junction",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -691,8 +654,7 @@
       "kind": "outdoor_aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -721,11 +683,8 @@
       "floor_basis": null,
       "uncertainties": [],
       "kind": "outdoor_entrance",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -751,11 +710,8 @@
       "floor_basis": "画面字幕称一楼",
       "uncertainties": [],
       "kind": "indoor_dining",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -803,11 +759,8 @@
         "北侧方位来自作者字幕，尚未通过平面图配准"
       ],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -833,11 +786,8 @@
       "floor_basis": "画面字幕/视频章节",
       "uncertainties": [],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -879,11 +829,8 @@
       "floor_basis": "画面字幕",
       "uncertainties": [],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -909,11 +856,8 @@
       "floor_basis": "画面字幕",
       "uncertainties": [],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -939,11 +883,8 @@
       "floor_basis": "39.4秒后画面字幕称到了二楼",
       "uncertainties": [],
       "kind": "indoor_dining",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -983,11 +924,8 @@
         "只看到楼梯上端和栏杆，未拍上下楼，不能确定下端位置"
       ],
       "kind": "indoor_stair",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1013,11 +951,8 @@
       "floor_basis": "视频字幕/章节",
       "uncertainties": [],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1055,11 +990,8 @@
       "floor_basis": "画面字幕称二楼楼梯口",
       "uncertainties": [],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
-      "map_feature_ids": [
-        "map-feature-aee2202d3ffe84bd2faf"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1080,8 +1012,7 @@
       "kind": "outdoor_building",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1105,8 +1036,7 @@
       "kind": "outdoor_building",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1132,9 +1062,8 @@
       "asset_ids": [
         "njupt_k_dining_04"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "njupt_k_dining_04"
+      "map_ids": [
+        "仙林/南四食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1164,8 +1093,7 @@
         "观测区域已识别，具体楼号/地图坐标待配准"
       ],
       "kind": "footpath",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1198,8 +1126,7 @@
         "观测区域已识别，具体楼号/地图坐标待配准"
       ],
       "kind": "outdoor_stair",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1224,8 +1151,7 @@
         "观测区域已识别，具体楼号/地图坐标待配准"
       ],
       "kind": "entrance",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1250,8 +1176,7 @@
         "观测区域已识别，具体楼号/地图坐标待配准"
       ],
       "kind": "road",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1284,8 +1209,7 @@
         "观测区域已识别，具体楼号/地图坐标待配准"
       ],
       "kind": "outdoor_courtyard",
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1311,9 +1235,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1337,9 +1260,8 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_2357028191"
+      "map_ids": [
+        "仙林/腾飞石"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1365,9 +1287,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1391,8 +1312,7 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1415,8 +1335,7 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1442,10 +1361,8 @@
         "osm_way_224938858",
         "osm_way_224938894"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_224938858",
-        "osm_way_224938894"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1469,8 +1386,7 @@
       "kind": "interior",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1493,8 +1409,7 @@
       "kind": "semi_outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1517,8 +1432,7 @@
       "kind": "continuous_walk",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1541,8 +1455,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1565,8 +1478,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -1592,10 +1504,9 @@
         "osm_way_224950590",
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1622,10 +1533,9 @@
         "osm_way_223699451",
         "osm_way_223699456"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223699451",
-        "osm_way_223699456"
+      "map_ids": [
+        "仙林/教1",
+        "仙林/教2"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1649,10 +1559,9 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_11879198157",
-        "osm_node_2327160907"
+      "map_ids": [
+        "仙林/梅苑",
+        "仙林/兰苑"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1682,13 +1591,12 @@
         "osm_way_223699452",
         "osm_way_223699454"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_155434036",
-        "osm_way_223699451",
-        "osm_way_223699452",
-        "osm_way_223699454",
-        "osm_way_223699456"
+      "map_ids": [
+        "仙林/教1",
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4",
+        "仙林/教5"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1715,10 +1623,9 @@
         "osm_way_223699454",
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223699454",
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/教5",
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1744,9 +1651,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859784"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1772,9 +1678,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859784"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1800,9 +1705,8 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859784"
+      "map_ids": [
+        "仙林/二食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1828,9 +1732,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1856,9 +1759,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1884,9 +1786,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1912,9 +1813,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1940,9 +1840,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1968,9 +1867,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -1996,9 +1894,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2024,9 +1921,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2052,9 +1948,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2080,9 +1975,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2106,9 +2000,8 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_2345199655"
+      "map_ids": [
+        "仙林/鼎山"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2134,9 +2027,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2162,9 +2054,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2188,10 +2079,9 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_node_2345199655"
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/鼎山"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2215,9 +2105,8 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245"
+      "map_ids": [
+        "仙林/战邮广场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2241,8 +2130,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2265,8 +2153,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2289,8 +2176,7 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2313,8 +2199,7 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2339,9 +2224,8 @@
       "asset_ids": [
         "osm_way_224896131"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_224896131"
+      "map_ids": [
+        "仙林/三食堂"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2365,8 +2249,7 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2389,8 +2272,7 @@
       "kind": "continuous_walk",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2415,9 +2297,8 @@
       "asset_ids": [
         "osm_way_223944209"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223944209"
+      "map_ids": [
+        "仙林/大学生活动中心"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2444,10 +2325,9 @@
         "osm_way_223944205",
         "osm_way_223944209"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223944205",
-        "osm_way_223944209"
+      "map_ids": [
+        "仙林/青春剧场",
+        "仙林/大学生活动中心"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2473,9 +2353,8 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223944208"
+      "map_ids": [
+        "仙林/体育馆(旧馆)"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2501,9 +2380,8 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223944208"
+      "map_ids": [
+        "仙林/体育馆(旧馆)"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2529,9 +2407,8 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223944208"
+      "map_ids": [
+        "仙林/体育馆(旧馆)"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2557,9 +2434,8 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859802"
+      "map_ids": [
+        "仙林/北区运动场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2583,8 +2459,7 @@
       "kind": "aerial",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "coordinate_frame": "campus_local_m",
@@ -2615,15 +2490,14 @@
         "osm_way_1173057055",
         "osm_way_1173057056"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1173057050",
-        "osm_way_1173057051",
-        "osm_way_1173057052",
-        "osm_way_1173057053",
-        "osm_way_1173057054",
-        "osm_way_1173057055",
-        "osm_way_1173057056"
+      "map_ids": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+        "仙林/自动化学院、人工智能学院",
+        "仙林/地理与生物信息学院",
+        "仙林/集成电路科学与工程学院",
+        "仙林/工程实验教学部",
+        "仙林/计算机学院、软件学院、网络空间安全学院",
+        "仙林/文科楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2649,9 +2523,8 @@
       "asset_ids": [
         "osm_way_1173057055"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1173057055"
+      "map_ids": [
+        "仙林/计算机学院、软件学院、网络空间安全学院"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2678,10 +2551,9 @@
         "osm_way_1173057054",
         "osm_way_1173057052"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1173057052",
-        "osm_way_1173057054"
+      "map_ids": [
+        "仙林/工程实验教学部",
+        "仙林/地理与生物信息学院"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2709,11 +2581,10 @@
         "osm_way_1173057050",
         "osm_way_1173057051"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_1173057050",
-        "osm_way_1173057051",
-        "osm_way_1173057056"
+      "map_ids": [
+        "仙林/文科楼",
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+        "仙林/自动化学院、人工智能学院"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2739,9 +2610,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2767,9 +2637,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2795,9 +2664,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -2821,8 +2689,7 @@
       "kind": "observed_route_part",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -2839,8 +2706,7 @@
       "kind": "observed_route_part",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -2859,10 +2725,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "geometry_registered": false
@@ -2881,10 +2746,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "geometry_registered": false
@@ -2903,10 +2767,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "geometry_registered": false
@@ -2925,10 +2788,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
-      "map_feature_ids": [],
       "spatial_binding": {
         "status": "semantic_parent_only",
         "geometry_registered": false
@@ -2945,8 +2807,7 @@
       "kind": "observed_route_part",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -2963,8 +2824,7 @@
       "kind": "observed_route_part",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -2983,11 +2843,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3011,11 +2868,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3039,8 +2893,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3057,8 +2910,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3077,12 +2929,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3104,8 +2953,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3122,8 +2970,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3142,11 +2989,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3170,11 +3014,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3196,8 +3037,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3222,10 +3062,9 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223944208",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/体育馆(旧馆)",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3247,8 +3086,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3265,8 +3103,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3285,12 +3122,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3312,8 +3146,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3336,8 +3169,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3360,8 +3192,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3384,8 +3215,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3408,8 +3238,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3432,8 +3261,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3456,8 +3284,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3480,11 +3307,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3508,11 +3332,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3536,11 +3357,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3565,8 +3383,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3591,8 +3408,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3618,12 +3434,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3647,8 +3460,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3665,8 +3477,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3685,11 +3496,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3713,8 +3521,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3731,8 +3538,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3749,8 +3555,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3774,8 +3579,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3799,8 +3603,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3824,8 +3627,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -3850,11 +3652,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3880,11 +3679,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3911,11 +3707,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -3940,8 +3733,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3958,8 +3750,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -3978,12 +3769,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -4007,8 +3795,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4025,8 +3812,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4043,8 +3829,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4068,8 +3853,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4093,8 +3877,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4118,8 +3901,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4136,8 +3918,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4154,8 +3935,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4172,8 +3952,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4197,8 +3976,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4222,8 +4000,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4249,11 +4026,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -4280,11 +4054,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -4308,8 +4079,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4326,8 +4096,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -4344,8 +4113,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4369,8 +4137,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4396,11 +4163,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -4424,11 +4188,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -4455,11 +4216,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -4484,8 +4242,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4509,8 +4266,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4535,8 +4291,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4559,8 +4314,7 @@
       "kind": "indoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4584,8 +4338,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4609,8 +4362,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4635,8 +4387,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4661,8 +4412,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4686,8 +4436,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4712,8 +4461,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4736,8 +4484,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4762,8 +4509,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4788,8 +4534,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4812,8 +4557,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4838,8 +4582,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4864,8 +4607,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4888,8 +4630,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4914,8 +4655,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4939,8 +4679,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4964,8 +4703,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -4990,8 +4728,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5016,8 +4753,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5041,8 +4777,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5066,9 +4801,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859795"
+      "map_ids": [
+        "仙林/sports/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5094,12 +4828,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5121,8 +4852,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5149,12 +4879,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5178,11 +4905,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5204,8 +4928,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5232,12 +4955,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5259,8 +4979,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5284,8 +5003,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5312,11 +5030,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5338,8 +5053,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5365,11 +5079,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5391,8 +5102,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5417,12 +5127,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5444,8 +5151,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5471,11 +5177,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5497,8 +5200,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -5515,8 +5217,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -5535,12 +5236,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5562,9 +5260,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859823"
+      "map_ids": [
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5588,8 +5285,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5614,12 +5310,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5641,8 +5334,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -5659,8 +5351,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -5677,8 +5368,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5701,11 +5391,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5727,8 +5414,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5752,8 +5438,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5779,11 +5464,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5805,8 +5487,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5829,8 +5510,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5855,11 +5535,8 @@
       "asset_ids": [
         "osm_way_223944209"
       ],
-      "map_feature_ids": [
-        "map-feature-0074058d3d7e5c4ddef9"
-      ],
-      "map_object_ids": [
-        "osm_way_223944209"
+      "map_ids": [
+        "仙林/大学生活动中心"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5883,12 +5560,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -5912,10 +5586,7 @@
       "asset_ids": [
         "仙林/一食堂"
       ],
-      "map_feature_ids": [
-        "仙林/一食堂"
-      ],
-      "map_object_ids": [
+      "map_ids": [
         "仙林/一食堂"
       ],
       "spatial_binding": {
@@ -5940,8 +5611,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5964,8 +5634,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -5989,8 +5658,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6014,8 +5682,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6039,8 +5706,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6064,8 +5730,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6086,8 +5751,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6110,8 +5774,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6134,8 +5797,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6156,8 +5818,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6180,8 +5841,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6204,8 +5864,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6226,8 +5885,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6248,8 +5906,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6270,8 +5927,7 @@
       "kind": "outdoor",
       "campus": "other",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6294,8 +5950,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6319,8 +5974,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6347,11 +6001,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6373,8 +6024,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -6391,8 +6041,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -6411,11 +6060,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6437,8 +6083,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6463,11 +6108,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6489,8 +6131,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6514,10 +6155,9 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_way_223859839"
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/sports/008"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6539,8 +6179,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -6557,8 +6196,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -6575,8 +6213,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6600,9 +6237,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245"
+      "map_ids": [
+        "仙林/战邮广场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6626,8 +6262,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6651,8 +6286,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6677,11 +6311,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6703,8 +6334,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6727,8 +6357,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6752,8 +6381,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6777,8 +6405,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6804,11 +6431,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6834,11 +6458,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6860,8 +6481,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6884,9 +6504,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_2345199655"
+      "map_ids": [
+        "仙林/鼎山"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -6910,8 +6529,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6934,8 +6552,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6958,8 +6575,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -6982,11 +6598,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7008,8 +6621,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7026,8 +6638,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7050,11 +6661,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7076,8 +6684,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7100,11 +6707,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7130,12 +6734,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7157,8 +6758,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7175,8 +6775,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7193,8 +6792,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7217,10 +6815,9 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_way_223859839"
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/sports/008"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7242,8 +6839,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7260,8 +6856,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7278,8 +6873,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7305,14 +6899,10 @@
         "osm_way_1281082570",
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4",
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7334,8 +6924,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7352,8 +6941,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7370,8 +6958,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7396,11 +6983,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7422,8 +7006,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7440,8 +7023,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7465,14 +7047,10 @@
         "osm_way_1454085437",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7494,8 +7072,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7512,8 +7089,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -7532,11 +7108,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7561,14 +7134,10 @@
         "osm_way_1454085437",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7590,8 +7159,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7612,9 +7180,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245"
+      "map_ids": [
+        "仙林/战邮广场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -7636,8 +7203,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7661,8 +7227,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7686,8 +7251,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7711,8 +7275,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7736,8 +7299,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7761,8 +7323,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7785,8 +7346,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7809,8 +7369,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7834,8 +7393,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7859,8 +7417,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7884,8 +7441,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7909,8 +7465,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7934,8 +7489,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7959,8 +7513,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -7985,11 +7538,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8011,8 +7561,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8036,8 +7585,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8061,8 +7609,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8085,8 +7632,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8110,8 +7656,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8135,8 +7680,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8160,8 +7704,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8185,8 +7728,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8210,8 +7752,7 @@
       "kind": "outdoor",
       "campus": "sanpailou",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8236,11 +7777,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8264,11 +7802,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8292,11 +7827,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8320,11 +7852,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8349,14 +7878,10 @@
         "osm_way_1454085437",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8378,8 +7903,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8403,8 +7927,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8430,11 +7953,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8456,8 +7976,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8480,8 +7999,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8506,11 +8024,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8532,8 +8047,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -8550,8 +8064,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -8568,8 +8081,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8593,8 +8105,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8617,8 +8128,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8641,8 +8151,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8665,8 +8174,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8691,11 +8199,8 @@
       "asset_ids": [
         "osm_way_1173057056"
       ],
-      "map_feature_ids": [
-        "map-feature-c56aec79aa973967b065"
-      ],
-      "map_object_ids": [
-        "osm_way_1173057056"
+      "map_ids": [
+        "仙林/文科楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8719,8 +8224,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8744,8 +8248,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8768,8 +8271,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8792,11 +8294,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8820,11 +8319,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8846,8 +8342,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8870,8 +8365,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -8897,11 +8391,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8925,12 +8416,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -8952,8 +8440,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -8970,8 +8457,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -8988,8 +8474,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9012,9 +8497,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_way_223859795"
+      "map_ids": [
+        "仙林/sports/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9038,8 +8522,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9063,8 +8546,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9088,8 +8570,7 @@
       "kind": "outdoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9113,8 +8594,7 @@
       "kind": "indoor",
       "campus": "unknown",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9141,11 +8621,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9169,11 +8646,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9197,11 +8671,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9227,11 +8698,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9253,10 +8721,9 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_way_223859839"
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/sports/008"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9278,8 +8745,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -9296,8 +8762,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -9314,9 +8779,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245"
+      "map_ids": [
+        "仙林/战邮广场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9340,8 +8804,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9364,11 +8827,8 @@
       "asset_ids": [
         "osm_way_1173057056"
       ],
-      "map_feature_ids": [
-        "map-feature-c56aec79aa973967b065"
-      ],
-      "map_object_ids": [
-        "osm_way_1173057056"
+      "map_ids": [
+        "仙林/文科楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9394,11 +8854,8 @@
       "asset_ids": [
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823"
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9422,8 +8879,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9446,11 +8902,8 @@
       "asset_ids": [
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823"
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9475,14 +8928,10 @@
         "osm_way_223859802",
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac",
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/新体育馆",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9504,8 +8953,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -9522,8 +8970,7 @@
       "kind": "observed_spatial_landmark",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false
@@ -9540,8 +8987,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9566,12 +9012,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9597,12 +9040,9 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9626,12 +9066,9 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9657,12 +9094,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9686,11 +9120,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9716,11 +9147,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9744,8 +9172,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9770,11 +9197,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
+      "map_ids": [
+        "仙林/南门"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9801,13 +9225,9 @@
         "osm_way_1454085437",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/圆楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9832,13 +9252,9 @@
         "osm_way_1173059720",
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823",
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720",
-        "osm_way_1281082570"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼",
+        "仙林/新体育馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9862,8 +9278,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9886,8 +9301,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9912,11 +9326,8 @@
       "asset_ids": [
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823"
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9941,13 +9352,9 @@
         "osm_way_223944205",
         "osm_way_223944209"
       ],
-      "map_feature_ids": [
-        "map-feature-433b548aeb426d69c991",
-        "map-feature-0074058d3d7e5c4ddef9"
-      ],
-      "map_object_ids": [
-        "osm_way_223944205",
-        "osm_way_223944209"
+      "map_ids": [
+        "仙林/青春剧场",
+        "仙林/大学生活动中心"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -9971,8 +9378,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -9997,11 +9403,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10023,9 +9426,8 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [
-        "osm_node_10899412245"
+      "map_ids": [
+        "仙林/战邮广场"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10047,8 +9449,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -10073,11 +9474,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10099,8 +9497,7 @@
       "kind": "outdoor",
       "campus": "xianlin",
       "asset_ids": [],
-      "map_feature_ids": [],
-      "map_object_ids": [],
+      "map_ids": [],
       "spatial_binding": {
         "status": "unregistered",
         "geometry_registered": false,
@@ -10123,12 +9520,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10152,12 +9546,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10181,11 +9572,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10211,12 +9599,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10240,11 +9625,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10273,11 +9655,8 @@
       "floor_basis": "Bilibili原页面描述和画面字幕共同称一楼",
       "uncertainties": [],
       "kind": "entrance",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10309,11 +9688,8 @@
         "未做楼层平面配准"
       ],
       "kind": "indoor_reception",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10341,11 +9717,8 @@
         "区域名为观测描述，非正式房间名称"
       ],
       "kind": "indoor_study",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10377,11 +9750,8 @@
         "此局部楼层未确认；视频字幕不等于当前画面的楼层标签"
       ],
       "kind": "indoor_threshold",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10414,11 +9784,8 @@
         "此局部楼层未确认；视频字幕不等于当前画面的楼层标签"
       ],
       "kind": "indoor_study",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10450,11 +9817,8 @@
         "此局部楼层未确认；视频字幕不等于当前画面的楼层标签"
       ],
       "kind": "indoor_lounge",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10487,11 +9851,8 @@
         "此局部楼层未确认；视频字幕不等于当前画面的楼层标签"
       ],
       "kind": "indoor_service",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10523,11 +9884,8 @@
         "尚未与楼层平面配准"
       ],
       "kind": "indoor_room",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10555,11 +9913,8 @@
         "尚未与楼层平面配准"
       ],
       "kind": "indoor_threshold",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",
@@ -10587,11 +9942,8 @@
         "尚未与楼层平面配准"
       ],
       "kind": "indoor_lounge",
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "spatial_binding": {
         "status": "semantic_parent_only",

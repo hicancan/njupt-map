@@ -33,13 +33,10 @@
       "eligibility": "excluded_historical",
       "place_label": "南门外校园名石墙与向北的前广场",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南门外校园名石墙与向北的前广场"
@@ -85,15 +82,11 @@
       "eligibility": "excluded_historical",
       "place_label": "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门",
         "仙林/圆楼"
       ],
-      "map_object_ids": [
-        "仙林/南门",
-        "仙林/圆楼"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南门主入口：跨路平顶板、立柱、相邻圆楼弧体；前广场完整"
@@ -151,15 +144,11 @@
       "eligibility": "excluded_historical",
       "place_label": "自南门向内教学楼及门廊下柱列，含一次航拍插入",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门",
         "仙林/圆楼"
       ],
-      "map_object_ids": [
-        "仙林/南门",
-        "仙林/圆楼"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "自南门向内教学楼及门廊下柱列，含一次航拍插入"
@@ -208,13 +197,10 @@
       "eligibility": "excluded_historical",
       "place_label": "图书馆西草坪向东的正立面、台阶和落地中庭玻璃",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/图书馆"
       ],
-      "map_object_ids": [
-        "仙林/图书馆"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "图书馆西草坪向东的正立面、台阶和落地中庭玻璃"
@@ -260,15 +246,11 @@
       "eligibility": "excluded_historical",
       "place_label": "由图书馆西侧扫向鼎山草地、树带和缓坡",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/图书馆",
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/图书馆",
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "由图书馆西侧扫向鼎山草地、树带和缓坡"
@@ -317,13 +299,10 @@
       "eligibility": "excluded_historical",
       "place_label": "鼎山草地孤树和当年白色校园文字装置；不推定现有文字或尺寸",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "鼎山草地孤树和当年白色校园文字装置；不推定现有文字或尺寸"
@@ -370,8 +349,7 @@
       "place_label": "多栋院系楼远景和横向间距，单体需要后续字幕/门牌",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "多栋院系楼远景和横向间距，单体需要后续字幕/门牌"
@@ -398,13 +376,10 @@
       "eligibility": "excluded_historical",
       "place_label": "电光学科楼口述及相关镜头；提到自动化时不赋给邻楼",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
       ],
-      "map_object_ids": [
-        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "电光学科楼口述及相关镜头；提到自动化时不赋给邻楼"
@@ -450,13 +425,10 @@
       "eligibility": "excluded_historical",
       "place_label": "画内明确标识地理与生物信息学院、第4幢地生学科楼",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/地理与生物信息学院"
       ],
-      "map_object_ids": [
-        "仙林/地理与生物信息学院"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "画内明确标识地理与生物信息学院、第4幢地生学科楼"
@@ -502,13 +474,10 @@
       "eligibility": "excluded_historical",
       "place_label": "第6幢计算机学科楼字幕段，仅绑定明确题注时间",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/计算机学院、软件学院、网络空间安全学院"
       ],
-      "map_object_ids": [
-        "仙林/计算机学院、软件学院、网络空间安全学院"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "第6幢计算机学科楼字幕段，仅绑定明确题注时间"
@@ -546,13 +515,10 @@
       "eligibility": "excluded_historical",
       "place_label": "院系入口与楼段交叉剪辑；262秒有电子与光学工程学院叠字，后续无对应门牌不扩大归属",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
       ],
-      "map_object_ids": [
-        "仙林/电子与光学工程学院、柔性材料(未来技术)学院"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "院系入口与楼段交叉剪辑；262秒有电子与光学工程学院叠字，后续无对应门牌不扩大归属"
@@ -590,15 +556,11 @@
       "eligibility": "excluded_historical",
       "place_label": "湖边步道向南门方向看圆楼、柱线及岸侧水面",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/圆楼",
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/圆楼",
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "湖边步道向南门方向看圆楼、柱线及岸侧水面"
@@ -657,8 +619,7 @@
       "place_label": "湖岸动物围栏小景，不作建筑观测",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "湖岸动物围栏小景，不作建筑观测"
@@ -684,13 +645,10 @@
       "eligibility": "excluded_historical",
       "place_label": "红亭/台阶一侧到圆楼与湖面倒影，树遮部分底边",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/圆楼"
       ],
-      "map_object_ids": [
-        "仙林/圆楼"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "红亭/台阶一侧到圆楼与湖面倒影，树遮部分底边"
@@ -753,8 +711,7 @@
       "place_label": "走向战邮广场的树丛和小路",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "走向战邮广场的树丛和小路"
@@ -780,13 +737,10 @@
       "eligibility": "excluded_historical",
       "place_label": "战邮广场绿地剪影、弧形路径、顶廊与纪念雕塑",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/战邮广场"
       ],
-      "map_object_ids": [
-        "仙林/战邮广场"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "战邮广场绿地剪影、弧形路径、顶廊与纪念雕塑"
@@ -843,10 +797,9 @@
       "asset_ids": [
         "仙林/行政楼"
       ],
-      "map_object_ids": [
+      "map_ids": [
         "仙林/行政楼"
       ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "行政楼南侧沿路圆弧落地窗、街道及院内连接"
@@ -892,13 +845,10 @@
       "eligibility": "excluded_historical",
       "place_label": "实牌“门诊部”，口述一度称学生事务中心",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/门诊部"
       ],
-      "map_object_ids": [
-        "仙林/门诊部"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "实牌“门诊部”，口述一度称学生事务中心"
@@ -952,13 +902,10 @@
       "eligibility": "excluded_historical",
       "place_label": "活动中心外角及“学生活动中心”墙牌",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/大学生活动中心"
       ],
-      "map_object_ids": [
-        "仙林/大学生活动中心"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "活动中心外角及“学生活动中心”墙牌"
@@ -1004,13 +951,10 @@
       "eligibility": "excluded_historical",
       "place_label": "“金松青春剧场”墙牌、玻璃雨棚与宽台阶",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/青春剧场"
       ],
-      "map_object_ids": [
-        "仙林/青春剧场"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "“金松青春剧场”墙牌、玻璃雨棚与宽台阶"
@@ -1049,8 +993,7 @@
       "place_label": "主讲人与校史说明，不定位街后建筑",
       "space_type": "graphic",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "主讲人与校史说明，不定位街后建筑"
@@ -1072,13 +1015,10 @@
       "eligibility": "excluded_historical",
       "place_label": "南门外主跨连续墙字与两侧柱",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南门外主跨连续墙字与两侧柱"
@@ -1124,13 +1064,10 @@
       "eligibility": "excluded_historical",
       "place_label": "校史及教学蒙太奇，包括未标区的镜头；只引用明显图书馆",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/图书馆"
       ],
-      "map_object_ids": [
-        "仙林/图书馆"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "校史及教学蒙太奇，包括未标区的镜头；只引用明显图书馆"
@@ -1176,13 +1113,10 @@
       "eligibility": "excluded_historical",
       "place_label": "画内标“南区体育场”，红跑道、深浅交替的绿色条纹内场",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南区运动场"
       ],
-      "map_object_ids": [
-        "仙林/南区运动场"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "画内标“南区体育场”，红跑道、深浅交替的绿色条纹内场"
@@ -1236,15 +1170,11 @@
       "eligibility": "excluded_historical",
       "place_label": "战邮和图书馆西广场蒙太奇，不能从剪辑推导连接",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/战邮广场",
         "仙林/图书馆"
       ],
-      "map_object_ids": [
-        "仙林/战邮广场",
-        "仙林/图书馆"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "战邮和图书馆西广场蒙太奇，不能从剪辑推导连接"
@@ -1294,8 +1224,7 @@
       "place_label": "球场、校园道路与运动馆近边，球场不赋给相邻建筑",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "球场、校园道路与运动馆近边，球场不赋给相邻建筑"
@@ -1322,13 +1251,10 @@
       "eligibility": "excluded_historical",
       "place_label": "北区运动场红跑道、有盖拱顶看台与另一侧较低看台",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/北区运动场"
       ],
-      "map_object_ids": [
-        "仙林/北区运动场"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "北区运动场红跑道、有盖拱顶看台与另一侧较低看台"
@@ -1382,13 +1308,10 @@
       "eligibility": "excluded_historical",
       "place_label": "由北区运动场看新馆的外墙、斜檐及窗带；同期仍施工",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/新体育馆"
       ],
-      "map_object_ids": [
-        "仙林/新体育馆"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "由北区运动场看新馆的外墙、斜檐及窗带；同期仍施工"
@@ -1443,8 +1366,7 @@
       "place_label": "宿舍区道路、自行车和未读到编号的楼群；红柱绿篷暂未单体定位",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "宿舍区道路、自行车和未读到编号的楼群；红柱绿篷暂未单体定位"
@@ -1471,13 +1393,10 @@
       "eligibility": "excluded_historical",
       "place_label": "兰苑“学生公寓7—12栋”公用出入口，非楼号逐栋识别",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/兰苑"
       ],
-      "map_object_ids": [
-        "仙林/兰苑"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "兰苑“学生公寓7—12栋”公用出入口，非楼号逐栋识别"
@@ -1516,8 +1435,7 @@
       "place_label": "独立剪辑内的阳台型宿舍外观；在“南一食堂”口述时只见宿舍及环岛",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "独立剪辑内的阳台型宿舍外观；在“南一食堂”口述时只见宿舍及环岛"
@@ -1544,13 +1462,10 @@
       "eligibility": "excluded_historical",
       "place_label": "二食堂正面，实牌“第二食堂”，中央柱和完整门头",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/二食堂"
       ],
-      "map_object_ids": [
-        "仙林/二食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "二食堂正面，实牌“第二食堂”，中央柱和完整门头"
@@ -1605,8 +1520,7 @@
       "place_label": "二食堂内部动线及食物，不作外观",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "二食堂内部动线及食物，不作外观"
@@ -1628,13 +1542,10 @@
       "eligibility": "excluded_historical",
       "place_label": "短片尾：南门校训墙、迎新石等局部历史画面",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "短片尾：南门校训墙、迎新石等局部历史画面"

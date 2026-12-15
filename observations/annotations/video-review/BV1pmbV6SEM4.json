@@ -34,8 +34,7 @@
       "place_label": "片头及公路来校途中、车内视角和停车道路片段",
       "space_type": "outdoor_street",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "片头及公路来校途中、车内视角和停车道路片段"
@@ -58,8 +57,7 @@
       "place_label": "进入校园车道，车窗遮挡，未识别进出校门",
       "space_type": "outdoor_street",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "进入校园车道，车窗遮挡，未识别进出校门"
@@ -81,13 +79,10 @@
       "eligibility": "current_candidate",
       "place_label": "战邮雕塑从车内窗上缘掠过",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/战邮广场"
       ],
-      "map_object_ids": [
-        "仙林/战邮广场"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "战邮雕塑从车内窗上缘掠过"
@@ -125,8 +120,7 @@
       "place_label": "房内、迎新场内和片尾，不用作外部建筑证据",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "房内、迎新场内和片尾，不用作外部建筑证据"

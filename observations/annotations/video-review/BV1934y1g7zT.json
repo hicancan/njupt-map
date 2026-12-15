@@ -99,7 +99,7 @@
       "place_label": "品牌片头",
       "place_ids": [],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "non_spatial",
       "observed_connections": [],
       "observed_features": [
@@ -130,8 +130,7 @@
         4.967,
         5.0,
         5.033
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 5.067,
@@ -146,8 +145,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
+      "map_ids": [
+        "仙林/南门"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -181,9 +180,6 @@
         8.8,
         8.833,
         8.867
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
       ]
     },
     {
@@ -199,8 +195,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -243,9 +239,6 @@
         22.767,
         22.8,
         22.833
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -261,8 +254,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -330,9 +323,6 @@
         57.9,
         57.933,
         57.967
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -348,8 +338,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -389,9 +379,6 @@
         68.0,
         69.0,
         70.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -407,7 +394,10 @@
         "observed.BV1934y1g7zT.label.457241a755b5"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/sports/008"
+      ],
       "space_type": "outdoor",
       "observed_connections": [
         {
@@ -466,10 +456,6 @@
         83.633,
         83.667,
         83.7
-      ],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_way_223859839"
       ]
     },
     {
@@ -483,7 +469,9 @@
         "observed.BV1934y1g7zT.s007"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/战邮广场"
+      ],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -546,9 +534,6 @@
         109.0,
         110.0,
         111.0
-      ],
-      "map_object_ids": [
-        "osm_node_10899412245"
       ]
     },
     {
@@ -562,7 +547,7 @@
         "observed.BV1934y1g7zT.s008"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -596,8 +581,7 @@
         114.267,
         115.0,
         116.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 117.0,
@@ -612,8 +596,8 @@
       "asset_ids": [
         "osm_way_1173057056"
       ],
-      "map_feature_ids": [
-        "map-feature-c56aec79aa973967b065"
+      "map_ids": [
+        "仙林/文科楼"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -660,9 +644,6 @@
         135.667,
         135.7,
         135.733
-      ],
-      "map_object_ids": [
-        "osm_way_1173057056"
       ]
     },
     {
@@ -678,8 +659,8 @@
       "asset_ids": [
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -750,9 +731,6 @@
         172.167,
         172.2,
         172.233
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720"
       ]
     },
     {
@@ -766,7 +744,7 @@
         "observed.BV1934y1g7zT.s011"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -797,8 +775,7 @@
         174.7,
         174.733,
         174.767
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 174.8,
@@ -813,8 +790,8 @@
       "asset_ids": [
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -844,9 +821,6 @@
         175.0,
         176.0,
         177.0
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720"
       ]
     },
     {
@@ -865,9 +839,10 @@
         "osm_way_223859802",
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac",
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/新体育馆",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -924,11 +899,6 @@
         192.267,
         192.3,
         192.333
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_223859802",
-        "osm_way_225104362"
       ]
     },
     {
@@ -942,7 +912,7 @@
         "observed.BV1934y1g7zT.s014"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -971,8 +941,7 @@
         192.467,
         193.0,
         194.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 195.0,
@@ -987,8 +956,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1055,10 +1025,6 @@
         227.0,
         228.0,
         229.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
       ]
     },
     {
@@ -1074,8 +1040,9 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1109,10 +1076,6 @@
         231.667,
         231.7,
         231.733
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_225104362"
       ]
     },
     {
@@ -1128,8 +1091,9 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/新体育馆",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1181,10 +1145,6 @@
         245.1,
         245.133,
         245.167
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570",
-        "osm_way_225104362"
       ]
     },
     {
@@ -1200,8 +1160,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1236,10 +1197,6 @@
         245.3,
         246.0,
         247.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
       ]
     },
     {
@@ -1255,8 +1212,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1302,9 +1259,6 @@
         264.1,
         264.133,
         264.167
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
       ]
     },
     {
@@ -1320,8 +1274,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1354,9 +1308,6 @@
         266.0,
         267.0,
         268.0
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
       ]
     },
     {
@@ -1370,7 +1321,7 @@
         "observed.BV1934y1g7zT.s021"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -1404,8 +1355,7 @@
         275.267,
         275.3,
         275.333
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 275.367,
@@ -1420,8 +1370,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
+      "map_ids": [
+        "仙林/南门"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1455,9 +1405,6 @@
         277.0,
         278.0,
         279.0
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
       ]
     },
     {
@@ -1474,9 +1421,9 @@
         "osm_way_1454085437",
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1",
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/南门",
+        "仙林/圆楼"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1508,10 +1455,6 @@
         285.0,
         286.0,
         287.0
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_224950590"
       ]
     },
     {
@@ -1528,9 +1471,9 @@
         "osm_way_1173059720",
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823",
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼",
+        "仙林/新体育馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1560,10 +1503,6 @@
         290.0,
         291.0,
         292.0
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720",
-        "osm_way_1281082570"
       ]
     },
     {
@@ -1577,7 +1516,7 @@
         "observed.BV1934y1g7zT.s025"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -1606,8 +1545,7 @@
         295.0,
         296.0,
         297.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 298.0,
@@ -1620,7 +1558,7 @@
         "observed.BV1934y1g7zT.s026"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -1648,8 +1586,7 @@
         300.0,
         301.0,
         302.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 303.0,
@@ -1664,8 +1601,8 @@
       "asset_ids": [
         "osm_way_1173059720"
       ],
-      "map_feature_ids": [
-        "map-feature-b9659bf61142504b2823"
+      "map_ids": [
+        "仙林/材料科学与工程学院-新大楼"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1693,9 +1630,6 @@
         305.0,
         306.0,
         307.0
-      ],
-      "map_object_ids": [
-        "osm_way_1173059720"
       ]
     },
     {
@@ -1712,9 +1646,9 @@
         "osm_way_223944205",
         "osm_way_223944209"
       ],
-      "map_feature_ids": [
-        "map-feature-433b548aeb426d69c991",
-        "map-feature-0074058d3d7e5c4ddef9"
+      "map_ids": [
+        "仙林/青春剧场",
+        "仙林/大学生活动中心"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1744,10 +1678,6 @@
         310.0,
         311.0,
         312.0
-      ],
-      "map_object_ids": [
-        "osm_way_223944205",
-        "osm_way_223944209"
       ]
     },
     {
@@ -1761,7 +1691,7 @@
         "observed.BV1934y1g7zT.s029"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -1790,8 +1720,7 @@
         315.0,
         316.0,
         317.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 318.0,
@@ -1806,8 +1735,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1834,9 +1763,6 @@
         320.0,
         321.0,
         322.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -1850,7 +1776,9 @@
         "observed.BV1934y1g7zT.s031"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/战邮广场"
+      ],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -1883,9 +1811,6 @@
         325.0,
         326.0,
         327.0
-      ],
-      "map_object_ids": [
-        "osm_node_10899412245"
       ]
     },
     {
@@ -1899,7 +1824,7 @@
         "observed.BV1934y1g7zT.s032"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -1928,8 +1853,7 @@
         330.0,
         331.0,
         332.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 333.0,
@@ -1944,8 +1868,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -1973,9 +1897,6 @@
         335.0,
         336.0,
         337.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -1989,7 +1910,7 @@
         "observed.BV1934y1g7zT.s034"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -2016,8 +1937,7 @@
         340.0,
         341.0,
         342.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 343.0,
@@ -2032,8 +1952,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -2067,10 +1988,6 @@
         345.0,
         346.0,
         347.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
       ]
     },
     {
@@ -2086,8 +2003,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -2121,10 +2039,6 @@
         350.0,
         351.0,
         352.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
       ]
     },
     {
@@ -2140,8 +2054,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -2171,9 +2085,6 @@
         355.0,
         356.0,
         357.0
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
       ]
     },
     {
@@ -2189,8 +2100,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [
-        "map-feature-650746df0a966446b8ac"
+      "map_ids": [
+        "仙林/北区运动场",
+        "仙林/sports/010"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -2224,10 +2136,6 @@
         360.0,
         361.0,
         362.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859802",
-        "osm_way_225104362"
       ]
     },
     {
@@ -2243,8 +2151,8 @@
       "asset_ids": [
         "osm_way_1281082570"
       ],
-      "map_feature_ids": [
-        "map-feature-66e464a36e411b02c0c4"
+      "map_ids": [
+        "仙林/新体育馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -2278,9 +2186,6 @@
         367.733,
         367.767,
         367.8
-      ],
-      "map_object_ids": [
-        "osm_way_1281082570"
       ]
     },
     {
@@ -2292,7 +2197,7 @@
       "place_label": "片尾标题",
       "place_ids": [],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "non_spatial",
       "observed_connections": [],
       "observed_features": [
@@ -2325,8 +2230,7 @@
         369.967,
         370.0,
         370.033
-      ],
-      "map_object_ids": []
+      ]
     }
   ],
   "validation": {

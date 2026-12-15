@@ -79,7 +79,9 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/南门"
+      ],
       "space_type": "covered_outdoor",
       "observed_features": [
         "两位主持人站在高柱跨空门廊前；只观察外部与铺装。"
@@ -129,9 +131,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1454085437"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -146,7 +145,9 @@
         "observed.BV1jD4y1z7Zu.s002"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/腾飞石"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "航拍腾飞石、两侧车道与入口广场，不能用石头位置替代门廊坐标。"
@@ -171,9 +172,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_node_2357028191"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -190,7 +188,9 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/南门"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "三面旗台、铺装、低位门区与后方高位跨路门廊同框；两者不是同一构筑物。"
@@ -218,9 +218,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1454085437"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -235,7 +232,7 @@
         "observed.BV1jD4y1z7Zu.s004"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "aerial",
       "observed_features": [
         "校外多车道、斑马线与行道树；公交方向来自解说且仅适用于2022，未注册具体市政道路ID。"
@@ -277,7 +274,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -292,7 +288,7 @@
         "observed.BV1jD4y1z7Zu.s005"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "aerial",
       "observed_features": [
         "飞行方向改变；旗台、绿带和双侧车道可见，不能由航拍视线推得全部步行入口。"
@@ -327,7 +323,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -345,7 +340,9 @@
         "osm_way_224938858",
         "osm_way_224938894"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/南门"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "两侧低位门卫房、顶棚、蓝色临时帐篷和闸口；2022临时设施排除现状。"
@@ -381,10 +378,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_224938858",
-        "osm_way_224938894"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -399,7 +392,7 @@
         "observed.BV1jD4y1z7Zu.s007"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "interior",
       "observed_features": [
         "白色方柱、蓝色教室门、光亮地砖、大显示屏；具体教几未读出。"
@@ -425,7 +418,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -440,7 +432,7 @@
         "observed.BV1jD4y1z7Zu.s008"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "semi_outdoor",
       "observed_features": [
         "镜头连续从中庭转向售货机、教室门与开敞庭院；廊道通向中庭可见，门后房间未进入。"
@@ -469,7 +461,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -486,7 +477,7 @@
         "historical.BV1jD4y1z7Zu.s009.part2"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "continuous_walk",
       "observed_features": [
         "连续穿过开敞中庭出口，看见广场、自行车与树林；存在穿行关系，单体ID和楼层未配准。"
@@ -521,7 +512,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -536,7 +526,7 @@
         "observed.BV1jD4y1z7Zu.s010"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_features": [
         "从广场向上看白色横梁、玻璃窗和连廊，再返回主持人；不证明进入教室。"
@@ -573,7 +563,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -588,7 +577,7 @@
         "observed.BV1jD4y1z7Zu.s011"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_features": [
         "大块铺装、路灯、林带与纵深主轴；解说谈学经路但画面并未完整走到食堂，不能照语音虚构路线。"
@@ -642,7 +631,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -660,7 +648,10 @@
         "osm_way_224950590",
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/南门"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "圆形塔楼与跨路横梁可辨认；背景教学楼。"
@@ -686,10 +677,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1454085437",
-        "osm_way_224950590"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -707,7 +694,10 @@
         "osm_way_223699451",
         "osm_way_223699456"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/教1",
+        "仙林/教2"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "台阶式屋顶、组团院落和连廊；仅组团覆盖，视角不是逐层室内测绘。"
@@ -733,10 +723,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223699451",
-        "osm_way_223699456"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -751,7 +737,10 @@
         "observed.BV1jD4y1z7Zu.s014"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/梅苑",
+        "仙林/兰苑"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "主持人、树下停车、自行车；梅苑/兰苑来自解说，具体镜头楼号不可读，仅组团语义绑定。"
@@ -788,10 +777,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_node_11879198157",
-        "osm_node_2327160907"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -812,7 +797,13 @@
         "osm_way_223699452",
         "osm_way_223699454"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/教1",
+        "仙林/教2",
+        "仙林/教3",
+        "仙林/教4",
+        "仙林/教5"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "航拍一组连续阶梯屋顶、庭院、连接廊和道路；音轨谈宿舍/商业街，但画面是教学楼，不按音轨绑定宿舍。"
@@ -934,13 +925,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_155434036",
-        "osm_way_223699451",
-        "osm_way_223699452",
-        "osm_way_223699454",
-        "osm_way_223699456"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -958,7 +942,10 @@
         "osm_way_223699454",
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/教5",
+        "仙林/图书馆"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "镜头升高远望图书馆与树林；前景教学区。"
@@ -990,10 +977,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223699454",
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1010,7 +993,9 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/二食堂"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "经过道路、红绿入口食堂外观逐渐进入画面；不代表地面连续行走。"
@@ -1054,9 +1039,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1073,7 +1055,9 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/二食堂"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "可辨认二食堂矩形正面、楼层窗、入口及广场、斑马线；未进入内部。"
@@ -1113,9 +1097,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1132,7 +1113,9 @@
       "asset_ids": [
         "osm_way_223859784"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/二食堂"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "从正面抬升见屋顶和周边路口；背景图书馆。"
@@ -1166,9 +1149,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859784"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1185,7 +1165,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "高玻璃立面、门前铺装与相邻食堂道路；服务大厅功能由官方解说支持。"
@@ -1215,9 +1197,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1234,7 +1213,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "可读图书馆字样和学生事务服务大厅红字；雨棚、台阶、入口玻璃可观察。"
@@ -1269,9 +1250,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1288,7 +1266,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "interior",
       "observed_features": [
         "绿色柱面、书架、座椅、服务台和玻璃出入口；2022室内陈设排除当前装修。"
@@ -1341,9 +1321,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1362,7 +1339,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "continuous_walk",
       "observed_features": [
         "连续由玻璃门/开敞穿堂走到铺装广场，草坪与自行车区进入视野；底层门厅—前场可达。"
@@ -1418,9 +1397,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1437,7 +1413,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "航拍图书馆对称两翼、玻璃中段、矩形草坪和步行侧路；不等于门内楼层拓扑。"
@@ -1474,9 +1452,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1493,7 +1468,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "连续由广场转向彩虹阶梯、扶手和LIBRARY门头；未上楼进入上层门。"
@@ -1614,9 +1591,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1633,7 +1607,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "外观航拍；纸书数量和楼层用途仅解说，未被镜头逐层验证。"
@@ -1670,9 +1646,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1689,7 +1662,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "主持人在楼梯侧；解说提二至五层用途，画面只支持外部阶梯。"
@@ -1735,9 +1710,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1754,7 +1726,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "草坪、图书馆对称外观，未拍阅览室。"
@@ -1797,9 +1771,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1818,7 +1789,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "continuous_walk",
       "observed_features": [
         "转身/行走由阶梯脚到广场、自行车区、草坪边缘；上层入口与室内未穿行。"
@@ -1875,9 +1848,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1892,7 +1862,9 @@
         "observed.BV1jD4y1z7Zu.s030"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/鼎山"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "山丘、弯曲步道和圆形园林节点；航拍不证明所有步道连通或坡度。"
@@ -1927,9 +1899,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_node_2345199655"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -1946,7 +1915,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "图书馆侧立面、路缘、观光车和山脚植被；2022路线和运营情况不作为当前事实。"
@@ -2027,9 +1998,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2048,7 +2016,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "continuous_walk",
       "observed_features": [
         "地面连续经过停放汽车、树带到道路交叉口；具体路段ID/相机轨迹未配准。"
@@ -2143,9 +2113,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2160,7 +2127,10 @@
         "observed.BV1jD4y1z7Zu.s033"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/战邮广场",
+        "仙林/鼎山"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "曲线园路、林带与战邮广场的几何相邻关系可见，不能当步行轨迹。"
@@ -2198,10 +2168,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_node_10899412245",
-        "osm_node_2345199655"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2216,7 +2182,9 @@
         "observed.BV1jD4y1z7Zu.s034"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/战邮广场"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "红色火鸟、浅色竖向碑体、扇形绿阶和铺装；为2022建成初期状态。"
@@ -2267,9 +2235,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_node_10899412245"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2284,7 +2249,7 @@
         "observed.BV1jD4y1z7Zu.s035"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_features": [
         "蓝色路牌可见鼎山东路、护栏、斑马线、树林和球场背景；南操功能来自解说，未入球场。"
@@ -2683,7 +2648,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2698,7 +2662,7 @@
         "observed.BV1jD4y1z7Zu.s036"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_features": [
         "主持人后为道路/护栏，随后镜头转向路口；2022社团招新使用不作为当前运营事实。"
@@ -2756,7 +2720,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2771,7 +2734,7 @@
         "observed.BV1jD4y1z7Zu.s037"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "aerial",
       "observed_features": [
         "生活区、操场边和树下道路；东门功能由解说支持但具体门体未被这段充分拍清。"
@@ -2820,7 +2783,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2835,7 +2797,7 @@
         "observed.BV1jD4y1z7Zu.s038"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "aerial",
       "observed_features": [
         "树下自行车、两侧宿舍楼，飞行接近食堂；楼号未读取，不能指定宿舍单体。"
@@ -2979,7 +2941,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -2996,7 +2957,9 @@
       "asset_ids": [
         "osm_way_224896131"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/三食堂"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "绿色横向遮阳、正面楼层、屋顶、侧路；未进入餐厅，2022二层翻新仅语音。"
@@ -3229,9 +3192,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_224896131"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3246,7 +3206,7 @@
         "observed.BV1jD4y1z7Zu.s040"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "aerial",
       "observed_features": [
         "官方解说称校医院，门前双侧台阶/坡道及雨棚；无唯一现有map ID对应，待单体配准。"
@@ -3352,7 +3312,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3367,7 +3326,7 @@
         "observed.BV1jD4y1z7Zu.s041"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "continuous_walk",
       "observed_features": [
         "地面连续沿草坪/路边转向白色活动楼，车辆遮挡；校医院自身ID未知。"
@@ -3411,7 +3370,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3428,7 +3386,9 @@
       "asset_ids": [
         "osm_way_223944209"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/大学生活动中心"
+      ],
       "space_type": "continuous_walk",
       "observed_features": [
         "竖向大学生活动中心字样、白墙、红侧墙、玻璃雨棚、台阶和侧路。"
@@ -3549,9 +3509,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223944209"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3569,7 +3526,10 @@
         "osm_way_223944205",
         "osm_way_223944209"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/青春剧场",
+        "仙林/大学生活动中心"
+      ],
       "space_type": "continuous_walk",
       "observed_features": [
         "连续向青春剧场前走，金色竖字、玻璃门、宽阶和高位横梁可见；未进入礼堂。"
@@ -3623,10 +3583,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223944205",
-        "osm_way_223944209"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3643,7 +3599,9 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/体育馆(旧馆)"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "馆前大窗和运动人物图案；临近新馆位置为绿围挡脚手架，当前不得恢复施工状态。"
@@ -3697,9 +3655,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223944208"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3716,7 +3671,9 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/体育馆(旧馆)"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "镜头沿绿围挡、脚手架、塔吊行走；新体育馆仅历史施工场地，不绑定为已完成外观。"
@@ -3748,9 +3705,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223944208"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3767,7 +3721,9 @@
       "asset_ids": [
         "osm_way_223944208"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/体育馆(旧馆)"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "青色屋顶、观众席和标准跑道进入视野；邻新馆工地。"
@@ -3802,9 +3758,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223944208"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3821,7 +3774,9 @@
       "asset_ids": [
         "osm_way_223859802"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/北区运动场"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "操场完整跑道与足球场、看台、外围道路；地面通行方向未连续走验证。"
@@ -3874,9 +3829,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859802"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3891,7 +3843,7 @@
         "observed.BV1jD4y1z7Zu.s048"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "aerial",
       "observed_features": [
         "两侧小门卫、斑马线、树下广场与青教公寓背景；具体门卫ID未配准。"
@@ -3926,7 +3878,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": []
     },
     {
@@ -3949,7 +3900,15 @@
         "osm_way_1173057055",
         "osm_way_1173057056"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+        "仙林/自动化学院、人工智能学院",
+        "仙林/地理与生物信息学院",
+        "仙林/集成电路科学与工程学院",
+        "仙林/工程实验教学部",
+        "仙林/计算机学院、软件学院、网络空间安全学院",
+        "仙林/文科楼"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "学科组团红/橙色立面、天井、道路和裙房；分栋细节在后续镜头。"
@@ -3979,15 +3938,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1173057050",
-        "osm_way_1173057051",
-        "osm_way_1173057052",
-        "osm_way_1173057053",
-        "osm_way_1173057054",
-        "osm_way_1173057055",
-        "osm_way_1173057056"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -4004,7 +3954,9 @@
       "asset_ids": [
         "osm_way_1173057055"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/计算机学院、软件学院、网络空间安全学院"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "可读计算机学院竖向字样、红色门厅、外廊和院落；一楼报告厅为解说，未进入。"
@@ -4045,9 +3997,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1173057055"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -4065,7 +4014,10 @@
         "osm_way_1173057054",
         "osm_way_1173057052"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/工程实验教学部",
+        "仙林/地理与生物信息学院"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "工程训练中心在解说和连续航拍组团上下文中定位；标牌小、隐藏室内未知。"
@@ -4095,10 +4047,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1173057052",
-        "osm_way_1173057054"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -4117,7 +4065,11 @@
         "osm_way_1173057050",
         "osm_way_1173057051"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/文科楼",
+        "仙林/电子与光学工程学院、柔性材料(未来技术)学院",
+        "仙林/自动化学院、人工智能学院"
+      ],
       "space_type": "aerial",
       "observed_features": [
         "文科竖字可见；切回电光/自动化门厅，具体相机位置未配准。"
@@ -4148,11 +4100,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_1173057050",
-        "osm_way_1173057051",
-        "osm_way_1173057056"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -4169,7 +4116,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "叠化切到图书馆前草坪侧，远处玻璃图书馆可辨认；不是学科楼直接连通证据。"
@@ -4208,9 +4157,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -4227,7 +4173,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "图书馆背景、成排行道树、单树、草坪小路和白色立体字装置；2022装置破损/位置不直接推当前。"
@@ -4341,9 +4289,6 @@
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
       ],
-      "map_object_ids": [
-        "osm_way_223859810"
-      ],
       "reference_frame_pts_seconds": []
     },
     {
@@ -4360,7 +4305,9 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/图书馆"
+      ],
       "space_type": "outdoor",
       "observed_features": [
         "结束主持人和草坪背景，没有新增建筑或室内连接。"
@@ -4386,9 +4333,6 @@
       ],
       "uncertainties": [
         "无相机标定/控制点；楼层、房间尺寸和隐藏连接未测量。"
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ],
       "reference_frame_pts_seconds": []
     }

@@ -34,8 +34,7 @@
       "place_label": "宿舍室内导览",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "宿舍室内导览"
@@ -58,8 +57,7 @@
       "place_label": "隔窗高层组团与院落，楼号与位置均无法唯一识别",
       "space_type": "interior_crop",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "隔窗高层组团与院落，楼号与位置均无法唯一识别"

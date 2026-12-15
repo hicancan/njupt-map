@@ -16,8 +16,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .common import CATALOG, ROOT, checksum, read, resolve, write
-from src.map.authored import load_layers
+from .common import BINDINGS, CATALOG, ROOT, checksum, read, resolve, write
+from src.map.authored import load_authored
 
 OUTPUT = ROOT / "build/processing/observations/video-review"
 PTS = re.compile(r"\bn:\s*\d+\s+pts:\s*(-?\d+)\s+pts_time:\s*([\d.eE+-]+)")
@@ -217,7 +217,7 @@ def prepare(sid: str, source: dict, interval: float | None = None, threshold: fl
 
 
 def validate_annotation(annotation: dict, sources: dict, asset_ids: set[str],
-                        map_feature_ids: set[str], place_ids: set[str] | None = None) -> list[str]:
+                        map_ids: set[str], place_ids: set[str] | None = None) -> list[str]:
     errors = []
     sid = annotation.get("source_id")
     source = sources.get(sid)
@@ -256,7 +256,7 @@ def validate_annotation(annotation: dict, sources: dict, asset_ids: set[str],
             errors.append(prefix + "Exclusion requires a reason")
         if segment.get("status") == "unknown" and not segment.get("basis"):
             errors.append(prefix + "Unknown requires an explicit limitation")
-        for field, allowed in (("asset_ids", asset_ids), ("map_object_ids", asset_ids), ("map_feature_ids", map_feature_ids)):
+        for field, allowed in (("asset_ids", asset_ids), ("map_ids", map_ids)):
             for identifier in segment.get(field, []):
                 if identifier not in allowed:
                     errors.append(prefix + f"Unknown {field} reference: {identifier}")
@@ -278,10 +278,18 @@ def validate_annotation(annotation: dict, sources: dict, asset_ids: set[str],
     return errors
 
 
-def _map_ids(column: str) -> set[str]:
-    if column not in {"asset_id", "map_feature_id"}:
-        raise ValueError("Unsupported map identity column")
-    return {feature['properties']['id'] for features in load_layers(ROOT).values() for feature in features}
+def map_records(campus: dict) -> list[dict]:
+    records = [campus["boundary"]]
+    for value in campus.values():
+        if isinstance(value, list):
+            records.extend(value)
+    for building in campus.get("buildings", []):
+        records.extend(building.get("upper_volumes", []))
+    return records
+
+
+def map_ids(campus: dict) -> set[str]:
+    return {record["asset_id"] for record in map_records(campus)}
 
 
 def main() -> None:
@@ -298,11 +306,11 @@ def main() -> None:
     args = parser.parse_args()
     sources = read(CATALOG)["sources"]
     if args.validate:
-        assets = _map_ids("asset_id")
+        assets = {asset["asset_id"] for asset in read(BINDINGS)["bindings"]}
         places = None
         if args.places:
             places = set(read(args.places)["places"])
-        errors = validate_annotation(read(args.validate), sources, assets, _map_ids("map_feature_id"), places)
+        errors = validate_annotation(read(args.validate), sources, assets, map_ids(load_authored(ROOT)), places)
         print(json.dumps({"valid": not errors, "errors": errors}, ensure_ascii=False, indent=2))
         raise SystemExit(bool(errors))
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):

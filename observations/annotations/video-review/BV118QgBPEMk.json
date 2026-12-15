@@ -48,7 +48,7 @@
       "place_label": "K组团红灰宿舍立面，未交付时期",
       "space_type": "outdoor_building",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV118QgBPEMk.s001"
       ],
@@ -65,7 +65,6 @@
         "具体K单体楼号不明",
         "拍摄日未知"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         2.0,
         4.0
@@ -93,7 +92,7 @@
       "place_label": "K组团高位跨栋连接体和低层红色玻璃门厅",
       "space_type": "outdoor_building",
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [
         "observed.BV118QgBPEMk.s002"
       ],
@@ -111,7 +110,6 @@
         "空中连接体是否通行廊道未确认，不能写为可通行连接",
         "不将6个模型序号猜成实际两栋"
       ],
-      "map_object_ids": [],
       "reference_frame_pts_seconds": [
         7.0,
         9.0
@@ -136,7 +134,9 @@
       "asset_ids": [
         "njupt_k_dining_04"
       ],
-      "map_feature_ids": [],
+      "map_ids": [
+        "仙林/南四食堂"
+      ],
       "place_ids": [
         "observed.BV118QgBPEMk.s003"
       ],
@@ -152,9 +152,6 @@
       "uncertainties": [
         "第四食堂识别需补反向视角配准",
         "字幕把全体叫宿舍不应替代建筑功能核验"
-      ],
-      "map_object_ids": [
-        "njupt_k_dining_04"
       ],
       "reference_frame_pts_seconds": [
         11.0,

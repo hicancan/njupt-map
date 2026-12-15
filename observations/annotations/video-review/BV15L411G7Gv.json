@@ -34,8 +34,7 @@
       "place_label": "桃苑宿舍室内导览",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "桃苑宿舍室内导览"
@@ -58,8 +57,7 @@
       "place_label": "室内阳台朝外，近处小砖和栏杆、远处道路与树冠",
       "space_type": "interior_crop",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内阳台朝外，近处小砖和栏杆、远处道路与树冠"
@@ -82,8 +80,7 @@
       "place_label": "室内盥洗设施、窗外未识别楼体及片尾",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内盥洗设施、窗外未识别楼体及片尾"

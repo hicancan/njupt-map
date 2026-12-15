@@ -72,8 +72,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
+      "map_ids": [
+        "仙林/南门"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -111,9 +111,6 @@
         8.767,
         8.8,
         8.833
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
       ]
     },
     {
@@ -129,8 +126,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
+      "map_ids": [
+        "仙林/南门"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -165,9 +162,6 @@
         10.0,
         11.0,
         12.0
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
       ]
     },
     {
@@ -185,8 +179,8 @@
       "asset_ids": [
         "osm_way_1454085437"
       ],
-      "map_feature_ids": [
-        "map-feature-c0c46fab7fac5ffdbae1"
+      "map_ids": [
+        "仙林/南门"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -237,9 +231,6 @@
         24.0,
         25.0,
         26.0
-      ],
-      "map_object_ids": [
-        "osm_way_1454085437"
       ]
     },
     {
@@ -257,8 +248,9 @@
       "asset_ids": [
         "osm_way_224950590"
       ],
-      "map_feature_ids": [
-        "map-feature-dd9300c159622a9d089e"
+      "map_ids": [
+        "仙林/圆楼",
+        "仙林/waters/001"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -307,10 +299,6 @@
         31.0,
         32.0,
         33.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859823",
-        "osm_way_224950590"
       ]
     },
     {
@@ -324,7 +312,7 @@
         "observed.BV1YA1kBnEE7.s005"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -375,8 +363,7 @@
         40.0,
         41.0,
         42.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 43.0,
@@ -389,7 +376,7 @@
         "observed.BV1YA1kBnEE7.s006"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -430,8 +417,7 @@
         55.0,
         56.0,
         57.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 58.0,
@@ -447,7 +433,7 @@
         "observed.BV1YA1kBnEE7.label.4f16b307e453"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [
         {
@@ -502,8 +488,7 @@
         64.667,
         64.7,
         64.733
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 64.767,
@@ -516,7 +501,7 @@
         "observed.BV1YA1kBnEE7.s008"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -558,8 +543,7 @@
         67.933,
         67.967,
         68.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 68.033,
@@ -572,7 +556,7 @@
         "observed.BV1YA1kBnEE7.s009"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -624,8 +608,7 @@
         69.967,
         70.0,
         71.0
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 72.0,
@@ -638,7 +621,7 @@
         "observed.BV1YA1kBnEE7.s010"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -685,8 +668,7 @@
         89.3,
         89.333,
         89.367
-      ],
-      "map_object_ids": []
+      ]
     },
     {
       "start_seconds": 89.4,
@@ -701,8 +683,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [],
@@ -758,9 +740,6 @@
         110.867,
         110.9,
         110.933
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -778,8 +757,8 @@
       "asset_ids": [
         "osm_way_223859810"
       ],
-      "map_feature_ids": [
-        "map-feature-7259862f1bce66ca6450"
+      "map_ids": [
+        "仙林/图书馆"
       ],
       "space_type": "outdoor",
       "observed_connections": [
@@ -830,9 +809,6 @@
         121.0,
         122.0,
         123.0
-      ],
-      "map_object_ids": [
-        "osm_way_223859810"
       ]
     },
     {
@@ -846,7 +822,7 @@
         "observed.BV1YA1kBnEE7.s013"
       ],
       "asset_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "space_type": "outdoor",
       "observed_connections": [],
       "observed_features": [
@@ -879,8 +855,7 @@
         128.0,
         129.0,
         130.0
-      ],
-      "map_object_ids": []
+      ]
     }
   ],
   "validation": {

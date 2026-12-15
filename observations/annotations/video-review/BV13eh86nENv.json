@@ -34,8 +34,7 @@
       "place_label": "视频标题所指旧西门周边商业街：连续沿街店铺、树木和车道。无现仙林西门校名、门柱或门体可定位。",
       "space_type": "outdoor_street",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "视频标题所指旧西门周边商业街：连续沿街店铺、树木和车道。无现仙林西门校名、门柱或门体可定位。"

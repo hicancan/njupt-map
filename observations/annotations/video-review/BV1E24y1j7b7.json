@@ -33,15 +33,11 @@
       "eligibility": "excluded_historical",
       "place_label": "南门圆楼与超长的矩形架空门廊；门廊下可看到柱和远侧校园",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门",
         "仙林/圆楼"
       ],
-      "map_object_ids": [
-        "仙林/南门",
-        "仙林/圆楼"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南门圆楼与超长的矩形架空门廊；门廊下可看到柱和远侧校园"
@@ -90,13 +86,10 @@
       "eligibility": "excluded_historical",
       "place_label": "南门中轴内侧广场及教学簇背景，只作入口关系",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/南门"
       ],
-      "map_object_ids": [
-        "仙林/南门"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "南门中轴内侧广场及教学簇背景，只作入口关系"
@@ -143,8 +136,7 @@
       "place_label": "邮政绿植/主题林园路与现场题刻",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "邮政绿植/主题林园路与现场题刻"
@@ -172,8 +164,7 @@
       "place_label": "夜间商业餐饮铺面，不能独立指认门头",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "夜间商业餐饮铺面，不能独立指认门头"
@@ -199,13 +190,10 @@
       "eligibility": "excluded_historical",
       "place_label": "二食堂远景横向正面及广场步道，幕墙开间可见",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/二食堂"
       ],
-      "map_object_ids": [
-        "仙林/二食堂"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "二食堂远景横向正面及广场步道，幕墙开间可见"
@@ -252,8 +240,7 @@
       "place_label": "室内用餐与食物，不作外观",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "室内用餐与食物，不作外观"
@@ -276,8 +263,7 @@
       "place_label": "花地与宿舍组团远景；无楼号和整栋立面",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "花地与宿舍组团远景；无楼号和整栋立面"
@@ -304,13 +290,10 @@
       "eligibility": "excluded_historical",
       "place_label": "沿鼎山一侧的道路、草坡与路边由近至远的树",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "沿鼎山一侧的道路、草坡与路边由近至远的树"
@@ -348,13 +331,10 @@
       "eligibility": "excluded_historical",
       "place_label": "鼎山草地、树冠与图书馆相对位置",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山"
       ],
-      "map_object_ids": [
-        "仙林/鼎山"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "鼎山草地、树冠与图书馆相对位置"
@@ -401,8 +381,7 @@
       "place_label": "教学簇的局部通道和广场柱廊，只作布局语境",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "教学簇的局部通道和广场柱廊，只作布局语境"
@@ -430,8 +409,7 @@
       "place_label": "理学楼等设施的高竖窗与独栋间隔，部分遮挡",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "理学楼等设施的高竖窗与独栋间隔，部分遮挡"
@@ -459,8 +437,7 @@
       "place_label": "红柱、青色弧篷与停自行车的前坪，未唯一识别独立资产",
       "space_type": "outdoor",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "红柱、青色弧篷与停自行车的前坪，未唯一识别独立资产"
@@ -488,8 +465,7 @@
       "place_label": "宿舍楼内通道，不作外观",
       "space_type": "interior",
       "asset_ids": [],
-      "map_object_ids": [],
-      "map_feature_ids": [],
+      "map_ids": [],
       "place_ids": [],
       "observed_features": [
         "宿舍楼内通道，不作外观"
@@ -511,13 +487,10 @@
       "eligibility": "excluded_historical",
       "place_label": "图书馆西向斜视的连续开间、玻璃主楼和一侧台阶",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/图书馆"
       ],
-      "map_object_ids": [
-        "仙林/图书馆"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "图书馆西向斜视的连续开间、玻璃主楼和一侧台阶"
@@ -563,15 +536,11 @@
       "eligibility": "excluded_historical",
       "place_label": "鼎山草坪及图书馆前地面活动，地标只见部分",
       "space_type": "outdoor",
-      "asset_ids": [
+      "asset_ids": [],
+      "map_ids": [
         "仙林/鼎山",
         "仙林/图书馆"
       ],
-      "map_object_ids": [
-        "仙林/鼎山",
-        "仙林/图书馆"
-      ],
-      "map_feature_ids": [],
       "place_ids": [],
       "observed_features": [
         "鼎山草坪及图书馆前地面活动，地标只见部分"
