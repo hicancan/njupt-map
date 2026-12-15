@@ -5,7 +5,7 @@ import argparse
 from pathlib import Path
 
 from twinview_compile.compiler import compile_scene, load_json
-from ..map.authored import M_TO_WGS, ROOT, _local, load_layers, origin_of
+from ..map.authored import M_TO_WGS, ROOT, project_local, load_layers, origin_of
 from ..map.openings import scene_openings
 from ..map.storey_levels import storey_layout
 from .ground import mapped_terrain
@@ -30,7 +30,7 @@ def main():
     layers['doors'] = scene_openings(layers)
     forms = load_json(ROOT / 'map' / 'layers' / 'building_forms.geojson')['features']
     origin = origin_of(layers)
-    local = lambda geometry: _local(geometry, origin)
+    local = lambda geometry: project_local(geometry, origin)
     datum = load_json(TWIN / 'landscape' / 'vertical-datum.json')
 
     def terrain_builder(area, rules):

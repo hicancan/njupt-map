@@ -17,7 +17,7 @@ from PIL import Image
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
-from src.map.authored import ROOT, _local, load_layers, origin_of
+from src.map.authored import ROOT, project_local, load_layers, origin_of
 from twinview_compile.compare import _project, measure, packed_silhouette, reference_masks
 from twinview_compile.pack import COARSE, load_pack, read_packed_section
 
@@ -80,9 +80,9 @@ def review(packdir, emit=None):
     origin = origin_of(layers)
     if np.max(np.abs(origin - np.array(manifest['origin_easting_northing']))) > .002:
         raise ValueError('Pack and authorship horizontal origins differ')
-    forms = {f['properties']['id']:(f['properties'],_local(shape(f['geometry']),origin))
+    forms = {f['properties']['id']:(f['properties'],project_local(shape(f['geometry']),origin))
              for f in read(ROOT/'map/layers/building_forms.geojson')['features']}
-    cores = {f['properties']['id']:_local(shape(f['geometry']),origin) for f in layers['cores']}
+    cores = {f['properties']['id']:project_local(shape(f['geometry']),origin) for f in layers['cores']}
     cfg = read(ROOT/'twin/buildings/教4.json')
     lock = read(ROOT/'bindings/terrain/frame-datum-lock.json')['cameras'][f'{CLIP}-31']
     shift = lock['camera_z_shift_m']

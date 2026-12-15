@@ -10,7 +10,7 @@ import numpy as np,sys,json,math,hashlib
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import shapely as s
 from shapely.geometry import Point,LineString,Polygon,shape
-from src.map.authored import ROOT,_local,load_layers,origin_of
+from src.map.authored import ROOT,project_local,load_layers,origin_of
 from twinview_compile.pack import load_pack,read_packed_section
 from twinview_compile.regional_water import water_contour
 root=Path(sys.argv[1]);raw=s.from_wkb(Path(sys.argv[2]).read_bytes());m,b=load_pack(root);ms,v,ix,objects=read_packed_section(b,m['eager'])
@@ -22,7 +22,7 @@ for tx,ty,tz,*more in objects:
  xy=v['p'][off:off+n,:2].astype(np.float64)*step+[tx,ty]
  parts.append(s.coverage_union_all(s.polygons(xy[ix[i:i+nn].reshape(-1,3)])))
 real=s.union_all(parts);bm=real.boundary;src=raw.boundary
-lay=load_layers(ROOT);o=origin_of(lay);pr=lambda g:_local(g,o)
+lay=load_layers(ROOT);o=origin_of(lay);pr=lambda g:project_local(g,o)
 grade=json.loads((ROOT/'map/terrain-grade.json').read_bytes());aw=s.union_all([pr(shape(f['geometry'])) for f in lay['waters']]);w=s.union_all([water_contour(pr(shape(f['geometry'])),retaining=f['properties']['id'] in grade.get('lake_relief',{})) for f in lay['waters']]);wet=w.union(aw)
 features=[]
 for layer in ('buildings','waters','context_buildings'):

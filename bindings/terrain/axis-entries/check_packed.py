@@ -9,7 +9,7 @@ from shapely.geometry import shape
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from src.map.authored import _local,load_layers,origin_of
+from src.map.authored import project_local,load_layers,origin_of
 from src.twin.ground import mapped_terrain
 from twinview_compile.pack import COARSE, load_pack, read_packed_section
 
@@ -51,7 +51,7 @@ def main():
     def high(point):
         v=column(point)
         return v[0] if v else None
-    L=load_layers(ROOT); orig=origin_of(L); local=lambda g:_local(g,orig)
+    L=load_layers(ROOT); orig=origin_of(L); local=lambda g:project_local(g,orig)
     c=local(shape(L['campuses'][0]['geometry']));rules=json.loads((ROOT/'twin/landscape/ground.json').read_bytes())
     T,_=mapped_terrain(ROOT/'map',L,local,c.buffer(250),water_styles=rules['lake_relief'])
     results={}; ok=True

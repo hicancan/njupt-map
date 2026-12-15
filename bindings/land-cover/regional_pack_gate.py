@@ -22,7 +22,7 @@ from shapely.geometry.polygon import orient
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from src.twin.pack import load_pack, read_packed_section
 from surface_roles import is_authoritative, surface_role
 from twinview_compile.regional_water import Body, partition, water_contour
@@ -53,7 +53,7 @@ def physical_refs():
     bodies, crest, original = [], {}, {}
     for f in layers["waters"]:
         key = f["properties"]["id"]
-        original[key] = _local(shape(f["geometry"]), origin)
+        original[key] = project_local(shape(f["geometry"]), origin)
         geo = water_contour(original[key], retaining=key in retaining)
         row = by_id[key]
         z = row["water_level_m"] - datum
@@ -135,7 +135,7 @@ def near_water_delta(old_scene, new_scene, bodies):
     """
     layers=load_layers(ROOT)
     origin=origin_of(layers)
-    clip=_local(shape(layers["campuses"][0]["geometry"]),origin).buffer(250)
+    clip=project_local(shape(layers["campuses"][0]["geometry"]),origin).buffer(250)
     keys, refs = [], []
     for b in bodies:
         g=b.polygon.intersection(clip)

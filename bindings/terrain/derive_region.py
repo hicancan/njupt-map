@@ -16,7 +16,7 @@ from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -39,9 +39,9 @@ def build(root, cache, gdal_python):
     origin = origin_of(layers)
     tile_m, step_m = 256, 32
     needed = ('campuses','buildings','context_buildings','ways','waters','greens','sports','surfaces')
-    coords = [get_coordinates(_local(shape(f['geometry']),origin)) for k in needed for f in layers[k] if f.get('geometry')]
+    coords = [get_coordinates(project_local(shape(f['geometry']),origin)) for k in needed for f in layers[k] if f.get('geometry')]
     core = math.ceil(np.max(np.abs(np.concatenate(coords)))/tile_m)*tile_m
-    campus = _local(shape(layers['campuses'][0]['geometry']),origin)
+    campus = project_local(shape(layers['campuses'][0]['geometry']),origin)
     z,start,rows,exposure=choose(root,paths,origin,campus,core,tile_m,step_m,gdal_python)
     quant_m=.1
     q = np.rint(z/quant_m)

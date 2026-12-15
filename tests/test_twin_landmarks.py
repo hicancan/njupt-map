@@ -33,14 +33,14 @@ def test_long_chord_splits_an_arc_that_crosses_first_vertex():
 
 def test_hero_planting_is_deterministic_and_keeps_spatial_clearances():
     from collections import Counter
-    from src.map.authored import _local, load_layers
+    from src.map.authored import project_local, load_layers
     from src.twin.__main__ import origin_of
     from twinview_compile.planting import plant, planting_zones
 
     root = Path(__file__).resolve().parents[1]
     layers = load_layers(root)
     origin = origin_of(layers)
-    def local(g): return _local(g, origin)
+    def local(g): return project_local(g, origin)
     campus = local(shape(layers['campuses'][0]['geometry']))
     def read(name):
         return json.loads((root / f'twin/landscape/{name}.json').read_text())

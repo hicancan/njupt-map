@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 from shapely.geometry import LineString, Polygon, box, shape
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from src.twin.ground import mapped_terrain, tiles
 from twinview_compile.mesh import Part
@@ -116,7 +116,7 @@ class TerrainTests(unittest.TestCase):
             self.assertNotIn('source',prop)
         layers = load_layers(ROOT)
         origin = origin_of(layers)
-        local = lambda g:_local(g,origin)
+        local = lambda g:project_local(g,origin)
         datum_info = json.loads((ROOT/'twin/landscape/vertical-datum.json').read_bytes())
         model = Terrain.load(path, local, datum_info=datum_info)
         self.assertAlmostEqual(model.ground(0.,0.),0.,places=8)

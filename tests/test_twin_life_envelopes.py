@@ -8,7 +8,7 @@ from shapely import affinity
 from shapely.geometry import Polygon, box, shape
 from shapely.ops import unary_union
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import load_json, origin_of
 from twinview_compile.building import Built, anchored_roof_equipment, build
 from twinview_compile.public_halls import front_plane, roof_arc
@@ -27,7 +27,7 @@ def campus():
         p = row['properties']
         if p['building'] not in subjects:
             continue
-        g = _local(shape(row['geometry']),origin)
+        g = project_local(shape(row['geometry']),origin)
         forms.setdefault(p['building'],{})[p['id']] = [
             (q,p['base'],p['top']) for q in getattr(g,'geoms',[g])]
     rec = {row['properties']['id']:row['properties'] for row in layers['buildings']}

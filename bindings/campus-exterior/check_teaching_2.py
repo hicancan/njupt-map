@@ -17,7 +17,7 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from src.map.storey_levels import storey_layout
 from twinview_compile.building import Built, CAP_M, facades
 from twinview_compile.compare import _project
@@ -34,7 +34,7 @@ def load(path):
 def collect(root=ROOT):
     layers = load_layers(root)
     origin = origin_of(layers)
-    local = lambda feature: _local(shape(feature['geometry']), origin)
+    local = lambda feature: project_local(shape(feature['geometry']), origin)
     all_forms = load(root / 'map/layers/building_forms.geojson')['features']
     forms = {f['properties']['id']: f for f in all_forms if f['properties']['building'] == BID}
     g = load(root / 'twin/buildings/教2.json')

@@ -4,7 +4,7 @@ import unittest
 
 from shapely.geometry import shape
 
-from src.map.authored import ROOT, _local, load_layers, origin_of
+from src.map.authored import ROOT, project_local, load_layers, origin_of
 
 
 class TeachingOneEntrance(unittest.TestCase):
@@ -13,7 +13,7 @@ class TeachingOneEntrance(unittest.TestCase):
         check = runpy.run_path(str(verify))['entrance_check']
         layers = load_layers(ROOT)
         origin = origin_of(layers)
-        entrances, delta = check(layers, lambda f: _local(shape(f['geometry']), origin))
+        entrances, delta = check(layers, lambda f: project_local(shape(f['geometry']), origin))
         self.assertEqual(len(entrances), 3)
         self.assertEqual(delta['removed'], 1)
         self.assertEqual(delta['added'], 0)

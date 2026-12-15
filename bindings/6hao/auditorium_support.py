@@ -15,7 +15,7 @@ import numpy as np
 from shapely.geometry import Point, shape
 from shapely.ops import transform
 
-from src.map.authored import WGS_TO_M, _local, load_layers, origin_of
+from src.map.authored import WGS_TO_M, project_local, load_layers, origin_of
 from src.map.indoor_nav import MAX_GRADE_GAP_M
 from src.twin.ground import mapped_terrain
 
@@ -36,7 +36,7 @@ def grade_audit(root=ROOT):
     registry = {f["properties"]["id"]: f for f in layers["entrances"] if f["properties"]["parent"] == building_id}
     foyer_entry = next(k for k in registry if k.split("/")[-1] == "02")
     terrain_xy_origin = origin_of(layers)
-    local = lambda geom: _local(geom, terrain_xy_origin)
+    local = lambda geom: project_local(geom, terrain_xy_origin)
     local_floor = local(shape(building["geometry"]))
     campus = local(shape(layers["campuses"][0]["geometry"]))
     terrain, _ = mapped_terrain(root / "map", layers, local, campus.buffer(250.))

@@ -63,14 +63,14 @@ def layouts(site):
 
 def run(site,pack):
     roads,paved = layouts(site)
-    from src.map.authored import _local,load_layers,origin_of
+    from src.map.authored import project_local,load_layers,origin_of
     from twinview_compile.pack import load_pack,read_packed_section
     layers = load_layers(site)
     origin = origin_of(layers)
     m,blob = load_pack(pack)
     if np.max(np.abs(np.array(origin)-np.array(m["origin_easting_northing"])))>.001:
         raise ValueError("mismatched source and scene origin")
-    full = {layer:union_all([_local(shape(f["geometry"]),origin) for f in layers[layer]])
+    full = {layer:union_all([project_local(shape(f["geometry"]),origin) for f in layers[layer]])
             for layer in ("waters","greens")}
     measures = {"grass":[],"water":[]}
     mat_idx = {i:v["id"] for i,v in enumerate(m["materials"]) if v["id"] in measures}

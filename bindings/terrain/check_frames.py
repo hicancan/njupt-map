@@ -17,7 +17,7 @@ from shapely.geometry import LineString, shape
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import origin_of
 from src.twin.ground import mapped_terrain
 from src.twin.compare import _project
@@ -56,7 +56,7 @@ def published_first(path,local,digest):
 def project_cases(first_path=None):
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    geom = lambda g:_local(g,origin)
+    geom = lambda g:project_local(g,origin)
     local = lambda f:geom(shape(f['geometry']))
     area = local(layers['campuses'][0]).buffer(250.)
     terrain, _ = mapped_terrain(ROOT/'map',layers,geom,area)

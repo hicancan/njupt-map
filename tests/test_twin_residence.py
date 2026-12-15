@@ -165,7 +165,7 @@ class ResidenceTests(unittest.TestCase):
             self.assertTrue(all(abs(v.x-p.x)>width+p.params['w_m']/2 for p in bays))
 
     def test_real_family_scope_and_every_solar_footprint(self):
-        from src.twin.__main__ import load_layers, origin_of, _local
+        from src.twin.__main__ import load_layers, origin_of, project_local
         layers=load_layers(ROOT)
         origin=origin_of(layers)
         records={f['properties']['id']:f['properties'] for f in layers['buildings']}
@@ -174,7 +174,7 @@ class ResidenceTests(unittest.TestCase):
         for f in read(ROOT/'map/layers/building_forms.geojson')['features']:
             p=f['properties']
             if p['building'] in grammars:
-                masses[p['building']].append((_local(shape(f['geometry']),origin),p['base'],p['top']))
+                masses[p['building']].append((project_local(shape(f['geometry']),origin),p['base'],p['top']))
         banks=Counter()
         orange=[]
         for bid,g in grammars.items():

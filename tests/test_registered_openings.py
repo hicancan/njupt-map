@@ -81,7 +81,7 @@ class RegisteredOpeningsTest(unittest.TestCase):
         eid = self.entry['properties']['id']
         public = {'entrances':{eid:0},'nodes':[[5,0]]}
         with (patch('src.map.indoor_nav.origin_of',return_value=(0,0)),
-              patch('src.map.indoor_nav._local',side_effect=lambda g,o:g),
+              patch('src.map.indoor_nav.project_local',side_effect=lambda g,o:g),
               patch('src.map.indoor_nav.WGS_TO_M',side_effect=lambda x,y:(x,y)),
               patch('src.map.indoor_nav.mapped_terrain',return_value=(terrain,[]))):
             open_plan = plan_inputs(l, public, None)

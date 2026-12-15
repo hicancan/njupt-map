@@ -17,7 +17,7 @@ from shapely.geometry import Point, Polygon, box, shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import M_TO_WGS, WGS_TO_M, _local, load_layers
+from src.map.authored import M_TO_WGS, WGS_TO_M, project_local, load_layers
 
 TILE_SHA256 = 'a630f65dd4c957f56ce2c6d1263156bb625dbf71949cd8f58f272ed43eae465b'
 DSM_LAKES = ('仙林/waters/001', '仙林/waters/005', '仙林/waters/006', '仙林/waters/012')
@@ -78,9 +78,9 @@ def derive(root, tiff):
         raise ValueError('unexpected elevation tile edition or checksum')
     layers = load_layers(root)
     boundary = shape(layers['campuses'][0]['geometry'])
-    ideal = _local(boundary, [0.,0.]).centroid
+    ideal = project_local(boundary, [0.,0.]).centroid
     origin = [round(ideal.x,3),round(ideal.y,3)]
-    local = lambda f: _local(shape(f['geometry']), origin)
+    local = lambda f: project_local(shape(f['geometry']), origin)
     campus = local(layers['campuses'][0])
     greens = {f['properties']['id']:local(f) for f in layers['greens']}
     hill = greens['仙林/greens/018']

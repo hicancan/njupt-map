@@ -14,7 +14,7 @@ from shapely.geometry import Point, Polygon, shape
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from src.map.authored import _local,load_layers,origin_of
+from src.map.authored import project_local,load_layers,origin_of
 from src.twin.ground import mapped_terrain
 from twinview_compile.pack import COARSE,load_pack,read_packed_section
 from twinview_compile.paving import build_paving
@@ -24,7 +24,7 @@ def metrics(pack):
     m,b=load_pack(pack)
     tables,vertices,indices,instances=read_packed_section(b,m['eager'])
     terrain_shapes=[]; tris=[]; materials=[]
-    local_xy=origin_of(layers:=load_layers(ROOT)); local=lambda g:_local(g,local_xy)
+    local_xy=origin_of(layers:=load_layers(ROOT)); local=lambda g:project_local(g,local_xy)
     ldir=ROOT/'twin/landscape'
     rule=json.loads((ldir/'ground.json').read_bytes())
     entries=json.loads((ldir/'forecourts.json').read_bytes())

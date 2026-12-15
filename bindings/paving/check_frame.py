@@ -10,7 +10,7 @@ from shapely.geometry import LineString, shape
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from src.twin.ground import mapped_terrain
 from src.twin.compare import _project
 
@@ -28,7 +28,7 @@ def reproject():
     lock=locks['cameras'][s['camera']]
     assert hashlib.sha256(c).hexdigest()==lock['camera_sha256']
     cam=json.loads(c);cam['position'][2]+=lock['camera_z_shift_m']
-    l=load_layers(ROOT);o=origin_of(l);local=lambda g:_local(g,o)
+    l=load_layers(ROOT);o=origin_of(l);local=lambda g:project_local(g,o)
     area=local(shape(l['campuses'][0]['geometry'])).buffer(250)
     terrain,_=mapped_terrain(ROOT/'map',l,local,area)
     g=local(shape(next(f['geometry'] for f in l[s['layer']] if f['properties']['id']==s['target'])))

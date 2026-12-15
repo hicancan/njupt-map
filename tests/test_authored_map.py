@@ -5,6 +5,7 @@ from PIL import Image
 from shapely.geometry import shape
 
 from src.map import build_authored
+from src.map.authored import SOURCE
 
 
 class AuthoredMapTest(unittest.TestCase):
@@ -15,7 +16,7 @@ class AuthoredMapTest(unittest.TestCase):
         context = read(out / 'checks.json')['basemap_context']
         self.assertTrue(context['passed'])
         self.assertTrue(all(margin >= 300 for margin in context['margins_m']))
-        for feature in read(build_authored.AUTHOR / 'campuses.geojson')['features']:
+        for feature in read(SOURCE / 'campuses.geojson')['features']:
             xmin, ymin, xmax, ymax = shape(feature['geometry']).bounds
             left, bottom, right, top = context['preview']['bounds']
             self.assertTrue(left <= xmin < xmax <= right and bottom <= ymin < ymax <= top)

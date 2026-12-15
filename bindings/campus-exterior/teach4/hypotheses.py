@@ -6,7 +6,7 @@ import math
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
-from src.map.authored import ROOT, _local, load_layers, origin_of
+from src.map.authored import ROOT, project_local, load_layers, origin_of
 
 BID='仙林/教4'
 PROBES=(('west6','188','6/楼梯1'), ('east6','188','6/楼梯2'), ('east5','187','5/楼梯8'))
@@ -14,7 +14,7 @@ PROBES=(('west6','188','6/楼梯1'), ('east6','188','6/楼梯2'), ('east5','187'
 
 def proposals():
     layers=load_layers(ROOT); origin=origin_of(layers)
-    local=lambda f:_local(shape(f['geometry']),origin)
+    local=lambda f:project_local(shape(f['geometry']),origin)
     data=json.loads((ROOT/'map/layers/building_forms.geojson').read_bytes())['features']
     forms={f['properties']['id'].rsplit('/',1)[-1]:local(f) for f in data
            if f['properties'].get('building')==BID and f['properties']['base']==0}

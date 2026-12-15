@@ -15,7 +15,7 @@ from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 from twinview_compile.regional_water import Body, from_layers, partition
 from twinview_compile.terrain import Terrain
 
@@ -28,7 +28,7 @@ def make():
     layers = load_layers(ROOT)
     o = origin_of(layers)
     def local(g):
-        return _local(g, o)
+        return project_local(g, o)
     levels = Terrain.load(ROOT/"map/layers/terrain.geojson", local)
     authored = {f["properties"]["id"]: local(shape(f["geometry"])) for f in layers["waters"]}
     source_file = ROOT/"observations/providers/osm/仙林/regional-cover-20261204.geojson"

@@ -4,7 +4,7 @@ import unittest
 
 from shapely.geometry import Point, box, mapping
 
-from src.map.authored import ROOT, load_layers, _local
+from src.map.authored import ROOT, load_layers, project_local
 from src.map.place_levels import contained, resolved_place_parents
 from src.map.build_authored import routing_target_id
 from src.twin.__main__ import origin_of
@@ -53,7 +53,7 @@ class PlaceLevelTests(unittest.TestCase):
             self.assertEqual(routing_target_id(c['place'],lookup),b)
         self.assertEqual(parents['仙林/三食堂库迪咖啡'], '仙林/三食堂/2')
         records={f['properties']['id']:f for f in layers['buildings']}
-        origin=origin_of(layers);local=lambda g:_local(g,origin)
+        origin=origin_of(layers);local=lambda g:project_local(g,origin)
         yes=located_places(layers,records,{}, {},local)
         anchors={i['id']:i for i in yes}
         self.assertTrue(set(expected).issubset(anchors))

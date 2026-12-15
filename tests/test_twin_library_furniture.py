@@ -6,7 +6,7 @@ import pytest
 from shapely.geometry import Point, Polygon, shape
 from shapely import union_all
 
-from src.map.authored import _local, load_layers
+from src.map.authored import project_local, load_layers
 from src.twin.__main__ import load_json, origin_of
 from twinview_compile.forecourt import layout as forecourts, selected
 from src.twin.ground import tiles
@@ -22,7 +22,7 @@ LETTERS = sign_alphabet(load_json(ROOT/'twin/vocabulary/site-signs.json'))
 def context():
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    local = lambda g:_local(g,origin)
+    local = lambda g:project_local(g,origin)
     read = lambda path:load_json(ROOT/'twin/landscape'/path)
     ground,entries = read('ground.json'),read('forecourts.json')
     plaza,beds = forecourts(layers,local,entries,ground)

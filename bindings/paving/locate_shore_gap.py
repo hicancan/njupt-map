@@ -16,7 +16,7 @@ from pathlib import Path
 from shapely import from_wkb
 from shapely.geometry import LineString, Point, shape
 
-from src.map.authored import _local, load_layers, origin_of
+from src.map.authored import project_local, load_layers, origin_of
 
 
 def sha(path):
@@ -46,7 +46,7 @@ def locate(root, pack, survey, water_id, group, expected_dry=None):
     if manifest["crs"] != "EPSG:32650" or list(manifest["origin_easting_northing"]) != origin:
         raise ValueError("the map origin and the probed pack must agree")
     feature, = [f for f in layers["waters"] if f["properties"]["id"] == water_id]
-    water = _local(shape(feature["geometry"]), origin)
+    water = project_local(shape(feature["geometry"]), origin)
     expected = from_wkb(expected_dry.read_bytes()) if expected_dry else None
     gaps = []
     for miss in probe["contacts"][group]["dry_voids_over_10um"]:

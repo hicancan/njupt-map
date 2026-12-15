@@ -15,7 +15,7 @@ uv sync --locked
 
 ```powershell
 uv run python src/map/format_geojson.py --check
-uv run python src/map/build_authored.py
+uv run python -m src.map.build_authored
 uv run python -m src.observations.validate --hashes
 uv run python -m src.blender.sync
 ```
@@ -62,7 +62,7 @@ uv run python -m src.blender.sync
 
 ```powershell
 uv run python src/map/format_geojson.py --check
-uv run python src/map/build_authored.py
+uv run python -m src.map.build_authored
 
 uv run python -m src.observations.validate --public
 uv run python -m unittest discover -s tests -p 'test_*.py'

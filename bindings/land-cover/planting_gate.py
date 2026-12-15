@@ -22,11 +22,11 @@ def main():
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root))
     from src.twin.__main__ import main as compile_map
-    from src.map.authored import _local, load_layers, origin_of
+    from src.map.authored import project_local, load_layers, origin_of
 
     layers = load_layers(root)
     origin = origin_of(layers)
-    greens = [(_local(shape(f["geometry"]), origin), f["properties"]) for f in layers["greens"]]
+    greens = [(project_local(shape(f["geometry"]), origin), f["properties"]) for f in layers["greens"]]
     index = STRtree([p for p, _ in greens])
     plant = compiler.plant
 

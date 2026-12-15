@@ -8,14 +8,14 @@ from shapely import affinity
 from shapely.geometry import Point, box, shape
 from twinview_compile.building import Built, anchored_roof_equipment
 
-from src.map.authored import ROOT, _local, load_layers, origin_of
+from src.map.authored import ROOT, project_local, load_layers, origin_of
 
 
 @lru_cache
 def exterior():
     layers = load_layers(ROOT)
     origin = origin_of(layers)
-    to_local = lambda feature: _local(shape(feature['geometry']), origin)
+    to_local = lambda feature: project_local(shape(feature['geometry']), origin)
     forms = json.loads((ROOT / 'map/layers/building_forms.geojson').read_text())['features']
     indexed = {f['properties']['id']: f for f in forms}
     masses = [(to_local(indexed[f'form/仙林/教3/{key}']), 0,

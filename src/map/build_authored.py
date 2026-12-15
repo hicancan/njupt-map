@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, copy, json, re, shutil, sys
+import argparse, copy, json, re, shutil
 from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any
@@ -7,14 +7,10 @@ from shapely.affinity import translate
 from shapely.geometry import Point, shape
 from shapely.validation import explain_validity
 from shapely.ops import unary_union, transform
-# Keep the existing direct-file entry point as well as python -m.
-if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    __package__ = 'src.map'
 
 from wayfind_graph import build_outdoor, nearest_node, routing_target_id, shortest_distances
 
-from .authored import WGS_TO_M, M_TO_WGS, _local, origin_of
+from .authored import LAYER_NAMES, ROOT, SOURCE, WGS_TO_M, M_TO_WGS, load_layers, project_local, origin_of
 from .indoor_nav import compile_indoor, route_labels
 from .passage_routes import load_structures, reconcile
 from .place_levels import contained, resolved_place_parents, used_areas
@@ -22,14 +18,10 @@ from .storey_levels import derive_floors
 from .preview import render_preview
 from .vocabulary import CATEGORIES, STYLE_DEFAULTS, group, tier
 
-ROOT=Path(__file__).resolve().parents[2]
-AUTHOR=ROOT/'map'/'layers'
 OUT=ROOT/'build'/'space'/'仙林'
 OBS=ROOT/'observations'/'providers'/'amap'/'仙林'/'routes.jsonl'
 WALK=1; BIKE=2
 
-LAYER_NAMES=('building_forms','campuses','buildings','rooms','room_doors','floor_plates','cores','places','entrances','ways','greens','waters',
-             'sports','surfaces','context_buildings','landscape_exclusions')
 LAYER_KINDS={'campuses':'campus','buildings':'building','floors':'floor','rooms':'room','places':'place',
              'entrances':'entrance','greens':'greens','waters':'waters','sports':'sports',
              'surfaces':'surfaces','context_buildings':'context_buildings',
@@ -42,17 +34,6 @@ def campus_of(layers):
 def dump(path:Path,value:Any):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
-
-def load_layer(name):
-    p=AUTHOR/f'{name}.geojson'
-    d=json.loads(p.read_text(encoding='utf-8'))
-    if d.get('type')!='FeatureCollection': raise ValueError(f'{p} is not FeatureCollection')
-    if name=='floors': raise ValueError('floors is derived from buildings.levels')
-    for f in d['features']:
-        props=f.get('properties') or {}
-        if 'id' not in props or 'id' in f: raise ValueError(f'{p}: id must live only in properties')
-        if f.get('id') is not None: raise ValueError(f'{p}: top-level id is not authored')
-    return sorted(d['features'],key=lambda f:f['properties']['id'])
 
 def feature_id(feature):
     return feature['properties']['id']
@@ -155,7 +136,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out/'places.json').unlink(missing_ok=True)
     shutil.rmtree(out/'entities', ignore_errors=True)
-    layers={n:load_layer(n) for n in LAYER_NAMES}
+    layers=load_layers(names=('building_forms', *LAYER_NAMES))
     layers['floors']=derive_floors(layers['buildings'])
     all_features=[f for fs in layers.values() for f in fs]; ids=[feature_id(f) for f in all_features]
     id_errors=[]; seen=set()
@@ -198,7 +179,7 @@ def main():
         campus=shape(layers['campuses'][0]['geometry']),
         gates=[f['geometry']['coordinates'] for f in layers['places'] if f['properties'].get('name') in ('东门','西门','南门','北门')],
     )
-    structures = load_structures(AUTHOR/'structure_openings.geojson',
+    structures = load_structures(SOURCE/'structure_openings.geojson',
                                  layers['buildings'] + layers['building_forms'], WGS_TO_M)
     passage_audit = None
     if structures:
@@ -206,7 +187,7 @@ def main():
         from twinview_compile.terrain_physics import terrain_support
         from ..twin.ground import mapped_terrain
         origin = origin_of(layers)
-        local = lambda geom: _local(geom, origin)
+        local = lambda geom: project_local(geom, origin)
         area = local(shape(layers['campuses'][0]['geometry'])).buffer(250.)
         # The road world is reproducible from map/ alone, just like indoor
         # grade. The physical compiler rechecks the actual assembled package.

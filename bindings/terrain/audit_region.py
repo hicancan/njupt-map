@@ -17,7 +17,7 @@ from shapely.geometry import LineString,Point,box,shape
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT))
-from src.map.authored import _local, load_layers, origin_of, M_TO_WGS, WGS_TO_M
+from src.map.authored import project_local, load_layers, origin_of, M_TO_WGS, WGS_TO_M
 from src.twin.ground import mapped_terrain
 from twinview_compile.ground import prepare_terrain
 from twinview_compile.regional_terrain import Field
@@ -30,7 +30,7 @@ def summary(v):
 
 
 def audit(root,cache):
-    layers=load_layers(root);org=origin_of(layers);local=lambda g:_local(g,org)
+    layers=load_layers(root);org=origin_of(layers);local=lambda g:project_local(g,org)
     campus=local(shape(layers['campuses'][0]['geometry']));area=campus.buffer(250.)
     old,_=prepare_terrain(root/'map/layers/terrain.geojson',layers,local,area,
                           grade=json.loads((root/'map/terrain-grade.json').read_bytes()))

@@ -38,13 +38,13 @@ def lines(geom):
 
 
 def domains(root):
-    from src.map.authored import _local, load_layers, origin_of
+    from src.map.authored import project_local, load_layers, origin_of
     from twinview_compile.paving import build_paving
     from twinview_compile.road_profiles import plan_roads
 
     layers = load_layers(root)
     origin = origin_of(layers)
-    local = lambda g: _local(g, origin)
+    local = lambda g: project_local(g, origin)
     area = local(shape(layers['campuses'][0]['geometry'])).buffer(250)
     landscape = root / 'twin/landscape'
     rules = json.loads((landscape / 'ground.json').read_bytes())

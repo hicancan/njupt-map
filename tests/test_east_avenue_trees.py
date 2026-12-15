@@ -28,14 +28,14 @@ def test_east_avenue_anchors_are_independent_of_ground_class():
 
 
 def test_recovered_anchors_respect_current_independent_clearances():
-    from src.map.authored import _local, load_layers, origin_of
+    from src.map.authored import project_local, load_layers, origin_of
     from twinview_compile.planting import planting_zones
 
     layers = load_layers(ROOT)
     origin = origin_of(layers)
 
     def local(geometry):
-        return _local(geometry, origin)
+        return project_local(geometry, origin)
 
     campus = unary_union([local(shape(f["geometry"])) for f in layers["campuses"]])
     path = ROOT / "twin/landscape"

@@ -4,12 +4,12 @@ import argparse,json,pathlib,sys
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[3]))
 import numpy as np
 from shapely.geometry import shape,Point
-from src.map.authored import _local,origin_of,load_layers
+from src.map.authored import project_local,origin_of,load_layers
 from src.twin.ground import mapped_terrain
 from twinview_compile.pack import load_pack,read_packed_section
 def main():
  p=argparse.ArgumentParser();p.add_argument('map',type=pathlib.Path);p.add_argument('pack',type=pathlib.Path);p.add_argument('--entry',default='仙林/图书馆/西入口台阶');p.add_argument('--require',action='store_true');args=p.parse_args()
- l=load_layers(args.map);o=origin_of(l);loc=lambda g:_local(g,o);a=loc(shape(l['campuses'][0]['geometry'])).buffer(250)
+ l=load_layers(args.map);o=origin_of(l);loc=lambda g:project_local(g,o);a=loc(shape(l['campuses'][0]['geometry'])).buffer(250)
  t,_=mapped_terrain(args.map/'map',l,loc,a,water_styles=json.loads((args.map/'twin/landscape/ground.json').read_bytes())['lake_relief'])
  e=t.entry_transitions[args.entry];m,b=load_pack(args.pack);M,V,I,A=read_packed_section(b,m['eager'])
  xy=e.frame.xy(e.toe,(e.left+e.right)/2)
