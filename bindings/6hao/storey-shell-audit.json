@@ -1,0 +1,196 @@
+{
+  "schema": "schematic-storey-shell-audit/1",
+  "building": "仙林/计算机学院、软件学院、网络空间安全学院",
+  "physical_access_verified": false,
+  "floor_links_inferred_from_overlay": false,
+  "upper_receipt": {
+    "filename": "6hao-upper-storey-shell-corners-20261204.json",
+    "sha256": "5b52faddf589f7ba195cd03a7a87df751b11bd95c27bfdc2428b86a874f340e4"
+  },
+  "fit_controls": 4,
+  "withheld_checks_per_view": 2,
+  "views": {
+    "IMG_20261204_110213.jpg": {
+      "storey": 1,
+      "frame_width_px": 850,
+      "metres_per_frame_px": 0.1641679,
+      "rotation_deg": 30.7686,
+      "end_face_fit_rms_m": 0.8078,
+      "held_out_street": {
+        "rms_m": 1.4997,
+        "maximum_m": 1.6621,
+        "each_m": [
+          1.3174,
+          1.6621
+        ]
+      }
+    },
+    "IMG_20261204_110335.jpg": {
+      "storey": 1,
+      "frame_width_px": 850,
+      "metres_per_frame_px": 0.1658154,
+      "rotation_deg": 30.7385,
+      "end_face_fit_rms_m": 0.7244,
+      "held_out_street": {
+        "rms_m": 1.0033,
+        "maximum_m": 1.1804,
+        "each_m": [
+          0.7873,
+          1.1804
+        ]
+      }
+    },
+    "IMG_20261204_110049.jpg": {
+      "storey": 2,
+      "frame_width_px": 640,
+      "metres_per_frame_px": 0.2259968,
+      "rotation_deg": 30.8704,
+      "end_face_fit_rms_m": 0.5768,
+      "held_out_street": {
+        "rms_m": 1.1237,
+        "maximum_m": 1.1505,
+        "each_m": [
+          1.0963,
+          1.1505
+        ]
+      }
+    },
+    "IMG_20261204_110458.jpg": {
+      "storey": 2,
+      "frame_width_px": 640,
+      "metres_per_frame_px": 0.2167842,
+      "rotation_deg": 30.7474,
+      "end_face_fit_rms_m": 0.7924,
+      "held_out_street": {
+        "rms_m": 1.8644,
+        "maximum_m": 2.0268,
+        "each_m": [
+          1.6865,
+          2.0268
+        ]
+      }
+    },
+    "IMG_20261204_105840.jpg": {
+      "storey": 3,
+      "frame_width_px": 640,
+      "metres_per_frame_px": 0.2209556,
+      "rotation_deg": 30.6962,
+      "end_face_fit_rms_m": 0.4987,
+      "held_out_street": {
+        "rms_m": 0.3381,
+        "maximum_m": 0.3945,
+        "each_m": [
+          0.2702,
+          0.3945
+        ]
+      }
+    },
+    "IMG_20261204_105755.jpg": {
+      "storey": 4,
+      "frame_width_px": 640,
+      "metres_per_frame_px": 0.2248127,
+      "rotation_deg": 31.224,
+      "end_face_fit_rms_m": 0.4649,
+      "held_out_street": {
+        "rms_m": 0.2593,
+        "maximum_m": 0.3003,
+        "each_m": [
+          0.2105,
+          0.3003
+        ]
+      }
+    },
+    "IMG_20261204_110850.jpg": {
+      "storey": 4,
+      "frame_width_px": 640,
+      "metres_per_frame_px": 0.2125655,
+      "rotation_deg": 30.8249,
+      "end_face_fit_rms_m": 0.8223,
+      "held_out_street": {
+        "rms_m": 1.4972,
+        "maximum_m": 1.722,
+        "each_m": [
+          1.2321,
+          1.722
+        ]
+      }
+    },
+    "IMG_20261204_105515.jpg": {
+      "storey": 5,
+      "frame_width_px": 800,
+      "metres_per_frame_px": 0.1710616,
+      "rotation_deg": 30.7462,
+      "end_face_fit_rms_m": 0.2914,
+      "held_out_street": {
+        "rms_m": 0.3427,
+        "maximum_m": 0.4139,
+        "each_m": [
+          0.4139,
+          0.2521
+        ]
+      }
+    },
+    "IMG_20261204_110958.jpg": {
+      "storey": 5,
+      "frame_width_px": 800,
+      "metres_per_frame_px": 0.1739753,
+      "rotation_deg": 30.4175,
+      "end_face_fit_rms_m": 0.4685,
+      "held_out_street": {
+        "rms_m": 1.3378,
+        "maximum_m": 1.4411,
+        "each_m": [
+          1.2258,
+          1.4411
+        ]
+      }
+    },
+    "IMG_20261204_111040.jpg": {
+      "storey": 5,
+      "frame_width_px": 800,
+      "metres_per_frame_px": 0.1784452,
+      "rotation_deg": 30.7431,
+      "end_face_fit_rms_m": 0.5473,
+      "held_out_street": {
+        "rms_m": 1.1259,
+        "maximum_m": 1.3858,
+        "each_m": [
+          0.7841,
+          1.3858
+        ]
+      }
+    }
+  },
+  "storeys": {
+    "1": {
+      "views": 2,
+      "withheld_street_checks": 4,
+      "rms_against_shell_m": 1.276,
+      "max_against_shell_m": 1.662
+    },
+    "2": {
+      "views": 2,
+      "withheld_street_checks": 4,
+      "rms_against_shell_m": 1.539,
+      "max_against_shell_m": 2.027
+    },
+    "3": {
+      "views": 1,
+      "withheld_street_checks": 2,
+      "rms_against_shell_m": 0.338,
+      "max_against_shell_m": 0.395
+    },
+    "4": {
+      "views": 2,
+      "withheld_street_checks": 4,
+      "rms_against_shell_m": 1.074,
+      "max_against_shell_m": 1.722
+    },
+    "5": {
+      "views": 3,
+      "withheld_street_checks": 6,
+      "rms_against_shell_m": 1.029,
+      "max_against_shell_m": 1.441
+    }
+  }
+}

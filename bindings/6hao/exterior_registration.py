@@ -17,6 +17,39 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def pixel_similarity(src_px, dst_m):
+    """Fit a proper similarity from image-right/down to metric east/north, with equal weights.
+
+    Returns (scale, angle, translate, project). Caller chooses the controls; this
+    function cannot see held-out observations. After the raster Y flip the
+    linear part is a rotation times one positive scale: no shear, warp or mirror.
+    """
+    src = np.asarray(src_px, dtype=float)
+    dst = np.asarray(dst_m, dtype=float)
+    if (src.shape != dst.shape or src.ndim != 2 or src.shape[1] != 2 or len(src) < 2
+            or not np.isfinite(src).all() or not np.isfinite(dst).all()):
+        raise ValueError("at least two paired finite XY observations required")
+    def raster(v):
+        a = np.asarray(v, dtype=float)
+        if a.ndim != 2 or a.shape[1] != 2 or not np.isfinite(a).all():
+            raise ValueError("finite XY observations required")
+        return a[:,0] - 1j * a[:,1]
+    a, b = raster(src), dst[:,0] + 1j * dst[:,1]
+    mean_a, mean_b = a.mean(), b.mean()
+    centered = a - mean_a
+    denominator = np.vdot(centered, centered).real
+    if denominator <= np.finfo(float).eps:
+        raise ValueError("coincident source controls")
+    q = np.vdot(centered, b - mean_b) / denominator
+    if abs(q) <= np.finfo(float).eps:
+        raise ValueError("zero or indeterminate metric scale")
+    t = mean_b - q * mean_a
+    def project(v):
+        w = mean_b + q * (raster(v) - mean_a)
+        return np.column_stack((w.real, w.imag))
+    return float(abs(q)), float(np.degrees(np.angle(q))), [float(t.real), float(t.imag)], project
+
+
 def fit_xy(pixel, target, controls, kind):
     """Coordinates are in projected metres relative to one local origin."""
     a = np.column_stack((pixel, np.ones(len(pixel))))
@@ -71,6 +104,17 @@ def evaluate(root=ROOT):
         if p.shape != (len(order), 2) or not np.all((p>=0)&(p<study['frame_px'])):
             raise ValueError("pixel observation outside frame")
         runs = {}
+        # Do not let control count, held-out points, or an optional interior mark
+        # influence the primary four-corner schematic fit.
+        for label, count in (("end_faces",4), ("with_courtyard",6)):
+            scale, angle, _t, project = pixel_similarity(p[:count], target_xy[:count])
+            errors = np.linalg.norm(project(p) - target_xy, axis=1)
+            checks = metrics(errors,[6,7,8])
+            runs[label+"_similarity"] = {"scale_m_per_normalized_px":round(scale,8),
+                "rotation_deg_ccw_from_image_right_to_east_north": round(angle,6),
+                "training":metrics(errors,list(range(count))), "held_out_street":metrics(errors,[6,7]),
+                "held_out_all":checks,
+                "meets_model_edge_tolerance":checks["maximum_m"] <= MAX_PERIMETER_GAP_M}
         for label, size in (("end_faces",4),("with_courtyard",6)):
             for kind in ("affine","projective"):
                 result = fit_xy(p,target_xy,list(range(size)),kind)

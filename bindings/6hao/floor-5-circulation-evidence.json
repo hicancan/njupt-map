@@ -13,8 +13,8 @@
     "corridor",
     "stair_landing"
   ],
-  "registration": "not_established",
+  "registration": "storey_local_similarity_checked_against_other_storeys",
   "site_access": "not_verified",
-  "published_geometry": false,
+  "published_geometry": true,
   "published_route": false
 }
