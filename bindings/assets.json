@@ -32,7 +32,10 @@
         "m1-teach3-east-bays",
         "m1-teach3-court-boya",
         "m1-teach2-teach3-plans-2025",
-        "bilibili-BV1bN41177FV"
+        "bilibili-BV1bN41177FV",
+        "njupt-multimedia-maintenance-tender-2025",
+        "njupt-teach3-412-2-event-2024",
+        "njupt-exam-teach2-teach3-plans-2025"
       ],
       "floorplans": [
         {
@@ -335,6 +338,29 @@
           "target": {
             "entity_id": "仙林/教3",
             "part": "roof-wing-parts"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "招标附件一第21–22页将教3的213、312、412各自主号及分室-1、-2并列；研工部另记仙林教三412-2办过活动。这些资料只确认校方分列的场地编号，不定位分隔、门或地图房间。",
+          "source_ids": [
+            "njupt-multimedia-maintenance-tender-2025",
+            "njupt-teach3-412-2-event-2024"
+          ],
+          "target": {
+            "entity_id": "仙林/教3",
+            "part": "room-numbering"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "研招网公开考场图的教3二、三、四层各只标213、312、412主号，没有标出 -2 或给出可识别的分隔；不得把图中任一开口推作 -2。",
+          "source_ids": [
+            "njupt-exam-teach2-teach3-plans-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/教3",
+            "part": "room-numbering"
           }
         }
       ],
@@ -2605,7 +2631,9 @@
         "library-pano-west-stair",
         "library-south-exam-2025-02",
         "library-south-exam-2025-07",
-        "library-west-entry-video-BV17CVH68EDb"
+        "library-west-entry-video-BV17CVH68EDb",
+        "njupt-library-multipurpose-hall-2012",
+        "njupt-library-hall-naming-2024"
       ],
       "floorplans": [],
       "assertions": [
@@ -2667,7 +2695,8 @@
           ]
         },
         {
-          "feature": "Library floors 2–5: paired reading wings, central circulation and atrium, report hall and study rooms",
+          "kind": "documented",
+          "text": "校方二至五层平面图标注两翼阅览区、中央交通空间与中庭、报告厅及研读室。图纸日期不详，翻新视频另记。位置与尺度为近似配准。",
           "source_ids": [
             "library-official-floor-layout",
             "library-official-floor-02",
@@ -2675,8 +2704,10 @@
             "library-official-floor-04",
             "library-official-floor-05"
           ],
-          "status": "observed_in_official_drawings",
-          "note": "Drawing date unknown; current refurbishment video is an independent observation; pose and scale registration remain approximate."
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "floor-layout"
+          }
         },
         {
           "kind": "observed",
@@ -2978,6 +3009,30 @@
           },
           "view": {
             "distance": "far"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校图书馆仙林四层平面图在两处庭院上空之间画出并标注多功能报告厅，图上邻接407–410研读室、隔走廊对着415/416贵宾接待室；2012年校方报道使用同一旧称。",
+          "source_ids": [
+            "library-official-floor-04",
+            "njupt-library-multipurpose-hall-2012"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆-多功能报告厅",
+            "part": "venue-identity"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "图书馆四楼报告厅在 2024 年获冠名“运满满报告厅”。根据楼层图的位置推定与原多功能报告厅相同。门的位置、内部尺寸和入口现状还不能据此确定。",
+          "source_ids": [
+            "library-official-floor-04",
+            "njupt-library-hall-naming-2024"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆-多功能报告厅",
+            "part": "venue-identity"
           }
         }
       ],
