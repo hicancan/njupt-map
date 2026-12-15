@@ -26,7 +26,13 @@
         "plan-xianlin-jiao-3-floor-03-evacuation-plan",
         "plan-xianlin-jiao-3-floor-04-evacuation-plan",
         "plan-xianlin-jiao-3-floor-05-evacuation-plan",
-        "plan-xianlin-jiao-3-floor-06-evacuation-plan"
+        "plan-xianlin-jiao-3-floor-06-evacuation-plan",
+        "m1-teaching-context-map-2026",
+        "m1-teach3-east-sign",
+        "m1-teach3-east-bays",
+        "m1-teach3-court-boya",
+        "m1-teach2-teach3-plans-2025",
+        "bilibili-BV1bN41177FV"
       ],
       "floorplans": [
         {
@@ -269,6 +275,67 @@
           "source_ids": [
             "local-jiao-3"
           ]
+        },
+        {
+          "kind": "documented",
+          "text": "校方示意图标注教3为博雅楼：教2北、教4南、鼎新大道西；只作楼体定位，不推门号或立面。",
+          "source_ids": [
+            "m1-teaching-context-map-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/教3"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "大道站位转向 r 面可读「教3」及相邻主体；可辨通透底层柱廊、浅挑檐和主体反复成组的窄窗。f/b 主要沿路看，不属于额外独立立面；画面不是全部东墙或真实窗宽。",
+          "source_ids": [
+            "m1-teach3-east-sign",
+            "m1-teach3-east-bays"
+          ],
+          "target": {
+            "entity_id": "仙林/教3",
+            "part": "east-avenue-facade"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "教3和教4间花园的 r 面右侧可读「博雅楼」，与校图楼名互证；见米白题字墙、蓝边栏杆挑台、格砖塔和上部空框。只约束角部构件；未独立测定朝向，不计整北面或门号。",
+          "source_ids": [
+            "m1-teach3-court-boya"
+          ],
+          "target": {
+            "entity_id": "仙林/教3",
+            "part": "between-buildings-boya-tower"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "二至五楼公开图显示东西两翼围院、中部凹口，三四层东部 3-300／3-400 大教室；2020 导览的六楼图保留局部中段、两翼变退台。不能以考试附件只含四层误判整楼五层或六层满铺；图非测绘。",
+          "source_ids": [
+            "m1-teach2-teach3-plans-2025",
+            "guide-2020-23",
+            "guide-2020-28"
+          ],
+          "target": {
+            "entity_id": "仙林/教3",
+            "part": "courtyards-and-central-wing"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "既有 00:32 校准组只落到屋角和教学组团，不是整栋剪影；两侧屋面间的米制和东侧内移为作者估计，不作观测尺寸。",
+          "source_ids": [
+            "bilibili-BV1bN41177FV"
+          ],
+          "target": {
+            "entity_id": "仙林/教3",
+            "part": "roof-wing-parts"
+          }
         }
       ],
       "unknowns": [
@@ -276,7 +343,9 @@
         "屋顶/背面具体排布仍须推断",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "西向完整立面、北／南向独立近门牌、连接廊下和窗格尺度待补。博雅楼角照不代整北面，也不定位六处登记入口。",
+        "区分教3屋面、教4同型屋间与特大教室低屋顶，屋面间和门槛不能从既有作者参数反推实测。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -348,7 +417,16 @@
         "plan-xianlin-jiao-1-floor-02-evacuation-plan",
         "plan-xianlin-jiao-1-floor-03-evacuation-plan",
         "plan-xianlin-jiao-1-floor-04-evacuation-plan",
-        "plan-xianlin-jiao-1-floor-05-evacuation-plan"
+        "plan-xianlin-jiao-1-floor-05-evacuation-plan",
+        "m1-teach1-qiu-shi-west",
+        "m1-teach1-west-blue-sign",
+        "m1-teach1-west-entry",
+        "m1-teach1-magnolia-portal",
+        "m1-teach1-magnolia-approach",
+        "bilibili-BV1934y1g7zT",
+        "m1-teach1-east-exhibit-design",
+        "m1-teach1-east-exhibit-award",
+        "m1-teach1-east-exhibit-progress"
       ],
       "floorplans": [
         {
@@ -544,6 +622,126 @@
           "source_ids": [
             "local-jiao-1"
           ]
+        },
+        {
+          "kind": "observed",
+          "text": "公开全景左面同框可读竖排「求是楼」、格栅高塔、横窗带与窄窗组；与西侧 jiao1xi 回看、支路和长翼关系交叉定为西向，但不是地理定向测绘，也不验整墙每一窗。",
+          "source_ids": [
+            "m1-teach1-qiu-shi-west"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "west-facade"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "同一西侧全景相邻上下瓦片读到蓝「教1」门牌、深横带、平挑雨棚、玻璃扇、两侧短阶和中央斜面。不拆成两个视点；不能量净宽、断言无障碍或唯一绑定 /01–03。",
+          "source_ids": [
+            "m1-teach1-west-blue-sign",
+            "m1-teach1-west-entry"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "west-entry-middle"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "玉兰后局部可见与教1横门牌视角相似的蓝横带、短阶和门厅转角。遮挡区域不推坡面或开门，不作北门 /01 证据。",
+          "source_ids": [
+            "m1-teach1-magnolia-portal"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "west-entry-by-magnolia"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "玉兰枝干、树池与铺地/停车边界在同站正向可辨，树遮住建筑；此面只约束前场环境，不计另一楼面或入口。",
+          "source_ids": [
+            "m1-teach1-magnolia-approach"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "magnolia-forecourt"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "据西侧支路、门前尽端与邻楼方向可把近景缩到西侧中段候选；并非已登记 /02 的近照，门点 ID 继续保留未知。",
+          "source_ids": [
+            "m1-teach1-west-blue-sign",
+            "m1-teach1-west-entry"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "west-entry-middle"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "校方仙林景观南来远景里，门廊西侧教学体量呈浅墙、长窗和水平深檐。只支持取景可见的南侧层次，树遮首层，不定南门和窗孔尺寸。",
+          "source_ids": [
+            "gallery-02"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "south-facing-massing"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "现有校准组在 207–209 与 283–285 秒有屋角、内院和组团轮廓；同一连续飞行内相邻帧不算独立机位，未获取正射或南北地面门证据。",
+          "source_ids": [
+            "bilibili-BV1934y1g7zT"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "quad-and-roofline"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "已有楼层资料显示环列与露天院落、东侧门厅挑空；是空间关系旁证，不能当作东向外立面照片或实际入口开通状态。",
+          "source_ids": [
+            "guide-2020-18",
+            "guide-2020-20"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "courtyard-and-east-lobby"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校方把科技展览厅工程定位在教1东侧平台；设计约160平方米，施工成交范围约150平方米及钢结构、幕墙，9月30日仍有该项目在建巡查。仅绑定项目文字到教1邻接部位，不认圆楼二层通信展览馆，也不生成面积、楼层、碰撞或已竣工轮廓。",
+          "source_ids": [
+            "m1-teach1-east-exhibit-design",
+            "m1-teach1-east-exhibit-award",
+            "m1-teach1-east-exhibit-progress"
+          ],
+          "target": {
+            "entity_id": "仙林/教1",
+            "part": "east-platform-exhibition-project"
+          }
         }
       ],
       "unknowns": [
@@ -551,7 +749,10 @@
         "屋顶/背面具体排布仍须推断",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "北侧 /01、各登记门与实景门牌逐一对应、南面连续近景和西短面柱窗节距未核；西侧中段门不借给其他入口。",
+        "屋面与内院只有组团量测和楼层图，合规垂直俯视与独立绕楼留出待补；不得把邻楼或同族窗孔当本栋证据。",
+        "教1东侧科技展览厅：2026 校方迎新南门航拍没有东平台的完整墙脚与转角；2025-02-24 底图早于施工，2026-10-30 OSM 快照此处只有既有教1和跨路高盖，不证明已建或未建。待可对上平台和固定楼角的较新东向实景或竣工资料。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -634,7 +835,13 @@
         "plan-xianlin-jiao-4-floor-03-evacuation-plan",
         "plan-xianlin-jiao-4-floor-04-evacuation-plan",
         "plan-xianlin-jiao-4-floor-05-evacuation-plan",
-        "plan-xianlin-jiao-4-floor-06-evacuation-plan"
+        "plan-xianlin-jiao-4-floor-06-evacuation-plan",
+        "m1-teaching-context-map-2026",
+        "m1-teach4-east-changting-sign",
+        "m1-teach4-east-changting-open-bays",
+        "m1-teach4-south-garden-bays",
+        "m1-teach4-south-garden-eyebrows",
+        "bilibili-BV1bN41177FV"
       ],
       "floorplans": [
         {
@@ -863,6 +1070,99 @@
           "source_ids": [
             "local-jiao-4"
           ]
+        },
+        {
+          "kind": "documented",
+          "text": "校方示意图标出教4在教3以北、教5以南、鼎新大道西；只用于方位、楼号交叉确认。",
+          "source_ids": [
+            "m1-teaching-context-map-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/教4"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "长亭 f 面有清楚「教4」字牌、相邻北侧教5、浅色立肢、深窗和退入栏杆；窗间和柱的节奏可复核，树挡处不作完整视域。",
+          "source_ids": [
+            "m1-teach4-east-changting-sign"
+          ],
+          "target": {
+            "entity_id": "仙林/教4",
+            "part": "east-avenue-facade"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "同一长亭全景下部可辨三段宽阶上方的深色退入开间及少量底层柱，没有图中可见的深独立长雨棚。只约束可见局部，不给登记门编号、实测宽深或开门结论。",
+          "source_ids": [
+            "m1-teach4-east-changting-open-bays"
+          ],
+          "target": {
+            "entity_id": "仙林/教4",
+            "part": "east-recessed-ground-bays"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "教3/4间场地朝北 f 面，结合地图和同站 r 面博雅楼（教3）铭牌，定位为教4朝南的院间凹部，外翼高檐围较低中段及规则窗带。只记这个凹部，不当全部南墙或内部两院。",
+          "source_ids": [
+            "m1-teach4-south-garden-bays"
+          ],
+          "target": {
+            "entity_id": "仙林/教4",
+            "part": "south-facing-garden-recess"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "院间站位侧面可辨上方小矩形深色遮阳及窄窗分组；与 f 面同站，对应院间局部而非独立西向正立面。当前材质与悬挑尺寸待量。",
+          "source_ids": [
+            "m1-teach4-south-garden-eyebrows"
+          ],
+          "target": {
+            "entity_id": "仙林/教4",
+            "part": "south-garden-window-shades"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "既有公开导览教4平面示意支持两院和中段连接；只作室内外轮廓关系旁证，不由图测檐口、窗距或入口净高。",
+          "source_ids": [
+            "guide-2020-29",
+            "guide-2020-31"
+          ],
+          "target": {
+            "entity_id": "仙林/教4",
+            "part": "courtyard-layout"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "既有 00:31–00:34 校核同一东北侧飞行的屋沿和墙角，不是四面独立或正射证据；不要为对图移动原楼轮廓。",
+          "source_ids": [
+            "bilibili-BV1bN41177FV"
+          ],
+          "target": {
+            "entity_id": "仙林/教4",
+            "part": "northeast-roof-edges"
+          }
         }
       ],
       "unknowns": [
@@ -870,7 +1170,9 @@
         "屋顶/背面具体排布仍须推断",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "外侧北面及西面、两个内院其余面和实际入口 /01–05 匹配待补；院间东向或沿轴邻楼近景不拿来填北面。",
+        "没有确认完整墙根、雨棚深度与实际门窗尺度；同一全景切面不能作独立留出。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -1020,7 +1322,14 @@
         "plan-xianlin-jiao-2-floor-03-evacuation-plan",
         "plan-xianlin-jiao-2-floor-04-evacuation-plan",
         "plan-xianlin-jiao-2-floor-05-evacuation-plan",
-        "plan-xianlin-jiao-2-floor-06-evacuation-plan"
+        "plan-xianlin-jiao-2-floor-06-evacuation-plan",
+        "m1-teaching-context-map-2026",
+        "bilibili-BV1PqDQB2Epk",
+        "m1-teach2-teach3-plans-2025",
+        "m1-teaching-aerial-jxlq-south",
+        "m1-teach2-near-jiao1-north-view",
+        "m1-teach2-south-notch",
+        "m1-teach2-south-sign"
       ],
       "floorplans": [
         {
@@ -1263,6 +1572,103 @@
           "source_ids": [
             "local-jiao-2"
           ]
+        },
+        {
+          "kind": "documented",
+          "text": "校方附图将知行楼标为教2：鼎新大道西、教1以北、教3以南；图为活动示意，不推通行、米制或立面。",
+          "source_ids": [
+            "m1-teaching-context-map-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/教2"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "既有审片明确在 00:37–00:42 识别教2临大道东翼，可见深色大窗和浅色前突立肢。证据支持有色差和节奏，不逐根认柱材或填其他回转面。",
+          "source_ids": [
+            "bilibili-BV1PqDQB2Epk"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "east-avenue-wing"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "附件1中教2二楼、五楼图均画两个封闭院洞、一条连续连接体和图侧开口的中央凹区；图无北箭头，不能据此确定中凹方向、层高或窗格尺寸。",
+          "source_ids": [
+            "m1-teach2-teach3-plans-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "courtyard-layout"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "北面高斜取景中，中心体量居前排屋面与后方教1、圆楼之间；可辨两院开口、浅屋面边、深窗带及向前景方向的两段连体。远景树和前排屋面挡底层，不证每个入口或连桥净高。",
+          "source_ids": [
+            "m1-teaching-aerial-jxlq-south"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "north-facing-massing"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "高斜可见两院、东翼一片斜格天窗与分散突出屋面；不作正射，也不据瓦片算天窗格数或屋顶米制。",
+          "source_ids": [
+            "m1-teaching-aerial-jxlq-south"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "roof-and-courtyards"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "教1西站镜头右面有平顶、退阶、格栅高塔与成带窗；图和地理关系支持教2南侧候选，但画面无可读教2牌，不计独立南向立面覆盖。",
+          "source_ids": [
+            "m1-teach2-near-jiao1-north-view",
+            "m1-teaching-context-map-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "south-wing-candidate"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "同一教1西侧光心的 L3 连续瓦片读到竖排「知行」（末字被树挡），与校区示意图的教2别名和南北顺序吻合。南向凹口可见中部退进、两侧盖板与深窗浅肢；提升原 L1 无牌候选为这段南面局部证据，不当全幅、独立第二机位或底层门洞实测。",
+          "source_ids": [
+            "m1-teach2-south-notch",
+            "m1-teach2-south-sign"
+          ],
+          "target": {
+            "entity_id": "仙林/教2",
+            "part": "south-notch"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
         }
       ],
       "unknowns": [
@@ -1270,7 +1676,10 @@
         "屋顶/背面具体排布仍须推断",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "教2东西两端回墙和南侧完整近地证据、四入口逐一对应以及 04 雨棚深度未核。",
+        "北向航拍和教1侧候选不代替南门头、院内细部、逐格窗面；天窗规格与实测绝对尺寸待补。",
+        "南凹中段已由同站高分辨率补齐楼名；仍缺两端转角、连续全幅与地面入口近景。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -2179,7 +2588,24 @@
         "library-official-floor-02",
         "library-official-floor-03",
         "library-official-floor-04",
-        "library-official-floor-05"
+        "library-official-floor-05",
+        "library-gallery-west-entry-03",
+        "bilibili-BV1jD4y1z7Zu",
+        "library-archives-north-address",
+        "library-archives-north-gallery-01",
+        "library-east-services-handbook",
+        "library-gallery-west-01",
+        "library-gallery-west-02",
+        "library-north-stair-paint-2022-06",
+        "library-pano-east-aerial",
+        "library-pano-east-services",
+        "library-pano-northwest-aerial",
+        "library-pano-south-aerial",
+        "library-pano-southwest-corner",
+        "library-pano-west-stair",
+        "library-south-exam-2025-02",
+        "library-south-exam-2025-07",
+        "library-west-entry-video-BV17CVH68EDb"
       ],
       "floorplans": [],
       "assertions": [
@@ -2227,7 +2653,10 @@
           "text": "2016年官方资料明确彩绘台阶为36级；画面色彩图案位于立面踢面。",
           "source_ids": [
             "library-36-steps"
-          ]
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆/西入口台阶"
+          }
         },
         {
           "kind": "inferred",
@@ -2248,6 +2677,308 @@
           ],
           "status": "observed_in_official_drawings",
           "note": "Drawing date unknown; current refurbishment video is an independent observation; pose and scale registration remain approximate."
+        },
+        {
+          "kind": "observed",
+          "text": "校图书馆馆舍风貌图3的近正视可见：西侧阶顶玻璃入口上方有独立的深色肋条透光雨棚，位于 LIBRARY 字样之下。仅支持该入口构件的形制和相对位置，不确定拍摄时相、雨棚厚度或进深；不覆盖整面。",
+          "source_ids": [
+            "library-gallery-west-entry-03"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "west-entry-canopy"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "馆舍图1从大草坪正对西面，可辨完整浅色双翼、中心蓝灰幕墙、西阶和前场横向关系。草坪装置及人群不作永久地物；照片拍摄时相未标。",
+          "source_ids": [
+            "library-gallery-west-01"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "west-facade"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "馆舍图2的西向斜视可分辨两翼退线、横向挑檐、阶侧和下部开敞关系。非严格45°，不能量真实檐深。",
+          "source_ids": [
+            "library-gallery-west-02"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "west-facade"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "西阶近正视将中庭玻璃格网、上部中文字、下部 LIBRARY、上平台门与两侧扶手放在同一入口关系中。不是南 02，也不由照片认定西 /03 是阶顶门；材料和色值非实测。",
+          "source_ids": [
+            "library-gallery-west-entry-03",
+            "library-pano-west-stair"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "west-entry"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "西阶可见大面积蓝底、多色带与白色图案，区别灰石踏面、彩绘踢面、侧壁及上平台。两来源拍摄时间未标，不签现时图案、色值或步高；米制剖面以地图现有参数为准。",
+          "source_ids": [
+            "library-gallery-west-entry-03",
+            "library-pano-west-stair"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆/西入口台阶"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "旧索引所审 00:00 可见彩绘、细金属扶手和入口雨棚；保留为单独时相旁证，本次未重播。发布时间不是拍摄日期，不据此证明现在图案。",
+          "source_ids": [
+            "library-west-entry-video-BV17CVH68EDb"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆/西入口台阶"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "校方历史导览约 15:05、15:45、16:05–16:20、18:05 分别涉及学生事务大厅、阶下穿堂及阶顶，不可混用为同一入口。沿用已审索引的时间点，本轮未新增帧；不认作南 02。",
+          "source_ids": [
+            "bilibili-BV1jD4y1z7Zu"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "west-entry-zones"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "高斜视可辨中央竖向玻璃、浅色两翼及馆在西草坪之前的位置；两端未完整入画，不足以验东面整体或中距立面。",
+          "source_ids": [
+            "library-pano-east-aerial"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "east-facade-massing"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "学生手册 PDF 第 335 页（印刷页 326）确认学生事务服务大厅在仙林馆一楼；文本不提供门洞尺寸、读者通行权限或地理朝向。",
+          "source_ids": [
+            "library-east-services-handbook"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "east-student-services-entry"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "左面全景中深色外挑棚、玻璃格、学生事务中心服务大厅字样及相邻铺装可辨。定位另由东斜航拍的窗格和官方地图的隔路南二校核；不是同站 r 面，也不绑定公开读者门或登记门号。",
+          "source_ids": [
+            "library-pano-east-services"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "east-student-services-entry"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "按校区图东侧事务中心与隔路南二、东空拍外立面、全景门头及学生手册一楼大厅互证东向入口归属；这些是不同来源，只作朝向交叉核对，不能合成同机位或扩大为整面。",
+          "source_ids": [
+            "library-pano-east-aerial",
+            "library-pano-east-services",
+            "map-2017",
+            "library-east-services-handbook"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "east-student-services-entry"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "教学区高斜视可见中轴到南正面的关系、两翼和中央退进；树木遮住南墙下缘。不辨 /01、/02，不把近景教楼当馆。",
+          "source_ids": [
+            "library-pano-south-aerial"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "south-facade-massing"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "街侧西南角可见双层挑檐、深横带、竖向窄窗与错退玻璃；只约束一角，不覆盖南面东半。",
+          "source_ids": [
+            "library-pano-southwest-corner"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "southwest-corner"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "同一全景近处可辨窄窗、灰色墙基和局部梯侧；被树和车部分遮挡，不见南 02 门扇、横带及竖拉手。与西南角断言共用同一机位，不构成独立近检。",
+          "source_ids": [
+            "library-pano-southwest-corner"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "southwest-wall-base"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "考研服务图2可见南侧浅挑檐、深百叶和竖玻璃，活动棚和树遮挡地面门洞；构图只支持上部局部，不能识别南 02。",
+          "source_ids": [
+            "library-south-exam-2025-02"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "south-porch-upper"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "同组活动图7可辨南侧块砖、深铺装带及前场，帐篷和人挡门；只约束铺地视觉，不证明门点、实测净宽或通行。",
+          "source_ids": [
+            "library-south-exam-2025-07"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "south-approach-paving"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "按空拍方向与馆—草坪关系，候选北偏西远景可辨浅色双翼、中央凹入及屋顶缘；北地面入口不可辨，不记成独立全幅已覆盖。",
+          "source_ids": [
+            "library-pano-northwest-aerial"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "north-facade-massing"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校档案馆联系页注明仙林馆楼一楼北门，不能由文字推窗柱、朝向角度或门的开放状态。",
+          "source_ids": [
+            "library-archives-north-address"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "north-archives-entry"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "馆介首图可见档案馆竖牌、宽灰阶、两侧扶手、平台门和开槽顶棚。结合档案馆联系页确认北门；只约束入口局部，不代理北立面中距或全幅，也不推测实测尺寸。",
+          "source_ids": [
+            "library-archives-north-gallery-01"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "north-archives-entry"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "校团委 2022 年报道区分图书馆北侧与学生活动中心三楼；图6的室外彩绘阶可见蓝底字样和扶手。仅作北侧楼梯的历史旁证，不当西侧彩虹阶，不签现时，不定为档案馆同一门号。",
+          "source_ids": [
+            "library-north-stair-paint-2022-06"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "north-stair-paint"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "两处高斜空拍分别看到屋面层级、中央凹口及部分设备分区，仅约束高处体量。不是垂直正射，不量设备尺寸也不据此给某一个正立面加覆盖。",
+          "source_ids": [
+            "library-pano-south-aerial",
+            "library-pano-east-aerial"
+          ],
+          "target": {
+            "entity_id": "仙林/图书馆",
+            "part": "roof-massing"
+          },
+          "view": {
+            "distance": "far"
+          }
         }
       ],
       "unknowns": [
@@ -2256,7 +2987,10 @@
         "屋顶设备尺寸未知",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "北面完整墙线、东面两翼与中庭衔接、南侧两门连续定位与 /02 门扇、横带和拉手仍缺；局部入口不能代理整面或另一个门。",
+        "西阶彩绘当期色谱、扶手断面、雨棚深度及正射尺度未核；高斜航拍不作正射。",
+        "独立留出由评审保管，未取得的绕楼视角不算通过；旧来源时相未知或推定，不计为现状验收。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -2822,7 +3556,14 @@
       "reference_scope": "campus_or_family_reference_only",
       "source_ids": [
         "gallery-02",
-        "map-2017"
+        "map-2017",
+        "m1-meiyuan-south-aerial",
+        "m1-meiyuan-lease-plan-2018",
+        "dorm_renovation_2022_image_07",
+        "m1-meiyuan-asset-list-2026",
+        "m1-meiyuan-summer-list-2026",
+        "m1-meiyuan-01109-lease-2025",
+        "m1-meiyuan-bookshop-guide-2026"
       ],
       "floorplans": [],
       "assertions": [
@@ -2832,6 +3573,85 @@
           "source_ids": [
             "map-2017"
           ]
+        },
+        {
+          "kind": "observed",
+          "text": "校方空拍梅苑热点周围可区分浅灰长脊的高宿舍、沿鼎山东路的低浅屋面及局部青色顶过廊；高低体量的读法与历史示意上的路侧关系相容。只认片区和屋面高低，不签单栋逐面、完整首尾或高度。",
+          "source_ids": [
+            "m1-meiyuan-south-aerial"
+          ],
+          "target": {
+            "entity_id": "仙林/梅苑",
+            "part": "south-block-roofscape"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "地图梅苑1栋西侧是沿街低体候选，与空拍所见梅苑西缘浅色低屋面、历史示意的门面侧吻合。树冠遮墙脚与店脸，不能把地图低体边界当成现状铺面端点，不能把 3.2 m 设计取值当实测。",
+          "source_ids": [
+            "m1-meiyuan-south-aerial",
+            "m1-meiyuan-lease-plan-2018"
+          ],
+          "target": {
+            "entity_id": "仙林/梅苑1栋",
+            "part": "west-low-street-volume"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2022 校后勤报道梅苑大门局部：浅灰小方格面、横向灰梁和门楣「梅苑」标牌。没有来路、楼号或转角；不证明是梅苑1栋入口、临街店廊或现状门样。",
+          "source_ids": [
+            "dorm_renovation_2022_image_07"
+          ],
+          "target": {
+            "entity_id": "仙林/梅苑",
+            "part": "dormitory-precinct-entry"
+          },
+          "view": {
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "2018 校方示意把梅苑、兰苑分列于鼎山东路东侧，画出组间岔口；梅苑南端 01102／01103 合列。2026 资产与暑期名录记梅苑12户、兰苑5户，可检索梅苑 01101、01105、01109；仅供找拍摄锚点，不把清单行序、租户或合列面积转换为现状店序与开间。",
+          "source_ids": [
+            "m1-meiyuan-lease-plan-2018",
+            "m1-meiyuan-asset-list-2026",
+            "m1-meiyuan-summer-list-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/梅苑",
+            "part": "west-street-units"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "招租资料记录梅苑 01109 在一层，约54平方米为建筑面积，不是门面宽度、租界外轮廓或实际量房尺寸。",
+          "source_ids": [
+            "m1-meiyuan-01109-lease-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/梅苑",
+            "part": "west-street-units"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校方生活指南仅定位邮苑书店在南一食堂旁；2026 两名录对 01102 用名不一致，不用它们将书店钉到该号门或特定店面，也不填相邻构件。",
+          "source_ids": [
+            "m1-meiyuan-bookshop-guide-2026",
+            "m1-meiyuan-asset-list-2026",
+            "m1-meiyuan-summer-list-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/邮苑书店"
+          }
         }
       ],
       "unknowns": [
@@ -2840,7 +3660,8 @@
         "目前一般宿舍配色和阳台排列属inferred而非observed",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "补拍 B1/B2：西南转角至临街低体与宿舍墙脚、可辨首末门牌、低屋面是否连续有顶及柱距进深；单栋东、北、南立面和验收反打视角未齐。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -3022,18 +3843,114 @@
     {
       "asset_id": "osm_way_223944205",
       "observation_group": null,
-      "reference_scope": "map_only_no_matched_facade_photo",
+      "reference_scope": "individual_asset_reference",
       "source_ids": [
         "bilibili-BV1PqDQB2Epk-frame-pts-000001856000",
-        "bilibili-BV1PqDQB2Epk-frame-pts-000001920000"
+        "bilibili-BV1PqDQB2Epk-frame-pts-000001920000",
+        "landmark-theatre-front-pano",
+        "landmark-theatre-front-refurbishment-2022",
+        "landmark-theatre-event-guide-2026",
+        "landmark-theatre-history-2025",
+        "landmark-theatre-aerial-reference",
+        "landmark-activity-center-aerial-reference",
+        "landmark-theatre-arts-festival-facade-2026",
+        "landmark-theatre-international-festival-front-2026",
+        "landmark-theatre-arts-festival-checkin-2026"
       ],
       "floorplans": [],
-      "assertions": [],
+      "assertions": [
+        {
+          "kind": "observed",
+          "text": "校方全景 l 面和后勤改造外景能对上长矩形高框、入口内退玻璃带、玻璃雨棚与斜拉杆、红色竖柱、外场宽台阶及两侧低花坛；竖字位置在左侧浅墙，后勤图明确为「安恒青春剧场」。这是靠旧体育馆路侧的历史正脸，树遮处不补窗数；不签现状、门号或实测级数。",
+          "source_ids": [
+            "landmark-theatre-front-pano",
+            "landmark-theatre-front-refurbishment-2022"
+          ],
+          "target": {
+            "entity_id": "仙林/青春剧场",
+            "part": "signed-front-and-approach"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "后勤斜视看到中间玻璃雨篷、同立面往左接出的独立黄缘薄篷与圆柱、踏步和平台的错位，不能用一块连续雨棚代替。拍摄方位属正脸侧斜，不签另一整面。",
+          "source_ids": [
+            "landmark-theatre-front-refurbishment-2022"
+          ],
+          "target": {
+            "entity_id": "仙林/青春剧场",
+            "part": "recessed-approach-canopy"
+          },
+          "view": {
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "2026 年艺术展演明确用安恒青春剧场北门大厅报到；是剧场的功能入口线索，不等同「大学生活动中心」本体主门，也不把活动简图中的星标当门号。既有剧场 /02 位于平面北缘一角，尚无现场门牌或足够构件锚点将其锁为该大厅。",
+          "source_ids": [
+            "landmark-theatre-event-guide-2026",
+            "landmark-theatre-history-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/青春剧场",
+            "part": "north-lobby"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "北侧相邻体块顶视有突起半圆与折角外壳，分属剧场图斑而非活动中心本体的一组屋面。只作为屋面类型参考，不量曲率、墙高或材料。",
+          "source_ids": [
+            "landmark-theatre-aerial-reference",
+            "landmark-activity-center-aerial-reference"
+          ],
+          "target": {
+            "entity_id": "仙林/青春剧场",
+            "part": "roof-massing"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2026 年 10 月校艺术展演与 11 月国际文化节都能对上短横纹浅墙上的竖排「安恒青春剧场」、内退的蓝框玻璃、玻璃雨棚与斜拉杆、宽阶夹两侧花坛，雨棚和开敞前场没有被活动搭台取代。10 月彩色梯面画面是展演布置时的观测，不确定是否保留；两期旗帜和帐篷不作永久构件，不从遮挡中数级或认门号。",
+          "source_ids": [
+            "landmark-theatre-arts-festival-facade-2026",
+            "landmark-theatre-international-festival-front-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/青春剧场",
+            "part": "signed-front-and-approach"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校方展演指南写明安恒青春剧场北门大厅报到，活动回顾可见「报到处」及蓝框窗、圆柱和弧形墙，补证报到场景。内外画面没有同一可识别门槛或门牌连续对应；场馆大字不等于入口方向标。北门大厅继续只挂楼体部位，不给登记门点赋名。",
+          "source_ids": [
+            "landmark-theatre-event-guide-2026",
+            "landmark-theatre-arts-festival-checkin-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/青春剧场",
+            "part": "north-lobby-checkin"
+          }
+        }
+      ],
       "unknowns": [
         "缺少该单体可唯一匹配的完整四向立面照片；家族参考不代表该单体逐项实证",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "缺北门大厅与 /01、/02、/03 的实景门牌对照；缺背面及两端整幅、宽阶与雨棚尺度；验收眼点由 observation／runtime 独立定。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -3070,18 +3987,113 @@
     {
       "asset_id": "osm_way_223944209",
       "observation_group": null,
-      "reference_scope": "map_only_no_matched_facade_photo",
+      "reference_scope": "individual_asset_reference",
       "source_ids": [
         "bilibili-BV1PqDQB2Epk-frame-pts-000001856000",
-        "bilibili-BV1PqDQB2Epk-frame-pts-000001920000"
+        "bilibili-BV1PqDQB2Epk-frame-pts-000001920000",
+        "landmark-theatre-history-2025",
+        "landmark-theatre-event-guide-2026",
+        "landmark-activity-center-aerial-reference",
+        "landmark-theatre-aerial-reference",
+        "landmark-activity-center-elevated-context",
+        "landmark-activity-center-clinic-side",
+        "landmark-activity-center-stairs-2022",
+        "landmark-activity-center-stairs-indoor-candidate-2022",
+        "landmark-activity-center-3f-meeting-2026",
+        "landmark-activity-center-graduates-2021-exterior",
+        "landmark-activity-center-welcome-2020-indoor"
       ],
       "floorplans": [],
-      "assertions": [],
+      "assertions": [
+        {
+          "kind": "documented",
+          "text": "学校把安恒青春剧场写为大学生活动中心的演出功能场所；示意图将两个体量分别标名。地图的 223944209 与 223944205 分别与「大学生活动中心」和「青春剧场」轮廓完全重合，二者共享边界但不共享占地。建筑群名称不把剧场照片转成活动中心本体外立面。",
+          "source_ids": [
+            "landmark-theatre-history-2025",
+            "landmark-theatre-event-guide-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/大学生活动中心",
+            "part": "theatre-program-relationship"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "顶视显示与剧场相接的活动中心一侧是折角体量、浅色平屋面，长段中间可辨深色围合带与浅色屋框；航拍可看二者高低及面向道路的边界。只认平面折角与相邻体块，不由暗部认天井净空，不用树影当门、不给屋框高度或近景分格。",
+          "source_ids": [
+            "landmark-activity-center-aerial-reference",
+            "landmark-theatre-aerial-reference",
+            "landmark-activity-center-elevated-context"
+          ],
+          "target": {
+            "entity_id": "仙林/大学生活动中心",
+            "part": "roof-massing"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "从门诊部相邻侧向全景，在沿路方向看到浅色矩形框顶、深色窗带及红色竖段，形态和活动中心靠门诊部方向的分段屋框相容。无遮挡楼名未见，仅作邻楼方向候选，不签该立面覆盖或门号。",
+          "source_ids": [
+            "landmark-activity-center-clinic-side",
+            "landmark-activity-center-aerial-reference",
+            "landmark-activity-center-elevated-context"
+          ],
+          "target": {
+            "entity_id": "仙林/大学生活动中心",
+            "part": "clinic-side-wing"
+          },
+          "view": {
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "团委报道 2022 年 9 月 7 日有人在大学生活动中心三楼画楼梯，并另记图书馆北侧阶梯；没有证据把大活三楼与剧场室外宽阶、图书馆蓝色大片彩绘、某门编号或现状图案配对。",
+          "source_ids": [
+            "landmark-activity-center-stairs-2022"
+          ],
+          "target": {
+            "entity_id": "仙林/大学生活动中心",
+            "part": "third-floor-painted-stairs"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "2022 校团委明确写有大学生活动中心三楼彩绘；同页第二图的蓝窗、横栏和深门洞旁蓝黄星月画是可能的活动场景，不见楼层牌、完整梯段、上下平台或彩绘所处的踏面／踢面。2026 三楼会议报道只能复核楼层称呼。图书馆北侧蓝底大字宽阶与剧场外阶均不能替代；本条不计可定位立面或梯段覆盖，不签现状、级数、方位和几何。",
+          "source_ids": [
+            "landmark-activity-center-stairs-2022",
+            "landmark-activity-center-stairs-indoor-candidate-2022",
+            "landmark-activity-center-3f-meeting-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/大学生活动中心",
+            "part": "third-floor-painted-stairs"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "2021 合影把黄色圆柱、退后的蓝玻璃、两侧浅灰墙和横阶拍在一起。会场地点不能确定合影地点，画幅无门牌及外转角；2020 有图注的本体发服图只见室内。地图本体 /01 在外法向约 149° 的长边，/02 在外法向约 59° 的短边，顶视皆不见孔口。仅留楼体候选，不填照片朝向或远近，不绑定任何门号，不沿用剧场黄缘雨棚。",
+          "source_ids": [
+            "landmark-activity-center-graduates-2021-exterior",
+            "landmark-activity-center-welcome-2020-indoor",
+            "landmark-activity-center-aerial-reference"
+          ],
+          "target": {
+            "entity_id": "仙林/大学生活动中心",
+            "part": "exterior-column-and-glazing-candidate"
+          }
+        }
+      ],
       "unknowns": [
         "缺少该单体可唯一匹配的完整四向立面照片；家族参考不代表该单体逐项实证",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "缺活动中心本体两处登记门点的实景对照、四面由远至近与层三彩阶的位置、现状和级数；剧场已识别立面不是本体覆盖。",
+        "X3-01：需同景连接黄圆柱、蓝玻璃和固定折角或门牌才能归给本体，再以外到门槛的连续证据锁定 /01 或 /02；会场文字和室内图不能补门。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -3365,7 +4377,15 @@
         "gallery-02",
         "gallery-07",
         "gallery-09",
-        "visiting_gallery_image_50"
+        "visiting_gallery_image_50",
+        "m1-roundhall-meipian-lake-pavilion",
+        "m1-roundhall-lake-pano-f",
+        "m1-roundhall-meipian-lake-return",
+        "m1-roundhall-official-aerial",
+        "m1-roundhall-meipian-south-link",
+        "m1-roundhall-meipian-west-museum",
+        "m1-roundhall-museum-archive",
+        "bilibili-BV1S3411H7VX"
       ],
       "floorplans": [],
       "assertions": [
@@ -3385,6 +4405,130 @@
             "gallery-02",
             "gallery-09"
           ]
+        },
+        {
+          "kind": "observed",
+          "text": "中博湖东侧观察圆楼的偏北斜面；可辨曲面分段窗、浅色横带、落地柱列和红边屋盒。东向是湖边同一组弧段的宽分区，不能当东西南北整圈均匀幕墙。",
+          "source_ids": [
+            "m1-roundhall-meipian-lake-pavilion",
+            "m1-roundhall-lake-pano-f"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "east-lakeside-drum"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "叠看官网圆楼霞光和 2024 三好亭视角，可分浅色多肋悬挑边、若干高金属包柱和邻水低平台；立肢集中在特定矩形檐下，不画成围绕圆楼的一整圈。照片不量根数及实际柱截面，也不定水边各时期相同。",
+          "source_ids": [
+            "gallery-07",
+            "m1-roundhall-meipian-lake-pavilion"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "east-lakeside-portico"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "湖向斜视见弧面终止处有深色落差与实体竖向回折、叠置栏杆凹口、孔窗上排和连续横带窗；只约束临湖回折，镜头站位与朝向未确定，不能作为北全幅。",
+          "source_ids": [
+            "m1-roundhall-meipian-lake-return"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "east-lakeside-return"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "校方高斜图给出中央弧段、湖岸、靠湖厚檐和背后的门廊关系；不构成垂直正射，也不据此量屋面设备或断面尺度。",
+          "source_ids": [
+            "m1-roundhall-official-aerial"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "roof-and-lake-massing"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "校方南来远景可认圆楼在跨路门架东侧、局部浅实体墙、蓝灰条窗、红棕凸体和连续浅檐；不把湖向大片玻璃镜像到南墙。",
+          "source_ids": [
+            "gallery-02"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "south-facade"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "南来斜看，较低跨路连接与其上另一个透空檐板在轮廓上分开；圆楼弧面从右侧起。证据支持楼体接头，不给跨路门架另建一个主体。",
+          "source_ids": [
+            "m1-roundhall-meipian-south-link"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "south-link-junction"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2024 到访的近正面照片可辨校史馆金字、浅色层叠门套、玻璃门、两侧竖格栅和一侧台阶／坡面；这是跨门架之下圆楼入口外观，不据单张绑定登记 /01、坡度或可达性。",
+          "source_ids": [
+            "m1-roundhall-meipian-west-museum"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "west-history-museum-portal"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校档案馆馆介称校史馆位于仙林圆楼一楼，文字不提供外门尺度与进出条件。",
+          "source_ids": [
+            "m1-roundhall-museum-archive"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "west-history-museum-portal"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "现有圆楼标注在 197.5／198／199 秒复核屋盒角与门架三组视角；连续帧非独立证据，留出和位姿误差按原配准账，不据此补北面或实测半径。",
+          "source_ids": [
+            "bilibili-BV1S3411H7VX"
+          ],
+          "target": {
+            "entity_id": "仙林/圆楼",
+            "part": "crown-and-gate-controls"
+          }
         }
       ],
       "unknowns": [
@@ -3392,7 +4536,9 @@
         "顶部盒体橙红色受光照影响",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "北向全幅、南向近立面、连续背向与可信俯视待补；不要用湖东斜角代北视。",
+        "湖侧窗带与柱距绝对尺寸、入口 /01 对应和坡面深厚未量；跨路门廊构件归属保持既有形体。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -3502,15 +4648,59 @@
     {
       "asset_id": "osm_way_224954737",
       "observation_group": null,
-      "reference_scope": "map_only_no_matched_facade_photo",
-      "source_ids": [],
+      "reference_scope": "map_and_documented_use_no_matched_facade_photo",
+      "source_ids": [
+        "m1-special-classroom-teaching-2026",
+        "m1-special-classroom-teaching-2025",
+        "m1-teaching-context-map-2026",
+        "m1-teaching-aerial-jxlq-south"
+      ],
       "floorplans": [],
-      "assertions": [],
+      "assertions": [
+        {
+          "kind": "documented",
+          "text": "两年校方教务通知均写「特大教室教2-100」。这是教务用途和关联房号的证据，不证明独立建筑改名、开放状态或外观。",
+          "source_ids": [
+            "m1-special-classroom-teaching-2026",
+            "m1-special-classroom-teaching-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/特大教室",
+            "part": "teaching-room-designation"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "校方示意图显示教2、教3之间靠大道的单独低体候选；既有建筑图斑与房间教2-100有部分平面重合。合读只支持候选位置与教务编号，保持地图中的辅助独立楼体和房间归属不变。示意图非比例，不由重合推外门。",
+          "source_ids": [
+            "m1-teaching-context-map-2026",
+            "m1-special-classroom-teaching-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/特大教室",
+            "part": "low-volume-location"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "朝南的校方高斜全景里，教2北向近侧偏东有低浅屋顶候选；前排教3屋面和连体遮挡，缺标牌与地面同位对照。不给外立面、俯视或米制覆盖。",
+          "source_ids": [
+            "m1-teaching-aerial-jxlq-south",
+            "m1-teaching-context-map-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/特大教室",
+            "part": "roof-candidate"
+          }
+        }
+      ],
       "unknowns": [
         "缺少该单体可唯一匹配的完整四向立面照片；家族参考不代表该单体逐项实证",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "独立外轮廓、正侧门牌、檐口材质、两处北向门的逐一归属均未找到可唯一匹配画面。教2正立面和教2-100室内活动照不能补此处。",
+        "优先从教2—教3间公共步道收低体与邻楼固定转角，再补两门同框和两端端墙；不推悬挑和门宽。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -6267,7 +7457,18 @@
         "gym-opening",
         "new-gym-01",
         "new-gym-02",
-        "new-gym-03"
+        "new-gym-03",
+        "landmark-new-gym-opening-official",
+        "construction_article_267603",
+        "construction_article_269409",
+        "landmark-gym-ends-east-top",
+        "landmark-gym-ends-west-top",
+        "landmark-new-gym-architect-works-07",
+        "landmark-new-gym-architect-works-09",
+        "landmark-new-gym-architect-works-11",
+        "landmark-new-gym-architect-works-01",
+        "landmark-new-gym-architect-works-10",
+        "landmark-new-gym-architect-works-04"
       ],
       "floorplans": [],
       "assertions": [
@@ -6317,6 +7518,198 @@
             "construction_home_image_00",
             "construction_article_241104_image_01"
           ]
+        },
+        {
+          "kind": "documented",
+          "text": "学校年度要闻记 2024 年 6 月启用，主场馆与训练馆两部分；7 月基建处报道竣工验收、9 月另有移交报道。三者是不同事项，不用后两篇发布日期改写启用月，不推现在开放状态。",
+          "source_ids": [
+            "landmark-new-gym-opening-official",
+            "construction_article_267603",
+            "construction_article_269409"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "opening-and-program"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "施工案例明确铝镁锰直立锁边，主馆约4800平方米、羽毛球馆约1700平方米。约6500平方米是该屋面系统实施量，不能当建筑占地、轮廓边长或实测坡度；案例首两图为效果图，不入立面覆盖。",
+          "source_ids": [
+            "gym-case"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "standing-seam-roof"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "施工方第三张实拍与基建处封顶航拍可交叉看见宽、窄两块低坡银灰屋面，中间是露天开口和两端平台，不是连续满铺屋顶。操场弯道及邻侧旧馆蓝屋顶定位；设备数量、围护和排水不拿施工态当现在。",
+          "source_ids": [
+            "new-gym-03",
+            "construction_article_241104_image_01"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "roof-and-open-middle-court"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "北偏西的运动场长面可见浅米折线框、连续深色玻璃带和大小两馆的斜凹窗组（照片可辨主馆七组、低体四组）；深蓝馆名在此面大馆端。不镜像馆名，也不由远照量窗孔净深。",
+          "source_ids": [
+            "construction_home_image_00"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "field-facing-facade"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "竣工稿基建处照片中，可用前方沿鼎山西路林带、后方场地反向定至南偏东长面。正立面同样见折转框带、玻璃、外梯和退入面，此侧蓝馆名位于小馆端；不把画面远处的垂直入口当已编号的东／西门。",
+          "source_ids": [
+            "construction_article_267603_image_00_original"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "ding-shan-road-facade"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "石材施工近照可见凹入的大跨中庭通口、分段外梯、平台与侧边窄框窗带。工程照不是开放时段或门牌证据，级数、踏步和坡道尺寸待量。",
+          "source_ids": [
+            "construction_article_248369_image_01_original"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "central-steps-and-void"
+          },
+          "view": {
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2024 基建处竣工斜照中，较小馆的东北短端与邻旧馆一侧相符：浅色上沿包过角，低于上沿的深色横玻璃带沿角折回；短面下部露浅色实体及分段退入，地面公共侧有窄绿带和铺地。靠照相侧可见角部，最远端和墙脚被透视与遮挡限制，不签整面窗数、门号或坡道用途。",
+          "source_ids": [
+            "construction_article_267603_image_00_original"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "northeast-end-corner-return"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "俯视能用小馆金属屋面与邻侧旧馆蓝顶区分东北短端，两体之间有平行硬地带。该证据只确定两馆分隔与端部外边，不用顶视辨门、玻璃或绝对通行净宽。",
+          "source_ids": [
+            "landmark-gym-ends-east-top"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "northeast-end-side-strip"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "大馆金属屋面在西南短端收边；沿西南侧硬地向外可以看到道路及圆形转盘，与东北侧夹在两馆间的窄带不同。此为俯视范围，仅绑定屋边与外场相对关系，不计作西南立面实拍。",
+          "source_ids": [
+            "landmark-gym-ends-west-top"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "southwest-end-roof-and-approach"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "路侧大跨凹口里有折段外阶，梯两旁另有两处退入的玻璃门，原图两门眉均读「2入口／ENTRANCE」。竣工斜照的沿街树带、折线外框和窗带对上同一中段。现场标识 2 不等于地图 /02，中央梯与两处退门不得合成一个门。未签门点、级数、开放状态或轮椅通行。",
+          "source_ids": [
+            "landmark-new-gym-architect-works-07",
+            "construction_article_267603_image_00_original"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "ding-shan-road-entrance-2-pair"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "平台端部可见操场、看台和下行阶／扶手；长边另见露天平台、矮实栏与高玻璃墙下多个折框门位。施工照补同组中央开口的历史对照；不把露天平台铺成室内，也不据此接地图门点、通行关系或标高。",
+          "source_ids": [
+            "landmark-new-gym-architect-works-09",
+            "landmark-new-gym-architect-works-11",
+            "construction_article_248369_image_01_original"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "central-open-court-landings"
+          },
+          "view": {
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "大馆朝西偏南短端由环岛、斑马线与田径场弧顶看台三者定位；相反的小馆端邻旧馆。斜航拍可见浅色宽上框下的高玻璃主面、外平台和折到鼎山西路长面的横带，不是整面实墙。近图只确认有字角部这一端的构件，不从远图量玻璃净高、轴距、窗格数、门点或现时开放。",
+          "source_ids": [
+            "landmark-new-gym-architect-works-01",
+            "landmark-gym-ends-west-top",
+            "landmark-new-gym-architect-works-10"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "southwest-main-hall-glazed-end"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "田径场全景的深蓝「体育馆」在大馆西南端，近图同字同窄凹窗的面仍属田径场长面，不把馆名转贴短墙。近图转角见横玻璃折返、浅色水平挑带、短坡扶手和另设外梯；端部凹口高玻璃在挑带上方，未同框证明坡与梯接哪扇编号门。仅记施工后外观，不签级数、尺度或通过。",
+          "source_ids": [
+            "landmark-new-gym-architect-works-10",
+            "landmark-new-gym-architect-works-04",
+            "landmark-new-gym-architect-works-01"
+          ],
+          "target": {
+            "entity_id": "仙林/新体育馆",
+            "part": "southwest-field-side-corner-return"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
         }
       ],
       "unknowns": [
@@ -6325,7 +7718,11 @@
         "OSM轮廓可能吞并旧馆，应结合航拍分体",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "缺新馆短端东、西立面/两转角近景，五个门点的可读门牌、通口与踏步／坡道尺寸；屋面两面积不是测绘值；不使用效果图补缺。",
+        "X4-01 本轮版：东北短端仅有竣工斜照局部，西南端确认大馆屋边与转盘但缺竣工后正视、墙脚和门牌。学校 2025 毕业典礼图组为室内，2026 校庆跑官图未认出短端；视频文件未可读，不算已审素材。施工案例效果图不补实景缺格。",
+        "X4-02：路侧中段两处玻璃门均标「2入口」；/01 是同一长边中段候选，/02 在东北角，/05 在西南端。仍缺两门独立阈点与可核比例、台阶和平台标高；不把标牌号写作地图编号。",
+        "X4-01 更新：已证西南高玻璃主面和田径场一侧近角；仍缺短端正视完整地脚、鼎山西路一侧近角和门阈辨号。东北既有局部覆盖不变；禁用效果图或号码相似替代。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -6508,7 +7905,13 @@
         "official-logo-ai",
         "official-name-vector",
         "visiting_gallery_image_35",
-        "visiting_gallery_image_44"
+        "visiting_gallery_image_44",
+        "m1-south-gate-arrivals-2026-01",
+        "m1-south-gate-admissions-2026-04",
+        "m1-south-gate-pano-outside-b",
+        "m1-south-gate-pano-wenyuan-f",
+        "m1-south-gate-pano-plaza-b",
+        "m1-south-gate-pano-plaza-f"
       ],
       "floorplans": [],
       "assertions": [
@@ -6542,6 +7945,164 @@
           "source_ids": [
             "gallery-01"
           ]
+        },
+        {
+          "kind": "observed",
+          "text": "2026 新生报到首图从南面高位读到三旗杆、前广场、两边低体与后方架空跨路门廊；咨询公告图由偏侧补出门楼与圆楼相邻关系。临时迎新棚、红牌、车、人和花期不作永久构件。",
+          "source_ids": [
+            "m1-south-gate-arrivals-2026-01",
+            "m1-south-gate-admissions-2026-04"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "south-arrival-axis"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "南门外公开全景中深色低石墙、金色校名、浅池沿、暖灰铺地和后退的高门架前后分开；校训天然石不等同这面校名墙。照片不提供石板厚度和水深。",
+          "source_ids": [
+            "m1-south-gate-pano-outside-b"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "south-name-wall-and-pool"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "文苑路口全景从三旗杆向内看，石坪—旗杆绿地—外门区—架空门楼有前后层次；盆栽布置为当时状态，不固定。",
+          "source_ids": [
+            "m1-south-gate-pano-wenyuan-f"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "south-flag-plaza"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "门内广场向外回看，低石墙的内侧和两边浅色低体分开；仅读广场侧轮廓，不推内部布局、正反全貌或站位尺度。与同站 f 面转头不算独立机位。",
+          "source_ids": [
+            "m1-south-gate-pano-plaza-b"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "north-facing-entry-bays"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "从南侧门内广场抬看，跨路长梁及盖板下面开敞，校名位于上缘附近；可分平板、檐下肋和支承。只支持构件相对关系，既有坐标归圆楼形体层；不得把它挂成南门低石墙。",
+          "source_ids": [
+            "m1-south-gate-pano-plaza-f"
+          ],
+          "target": {
+            "entity_id": "form/仙林/圆楼/南门门廊板"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "公开仰视有数根圆柱感、环形或水平接缝可辨，而当前形体记录名为方柱。画面尚未给标号与逐柱位置，不能确认所有柱的截面；需用侧拍与柱脚逐一配准，现有 1.20 m 方柱参数仍是作者估计。",
+          "source_ids": [
+            "m1-south-gate-pano-plaza-f"
+          ],
+          "target": {
+            "entity_id": "form/仙林/圆楼/南门方柱"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校方咨询公告写明仙林校区文苑路9号南门；只确认地点，不推一般开放条件或永久活动设施。",
+          "source_ids": [
+            "m1-south-gate-admissions-2026-04"
+          ],
+          "target": {
+            "entity_id": "仙林/南门"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "已用南门外地面全景中，西门房是画面左近处低平屋，不是求是楼或对侧门房；可见亮浅色小方砖、蓝玻璃与下部蓝色实面。不签绝对色值、窗后空间或盖板尺度。",
+          "source_ids": [
+            "m1-south-gate-pano-outside-b"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "west-guardhouse-pool-side"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "门内广场向南回看，西门房在画面右、低校名墙及水池西侧；可见浅色实体墙、低屋面及退进蓝色开口。只签远景识别，不认门扇、背墙材质或通行。",
+          "source_ids": [
+            "m1-south-gate-pano-plaza-b"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "west-guardhouse-inner-plaza-side"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "已用门内广场同光心正反：朝高跨有浅灰至灰米方板、深横带及局部侧向深色条；中轴近前见窄拼缝，不见均匀连续的宽深褐纵带。回看低门侧另见暖红色横纵条成框，不能把前者外推为全广场无纵向图案。不签色值、尺寸或遮挡区。",
+          "source_ids": [
+            "m1-south-gate-pano-plaza-f",
+            "m1-south-gate-pano-plaza-b"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "inner-plaza-paving-grid-and-bands"
+          },
+          "view": {
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "水池南侧门外可见暖灰方板、低饱和暖横带、局部细长浅灰石段与旁侧深缝、深斑；不是门内广场。旧影不支持把一条均匀深褐纵带铺过两区；补块、接缝、阴影与湿污另核。",
+          "source_ids": [
+            "m1-south-gate-pano-outside-b"
+          ],
+          "target": {
+            "entity_id": "仙林/南门",
+            "part": "pool-south-apron-distinct-from-inner-plaza"
+          },
+          "view": {
+            "distance": "near"
+          }
         }
       ],
       "unknowns": [
@@ -6549,7 +8110,10 @@
         "门架尺寸与实际道路轴线需要地图配准",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "南门低体的东、西端及北侧连续近景、校名墙侧厚与池沿待补；全景时间未知。",
+        "跨路门架逐柱对应、柱截面与柱距未实测；北侧远中近、两端侧视及合规俯视不齐。",
+        "南门西门房及内广场：新来源先由评审封存独立留出、回准用后再开。此轮只复核旧作者光心；西门房背侧与短边近景及俯视、广场中轴干地全段与分格边界仍缺。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -7104,7 +8668,18 @@
         "construction_article_241104_image_01",
         "construction_home_image_00",
         "construction_home_image_04",
-        "map-2017"
+        "map-2017",
+        "landmark-old-gym-lobby-pano",
+        "landmark-old-gym-long-windows-pano",
+        "new-gym-03",
+        "landmark-old-gym-east-door-official-2026",
+        "landmark-old-gym-training-name-2024",
+        "landmark-old-gym-lobby-reverse-pano",
+        "landmark-old-gym-lobby-street-pano",
+        "landmark-old-gym-east-satellite-2025",
+        "landmark-old-gym-architect-works-adjacent-12",
+        "landmark-old-gym-first-floor-hall-2026",
+        "landmark-old-gym-east-access-notice-2026"
       ],
       "floorplans": [],
       "assertions": [
@@ -7134,6 +8709,162 @@
           "source_ids": [
             "construction_home_image_04"
           ]
+        },
+        {
+          "kind": "documented",
+          "text": "早于新馆启用的校区图已标这处体育馆；它与新馆之间有独立场地。旧馆已有地图实体，不用新馆别名改绑，也不用隔壁运动场、剧场或风雨操场代替。",
+          "source_ids": [
+            "map-2017"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "old-site-identity"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "基建处旧馆照片制式是大幅米黄实墙、五环和蓝色「体育馆」字，下部三组窗；一端见深黄入口框和低玻璃连接体。相对新馆位于其东北，这一墙面朝新馆一侧，偏西南。和新馆的斜凹窗、折框与蓝馆名位置并非可互换。",
+          "source_ids": [
+            "construction_home_image_04"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "five-ring-wall-and-ochre-portal"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "拍摄日期未标的正视全景里，两块浅面砖高墙夹着低玻璃入口、带梁雨棚及上方栏杆；框边有竖排「体育馆」字。画面不是五环墙的同一正视，也没有编号，不能签现时立面颜色、入口开放或既有 /01 的身份。",
+          "source_ids": [
+            "landmark-old-gym-lobby-pano"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "recessed-glass-lobby"
+          },
+          "view": {
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "青春剧场反打可见旧馆临路一面的上段宽网格窗、窄长檐口和下段成排窗。高冠树和道路退距限制可见范围，不能借这张填整面或背面。",
+          "source_ids": [
+            "landmark-old-gym-long-windows-pano"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "road-facing-high-windows"
+          },
+          "view": {
+            "facing": "S",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "新馆施工实拍边缘及竣工远景可同时对出邻侧旧馆蓝色屋面与新馆银灰屋面。仅记录可见状态和色类，旧馆金属规格、缝距、翻修及现时颜色没有这批文证。",
+          "source_ids": [
+            "new-gym-03",
+            "construction_home_image_00"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "blue-roof"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "校方公告明确写到仙林训练馆（老馆）东门；赛事通知还将旧体育馆称为训练馆并另列新体育馆。仅确认老馆该方向的公开通名，不作当前门牌、进出安排或地图编号。",
+          "source_ids": [
+            "landmark-old-gym-east-door-official-2026",
+            "landmark-old-gym-training-name-2024"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "east-entry-name"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "旧全景可见两块高墙夹一段低玻璃门厅、雨棚、栏杆和馆名竖字，前有硬铺地；五环实墙与黄框照是另一面。朝向按同站反看宿舍列和转盘与底图对照归为东偏北；没有可读的东门牌，不能仅凭朝向认定是公告所称那扇门。",
+          "source_ids": [
+            "landmark-old-gym-lobby-pano"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "east-facing-recessed-lobby"
+          },
+          "view": {
+            "facing": "E",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "全景从低门厅反看宿舍排列、侧向道路夹在旧馆与宿舍之间，和 2025 底图的馆东偏北一侧相符，支持同侧候选。唯一的旧馆地图 /01 在 2D 大屋面轮廓内部，离最近外轮廓约16.7米，可能是凹进处或粗略点；不是室外门槛定位，不能把 /01 或西南黄框改名为东门。",
+          "source_ids": [
+            "landmark-old-gym-lobby-pano",
+            "landmark-old-gym-lobby-reverse-pano",
+            "landmark-old-gym-lobby-street-pano",
+            "landmark-old-gym-east-satellite-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "east-lobby-position-candidate"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "建筑师作品图 12 用馆间窄路把左侧旧馆的五环短墙与右侧新馆折玻璃分开，并拍到旧墙转接邻面、墙脚及五环下的小型退入开口。校方历史正照给五环大面、低玻璃和独立黄框的并列关系；斜图未覆盖黄框，不能把小开口命名为黄框主入口或东门。",
+          "source_ids": [
+            "landmark-old-gym-architect-works-adjacent-12",
+            "construction_home_image_04",
+            "landmark-old-gym-east-satellite-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "five-ring-wall-to-inter-gym-lane"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "西南五环墙朝馆间硬地、历史黄框与低玻璃并列；东偏北旧全景从宿舍路见浅墙夹低玻璃、雨棚和竖字，为另一侧观察。顶视分得开两翼及中间带，但不能把西南低玻璃和东偏北门厅串作同一可通行厅，也不能把五环墙小开口、黄框和通知中的老馆东门并成一个入口。保留 /01 未确认。",
+          "source_ids": [
+            "landmark-old-gym-architect-works-adjacent-12",
+            "construction_home_image_04",
+            "landmark-old-gym-lobby-pano",
+            "landmark-old-gym-lobby-reverse-pano",
+            "landmark-old-gym-east-satellite-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "recessed-lobby-opposite-edge-check"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "2026 年场地表把新馆与老馆一楼大厅分列；体育部同期文字另称老馆东门并区分两侧楼梯。材料只能确认位置用语，不能证明低玻璃门厅就是清单所称一楼大厅、证明外门阈或把 118／地图 /01 改成东门号；未签点位和联通。",
+          "source_ids": [
+            "landmark-old-gym-first-floor-hall-2026",
+            "landmark-old-gym-east-access-notice-2026",
+            "landmark-old-gym-east-door-official-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/体育馆(旧馆)",
+            "part": "east-door-and-first-floor-hall-wording"
+          }
         }
       ],
       "unknowns": [
@@ -7141,7 +8872,11 @@
         "五环墙面朝新馆一侧，局部-X方向；不能把本楼误认为青春剧场",
         "未实测的高度、尺寸、色值及细部均为推断；OSM不是测绘成果",
         "未完成单体所有可见立面的实景同视角渲染验收",
-        "室内空间与设备状态未达到BIM/运行数据数字孪生验证"
+        "室内空间与设备状态未达到BIM/运行数据数字孪生验证",
+        "缺旧馆其他面全幅与晚近颜色，入口和 /01 独立确认，门厅和檐口的实测尺度；不将新馆屋面工法借给旧馆。",
+        "东门名称已证、东偏北旧影为候选；缺带可读东门牌、转角和门槛同框的晚近图，不能确认 /01，不给尺寸、常年开放或通行状态。",
+        "X4-03 更新：已证西南五环角、馆间路及墙底小开口，未证西南低玻璃能连续通到东偏北低厅；缺从公共步道串清西南黄框和两侧转折的照片、无遮临路窗以及各自可读门牌。",
+        "X4-04：2014 展会及 2013／2017 招聘报道的原图均为室内取景；2026 动员会图只拍会场。东门仍缺近期外门牌、门槛与固定转角同框；/01 不改绑。"
       ],
       "spatial_binding": {
         "coordinate_frame": "campus_local_m",
@@ -7150,6 +8885,325 @@
         "control_points": [],
         "camera_pose": null,
         "target_entity_id": "osm_way_223944208",
+        "position_source": "map/layers/buildings.geojson:buildings"
+      }
+    },
+    {
+      "asset_id": "仙林/一食堂",
+      "observation_group": "canteens_existing",
+      "reference_scope": "individual_asset_reference",
+      "source_ids": [
+        "m1-south-canteen-west-door-pano",
+        "m1-south-canteen-west-crossing-pano",
+        "m1-south-canteen-west-video-2025",
+        "m1-south-canteen-west-aerial-esri",
+        "m1-south-canteen-west-aerial-esri-south",
+        "m1-south-canteen-north-2022",
+        "m1-south-canteen-aerial-campus",
+        "m1-south-canteen-entry-2022"
+      ],
+      "floorplans": [],
+      "assertions": [
+        {
+          "kind": "observed",
+          "text": "无日期校方全景的西侧临路段：灰白小方砖、橙红竖框内深门洞，两侧窄长玻璃砖窗；透明雨棚由深色横梁承托，门前有横向浅台阶、路缘及前场。左侧道路有横道、右侧有减速带。本条只认局部构件，不给现时颜色、宽度和门号。",
+          "source_ids": [
+            "m1-south-canteen-west-door-pano",
+            "m1-south-canteen-west-crossing-pano"
+          ],
+          "target": {
+            "entity_id": "仙林/一食堂",
+            "part": "west-roadside-entry"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2025 发帖视频 01:06 有对应的深门洞、橘红框、右侧窄窗和树池、左前斑马线；视频为红平檐，全景为透明棚。两图支持西侧这一段的位置，不把两时期的雨棚混在同一版本里。",
+          "source_ids": [
+            "m1-south-canteen-west-video-2025",
+            "m1-south-canteen-west-door-pano"
+          ],
+          "target": {
+            "entity_id": "仙林/一食堂",
+            "part": "west-roadside-entry"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "inferred",
+          "text": "按南一轮廓西缘、斑马线和相邻地图门点叠合，画面这处带斑马线的西入口更符合北一个 /01；/06 沿同一西缘南移约 37 m（地图门点直线距），在另一片，未看到它的近景铭牌。此为位置推断，不验门号、门槛尺寸或开放状态。",
+          "source_ids": [
+            "m1-south-canteen-west-aerial-esri",
+            "m1-south-canteen-west-aerial-esri-south",
+            "m1-south-canteen-west-door-pano",
+            "m1-south-canteen-west-crossing-pano",
+            "m1-south-canteen-west-video-2025"
+          ],
+          "target": {
+            "entity_id": "仙林/一食堂/entrance/01"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2022 校方标注「一食堂北（梅苑南）」的图里可见浅灰小方砖、纵长窗、凸竖墙肢和较深灰横带。树和停放车辆遮挡墙脚和部分窗，只作北面局部用材与分格证据。",
+          "source_ids": [
+            "m1-south-canteen-north-2022"
+          ],
+          "target": {
+            "entity_id": "仙林/一食堂",
+            "part": "north-wall-finish"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "宿舍南区高斜视可见主体浅色平屋面及弧形端缘，与楼体已有轮廓相容。不给曲率、厚度、现时屋顶设备，也不当整层立面。",
+          "source_ids": [
+            "m1-south-canteen-aerial-campus"
+          ],
+          "target": {
+            "entity_id": "仙林/一食堂",
+            "part": "roof-massing"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "2022 校后勤的一楼翻新图内，能见橙底「第一食堂」牌、绿色侧板、玻璃双扇和暖色包边。画面缺窗格、街面和楼角锚点，单独保留作当时的门部细节，不能合并到 /01 或 /06，也不证明现状。",
+          "source_ids": [
+            "m1-south-canteen-entry-2022"
+          ],
+          "target": {
+            "entity_id": "仙林/一食堂",
+            "part": "renovated-first-floor-entry"
+          },
+          "view": {
+            "distance": "near"
+          }
+        }
+      ],
+      "unknowns": [
+        "C1 补西侧同一路段两个门点的连续立面、可读门号和门槛／棚侧进深；/01 为相对位置推断、/06 无可识别近景。",
+        "北立面仍缺无车遮挡的全幅和转角；东、南立面各距离和环楼验收留出视角不足。"
+      ],
+      "spatial_binding": {
+        "coordinate_frame": "campus_local_m",
+        "precision": "mapped_or_inferred",
+        "component": null,
+        "control_points": [],
+        "camera_pose": null,
+        "target_entity_id": "仙林/一食堂",
+        "position_source": "map/layers/buildings.geojson:buildings"
+      }
+    },
+    {
+      "asset_id": "仙林/行政楼",
+      "observation_group": null,
+      "reference_scope": "individual_asset_reference",
+      "source_ids": [
+        "landmark-admin-north-wing-name-2026",
+        "landmark-admin-south-wing-name-2026",
+        "landmark-admin-court-forward",
+        "landmark-admin-court-south-wing",
+        "landmark-admin-court-north-wing",
+        "landmark-admin-aerial-campus-south",
+        "landmark-admin-aerial-teaching-context",
+        "landmark-admin-court-back-motto",
+        "gallery-08",
+        "landmark-admin-tour-2017",
+        "landmark-admin-motto-charter",
+        "landmark-admin-motto-existing-2018",
+        "landmark-admin-west-court-l3-3-4",
+        "landmark-admin-west-court-l3-4-3",
+        "landmark-admin-west-court-l3-4-2"
+      ],
+      "floorplans": [],
+      "assertions": [
+        {
+          "kind": "documented",
+          "text": "2026 校方正式材料同时使用「行政北楼」「行政南楼」，项目地图以一个行政楼 ID 收两个历史轮廓；两个名称不是新增独立建筑、外立面或入口号。",
+          "source_ids": [
+            "landmark-admin-north-wing-name-2026",
+            "landmark-admin-south-wing-name-2026"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "north-and-south-wing-names"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "庭院向东看到低玻璃连厅，两翼内侧立面夹住它；上方浅色矩形跨框、三开档敞框和浅色竖撑能清楚读出，中央深屏只作历史形貌。未确认整楼主入口或登记门号，不把玻璃直接当可通过门。",
+          "source_ids": [
+            "landmark-admin-court-forward"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "west-court-glazed-lobby"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "前向和两侧同站可对出浅灰板铺、横纵通缝、向门厅的阶面，以及近路的深条纹和少量红色方块。这是既有西庭院局部，不能外推整个广场地面、地高或坡度；三个面是同一光心。",
+          "source_ids": [
+            "landmark-admin-court-forward",
+            "landmark-admin-court-south-wing",
+            "landmark-admin-court-north-wing"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "west-inner-court-paving"
+          },
+          "view": {
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "南翼朝院内一面有水平浅框和连续深玻璃带，上层挑檐下有敞廊，端部竖向实墙和细口成组出现。由院内向南看这面，它并非同翼位于文苑路方向的真南面；不复制窗带到外墙。",
+          "source_ids": [
+            "landmark-admin-court-south-wing"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "south-wing-inner-facing-court"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "西庭院近角可见浅色实墙上校徽、两侧错退的深色竖玻璃段及窗带延伸；花木遮墙脚，范围限端部及拐角。",
+          "source_ids": [
+            "landmark-admin-court-north-wing"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "north-wing-west-return"
+          },
+          "view": {
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "南门一侧空拍从高处对出两个分开的长向屋面和中部连接空间；屋顶结构与东端低附体可区分，不能量层高或把阴影当窗。",
+          "source_ids": [
+            "landmark-admin-aerial-campus-south"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "two-wing-roof-layout"
+          },
+          "view": {
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "教学楼群空拍的行政楼在后景，能看到北翼朝北的窗墙比例，先经中轴、圆楼和文苑路街段定位，不把前景教楼或后景北翼当行政南翼南墙。",
+          "source_ids": [
+            "landmark-admin-aerial-teaching-context"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "north-wing-aerial-facade"
+          },
+          "view": {
+            "facing": "N",
+            "distance": "far"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "从同一西庭院站位反看可读红字石位于铺地外的草坪，与双头蓝灯、院口和方砖在同一景深；在全景中的字面朝庭院一侧，未认证当前绝对点、方位角、埋深或背面。无独立地图 ID，暂仅挂此部位。",
+          "source_ids": [
+            "landmark-admin-court-back-motto"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "west-forecourt-motto-stone"
+          },
+          "view": {
+            "distance": "mid"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "官方近照可读棕灰不规则立石、顶部圆拱和左肩缺口，八个红字两列：右列厚德、弘毅，左列求是、笃行。以正照外轮廓只能约读外观宽高比 0.5–0.6（画面投影，不是米制尺寸）；不估厚度或石材品种。",
+          "source_ids": [
+            "gallery-08"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "west-forecourt-motto-stone"
+          },
+          "view": {
+            "distance": "near"
+          }
+        },
+        {
+          "kind": "documented",
+          "text": "南邮 2017 导览将刻有校训的石头记在进南门西行的行政楼前，2018 报道时已立；章程核对文字。它不是南门金字墙、2026 另立的精神石／校风石，也不能引用南京大学同名石尺寸。",
+          "source_ids": [
+            "landmark-admin-tour-2017",
+            "landmark-admin-motto-charter",
+            "landmark-admin-motto-existing-2018"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "west-forecourt-motto-stone"
+          }
+        },
+        {
+          "kind": "observed",
+          "text": "西庭院连厅上部是浅色小方格饰面的三开敞框和条梁采光，黑屏悬在中央玻璃上部。下段有深色框分格和带蓝横条的玻璃门扇，朝院一侧先过宽阶上平台；图左侧台阶端接独立斜面。仅为既用全景的同光心细化，不签坡度、无障碍通行、门槛高度、整栋主入口和门号。",
+          "source_ids": [
+            "landmark-admin-court-forward",
+            "landmark-admin-west-court-l3-3-4",
+            "landmark-admin-west-court-l3-4-3",
+            "landmark-admin-west-court-l3-4-2"
+          ],
+          "target": {
+            "entity_id": "仙林/行政楼",
+            "part": "west-court-entry-platform-and-glazing"
+          },
+          "view": {
+            "facing": "W",
+            "distance": "near"
+          }
+        }
+      ],
+      "unknowns": [
+        "西庭院连厅形制已证，门号、门底和进深仍缺；南翼真南墙长短两段、背面及东端近景未签。",
+        "校训石仅识别历史相对位置，无本分支独立 ID；需当前宽景定位、稳定两处固定物和侧面厚度。用批准的验收视角由 observation／runtime 独立确定。",
+        "A3-06：已用全景细化台阶、斜面和玻璃下缘，仍缺同一洞口的可读门牌、门轴、固定转角和完整外阈。既有作者支线的 entrance-04 在连体门厅 form 内，不是实际门槛；不借行政北楼一楼大厅的室内屏风或中天科技报告厅活动名称认外门。"
+      ],
+      "spatial_binding": {
+        "coordinate_frame": "campus_local_m",
+        "precision": "mapped_or_inferred",
+        "component": null,
+        "control_points": [],
+        "camera_pose": null,
+        "target_entity_id": "仙林/行政楼",
         "position_source": "map/layers/buildings.geojson:buildings"
       }
     }
