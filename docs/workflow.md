@@ -16,6 +16,8 @@ uv sync --locked
 ```powershell
 uv run python src/map/format_geojson.py --check
 uv run python -m src.map.build_authored
+uv run --locked python -m src.twin
+uv run --locked python -m src.twin.room_link_audit --pack-dir build/twin
 uv run python -m src.observations.validate --hashes
 uv run python -m src.blender.sync
 ```
@@ -65,7 +67,7 @@ uv run python src/map/format_geojson.py --check
 uv run python -m src.map.build_authored
 
 uv run python -m src.observations.validate --public
-uv run python -m unittest discover -s tests -p 'test_*.py'
+uv run --locked --extra cameras --with pytest==9.2.0 python -m pytest -ra -q
 ```
 
 检查 Git 暂存内容与来源许可。正式二进制使用 LFS，build 和环境忽略。受限资料只保留本地，来源元数据和绑定可以提交。不要加入 API 凭据或含敏感内容的原始疏散图。

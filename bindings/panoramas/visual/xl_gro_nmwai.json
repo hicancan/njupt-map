@@ -1,0 +1,422 @@
+{
+  "scene": "xl_gro_nmwai",
+  "width": 800,
+  "fit_kind": "levelled_ground",
+  "seed_xyz_m": [
+    60,
+    -832,
+    -15
+  ],
+  "building_ids": [
+    "仙林/圆楼"
+  ],
+  "face_sha256": {
+    "f": "2eebf1ffae0e63740db43ec59df31fbf9d2b81668b975a15a40103a906c58e86",
+    "b": "d142aa83bda6e8aab53b545c0e02be56fc304f4ea51d6d02352d570f641fecc2",
+    "r": "7e4ab36cb52889aade9cd4873eda06c646c75b6412052b33e2da27bb014fb967",
+    "l": "c2208e2eac15435562c299caa732b246aab14ff4074b2dd747a782f0a1692c16"
+  },
+  "source_revision": "85768499bc303656574d180da65413a133bb1f40",
+  "basis": "Physically inspected highest pyramid cube faces, losslessly tiled; image-centre numeric picks on Lanczos 800x800 thumbnails. face_sha256 hashes the unresized stitched RGB PNG per face. Cubemap F/R/B/L normal to corresponding face. UTM 50N project metres. The two closest lawn and basin corners in the side faces are fitted. Flag masts in the front face and the four columns of the rear-facing canopy are withheld as complete objects. For grade, pick the pavement side of the curb toe, not the upper stone rim. Independent grade protocol (frozen before measuring residuals): old angular training unchanged. West row, first three stone ball base/pavement contacts from the central flag lawn outward, supplies eye elevation only. Entire east row first three and all four original curb contacts including NW are held from height fitting. All six bollard bearings are omitted from the horizontal fit. Original failed grant remains in studies/nmwai-original-{inputs,result}.json.",
+  "limit": "Coarse visual registration. Curbs and plan outlines can differ by epoch; sampled terrain is not a surveyed pavement contact and nadir affine has 1.53m held-out RMS. These matched five-west/four-east rows have the same counts, ordering and basin/verge relationships in the tour photographs. Filming timestamps are unknown; mirror acquisition date is not a capture date. Position/elevation are suitable for coarse same-view rendering only; grass/pond residuals in the original XY fit reach 6.53 degrees. The nadir registration and all local-height checks share the same authored datum, not an independent absolute survey.",
+  "controls": [
+    {
+      "feature_id": "仙林/greens/020#NW",
+      "group": "仙林/greens/020",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        204,
+        444
+      ],
+      "world_xy_m": [
+        50.72005,
+        -832.89147
+      ]
+    },
+    {
+      "feature_id": "仙林/greens/020#NE",
+      "group": "仙林/greens/020",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        618,
+        440
+      ],
+      "world_xy_m": [
+        66.72697,
+        -832.72732
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SW",
+      "group": "仙林/waters/003",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        641,
+        451
+      ],
+      "world_xy_m": [
+        49.84843,
+        -822.68141
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SE",
+      "group": "仙林/waters/003",
+      "role": "fit",
+      "face": "l",
+      "pixel": [
+        177,
+        449
+      ],
+      "world_xy_m": [
+        65.71239,
+        -822.44217
+      ]
+    },
+    {
+      "feature_id": "west_mast",
+      "group": "flag_masts",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        419,
+        335
+      ],
+      "world_xy_m": [
+        57.64667,
+        -871.94898
+      ]
+    },
+    {
+      "feature_id": "centre_mast",
+      "group": "flag_masts",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        402,
+        335
+      ],
+      "world_xy_m": [
+        59.42855,
+        -872.11074
+      ]
+    },
+    {
+      "feature_id": "east_mast",
+      "group": "flag_masts",
+      "role": "holdout",
+      "face": "f",
+      "pixel": [
+        387,
+        335
+      ],
+      "world_xy_m": [
+        61.2071,
+        -872.06599
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#0",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        326,
+        357
+      ],
+      "world_xy_m": [
+        32.21513,
+        -726.04704
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#2",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        367,
+        357
+      ],
+      "world_xy_m": [
+        43.20628,
+        -725.75909
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#4",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        448,
+        357
+      ],
+      "world_xy_m": [
+        66.20179,
+        -725.15388
+      ]
+    },
+    {
+      "feature_id": "form/仙林/圆楼/南门方柱#6",
+      "group": "gate_columns",
+      "role": "holdout",
+      "face": "b",
+      "pixel": [
+        490,
+        357
+      ],
+      "world_xy_m": [
+        78.19399,
+        -724.83966
+      ]
+    },
+    {
+      "feature_id": "west_bollard_lawn_1",
+      "group": "west_bollards",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        229.4,
+        434.65
+      ],
+      "world_xy_m": [
+        48.563782,
+        -832.809421
+      ]
+    },
+    {
+      "feature_id": "west_bollard_lawn_2",
+      "group": "west_bollards",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        263.86,
+        425.53
+      ],
+      "world_xy_m": [
+        46.184591,
+        -832.718496
+      ]
+    },
+    {
+      "feature_id": "west_bollard_lawn_3",
+      "group": "west_bollards",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        282.18,
+        420.23
+      ],
+      "world_xy_m": [
+        44.331837,
+        -832.789401
+      ]
+    },
+    {
+      "feature_id": "east_bollard_lawn_1",
+      "group": "east_bollards",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        570.73,
+        430.24
+      ],
+      "world_xy_m": [
+        69.033812,
+        -832.877435
+      ]
+    },
+    {
+      "feature_id": "east_bollard_lawn_2",
+      "group": "east_bollards",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        540.28,
+        422.59
+      ],
+      "world_xy_m": [
+        71.391884,
+        -832.883563
+      ]
+    },
+    {
+      "feature_id": "east_bollard_lawn_3",
+      "group": "east_bollards",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        519.25,
+        416.7
+      ],
+      "world_xy_m": [
+        74.035018,
+        -832.873175
+      ]
+    }
+  ],
+  "verticals": [
+    {
+      "feature_id": "mast_e",
+      "role": "fit",
+      "face": "f",
+      "pixels": [
+        [
+          387,
+          292
+        ],
+        [
+          387.1,
+          340
+        ]
+      ]
+    },
+    {
+      "feature_id": "west_gatehouse_corner",
+      "role": "fit",
+      "face": "r",
+      "pixels": [
+        [
+          677.4,
+          309
+        ],
+        [
+          672.6,
+          401
+        ]
+      ]
+    },
+    {
+      "feature_id": "mast_w",
+      "role": "holdout",
+      "face": "f",
+      "pixels": [
+        [
+          419,
+          292
+        ],
+        [
+          419.2,
+          340
+        ]
+      ]
+    }
+  ],
+  "surface_height_ties": [
+    {
+      "feature_id": "仙林/greens/020#NW",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        204,
+        447
+      ]
+    },
+    {
+      "feature_id": "仙林/greens/020#NE",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        618,
+        444
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SW",
+      "role": "holdout",
+      "face": "r",
+      "pixel": [
+        641,
+        458
+      ]
+    },
+    {
+      "feature_id": "仙林/waters/003#SE",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        177,
+        456
+      ]
+    },
+    {
+      "feature_id": "west_bollard_lawn_1",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        229.4,
+        434.65
+      ]
+    },
+    {
+      "feature_id": "west_bollard_lawn_2",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        263.86,
+        425.53
+      ]
+    },
+    {
+      "feature_id": "west_bollard_lawn_3",
+      "role": "fit",
+      "face": "r",
+      "pixel": [
+        282.18,
+        420.23
+      ]
+    },
+    {
+      "feature_id": "east_bollard_lawn_1",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        570.73,
+        430.24
+      ]
+    },
+    {
+      "feature_id": "east_bollard_lawn_2",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        540.28,
+        422.59
+      ]
+    },
+    {
+      "feature_id": "east_bollard_lawn_3",
+      "role": "holdout",
+      "face": "l",
+      "pixel": [
+        519.25,
+        416.7
+      ]
+    }
+  ],
+  "authored_inputs_sha256": {
+    "map/layers/campuses.geojson": "eee97d5012d64c6ec11294f194b64442dcf48ff1bc72758eb40e77378f55c083",
+    "map/layers/building_forms.geojson": "b4b4558d21f6699efafe54e0b63b22a599e90978320702c00bb28e7193099054",
+    "map/layers/terrain.geojson": "819fbf89166d5f20112499ca382177105b68bbe483e7aad58caed0b4b6b66066",
+    "map/layers/places.geojson": "691a837748b2af6b7ca0fc53ad40c2ccc527a5123e4d2889cb6f5b71553db059",
+    "map/layers/greens.geojson": "5bf3392f7694d68d7679efa2a9f90707ec52c7e46490ab09a18a10dad2454887",
+    "map/layers/waters.geojson": "8f391d14bd1eeff2230c449783aa523886c59cbfcf653a5569b590b4dcc057b3",
+    "bindings/panoramas/gate-road-controls.json": "f860143915bf9955fb87ab62fb6cbfac8422fef70a8ee8ea375d9d373391ae1c",
+    "map/terrain-grade.json": "b128d4ea79dedceaa4919a85de4d618e4c6fba6dd84a115d2d3de7395cd77ba3"
+  },
+  "height_source_evidence": {
+    "study": "studies/nmwai-bollard-picks.json",
+    "preregistration_sha256": "b7f57dea0c0552aa737f1bc5540c34ed4b6629195380e6369573b4a5365f97a6",
+    "picks_sha256": "e69b077f414c9bd99574e0846eb1c6906b0450c266909c38ef49f900956a434a",
+    "nadir": {
+      "scene": "xl_air_nanmen",
+      "face": "d",
+      "width": 2560,
+      "sha256_rgb": "d849267f2bc44218bfefef4c9dbcf1c6166ad77ba3e346ea0c29936874a03245"
+    }
+  }
+}
