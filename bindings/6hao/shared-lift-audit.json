@@ -1,0 +1,57 @@
+{
+  "storeys": {
+    "1": {
+      "source_views": 2,
+      "max_cross_view_cabin_center_m": 0.308,
+      "cabin_area_m2": 5.528,
+      "schematic_opening_width_m": 0.986,
+      "jamb_to_cabin_edge_adjustment_m": 0.022,
+      "actual_solver_contact_to_opening_m": 0.0019,
+      "max_wire_cabin_shape_error_m": 0.0068,
+      "same_body_component_as_stair": true
+    },
+    "2": {
+      "source_views": 2,
+      "max_cross_view_cabin_center_m": 1.077,
+      "cabin_area_m2": 5.543,
+      "schematic_opening_width_m": 1.029,
+      "jamb_to_cabin_edge_adjustment_m": 0.037,
+      "actual_solver_contact_to_opening_m": 0.0005,
+      "max_wire_cabin_shape_error_m": 0.0043,
+      "same_body_component_as_stair": true
+    },
+    "3": {
+      "source_views": 1,
+      "max_cross_view_cabin_center_m": null,
+      "cabin_area_m2": 5.459,
+      "schematic_opening_width_m": 1.003,
+      "jamb_to_cabin_edge_adjustment_m": 0.022,
+      "actual_solver_contact_to_opening_m": 0.0014,
+      "max_wire_cabin_shape_error_m": 0.0053,
+      "same_body_component_as_stair": true
+    },
+    "4": {
+      "source_views": 2,
+      "max_cross_view_cabin_center_m": 1.505,
+      "cabin_area_m2": 5.391,
+      "schematic_opening_width_m": 1.032,
+      "jamb_to_cabin_edge_adjustment_m": 0.016,
+      "actual_solver_contact_to_opening_m": 0.0032,
+      "max_wire_cabin_shape_error_m": 0.006,
+      "same_body_component_as_stair": true
+    },
+    "5": {
+      "source_views": 3,
+      "max_cross_view_cabin_center_m": 1.325,
+      "cabin_area_m2": 5.359,
+      "schematic_opening_width_m": 1.046,
+      "jamb_to_cabin_edge_adjustment_m": 0.071,
+      "actual_solver_contact_to_opening_m": 0.0021,
+      "max_wire_cabin_shape_error_m": 0.0062,
+      "same_body_component_as_stair": true
+    }
+  },
+  "five_way_lift_overlap_m2": 1.483,
+  "modeled_passenger_lifts": 1,
+  "external_route_or_current_service_verified": false
+}

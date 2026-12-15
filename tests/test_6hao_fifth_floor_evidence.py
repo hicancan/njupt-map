@@ -1,4 +1,4 @@
-"""Building six's unregistered plan evidence does not publish a walkable floor."""
+"""One observed common stair never implies an exterior or private-room route."""
 import json
 from pathlib import Path
 
@@ -24,13 +24,13 @@ def test_fifth_floor_depiction_only_binds_to_fifth_floor_sources():
     assert evidence["building"] == inventory["building"]
     assert evidence["sources"] == [item["file"] for item in inventory["source"] if item["floor"] == 5]
     assert evidence["depicted_shared_features"] == ["corridor", "stair_landing"]
-    assert evidence["registration"] == "not_established"
+    assert evidence["registration"] == "storey_local_similarity_checked_against_other_storeys"
     assert evidence["site_access"] == "not_verified"
-    assert evidence["published_geometry"] is False
+    assert evidence["published_geometry"] is True
     assert evidence["published_route"] is False
 
 
-def test_evidence_only_stage_keeps_existing_outdoor_targets_and_emits_no_indoor_floor():
+def test_partial_fifth_storey_keeps_existing_outdoor_targets_and_emits_no_indoor_route():
     report = read(BIND / "entrance-candidate-report.json")
     bid = read(BIND / "floor-5-circulation-evidence.json")["building"]
     expected = {row["existing_id"] for row in report["entrances"].values()}
@@ -44,4 +44,11 @@ def test_evidence_only_stage_keeps_existing_outdoor_targets_and_emits_no_indoor_
     for layer in ("floor_plates", "cores", "rooms", "room_doors"):
         for feature in read(ROOT / "map/layers" / (layer + ".geojson"))["features"]:
             owner = feature["properties"]["parent"]
+            if layer == "floor_plates" and owner in {f"{bid}/{i}" for i in range(1, 6)}:
+                # Storey-specific common stair lobbies are not whole-storey plates.
+                assert feature["properties"]["coverage"] == "partial"
+                continue
+            if layer == "cores" and owner in {f"{bid}/{i}" for i in range(1, 6)}:
+                assert (feature["properties"]["shaft"], feature["properties"]["kind"]) in {("共用楼梯","stairs"),("客梯","lift")}
+                continue
             assert owner != bid and not owner.startswith(bid + "/"), layer

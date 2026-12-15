@@ -28,3 +28,34 @@ def test_projective_and_affine_synthetic_control_predict_fifth_unseen_point():
     dst=src@np.array([[.4,.7],[-.2,.9]])+[15,9]
     for kind in ("affine","projective"):
         np.testing.assert_allclose(M.fit_xy(src,dst,[0,1,2,3],kind),dst,atol=1e-8)
+
+
+def test_proper_similarity_flips_raster_y_once_and_does_not_fit_holdouts():
+    # A non-axis-aligned reflected image coordinate system; the real map should
+    # retain turn order, lengths in a single scale and right angles.
+    pixels = np.asarray([[2,2], [7,2], [7,6], [2,6], [3.5,9]], dtype=float)
+    angle = np.radians(31.5)
+    rotation = np.array([[np.cos(angle),np.sin(angle)],[-np.sin(angle),np.cos(angle)]])
+    expected = (pixels * [1.,-1.]) @ rotation * .164 + [24.,-7.]
+    scale, deg, offset, project = M.pixel_similarity(pixels[:4], expected[:4])
+    np.testing.assert_allclose([scale,deg], [.164,31.5], atol=1e-10)
+    np.testing.assert_allclose(offset, [24.,-7.], atol=1e-10)
+    np.testing.assert_allclose(project(pixels), expected, atol=1e-10)
+
+
+def test_similarity_rejects_coincident_or_invalid_controls():
+    import pytest
+    a = np.asarray([[1.,1.],[2.,2.]])
+    for src, dst in [(a[:1],a[:1]),(np.zeros((2,2)),a),
+                     (a,np.zeros((2,2))), (a,[[1,2],[3,np.nan]])]:
+        with pytest.raises(ValueError):
+            M.pixel_similarity(src, dst)
+
+
+def test_two_real_plan_views_retain_independent_corners_and_use_one_scale():
+    fitted = [view["end_faces_similarity"] for view in M.evaluate()["views"].values()]
+    np.testing.assert_allclose([v["scale_m_per_normalized_px"] for v in fitted],
+                               [.16416786, .16581544], atol=1e-7)
+    np.testing.assert_allclose([v["held_out_all"]["rms_m"] for v in fitted],
+                               [2.1657, 1.9892], atol=.0002)
+    assert all(len(v["held_out_all"]["each_m"]) == 3 for v in fitted)
