@@ -13454,6 +13454,2164 @@
         "status": "local_only",
         "reason": "Reference metadata only; no publisher material is redistributed."
       }
+    },
+    "library-gallery-west-entry-03": {
+      "id": "library-gallery-west-entry-03",
+      "title": "仙林图书馆馆舍风貌 · 图3 西入口",
+      "kind": "images",
+      "url": "https://lib.njupt.edu.cn/_upload/article/images/39/60/25e7bb004e97a7591c1a3b2b9f50/61629df1-732d-4771-aa0f-dbeb07b50dbb.jpg",
+      "source_page": "https://lib.njupt.edu.cn/gsfm/list.htm",
+      "publisher": "南京邮电大学图书馆",
+      "bytes": 219531,
+      "sha256": "df9f4b4259f3b0758c35be6751b469e04b0fa9bd57286c872669aa0236c3cbe9",
+      "photo_taken_at": null,
+      "published_at": null,
+      "retrieved_at": "2026-12-12",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      }
+    },
+    "library-gallery-west-01": {
+      "id": "library-gallery-west-01",
+      "title": "仙林图书馆馆舍风貌 · 图1 西面远景",
+      "kind": "images",
+      "url": "https://lib.njupt.edu.cn/_upload/article/images/39/60/25e7bb004e97a7591c1a3b2b9f50/d09d778b-58ef-4a06-9e84-2b2e49ef8ed3.jpg",
+      "publisher": "南京邮电大学图书馆",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://lib.njupt.edu.cn/gsfm/list.htm",
+      "bytes": 73470,
+      "sha256": "96115bbf17981341048a326c165e8ba1533af04df3ccec14f200576d4c9866bb",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：来源页正文第 1 张图。"
+    },
+    "library-gallery-west-02": {
+      "id": "library-gallery-west-02",
+      "title": "仙林图书馆馆舍风貌 · 图2 西面斜视",
+      "kind": "images",
+      "url": "https://lib.njupt.edu.cn/_upload/article/images/39/60/25e7bb004e97a7591c1a3b2b9f50/65a21121-8bb9-487f-a3a4-8e24c4b24773.jpg",
+      "publisher": "南京邮电大学图书馆",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://lib.njupt.edu.cn/gsfm/list.htm",
+      "bytes": 117696,
+      "sha256": "92e8f7878ee0b80f6b870998aa42ec5333e9d9f9e2438b5e3aae1705b25a1c4f",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：来源页正文第 2 张图。"
+    },
+    "library-pano-west-stair": {
+      "id": "library-pano-west-stair",
+      "title": "西草坪向彩虹阶的公开全景",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/tsgq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "bytes": 53170,
+      "sha256": "246af2567fe029afc8db8e206c52b4bdcc49067afb3f2463c6cedbc4034f7d62",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：xl_gro_tusuguan，f 面 L3 第 3–5 行、第 3–5 列；URL 指向锚定瓦片 l3_f_4_4.jpg。"
+    },
+    "library-pano-southwest-corner": {
+      "id": "library-pano-southwest-corner",
+      "title": "图书馆路口西南角公开全景",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_tushuguanlukou.tiles/r/l3/5/l3_r_5_5.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "bytes": 20314,
+      "sha256": "8cdd9f0ecee0c322fbe15243812e04de6019d8d00dec1b6590f9ab85f6c9e89f",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：xl_gro_tushuguanlukou，r 面 L3 第 4–6 行、第 4–6 列；URL 指向锚定瓦片 l3_r_5_5.jpg。"
+    },
+    "library-pano-south-aerial": {
+      "id": "library-pano-south-aerial",
+      "title": "教学区朝图书馆南侧的公开空拍",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jxlq.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "bytes": 78506,
+      "sha256": "014e6862bfdebfd4da769752dcffb56c2972b0677ebdf029a0123bef5ee81a42",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：xl_air_jxlq，f 面 L3 第 3–5 行、第 3–5 列；URL 指向锚定瓦片 l3_f_4_4.jpg。"
+    },
+    "library-pano-east-aerial": {
+      "id": "library-pano-east-aerial",
+      "title": "宿舍北区朝图书馆东侧的公开空拍",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/sushebei.tiles/r/l3/5/l3_r_5_5.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "bytes": 52126,
+      "sha256": "257e47e5dee205ea8a4112aba61e4cce6bcdee872e7ada6934fc88d479a859b5",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：xl_air_xybq，r 面 L3 第 3–5 行、第 4–5 列；URL 指向锚定瓦片 l3_r_5_5.jpg。"
+    },
+    "library-pano-northwest-aerial": {
+      "id": "library-pano-northwest-aerial",
+      "title": "鼎山东路空拍 · 图书馆北偏西旁证",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/dssd.tiles/f/l3/4/l3_f_4_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "bytes": 96521,
+      "sha256": "d05ce7db756613038cd5e1de80a9f88de7382951aec1d6c88ac4b400625137fa",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：xl_air_dssd，f 面 L3 第 3–5 行、第 1–2 列；URL 指向锚定瓦片 l3_f_4_2.jpg。"
+    },
+    "library-pano-east-services": {
+      "id": "library-pano-east-services",
+      "title": "图书馆东向学生事务大厅的公开全景",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_tsg_st.tiles/l/l3/4/l3_l_4_5.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "bytes": 26077,
+      "sha256": "54dcd1de78a4270922cb438d7d35f0ff8377e9c97fc7d758d8048db2ba7879b6",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：xl_gro_tsg_st，l 面 L3 第 2–5 行、第 3–6 列；URL 指向锚定瓦片 l3_l_4_5.jpg。"
+    },
+    "library-archives-north-gallery-01": {
+      "id": "library-archives-north-gallery-01",
+      "title": "校档案馆馆介 · 北门照片",
+      "kind": "images",
+      "url": "https://dag.njupt.edu.cn/_upload/article/images/a3/61/5722425c4470a9a4f3833bfcf0dc/5c69be4d-4fe4-4b82-b434-f31a81ccae2e.png",
+      "publisher": "南京邮电大学档案馆",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://dag.njupt.edu.cn/1254/list.htm",
+      "bytes": 10433,
+      "sha256": "e90ce9e34170a058ab08a7080fa51af512e70e6ff9ad2548d63a66ccfaa8f241",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：来源页正文第 1 张图。"
+    },
+    "library-archives-north-address": {
+      "id": "library-archives-north-address",
+      "title": "档案馆联系页 · 图书馆一楼北门",
+      "kind": "official_text",
+      "url": "https://dag.njupt.edu.cn/1279/list.htm",
+      "publisher": "南京邮电大学档案馆",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      }
+    },
+    "library-north-stair-paint-2022-06": {
+      "id": "library-north-stair-paint-2022-06",
+      "title": "校团委《彩虹阶梯 2.0》 · 图6",
+      "kind": "images",
+      "url": "https://youth.njupt.edu.cn/_upload/article/images/ba/d3/526714304ae798cb9be652f6f9dd/b55b50ed-15b4-4d69-8657-56aefc5e80f9.jpg",
+      "publisher": "南京邮电大学团委",
+      "photo_taken_at": null,
+      "published_at": "2022-11-07",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://youth.njupt.edu.cn/2022/1107/c7535a229668/page.htm",
+      "bytes": 122054,
+      "sha256": "a3eb4d34f5b79517028c9a56951948761d7c3f9772bc68adf9b200a9d2be54d6",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：来源页正文第 6 张图。"
+    },
+    "library-east-services-handbook": {
+      "id": "library-east-services-handbook",
+      "title": "学生手册 · 一楼学生事务服务大厅",
+      "kind": "remote_document",
+      "url": "https://xsc.njupt.edu.cn/_upload/article/files/01/c6/1b7e47ad40eeb55e6afd54dcdb8f/dff9cc1e-1450-4e94-a2e6-d8f7c79476e7.pdf#page=335",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "来源定位：PDF 第 335 页，印刷页 326。"
+    },
+    "library-south-exam-2025-02": {
+      "id": "library-south-exam-2025-02",
+      "title": "2025考研志愿服务 · 图2南侧上部",
+      "kind": "images",
+      "url": "https://eoe.njupt.edu.cn/_upload/article/images/e0/ef/369ac86649e6b8f29adf2a06ce6e/90b56ff2-a81b-40f4-b793-0a4fbb5f97d8.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-12-30",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://eoe.njupt.edu.cn/2025/1230/c9499a295570/page.htm",
+      "bytes": 136929,
+      "sha256": "e2add860a4e785ddad0c5a51ebce392c9b2e93f4b18fd6bac4575c9c5d66366b",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：来源页正文第 2 张图。"
+    },
+    "library-south-exam-2025-07": {
+      "id": "library-south-exam-2025-07",
+      "title": "2025考研志愿服务 · 图7南侧铺地",
+      "kind": "images",
+      "url": "https://eoe.njupt.edu.cn/_upload/article/images/e0/ef/369ac86649e6b8f29adf2a06ce6e/36bcccc7-c0ab-43d9-a71b-f40c86469acd.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-12-30",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://eoe.njupt.edu.cn/2025/1230/c9499a295570/page.htm",
+      "bytes": 165313,
+      "sha256": "091a331b0d5773026924f7cf2f325e1282e22e53120d6288c55e6338fcb42723",
+      "retrieved_at": "2026-12-12",
+      "facts": "取景：来源页正文第 7 张图。"
+    },
+    "library-west-entry-video-BV17CVH68EDb": {
+      "id": "library-west-entry-video-BV17CVH68EDb",
+      "title": "B站西阶近景 · 旧索引已审00:00",
+      "kind": "remote_video",
+      "url": "https://www.bilibili.com/video/BV17CVH68EDb/?t=0",
+      "publisher": "B站原作者",
+      "photo_taken_at": null,
+      "published_at": "2026-05-28",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "旧索引已审时点：0 秒；本轮未重播。"
+    },
+    "m1-south-gate-pano-outside-b": {
+      "id": "m1-south-gate-pano-outside-b",
+      "title": "校方全景 · 南门外校名墙与水池",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/nanmen1.tiles/b/l2/2/l2_b_2_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "全景瓦片取景：第 1–3 行、第 1–4 列；URL 是锚定瓦片。全景日期未标。",
+      "bytes": 37359,
+      "sha256": "a19edc925edca305e74da8a255c55dde33146756e9ea9567cf092aeb5fa21c85",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-gate-pano-plaza-f": {
+      "id": "m1-south-gate-pano-plaza-f",
+      "title": "校方全景 · 门内广场抬看跨路檐",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/nanmen2.tiles/f/l2/2/l2_f_2_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "全景瓦片取景：第 1–3 行、第 1–4 列；URL 是锚定瓦片。全景日期未标。",
+      "bytes": 42486,
+      "sha256": "45722247e5171aaf45a49cf0fa93595642cc281f57133d195802eec24551e9c2",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-gate-pano-plaza-b": {
+      "id": "m1-south-gate-pano-plaza-b",
+      "title": "校方全景 · 门内广场回看门区",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/nanmen2.tiles/b/l2/2/l2_b_2_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "全景瓦片取景：第 1–3 行、第 1–4 列；URL 是锚定瓦片。全景日期未标。",
+      "bytes": 32078,
+      "sha256": "b66ae80cd1a0ebfde6721aa6405509390edaa6fa1f262c409dc3fdb631a323b8",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-gate-pano-wenyuan-f": {
+      "id": "m1-south-gate-pano-wenyuan-f",
+      "title": "校方全景 · 文苑路旗杆后看南门",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_nm.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "全景瓦片取景：第 3–5 行、第 3–5 列；URL 是锚定瓦片。全景日期未标。",
+      "bytes": 38161,
+      "sha256": "a7fe9870017dd97afc6c6c88516c7ef34471be16f858814407c6839d3e51e060",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-gate-arrivals-2026-01": {
+      "id": "m1-south-gate-arrivals-2026-01",
+      "title": "南邮2026级新生报到 · 首图南门",
+      "kind": "images",
+      "url": "https://m.njupt.edu.cn/_upload/article/images/24/28/332830764ed1b11f6fd4acdc0da4/20c6afad-5b5c-4e9e-886c-f7fdf3e2fb72.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-09-05",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://m.njupt.edu.cn/2026/0905/c17117a307979/page.htm",
+      "facts": "正文「新生报到现场」首图。",
+      "bytes": 175727,
+      "sha256": "c0773c53cab893e9a550df7b6711ec19e82452606a7a7365237e2507c1acf066",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-gate-admissions-2026-04": {
+      "id": "m1-south-gate-admissions-2026-04",
+      "title": "研究生线下咨询公告 · 校园美景首图",
+      "kind": "images",
+      "url": "https://yzb.njupt.edu.cn/_upload/article/images/ec/ea/044dae67433786db1d34b98e2d68/8bef4dc2-87a4-4b6d-97df-7584b68b82b1.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-06-10",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://yzb.njupt.edu.cn/2026/0610/c7797a303941/page.htm",
+      "facts": "正文第4图，「校园美景」首图；拍摄时间未知，不将花坛颜色视为全年状态。",
+      "bytes": 21354,
+      "sha256": "677a0fc6fb21048eebbd0956770cb9b0c0b0d9a6ecb6d9a8e39c5053509fa42c",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-roundhall-meipian-lake-pavilion": {
+      "id": "m1-roundhall-meipian-lake-pavilion",
+      "title": "三好亭中看圆楼",
+      "kind": "images",
+      "url": "https://ss-mpvolc.meipian.me/users/26942664/origin9a74d0d551401c4492c02ddc03ea9e5d__jpg.heic",
+      "publisher": "美篇原作者永根",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.meipian.cn/538xjt9b",
+      "facts": "《南邮老同志访校园》；正文记载到访于2024-04-28，单张相机拍摄时间未标。"
+    },
+    "m1-roundhall-meipian-lake-return": {
+      "id": "m1-roundhall-meipian-lake-return",
+      "title": "步出圆楼",
+      "kind": "images",
+      "url": "https://ss-mpvolc.meipian.me/users/26942664/origin62e70cb2a0ea499b397e8e77c9c3e957__jpg.heic",
+      "publisher": "美篇原作者永根",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.meipian.cn/538xjt9b",
+      "facts": "《南邮老同志访校园》；正文记载到访于2024-04-28，单张相机拍摄时间未标。"
+    },
+    "m1-roundhall-meipian-west-museum": {
+      "id": "m1-roundhall-meipian-west-museum",
+      "title": "设出入口于南大门下方",
+      "kind": "images",
+      "url": "https://ss-mpvolc.meipian.me/users/26942664/5fe6acc657c2e1544a972bf4069a2487__jpg.heic",
+      "publisher": "美篇原作者永根",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.meipian.cn/538xjt9b",
+      "facts": "《南邮老同志访校园》；正文记载到访于2024-04-28，单张相机拍摄时间未标。"
+    },
+    "m1-roundhall-meipian-south-link": {
+      "id": "m1-roundhall-meipian-south-link",
+      "title": "参访圆楼南邮校史馆",
+      "kind": "images",
+      "url": "https://ss-mpvolc.meipian.me/users/26942664/origina3fe644f633d202339f5be17f684c386__jpg.heic",
+      "publisher": "美篇原作者永根",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.meipian.cn/538xjt9b",
+      "facts": "《南邮老同志访校园》；正文记载到访于2024-04-28，单张相机拍摄时间未标。"
+    },
+    "m1-roundhall-official-aerial": {
+      "id": "m1-roundhall-official-aerial",
+      "title": "校方英文首页 · 中博湖及圆楼高斜视",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_upload/article/images/af/f5/99a43a17426daacd33d397724e82/29a16cbd-3553-43ad-a858-7ce5a8b7a2ec.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.njupt.edu.cn/en/"
+    },
+    "m1-roundhall-museum-archive": {
+      "id": "m1-roundhall-museum-archive",
+      "title": "校档案馆 · 校史馆简介",
+      "kind": "official_text",
+      "url": "https://dag.njupt.edu.cn/_t2636/1342/list.htm",
+      "publisher": "南京邮电大学档案馆",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      }
+    },
+    "m1-roundhall-lake-pano-f": {
+      "id": "m1-roundhall-lake-pano-f",
+      "title": "公开全景 · 圆楼湖景",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/ylhb.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "场景 xl_gro_ylhj_day，f 面 L3 第 3–4 行第 3–4 列，URL 为锚定瓦片。",
+      "bytes": 40726,
+      "sha256": "68669c649297c1a22419c9917cf274c08c186d8382e16597e1835b621ec1bd79",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach1-qiu-shi-west": {
+      "id": "m1-teach1-qiu-shi-west",
+      "title": "校方全景 · 求是楼字牌与西侧长墙",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_jiao1.tiles/l/l1/01/l1_l_01_01.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1 的 l 面 L1，可见「求是楼」；全景拍摄时间未标。",
+      "bytes": 76125,
+      "sha256": "6296d697eea8f4c4a353c41d270eeebb56edc754cfbc9018f7b55a1e43effcae",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach1-west-blue-sign": {
+      "id": "m1-teach1-west-blue-sign",
+      "title": "校方全景 · 教1横门牌",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/b/l3/3/l3_b_3_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x 的 b 面 L3 第3行第4列；全景拍摄时间未标。",
+      "bytes": 40891,
+      "sha256": "58510ea3070e6b8291bb5453f8223bc1c1ae9950d3b92fbb15ec8554a0d91dd2",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach1-west-entry": {
+      "id": "m1-teach1-west-entry",
+      "title": "校方全景 · 西侧中段门与坡脚",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/b/l3/4/l3_b_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x 的 b 面 L3 第4行第4列；与上方门牌为相邻瓦片、同一光心；全景拍摄时间未标。",
+      "bytes": 28767,
+      "sha256": "0bf28fccd45133e5d3cd892bd3f2219df3ee87da00a5544cdf7f747a4ab38be8",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach1-magnolia-approach": {
+      "id": "m1-teach1-magnolia-approach",
+      "title": "校方全景 · 教1玉兰停车侧",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_jiao1.tiles/f/l1/01/l1_f_01_01.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1 的 f 面 L1，玉兰场地，不是可辨门牌的正面；全景拍摄时间未标。",
+      "bytes": 99622,
+      "sha256": "d96be259cb2d7c2466f214b5bb18fe64ea5efecde30445b9f0022696cafb218c",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach1-magnolia-portal": {
+      "id": "m1-teach1-magnolia-portal",
+      "title": "校方全景 · 玉兰旁被遮一侧门厅",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_jiao1.tiles/l/l4/05/l4_l_05_03.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1 的 l 面 L4 第5行第3列、与同站 f 面转头非独立机位；全景拍摄时间未标。",
+      "bytes": 37649,
+      "sha256": "8c36044a6a02bac1570bbf3ebe3623b8ef8b31b0b624fd2e199bc7c225999af9",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teaching-context-map-2026": {
+      "id": "m1-teaching-context-map-2026",
+      "title": "南邮2026年6月校园交通管制附图 · 教学区",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_upload/article/images/2c/8d/9b6330524f139ae9d48c32fb45c3/eace9959-d4fc-4846-b98f-9ad1f94724b0.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-06-11",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.njupt.edu.cn/2026/0611/c72a303994/page.htm",
+      "facts": "正文附图，教学区 x207–451、y445–760（原图600×908）；仅定位，不作比例或立面依据。",
+      "bytes": 93713,
+      "sha256": "e0454eced075f22294bb3a123704be1b4140e7a2c5a925b38923f8cc37ea8960",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach2-teach3-plans-2025": {
+      "id": "m1-teach2-teach3-plans-2025",
+      "title": "2026研考入校须知附件1 · 教2、教3楼层图",
+      "kind": "remote_document",
+      "url": "https://yzb.njupt.edu.cn/_upload/article/files/9f/6b/f1a2fa4148acaf97db286f77941e/b7149f75-d5fd-4775-b1a3-5a923984d6fc.zip",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-12-18",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://yzb.njupt.edu.cn/2025/1218/c7797a294754/page.htm",
+      "facts": "附件1，教2、教3平面图目录，各含二、三、四、五楼图；原图无北箭头，资料不等于现状测绘。",
+      "bytes": 17252860,
+      "sha256": "0fb020ea7f41c691ac4b8c42613fb4fb120957301fd8c89267bbfe5e4d52e24e",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teaching-aerial-jxlq-south": {
+      "id": "m1-teaching-aerial-jxlq-south",
+      "title": "教学区校方空拍 · 朝南看教2与教1",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jxlq.tiles/b/l3/4/l3_b_4_3.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_air_jxlq b 面 L3，第4–5行第1–5列；URL为其中锚定瓦片。远处圆楼和门架提供朝南锚点，非正射。",
+      "bytes": 74223,
+      "sha256": "ea89b0f3f8c80ea18bb8f34b71683ea9ec9ba6fdb6bdd29521ff262154fd2a5e",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach2-near-jiao1-north-view": {
+      "id": "m1-teach2-near-jiao1-north-view",
+      "title": "校方全景 · 教1西侧向教2候选",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/r/l1/1/l1_r_1_1.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x r 面。相机所在楼与邻楼方向参考；不凭取景单独识别入口。",
+      "bytes": 42858,
+      "sha256": "33e26746aa218e96e097ad1d9c216584131d2a7916715c7a8976d822f1577140",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach2-south-sign": {
+      "id": "m1-teach2-south-sign",
+      "title": "教1西侧全景 · 知行楼标牌",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/r/l3/3/l3_r_3_6.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x r 面 L3 第3行第6列，「知行」清晰，「楼」被树挡。与 L1 候选和 L3 中部为同一光心。",
+      "bytes": 37800,
+      "sha256": "36b1555b44fe14bec7c57ad5c98ff2e88a5a3eeeed6485bdc5a65f427f035f79",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach2-south-notch": {
+      "id": "m1-teach2-south-notch",
+      "title": "教1西侧全景 · 教2南凹中段",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao1xi.tiles/r/l3/3/l3_r_3_3.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao1x r 面 L3 第3–4行第3–5列；URL 为锚定瓦片。",
+      "bytes": 38478,
+      "sha256": "b2bfb39fabc15d2d9669778a60b34f3641bb090ad9d23fb2fde8bd1b1b230078",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-special-classroom-teaching-2026": {
+      "id": "m1-special-classroom-teaching-2026",
+      "title": "南邮教务暑期教室通知 · 特大教室教2-100",
+      "kind": "official_text",
+      "url": "https://jwc.njupt.edu.cn/_t278/2026/0704/c1594a305964/page.htm",
+      "publisher": "南京邮电大学教务处",
+      "photo_taken_at": null,
+      "published_at": "2026-07-04",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      }
+    },
+    "m1-special-classroom-teaching-2025": {
+      "id": "m1-special-classroom-teaching-2025",
+      "title": "南邮教务暑期教室开放列表 · 仙林特大教室",
+      "kind": "official_text",
+      "url": "https://jwc.njupt.edu.cn/2025/0703/c1621a286811/page.htm",
+      "publisher": "南京邮电大学教务处",
+      "photo_taken_at": null,
+      "published_at": "2025-07-03",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      }
+    },
+    "m1-teach3-east-sign": {
+      "id": "m1-teach3-east-sign",
+      "title": "教3东侧全景 · 教3楼号",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao3.tiles/r/l1/1/l1_r_1_1.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao3d r 面 L1 第1行第1列，「教3」；同光心相邻瓦片记录视野延伸。",
+      "bytes": 61973,
+      "sha256": "66ee3e725eab43f7faa537bc38832d2220421721bb8bc9913d4d03948cf77ee2",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach3-east-bays": {
+      "id": "m1-teach3-east-bays",
+      "title": "教3东侧全景 · 窗带与底层柱廊",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jiao3.tiles/r/l1/1/l1_r_1_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao3d r 面 L1 第1行第2列；与第1列同光心。",
+      "bytes": 27603,
+      "sha256": "7d2ae1f92250afbb17d38ac198e5288ee36fb979ab88c38518a370bc71e42746",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach3-court-boya": {
+      "id": "m1-teach3-court-boya",
+      "title": "教3–教4间花园 · 博雅楼题字",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/___34.tiles/r/l2/2/l2_r_2_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao34 r 面 L2 第2行第2列，接看第2行第3列与第1行第3列核蓝边塔、挑台。既有低层预览与此为同一全景。"
+    },
+    "m1-teach4-east-changting-sign": {
+      "id": "m1-teach4-east-changting-sign",
+      "title": "长亭全景 · 教4东面楼牌",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/changting.tiles/f/l3/3/l3_f_3_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_changting f 面 L3 第3行第2列为教4牌，第3–6列延伸至北侧教5。",
+      "bytes": 35159,
+      "sha256": "c647f1d7ad227ddb3ebeb6ec78e2ad53ba712ba2be26acb28d1791a91c8addff",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach4-east-changting-open-bays": {
+      "id": "m1-teach4-east-changting-open-bays",
+      "title": "长亭全景 · 东面低层三开间",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/changting.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_changting f 面 L3 第4行第4列，观察底层和宽阶；与教4楼牌瓦片同光心。",
+      "bytes": 38498,
+      "sha256": "3e69aab6d0f84c0027330063cea9bee9ac97fc4ab68d707f988abde27d67957c",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach4-south-garden-bays": {
+      "id": "m1-teach4-south-garden-bays",
+      "title": "教3–教4间花园 · 教4中央凹部",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/___34.tiles/f/l2/2/l2_f_2_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao34 f 面 L2 第2行第2–3列。r 面「博雅楼」与地图用于排除教3。",
+      "bytes": 56522,
+      "sha256": "fad2cdd5b0360a4ed0006a902c0299e516828378b54bc50bf844c5aa5201add7",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach4-south-garden-eyebrows": {
+      "id": "m1-teach4-south-garden-eyebrows",
+      "title": "教3–教4间花园 · 教4凹部相邻窄遮阳",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/___34.tiles/l/l2/2/l2_l_2_3.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_jiao34 l 面 L2 第2行第3–4列；观察窗口上方小遮阳，与 f 转头非独立机位。"
+    },
+    "m1-meiyuan-south-aerial": {
+      "id": "m1-meiyuan-south-aerial",
+      "title": "学生宿舍南区空拍 · 梅苑靠南一段",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/sushebei.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_air_xybq f 面，L3 第 4 行第 3–4 列；锚片第 4 列。梅苑热点 (13.03°,22.32°)，南一地面热点 (18.88°,18.21°)；热点用于辨认片区，不是屋角实测点。拍摄日期未标。",
+      "bytes": 74872,
+      "sha256": "37491dc557fba19665587b29b92b61186705a309a1adc0171b92adef83fdf686",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-meiyuan-lease-plan-2018": {
+      "id": "m1-meiyuan-lease-plan-2018",
+      "title": "南邮 2018 门面房招租 · 梅、兰、桂苑地址图",
+      "kind": "images",
+      "url": "https://m.njupt.edu.cn/_upload/article/images/17/55/a7db4bc64b21bab11779c9af824e/3d792fad-fdcd-402a-af17-e58ca6cb31fb.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2018-09-30",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://m.njupt.edu.cn/2018/0930/c207a134627/page.htm",
+      "facts": "附图北箭头朝左，鼎山东路在图下；示意非测绘。",
+      "bytes": 986017,
+      "sha256": "c5a40913b56f5337743ccf86dc707c7f7805d56588937e82b40c3d9eff9741b7",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-meiyuan-asset-list-2026": {
+      "id": "m1-meiyuan-asset-list-2026",
+      "title": "校资产公司 · 仙林经营性房产分布",
+      "kind": "documents",
+      "url": "https://zcgs.njupt.edu.cn/2026/0703/c16894a305894/page.htm",
+      "publisher": "南京邮电大学资产经营有限责任公司",
+      "photo_taken_at": null,
+      "published_at": "2026-07-03",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "核对内嵌 PDF 首图和门牌名录，不代表发稿日以后各户现状。"
+    },
+    "m1-meiyuan-summer-list-2026": {
+      "id": "m1-meiyuan-summer-list-2026",
+      "title": "校资产公司 · 仙林暑期经营表",
+      "kind": "documents",
+      "url": "https://zcgs.njupt.edu.cn/2026/0703/c16864a305917/page.htm",
+      "publisher": "南京邮电大学资产经营有限责任公司",
+      "photo_taken_at": null,
+      "published_at": "2026-07-03",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "营运表与房产分布同日发布，商户用名并非逐项一致。"
+    },
+    "m1-meiyuan-01109-lease-2025": {
+      "id": "m1-meiyuan-01109-lease-2025",
+      "title": "e 交易 · 梅苑 01109 招租",
+      "kind": "documents",
+      "url": "https://www.ejy365.com/info/ejy241653",
+      "publisher": "e 交易产权交易平台",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "标的 01109，所在层一层，建筑面积约54平方米。未取得可核门脸。"
+    },
+    "m1-meiyuan-bookshop-guide-2026": {
+      "id": "m1-meiyuan-bookshop-guide-2026",
+      "title": "南邮大学生艺术展演指南 · 生活指南",
+      "kind": "documents",
+      "url": "https://ac.njupt.edu.cn/2026/1029/c9718a310574/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-10-29",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "第09节「图文打印」：邮苑书店在南一食堂旁，另有兰苑宿舍旁的南邮图文。"
+    },
+    "m1-south-canteen-west-door-pano": {
+      "id": "m1-south-canteen-west-door-pano",
+      "title": "校方南一食堂全景 · 临路入口",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/nan1.tiles/f/l3/4/l3_f_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_n1st f 面 L3，第3–4行第3–6列。此链接仅锚定正门瓦片；日期未标。",
+      "bytes": 36827,
+      "sha256": "9cfd5500c93aaeef7b5d45ed9c671ba5585504cfc87a39726d72fbdb3215a5a7",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-canteen-west-crossing-pano": {
+      "id": "m1-south-canteen-west-crossing-pano",
+      "title": "校方南一食堂全景 · 西侧路段",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/nan1.tiles/l/l3/4/l3_l_4_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_n1st 同站侧转，l 面与 f 面边缘、r 面作相对位置对照；不是留出光心。",
+      "bytes": 45061,
+      "sha256": "01258f7806cafa8a29e4923d023d87d9dcae557b52528f2fd566c0a0a420f06e",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-canteen-west-video-2025": {
+      "id": "m1-south-canteen-west-video-2025",
+      "title": "南一候选西面 · 2025 实走视频",
+      "kind": "videos",
+      "url": "https://www.bilibili.com/video/BV1YA1kBnEE7/?t=66",
+      "publisher": "B站原作者",
+      "photo_taken_at": null,
+      "published_at": "2025-11-05",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "01:06，门左横道与场地、门洞、右侧窄窗和树池可并比；门部红檐与无日期全景的透明棚不同。日期是发帖日。"
+    },
+    "m1-south-canteen-aerial-campus": {
+      "id": "m1-south-canteen-aerial-campus",
+      "title": "宿舍南区空拍 · 南一屋面",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/sushebei.tiles/f/l3/4/l3_f_4_3.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_air_xybq f 面第4行第3列上缘的食堂屋面；与第4列路口和南一地面热点互证，日期未标。",
+      "bytes": 70109,
+      "sha256": "b2308924a5706ce48549bca44bbc3e113e95b881f3e82c1d82ac959b67e83d75",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-canteen-entry-2022": {
+      "id": "m1-south-canteen-entry-2022",
+      "title": "校后勤 · 南一食堂翻新门头照片",
+      "kind": "images",
+      "url": "https://hqc.njupt.edu.cn/_upload/article/images/16/04/835463864828ae35205451a0ec07/8151b2c3-1785-4225-90a4-8a0fb94bd0c4.png",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2022-08-31",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://hqc.njupt.edu.cn/2022/0831/c4999a225248/page.htm",
+      "facts": "「仙林校区南一食堂」小节第一张；紧裁，不含可对上的转角、横道或门号。",
+      "bytes": 641897,
+      "sha256": "98626f953066792601b93a6384558b9b897b94952f615dd79d987eb00289ff66",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-canteen-north-2022": {
+      "id": "m1-south-canteen-north-2022",
+      "title": "校保卫处 · 一食堂北侧街景旁证",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_t44/2022/0114/c72a215202/pagem.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2022-01-14",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "附件第一张，文字明确为「仙林校区一食堂北（梅苑南）」，水印拍摄 2022-01-13；画面以车辆为主，只读后面墙体。"
+    },
+    "m1-south-canteen-west-aerial-esri": {
+      "id": "m1-south-canteen-west-aerial-esri",
+      "title": "Esri World Imagery · 南一西面横道",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212719/435345",
+      "publisher": "Esri / Vantor",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "Web Mercator z19，行212719/212720，列435345。Esri 在 /01 点的图层元数据标 2025-02-24，源分辨率 0.34 m、位置精度字段 8.47 m；仅做斑马线/门点相对位置交叉定位。",
+      "bytes": 15832,
+      "sha256": "a5603ebeb3b56677f24bc4170685483853208d3e291ac609e0724fa81bce5d83",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-south-canteen-west-aerial-esri-south": {
+      "id": "m1-south-canteen-west-aerial-esri-south",
+      "title": "Esri World Imagery · 南侧候选门点底图",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212720/435345",
+      "publisher": "Esri / Vantor",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "与北邻同级相邻瓦片，用于对照 /06 是否挨同一斑马线；两片不是独立时相或两个机位。",
+      "bytes": 14993,
+      "sha256": "34073169e709b78da5f7d46bbe339dc70ad0f8bc6ff6cb125d8fb307d3a420d8",
+      "retrieved_at": "2026-12-12"
+    },
+    "m1-teach1-east-exhibit-design": {
+      "id": "m1-teach1-east-exhibit-design",
+      "title": "南邮基建处 · 教1东侧科技展览厅设计采购",
+      "kind": "documents",
+      "url": "https://jjc.njupt.edu.cn/2025/0403/c6584a280758/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-04-03",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "设计要求：仙林第一教学楼东侧平台，约160平方米、钢结构。是设计需求，不是测量。"
+    },
+    "m1-teach1-east-exhibit-award": {
+      "id": "m1-teach1-east-exhibit-award",
+      "title": "江苏省公共资源交易 · 科技展览厅施工成交",
+      "kind": "documents",
+      "url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004006/20250704/8eb04d592c9741ac9266a705c4d92223.html",
+      "publisher": "江苏省公共资源交易平台",
+      "photo_taken_at": null,
+      "published_at": "2025-07-04",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "施工范围约150平方米，包含钢结构、幕墙等；与设计公告面积说法并列，不据此定几何。"
+    },
+    "m1-teach1-east-exhibit-progress": {
+      "id": "m1-teach1-east-exhibit-progress",
+      "title": "南邮基建处 · 2025-09-30 在建工程巡查",
+      "kind": "documents",
+      "url": "https://jjc.njupt.edu.cn/2025/0930/c6572a289661/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-09-30",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "正文确认该项目是巡查的施工现场之一；两照没有逐图工程说明，不能用图当竣工状态。"
+    },
+    "landmark-theatre-event-guide-2026": {
+      "id": "landmark-theatre-event-guide-2026",
+      "title": "校文化艺术中心：2026 艺术展演区域和报到指南",
+      "kind": "documents",
+      "url": "https://ac.njupt.edu.cn/2026/1029/c9718a310574/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-10-29",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "§03 图标示活动中心与剧场相邻，§04 用北门大厅为参演报到点；图不用于实测。"
+    },
+    "landmark-theatre-history-2025": {
+      "id": "landmark-theatre-history-2025",
+      "title": "南邮：校史剧《赤子》在大学生活动中心安恒青春剧场复演",
+      "kind": "documents",
+      "url": "https://www.njupt.edu.cn/2025/1027/c53a290752/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-10-27",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "产地和场馆名称的文字证据；剧照不是室外立面照片。"
+    },
+    "landmark-activity-center-stairs-2022": {
+      "id": "landmark-activity-center-stairs-2022",
+      "title": "南邮团委《彩虹阶梯 2.0》",
+      "kind": "documents",
+      "url": "https://youth.njupt.edu.cn/2022/1107/c7535a229668/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2022-11-07",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "文章同时报道图书馆北侧和活动中心三楼，室外正对大片彩阶照片不能直接归给活动中心。"
+    },
+    "landmark-theatre-front-pano": {
+      "id": "landmark-theatre-front-pano",
+      "title": "校方青春剧场全景 · 银灰大框与前场",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_qcjc.tiles/vr/pano_l.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "场景 xl_gro_qcjc，l 面；相反 r 面是旧体育馆，不计剧场覆盖，拍摄日期未标。",
+      "bytes": 362481,
+      "sha256": "00cc897679f35fe27d59d38e450ab19ee52d6caac60f343e730c496b30a848df",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-theatre-front-refurbishment-2022": {
+      "id": "landmark-theatre-front-refurbishment-2022",
+      "title": "2022 后勤改造图集 · 安恒青春剧场外景",
+      "kind": "images",
+      "url": "https://hqc.njupt.edu.cn/_upload/article/images/1b/4d/b9c8c65748349abea1ad7865b32c/c026121d-fa07-4de3-8c6c-a01696a8cab2.png",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2022-09-05",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://hqc.njupt.edu.cn/2022/0905/c4999a225467/page.htm",
+      "facts": "剧场小节第一张，另两张是座席；青春广场另列，不能用来填本楼外立面。",
+      "bytes": 649550,
+      "sha256": "5ac59f78a4ae844eb01a6bb9b2ba3e7d4577444dedc6f1ce07b8a290af7c0120",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-activity-center-elevated-context": {
+      "id": "landmark-activity-center-elevated-context",
+      "title": "校方宿舍北区空拍 · 剧场相邻活动中心体块",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/sushenan.tiles/r/l3/5/l3_r_5_1.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_air_suseq r 面 L3 第 4–5 行第 1 列，URL 是下片；剧场热点指向街与场馆关系，不当成实测点。",
+      "bytes": 65220,
+      "sha256": "2d696df701dd5301b3d7f8afc714076cf8fa2c5dd1e96e42ca56a273d4cb7c35",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-activity-center-clinic-side": {
+      "id": "landmark-activity-center-clinic-side",
+      "title": "校方门诊部场景 · 邻楼侧翼候选",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xyy.tiles/vr/pano_r.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "门诊部邻区 r 面，非门诊部主入口；邻楼用场馆轮廓与屋顶框架筛选，照片未标楼名。",
+      "bytes": 411286,
+      "sha256": "e72be274f4ed4d20dd659f5c6b71f33e438515244fc3c9254ec70cc0673fa680",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-activity-center-aerial-reference": {
+      "id": "landmark-activity-center-aerial-reference",
+      "title": "Esri 顶视 · 活动中心屋面与东侧巷",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212705/435343",
+      "publisher": "Esri World Imagery",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "Web Mercator z19 行212705列435343，相邻瓦片互证，未取影像日期，不作新近现状或实地测量。",
+      "bytes": 16568,
+      "sha256": "0b2e22875c9e66304b83f064f0814f2aa81cf7438892e8e7400b62317c9d5a2e",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-theatre-aerial-reference": {
+      "id": "landmark-theatre-aerial-reference",
+      "title": "Esri 顶视 · 剧场北翼与半圆形屋面构件",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212704/435342",
+      "publisher": "Esri World Imagery",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "Web Mercator z19 行212704列435342，相邻瓦片互证，未取影像日期，不作新近现状或实地测量。",
+      "bytes": 13745,
+      "sha256": "3cd45bc0c91c77ee3a75503b956d8c130cfc1089b11600c84f9582b3edca5515",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-old-gym-lobby-pano": {
+      "id": "landmark-old-gym-lobby-pano",
+      "title": "校方旧体育馆全景 · 低玻璃入口与左右实墙",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/tiyuguan.tiles/vr/pano_f.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_tyg 的 f 面，日期未标；校园漫游只标「体育馆」，以立面和位置区别后来新馆。",
+      "bytes": 262474,
+      "sha256": "6435724cbb50ef927e1052de2d63e49b55e0d82749f7e636fd6a25a3b57ff843",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-old-gym-long-windows-pano": {
+      "id": "landmark-old-gym-long-windows-pano",
+      "title": "校方青春剧场全景反打 · 旧馆靠路窗带",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xl_qcjc.tiles/vr/pano_r.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_qcjc 同站 r 面；反向 l 面是剧场，r 面这栋用旧馆屋面和道路位置辨认。无拍摄日期。",
+      "bytes": 305704,
+      "sha256": "f180a1e495e3742c54bc33d830f0cc85dc8f871a724cd477abde820de6822aa4",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-opening-official": {
+      "id": "landmark-new-gym-opening-official",
+      "title": "南邮 2024 年度要闻：仙林新馆启用",
+      "kind": "documents",
+      "url": "https://www.njupt.edu.cn/2025/0110/c17117a277964/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2025-01-10",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "第八条记 2024 年 6 月正式启用及主场馆、训练馆两部分，总建筑面积约1.7万平方米，不是占地或屋面面积。"
+    },
+    "landmark-admin-court-forward": {
+      "id": "landmark-admin-court-forward",
+      "title": "校方行政楼全景 · 西庭院与连厅",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/vr/pano_f.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_xzl f 面，与 r、l、b 面同光心，日期未标。",
+      "bytes": 422647,
+      "sha256": "02cc13d41a04d257ff38167e0f1ae86c890d9a3dbe3a017e7d3d29993df0d42f",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-admin-court-south-wing": {
+      "id": "landmark-admin-court-south-wing",
+      "title": "校方行政楼全景 · 南翼的院内面",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/vr/pano_r.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_xzl r 面；朝院内的南翼墙，不是沿文苑路的真正南外墙。",
+      "bytes": 457109,
+      "sha256": "f43f0f97931a04bbfb510099b3fe0b509147463d40cc13b4db87bf15a6e4cea9",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-admin-court-north-wing": {
+      "id": "landmark-admin-court-north-wing",
+      "title": "校方行政楼全景 · 北翼近角",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/vr/pano_l.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_xzl l 面；画面右侧实墙有校徽，不能据此补整个西端。",
+      "bytes": 366344,
+      "sha256": "ad3c3bdb179d4c9b533a85966fa97c4a45399367be513abf799c8505fef0a60b",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-admin-court-back-motto": {
+      "id": "landmark-admin-court-back-motto",
+      "title": "校方行政楼全景 · 西草坪校训石",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/vr/pano_b.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_xzl b 反看门厅前草坪、双头蓝灯、红灰铺装及刻字石；同站可定历史相对关系，不是已签相机。",
+      "bytes": 349334,
+      "sha256": "43071a746beebb4a4129c7507c847d2aed42aa933cf5da46b5489028d88c0eea",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-admin-aerial-campus-south": {
+      "id": "landmark-admin-aerial-campus-south",
+      "title": "校方南门空拍 · 行政楼两翼及连厅",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/spot7.tiles/vr/pano_b.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_air_nanmen b 面；画面前景为行政楼双翼和中部连接，利用路网与庭院轮廓辨认，日期未标。",
+      "bytes": 488137,
+      "sha256": "466a299fb177f99fe7c2843c1586eee1c9f9fefc2d90c969aadb492ce268f75d",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-admin-aerial-teaching-context": {
+      "id": "landmark-admin-aerial-teaching-context",
+      "title": "校方教学区空拍 · 后景北翼",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/jxlq.tiles/vr/pano_b.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_air_jxlq b 面。行政楼是教楼以后的远景；北翼朝镜头，不把前景教楼或北翼借给南翼。",
+      "bytes": 433398,
+      "sha256": "61bbf6e0b46e3f536d02393bdba48c041619d28a194a708b62e42db66e393a62",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-admin-tour-2017": {
+      "id": "landmark-admin-tour-2017",
+      "title": "南邮 2017 迎新导览 · 仙林段三",
+      "kind": "documents",
+      "url": "https://www.sohu.com/a/167519158_349987",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2017-08-26",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "校园导览文字将校训石记为行政楼前，不用加载失败的转载图当独立观察。"
+    },
+    "landmark-admin-motto-charter": {
+      "id": "landmark-admin-motto-charter",
+      "title": "南京邮电大学章程第八十一条",
+      "kind": "documents",
+      "url": "https://www.njupt.edu.cn/17221/list.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "只证明校训文本，不证明石件尺寸、字体或位置。"
+    },
+    "landmark-admin-north-wing-name-2026": {
+      "id": "landmark-admin-north-wing-name-2026",
+      "title": "校科技处 2026 推进会报道",
+      "kind": "documents",
+      "url": "https://kxjsc.njupt.edu.cn/2026/1029/c13737a310620/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-10-29",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "文字命名「仙林校区行政北楼」。"
+    },
+    "landmark-admin-south-wing-name-2026": {
+      "id": "landmark-admin-south-wing-name-2026",
+      "title": "校采购公告 · 仙林行政南楼",
+      "kind": "documents",
+      "url": "https://zbb.njupt.edu.cn/zbgghwl/9864.chtml",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-12-02",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "公告交件地点文字使用「仙林校区行政南楼」。"
+    },
+    "landmark-admin-motto-existing-2018": {
+      "id": "landmark-admin-motto-existing-2018",
+      "title": "南邮转载 2018 校庆前校友报道",
+      "kind": "documents",
+      "url": "https://www.njupt.edu.cn/2018/0415/c212a125079/page.htm",
+      "publisher": "凤凰网（南邮新闻网转载）",
+      "photo_taken_at": null,
+      "published_at": "2018-04-15",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "报道发稿时校训石已立，不给捐赠精确年份、碑座或现今位置。"
+    },
+    "landmark-old-gym-east-door-official-2026": {
+      "id": "landmark-old-gym-east-door-official-2026",
+      "title": "南邮 2026-05-11 公告 · 仙林训练馆（老馆）东门",
+      "kind": "documents",
+      "url": "https://www.njupt.edu.cn/2026/0511/c72a301623/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-05-11",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "明确使用「仙林校区训练馆（老馆）东门」。活动期指路用语，不含门号、外立面或长期开放承诺。"
+    },
+    "landmark-old-gym-training-name-2024": {
+      "id": "landmark-old-gym-training-name-2024",
+      "title": "2024 省赛通知 · 校内训练馆（老体育馆）",
+      "kind": "documents",
+      "url": "https://www.jsai.org.cn/uploads/2024/06/%E3%80%90%E6%B1%9F%E8%8B%8F%E8%B5%9B%E5%8C%BA%E9%80%9A%E7%9F%A5%E3%80%91%E5%85%B3%E4%BA%8E%E4%B8%BE%E5%8A%9E%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E4%B8%AD%E5%9B%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%8F%8A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88%E6%B1%9F%E8%8B%8F%E8%B5%9B%E5%8C%BA%EF%BC%89%E6%9A%A8%E7%AC%AC%E5%9B%9B%E5%B1%8A%E6%B1%9F%E8%8B%8F%E7%9C%81%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E6%80%BB%E5%86%B3%E8%B5%9B%E6%AF%94%E8%B5%9B%E9%80%9A%E7%9F%A5-240614.pdf#page=2",
+      "publisher": "江苏省人工智能学会",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "PDF 第2页把老体育馆称为校内训练馆，并另列新馆；仅作场馆别名交叉确认。"
+    },
+    "landmark-old-gym-east-satellite-2025": {
+      "id": "landmark-old-gym-east-satellite-2025",
+      "title": "Esri 航片 · 旧馆屋面和邻侧宿舍路",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212703/435342",
+      "publisher": "Esri / Vantor",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "Web Mercator z19；在旧馆点查得源日期 2025-02-24，源分辨率 0.34 m、位置精度字段 8.47 m。以宿舍列、回旋、蓝顶和有墙间缝的建筑体归向，不能据此验门号。",
+      "bytes": 13252,
+      "sha256": "75ac9bfa51cce4c30b25549398ab638fda5d5f7d46286102b464500942654645",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-old-gym-lobby-reverse-pano": {
+      "id": "landmark-old-gym-lobby-reverse-pano",
+      "title": "校方旧体育馆全景 · 回望宿舍列",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/tiyuguan.tiles/vr/pano_b.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_tyg b 面；同站原拍日期未标，不能计为独立视角。",
+      "bytes": 352904,
+      "sha256": "9bda62075ee8d8084bd0299426fec83db810d499d35c0ef56e0d9a0874948af9",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-old-gym-lobby-street-pano": {
+      "id": "landmark-old-gym-lobby-street-pano",
+      "title": "校方旧体育馆全景 · 宿舍侧路与侧墙",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/tiyuguan.tiles/vr/pano_l.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "xl_gro_tyg l 面；同站原拍日期未标，不能计为独立视角。",
+      "bytes": 272409,
+      "sha256": "db947e88a0c2ecba1d82a9e9d99ac0c67591d0ae4d5268a8b62ca3a2fd58e635",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-gym-ends-west-top": {
+      "id": "landmark-gym-ends-west-top",
+      "title": "Esri 顶视 · 新馆西南短端和转盘",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212704/435339",
+      "publisher": "Esri / Vantor",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "Web Mercator z19；相邻同源影像瓦片，用于区分短端与道路、旧馆和转盘，不用投影阴影识别窗门或量开放净距。",
+      "bytes": 10007,
+      "sha256": "bd5362927adbb8c0dddf424eb73340438fba96b34d12b5ea4833456daebfb544",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-gym-ends-east-top": {
+      "id": "landmark-gym-ends-east-top",
+      "title": "Esri 顶视 · 新馆东北短端与旧馆相邻带",
+      "kind": "images",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/212704/435341",
+      "publisher": "Esri / Vantor",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "facts": "Web Mercator z19；相邻同源影像瓦片，用于区分短端与道路、旧馆和转盘，不用投影阴影识别窗门或量开放净距。",
+      "bytes": 13155,
+      "sha256": "b31e44d69e96153126f8e3f7740fbfdf339b74ed94834711c8f5c66c8fa4a59b",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-theatre-arts-festival-facade-2026": {
+      "id": "landmark-theatre-arts-festival-facade-2026",
+      "title": "2026 校艺术展演实录 · 剧场有字正面",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_upload/article/images/01/16/0e55a18b4635b2b0787758692b57/caaeafbb-2016-41e4-9372-3bbc19a3af1e_d.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-10-26",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.njupt.edu.cn/2026/1026/c235a310328/page.htm",
+      "facts": "首组拼图左下为剧场正面，可见竖字墙和宽阶；右上为南门，右下是另一个带文化基地字样的门面，不据同一拼图并门。原图的发布日期非精确拍摄日。",
+      "bytes": 7841440,
+      "sha256": "b8184c97fafb2a6b96b287ac1f49988e720af536bba4900a0405e6e361c3fd8f",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-theatre-arts-festival-checkin-2026": {
+      "id": "landmark-theatre-arts-festival-checkin-2026",
+      "title": "2026 校艺术展演实录 · 报到处",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_upload/article/images/01/16/0e55a18b4635b2b0787758692b57/c9afe2d3-12a7-4785-835d-7d54786dff4c_d.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-10-26",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.njupt.edu.cn/2026/1026/c235a310328/page.htm",
+      "facts": "报到拼图右上可读「报到处」，可见蓝框玻璃、圆柱、弧形石墙；未显示此处外门牌或楼体转角。",
+      "bytes": 7029823,
+      "sha256": "62662a8765af01e25721c23be0fa9a0d17ef81eda2fce177fb42e3b6d5ad520e",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-theatre-international-festival-front-2026": {
+      "id": "landmark-theatre-international-festival-front-2026",
+      "title": "2026 第九届国际文化节 · 剧场正面及前场",
+      "kind": "images",
+      "url": "https://m.njupt.edu.cn/_upload/article/images/7a/3e/96c96d84433f8778971204e54fbc/977bdc3b-42a1-4f93-979a-9f940844cc55_d.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-11-26",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://m.njupt.edu.cn/2026/1126/c53a312359/page.htm",
+      "facts": "校方报道对应 11 月 25 日活动；户外拼图第二行左侧见同一正面，帐篷、横幅、红毯和舞台装饰为活动临设。海外教育学院同图不是独立来源。",
+      "bytes": 12184064,
+      "sha256": "07e74ecf970f1aead7a39ab51190b9dc051f2e31a55d39f60925f5b5109ec1b0",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-activity-center-stairs-indoor-candidate-2022": {
+      "id": "landmark-activity-center-stairs-indoor-candidate-2022",
+      "title": "彩虹阶梯 2.0 正文图 2 · 室内走廊合照",
+      "kind": "images",
+      "url": "https://youth.njupt.edu.cn/_upload/article/images/ba/d3/526714304ae798cb9be652f6f9dd/34c8f592-b360-43e5-8b48-3c73aa332514.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2022-11-07",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://youth.njupt.edu.cn/2022/1107/c7535a229668/page.htm",
+      "facts": "正文第二图无逐图地点题注；有蓝窗、横杆扶栏和深色门洞两侧蓝黄星月画，合影遮挡前景；无可读楼层牌或完整阶梯。",
+      "bytes": 86663,
+      "sha256": "8b2bc65d4cd63e654f3a3e8ae0288be22e8853e5e45e2402602204b136f4e0f9",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-activity-center-3f-meeting-2026": {
+      "id": "landmark-activity-center-3f-meeting-2026",
+      "title": "南邮团委 2026 年 1 月三楼会议记录",
+      "kind": "documents",
+      "url": "https://youth.njupt.edu.cn/2026/0116/c16722a296411/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-01-16",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "报道只证明校方使用「仙林校区大学生活动中心三楼会议室」的称呼，无梯段定位或彩绘现状。"
+    },
+    "landmark-activity-center-graduates-2021-exterior": {
+      "id": "landmark-activity-center-graduates-2021-exterior",
+      "title": "2021 届优秀毕业学生干部座谈会 · 末张合影",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_upload/article/images/be/95/326202b046e6b8c9377acfea896a/c812b2b1-7877-4f9a-934b-0b696f1ee1ad.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2021-06-12",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.njupt.edu.cn/2021/0612/c235a196049/page.htm",
+      "facts": "有黄色圆柱、蓝色分格玻璃、两侧浅色分格墙和横阶；正文指会议在大活三楼，合影无逐图地点题注，无门牌及可定位外转角。",
+      "bytes": 104622,
+      "sha256": "fd8b942aecf039d1cab59da3693f25cdf8050371b74d7e2bdb06b717b6fb5e86",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-activity-center-welcome-2020-indoor": {
+      "id": "landmark-activity-center-welcome-2020-indoor",
+      "title": "2020 迎新 · 大活军训服发放",
+      "kind": "images",
+      "url": "https://www.njupt.edu.cn/_upload/article/images/55/00/566d4d3840e08985dbff97381a2e/9460f1c0-e8d0-4f3c-a956-2b4d6ce5a84b.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2020-09-12",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://www.njupt.edu.cn/2020/0912/c53a171086/page.htm",
+      "facts": "逐图称在本楼领军训服，只见室内物资桌、顶灯与内墙，无外门阈。",
+      "bytes": 395048,
+      "sha256": "bf423db8c66b542b5b1c143d2ac1a018387bb9187bfd99cee43a225333d7599a",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-architect-works-07": {
+      "id": "landmark-new-gym-architect-works-07",
+      "title": "新体育馆作品图 7 · 鼎山西路中段正视",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/20250619133449687zexe1d.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "路侧广角实景；中央外阶两侧各有二语门楣「2入口／ENTRANCE」与退入玻璃门。图组给项目年份 2019–2024，不标快门日期。",
+      "bytes": 23077712,
+      "sha256": "143fb1db0cb9a8317051cb8235b8235436fd4a463b55e2a79e2fb975cfd9e876",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-architect-works-09": {
+      "id": "landmark-new-gym-architect-works-09",
+      "title": "新体育馆作品图 9 · 开口内向操场",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/20250619133535960rmae9s.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "实景向操场看到田径场、看台与平台另一端有扶手的下行梯；不能凭可见性确认当前公共通行。",
+      "bytes": 20025574,
+      "sha256": "fe9a897a74058d33a50bcd51e726d3d344467b35f9ee0e894400f7190ec64639",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-architect-works-11": {
+      "id": "landmark-new-gym-architect-works-11",
+      "title": "新体育馆作品图 11 · 露天中庭平台长边",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/202506191336192088ar4gv.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "实景中庭平台，一侧高玻璃、多个银色折框及可见门扇，另一侧矮墙，头顶大部敞空而远端有跨接框；无逐门编号。",
+      "bytes": 18559969,
+      "sha256": "7d53051193c0b5f56dc41b82a27ba93ee3f75c8ac1e259f7857893315c569067",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-architect-works-01": {
+      "id": "landmark-new-gym-architect-works-01",
+      "title": "新体育馆作品图 1 · 西南向斜航拍",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/20250619133344404gw5hw5.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "大馆短面在环岛／过街带外侧，与鼎山西路长面成角；操场看台在大馆背后，蓝顶旧馆在小馆的另一端。屋缘、整段高玻璃和外平台可辨，树遮墙脚；拍摄日未标。",
+      "bytes": 26385213,
+      "sha256": "4159addbf609e07ab51743453fde6d8e62ec114e273e50db053d36bee658face",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-architect-works-04": {
+      "id": "landmark-new-gym-architect-works-04",
+      "title": "新体育馆作品图 4 · 田径场侧全景",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/20250619133410265ztwpda.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "从田径场看新馆，深蓝馆名字位于高体最右的西南端；对端与旧馆相邻。用于将近图馆名锚至田径场长面，不能用来量短墙。",
+      "bytes": 1268132,
+      "sha256": "20bc0bdf20f6b4217d6de3b8bc7d8641bf694ff98402f2d69299ac6fb7032b1a",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-new-gym-architect-works-10": {
+      "id": "landmark-new-gym-architect-works-10",
+      "title": "新体育馆作品图 10 · 主馆有字转角和外阶",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/2025061913360575031jp1h.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "有字高面与向另一面折返的横窗、浅色挑出带、斜收的深玻璃凹口、带扶手短坡和右侧外梯均同框；拍摄日期及拍摄尺度未标。",
+      "bytes": 38237309,
+      "sha256": "554b79a10fcdc9ae4d29b2c11285ee6afddce3b83591b54c558932d6a01a7078",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-old-gym-architect-works-adjacent-12": {
+      "id": "landmark-old-gym-architect-works-adjacent-12",
+      "title": "新馆建筑师作品图 12 · 同框的旧馆五环角与馆间路",
+      "kind": "images",
+      "url": "https://arch.nju.edu.cn/DFS//file/2025/06/19/20250619133628534w2u27d.png",
+      "publisher": "南京大学建筑与城市规划学院 · 刘铨作品",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://arch.nju.edu.cn/szdw/fjs/20200826/i126600.html",
+      "facts": "旧馆是左侧五环实体墙与其转角，新馆是右侧折玻璃墙。角部有窄门但看不到铭牌；并非旧馆东侧门厅正照。拍摄日未标。",
+      "bytes": 16186729,
+      "sha256": "b7d93ca787a76f7afd4bc46c31dddc0e64b8e6ccfa6632f75b7ac2625d92ca9e",
+      "retrieved_at": "2026-12-12"
+    },
+    "landmark-old-gym-first-floor-hall-2026": {
+      "id": "landmark-old-gym-first-floor-hall-2026",
+      "title": "南邮自助饮料售卖服务比选文件 · 附件二第21页",
+      "kind": "documents",
+      "url": "https://zbb.njupt.edu.cn/cms/contentwh/download.htm?attachmentid=db062daadd3c4eeea3adfff23aed7bba#page=21",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://zbb.njupt.edu.cn/zbggfwl/9425.chtml",
+      "facts": "比选文件封面日期 2026 年 1 月；场地清单第 14 行新体育馆，第 15 行老体育馆一楼大厅。拟投放表，不证明器材安装、入口或空间连通。"
+    },
+    "landmark-old-gym-east-access-notice-2026": {
+      "id": "landmark-old-gym-east-access-notice-2026",
+      "title": "南邮体育部 · 2026 年 5 月巡察工作动员会",
+      "kind": "documents",
+      "url": "https://tyb.njupt.edu.cn/_t851/2026/0519/c8539a302160/page.htm",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": "2026-05-19",
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "facts": "校方把东门、两侧不同的室内楼梯定位语分开；118 是其中一处楼梯旁的房间标识，不是东门号。配图只拍室内会议。"
+    },
+    "landmark-admin-west-court-l3-3-4": {
+      "id": "landmark-admin-west-court-l3-3-4",
+      "title": "西庭院连厅 · 上部玻璃及黑屏",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/f/l3/3/l3_f_3_4.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "行政楼西庭院既用全景同一 f 面 L3 第 3 行第 4 列，原拍日期未标。可辨浅色小方格饰面、竖撑、玻璃分格和上悬黑屏。",
+      "bytes": 37681,
+      "sha256": "08a8bb31097fba6453319ded2fbbed69ff5664c66d82b7e948c3c01f7d44103d",
+      "retrieved_at": "2026-12-13"
+    },
+    "landmark-admin-west-court-l3-4-3": {
+      "id": "landmark-admin-west-court-l3-4-3",
+      "title": "西庭院连厅 · 台阶及玻璃下缘",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/f/l3/4/l3_f_4_3.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "行政楼西庭院既用全景同一 f 面 L3 第 4 行第 3 列，原拍日期未标。可见阶面、平台与带蓝横条的玻璃门扇；陈设与阴影遮部分阈线。",
+      "bytes": 35115,
+      "sha256": "b7d9004d7a6b936bc28ff3afc181aaa462330cfd56416d706158d366aee70893",
+      "retrieved_at": "2026-12-13"
+    },
+    "landmark-admin-west-court-l3-4-2": {
+      "id": "landmark-admin-west-court-l3-4-2",
+      "title": "西庭院连厅 · 图左侧坡形接头",
+      "kind": "panorama",
+      "url": "https://campus.njupt.edu.cn/panos/xzl.tiles/f/l3/4/l3_f_4_2.jpg",
+      "publisher": "南京邮电大学",
+      "photo_taken_at": null,
+      "published_at": null,
+      "status": "remote_reference",
+      "redistribution": {
+        "license": "unknown",
+        "status": "local_only",
+        "reason": "No redistribution license supplied by publisher; URL and metadata only"
+      },
+      "source_page": "https://campus.njupt.edu.cn/",
+      "facts": "行政楼西庭院既用全景同一 f 面 L3 第 4 行第 2 列，原拍日期未标。西庭院正向画幅左侧、与台阶相接的斜面及台脚。",
+      "bytes": 25304,
+      "sha256": "5bd5fbd0f74ec20c0f3d7cd95af2851922ab4c39ae524210dd41251bc5c159c9",
+      "retrieved_at": "2026-12-13"
     }
   }
 }
