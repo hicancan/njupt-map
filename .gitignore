@@ -479,3 +479,9 @@ Thumbs.db
 # END observation permissions
 
 /release/
+
+# Internal engineering notes belong outside this public repository.
+/docs/internal/
+/docs/axis-ground-handoff.md
+/docs/local-validation.md
+/docs/xianlin-rc.md
